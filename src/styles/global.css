@@ -83,10 +83,12 @@ a:hover {
   font-size: 1.7rem;
   font-weight: 800;
   letter-spacing: -0.02em;
+  color: var(--accent);
 }
 
-.brand-acronym span {
-  color: var(--accent);
+.brand-acronym .brand-lowercase {
+  font-style: italic;
+  font-weight: 400;
 }
 
 .brand-expanded {
