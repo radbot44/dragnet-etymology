@@ -19,6 +19,35 @@ import {
 const cases = (await getCollection('cases')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
+// Compute each case's statistics once, then reuse the same data in all three views.
+const directory = cases.map((entry) => {
+  const d = entry.data;
+  const st = computeLedgerStats(getLedgerBySlug(d.ledgerSlug).citations);
+  const clm = hasClaimLedger(d.ledgerSlug)
+    ? computeCaseClaimStats(getClaimsForCase(d.ledgerSlug, { includeNonActive: false }))
+    : null;
+  return {
+    entry, d, st, clm,
+    href: `/cases/${entry.id}/`,
+    attrs: {
+      'data-case-search': `${d.headword} ${d.relatedForms.join(' ')} ${d.title}`.toLowerCase(),
+      'data-case-word': d.headword,
+      'data-case-published': d.pubDate.valueOf(),
+      'data-case-updated': (d.updatedDate ?? d.pubDate).valueOf(),
+      'data-case-attestations': st.attestations,
+    },
+  };
+});
+const alphabetized = [...directory].sort((a, b) =>
+  a.d.headword.localeCompare(b.d.headword, 'en', { sensitivity: 'base' }) || a.entry.id.localeCompare(b.entry.id)
+);
+const indexGroups = new Map<string, typeof directory>();
+for (const item of alphabetized) {
+  const letter = Array.from(item.d.headword.trim())[0]?.toUpperCase() ?? '#';
+  const group = indexGroups.get(letter) ?? [];
+  group.push(item);
+  indexGroups.set(letter, group);
+}
 const allCitations = getAllCitations();
 const globalStats = computeLedgerStats(allCitations);
 const globalClaimStats = computeGlobalClaimStats();
@@ -124,59 +153,91 @@ const sampleCitations = allCitations.filter((c) => c.record_type === 'attestatio
   </section>
 
   <section style="padding: 1.8rem 0 1rem;">
-    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-      <h2 id="case-directory-heading" style="font-family: var(--font-serif); font-size: 1.6rem; margin: 0;">
-        Published Case Files ({cases.length})
-      </h2>
-      <span style="font-size: 0.88rem; color: var(--ink-muted);">Counts generated at build time from JSON ledgers</span>
-    </div>
-
-    <div class="filter-bar case-filter" role="search" aria-label="Find a case file" hidden>
-      <input class="filter-input" id="case-search" type="search" aria-label="Search case files" placeholder="Find a word or case title" />
+    <h2 id="case-directory-heading" style="font-family: var(--font-serif); font-size: 1.6rem; margin: 0;">
+      Published Case Files ({cases.length})
+    </h2>
+    <div class="directory-controls" hidden>
+      <div class="directory-search" role="search" aria-label="Find a case file">
+        <input class="filter-input" id="case-search" type="search" aria-label="Search case files" placeholder="Find a word or case title" />
+      </div>
+      <div class="directory-view-controls" role="group" aria-label="Case file view">
+        <button type="button" data-case-view="cards" aria-pressed="true" aria-controls="case-cards">Cards</button>
+        <button type="button" data-case-view="list" aria-pressed="false" aria-controls="case-list">List</button>
+        <button type="button" data-case-view="index" aria-pressed="false" aria-controls="case-index">Index</button>
+      </div>
+      <div class="directory-sort">
+        <label for="case-sort">Sort by</label>
+        <select class="filter-select" id="case-sort">
+          <option value="published">Recently published</option>
+          <option value="updated">Recently updated</option>
+          <option value="word">Headword (A–Z)</option>
+          <option value="attestations">Most attestations</option>
+        </select>
+      </div>
       <p id="case-count" role="status" class="evidence-notice"></p>
     </div>
     <p class="citation-empty" id="case-empty" hidden>No case files match. Try a shorter word or <a href="/citations/">search the Citation Index</a>.</p>
-    <div class="case-grid case-directory">
-      {cases.map((entry) => {
-        const d = entry.data;
-        const ledger = getLedgerBySlug(d.ledgerSlug);
-        const st = computeLedgerStats(ledger.citations);
-        const hasClm = hasClaimLedger(d.ledgerSlug);
-        const clmStats = hasClm
-          ? computeCaseClaimStats(getClaimsForCase(d.ledgerSlug, { includeNonActive: false }))
-          : null;
-        return (
-          <article class="case-card" data-case-search={`${d.headword} ${d.relatedForms.join(" ")} ${d.title}`.toLowerCase()}>
-            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); font-weight: 700; text-transform: uppercase;">
-              <span>{d.caseNumber}</span>
-              <span>{d.targetId}</span>
-            </div>
-            <h3 class="case-card-title">
-              <a href={`/cases/${entry.id}/`}>{d.headword}</a>
-            </h3>
-            <p style="color: var(--ink-muted); margin: 0 0 0.9rem; font-size: 0.96rem;">{d.title}</p>
+
+    <div class="case-grid case-directory directory-cards" id="case-cards">
+      {directory.map(({ d, st, clm, href, attrs }) => (
+        <article class="case-card" {...attrs}>
+          <div class="directory-meta">{d.caseNumber} · {d.targetId}</div>
+          <h3 class="case-card-title"><a href={href}>{d.headword}</a></h3>
+          <p class="case-subtitle">{d.title}</p>
+          {d.earliestNewDiscovery.antedatingSummary.length > 180 ? (
+            <details class="directory-result">
+              <summary>Research findings</summary>
+              <p class="case-result">{d.earliestNewDiscovery.antedatingSummary}</p>
+            </details>
+          ) : (
             <p class="case-result">{d.earliestNewDiscovery.antedatingSummary}</p>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: 0.83rem; color: var(--ink-muted);">
-              {clmStats && (
-                <a
-                  href={`/claims/?case=${encodeURIComponent(d.ledgerSlug)}`}
-                  class="badge badge-class-documentary"
-                  style="text-decoration: none;"
-                >
-                  {clmStats.activeClaims} claims ({clmStats.documentaryClaims} doc · {clmStats.interpretiveClaims} hyp)
-                </a>
-              )}
-              <span class="badge badge-type-attestation">{st.attestations} attestations</span>
-              <span class="badge">{st.hostedScans} hosted scans</span>
-              <span class="badge badge-type-hypothesis">{st.hypotheses} evaluated hypotheses</span>
-              <span class="badge badge-type-rejected_lead">{st.rejectedLeads} rejected leads</span>
-              <span style="margin-left: auto;">
-                <a href={`/cases/${entry.id}/`}><strong>Read case file →</strong></a>
-              </span>
-            </div>
-          </article>
-        );
-      })}
+          )}
+          <div class="directory-card-stats">
+            {clm && <a href={`/claims/?case=${encodeURIComponent(d.ledgerSlug)}`}>{clm.activeClaims} claims</a>}
+            <span>{st.attestations} attestations</span>
+            <span>{st.hostedScans} scans</span>
+          </div>
+          <a class="directory-read" href={href}>Read case file →</a>
+        </article>
+      ))}
+    </div>
+
+    <div class="citation-table-wrap directory-list" id="case-list" role="region" aria-label="Case files in a table" tabindex="0" hidden>
+      <table class="citation-table">
+        <thead>
+          <tr>
+            <th scope="col">Headword</th>
+            <th scope="col">Claims</th>
+            <th scope="col">Attestations</th>
+            <th scope="col">Scans</th>
+            <th scope="col">Updated</th>
+          </tr>
+        </thead>
+        <tbody>
+          {directory.map(({ d, st, clm, href, attrs }) => (
+            <tr {...attrs}>
+              <th scope="row"><a href={href}>{d.headword}</a></th>
+              <td>{clm ? <a href={`/claims/?case=${encodeURIComponent(d.ledgerSlug)}`}>{clm.activeClaims}</a> : '—'}</td>
+              <td>{st.attestations}</td>
+              <td>{st.hostedScans}</td>
+              <td><time datetime={(d.updatedDate ?? d.pubDate).toISOString().slice(0, 10)}>{(d.updatedDate ?? d.pubDate).toISOString().slice(0, 10)}</time></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="directory-index" id="case-index" aria-label="Alphabetical headword index" hidden>
+      {Array.from(indexGroups).map(([letter, items]) => (
+        <section class="directory-index-group" data-case-letter>
+          <h3>{letter}</h3>
+          <ul>
+            {items.map(({ d, href, attrs }) => (
+              <li {...attrs}><a href={href}>{d.headword}</a></li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   </section>
 
@@ -217,22 +278,103 @@ const sampleCitations = allCitations.filter((c) => c.record_type === 'attestatio
     </div>
   </section>
   <script>
-    const bar = document.querySelector<HTMLElement>('.case-filter');
+    const bar = document.querySelector<HTMLElement>('.directory-controls');
     const input = document.querySelector<HTMLInputElement>('#case-search');
+    const sort = document.querySelector<HTMLSelectElement>('#case-sort');
     const counter = document.querySelector('#case-count');
     const empty = document.querySelector<HTMLElement>('#case-empty');
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-case-search]'));
-    if (bar && input && counter && empty) {
-      const filter = () => {
+    const cardsPanel = document.querySelector<HTMLElement>('#case-cards');
+    const listPanel = document.querySelector<HTMLElement>('#case-list');
+    const listBody = listPanel?.querySelector('tbody');
+    const indexPanel = document.querySelector<HTMLElement>('#case-index');
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-case-view]'));
+    const cards = Array.from(cardsPanel?.querySelectorAll<HTMLElement>('[data-case-search]') ?? []);
+    const rows = Array.from(listBody?.querySelectorAll<HTMLElement>('[data-case-search]') ?? []);
+    const indexItems = Array.from(indexPanel?.querySelectorAll<HTMLElement>('[data-case-search]') ?? []);
+    const groups = Array.from(indexPanel?.querySelectorAll<HTMLElement>('[data-case-letter]') ?? []);
+    const preferenceKey = 'dragnet:case-directory-view';
+    type View = 'cards' | 'list' | 'index';
+    let view: View = 'cards';
+
+    if (bar && input && sort && counter && empty && cardsPanel && listPanel && listBody && indexPanel) {
+      try {
+        const saved = localStorage.getItem(preferenceKey);
+        if (saved === 'cards' || saved === 'list' || saved === 'index') view = saved;
+      } catch { /* Browsing still works with storage disabled. */ }
+
+      const compare = (a: HTMLElement, b: HTMLElement) => {
+        const wordOrder = (a.dataset.caseWord ?? '').localeCompare(b.dataset.caseWord ?? '', 'en', { sensitivity: 'base' });
+        const field = sort.value === 'updated' ? 'caseUpdated'
+          : sort.value === 'attestations' ? 'caseAttestations' : 'casePublished';
+        return sort.value === 'word' ? wordOrder
+          : Number(b.dataset[field]) - Number(a.dataset[field]) || wordOrder;
+      };
+
+      const render = () => {
         const tokens = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-        cards.forEach(card => { card.hidden = !tokens.every(token => card.dataset.caseSearch?.includes(token)); });
+        for (const item of [...cards, ...rows, ...indexItems]) {
+          item.hidden = !tokens.every(token => item.dataset.caseSearch?.includes(token));
+        }
+        groups.forEach(group => {
+          group.hidden = !Array.from(group.querySelectorAll<HTMLElement>('[data-case-search]')).some(item => !item.hidden);
+        });
+        cards.slice().sort(compare).forEach(card => cardsPanel.append(card));
+        rows.slice().sort(compare).forEach(row => listBody.append(row));
         const visible = cards.filter(card => !card.hidden).length;
         counter.textContent = `${visible} of ${cards.length} case files`;
         empty.hidden = visible > 0;
+        cardsPanel.hidden = view !== 'cards' || visible === 0;
+        listPanel.hidden = view !== 'list' || visible === 0;
+        indexPanel.hidden = view !== 'index' || visible === 0;
+        sort.disabled = view === 'index';
+        buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.caseView === view)));
       };
+
+      buttons.forEach(button => button.addEventListener('click', () => {
+        const selected = button.dataset.caseView;
+        if (selected !== 'cards' && selected !== 'list' && selected !== 'index') return;
+        view = selected;
+        try { localStorage.setItem(preferenceKey, view); } catch { /* Optional preference. */ }
+        render();
+      }));
+      input.addEventListener('input', render);
+      sort.addEventListener('change', render);
       bar.hidden = false;
-      input.addEventListener('input', filter);
-      filter();
+      render();
     }
   </script>
 </BaseLayout>
+
+<style>
+  .directory-controls { display: flex; flex-wrap: wrap; gap: 0.65rem 1rem; align-items: center; margin: 1rem 0; }
+  .directory-search { display: flex; flex: 1 1 16rem; min-width: 0; }
+  .directory-search input { width: 100%; }
+  .directory-view-controls { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .directory-view-controls button { font: inherit; font-size: 0.88rem; padding: 0.52rem 0.85rem; border: 0; background: var(--surface); color: var(--ink); cursor: pointer; }
+  .directory-view-controls button + button { border-left: 1px solid var(--border); }
+  .directory-view-controls button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+  .directory-view-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  .directory-sort { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.88rem; }
+  .directory-sort select:disabled { opacity: 0.6; }
+  #case-count { flex-basis: 100%; margin: 0; }
+  .directory-cards { align-items: start; }
+  .directory-meta { font: 0.72rem/1.4 var(--font-mono); color: var(--ink-muted); }
+  .directory-cards .case-card-title { font-size: 1.55rem; }
+  .directory-result { font-size: 0.86rem; margin: 0 0 0.85rem; }
+  .directory-result summary { cursor: pointer; font-weight: 600; color: var(--ink-muted); }
+  .directory-result p { margin: 0.5rem 0 0; }
+  .directory-card-stats { display: flex; flex-wrap: wrap; gap: 0.25rem 0.85rem; font-size: 0.82rem; color: var(--ink-muted); border-top: 1px solid var(--border); padding-top: 0.75rem; }
+  .directory-read { display: inline-block; margin-top: 0.65rem; font-size: 0.86rem; font-weight: 600; }
+  .directory-list table { min-width: 32rem; }
+  .directory-list th[scope="row"] { text-align: left; font-family: var(--font-serif); font-size: 1.05rem; }
+  .directory-list :is(th, td):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+  .directory-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem 2rem; align-items: start; }
+  .directory-index-group h3 { font-family: var(--font-serif); font-size: 1.35rem; border-bottom: 1px solid var(--border); margin: 0 0 0.5rem; padding-bottom: 0.25rem; }
+  .directory-index-group ul { list-style: none; padding: 0; margin: 0; }
+  .directory-index-group li { margin: 0.3rem 0; }
+  .directory-index-group a { font-family: var(--font-serif); font-size: 1.1rem; }
+  @media (max-width: 36rem) {
+    .directory-search { flex-basis: 100%; }
+    .directory-sort { width: 100%; }
+  }
+</style>
