@@ -1,0 +1,24 @@
+# Case 4100 Independent Blind Adversarial Red-Team Audit Report — `joystick` (`TGT-162`)
+
+- **Project**: [DRAgNEt (Deep Research Agent Network for Etymology)](https://dragnet.tch.one) · [GitHub Repository](https://github.com/radbot44/dragnet-etymology)
+- **Run ID**: `RUN-4100-joystick` (`Block 4100`, off-board `TGT-162`: `joystick`, calibrated baseline `1909–1910`)
+- **Proposer Agent (Pass 1)**: `gemini-proposer-4100` (4 Discovery Shards `4103`, `4104`, `4105`, `4105b`)
+- **Blind Red-Team Judge (Pass 2)**: `gemini-redteam-4100` (4 Independent Blind Batches `4100-RT1` through `4100-RT4`, enforcing `proposer_agent != verified_by_agent`)
+- **Blind First-Look Protocol**: Executed Step 1 blind primary-scan and WebP inspection against the stripped blind audit payload (`short_gloss`, `linguistic_note`, and `analysis_notes` removed) across all 72 candidate records prior to Step 2 unblinded review.
+
+## 1. Aggregate Audit Metrics
+
+- **Total Certificates Audited & Promoted**: `72 / 72` promoted from `discovered` to `agent_verified` (`100%`, `0` unverified records remaining).
+- **Final Record-Type Distribution**: `22` `attestation`, `35` `contextual_evidence`, `0` `hypothesis`, `15` `rejected_lead`.
+- **1930 Public-Domain Image-Rights Gate**: `61 / 61` pre-1931 composite WebP proof plates rebuilt, visually inspected, and verified HTTP 200 in Cloudflare R2 (`/scans/joystick/CERT-4100-*.webp`, all under 1 MB) + `11` post-1930 external-link-only records (`CERT-4100-118`, `206`, `211`, `411`–`418`; `scan.hosted_path = null` enforced).
+
+## 2. Key Blind Red-Team Remediations, Cross-Shard De-Overlaps & URL Rescues
+
+| Certificate ID(s) | Batch | Issue Caught in Blind Primary-Scan Audit | Red-Team Remediation Applied |
+| :--- | :--- | :--- | :--- |
+| `CERT-4100-106` & `CERT-4100-202` | RT1 / RT2 | Cross-shard duplicate on *Flight* April 2, 1910 p. 251 George & Jobling silhouette | Replaced `CERT-4100-106` with [*Flight* Dec. 4, 1909, p. 784](https://archive.org/details/sim_flight-international_1909-12-04_1_49/page/n11/mode/1up) (`"Bleriot and Wright Schools at Pau"`), proving Blériot first visited Pau on Nov. 24, 1909 and refuting `"Sept. 7, 1909"` Loraine Pau claims on contemporary newsprint. |
+| `CERT-4100-116` | RT1 | Pass 1 cross-reference assumed *The Aeroplane* Sept. 6, 1916 printed solid `joystick` | Blind inspection of [*The Aeroplane* Sept. 6, 1916, p. 418](https://archive.org/details/aeroplane111916lond/page/n463/mode/1up) proved it printed hyphenated `joy-stick (control lever, i.e.)`, confirming [*Flight* Sept. 7, 1916, p. 773](https://archive.org/details/sim_flight-international_1916-09-07_8_36/page/n20/mode/1up) holds sole priority for solid `joystick`. |
+| `CERT-4100-101, 102, 104, 109, 111, 114, 115, 118` | RT1 | Eight 1-indexed BookReader `/page/nXX` leaf offsets (+1 page error) & `Head Wind` 1939 Morrow cancel-title leaf | Corrected all 8 primary URLs to exact 0-indexed BookReader leaves, documented `MAY -6 '39` stamp on `CERT-4100-118`, and rebuilt all 17/17 pre-1931 R2 WebP plates. |
+| `CERT-4100-201, 204, 208, 214, 217, 218` | RT2 | Diplomatic paraphrases on George/Lougheed, wrong Farman paragraph on `214`, cross-shard overlaps on `217` (`joy-ride`) & `218` (Mirick patent), and missing US p. 90 in UC Berkeley Neilson scan (`207`) | Restored exact printed numerals (`2954 | 813-14 | 129 | 3068`) on Sikeston MO `Steam-plow` Pat. `863,999` (`208`), rescued Farman's Oct. 16, 1909 *Flight* `universally-pivoted lever` (`214`), de-overlapped `217` onto Nov. 16, 1912 Hendon `joy-stunt` and `218` onto Louis Breguet's 1910/1911 wheel-lever, and rebuilt 16/16 R2 WebPs. |
+| `CERT-4100-305, 308–318` | RT3 | Ten 1-indexed BookReader leaf offsets, post-1930 U. Alabama reprint wrapper leaves on *Dialect Notes* (`315`), and `"manicule"` misdescription of oyster-shell woodcuts on 1876 Reno ad (`317`) | Fixed 22 primary/paired leaf URLs, verified 1930 Scholartis Press 2nd ed. of Brophy & Partridge (`314`), stripped post-1930 wrapper leaves from `315`, calibrated OED's March 2021 Sense 1 (1908 U.S. baseball `joy stick`), and rebuilt 18/18 R2 WebPs. |
+| `CERT-4100-403, 405, 406, 408, 409, 412, 413, 414, 417, 418` | RT4 | Nine HTTP 404/403 URLs and two wrong-volume/off-by-one document IDs (*OP 1666* Vol. 2 fuzes instead of Vol. 1 rockets on `412`; NASA `19750024876` instead of `19750024875` on `414`) | Rescued all 11 URLs to live HTTP 200 primary scans ([*OP 1666* Vol. 1, pp. 217, 223](https://archive.org/details/OP1666GermanExplosiveOrdnanceVolume1/page/n226/mode/1up); [NASA *CR-143953*, May 1975, p. 78](https://archive.org/details/NASA_NTRS_Archive_19750024875/page/n81/mode/1up); live Google Patents PDFs for Mirick, Baer, and Atari), disclosed 5th Imp. + 1st U.S. ed. *Flying Ace* on Bott (`404`), and rebuilt 10/10 pre-1931 R2 WebPs. |
