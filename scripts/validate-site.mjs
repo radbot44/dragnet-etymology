@@ -80,8 +80,15 @@ export function validateSite(rootDir = ROOT) {
     }
   }
 
+  for (const [hostedPath, entry] of Object.entries(r2Manifest)) {
+    if (typeof entry?.sha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(entry.sha256)) {
+      errors.push(`r2-scan-manifest.json [${hostedPath}]: Expected a SHA-256 digest`);
+    }
+  }
+
   // 2. Validate ledgers
   const ledgerMap = new Map();
+  const citationSlugs = new Set();
   const ledgerFiles = fs.existsSync(ledgersDir)
     ? fs.readdirSync(ledgersDir).filter((f) => f.endsWith('.json')).sort()
     : [];
@@ -122,6 +129,13 @@ export function validateSite(rootDir = ROOT) {
       }
       seenIds.add(cid);
 
+      if (c.slug !== cid.toLowerCase()) {
+        errors.push(`${lf} [${cid}]: Citation slug must be '${cid.toLowerCase()}'`);
+      } else if (citationSlugs.has(c.slug)) {
+        errors.push(`${lf} [${cid}]: Duplicate citation route '${c.slug}'`);
+      }
+      citationSlugs.add(c.slug);
+
       if (!VALID_RECORD_TYPES.has(c.record_type)) {
         errors.push(`${lf} [${cid}]: Invalid record_type '${c.record_type}'`);
       }
@@ -141,7 +155,11 @@ export function validateSite(rootDir = ROOT) {
         errors.push(`${lf} [${cid}]: ${c.record_type} requires an https:// source_url`);
       }
 
-      const hosted = c.scan && c.scan.hosted_path;
+      if (!c.scan || typeof c.scan !== 'object' || Array.isArray(c.scan)) {
+        errors.push(`${lf} [${cid}]: Scan metadata must be an object`);
+        continue;
+      }
+      const hosted = c.scan.hosted_path;
       const pubYr = c.publication_year;
       if (hosted) {
         const diskPath = path.join(publicDir, String(hosted).replace(/^\/+/, ''));
@@ -186,7 +204,7 @@ export function validateSite(rootDir = ROOT) {
     try {
       const oqData = JSON.parse(fs.readFileSync(openQuestionsPath, 'utf-8'));
       if (Array.isArray(oqData.targets)) {
-        openTargetsById = new Map(oqData.targets.map((t) => [String(t.id || ''), t]));
+        openTargetsById = new Map(oqData.targets.map((t) => [String(t.target_id || t.id || ''), t]));
       }
     } catch (err) {
       errors.push(`open-questions.json: Invalid JSON (${err.message})`);
@@ -214,9 +232,12 @@ export function validateSite(rootDir = ROOT) {
     }
 
     const targetId = extractFrontmatterField(fmText, 'targetId');
-    if (openTargetsById && targetId && openTargetsById.has(targetId)) {
+    const publicationStatus = extractFrontmatterField(fmText, 'publicationStatus');
+    if (openTargetsById && publicationStatus !== 'under_review') {
       const tgt = openTargetsById.get(targetId);
-      if (tgt.status !== 'published_case' || tgt.case_slug !== caseSlug) {
+      if (!tgt) {
+        errors.push(`${cf}: Missing open-questions.json target '${targetId || '(no targetId)'}'`);
+      } else if (tgt.status !== 'published_case' || tgt.case_slug !== caseSlug) {
         errors.push(
           `${cf}: open-questions.json target '${targetId}' must have status='published_case' and case_slug='${caseSlug}' (got status='${tgt.status}', case_slug='${tgt.case_slug}')`
         );

@@ -191,9 +191,11 @@ def validate_case_file(
         return errors
 
     target_id = str(fm.get("targetId") or "")
-    if open_targets_by_id is not None and target_id in open_targets_by_id:
-        tgt = open_targets_by_id[target_id]
-        if tgt.get("status") != "published_case" or tgt.get("case_slug") != md_path.stem:
+    if open_targets_by_id is not None and fm.get("publicationStatus") != "under_review":
+        tgt = open_targets_by_id.get(target_id)
+        if tgt is None:
+            errors.append(f"{md_path.name}: Missing open-questions.json target '{target_id or '(no targetId)'}'")
+        elif tgt.get("status") != "published_case" or tgt.get("case_slug") != md_path.stem:
             errors.append(
                 f"{md_path.name}: open-questions.json target '{target_id}' must have status='published_case' and case_slug={md_path.stem!r} "
                 f"(got status={tgt.get('status')!r}, case_slug={tgt.get('case_slug')!r})"
@@ -241,7 +243,7 @@ def main() -> int:
         try:
             oq_data = json.loads(open_q_path.read_text(encoding="utf-8"))
             if isinstance(oq_data.get("targets"), list):
-                open_targets_by_id = {str(t.get("id") or ""): t for t in oq_data["targets"] if isinstance(t, dict)}
+                open_targets_by_id = {str(t.get("target_id") or t.get("id") or ""): t for t in oq_data["targets"] if isinstance(t, dict)}
         except Exception as exc:
             all_errors.append(f"open-questions.json: Invalid JSON: {exc}")
 

@@ -25,6 +25,13 @@ function dragnetBuildGate() {
 export default defineConfig({
   site: siteUrl,
   output: 'static',
+  // Keep the old shared URLs pointing to the citation they rendered before the slug repair.
+  redirects: {
+    '/citations/bogus/': '/citations/cert-3300-412/',
+    '/citations/gadget/': '/citations/cert-3400-418/',
+    '/citations/joystick/': '/citations/cert-4100-211/',
+    '/citations/the-whole-nine-yards/': '/citations/cert-3600-205/',
+  },
   integrations: [dragnetBuildGate()],
   markdown: {
     shikiConfig: {
