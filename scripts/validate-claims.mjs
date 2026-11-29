@@ -11,6 +11,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readScanManifest, scanFingerprint } from '../src/lib/scan-fingerprints.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = path.resolve(__dirname, '..');
@@ -537,7 +538,7 @@ export function computeChronologicalAdvance(
   };
 }
 
-export function computeCitationMaterialFingerprint(citation, publicDir, scanHashCache = new Map()) {
+export function computeCitationMaterialFingerprint(citation, publicDir, scanHashCache = new Map(), scanManifest) {
   const hostedPath = citation?.scan?.hosted_path
     ? normalizeText(String(citation.scan.hosted_path))
     : null;
@@ -545,18 +546,7 @@ export function computeCitationMaterialFingerprint(citation, publicDir, scanHash
     ? normalizeText(String(citation.scan.rights_status))
     : null;
 
-  let fileSha256 = null;
-  if (hostedPath) {
-    const diskPath = path.resolve(publicDir, hostedPath.replace(/^\/+/, ''));
-    if (scanHashCache.has(diskPath)) {
-      fileSha256 = scanHashCache.get(diskPath);
-    } else if (!fs.existsSync(diskPath)) {
-      fileSha256 = `missing:${hostedPath}`;
-    } else {
-      fileSha256 = sha256Hex(fs.readFileSync(diskPath));
-      scanHashCache.set(diskPath, fileSha256);
-    }
-  }
+  const fileSha256 = hostedPath ? scanFingerprint(hostedPath, publicDir, scanHashCache, scanManifest) : null;
 
   const payload = {
     schema: 'dragnet-citation-material-v1',
@@ -708,7 +698,8 @@ export function computeClaimEvidenceFingerprints(claim, ctx, visiting = new Set(
         const fp = computeCitationMaterialFingerprint(
           ctx.citationById.get(ref),
           ctx.publicDir,
-          ctx.scanHashCache
+          ctx.scanHashCache,
+          ctx.scanManifest
         );
         ctx.citationFpCache.set(ref, fp);
         out[ref] = fp;
@@ -949,6 +940,7 @@ export function stampClaimLedgerFingerprints(targetPaths, options = {}) {
     citationById,
     claimById,
     publicDir,
+    scanManifest: readScanManifest(publicDir),
     scanHashCache: new Map(),
     citationFpCache: new Map(),
     intrinsicFpCache: new Map(),
@@ -1150,6 +1142,7 @@ export function validateClaims(options = {}) {
     citationById,
     claimById,
     publicDir,
+    scanManifest: readScanManifest(publicDir),
     scanHashCache: new Map(),
     citationFpCache: new Map(),
     intrinsicFpCache: new Map(),

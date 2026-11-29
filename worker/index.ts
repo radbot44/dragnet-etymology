@@ -1624,12 +1624,13 @@ async function opOpenCasePullRequest(
   const baseTreeSha: string = baseCommit.tree.sha;
 
   // Fetch current open-questions.json & r2-scan-manifest.json from base branch to merge cleanly
-  async function readRepoJson(filePath: string, fallback: unknown) {
+  async function readRepoJson(filePath: string, fallback?: unknown) {
     try {
-      const f = await githubApi(env, `/contents/${filePath}?ref=${baseBranch}`);
+      const f = await githubApi(env, `/contents/${filePath}?ref=${baseCommitSha}`);
       const bytes = decodeBase64Bytes(String(f.content || ''));
       return JSON.parse(new TextDecoder().decode(bytes));
-    } catch {
+    } catch (error) {
+      if (fallback === undefined) throw error;
       return fallback;
     }
   }
@@ -1650,17 +1651,25 @@ async function opOpenCasePullRequest(
     }
   }
 
-  const r2Manifest: Record<string, { bytes: number; sha256: string | null }> = await readRepoJson(
-    'public/data/r2-scan-manifest.json',
-    {}
+  const r2Manifest: Record<string, { bytes: number; sha256: string }> = await readRepoJson(
+    'public/data/r2-scan-manifest.json'
   );
   for (const row of citeRows.results) {
-    if (row.scan_hosted_path && row.scan_bytes) {
-      r2Manifest[row.scan_hosted_path] = {
-        bytes: row.scan_bytes,
-        sha256: row.scan_sha256 ?? null,
-      };
+    const hostedPath = row.scan_hosted_path;
+    if (!hostedPath) continue;
+
+    let bytes = row.scan_bytes;
+    let digest = row.scan_sha256;
+    if (bytes === null || !Number.isInteger(bytes) || bytes <= 0 || bytes > MAX_IMAGE_BYTES ||
+        !digest || !/^[a-f0-9]{64}$/i.test(digest)) {
+      const scan = await env.SCANS.get(hostedPath.replace(/^\/+/, ''));
+      if (!scan || scan.size <= 0 || scan.size > MAX_IMAGE_BYTES) {
+        throw new Error(`${row.id}: Cannot verify SHA-256 for '${hostedPath}'. A readable R2 scan within the 5 MB limit is required.`);
+      }
+      bytes = scan.size;
+      digest = await sha256Hex(new Uint8Array(await scan.arrayBuffer()));
     }
+    r2Manifest[hostedPath] = { bytes, sha256: digest.toLowerCase() };
   }
 
   const filesToCommit: Array<{ path: string; content: string }> = [

@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { CaseLedger, CitationRecord } from './ledgers';
+import { readScanManifest, scanFingerprint } from './scan-fingerprints.mjs';
 
 export type ClaimType =
   | 'attestation'
@@ -458,18 +459,15 @@ export function sha256Hex(input: string | Uint8Array): string {
 }
 
 const _scanHashCache = new Map<string, string>();
+const _scanManifestCache = new Map<string, ReturnType<typeof readScanManifest>>();
 
 export function computeScanFileSha256(hostedPath: string, publicDir: string): string {
-  const rel = normalizeText(hostedPath).replace(/^\/+/, '');
-  const fullPath = path.resolve(publicDir, rel);
-  const cached = _scanHashCache.get(fullPath);
-  if (cached) return cached;
-  if (!fs.existsSync(fullPath)) {
-    return `missing:${normalizeText(hostedPath)}`;
+  let manifest = _scanManifestCache.get(publicDir);
+  if (!manifest) {
+    manifest = readScanManifest(publicDir);
+    _scanManifestCache.set(publicDir, manifest);
   }
-  const digest = sha256Hex(fs.readFileSync(fullPath));
-  _scanHashCache.set(fullPath, digest);
-  return digest;
+  return scanFingerprint(normalizeText(hostedPath), publicDir, _scanHashCache, manifest);
 }
 
 export function computeCitationMaterialFingerprint(
@@ -1022,6 +1020,7 @@ let _defaultGraphCache: LoadedClaimGraph | null = null;
 export function clearClaimsCache(): void {
   _defaultGraphCache = null;
   _scanHashCache.clear();
+  _scanManifestCache.clear();
 }
 
 export function detectInferentialCycles(claims: readonly Pick<ClaimRecord, 'id' | 'evidence'>[]): string[][] {

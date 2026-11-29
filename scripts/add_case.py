@@ -1229,7 +1229,12 @@ def ingest_claims_ledger(
     return out_claims_path
 
 
-def resync_existing_claim_ledgers_after_citation_change(root: Path, skip_slug: str = "") -> None:
+def resync_existing_claim_ledgers_after_citation_change(
+    root: Path,
+    skip_slug: str = "",
+    *,
+    revision_summary: str = "Re-stamped claim fingerprint following upstream citation ledger update.",
+) -> None:
     """When a citation ledger is updated, re-evaluate existing claim ledgers so any claim whose
     upstream CERT-* material fingerprint changed gets its revision bumped, stale review_status
     downgraded to 'unreviewed' (preserving reviews[]), and content_fingerprint re-stamped."""
@@ -1266,7 +1271,7 @@ def resync_existing_claim_ledgers_after_citation_change(root: Path, skip_slug: s
                         "revision": old_rev + 1,
                         "date": today,
                         "author": "DRAgNEt Ingestion Pipeline",
-                        "summary": "Re-stamped claim fingerprint following upstream citation ledger update.",
+                        "summary": revision_summary,
                         "content_fingerprint": new_fp,
                     }
                 )
@@ -1331,6 +1336,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--ledger-only", action="store_true", help="Write only public/ledgers/<slug>.json (skip Case Markdown)")
     ap.add_argument("--claims-only", action="store_true", help="Write only public/claims/<slug>.json (requires --claims and existing citation ledger)")
     ap.add_argument("--sync-open-questions", action="store_true", help="Reconcile public/data/open-questions.json against all published public cases")
+    ap.add_argument("--sync-claim-fingerprints", action="store_true", help="Revise claims after scan or citation fingerprint changes, preserving historical reviews")
     ap.add_argument("--overwrite", action="store_true", help="Overwrite existing src/content/cases/<slug>.md if present")
     ap.add_argument("--no-bump", action="store_true", help="Do not auto-bump package.json minor version")
     ap.add_argument("--site-root", default="", help="Root of DRAgNEt repository (defaults to repo root)")
@@ -1360,7 +1366,14 @@ def main(argv: list[str] | None = None) -> int:
 
     claims_only = bool(args.claims_only or (args.claims and not args.ledger and not args.monograph))
 
-    if claims_only:
+    if args.sync_claim_fingerprints:
+        if args.ledger or args.claims or args.monograph or args.sync_open_questions:
+            ap.error("--sync-claim-fingerprints is a standalone operation")
+        resync_existing_claim_ledgers_after_citation_change(
+            root,
+            revision_summary="Refreshed claim fingerprint after binding scan evidence to its verified digest.",
+        )
+    elif claims_only:
         if not args.claims:
             raise SystemExit("ERROR: --claims-only requires --claims /path/to/claims.json")
         claims_src = Path(args.claims).resolve()

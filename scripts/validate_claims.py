@@ -543,10 +543,16 @@ def compute_chronological_advance(
     }
 
 
+def read_scan_manifest(public_dir: Path) -> dict[str, dict[str, Any]]:
+    path = public_dir / "data" / "r2-scan-manifest.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 def compute_citation_material_fingerprint(
     citation: dict[str, Any],
     public_dir: Path,
     scan_hash_cache: dict[Path, str] | None = None,
+    scan_manifest: dict[str, dict[str, Any]] | None = None,
 ) -> str:
     if scan_hash_cache is None:
         scan_hash_cache = {}
@@ -558,8 +564,14 @@ def compute_citation_material_fingerprint(
 
     file_sha256: str | None = None
     if hosted_path:
-        disk_path = (public_dir / hosted_path.lstrip("/")).resolve()
-        if disk_path in scan_hash_cache:
+        rel_path = hosted_path.lstrip("/")
+        manifest = read_scan_manifest(public_dir) if scan_manifest is None else scan_manifest
+        entry = manifest.get(f"/{rel_path}") or {}
+        digest = entry.get("sha256")
+        disk_path = (public_dir / rel_path).resolve()
+        if isinstance(digest, str) and SHA256_RE.fullmatch(digest.lower()):
+            file_sha256 = digest.lower()
+        elif disk_path in scan_hash_cache:
             file_sha256 = scan_hash_cache[disk_path]
         elif not disk_path.exists():
             file_sha256 = f"missing:{hosted_path}"
@@ -697,6 +709,7 @@ class FingerprintContext:
         self.claim_by_id = claim_by_id
         self.public_dir = public_dir
         self.scan_hash_cache: dict[Path, str] = {}
+        self.scan_manifest = read_scan_manifest(public_dir)
         self.citation_fp_cache: dict[str, str] = {}
         self.intrinsic_fp_cache: dict[str, str] = {}
         self.content_fp_cache: dict[str, str] = {}
@@ -728,7 +741,7 @@ def compute_claim_evidence_fingerprints(
                 out[ref] = ctx.citation_fp_cache[ref]
             elif ref in ctx.citation_by_id:
                 fp = compute_citation_material_fingerprint(
-                    ctx.citation_by_id[ref], ctx.public_dir, ctx.scan_hash_cache
+                    ctx.citation_by_id[ref], ctx.public_dir, ctx.scan_hash_cache, ctx.scan_manifest
                 )
                 ctx.citation_fp_cache[ref] = fp
                 out[ref] = fp

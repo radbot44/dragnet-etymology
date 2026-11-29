@@ -18,6 +18,7 @@ interface Props {
   pdfUrl?: string;
   ogImage?: string;
   noindex?: boolean;
+  canonicalPath?: string;
 }
 
 const props = Astro.props;
@@ -28,7 +29,7 @@ const active = (path: string) =>
     : currentPath === path ||
       currentPath.startsWith(path + '/') ||
       (path === '/protocols' && currentPath === '/about');
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const canonicalUrl = new URL(props.canonicalPath ?? Astro.url.pathname, Astro.site).toString();
 ---
 
 <!doctype html>

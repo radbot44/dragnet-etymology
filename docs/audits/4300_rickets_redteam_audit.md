@@ -9,7 +9,7 @@
 
 - **Total Certificates Promoted**: `70 / 70` promoted from `discovered` to `agent_verified` (`0` unverified records remaining).
 - **Final Record-Type Distribution**: `21` `attestation`, `30` `contextual_evidence`, `5` `hypothesis`, `14` `rejected_lead`.
-- **1930 Public-Domain Image-Rights Gate**: **`70 / 70` pre-1931 composite WebP proof plates rebuilt and visually verified** in Cloudflare R2 (`/scans/rickets/CERT-4300-*.webp`, `272,992` to `900,486` bytes, all `< 5 MB`, `0` post-1930 scans).
+- **1930 Public-Domain Image-Rights Gate**: **`70 / 70` pre-1931 composite WebP proof plates rebuilt and visually verified** in Cloudflare R2 (`/scans/rickets/CERT-4300-*.webp`, `178,706` to `860,668` bytes, all `< 5 MB`, `0` post-1930 scans).
 - **Repository QA Validation**: `0` errors across `validate_claims.py --stamp-fingerprints`, `validate_claims.py --require-all-cases`, `validate-claims.mjs`, `validate-site.mjs`, and `validate_submission.py`.
 
 ## 2. Headline Blind Red-Team Catches, Calendar Fixes & Cross-Shard De-Overlaps

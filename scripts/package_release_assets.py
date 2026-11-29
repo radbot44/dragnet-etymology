@@ -16,6 +16,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import re
 import sys
 import zipfile
 from pathlib import Path
@@ -348,14 +349,28 @@ def main(argv: list[str] | None = None) -> int:
     include_files.append((provenance_path, "provenance/review-provenance.json"))
     if open_q.exists():
         include_files.append((open_q, "data/open-questions.json"))
-    for meta_name in ("CITATION.cff", "LICENSE", "CHANGELOG_CORRECTIONS.md"):
+    for meta_name in ("LICENSE", "CHANGELOG_CORRECTIONS.md"):
         mp = root / meta_name
         if mp.exists():
             include_files.append((mp, meta_name))
 
+    citation_path = root / "CITATION.cff"
+    citation_bytes = None
+    if citation_path.is_file():
+        citation = citation_path.read_text(encoding="utf-8")
+        fields = {"version": tag.removeprefix("v"), "date-released": today}
+        for field, value in fields.items():
+            line = f"{field}: {json.dumps(value)}"
+            citation, count = re.subn(rf"^{field}:.*$", lambda _: line, citation, count=1, flags=re.MULTILINE)
+            if not count:
+                citation = citation.rstrip("\n") + f"\n{line}\n"
+        citation_bytes = citation.encode("utf-8")
+
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for src_path, arc_name in include_files:
             zf.write(src_path, arcname=f"dragnet-ledgers-{tag}/{arc_name}")
+        if citation_bytes is not None:
+            zf.writestr(f"dragnet-ledgers-{tag}/CITATION.cff", citation_bytes)
 
     checksum_lines: list[str] = [
         f"{sha256_file(zip_path)}  {zip_name}",
@@ -372,6 +387,9 @@ def main(argv: list[str] | None = None) -> int:
     checksum_lines.append(f"{sha256_file(provenance_path)}  provenance/review-provenance.json")
     if open_q.exists():
         checksum_lines.append(f"{sha256_file(open_q)}  data/open-questions.json")
+
+    if citation_bytes is not None:
+        checksum_lines.append(f"{hashlib.sha256(citation_bytes).hexdigest()}  CITATION.cff")
 
     sums_path = out_dir / "SHA256SUMS.txt"
     sums_path.write_text("\n".join(checksum_lines) + "\n", encoding="utf-8")
