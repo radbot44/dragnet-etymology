@@ -174,7 +174,7 @@ const verifyIssueUrl = `${SITE_GITHUB_URL}/issues/new?title=${encodeURIComponent
       </figure>
     ) : (
       <div class="pub-notice">
-        <strong>External Archive Image ({c.scan.rights_status.replace(/_/g, ' ')}):</strong> {c.scan.rights_note}{' '}
+        <strong>External Archive Image{c.scan.rights_status && ` (${c.scan.rights_status.replace(/_/g, ' ')})`}:</strong> {c.scan.rights_note}{' '}
         <a href={c.source_url} target="_blank" rel="noopener noreferrer"><strong>Inspect scan directly at {c.source_archive} ↗</strong></a>
       </div>
     )}

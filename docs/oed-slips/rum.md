@@ -1,0 +1,48 @@
+# OED Portal Submission Slips — Case 4200: `rum` (`TGT-163`, Slips 10.81–10.85)
+
+## 10Q. rum / rum puncheon / grog / rummer / rumbowling (TGT-163, Block 4200 — Slips 10.81–10.85)
+
+### 10.81 rum, n.2 (6 April 1654 — Exact Hartford Court Session Date Correction & 1667 Surinam Calibration)
+
+- **Visual Verification**: [Internet Archive Scan (Public Records of the Colony of Connecticut, Vol. I, 1850, pp. 252, 255, leaves n275 & n278)](https://archive.org/details/publicrecordsofc001conn/page/n278/mode/1up) · [George Warren Surinam Scan (1667, leaf n27)](https://archive.org/details/animpartialdesc00warrgoog/page/n27/mode/1up) ([`CERT-4200-106`](https://archive.org/details/publicrecordsofc001conn/page/n278/mode/1up), [`CERT-4200-115`](https://archive.org/details/animpartialdesc00warrgoog/page/n27/mode/1up))
+- **Box 1 (Word or phrase)**: rum, n.2 (Sense 1a)
+- **Box 2 (Year of quotation)**: 1654 (enacted 6 April 1654)
+- **Box 3 (Full text of quotation)**: [48] It is also ordred, that whatsoeuer Berbados Liquors, commonly caled Rum, Kill Deuill, or the like, shall be landed in any place of this Jurisdictyon, drawne, sold or vended, in small or great quantities, ... shall be all forfited & confiscated, one halfe to the Country, the other halfe to the party seazing.
+- **Box 4 (Bibliographical details)**: 'A Session of the Generall Courte in Hartford, the 6 of Aprill, 1654', item [48], in J. Hammond Trumbull, ed., *The Public Records of the Colony of Connecticut, Prior to the Union with New Haven Colony, May, 1665*, Vol. I (Hartford: Brown & Parsons, 1850), pp. 252, 255.
+- **Box 5 (Any other information)**: Refines the exact legislative session date of the foundational 1654 first quotation in [OED rum, n.2](https://www.oed.com/dictionary/rum_n2): full-spread collation of pp. 252–256 confirms item [48] on p. 255 precedes the court adjournment line at the foot of p. 255 ("The Courte is adiorned till next Wednesday come fortnight...") and belongs to the session of **6 April 1654** (p. 252), whereas the Court of Election of 18 May 1654 opens at item [49] on facing recto p. 256. Also confirms George Warren's *An Impartial Description of Surinam* (p. [17]: "Rum is a Spirit extracted from the Juice of Sugar-Canes... call'd Kill-Divel in New-England") carries a 1667 London imprint (correcting '1661' citations in secondary literature).
+
+### 10.82 rum puncheon, n. (1740 — 20-Year Antedating vs. OED3 1760)
+
+- **Visual Verification**: [Internet Archive Scan (Pill Marxwell, Mr. Marxwell's Answer, Dublin, 1740, p. [1], leaf n0)](https://archive.org/details/bim_eighteenth-century_mr-marxwells-answer-t_marxwell-pill_1740/page/n0/mode/1up) ([`CERT-4200-307`](https://archive.org/details/bim_eighteenth-century_mr-marxwells-answer-t_marxwell-pill_1740/page/n0/mode/1up))
+- **Box 1 (Word or phrase)**: rum puncheon, n.
+- **Box 2 (Year of quotation)**: 1740
+- **Box 3 (Full text of quotation)**: That I went to a Gentleman's Houſe with two Pimps in my Company, I don't deny it ---- but I'll appeal to the Gentleman himſelf, if I knew any more of them, than that one of them was ſix Foot high, that the other was round, as a Rum Puncheon, and they wanted to take an Bulk together.
+- **Box 4 (Bibliographical details)**: Pill Marxwell, *Mr. Marxwell's Answer to Capt.------'s Minuet* (Dublin: Printed in the Year 1740), single-sheet broadside, p. [1], col. 2.
+- **Box 5 (Any other information)**: Antedates [OED rum puncheon, n.](https://www.oed.com/dictionary/rum-puncheon_n) (1760, Charles Macklin, *Love à la Mode*) by 20 years.
+
+### 10.83 grog, n. ([1752] — 18-Year Open-Scan Book Antedating vs. Unrevised OED 1770, Plus 1760 Vernon Song)
+
+- **Visual Verification**: [Internet Archive Scan (Capt. James Lowrey, Only Genuine and Authentic Narrative, [1752], p. 10, leaf n11 & p. 46 affidavit, leaf n47)](https://archive.org/details/bim_eighteenth-century_the-only-genuine-and-aut_lowrey-james_1752/page/n11/mode/1up) · [The Muse's Delight Scan (1760, p. 239, leaf n256)](https://archive.org/details/bim_eighteenth-century_the-muses-delight-or-_1760/page/n256/mode/1up) ([`CERT-4200-309`](https://archive.org/details/bim_eighteenth-century_the-only-genuine-and-aut_lowrey-james_1752/page/n11/mode/1up), [`CERT-4200-308`](https://archive.org/details/navyinwarof01rich/page/n95/mode/1up))
+- **Box 1 (Word or phrase)**: grog, n. (Sense 1a)
+- **Box 2 (Year of quotation)**: 1752 (sworn affidavit dated 25 February 1752; collated with 1760 Vernon sea-song)
+- **Box 3 (Full text of quotation)**: ...and that I had often check'd the Doctor before he and I differ'd (which did not happen 'till three Weeks before our Arrival at Liſbon) for condeſcending ſo low as to drink Grog with the Refuſe of the Ship.
+- **Box 4 (Bibliographical details)**: Capt. James Lowrey, *The Only Genuine and Authentic Narrative of the Proceedings of the Late Capt. James Lowrey, Both Before and Since He Became Commander of the Ship Molly* (London: Printed for Thomas Parker, [1752]; Newgate affidavit signed 25 February 1752 on p. 46), p. 10. [Collated with 'A Song Made on Jamaica, by a Sailor when There', in *The Muse's Delight: Or, Apollo's Cabinet*, London: J. Pridden, 1760, p. 239: "Brave Vernon! we remember thee, / Who hinted the health-giving Grog".]
+- **Box 5 (Any other information)**: Antedates the unrevised entry in [OED grog, n.](https://www.oed.com/dictionary/grog_n) (1770, T. Norworth) by 18 years in an open-scan book (complementing the 31 Jan. / 3 Feb. 1749 NS [*1748/9 OS*] *Whitehall Evening Post* / *Derby Mercury* reprint of the *Jamaica Gazette* battle dispatch noted by Ben Zimmer and *Green's Dictionary of Slang*, and supplying a 1760 Vernon-to-*grog* attribution 21 years earlier than Dr. Thomas Trotter's August 1781 verse).
+
+### 10.84 rummer, n. (Unrecorded Agentive Sense 'Rum-Drinker': 20 August 1842 & 26 October 1844 — 99–101 Years Earlier than Green's 1943)
+
+- **Visual Verification**: [Georgia Historic Newspapers Scan (The Washingtonian, Augusta, GA, 20 Aug. 1842, p. 4)](https://gahistoricnewspapers.galileo.usg.edu/lccn/sn90052015/1842-08-20/ed-1/seq-4/) · [Internet Archive Scan (Portland Tribune, 26 Oct. 1844, p. 231, leaf n0)](https://archive.org/details/AnotherVictim.-PortlandTribune1844/page/n0/mode/1up) · [Rural Repository Scan (12 Apr. 1845, p. 135, leaf n6)](https://archive.org/details/sim_rural-repository-devoted-to-polite-literature_1845-04-12_21_17/page/n6/mode/1up) ([`CERT-4200-316`](https://archive.org/details/AnotherVictim.-PortlandTribune1844/page/n0/mode/1up))
+- **Box 1 (Word or phrase)**: rummer, n. (agent noun from rum, n.2: 'a drinker of or dealer in rum')
+- **Box 2 (Year of quotation)**: 1844 (preceded 20 August 1842 in Augusta's *The Washingtonian*)
+- **Box 3 (Full text of quotation)**: At a Temperance meeting in Philadelphia, a few evenings ago, while a reformed rummer was relating his experience, he was frequently interrupted by a toper, who kept crying out—'All humbug.'
+- **Box 4 (Bibliographical details)**: 'Another Victim', *Portland Tribune* (Portland, Maine), Vol. IV, Saturday, 26 October 1844, p. 231, col. 2 (reprinted in *The Rural Repository*, Hudson, NY, Vol. XXI, No. 17, 12 April 1845, p. 135, col. 2; preceded by three occurrences in *The Washingtonian*, Augusta, Georgia, Vol. I, No. 11, 20 August 1842, p. 4, plus 3 Sept. and 3 Dec. 1842).
+- **Box 5 (Any other information)**: Unrecorded sense/homograph in [OED rummer, n.](https://www.oed.com/dictionary/rummer_n) (which covers only the 1625/1654 Rhine-wine goblet from Dutch *roemer*); antedates [Green's Dictionary of Slang (rummer, n.)](https://greensdictofslang.com/entry/v4yrc4q) (1943) by 99–101 years.
+
+### 10.85 rumbowling, n. (1864 — 10-Year Print Antedating vs. OED1 1874, Plus Hone 1832 rumfustian Date Correction)
+
+- **Visual Verification**: [Internet Archive Scan (J. C. Hotten, The Slang Dictionary, 1864 Tenth-Thousand LoC Imprint, title leaf n12 & p. 216, leaf n249)](https://archive.org/details/slangdictionary00hott/page/n249/mode/1up) · [William Hone Year Book Scan (1832, col. 115 / p. 58, leaf n44)](https://archive.org/details/cu31924029752791/page/n44/mode/1up) ([`CERT-4200-317`](https://archive.org/details/slangdictionary00hott/page/n249/mode/1up), [`CERT-4200-313`](https://archive.org/details/b30371648/page/n29/mode/1up))
+- **Box 1 (Word or phrase)**: rumbowling, n. (cf. rombowline, n. & rumbo, n.3)
+- **Box 2 (Year of quotation)**: 1864
+- **Box 3 (Full text of quotation)**: RUMBOWLING, anything inferior or adulterated.—*Sea*.
+- **Box 4 (Bibliographical details)**: [John Camden Hotten], *The Slang Dictionary; or, The Vulgar Words, Street Phrases, and "Fast" Expressions of High and Low Society*, Tenth Thousand (London: John Camden Hotten, Piccadilly, 1864; Preface dated 1 June 1864), p. 216.
+- **Box 5 (Any other information)**: Antedates OED1's 1874 baseline for maritime *rumbowling* ('weak or inferior grog/stores'; cf. [OED rombowline, n.](https://www.oed.com/dictionary/rombowline_n) and [OED rumbo, n.3](https://www.oed.com/dictionary/rumbo_n3)) by 10 years. Companion bibliographic note on [OED rumfustian, n.](https://www.oed.com/dictionary/rumfustian_n): OED1's `'1819 HONE Year Bk. 62'` misdated the `'January 19'` calendar heading in William Hone's **1832** *Year Book* (Preface signed Jan. 1832), leaving April 1824 *Blackwood's* (preceded on stage 23 Feb. 1824 by Drury Lane's *Rumfustian Innamorato*, [`CERT-4200-312`](https://archive.org/details/sim_theatrical-observer-and-daily-bills-of-the-play_1824-02-23_701/page/n3/mode/1up)) and Richard Cook's 1827 *Oxford Night Caps* (p. 24, [`CERT-4200-313`](https://archive.org/details/b30371648/page/n29/mode/1up)) as the earliest print witnesses.
