@@ -15,6 +15,13 @@
  */
 
 import { ASSIGNMENT_TOOLS, dispatchAssignmentTool } from './agent-assignments';
+import {
+  RETRIEVAL_TOOLS,
+  buildRetrievalOpenApiPaths,
+  dispatchRetrievalTool,
+  isRetrievalTool,
+  proxyRetrievalArtifact,
+} from './archival-retrieval';
 
 export interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
@@ -71,6 +78,10 @@ export interface Env {
   GITHUB_REPO?: string;
   GITHUB_BASE_BRANCH?: string;
   SITE_ORIGIN?: string;
+  RETRIEVAL_SERVICE_URL?: string;
+  RETRIEVAL_API_KEY?: string;
+  CF_ACCESS_CLIENT_ID?: string;
+  CF_ACCESS_CLIENT_SECRET?: string;
 }
 
 type RecordType = 'attestation' | 'contextual_evidence' | 'hypothesis' | 'rejected_lead';
@@ -1853,6 +1864,7 @@ const WRITE_SECURITY_META = { securitySchemes: [{ type: 'oauth2', scopes: ['drag
 
 const MCP_TOOLS = [
   ...ASSIGNMENT_TOOLS,
+  ...RETRIEVAL_TOOLS,
   {
     name: 'get_profile',
     description:
@@ -2168,6 +2180,17 @@ async function handleSingleJsonRpc(msg: Record<string, any>, env: Env): Promise<
       const toolName = String(params.name || '');
       const toolArgs = (params.arguments || {}) as Record<string, any>;
       try {
+        if (isRetrievalTool(toolName)) {
+          const ret = await dispatchRetrievalTool(toolName, toolArgs, env);
+          return {
+            jsonrpc: '2.0',
+            id,
+            result: {
+              content: ret.mcpContent,
+              isError: Boolean(ret.isError),
+            },
+          };
+        }
         const out = await dispatchToolCall(toolName, toolArgs, env);
         return {
           jsonrpc: '2.0',
@@ -2640,6 +2663,7 @@ function buildOpenApiSpec(origin: string) {
           responses: { '200': { description: 'Matching citations' } },
         },
       },
+      ...buildRetrievalOpenApiPaths(),
     },
   };
 }
@@ -2684,6 +2708,37 @@ async function handleRestApi(request: Request, url: URL, env: Env): Promise<Resp
         })
       );
     }
+    // Optional Vigrid Archival Retrieval REST endpoints (authenticated via checkBearerAuth above)
+    if (request.method === 'GET' && sub === 'retrieval/status') {
+      const ret = await dispatchRetrievalTool('get_retrieval_status', {}, env);
+      return jsonResponse(ret.data, 200);
+    }
+    if (request.method === 'GET' && sub.startsWith('retrieval/artifacts/')) {
+      const artifactId = decodeURIComponent(sub.slice('retrieval/artifacts/'.length));
+      return proxyRetrievalArtifact(artifactId, env, corsHeaders());
+    }
+    if (request.method === 'POST' && sub.startsWith('retrieval/')) {
+      const body = (await request.json().catch(() => ({}))) as Record<string, any>;
+      const restMap: Record<string, string> = {
+        'retrieval/search': 'search_archive',
+        'retrieval/pages/fetch': 'fetch_archive_page',
+        'retrieval/pages/ocr': 'get_page_ocr',
+        'retrieval/ocr/search-variants': 'search_ocr_variants',
+        'retrieval/scans/extract-region': 'extract_scan_region',
+        'retrieval/source-access-requests': 'request_source_access',
+      };
+      const toolName = restMap[sub];
+      if (toolName) {
+        const ret = await dispatchRetrievalTool(toolName, body, env);
+        const status = ret.isError
+          ? ret.data.status === 'unconfigured' || ret.data.status === 'offline'
+            ? 503
+            : Number(ret.data.upstream_status || 400)
+          : 200;
+        return jsonResponse(ret.data, status);
+      }
+    }
+
     if (request.method === 'POST') {
       const body = (await request.json().catch(() => ({}))) as Record<string, any>;
       if (sub.startsWith('assignments/')) {
