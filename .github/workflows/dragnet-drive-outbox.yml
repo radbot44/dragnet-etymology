@@ -1,0 +1,48 @@
+name: Poll DRAgNEt Google Drive Outbox & Sync to D1 / R2 / Draft PR
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      max_jobs:
+        description: 'Maximum outbox items to process in this run'
+        required: false
+        default: '4'
+
+concurrency:
+  group: dragnet-drive-outbox-ingester
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ingest-drive-outbox:
+    name: Pull Verified Outbox Bundles from Google Drive into MCP Hub
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DRAGNET_OUTBOX_FOLDER_ID: '1jjJ8jqxP1F6wseJEugu1d0Zzd1ncEark'
+      DRAGNET_PROCESSED_FOLDER_ID: '1VmhJOErzu56fcTmgQkHW82OqDfvs1OXr'
+      DRAGNET_FAILED_FOLDER_ID: '1k33COMGArsUF7o6XOHU0t2t6jAFY1Qo4'
+      DRAGNET_MCP_URL: 'https://dragnet.tch.one/mcp'
+      DRAGNET_MCP_KEY: ${{ secrets.DRAGNET_MCP_KEY }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Google Drive SDK & HTTP client
+        run: pip install --quiet google-api-python-client google-auth requests
+
+      - name: Poll Drive outbox and sync bundles to MCP
+        run: |
+          python3 scripts/poll_drive_outbox.py \
+            --max-jobs "${{ inputs.max_jobs || '4' }}" \
+            --repo-dir "${GITHUB_WORKSPACE}"

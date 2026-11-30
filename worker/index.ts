@@ -2677,7 +2677,7 @@ async function handleRestApi(request: Request, url: URL, env: Env): Promise<Resp
 
   try {
     if (request.method === 'GET' && (sub === 'health' || sub === '')) {
-      return jsonResponse({ ok: true, service: 'dragnet-etymology-hub', version: '3.5.0' });
+      return jsonResponse({ ok: true, service: 'dragnet-etymology-hub', version: '3.6.0' });
     }
     if (request.method === 'GET' && sub === 'openapi.json') {
       return jsonResponse(buildOpenApiSpec(origin));
@@ -2686,11 +2686,56 @@ async function handleRestApi(request: Request, url: URL, env: Env): Promise<Resp
       const limit = Number(url.searchParams.get('limit') || 10);
       return jsonResponse(await opGetPipelineStatus(env, limit));
     }
-
-    // All remaining /api/v1/* endpoints require Bearer authentication
-    const authErr = await checkBearerAuth(request, env, url);
-    if (authErr) return authErr;
-
+    if (request.method === 'GET' && sub === 'queue/next') {
+      const metaRow = await env.DB.prepare(
+        "SELECT value FROM pipeline_meta WHERE key = 'next_open_block'"
+      ).first<{ value: string }>();
+      const nextOpenBlock = Number(metaRow?.value || 3000);
+      const nextTarget = await env.DB.prepare(
+        "SELECT target_id, slug, headword, queue_rank, priority_band, baseline_year FROM targets WHERE status = 'QUEUED' ORDER BY queue_rank ASC LIMIT 1"
+      ).first<{ target_id: string; slug: string; headword: string; queue_rank: number; priority_band: string; baseline_year: number }>();
+      if (!nextTarget) {
+        return jsonResponse({ next_open_block: nextOpenBlock, queued_target: null, brief: null });
+      }
+      const brief = await opGetTargetBrief(env, nextTarget.target_id, { blind_audit: false });
+      return jsonResponse({
+        next_open_block: nextOpenBlock,
+        provisional_run_id: `RUN-${nextOpenBlock}-${nextTarget.slug}`,
+        certificate_id_prefix: `CERT-${nextOpenBlock}-`,
+        queued_target: nextTarget,
+        brief,
+      });
+    }
+    if (request.method === 'GET' && sub === 'runs/awaiting-audit') {
+      const blindParam = (url.searchParams.get('blind') ?? url.searchParams.get('blind_audit') ?? '1').toLowerCase();
+      const blindAudit = !(blindParam === '0' || blindParam === 'false');
+      const awaitingRun = await env.DB.prepare(
+        `SELECT run_id, block_number, target_id, slug, headword, status, proposer_agent, updated_at
+         FROM runs WHERE status = 'AWAITING_AUDIT' ORDER BY updated_at ASC, block_number ASC LIMIT 1`
+      ).first<{ run_id: string; block_number: number; target_id: string; slug: string; headword: string; status: string; proposer_agent: string; updated_at: string }>();
+      if (!awaitingRun) {
+        return jsonResponse({ blind_audit: blindAudit, awaiting_run: null, brief: null });
+      }
+      const brief = await opGetTargetBrief(env, awaitingRun.target_id, { blind_audit: blindAudit });
+      return jsonResponse({ blind_audit: blindAudit, awaiting_run: awaitingRun, brief });
+    }
+    if (request.method === 'GET' && /^runs\/[^/]+\/brief$/.test(sub)) {
+      const runKey = decodeURIComponent(sub.slice('runs/'.length, -'/brief'.length)).trim();
+      const blindParam = (url.searchParams.get('blind') ?? url.searchParams.get('blind_audit') ?? '1').toLowerCase();
+      const blindAudit = !(blindParam === '0' || blindParam === 'false');
+      const runRow = await env.DB.prepare(
+        `SELECT run_id, block_number, target_id, slug, headword, status, proposer_agent, redteam_agent, pr_url, updated_at
+         FROM runs WHERE run_id = ? OR UPPER(target_id) = ? OR LOWER(slug) = ?
+         ORDER BY block_number DESC LIMIT 1`
+      )
+        .bind(runKey, runKey.toUpperCase(), runKey.toLowerCase())
+        .first<{ run_id: string; block_number: number; target_id: string; slug: string; headword: string; status: string }>();
+      if (!runRow) {
+        return jsonResponse({ error: `Run '${runKey}' not found.` }, 404);
+      }
+      const brief = await opGetTargetBrief(env, runRow.target_id, { blind_audit: blindAudit });
+      return jsonResponse({ blind_audit: blindAudit, run: runRow, brief });
+    }
     if (request.method === 'GET' && sub.startsWith('targets/')) {
       const slugOrId = decodeURIComponent(sub.slice('targets/'.length));
       const blindParam = (url.searchParams.get('blind') || url.searchParams.get('blind_audit') || '').toLowerCase();
@@ -2708,6 +2753,10 @@ async function handleRestApi(request: Request, url: URL, env: Env): Promise<Resp
         })
       );
     }
+
+    // All mutating POST endpoints and archival-retrieval proxy endpoints require authentication
+    const authErr = await checkBearerAuth(request, env, url);
+    if (authErr) return authErr;
     // Optional Vigrid Archival Retrieval REST endpoints (authenticated via checkBearerAuth above)
     if (request.method === 'GET' && sub === 'retrieval/status') {
       const ret = await dispatchRetrievalTool('get_retrieval_status', {}, env);

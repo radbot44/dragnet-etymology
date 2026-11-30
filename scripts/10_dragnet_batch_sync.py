@@ -1,0 +1,1016 @@
+#!/usr/bin/env python3
+"""DRAgNEt v2.0 Offline Phonetics, Archive Packager, Read-Only Queue Client & Batch Sync CLI.
+
+Workspace: etymology Google Drive folder (1qBJHNMbrAcXoV27C3edKKZjULcOyaLRz)
+Outbox Folder: dragnet_outbox (1jjJ8jqxP1F6wseJEugu1d0Zzd1ncEark)
+  - processed: 1VmhJOErzu56fcTmgQkHW82OqDfvs1OXr
+  - failed:    1k33COMGArsUF7o6XOHU0t2t6jAFY1Qo4
+
+Subcommands:
+  - phonetics: Local phonetic, OCR-variant, and consonant-skeleton scorer.
+  - fetch-next-target: Read-only GET helper for /api/v1/queue/next (falls back to /api/v1/status).
+  - fetch-audit-brief: Read-only GET helper for /api/v1/runs/awaiting-audit or /api/v1/runs/<id>/brief.
+  - pack-shard: Validates Schema v3.0 citations + pre-1931 WebPs and writes a shard .zip.
+  - pack-outbox-claim: Writes a compact .outbox.json claim/lock ticket for Google Drive.
+  - pack-outbox-pass1 / pack-outbox-pass2: Offline cross-shard & Markdown validator that builds a
+    self-contained .dragnet.zip archive inside ./scratch for Drive outbox ingestion.
+  - ingest-outbox: Automated CI pull ingester for .dragnet.zip and .outbox.json bundles.
+  - sync-pass1 / sync-pass2: Direct JSON-RPC 2.0 batch sync for local CLI workflows.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+import zipfile
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
+
+GOOGLE_AGENT_UA = (
+    "Mozilla/5.0 (compatible; Google-Agent; "
+    "+https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+)
+DEFAULT_API_BASE = "https://dragnet.tch.one/api/v1"
+DEFAULT_MCP_URL = "https://dragnet.tch.one/mcp"
+OUTBOX_FOLDER_ID = "1jjJ8jqxP1F6wseJEugu1d0Zzd1ncEark"
+MAX_WEBP_BYTES = 5 * 1024 * 1024
+
+OCR_SUBS: Tuple[Tuple[str, str], ...] = (
+    ("m", "rn"), ("m", "nn"), ("rn", "m"), ("h", "li"), ("h", "b"),
+    ("d", "cl"), ("cl", "d"), ("w", "vv"), ("e", "c"), ("c", "e"),
+    ("i", "l"), ("l", "i"), ("t", "l"), ("u", "n"), ("n", "u"),
+    ("s", "f"), ("ss", "fs"), ("g", "q"), ("o", "a"),
+)
+
+PHONETIC_SUBS: Tuple[Tuple[str, str], ...] = (
+    ("ph", "f"), ("f", "ph"), ("sh", "sch"), ("sh", "s"), ("ck", "k"),
+    ("c", "k"), ("dg", "g"), ("j", "g"), ("g", "j"), ("oo", "ou"),
+    ("oo", "u"), ("ee", "ea"), ("ey", "y"), ("ey", "ie"), ("y", "ie"),
+    ("y", "ey"), ("ie", "y"), ("in", "ing"), ("ing", "in"), ("wh", "w"),
+    ("z", "s"), ("s", "z"), ("ll", "l"), ("l", "ll"), ("dd", "d"),
+    ("mm", "m"), ("nn", "n"), ("gg", "g"), ("bb", "b"), ("pp", "p"),
+    ("tt", "t"),
+)
+
+ARTICULATORY_CLASS: Dict[str, str] = {
+    "p": "P", "b": "P", "f": "P", "v": "P",
+    "t": "T", "d": "T",
+    "s": "S", "z": "S", "c": "S", "j": "S",
+    "k": "K", "g": "K", "q": "K", "x": "K", "h": "K",
+    "m": "N", "n": "N",
+    "l": "L", "r": "L",
+    "w": "W", "y": "W",
+}
+
+
+def _now_iso() -> str:
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def _apply_subs(word: str, rules: Sequence[Tuple[str, str]]) -> Set[str]:
+    out: Set[str] = set()
+    lower = word.lower()
+    for src, dst in rules:
+        start = 0
+        while True:
+            idx = lower.find(src, start)
+            if idx == -1:
+                break
+            cand = lower[:idx] + dst + lower[idx + len(src):]
+            if len(cand) >= 3:
+                out.add(cand)
+            start = idx + 1
+    return out
+
+
+def generate_ocr_variants(word: str, cap: int = 50) -> List[str]:
+    base = word.lower().strip()
+    return sorted({base} | _apply_subs(base, OCR_SUBS))[:cap]
+
+
+def generate_phonetic_variants(word: str, cap: int = 50) -> List[str]:
+    base = word.lower().strip()
+    variants: Set[str] = {base} | _apply_subs(base, PHONETIC_SUBS)
+    for i in range(1, len(base) - 1):
+        if base[i] in "aeiou":
+            for v in "aeiou":
+                if v != base[i]:
+                    variants.add(base[:i] + v + base[i + 1:])
+    if base.endswith("s") and len(base) > 4:
+        variants.add(base[:-1])
+    else:
+        variants.add(base + "s")
+    if base.endswith("e") and len(base) > 4:
+        variants.add(base[:-1] + "ing")
+        variants.add(base + "d")
+    return sorted(variants)[:cap]
+
+
+def compile_dirty_ocr_regex_pattern(word: str) -> str:
+    char_classes = {
+        "a": "[aou]", "b": "[bh]", "c": "[ce]", "d": "(?:d|cl)", "e": "[eco]",
+        "f": "[fsſ]", "g": "[gq]", "h": "(?:h|li|b)", "i": "[il1!]", "l": "[li1t]",
+        "m": "(?:m|rn|nn)", "n": "[nu]", "o": "[oa0]", "r": "[r]", "s": "[sfſz]",
+        "t": "[tl]", "u": "[un]", "w": "(?:w|vv)", "y": "[yv]", "z": "[zs]",
+    }
+    clean = word.lower().strip()
+    joiner = r"(?:-\s*\n\s*|\s*-?\s*)?"
+    stem = clean
+    terminal = ""
+    if len(clean) >= 4 and (clean.endswith("ey") or clean.endswith("ie")):
+        stem = clean[:-2]
+        terminal = "(?:[eco]?[yv]|[il1!][eco]s?)"
+    elif len(clean) >= 3 and clean.endswith("y") and not re.search(r"[aeiou]y$", clean):
+        stem = clean[:-1]
+        terminal = "(?:[eco]?[yv]|[il1!][eco]s?)"
+
+    pieces: List[str] = []
+    i = 0
+    while i < len(stem):
+        ch = stem[i]
+        if ch == " ":
+            pieces.append(r"\s+")
+        elif ch == "-":
+            pieces.append(r"[-\s]*")
+        elif ch in ("o", "e") and i + 1 < len(stem) and stem[i + 1] == ch:
+            cls = char_classes[ch]
+            pieces.append(f"{cls}(?:{joiner}{cls})?")
+            i += 1
+        else:
+            pieces.append(char_classes.get(ch, re.escape(ch)))
+        i += 1
+    if terminal:
+        pieces.append(terminal)
+    return r"\b" + joiner.join(pieces) + r"(?:e?s)?\b"
+
+
+def compile_orthographic_variant_regex(word: str) -> str:
+    clean = word.lower().strip()
+    all_forms: Set[str] = {
+        clean,
+        *generate_phonetic_variants(clean, 60),
+        *generate_ocr_variants(clean, 30),
+    }
+    y_stem: Optional[str] = None
+    if clean.endswith(("ey", "ie")):
+        y_stem = clean[:-2]
+    elif clean.endswith("y"):
+        y_stem = clean[:-1]
+    if y_stem and len(y_stem) >= 2:
+        stems = {y_stem}
+        if "oo" in y_stem:
+            stems.add(y_stem.replace("oo", "o"))
+        if "ee" in y_stem:
+            stems.add(y_stem.replace("ee", "e"))
+        for st in stems:
+            if len(st) >= 2:
+                for suf in ("y", "ie", "ey", "ies", "eys", "ys"):
+                    all_forms.add(f"{st}{suf}")
+    escaped = [
+        re.sub(r"\s+", r"\\s+", re.escape(v))
+        for v in sorted((f for f in all_forms if f), key=lambda x: (-len(x), x))
+    ]
+    return r"\b(?:" + "|".join(escaped) + r")\b"
+
+
+def consonant_skeleton(form: str) -> str:
+    s = form.lower().strip()
+    for dg, repl in (
+        ("tch", "s"), ("sch", "s"), ("sh", "s"), ("ch", "s"),
+        ("ph", "f"), ("th", "t"), ("gh", "k"), ("ck", "k"),
+        ("ng", "n"), ("qu", "k"), ("wh", "w"),
+    ):
+        s = s.replace(dg, repl)
+    classes: List[str] = []
+    for ch in s:
+        cls = ARTICULATORY_CLASS.get(ch)
+        if cls and (not classes or classes[-1] != cls):
+            classes.append(cls)
+    return "".join(classes)
+
+
+def _levenshtein(a: str, b: str) -> int:
+    if a == b:
+        return 0
+    if not a:
+        return len(b)
+    if not b:
+        return len(a)
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, start=1):
+        curr = [i]
+        for j, cb in enumerate(b, start=1):
+            curr.append(min(curr[-1] + 1, prev[j] + 1, prev[j - 1] + (0 if ca == cb else 1)))
+        prev = curr
+    return prev[-1]
+
+
+def score_phonological_contact(
+    english_headword: str,
+    donor_form: str,
+    donor_attested_year: Optional[int] = None,
+    english_baseline_year: Optional[int] = None,
+) -> Dict[str, Any]:
+    skel_en = consonant_skeleton(english_headword)
+    skel_do = consonant_skeleton(donor_form)
+    dist = _levenshtein(skel_en, skel_do)
+    max_len = max(len(skel_en), len(skel_do), 1)
+    pct = round((1.0 - dist / max_len) * 100)
+    chronology_ok = (
+        donor_attested_year <= english_baseline_year
+        if (donor_attested_year is not None and english_baseline_year is not None)
+        else True
+    )
+    if dist == 0:
+        tier = "exact_consonant_skeleton_match"
+    elif pct >= 75:
+        tier = "strong_articulatory_alignment"
+    elif pct >= 60:
+        tier = "moderate_articulatory_alignment"
+    else:
+        tier = "weak_or_divergent_skeleton"
+    return {
+        "english_headword": english_headword,
+        "donor_form": donor_form,
+        "english_skeleton": skel_en,
+        "donor_skeleton": skel_do,
+        "skeleton_edit_distance": dist,
+        "skeleton_match_percent": pct,
+        "qualitative_tier": tier,
+        "chronology_plausible": chronology_ok,
+        "candidate_viable": chronology_ok and pct >= 60,
+    }
+
+
+def score_phonetics_and_variants_local(
+    english_headword: str,
+    donors: Optional[Sequence[str]] = None,
+    donor_year: Optional[int] = None,
+    baseline_year: Optional[int] = None,
+) -> Dict[str, Any]:
+    return {
+        "english_headword": english_headword,
+        "consonant_skeleton": consonant_skeleton(english_headword),
+        "dirty_ocr_regex": compile_dirty_ocr_regex_pattern(english_headword),
+        "phonetic_orthographic_regex": compile_orthographic_variant_regex(english_headword),
+        "ocr_variants": generate_ocr_variants(english_headword, 50),
+        "phonetic_variants": generate_phonetic_variants(english_headword, 50),
+        "donor_comparisons": [
+            score_phonological_contact(english_headword, d, donor_year, baseline_year)
+            for d in (donors or [])
+        ],
+    }
+
+
+def http_get_json(url: str, timeout: int = 30) -> Dict[str, Any]:
+    req = urllib.request.Request(
+        url,
+        method="GET",
+        headers={"Accept": "application/json", "User-Agent": GOOGLE_AGENT_UA},
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_next_target_readonly(api_base: str, target_override: Optional[str] = None) -> Dict[str, Any]:
+    base = api_base.rstrip("/")
+    if target_override:
+        enc = urllib.parse.quote(target_override.strip(), safe="")
+        try:
+            brief = http_get_json(f"{base}/targets/{enc}")
+            status = http_get_json(f"{base}/status?limit=20")
+            blk = int(status.get("next_open_block") or 6300)
+            tgt = brief.get("target") or {}
+            slug = str(tgt.get("slug") or target_override.lower())
+            return {
+                "source": "public_target_get",
+                "next_open_block": blk,
+                "provisional_run_id": f"RUN-{blk}-{slug}",
+                "certificate_id_prefix": f"CERT-{blk}-",
+                "queued_target": tgt,
+                "brief": brief,
+            }
+        except urllib.error.HTTPError as e:
+            if e.code not in (401, 404):
+                raise
+
+    if not target_override:
+        try:
+            res = http_get_json(f"{base}/queue/next")
+            res["source"] = "public_queue_next"
+            return res
+        except urllib.error.HTTPError as e:
+            if e.code not in (401, 404):
+                raise
+
+    status = http_get_json(f"{base}/status?limit=50")
+    blk = int(status.get("next_open_block") or 6300)
+    queue = status.get("up_next_queue") or []
+    chosen = None
+    if target_override:
+        key = target_override.strip().lower()
+        for item in queue:
+            if str(item.get("target_id", "")).lower() == key or str(item.get("slug", "")).lower() == key:
+                chosen = item
+                break
+    elif queue:
+        chosen = queue[0]
+
+    if not chosen:
+        raise RuntimeError("No matching QUEUED target found via public GET /api/v1/status.")
+
+    hw = str(chosen["headword"])
+    byr = int(chosen.get("baseline_year") or 1900)
+    cutoff = max(1650, byr - 1)
+    phon = score_phonetics_and_variants_local(hw, baseline_year=byr)
+    slug = str(chosen["slug"])
+    return {
+        "source": "status_fallback_local_phonetics",
+        "next_open_block": blk,
+        "provisional_run_id": f"RUN-{blk}-{slug}",
+        "certificate_id_prefix": f"CERT-{blk}-",
+        "queued_target": chosen,
+        "brief": {
+            "blind_audit": False,
+            "target": chosen,
+            "baseline_windows": {
+                "earliest_baseline_year": byr,
+                "latest_sense_baseline_year": byr,
+                "sense_milestone_years": [byr],
+                "pre_baseline_cutoff_year": cutoff,
+            },
+            "phonetics_and_ocr": {
+                **phon,
+                "chronicling_america_pre_cutoff_url": (
+                    f"https://www.loc.gov/collections/chronicling-america/?ops=~&qs={urllib.parse.quote(hw)}"
+                    f"&dates=1770/{cutoff}&fo=json&c=25"
+                ),
+                "internet_archive_pre_cutoff_query": f'("{hw}") AND mediatype:(texts) AND date:[1650-01-01 TO {cutoff}-12-31]',
+            },
+            "prior_art_gate": {
+                "mandatory_step_0_checklist": [
+                    "Audit OED Online, Green's Dictionary of Slang, HDAS, DARE, and Etymonline sense-by-sense.",
+                    "Search ADS-L, Wordorigins.org, Language Log, World Wide Words, Barry Popik, and Gerald Cohen.",
+                ]
+            },
+            "existing_citations": [],
+        },
+    }
+
+
+def fetch_audit_brief_readonly(
+    api_base: str,
+    run_id_or_slug: Optional[str] = None,
+    blind: bool = True,
+) -> Dict[str, Any]:
+    base = api_base.rstrip("/")
+    bflag = "1" if blind else "0"
+    if run_id_or_slug:
+        enc = urllib.parse.quote(run_id_or_slug.strip(), safe="")
+        return http_get_json(f"{base}/runs/{enc}/brief?blind={bflag}")
+    return http_get_json(f"{base}/runs/awaiting-audit?blind={bflag}")
+
+
+# ============================================================================
+# 3. Schema v3.0 Citation, WebP & Case Markdown Validators (Offline)
+# ============================================================================
+
+VALID_RECORD_TYPES = {"attestation", "contextual_evidence", "hypothesis", "rejected_lead"}
+VALID_VER_LEVELS = {"discovered", "agent_verified", "human_verified", "externally_recognized"}
+CERT_ID_EXACT_RE = re.compile(r"^CERT-\d{3,4}-\d{3}[A-Za-z]?$")
+CERT_ID_FIND_RE = re.compile(r"\bCERT-\d{3,4}-\d{3}[A-Za-z]?\b")
+FLOAT_4DEC_RE = re.compile(r"\b0\.\d{4}\b")
+DECIMAL_YEAR_RE = re.compile(r"\b\d+\.\d+\s*(?:years?|yrs?)\b", re.IGNORECASE)
+FORBIDDEN_TEXT_RE = re.compile(
+    r"(drive\.google\.com|docs\.google\.com|zenodo|/working_dir/|artifacts/file_generation)",
+    re.IGNORECASE,
+)
+
+
+def is_webp_bytes(data: bytes) -> bool:
+    return len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+
+
+def extract_citations_list(raw: Any) -> List[Dict[str, Any]]:
+    if isinstance(raw, list):
+        return raw
+    if isinstance(raw, dict):
+        for key in ("citations", "records", "certificates"):
+            if isinstance(raw.get(key), list):
+                return raw[key]
+    raise ValueError("Citations JSON must be a list or an object containing a 'citations' list.")
+
+
+def validate_v3_citations_and_scans(
+    citations: List[Dict[str, Any]],
+    scans_by_cert_id: Dict[str, Path],
+    require_all_pre1931_scans: bool = True,
+    role: str = "proposer",
+) -> List[str]:
+    errors: List[str] = []
+    seen_ids: Set[str] = set()
+    seen_urls: Set[str] = set()
+
+    for idx, c in enumerate(citations):
+        cid = str(c.get("id") or f"index_{idx}")
+        if not CERT_ID_EXACT_RE.match(cid):
+            errors.append(f"{cid}: invalid citation id (expected CERT-XXXX-YYY)")
+        if cid in seen_ids:
+            errors.append(f"{cid}: duplicate citation id")
+        seen_ids.add(cid)
+
+        case_slug = str(c.get("case_slug") or "").strip()
+        if not case_slug:
+            errors.append(f"{cid}: missing case_slug")
+        if not str(c.get("headword") or "").strip():
+            errors.append(f"{cid}: missing headword")
+        if not str(c.get("attested_form") or "").strip():
+            errors.append(f"{cid}: missing attested_form")
+        if not str(c.get("sort_date") or "").strip():
+            errors.append(f"{cid}: missing sort_date (YYYY-MM-DD)")
+
+        rtype = str(c.get("record_type") or "")
+        if rtype not in VALID_RECORD_TYPES:
+            errors.append(f"{cid}: invalid record_type '{rtype}'")
+
+        vlevel = "discovered" if role == "proposer" else str(c.get("verification_level") or "discovered")
+        if vlevel not in VALID_VER_LEVELS:
+            errors.append(f"{cid}: invalid verification_level '{vlevel}'")
+        if rtype == "attestation" and vlevel != "discovered" and not c.get("masthead_date_verified"):
+            errors.append(f"{cid}: promoted attestation requires masthead_date_verified=true")
+
+        pub_year = c.get("publication_year", c.get("year"))
+        if not isinstance(pub_year, int):
+            errors.append(f"{cid}: publication_year/year must be an integer, got {pub_year!r}")
+            continue
+
+        url = str(c.get("source_url") or "").strip()
+        if not url.startswith("https://"):
+            errors.append(f"{cid}: source_url must start with https://")
+        elif url in seen_urls:
+            errors.append(f"{cid}: duplicate source_url '{url}'")
+        seen_urls.add(url)
+
+        quote = str(c.get("verbatim_quote") or "").strip()
+        if len(quote) < 40:
+            errors.append(f"{cid}: verbatim_quote must be >= 40 chars (got {len(quote)})")
+
+        serialized = json.dumps(c, ensure_ascii=False)
+        if FORBIDDEN_TEXT_RE.search(serialized):
+            errors.append(f"{cid}: contains disallowed Google Drive, sandbox, or Zenodo reference")
+        if FLOAT_4DEC_RE.search(serialized):
+            errors.append(f"{cid}: contains raw 4-decimal float score (use natural prose instead)")
+
+        scan_obj = c.get("scan")
+        if not isinstance(scan_obj, dict):
+            errors.append(
+                f"{cid}: 'scan' MUST be a dict (use hosted_path: null for post-1930 items, never scan: null)"
+            )
+        else:
+            hp = scan_obj.get("hosted_path")
+            if pub_year > 1930 and hp is not None and not scan_obj.get("rights_cleared"):
+                errors.append(f"{cid}: post-1930 source ({pub_year}) must set scan.hosted_path = null")
+            if hp is not None:
+                expected_hp = f"/scans/{case_slug}/{cid}.webp"
+                if hp != expected_hp:
+                    errors.append(f"{cid}: expected scan.hosted_path '{expected_hp}', got {hp!r}")
+            if pub_year <= 1930 and require_all_pre1931_scans and hp is not None and cid not in scans_by_cert_id:
+                errors.append(f"{cid}: missing pre-1931 WebP file {cid}.webp")
+
+        if cid in scans_by_cert_id:
+            p = scans_by_cert_id[cid]
+            raw_bytes = p.read_bytes()
+            if not is_webp_bytes(raw_bytes):
+                errors.append(f"{cid}: {p.name} is not a valid RIFF..WEBP image")
+            if len(raw_bytes) > MAX_WEBP_BYTES:
+                errors.append(f"{cid}: WebP {p.name} exceeds 5 MB ({len(raw_bytes)} bytes)")
+            if pub_year > 1930 and not (isinstance(scan_obj, dict) and scan_obj.get("rights_cleared")):
+                errors.append(f"{cid}: refusing to package scan for post-1930 work ({pub_year})")
+
+    return errors
+
+
+def validate_case_markdown_local(raw_md: str, expected_slug: str, known_cert_ids: Set[str]) -> List[str]:
+    errors: List[str] = []
+    if not raw_md.startswith("---"):
+        return ["Case Markdown must start with YAML frontmatter (---)."]
+    end_idx = raw_md.find("\n---", 3)
+    if end_idx == -1:
+        return ["Unclosed YAML frontmatter block in Case Markdown."]
+    fm = raw_md[4:end_idx]
+    m_slug = re.search(r"^ledgerSlug:\s*['\"]?([^'\"\n]+)['\"]?$", fm, re.MULTILINE)
+    if not m_slug or m_slug.group(1).strip() != expected_slug:
+        errors.append(f"Frontmatter ledgerSlug must equal '{expected_slug}'.")
+    m_auth = re.search(r"^authorCitation:\s*['\"]?([^'\"\n]+)['\"]?$", fm, re.MULTILINE)
+    if not m_auth or "," not in m_auth.group(1):
+        errors.append("Frontmatter authorCitation must use 'Last, First' format (e.g. 'Callahan, Joshua').")
+    leak = FORBIDDEN_TEXT_RE.search(raw_md)
+    if leak:
+        errors.append(f"Disallowed workspace/Zenodo token '{leak.group(0)}' in Case Markdown.")
+    if FLOAT_4DEC_RE.search(raw_md):
+        errors.append("Case Markdown contains raw 4-decimal score; use qualitative phrasing.")
+    dec = DECIMAL_YEAR_RE.search(raw_md)
+    if dec:
+        errors.append(f"Case Markdown uses decimal years ('{dec.group(0)}'); use natural years, months, and days.")
+    for ref in sorted(set(CERT_ID_FIND_RE.findall(raw_md))):
+        if ref not in known_cert_ids:
+            errors.append(f"Case Markdown references '{ref}' which is absent from citations.")
+    return errors
+
+
+def pack_shard_zip(
+    citations_json_path: Path,
+    scans_dir: Optional[Path],
+    out_zip_path: Path,
+    allow_missing_pre1931_scans: bool = False,
+) -> Dict[str, Any]:
+    raw = json.loads(citations_json_path.read_text(encoding="utf-8"))
+    citations = extract_citations_list(raw)
+    scans_map: Dict[str, Path] = {}
+    if scans_dir and scans_dir.exists():
+        for p in sorted(scans_dir.glob("*.webp")):
+            scans_map[p.stem] = p
+
+    errs = validate_v3_citations_and_scans(
+        citations,
+        scans_map,
+        require_all_pre1931_scans=not allow_missing_pre1931_scans,
+        role="redteam" if allow_missing_pre1931_scans else "proposer",
+    )
+    if errs:
+        raise ValueError("Shard validation failed:\n - " + "\n - ".join(errs))
+
+    manifest_entries: Dict[str, Dict[str, Any]] = {}
+    out_zip_path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(out_zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("citations.json", json.dumps(citations, indent=2, ensure_ascii=False))
+        for cid, p in sorted(scans_map.items()):
+            data = p.read_bytes()
+            sha = hashlib.sha256(data).hexdigest()
+            zf.writestr(f"scans/{cid}.webp", data)
+            manifest_entries[cid] = {"bytes": len(data), "sha256": sha}
+        zf.writestr("local_scan_manifest.json", json.dumps(manifest_entries, indent=2))
+
+    return {
+        "ok": True,
+        "zip_path": str(out_zip_path),
+        "zip_bytes": out_zip_path.stat().st_size,
+        "citation_count": len(citations),
+        "webp_count": len(scans_map),
+    }
+
+
+def load_shards_from_zips(zip_paths: Sequence[Path], work_dir: Path) -> Tuple[List[Dict[str, Any]], Dict[str, Path]]:
+    work_dir.mkdir(parents=True, exist_ok=True)
+    all_citations: List[Dict[str, Any]] = []
+    scans_map: Dict[str, Path] = {}
+    for i, zp in enumerate(zip_paths):
+        sub = work_dir / f"shard_{i}"
+        sub.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(zp, "r") as zf:
+            zf.extractall(sub)
+        cpath = sub / "citations.json"
+        if not cpath.exists():
+            json_files = [p for p in sub.rglob("*.json") if "manifest" not in p.name and "outbox_job" not in p.name]
+            if not json_files:
+                raise FileNotFoundError(f"No citations.json found inside {zp}")
+            cpath = json_files[0]
+        raw = json.loads(cpath.read_text(encoding="utf-8"))
+        all_citations.extend(extract_citations_list(raw))
+        for wp in sub.rglob("*.webp"):
+            scans_map[wp.stem] = wp
+    return all_citations, scans_map
+
+
+# ============================================================================
+# 4. Offline Outbox Packagers (For Google Drive dragnet_outbox)
+# ============================================================================
+
+def pack_outbox_claim(args: argparse.Namespace) -> Dict[str, Any]:
+    payload = {
+        "schema_version": "dragnet_outbox_v1",
+        "job_type": args.action,
+        "created_at": _now_iso(),
+        "target_id": args.target_id.upper() if args.target_id else None,
+        "run_id": args.run_id,
+        "agent_name": args.agent_name,
+    }
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    return {"ok": True, "outbox_ticket": str(out_path), "outbox_drive_folder_id": OUTBOX_FOLDER_ID}
+
+
+def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any]:
+    work_dir = Path(args.scratch_dir)
+    if work_dir.exists():
+        shutil.rmtree(work_dir, ignore_errors=True)
+    work_dir.mkdir(parents=True, exist_ok=True)
+
+    try:
+        citations, scans_map = load_shards_from_zips([Path(p) for p in args.shard_zips], work_dir)
+        citations.sort(key=lambda c: str(c.get("id", "")))
+
+        role = "proposer" if stage == "pass1" else "redteam"
+        errs = validate_v3_citations_and_scans(
+            citations,
+            scans_map,
+            require_all_pre1931_scans=(stage == "pass1"),
+            role=role,
+        )
+        if errs:
+            raise ValueError("Outbox citation/scan validation failed:\n - " + "\n - ".join(errs))
+
+        known_ids = {str(c["id"]) for c in citations}
+        if args.existing_cert_ids_file and Path(args.existing_cert_ids_file).exists():
+            extra = json.loads(Path(args.existing_cert_ids_file).read_text(encoding="utf-8"))
+            if isinstance(extra, list):
+                known_ids.update(str(x) for x in extra)
+
+        provisional_block: Optional[int] = args.provisional_block
+        if provisional_block is None and citations:
+            m_blk = re.match(r"^CERT-(\d{3,4})-", str(citations[0]["id"]))
+            if m_blk:
+                provisional_block = int(m_blk.group(1))
+
+        case_md = Path(args.case_md_file).read_text(encoding="utf-8") if getattr(args, "case_md_file", None) else None
+        next_status = args.next_status or ("AWAITING_AUDIT" if stage == "pass1" else "STAGE_B_PACK_READY")
+
+        if stage == "pass2" and next_status == "STAGE_B_PACK_READY":
+            if not case_md:
+                raise ValueError("STAGE_B_PACK_READY requires --case-md-file.")
+            md_errs = validate_case_markdown_local(case_md, args.case_slug, known_ids)
+            if md_errs:
+                raise ValueError("Case Markdown failed local DRAgNEt v3 lint:\n - " + "\n - ".join(md_errs))
+
+        if getattr(args, "repo_dir", None) and getattr(args, "claims_json_file", None):
+            repo_dir = Path(args.repo_dir)
+            val_script = repo_dir / "scripts" / "validate_claims.py"
+            if val_script.exists():
+                proc = subprocess.run(
+                    [sys.executable, str(val_script), str(Path(args.claims_json_file).resolve())],
+                    cwd=str(repo_dir),
+                    capture_output=True,
+                    text=True,
+                )
+                if proc.returncode != 0:
+                    raise ValueError(f"validate_claims.py failed:\n{proc.stdout}\n{proc.stderr}")
+
+        out_zip = Path(args.out)
+        out_zip.parent.mkdir(parents=True, exist_ok=True)
+        scan_manifest: Dict[str, Dict[str, Any]] = {}
+
+        job_meta: Dict[str, Any] = {
+            "schema_version": "dragnet_outbox_v1",
+            "job_type": stage,
+            "created_at": _now_iso(),
+            "target_id": args.target_id.upper(),
+            "run_id": args.run_id,
+            "provisional_block": provisional_block,
+            "case_slug": args.case_slug,
+            "agent_name": args.agent_name,
+            "role": role,
+            "next_status": next_status,
+            "best_verified_year": getattr(args, "best_verified_year", None),
+            "open_draft_pr": bool(getattr(args, "open_draft_pr", False)),
+            "resume_phase2": bool(getattr(args, "resume_phase2", False)),
+            "notes": getattr(args, "notes", None),
+        }
+
+        with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("citations.json", json.dumps(citations, indent=2, ensure_ascii=False))
+            for cid, wp in sorted(scans_map.items()):
+                b = wp.read_bytes()
+                sha = hashlib.sha256(b).hexdigest()
+                zf.writestr(f"scans/{cid}.webp", b)
+                scan_manifest[f"/scans/{args.case_slug}/{cid}.webp"] = {
+                    "cert_id": cid,
+                    "bytes": len(b),
+                    "sha256": sha,
+                }
+            zf.writestr("local_scan_manifest.json", json.dumps(scan_manifest, indent=2))
+
+            optional_files = {
+                "dossier.md": getattr(args, "dossier_md_file", None),
+                "case.md": getattr(args, "case_md_file", None),
+                "monograph.md": getattr(args, "monograph_md_file", None),
+                "audit_report.md": getattr(args, "audit_md_file", None),
+                "oed_slips.md": getattr(args, "oed_md_file", None),
+                "claims.json": getattr(args, "claims_json_file", None),
+                "prior_art_baselines.json": getattr(args, "prior_art_json_file", None),
+                "corpus_search_summary.json": getattr(args, "corpus_summary_json_file", None),
+            }
+            included_artifacts: List[str] = []
+            for arc_name, src_path in optional_files.items():
+                if src_path and Path(src_path).exists():
+                    zf.writestr(arc_name, Path(src_path).read_text(encoding="utf-8"))
+                    included_artifacts.append(arc_name)
+
+            job_meta["included_artifacts"] = included_artifacts
+            job_meta["citation_count"] = len(citations)
+            job_meta["webp_count"] = len(scans_map)
+            zf.writestr("outbox_job.json", json.dumps(job_meta, indent=2, ensure_ascii=False))
+
+        if getattr(args, "manifest_out", None):
+            Path(args.manifest_out).write_text(json.dumps(scan_manifest, indent=2), encoding="utf-8")
+
+        return {
+            "ok": True,
+            "stage": stage,
+            "outbox_zip": str(out_zip),
+            "outbox_zip_bytes": out_zip.stat().st_size,
+            "outbox_drive_folder_id": OUTBOX_FOLDER_ID,
+            "citation_count": len(citations),
+            "webp_count": len(scans_map),
+        }
+    finally:
+        shutil.rmtree(work_dir, ignore_errors=True)
+
+
+# ============================================================================
+# 5. Block-Prefix Remapper & CLI Entrypoint
+# ============================================================================
+
+def remap_block_prefix(
+    old_block: int,
+    new_block: int,
+    citations: List[Dict[str, Any]],
+    scans_map: Dict[str, Path],
+    texts: Dict[str, Optional[str]],
+    rename_dir: Path,
+) -> Tuple[List[Dict[str, Any]], Dict[str, Path], Dict[str, Optional[str]]]:
+    if old_block == new_block:
+        return citations, scans_map, texts
+
+    old_cert = f"CERT-{old_block}-"
+    new_cert = f"CERT-{new_block}-"
+    old_cert_slug = f"cert-{old_block}-"
+    new_cert_slug = f"cert-{new_block}-"
+    old_run = f"RUN-{old_block}-"
+    new_run = f"RUN-{new_block}-"
+
+    def _sub_str(s: str) -> str:
+        return s.replace(old_cert, new_cert).replace(old_cert_slug, new_cert_slug).replace(old_run, new_run)
+
+    new_citations = json.loads(_sub_str(json.dumps(citations, ensure_ascii=False)))
+    rename_dir.mkdir(parents=True, exist_ok=True)
+    new_scans: Dict[str, Path] = {}
+    for cid, wp in scans_map.items():
+        new_cid = _sub_str(cid)
+        dst = rename_dir / f"{new_cid}.webp"
+        shutil.copy2(wp, dst)
+        new_scans[new_cid] = dst
+
+    new_texts = {k: (_sub_str(v) if isinstance(v, str) else v) for k, v in texts.items()}
+    return new_citations, new_scans, new_texts
+
+
+def _self_test() -> int:
+    res = score_phonetics_and_variants_local("doozy", donors=["daisey", "duse"], donor_year=1880, baseline_year=1903)
+    assert res["consonant_skeleton"].startswith("TS"), res
+    rx = re.compile(res["dirty_ocr_regex"], re.IGNORECASE)
+    assert rx.search("a real doo-\n zie of a storm")
+    assert rx.search("a regular cloozy")
+
+    test_dir = Path("scratch/self_test_batch_sync")
+    shutil.rmtree(test_dir, ignore_errors=True)
+    test_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        scans = test_dir / "scans"
+        scans.mkdir()
+        webp_stub = b"RIFF\x10\x00\x00\x00WEBPVP8 "
+        (scans / "CERT-9900-101.webp").write_bytes(webp_stub)
+        cits = [
+            {
+                "id": "CERT-9900-101",
+                "slug": "cert-9900-101",
+                "case_slug": "testword",
+                "headword": "testword",
+                "attested_form": "testword",
+                "sort_date": "1888-05-01",
+                "record_type": "attestation",
+                "verification_level": "agent_verified",
+                "publication_year": 1888,
+                "source_url": "https://archive.org/details/example1888/page/n10/mode/1up",
+                "verbatim_quote": "An unmistakable 1888 attestation of testword in coherent period newsprint syntax.",
+                "masthead_date_verified": True,
+                "scan": {
+                    "hosted_path": "/scans/testword/CERT-9900-101.webp",
+                    "rights_status": "us_public_domain_pre_1931",
+                    "rights_note": "Published 1888; US public domain.",
+                },
+            },
+            {
+                "id": "CERT-9900-102",
+                "slug": "cert-9900-102",
+                "case_slug": "testword",
+                "headword": "testword",
+                "attested_form": "testword",
+                "sort_date": "2010-01-01",
+                "record_type": "contextual_evidence",
+                "verification_level": "externally_recognized",
+                "external_recognition": "OED3 baseline",
+                "publication_year": 2010,
+                "source_url": "https://www.oed.com/dictionary/testword_n",
+                "verbatim_quote": "Modern scholarly baseline summary over forty characters for calibration.",
+                "masthead_date_verified": True,
+                "scan": {
+                    "hosted_path": None,
+                    "rights_status": "post_1930_external_link_only",
+                    "rights_note": "Post-1930 external reference; not hosted.",
+                },
+            },
+        ]
+        cjson = test_dir / "cits.json"
+        cjson.write_text(json.dumps(cits), encoding="utf-8")
+        shard_z = test_dir / "shard_a.zip"
+        packed = pack_shard_zip(cjson, scans, shard_z)
+        assert packed["citation_count"] == 2 and packed["webp_count"] == 1
+
+        dossier_md = test_dir / "dossier.md"
+        dossier_md.write_text("# Dossier\nVerified CERT-9900-101 in 1888.\n", encoding="utf-8")
+        p1_zip = test_dir / "pass1__TGT-999__testword.dragnet.zip"
+        p1_ns = argparse.Namespace(
+            shard_zips=[str(shard_z)],
+            target_id="TGT-999",
+            run_id="RUN-9900-testword",
+            provisional_block=9900,
+            case_slug="testword",
+            agent_name="gemini-scheduled-proposer",
+            next_status="AWAITING_AUDIT",
+            dossier_md_file=str(dossier_md),
+            case_md_file=None,
+            monograph_md_file=None,
+            audit_md_file=None,
+            oed_md_file=None,
+            claims_json_file=None,
+            prior_art_json_file=None,
+            corpus_summary_json_file=None,
+            existing_cert_ids_file=None,
+            repo_dir=None,
+            best_verified_year=None,
+            open_draft_pr=False,
+            resume_phase2=False,
+            notes=None,
+            manifest_out=None,
+            out=str(p1_zip),
+            scratch_dir=str(test_dir / "p1_work"),
+        )
+        p1_res = pack_outbox_stage_zip(p1_ns, "pass1")
+        assert p1_res["ok"] and p1_zip.exists()
+
+        case_md = test_dir / "case.md"
+        case_md.write_text(
+            "---\ntitle: 'testword'\nledgerSlug: 'testword'\nauthorCitation: 'Callahan, Joshua'\n---\n"
+            "Verified 2 years and 4 months earlier via CERT-9900-101 and calibrated against CERT-9900-102.\n",
+            encoding="utf-8",
+        )
+        p2_zip = test_dir / "pass2__RUN-9900-testword.dragnet.zip"
+        p1_ns.case_md_file = str(case_md)
+        p1_ns.agent_name = "gemini-scheduled-redteam"
+        p1_ns.next_status = "STAGE_B_PACK_READY"
+        p1_ns.open_draft_pr = True
+        p1_ns.out = str(p2_zip)
+        p2_res = pack_outbox_stage_zip(p1_ns, "pass2")
+        assert p2_res["ok"] and p2_zip.exists()
+
+        rem_cits, rem_scans, rem_txts = remap_block_prefix(
+            9900,
+            6400,
+            cits,
+            {"CERT-9900-101": scans / "CERT-9900-101.webp"},
+            {"dossier.md": "Found CERT-9900-101 in RUN-9900-testword"},
+            test_dir / "remap",
+        )
+        assert rem_cits[0]["id"] == "CERT-6400-101"
+        assert rem_cits[0]["scan"]["hosted_path"] == "/scans/testword/CERT-6400-101.webp"
+        assert "CERT-6400-101" in rem_scans
+        assert "CERT-6400-101" in (rem_txts["dossier.md"] or "")
+    finally:
+        shutil.rmtree(test_dir, ignore_errors=True)
+
+    print("ALL_SELF_TESTS_PASSED (v2.0 phonetics, ./scratch shard+outbox packagers, Case Markdown lint, block remapper)")
+    return 0
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    ap = argparse.ArgumentParser(description="DRAgNEt v2.0 Zero-Network Outbox Packager & Read-Only Queue Tool")
+    sub = ap.add_subparsers(dest="cmd")
+    ap.add_argument("--self-test", action="store_true", help="Run offline unit tests inside ./scratch")
+
+    p_phon = sub.add_parser("phonetics", help="Offline local replacement for score_phonetics_and_variants")
+    p_phon.add_argument("--headword", required=True)
+    p_phon.add_argument("--donors", nargs="*", default=[])
+    p_phon.add_argument("--donor-year", type=int, default=None)
+    p_phon.add_argument("--baseline-year", type=int, default=None)
+
+    p_fnext = sub.add_parser("fetch-next-target", help="Read-only GET next QUEUED target brief")
+    p_fnext.add_argument("--api-base", default=DEFAULT_API_BASE)
+    p_fnext.add_argument("--target", default=None, help="Optional target_id or slug override")
+    p_fnext.add_argument("--out", default="scratch/target_brief.json")
+
+    p_faud = sub.add_parser("fetch-audit-brief", help="Read-only GET AWAITING_AUDIT run brief (defaults to blind=true)")
+    p_faud.add_argument("--api-base", default=DEFAULT_API_BASE)
+    p_faud.add_argument("--run-id", default=None, help="Optional run_id or slug override")
+    p_faud.add_argument("--unblind", action="store_true", help="Fetch full dossier_markdown AFTER blind Red-Team completes")
+    p_faud.add_argument("--out", default="scratch/blind_brief.json")
+
+    p_pack = sub.add_parser("pack-shard", help="Validate Schema v3.0 shard JSON + WebPs and build Drive ZIP")
+    p_pack.add_argument("--json", required=True, help="Path to shard citations JSON")
+    p_pack.add_argument("--scans-dir", default=None, help="Directory of CERT-*.webp plates")
+    p_pack.add_argument("--out", required=True, help="Output .zip path")
+    p_pack.add_argument("--allow-missing-scans", action="store_true", help="For Red-Team shards that only rebuild changed plates")
+
+    p_claim = sub.add_parser("pack-outbox-claim", help="Write a compact lock ticket for dragnet_outbox")
+    p_claim.add_argument("--action", required=True, choices=["claim_pass1", "lock_pass2"])
+    p_claim.add_argument("--target-id", default=None)
+    p_claim.add_argument("--run-id", default=None)
+    p_claim.add_argument("--agent-name", required=True)
+    p_claim.add_argument("--out", required=True)
+
+    for p_name, stg in (("pack-outbox-pass1", "pass1"), ("pack-outbox-pass2", "pass2")):
+        po = sub.add_parser(p_name, help=f"Offline outbox packager for {stg} (.dragnet.zip)")
+        po.add_argument("--target-id", required=True)
+        po.add_argument("--run-id", default=None)
+        po.add_argument("--provisional-block", type=int, default=None)
+        po.add_argument("--case-slug", required=True)
+        po.add_argument("--agent-name", required=True)
+        po.add_argument("--shard-zips", nargs="+", required=True)
+        po.add_argument("--next-status", default=None)
+        po.add_argument("--dossier-md-file", default=None)
+        po.add_argument("--case-md-file", default=None)
+        po.add_argument("--monograph-md-file", default=None)
+        po.add_argument("--audit-md-file", default=None)
+        po.add_argument("--oed-md-file", default=None)
+        po.add_argument("--claims-json-file", default=None)
+        po.add_argument("--prior-art-json-file", default=None)
+        po.add_argument("--corpus-summary-json-file", default=None)
+        po.add_argument("--existing-cert-ids-file", default=None)
+        po.add_argument("--repo-dir", default=None, help="Optional local repo checkout to run validate_claims.py")
+        po.add_argument("--best-verified-year", type=int, default=None)
+        po.add_argument("--notes", default=None)
+        po.add_argument("--open-draft-pr", action="store_true")
+        po.add_argument("--resume-phase2", action="store_true")
+        po.add_argument("--manifest-out", default=None)
+        po.add_argument("--scratch-dir", default="scratch/outbox_pack_work")
+        po.add_argument("--out", required=True, help="Output .dragnet.zip path")
+
+    args = ap.parse_args(argv)
+    if args.self_test:
+        return _self_test()
+    if args.cmd == "phonetics":
+        print(json.dumps(
+            score_phonetics_and_variants_local(args.headword, args.donors, args.donor_year, args.baseline_year),
+            indent=2,
+        ))
+        return 0
+    if args.cmd == "fetch-next-target":
+        res = fetch_next_target_readonly(args.api_base, args.target)
+        out_p = Path(args.out)
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(json.dumps({"ok": True, "source": res.get("source"), "out": str(out_p), "queued_target": res.get("queued_target")}, indent=2))
+        return 0
+    if args.cmd == "fetch-audit-brief":
+        res = fetch_audit_brief_readonly(args.api_base, args.run_id, blind=not args.unblind)
+        out_p = Path(args.out)
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(json.dumps({"ok": True, "blind_audit": not args.unblind, "out": str(out_p)}, indent=2))
+        return 0
+    if args.cmd == "pack-shard":
+        res = pack_shard_zip(
+            Path(args.json),
+            Path(args.scans_dir) if args.scans_dir else None,
+            Path(args.out),
+            allow_missing_pre1931_scans=args.allow_missing_scans,
+        )
+        print(json.dumps(res, indent=2))
+        return 0
+    if args.cmd == "pack-outbox-claim":
+        print(json.dumps(pack_outbox_claim(args), indent=2))
+        return 0
+    if args.cmd == "pack-outbox-pass1":
+        print(json.dumps(pack_outbox_stage_zip(args, "pass1"), indent=2))
+        return 0
+    if args.cmd == "pack-outbox-pass2":
+        print(json.dumps(pack_outbox_stage_zip(args, "pass2"), indent=2))
+        return 0
+
+    ap.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
