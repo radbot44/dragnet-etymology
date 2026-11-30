@@ -20,11 +20,11 @@
       "rationale": "Directly verified pixel-by-pixel across leaves n9, n10, n18, and n100 of UC Berkeley copy artieastorystre01mccugoog and packaged in CERT-6200-003.webp.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -33,7 +33,7 @@
         "remaining_uncertainty": "Whether the September 24, 1896 first printing and December 9, 1895 Chicago Record column (Newberry Film A6.165) print identical dialogue."
       },
       "limitations": [
-        "University of Toronto scan artiestoryofstre00adeguoft is a duplicate copy of the same October 10, 1896 Second Edition, while Wikimedia 1898, Stanford 1899, and Grosset & Dunlap scans are later printings."
+        "University of Toronto scan artiestoryofstre00adeguoft is a separate digitization of another physical copy of the same October 10, 1896 Second Edition, not a second independent textual witness. Wikimedia 1898, Stanford 1899, and Grosset & Dunlap scans are later printings."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -47,7 +47,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "799b0b53ed026f0eb9c4000e188011c8d1d33471066860f6d33340688423a9ce",
+      "content_fingerprint": "9b2bc999782bb82a5d266554cddd9b327203c37d41294695d7aef8b7ccea180c",
       "revision_history": [
         {
           "revision": 1,
@@ -55,6 +55,13 @@
           "author": "gemini-phase2-proposer-lollapalooza",
           "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
           "content_fingerprint": "799b0b53ed026f0eb9c4000e188011c8d1d33471066860f6d33340688423a9ce"
+        },
+        {
+          "revision": 2,
+          "date": "2026-11-30",
+          "author": "chatgpt-editorial-remediation",
+          "summary": "Distinguish separate digitizations of physical copies from independent textual attestations. Prior review retained as historical; revised wording requires fresh review.",
+          "content_fingerprint": "9b2bc999782bb82a5d266554cddd9b327203c37d41294695d7aef8b7ccea180c"
         }
       ],
       "reviews": [
