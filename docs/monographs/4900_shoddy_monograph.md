@@ -1,39 +1,95 @@
-# Origin Monograph: `shoddy` (`TGT-079` / Case 4900 / Drive Series 4600)
+# Shoddy: Yorkshire rag wool, industrial vocabulary, and figurative English
 
-**Author:** Joshua Callahan (`Callahan, Joshua`)  
-**Run ID:** `RUN-4900-shoddy` (`gemini-proposer-shoddy` -> `gemini-redteam-shoddy`)  
+**Author:** Joshua Callahan  
+**Case:** 4900 (TGT-079)  
 **Date:** November 30, 2026  
-**Verified Evidence Base:** 72 `agent_verified` Schema v3.0 citations (`CERT-4600-101`–`418`), 71 pre-1931 R2 WebP composite proof scans (`0` SHA-256 mismatches), 10 SHA-256 fingerprinted v1.0 claims (`CLM-4900-001`–`010`).
 
----
+Editorially revised to match the public case; the original independent audit remains in [the red-team audit](../audits/4900_shoddy_redteam_audit.md). Citation and claim ledgers retain the evidence and review provenance.
 
-## 1. Executive Synthesis & Prior-Art Calibration
 
-Henry Bradley's unrevised February 1914 entry for `shoddy` in *OED1* (Vol. VIII, Pt. II, p. 722, [scan](https://archive.org/details/newenglishdictio82murruoft/page/n735/mode/1up), `CERT-4600-101`) and *Merriam-Webster.com* ([entry](https://www.merriam-webster.com/dictionary/shoddy), updated Nov. 14, 2026, `CERT-4600-102`) leave `shoddy` marked **"Of obscure origin"** / **"origin unknown"** with an **1832** noun baseline (`Shoddy-grinders` in C. T. Thackrah; 1836 simplex in Sir George Head), **1845** for `shoddy-hole` (misglossed as `'a dust-hole'`), **1851** for `shoddy fever` and `shoddy, v.`, **July 1862** for `shoddy, adj.` Sense 1, **27 November 1882** for generalized non-textile `shoddy, adj.` Sense 2 and `shoddiest`, **1886** for `shoddiness`, and **1899** for `shoddily`.
+## Abstract
 
-Through two-pass zero-egress discovery and blind four-shard Red-Team verification, this monograph establishes:
+The earliest textile evidence located in this investigation is a commercial directory published in 1826, six calendar years before the 1832 noun benchmark in the 1914 Oxford English Dictionary entry. A second directory, published in 1830, contains an apparent standalone use. The subsequent record includes earlier witnesses for industrial compounds, a contemporary definition of *shoddy-hole*, and extensive evidence of figurative currency during the American Civil War. The evidence strengthens a previously proposed connection with Yorkshire textile vocabulary, but does not establish the word's origin.
 
-1. **Earliest Printed Noun & Industrial Compounds (`1826–1842`):** Pushes `shoddy` back **6 calendar years** to **1 May 1826** in Morley, Batley parish (`"Parr Benj. & Sons, shoddy makers"`, William Parson, [*General and Commercial Directory of the Borough of Leeds*](https://specialcollections.le.ac.uk/digital/collection/p16445coll4/id/255691/), p. 237, `CERT-4600-104`) and **23 February 1830** for standalone `(shoddy)` at Ossett ([*Directory ... Clothing District of Yorkshire*](https://specialcollections.le.ac.uk/digital/collection/p16445coll4/id/65146/), p. 501, `CERT-4600-105`), bounded against `0x shoddy` in Baines's 1822 West Riding directory (`Flushing Manfrs.`, `CERT-4600-103`) and Thackrah's 1831 1st edition (`CERT-4600-106`). Antedates `shoddy fever` to **1832** (Thackrah 2nd ed., p. 68, [scan](https://archive.org/details/b21306461/page/68/mode/1up), `CERT-4600-108`, **-19 years**), `shoddy-hole` to **July 1836** (*Blackwood's*, p. 121, [scan](https://archive.org/details/sim_blackwoods-magazine_1836-07_40_249/page/n120/mode/1up), `CERT-4600-109`, **-8 years, 10 months** + gloss fix `'place for tearing up ... rags'`), `Shoddy cloth` to **January 1837** [letter 14 June 1836] (Wing, p. xxii, [scan](https://archive.org/details/b21729827/page/n35/mode/1up), `CERT-4600-111`, **-10 years**), and `shoddy dealer` to **November 1842** (White, p. 197, [scan](https://specialcollections.le.ac.uk/digital/collection/p16445coll4/id/66026/), `CERT-4600-113`, **-15 years**).
-2. **Donor Etymology (`partially_supported` West Riding Wool-Waste Formation):** Connects rag-mill `shoddy` (`STW`) to documented Yorkshire and Leicestershire mill usage for **loose wool waste shed or thrown onto the floor by washing, carding, or worsted-spinning engines** (Robinson 1857, p. 183, [scan](https://archive.org/details/ruraleconomyinyo00best/page/n204/mode/1up), `CERT-4600-205`; Evans 1881, p. 238, [scan](https://archive.org/details/leicestershirewo11evanuoft/page/n273/mode/1up), `CERT-4600-206`; Easther 1883, p. 117, [scan](https://archive.org/details/glossaryofdialec15eastuoft/page/n150/mode/1up), `CERT-4600-207`), formed with `-y` on Northern/Midlands dialectal `shod` / `shode` ('separation, shedding', < OE `sceádan`, Bosworth-Toller 1892, p. 820, [scan](https://archive.org/details/anglosaxondictio00bosw/page/n847/mode/1up), `CERT-4600-201`; c. 1440 *Promptorium Parvulorum* `SCHODYNGE`, [scan](https://archive.org/details/promptoriumparvu00galf/page/n544/mode/1up), `CERT-4600-202`), while refuting goldbeaters' `shoder` < French `chauderet` (Savary 1742, col. 820, [scan](https://archive.org/details/b30450470_0001/page/n465/mode/1up), `CERT-4600-213`) and inverting Bradley's coal-seam conjecture via Gresley 1883 (`COAL SHED`, `0x shoddy`, [scan](https://archive.org/details/glossaryoftermsu00gresrich/page/n76/mode/1up), `CERT-4600-211`).
-3. **1861–1864 Civil War Semantic Explosion & Word-Family Antedatings:** Tracks U.S. import from **3 September 1836** (*Niles' Weekly Register*, [scan](https://archive.org/details/sim_niles-national-register_1836-09-03_51_1302/page/9/mode/1up), `CERT-4600-301`) and the **1842 Tariff Act** ([scan](https://panewsarchive.psu.edu/lccn/sn86053954/1842-09-14/ed-1/seq-2/), `CERT-4600-302`) into the May–November 1861 Union uniform scandal, antedating `shoddy, adj.` Sense 1 (**5 Sept. 1861** *NY Herald*, [scan](https://archive.org/details/newyorkherspt51861newy/page/8/mode/1up), `CERT-4600-312`, **-10 months, 4 days**; unquoted `shoddy politicians` **2 Nov. 1861**, [scan](https://archive.org/details/newyorkherald21861newy/page/4/mode/1up), `CERT-4600-315`), Sense 2 (**12 Oct. 1861** *Scientific American*, [scan](https://archive.org/details/sim_scientific-american_1861-10-12_5_15/page/228/mode/1up), `CERT-4600-314`, **-21 years, 1 month**), `shoddiness` (**19 Oct. 1861** *Columbia Spy*, [scan](https://archive.org/details/per_the-columbia-spy_the-columbia-spy_1861-10-19_1/page/n0/mode/1up), `CERT-4600-410`, **-24 years, 2 months**), `Shoddyites` (**28 Aug. 1862**, [scan](https://archive.org/details/per_american-volunteer_american-volunteer_1862-08-28_1/page/n1/mode/1up), `CERT-4600-407`, **-2 years, 7 months**), `shoddyism` (**27 June 1863**, [scan](https://archive.org/details/per_national-anti-slavery-standard_national-anti-slavery-standard_1863-06-27_24_7/page/n2/mode/1up), `CERT-4600-406`, **-2 years**), `shoddiest` (**Aug. 1863**, [scan](https://archive.org/details/lightdarkofrebel00inlest/page/n65/mode/1up), `CERT-4600-404`, **-19 years**), `Shoddydom` (**Nov. 1863**, [scan](https://archive.org/details/russianballoradv00reed/page/n14/mode/1up), `CERT-4600-408`, **-5 years**), and `shoddily` (**17 Aug. 1864**, [scan](https://archive.org/details/per_the-agitator_the-agitator_1864-08-17_1/page/n0/mode/1up), `CERT-4600-411`, **-35 years**).
+## Previous scholarship and scope
 
----
+Henry Bradley's 1914 [OED entry](https://archive.org/details/newenglishdictio82murruoft/page/n735/mode/1up) (CERT-4600-101) and [Merriam-Webster](https://www.merriam-webster.com/dictionary/shoddy) (CERT-4600-102) provide the principal comparison dates. Bradley considered a mining connection; Walter W. Skeat had already proposed a connection with wool shedding (CERT-4600-214). [Etymonline](https://www.etymonline.com/word/shoddy), drawing on Watkins, likewise notes a possible relation to *shed* and associates the figurative sense with Civil War supply scandals.
 
-## 2. Summary of Master Antedating & Calibration Table
+Hanna Rose Shell's [*Shoddy: From Devil's Dust to the Renaissance of Rags*](https://press.uchicago.edu/ucp/books/book/chicago/S/bo24045083.html) (University of Chicago Press, 2020) and her article [“Shoddy heap: a material history between waste and manufacture”](https://doi.org/10.1080/07341512.2014.1003165) (2015) are important prior scholarship on this industry and its wider cultural history. David Raney's [2020 review](https://webmail.washingtonindependentreviewofbooks.com/bookreview/shoddy-from-devils-dust-to-the-renaissance-of-rags) also discusses the *Scientific American* commentary and the satire *The Adventures of Miss Clementina Shoddy*. The present case should therefore be read as a lexicographic contribution to an established historical account. The full book and current historical slang dictionaries have not been exhaustively collated against the citation packet; an earlier witness relative to OED1 is not necessarily a newly discovered witness.
 
-| Lexeme / Sense | OED1 (1914) / M-W Baseline | Verified Primary-Scan Witness | Net Advance | Certificate |
-| :--- | :--- | :--- | :--- | :--- |
-| `shoddy, n.` (compound `shoddy makers`) | `1832` (Thackrah `Shoddy-grinders`) | **1 May 1826**, Parson, *Leeds Directory* (Morley: `Parr Benj. & Sons, shoddy makers`) | **6 calendar years** | `CERT-4600-104` |
-| `shoddy, n.` (simplex) | `1836` (Head `The 'shoddy'`) | **23 Feb. 1830**, Parson & White, *Yorkshire Directory* (Ossett: `Speight William, (shoddy)`) | **6 calendar years** | `CERT-4600-105` |
-| `shoddy fever, n.` | `1851` (Mayhew II:32) | **1832**, Thackrah, *Effects of Arts* (2nd ed.), p. 68 (`“shoddy fever.”`) | **19 calendar years** | `CERT-4600-108` |
-| `shoddy-hole, n.` (+ gloss fix) | `May 1845` (Disraeli *Sybil*, `'dust-hole'`) | **July 1836**, *Blackwood's Magazine* 40:121 (`in a shoddy-hole (or place for tearing up linen rags)`) | **8 years, 10 months** | `CERT-4600-109` |
-| `shoddy cloth, n.` | `1847` (McCulloch 3rd ed. / M-W adj.) | **Jan. 1837** [14 June 1836 letter], Wing, *Evils of the Factory System*, p. xxii (`Shoddy cloth`) | **10 calendar years** | `CERT-4600-111` |
-| `shoddy dealer, n.` | `1857` (White *Yorks. Dir.*) | **Nov. 1842**, White, *Directory ... Clothing District*, p. 197 (`Marshall John, shoddy dealer`) | **15 calendar years** | `CERT-4600-113` |
-| `shoddy, adj.` (Sense 1, persons/politics) | `9 July 1862` (*Cong. Globe* `"shoddy" politicians`) | **5 Sept. 1861** (`shoddy parties`) & **2 Nov. 1861** (`shoddy politicians`), *NY Herald* | **10 months, 4 days** | `CERT-4600-312` / `315` |
-| `shoddy, adj.` (Sense 2, general false/trashy) | `27 Nov. 1882` (*Daily Telegraph*) | **12 Oct. 1861**, *Scientific American*, p. 228 (`Logwood brandy, a counterfeit note...`) | **21 years, 1 month** | `CERT-4600-314` |
-| `shoddiest, adj.` (superlative) | `27 Nov. 1882` (*Daily Telegraph*) | **Aug. 1863**, [Lester], *Light and Dark of the Rebellion*, p. 62 (`shoddiest style`) | **19 calendar years** | `CERT-4600-404` |
-| `shoddiness, n.` | `1886` (*Pall Mall Gazette*) | **19 Oct. 1861**, *The Columbia Spy*, p. 1 (`general shoddiness`, ex 8 June 1861 *Chambers's*) | **24 years, 2 months** | `CERT-4600-410` |
-| `shoddyite, n.` | `18 Apr. 1865` (*Daily Telegraph*) | **28 Aug. 1862**, *American Volunteer* (Carlisle, PA), p. 2 (`“Shoddyites”`) | **2 years, 7 months** | `CERT-4600-407` |
-| `shoddyism, n.` | `1865` [first quote `1877`] | **27 June 1863**, *National Anti-Slavery Standard*, p. 3 (`shoddyism`) | **2 calendar years** | `CERT-4600-406` |
-| `Shoddydom, n.` | `1868` (Sala) | **Nov. 1863**, *The Russian Ball* (New York: Carleton), p. 11 (`All Shoddydom`) | **5 calendar years** | `CERT-4600-408` |
-| `shoddily, adv.` | `1899` (*Daily News*) | **17 Aug. 1864** [5 Aug. letter], *The Agitator* (Wellsboro, PA), p. 1 (`quite shoddily`) | **35 calendar years** | `CERT-4600-411` |
+## The Yorkshire directories and medical evidence
+
+Samuel Jubb's 1860 *History of the Shoddy-Trade* retrospectively dates Benjamin Law's experiments in rag grinding to around 1813 (CERT-4600-118). That is evidence for the history of manufacture, not a contemporary 1813 attestation of the word. Thomas Legg's 1828 testimony is reproduced in Bischoff's 1842 work (CERT-4600-114).
+
+The 1822 Baines and Parson directory lists Benjamin Law and Benjamin Parr as flushing manufacturers (CERT-4600-103). The absence of *shoddy* there is a useful comparison, not a terminus for the word's introduction into print or speech.
+
+William Parson's [1826 Leeds directory](https://specialcollections.le.ac.uk/digital/collection/p16445coll4/id/255691/), p. 237, col. 2, lists in Morley, Batley parish (CERT-4600-104):
+
+> Parr Benj. & Sons, shoddy makers
+
+The directory is described as corrected to 1 May 1826; that date is not necessarily the day on which the entry was written or printed. The printed 1826 volume precedes the OED1 1832 benchmark by six calendar years.
+
+In the [1830 Parson and White directory](https://specialcollections.le.ac.uk/digital/collection/p16445coll4/id/65146/), p. 501, col. 4, an Ossett entry reads (CERT-4600-105):
+
+> 1 Speight William, (shoddy)
+
+The preface is dated 23 February 1830, not necessarily the publication date. This apparent simplex noun in a trade listing precedes the 1836 OED1 simplex quotation by six calendar years.
+
+Charles Turner Thackrah's 1831 first edition describes rag sorters (CERT-4600-106); the expanded [1832 edition](https://archive.org/details/b21306461/page/67/mode/1up) calls the workers *shoddy-grinders* and identifies the term as provincial (CERT-4600-107). On the next page the Dewsbury surgeon Brearey reports that the local occupational complaint is called *shoddy fever* (CERT-4600-108). The comparison identifies an addition between the two editions, not the exact moment Thackrah or the wider medical profession acquired the term.
+
+## Industrial compounds
+
+| Form | Earlier witness in this packet | OED1 benchmark | Certificate |
+| --- | --- | --- | --- |
+| shoddy fever | 1832, Thackrah, 2nd ed., p. 68 | 1851 | CERT-4600-108 |
+| shoddy-hole | July 1836, *Blackwood's*, p. 121 | May 1845 | CERT-4600-109 |
+| shoddy cloth | January 1837, Wing, p. xxii (report dated 14 June 1836) | 1847 | CERT-4600-111 |
+| shoddy dealer | November 1842, White's directory, p. 197 | 1857 | CERT-4600-113 |
+
+The [July 1836 *Blackwood's* report](https://archive.org/details/sim_blackwoods-magazine_1836-07_40_249/page/n120/mode/1up) quotes the *Leeds Times* on a factory prosecution and explains *shoddy-hole* as a rag-tearing workplace (CERT-4600-109). Dust and poor air are features of the room, rather than its defining purpose. This is a more precise contemporary explanation than OED1's tentative dust-hole gloss based on Disraeli (CERT-4600-116). The original *Leeds Times* report has not been recovered in this packet.
+
+Wing's printed 1837 account reproduces an earlier official report, so the 1836 document date and 1837 printed witness must be distinguished (CERT-4600-111). Together with the directory evidence, these compounds show the word's productivity in the industrial vocabulary of the period.
+
+## A possible Yorkshire textile etymology
+
+Regional glossaries document related mill senses: Robinson's 1857 glossary in *Rural Economy in Yorkshire in 1641* (CERT-4600-205), Evans's 1881 Leicestershire glossary (CERT-4600-206), and Easther's 1883 Almondbury and Huddersfield glossary (CERT-4600-207) describe waste from wool-processing machinery or material falling onto the mill floor. The first of these is a nineteenth-century editorial glossary, not a 1641 attestation.
+
+These meanings are compatible with a relationship to *shed*, dialectal *shod* and *shode* (CERT-4600-201; CERT-4600-202; CERT-4600-204; CERT-4600-209). Carr's 1828 Craven example concerns separating fleece wool. A formation in *-y* and a transfer between machinery waste and rag-wool are plausible; the actual direction of transfer is unproved. The glossaries postdate the 1826 rag-wool witness and therefore cannot establish that the mill-waste sense existed before rag grinding.
+
+Bradley's mining proposal is weakened by the much earlier textile attestations relative to the recorded coal sense. Pryce's 1778 mining glossary documents a distinct Cornish tin-mining term *shode* (CERT-4600-210); Gresley's 1883 glossary records *coal shed* (CERT-4600-211). The goldbeating vocabulary documented by Lewis and Savary points to a separate craft term and a French source (CERT-4600-212; CERT-4600-213). These distinctions make the proposed direct donor routes less compelling without excluding undocumented intermediaries or remote cognacy.
+
+Searches of selected dictionaries and trade surveys published between 1755 and 1831 found no instance of the word (CLM-4900-005). Their geographical and textual coverage is limited; they cannot establish absence from unindexed trade documents or oral usage.
+
+## American usage and the Civil War
+
+American sources show the word well before the war: *Niles' Weekly Register* on 3 September 1836 (CERT-4600-301), tariff legislation in 1842 and 1846 (CERT-4600-302; CERT-4600-303), and a *Scientific American* dry-goods discussion in 1857 (CERT-4600-305). Henry Mayhew's 1851 weekly part attests the participle *shoddied* (CERT-4600-117); the American packet also includes a November 1861 occurrence (CERT-4600-308).
+
+Reports of poor military clothing in May–July 1861 (CERT-4600-309; CERT-4600-310; CERT-4600-311) provide a credible setting for the extension of the textile term to commercial and political dishonesty. The *New York Herald* uses *shoddy parties* on 5 September and *shoddy politicians* on 2 November (CERT-4600-312; CERT-4600-315), preceding the 9 July 1862 *Congressional Globe* quotation (CERT-4600-318). The *New-York Times* discusses *the shoddy aristocracy* on 27 January 1862 (CERT-4600-317).
+
+A particularly informative [*Scientific American* editorial of 12 October 1861](https://archive.org/details/sim_scientific-american_1861-10-12_5_15/page/228/mode/1up), p. 228 (CERT-4600-314), explicitly describes the term's extension beyond textiles to fraud and falsehood. This is contemporary testimony to a semantic change, not evidence of its exact first occurrence. In grammatical terms the passage mentions the word and gives examples of what it denotes; it does not furnish an unequivocal non-textile adjectival token. A tailor's November 1861 advertisement for work free from shoddy (CERT-4600-316) is also ambiguous between quality of workmanship and the textile material. These examples should not, on their own, be presented as a settled same-sense antedating of OED1's 1882 generalized adjective. The 1877 *shoddy-built* example applied to sewing machines (CERT-4600-412) does establish non-textile use in a compound.
+
+A further check is required: [Etymologically's entry](https://etymologically.com/en/shoddy) attributes an 1856 occurrence of *shoddy potentates* to Green's Dictionary of Slang. Neither the original newspaper nor Green's entry has been independently inspected for this revision. If confirmed, it would predate the war-era personal/political examples. It is a lead, not an accepted citation, and reinforces the need to distinguish evidence of popularization from evidence of origin.
+
+## Word-family witnesses
+
+The following examples are earlier than the specified OED1 comparison dates, subject to sense and form checks. They are not claims to priority over every modern dictionary or published study.
+
+| Form | Witness in this packet | OED1 benchmark | Certificate |
+| --- | --- | --- | --- |
+| shoddiness | 19 October 1861, *Columbia Spy* | 1886 | CERT-4600-410 |
+| shoddyite | 28 August 1862, *American Volunteer* | 18 April 1865 | CERT-4600-407 |
+| shoddyism | 27 June 1863, *National Anti-Slavery Standard* | 1865 (first quoted 1877) | CERT-4600-406 |
+| shoddiest | 1863, Lester, p. 62 | 1882 superlative quotation | CERT-4600-404 |
+| Shoddydom | 1863, *The Russian Ball*, p. 11 | 1868 | CERT-4600-408 |
+| Shoddyocracy | June 1864, *The Old Guard* | — | CERT-4600-409 |
+| shoddily | 17 August 1864, *The Agitator* | 1899 | CERT-4600-411 |
+
+The October 1861 *Columbia Spy* reprint is the directly inspected witness; the reported June 1861 *Chambers's Journal* source and its variant spelling still require collation. The *shoddiest* example concerns clothing; it demonstrates the inflection but not necessarily the generalized non-textile sense. Lowell's 1862 verse and George Eliot's 1879 *syntactical shoddy* furnish further figurative nominal examples (CERT-4600-401; CERT-4600-405).
+
+## Rejected search leads
+
+The audit retains false-positive search results rather than counting them as attestations. A purported 1817 *Blackwood's* hit belongs to an 1875 issue (CERT-4600-418); a purported 1798 *Philosophical Magazine* hit is from 1806 and reads *shod* (CERT-4600-414). The 1820 and 1824 hits read *should* and *shadow* respectively (CERT-4600-417; CERT-4600-416). Two others are the place-name *Shudy-Camps* and the participle *shodden* (CERT-4600-415; CERT-4600-413). These rejections are specific to the inspected sources; they do not exhaust the possibility of earlier occurrences.
+
+## Assessment
+
+The 1826 and 1830 directories and the early industrial compounds are the strongest contributions to the cited dictionary chronology. The explicit 1836 explanation of *shoddy-hole* is useful evidence for a revised historical definition. The Civil War sources document the broadening and public salience of an existing industrial term; they do not fix the moment of its first figurative use. The possible connection to wool shedding remains a hypothesis, and the prior-art comparison should be completed before asserting priority beyond the named dictionary benchmarks.
