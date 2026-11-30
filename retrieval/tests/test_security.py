@@ -109,6 +109,76 @@ async def test_download_byte_limit_enforced(test_settings):
         await client.aclose()
 
 
+@pytest.mark.asyncio
+async def test_ia_regional_cdn_redirects_allowed_and_evil_blocked(test_settings):
+    """Legitimate IA redirects to dn*.ca/eu.archive.org succeed; unlisted/private redirects remain blocked."""
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "archive.org" and "/good-ca" in request.url.path:
+            return httpx.Response(302, headers={"Location": "https://dn790002.ca.archive.org/0/items/test/page.jpg"})
+        if request.url.host == "archive.org" and "/good-eu" in request.url.path:
+            return httpx.Response(302, headers={"Location": "https://dn760101.eu.archive.org/0/items/test/page.jpg"})
+        if request.url.host == "archive.org" and "/bad-host" in request.url.path:
+            return httpx.Response(302, headers={"Location": "https://evil.archive.org/steal"})
+        return httpx.Response(200, content=b"ok-bytes", headers={"Content-Type": "image/jpeg"})
+
+    client = SafeArchiveHttpClient(
+        test_settings,
+        RequestCoordinator(test_settings.provider_rate_limits),
+        transport=httpx.MockTransport(handler),
+        resolve_dns=False,
+    )
+    try:
+        r_ca = await client.get_bytes("internet_archive", "https://archive.org/download/test/good-ca")
+        assert r_ca.final_url.startswith("https://dn790002.ca.archive.org/")
+        r_eu = await client.get_bytes("internet_archive", "https://archive.org/download/test/good-eu")
+        assert r_eu.final_url.startswith("https://dn760101.eu.archive.org/")
+        with pytest.raises(SecurityViolationError):
+            await client.get_bytes("internet_archive", "https://archive.org/download/test/bad-host")
+    finally:
+        await client.aclose()
+
+
+@pytest.mark.asyncio
+async def test_loc_429_retry_after_backoff_and_negative_cache(test_settings):
+    """HTTP 429 triggers polite backoff and succeeds on retry; HTTP 404 is negatively cached."""
+    calls = {"429_url": 0, "404_url": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if "rate-limited" in request.url.path:
+            calls["429_url"] += 1
+            if calls["429_url"] == 1:
+                return httpx.Response(429, headers={"Retry-After": "1"})
+            return httpx.Response(200, content=b'{"ok": true}', headers={"Content-Type": "application/json"})
+        if "missing-item" in request.url.path:
+            calls["404_url"] += 1
+            return httpx.Response(404)
+        return httpx.Response(404)
+
+    client = SafeArchiveHttpClient(
+        test_settings,
+        RequestCoordinator(test_settings.provider_rate_limits),
+        transport=httpx.MockTransport(handler),
+        resolve_dns=False,
+        backoff_base_seconds=0.05,
+    )
+    try:
+        # 1. 429 retries and succeeds
+        resp = await client.get_bytes("loc", "https://www.loc.gov/item/rate-limited")
+        assert resp.status_code == 200
+        assert calls["429_url"] == 2
+
+        # 2. 404 is negatively cached so second call does not hit upstream
+        with pytest.raises(RetrievalFetchError) as exc1:
+            await client.get_bytes("loc", "https://www.loc.gov/item/missing-item")
+        assert exc1.value.access_status == "not_found"
+        with pytest.raises(RetrievalFetchError) as exc2:
+            await client.get_bytes("loc", "https://www.loc.gov/item/missing-item")
+        assert "cached negative response" in str(exc2.value)
+        assert calls["404_url"] == 1
+    finally:
+        await client.aclose()
+
+
 def test_artifact_id_prevents_path_traversal():
     with pytest.raises(SecurityViolationError):
         validate_artifact_id("../../etc/passwd")

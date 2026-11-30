@@ -25,7 +25,7 @@ def test_bounded_pdf_page_extraction_and_crop():
     assert rendered.width <= 1000 and rendered.height <= 1000
     assert rendered.extracted_pdf_text and "Page 2" in rendered.extracted_pdf_text
 
-    crop_bytes, mime, cw, ch, box = crop_image_region(
+    crop_bytes, mime, cw, ch, box, src_w, src_h, res_source = crop_image_region(
         rendered.image_bytes,
         x=0.1,
         y=0.1,
@@ -40,6 +40,8 @@ def test_bounded_pdf_page_extraction_and_crop():
     assert len(crop_bytes) > 100
     assert cw > 0 and ch > 0
     assert box["right"] > box["left"] and box["bottom"] > box["top"]
+    assert res_source == "artificially_upscaled"
+    assert src_w == rendered.width and src_h == rendered.height
 
 
 def test_ocr_variant_matching_catches_dirty_ocr_and_never_promotes():
@@ -236,6 +238,101 @@ def test_end_to_end_fastapi_with_mocked_providers(test_settings):
         assert stj["indexed_ocr_documents"] >= 2
         assert stj["pending_source_access_requests"] == 1
         assert (test_settings.cache_dir / "retrieval.log").is_file()
+
+
+def test_empty_ocr_not_cached_and_native_resolution_preserved(test_settings, monkeypatch):
+    """Empty/failed Tesseract OCR must never be cached/indexed, must return diagnostics, and must retry cleanly."""
+    from app import ocr_engine, service as service_mod
+    from app.models import ExtractScanRegionRequest, FetchArchivePageRequest, GetPageOcrRequest
+
+    hi_res_png = make_test_png_bytes(3000, 3600, "1889-HIGHRES")
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if "archive.org/metadata/hi_res_paper" in url:
+            return httpx.Response(200, json={"metadata": {"title": "Dense Paper", "date": "1889"}, "files": []})
+        if "iiif.archive.org/iiif/hi_res_paper$0/full/max/0/default.jpg" in url:
+            return httpx.Response(200, content=hi_res_png, headers={"Content-Type": "image/png"})
+        return httpx.Response(404)
+
+    svc = ArchivalRetrievalService(
+        test_settings,
+        transport=httpx.MockTransport(handler),
+        resolve_dns=False,
+    )
+    try:
+        import asyncio
+
+        async def _run():
+            # 1. Fetch at preview max_dimension=1000 -> native 3000x3600 master must be preserved!
+            f = await svc.fetch_archive_page(
+                FetchArchivePageRequest(
+                    provider="internet_archive",
+                    item_id="hi_res_paper",
+                    page_number=1,
+                    max_dimension=1000,
+                    include_image_base64=False,
+                )
+            )
+            assert f.width <= 1000 and f.height <= 1000
+            assert f.native_width == 3000 and f.native_height == 3600
+            assert f.native_resolution_preserved is True
+
+            # 2. Normalized crop must pull from native 3000x3600 master and report resolution_source='native_crop'
+            crop = await svc.extract_scan_region(
+                ExtractScanRegionRequest(
+                    artifact_id=f.artifact_id, x=0.1, y=0.1, width=0.2, height=0.2, normalized=True, upscale=1.0
+                )
+            )
+            assert crop.resolution_source == "native_crop"
+            assert crop.source_width == 3000 and crop.source_height == 3600
+            assert crop.width == 600 and crop.height == 720
+
+            # 3. Simulate failed/empty Tesseract on attempt 1 -> must NOT be cached or indexed
+            call_count = {"n": 0}
+
+            def fake_tess(img_bytes, **kwargs):
+                call_count["n"] += 1
+                if call_count["n"] == 1:
+                    return ocr_engine.TesseractOcrResult(
+                        text="",
+                        invoked=True,
+                        exit_code=0,
+                        failure_reason="Tesseract exited 0 but returned 0 characters.",
+                    )
+                return ocr_engine.TesseractOcrResult(
+                    text="old razmataz found on retry",
+                    invoked=True,
+                    exit_code=0,
+                    psm_used=4,
+                    ocr_mode_used="multi_column",
+                    columns_segmented=5,
+                )
+
+            monkeypatch.setattr(service_mod, "run_local_tesseract_ocr", fake_tess)
+
+            o1 = await svc.get_page_ocr(
+                GetPageOcrRequest(artifact_id=f.artifact_id, prefer_existing_ocr=False, run_local_ocr_fallback=True)
+            )
+            assert o1.ocr_source == "unavailable"
+            assert o1.ocr_id is None
+            assert o1.indexed_in_fts is False
+            assert o1.diagnostics is not None and o1.diagnostics.failure_reason
+            assert svc.storage.get_ocr_for_artifact(f.artifact_id) is None
+
+            # 4. Retry succeeds without needing force_retry because empty OCR was never cached!
+            o2 = await svc.get_page_ocr(
+                GetPageOcrRequest(artifact_id=f.artifact_id, prefer_existing_ocr=False, run_local_ocr_fallback=True)
+            )
+            assert o2.ocr_source == "local_tesseract"
+            assert o2.indexed_in_fts is True
+            assert "razmataz" in o2.text
+            assert o2.diagnostics is not None and o2.diagnostics.used_native_resolution is True
+
+        asyncio.run(_run())
+    finally:
+        import asyncio
+        asyncio.run(svc.aclose())
 
 
 def test_wikimedia_upload_url_normalization():

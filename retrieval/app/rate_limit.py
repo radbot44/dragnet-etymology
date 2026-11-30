@@ -1,4 +1,4 @@
-"""Centralized request queue, per-provider rate limiter, and concurrency bounds."""
+"""Centralized request queue, per-provider rate limiter, cooldown coordination, and concurrency bounds."""
 
 from __future__ import annotations
 
@@ -16,12 +16,24 @@ class _ProviderBucket:
         self.capacity = max(1.0, float(cfg.burst))
         self.tokens = self.capacity
         self.last_refill = time.monotonic()
+        self.cooldown_until = 0.0
         self.lock = asyncio.Lock()
         self.semaphore = asyncio.Semaphore(max(1, int(cfg.max_concurrency)))
+
+    async def set_cooldown(self, seconds: float) -> None:
+        async with self.lock:
+            target = time.monotonic() + max(0.0, seconds)
+            if target > self.cooldown_until:
+                self.cooldown_until = target
+            self.tokens = 0.0
+            self.last_refill = max(self.last_refill, self.cooldown_until)
 
     async def acquire_token(self) -> None:
         async with self.lock:
             now = time.monotonic()
+            if self.cooldown_until > now:
+                await asyncio.sleep(self.cooldown_until - now)
+                now = time.monotonic()
             elapsed = max(0.0, now - self.last_refill)
             self.tokens = min(self.capacity, self.tokens + elapsed * self.rps)
             self.last_refill = now
@@ -35,7 +47,7 @@ class _ProviderBucket:
 
 
 class RequestCoordinator:
-    """Enforces global concurrency, per-provider concurrency, and per-provider rate limits."""
+    """Enforces global concurrency, per-provider concurrency, rate limits, and shared 429 cooldowns."""
 
     def __init__(
         self,
@@ -54,6 +66,11 @@ class RequestCoordinator:
         if provider not in self._buckets:
             self._buckets[provider] = _ProviderBucket(self._default_cfg)
         return self._buckets[provider]
+
+    async def notify_rate_limited(self, provider: str, retry_after_seconds: float) -> None:
+        """Pause all queued requests for `provider` until the rate-limit cooldown expires."""
+        bucket = self._get_bucket(provider)
+        await bucket.set_cooldown(retry_after_seconds)
 
     @asynccontextmanager
     async def acquire_provider_slot(self, provider: str) -> AsyncIterator[None]:
