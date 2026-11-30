@@ -1,0 +1,490 @@
+{
+  "schema_version": "1.0",
+  "claim_ledger_id": "poppycock",
+  "case_slug": "poppycock",
+  "case_number": "Case 6100",
+  "target_id": "TGT-032",
+  "headword": "poppycock",
+  "updated_at": "2026-11-30",
+  "summary_note": "Six claims separate the secondary-verified 1852 New-York Daily Times baseline, the newly recovered July 30, 1864 Philadelphia Evening Telegraph scan, its textual-family identity with Artemus Ward's 1865 book, the 1910 Jersey Dutch contextual proverb, the unattested status of *pappekak, and the unproven status of Dutch poppekak/poppestront transmission.",
+  "claims": [
+    {
+      "id": "CLM-6100-001",
+      "slug": "clm-6100-001",
+      "case_slug": "poppycock",
+      "headword": "poppycock",
+      "target_lexeme": "poppycock, int. & n. (1852 prior-art baseline)",
+      "case_section": "1. Scope and Prior-Art Baseline",
+      "short_label": "Published OED3 scholarship attests dismissive 'Poppycock' in the July 28, 1852 New-York Daily Times (original page paywalled)",
+      "statement": "Published scholarship reproducing OED3 (Nicoline van der Sijs 2009, p. 274; Francisco Sánchez Romero 2010, p. 78 n. 36) attests utterance-initial dismissive 'Poppycock' in the July 28, 1852 New-York Daily Times (p. 2, col. 5), kept unpromoted pending direct inspection of the paywalled newspaper page.",
+      "rationale": "Corroborated across two peer-reviewed/academic works citing OED3, but graded partially_supported in DRAgNEt because the primary 1852 TimesMachine/ProQuest scan has not been visually inspected.",
+      "type": "attestation",
+      "assessment": "partially_supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 10,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "1852 published prior-art ceiling in New York courtroom dialogue where 'Poppycock' already means 'nonsense!'.",
+        "does_not_establish": "Independent primary-scan verification of the July 28, 1852 New-York Daily Times page or two independent 1852 witnesses (van der Sijs and Sánchez Romero quote the same OED3 citation).",
+        "remaining_uncertainty": "Full surrounding courtroom article and exact typography on p. 2, col. 5 of the July 28, 1852 New-York Daily Times."
+      },
+      "limitations": [
+        "CERT-6100-001 relies on secondary scholarly quotation (van der Sijs 2009, p. 274) because the original 1852 NYDT scan is behind TimesMachine/ProQuest paywalls."
+      ],
+      "resolution_criteria": [
+        "Fulfill human retrieval ticket sar_f6be62aeef47 / sar_6e363ac0e569 to inspect the July 28, 1852 New-York Daily Times masthead and column ink."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-6100-001",
+          "relationship": "supports",
+          "directness": "indirect",
+          "reason": "Directly inspected secondary quotation in van der Sijs (2009, p. 274) corroborated by Sánchez Romero (2010).",
+          "witness_note": "Single underlying OED3 witness; primary scan pending."
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "eb7eb6e13bcdc0540663d83b1c25cdb9daa52b6bb242c2631f9f51dde2ad2039",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-11-30",
+          "author": "gemini-phase2-proposer-poppycock",
+          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "content_fingerprint": "eb7eb6e13bcdc0540663d83b1c25cdb9daa52b6bb242c2631f9f51dde2ad2039"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6100-001-01",
+          "claim_id": "CLM-6100-001",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-phase2-redteam-poppycock",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-11-30",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6100-001"
+          ],
+          "findings": "Verified van der Sijs (2009, p. 274) full two-sentence 1852 quote, corrected secondary author given name to Francisco Sánchez Romero (2010, p. 78 n. 36), and confirmed CERT-6100-001 stays unpromoted at discovered.",
+          "objections": [],
+          "material_fingerprint_at_review": "eb7eb6e13bcdc0540663d83b1c25cdb9daa52b6bb242c2631f9f51dde2ad2039",
+          "evidence_fingerprints_at_review": {
+            "CERT-6100-001": "5ec93641fa7a8b45b488d4120fe8aa592938114421d9fda2d44e47fc6c627d60"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-6100-002",
+      "slug": "clm-6100-002",
+      "case_slug": "poppycock",
+      "headword": "poppycock",
+      "target_lexeme": "poppycock (attributive noun)",
+      "case_section": "2. The 1864–1865 Artemus Ward Textual Family (CERT-6100-004 & CERT-6100-002)",
+      "short_label": "July 30, 1864 Philadelphia Evening Telegraph attests Artemus Ward's 'pack of poppycock gabblers' on full-page NDNP ink",
+      "statement": "The Evening Telegraph (Philadelphia, PA, Fifth Edition, Saturday, July 30, 1864, p. 4, col. 5) prints 'such another pack of poppycock gabblers as the present Congress of the United States of America' in a signed Artemus Ward letter, ratifying 1864 in verified primary ink without advancing OED3's 1852 baseline.",
+      "rationale": "Verified directly on full-page NDNP scan seq-4 and front-page masthead seq-1 and packaged in composite proof plate CERT-6100-004.webp.",
+      "type": "attestation",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 20,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Earliest open-access primary-scan witness in this ledger (July 30, 1864), tightening the traditional 1865 Artemus Ward book baseline by one year.",
+        "does_not_establish": "A novel headword antedating over OED3's 1852 New-York Daily Times citation or confirmation that July 30, 1864 was the very first newspaper printing (cf. paywalled July 20, 1864 Daily Ohio Statesman lead).",
+        "remaining_uncertainty": "Exact first newspaper date and originating paper of Browne's summer 1864 syndicated letter."
+      },
+      "limitations": [
+        "Tightens only the 1865 Ward literary baseline; lags OED3's 1852 baseline by 12 years."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-6100-004",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Full-page July 30, 1864 Evening Telegraph scan and masthead verified and hosted at /scans/poppycock/CERT-6100-004.webp.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "ba6018cfd787c9d8b97b7d76113e572d22219d3ba6fdb276bd3b70390863033d",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-11-30",
+          "author": "gemini-phase2-proposer-poppycock",
+          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "content_fingerprint": "ba6018cfd787c9d8b97b7d76113e572d22219d3ba6fdb276bd3b70390863033d"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6100-002-01",
+          "claim_id": "CLM-6100-002",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-phase2-redteam-poppycock",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-11-30",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6100-004"
+          ],
+          "findings": "Stage 1 blind inspection of CERT-6100-004.webp and NDNP seq-4/seq-1 verified Saturday, July 30, 1864 Fifth Edition mastheads and exact col. 5 ink ('pack of poppycock gabblers'), ratifying best_verified_year=1864 with 0y net advance vs. 1852 prior art.",
+          "objections": [],
+          "material_fingerprint_at_review": "ba6018cfd787c9d8b97b7d76113e572d22219d3ba6fdb276bd3b70390863033d",
+          "evidence_fingerprints_at_review": {
+            "CERT-6100-004": "f136767e2c89b7cb580a4560f42a1283f2dc276b85e642a3f7e1be6d5e27df9f"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-6100-003",
+      "slug": "clm-6100-003",
+      "case_slug": "poppycock",
+      "headword": "poppycock",
+      "target_lexeme": "poppycock (textual transmission)",
+      "case_section": "2. The 1864–1865 Artemus Ward Textual Family (CERT-6100-004 & CERT-6100-002)",
+      "short_label": "1864 Evening Telegraph column and 1865 Artemus Ward; His Travels (Part I, Ch. III, p. 35) belong to the exact same sketch",
+      "statement": "Full-sketch collation proves that the July 30, 1864 Philadelphia Evening Telegraph column (CERT-6100-004) and Part I, Chapter III ('Things in New York', p. 35) of Carleton's 1865 Artemus Ward; His Travels (CERT-6100-002) are periodical and bowdlerized book states of the same Charles Farrar Browne text ('search Goddlemity's footstool' -> 'sarch the earth'), not two independent attestations.",
+      "rationale": "All surrounding paragraphs match word-for-word save minor eye-dialect adjustments and the removal of 'Goddlemity's footstool' for book publication.",
+      "type": "source_relationship",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 30,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Textual-family identity between the 1864 newspaper witness and the 1865 Carleton book witness, preventing witness-count inflation.",
+        "does_not_establish": "Exact publication month and day of the 1865 Carleton book.",
+        "remaining_uncertainty": "None regarding textual relationship; first newspaper syndication date in July 1864 remains open."
+      },
+      "limitations": [
+        "Must be counted as one authorial coinage transmitted across two print states."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-6100-004",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Provides the July 30, 1864 periodical state reading 'ventur ... search Goddlemity's footstool'.",
+          "witness_note": "Earlier newspaper state."
+        },
+        {
+          "ref": "CERT-6100-002",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Provides the 1865 Carleton book state (Part I, Ch. III, p. 35) reading 'venture ... sarch the earth'.",
+          "witness_note": "Revised book state of same sketch."
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "5738f032a15ee5ce85d8ec40c0fcb302e200e06306743c2f3b878189202388d1",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-11-30",
+          "author": "gemini-phase2-proposer-poppycock",
+          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "content_fingerprint": "5738f032a15ee5ce85d8ec40c0fcb302e200e06306743c2f3b878189202388d1"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6100-003-01",
+          "claim_id": "CLM-6100-003",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-phase2-redteam-poppycock",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-11-30",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6100-004",
+            "CERT-6100-002"
+          ],
+          "findings": "Full-column collation across July 30, 1864 Evening Telegraph (cols. 5-6) and 1865 Artemus Ward; His Travels (corrected to Part I, Ch. III, p. 35, leaf n42) proved 100% textual-family identity ('search Goddlemity's footstool' -> 'sarch the earth').",
+          "objections": [],
+          "material_fingerprint_at_review": "5738f032a15ee5ce85d8ec40c0fcb302e200e06306743c2f3b878189202388d1",
+          "evidence_fingerprints_at_review": {
+            "CERT-6100-002": "0ea44b86db1d436138cc9218dc23abcc9b5b4f4dd49b29e8c5ef894d866de736",
+            "CERT-6100-004": "f136767e2c89b7cb580a4560f42a1283f2dc276b85e642a3f7e1be6d5e27df9f"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-6100-004",
+      "slug": "clm-6100-004",
+      "case_slug": "poppycock",
+      "headword": "poppycock",
+      "target_lexeme": "*pappekak (putative Dutch donor)",
+      "case_section": "3. Stratifying the Dutch Donor Debate (CERT-6100-005 & CERT-6100-003)",
+      "short_label": "Legacy dictionary derivation from Dutch *pappekak ('soft dung') rests on an unattested Dutch form",
+      "statement": "Traditional English dictionary derivations of poppycock from a putative Dutch compound *pappekak ('excrement as soft as porridge, soft dung') are unsupported by the Dutch historical record, in which *pappekak is unattested.",
+      "rationale": "Directly confirmed by Dutch historical linguist Nicoline van der Sijs (2009, p. 273: 'However, the word has never been encountered in Dutch'), corroborated by Sanders (2006) and Quinion.",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 40,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Lexicographical exclusion of *pappekak as an attested written Dutch etymon.",
+        "does_not_establish": "That no Dutch compound of any kind contributed to English poppycock.",
+        "remaining_uncertainty": "Oral Dutch dialectal usage prior to 1852 cannot be exhaustively ruled out from negative written evidence alone."
+      },
+      "limitations": [
+        "Relies on published Dutch lexicographical audits (van der Sijs 2009; WNT/Sanders 2006) rather than an independent sweep of all Dutch manuscripts."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-6100-005",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Directly inspected LoC PDF of van der Sijs (2009, p. 273) explicitly states that pappekak has never been encountered in Dutch.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "131aa5913639edfaefb145b889cd7215344f0c590a8b6b5dabe33d80c0f886b3",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-11-30",
+          "author": "gemini-phase2-proposer-poppycock",
+          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "content_fingerprint": "131aa5913639edfaefb145b889cd7215344f0c590a8b6b5dabe33d80c0f886b3"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6100-004-01",
+          "claim_id": "CLM-6100-004",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-phase2-redteam-poppycock",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-11-30",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6100-005"
+          ],
+          "findings": "Verified directly against van der Sijs (2009, p. 273, LoC open-access PDF p. 274) confirming legacy *pappekak has never been encountered in Dutch.",
+          "objections": [],
+          "material_fingerprint_at_review": "131aa5913639edfaefb145b889cd7215344f0c590a8b6b5dabe33d80c0f886b3",
+          "evidence_fingerprints_at_review": {
+            "CERT-6100-005": "95813eef9781b95b64929558ee6b02a6cbe0a25358eeaa5d37fc5dbce3909065"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-6100-005",
+      "slug": "clm-6100-005",
+      "case_slug": "poppycock",
+      "headword": "poppycock",
+      "target_lexeme": "poppycock < Dutch poppekak / poppestront",
+      "case_section": "3. Stratifying the Dutch Donor Debate (CERT-6100-005 & CERT-6100-003)",
+      "short_label": "Derivation from Dutch poppekak ('doll's excrement', parallel to attested 18th-c. poppestront) remains plausible but unproven",
+      "statement": "Deriving English poppycock from Dutch poppekak ('doll's excrement')—supported indirectly by documented eighteenth- and nineteenth-century Dutch poppestront ('vanity, fuss, nonsense') and Dutch stront/kak synonymy—is phonologically and semantically plausible, but neither pre-1852 Dutch poppekak nor a New York contact bridge has been verified in primary sources, leaving American burlesque compounding (pop + cock) open.",
+      "rationale": "Balances phonetic regularity and attested Dutch poppestront semantics against the absence of pre-1852 written Dutch poppekak and the requirement of lexical substitution (stront -> kak).",
+      "type": "derivation",
+      "assessment": "partially_supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 50,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Strict distinction between unattested *pappekak, unverified pre-1852 poppekak, and documented 18th-c. Dutch poppestront requiring lexical substitution.",
+        "does_not_establish": "A proven Dutch loanword etymology or documented bilingual transmission into pre-1852 New York English.",
+        "remaining_uncertainty": "Whether pre-1852 Dutch or Hudson Valley/NYC comic sources preserve poppekak or pappy-cock in primary ink."
+      },
+      "limitations": [
+        "1710-1783 Dutch poppestront citations are known via secondary scholarship (Sanders 2006, Kok 2007, van der Sijs 2009) rather than hosted primary Dutch scans."
+      ],
+      "resolution_criteria": [
+        "Locate a pre-1852 primary Dutch or Dutch-American token of poppekak or an explicit metalinguistic borrowing testimony."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-6100-005",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Documents van der Sijs (2009), Quinion, and Sanders/Kok evidence on poppekak vs. poppestront.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6100-003",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Shows 1910 Jersey Dutch dung-based anti-foppery metaphor ('Over bant; onder strant') without attesting pop- or kak.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "608e05cbb6d4c6d8bacadec5ca6efd49dec62ef17bdf208f5ca47de093cbc763",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-11-30",
+          "author": "gemini-phase2-proposer-poppycock",
+          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "content_fingerprint": "608e05cbb6d4c6d8bacadec5ca6efd49dec62ef17bdf208f5ca47de093cbc763"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6100-005-01",
+          "claim_id": "CLM-6100-005",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-phase2-redteam-poppycock",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-11-30",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6100-005",
+            "CERT-6100-003"
+          ],
+          "findings": "Replaced synthetic Dutch quote with van der Sijs's exact 2009 English passage and verified strict four-way stratification across unattested *pappekak, proposed poppekak, documented 18th-c. poppestront (requiring lexical substitution stront -> kak), and native English compounding.",
+          "objections": [],
+          "material_fingerprint_at_review": "608e05cbb6d4c6d8bacadec5ca6efd49dec62ef17bdf208f5ca47de093cbc763",
+          "evidence_fingerprints_at_review": {
+            "CERT-6100-003": "56418e260a9fd043d633535ca8396f861ddd62792b12a8f81a141420f30c0046",
+            "CERT-6100-005": "95813eef9781b95b64929558ee6b02a6cbe0a25358eeaa5d37fc5dbce3909065"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-6100-006",
+      "slug": "clm-6100-006",
+      "case_slug": "poppycock",
+      "headword": "poppycock",
+      "target_lexeme": "Over bant; onder strant (Jersey Dutch idiom)",
+      "case_section": "3. Stratifying the Dutch Donor Debate (CERT-6100-005 & CERT-6100-003)",
+      "short_label": "Prince's 1910 Jersey Dutch 'Over bant; onder strant' is a late semantic parallel, not donor or transmission proof",
+      "statement": "J. Dyneley Prince's 1910 Dialect Notes Vol. III, Part VI (p. 468) entry 'Over bant; onder strant' ('on top, gay colours; beneath, dung') is verified in bound journal and offprint ink strictly as a twentieth-century American Dutch contextual analogue for dung-based ridicule of pretension, not an occurrence of poppycock or pre-1852 transmission evidence.",
+      "rationale": "Direct inspection of bound Dialect Notes Vol. III (leaf n475) and the 1910 Leiden offprint confirms the exact text, 1910 publication date, and absence of pop- or kak.",
+      "type": "historical_context",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 60,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Verified 1910 Bergen/Passaic County Jersey Dutch figurative dung proverb ridiculing foppishness.",
+        "does_not_establish": "Presence of poppekak in Jersey Dutch or pre-1852 Dutch-to-English borrowing of poppycock.",
+        "remaining_uncertainty": "None regarding the 1910 text; earlier nineteenth-century Jersey Dutch lexical records remain sparse."
+      },
+      "limitations": [
+        "Postdates the 1852 English attestation by 58 years and shares neither root morpheme with poppekak."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-6100-003",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Collated across bound 1910 Dialect Notes Vol. III, Part VI, p. 468 and Leiden offprint in CERT-6100-003.webp.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "4e233ee790080cae7b5150779e625042e9ce83499347af4742efedc378561607",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-11-30",
+          "author": "gemini-phase2-proposer-poppycock",
+          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "content_fingerprint": "4e233ee790080cae7b5150779e625042e9ce83499347af4742efedc378561607"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6100-006-01",
+          "claim_id": "CLM-6100-006",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-phase2-redteam-poppycock",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-11-30",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6100-003"
+          ],
+          "findings": "Stage 1 blind inspection of CERT-6100-003.webp verified bound 1910 Dialect Notes Vol. III, Part VI, p. 468 and Leiden offprint wrapper for 'Over bant; onder strant', bounded strictly as a 1910 contextual parallel.",
+          "objections": [],
+          "material_fingerprint_at_review": "4e233ee790080cae7b5150779e625042e9ce83499347af4742efedc378561607",
+          "evidence_fingerprints_at_review": {
+            "CERT-6100-003": "56418e260a9fd043d633535ca8396f861ddd62792b12a8f81a141420f30c0046"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    }
+  ]
+}
