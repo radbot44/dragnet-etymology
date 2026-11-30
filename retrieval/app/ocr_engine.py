@@ -2,16 +2,20 @@
 
 from __future__ import annotations
 
+import io
 import logging
 import re
 import shutil
 import subprocess
 import tempfile
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
+from PIL import Image
 from rapidfuzz import fuzz
 
+from .image_ops import encode_ocr_png, preprocess_image_for_ocr, segment_broadsheet_columns
 from .models import OcrVariantMatch
 
 logger = logging.getLogger("dragnet.retrieval.ocr")
@@ -288,21 +292,34 @@ def resolve_tesseract_binary(configured_path: Optional[str] = None) -> Optional[
     return None
 
 
-def run_local_tesseract_ocr(
-    image_bytes: bytes,
+@dataclass
+class TesseractOcrResult:
+    text: str
+    invoked: bool = False
+    exit_code: Optional[int] = None
+    stderr: Optional[str] = None
+    psm_used: Optional[int] = None
+    ocr_mode_used: str = "single_column"
+    columns_segmented: int = 1
+    preprocessing_applied: List[str] = field(default_factory=list)
+    source_image_width: Optional[int] = None
+    source_image_height: Optional[int] = None
+    failure_reason: Optional[str] = None
+
+
+def _invoke_tesseract_on_png(
+    exe: str,
+    png_bytes: bytes,
     *,
-    configured_path: Optional[str] = None,
-    timeout_seconds: float = 30.0,
-) -> Optional[str]:
-    exe = resolve_tesseract_binary(configured_path)
-    if not exe:
-        return None
+    psm: int,
+    timeout_seconds: float,
+) -> Tuple[str, Optional[int], str, Optional[str]]:
     with tempfile.TemporaryDirectory(prefix="dragnet_ocr_") as td:
         img_path = Path(td) / "page.png"
-        img_path.write_bytes(image_bytes)
+        img_path.write_bytes(png_bytes)
         try:
             proc = subprocess.run(
-                [exe, str(img_path), "stdout", "--oem", "1", "--psm", "3", "-l", "eng"],
+                [exe, str(img_path), "stdout", "--oem", "1", "--psm", str(psm), "-l", "eng"],
                 capture_output=True,
                 text=True,
                 encoding="utf-8",
@@ -310,13 +327,114 @@ def run_local_tesseract_ocr(
                 timeout=timeout_seconds,
                 check=False,
             )
+            stderr_clean = (proc.stderr or "").strip()[:500]
             if proc.returncode != 0:
-                logger.warning("Tesseract exited with code %d: %s", proc.returncode, proc.stderr[:300])
-                return None
-            return proc.stdout
+                return "", proc.returncode, stderr_clean, f"Tesseract exited with code {proc.returncode}: {stderr_clean}"
+            return proc.stdout or "", proc.returncode, stderr_clean, None
         except subprocess.TimeoutExpired:
-            logger.warning("Local Tesseract OCR timed out after %.1fs", timeout_seconds)
-            return None
+            return "", None, "", f"Local Tesseract OCR timed out after {timeout_seconds:.1f}s (psm={psm})."
         except OSError as exc:
-            logger.warning("Failed to invoke local Tesseract OCR: %s", exc)
-            return None
+            return "", None, "", f"Failed to invoke local Tesseract OCR: {exc}"
+
+
+def run_local_tesseract_ocr(
+    image_bytes: bytes,
+    *,
+    configured_path: Optional[str] = None,
+    timeout_seconds: float = 45.0,
+    ocr_mode: str = "auto",
+    tesseract_psm: Optional[int] = None,
+    preprocess: bool = True,
+) -> TesseractOcrResult:
+    """Run deterministic local Tesseract OCR with preprocessing, column segmentation, and full diagnostics."""
+    exe = resolve_tesseract_binary(configured_path)
+    if not exe:
+        return TesseractOcrResult(
+            text="",
+            invoked=False,
+            failure_reason="Local Tesseract binary not found on host.",
+        )
+
+    try:
+        with Image.open(io.BytesIO(image_bytes)) as opened:
+            opened.load()
+            img = opened.convert("RGB")
+    except Exception as exc:
+        return TesseractOcrResult(
+            text="",
+            invoked=False,
+            failure_reason=f"Could not decode image for local OCR: {exc}",
+        )
+
+    src_w, src_h = img.size
+    steps: List[str] = []
+    work_img: Image.Image = img
+    if preprocess:
+        work_img, steps = preprocess_image_for_ocr(img)
+
+    # Decide single-column vs multi-column broadsheet segmentation using width + broadsheet aspect ratio (>= 0.70)
+    # Single-column book pages are narrower (aspect ~0.58-0.65); 19th-c. broadsheets are wider (aspect ~0.75-0.85).
+    aspect_ratio = src_w / float(max(src_h, 1))
+    use_multi = ocr_mode == "multi_column" or (ocr_mode == "auto" and src_w >= 2500 and aspect_ratio >= 0.70)
+
+    if use_multi:
+        strips = segment_broadsheet_columns(work_img, num_strips=0, overlap_ratio=0.04)
+        psm = tesseract_psm or 6  # PSM 6: uniform block of text per segmented column strip
+        per_strip_timeout = max(10.0, timeout_seconds / max(1, len(strips)) * 1.5)
+        col_texts: List[str] = []
+        last_rc: Optional[int] = None
+        stderr_notes: List[str] = []
+        for idx, (_l, _r, strip_img) in enumerate(strips, start=1):
+            png = encode_ocr_png(strip_img, dpi=300)
+            txt, rc, err, fail = _invoke_tesseract_on_png(exe, png, psm=psm, timeout_seconds=per_strip_timeout)
+            last_rc = rc
+            if err:
+                stderr_notes.append(f"col{idx}: {err[:120]}")
+            if fail:
+                stderr_notes.append(f"col{idx}: {fail[:120]}")
+            if txt.strip():
+                col_texts.append(f"--- [Column {idx}/{len(strips)}] ---\n{txt.strip()}")
+
+        combined = "\n\n".join(col_texts)
+        failure = None if combined.strip() else (
+            "; ".join(stderr_notes[:3]) or "Tesseract returned 0 characters across all segmented columns."
+        )
+        return TesseractOcrResult(
+            text=combined,
+            invoked=True,
+            exit_code=last_rc,
+            stderr="; ".join(stderr_notes[:3]) or None,
+            psm_used=psm,
+            ocr_mode_used="multi_column",
+            columns_segmented=len(strips),
+            preprocessing_applied=steps,
+            source_image_width=src_w,
+            source_image_height=src_h,
+            failure_reason=failure,
+        )
+
+    # Single-column / book page OCR
+    psm = tesseract_psm or 3
+    png = encode_ocr_png(work_img, dpi=300)
+    txt, rc, err, fail = _invoke_tesseract_on_png(exe, png, psm=psm, timeout_seconds=timeout_seconds)
+
+    # If default PSM 3 returns 0 characters on a valid image, retry once with PSM 6 (uniform text block)
+    if not txt.strip() and tesseract_psm is None and fail is None:
+        txt2, rc2, err2, fail2 = _invoke_tesseract_on_png(exe, png, psm=6, timeout_seconds=timeout_seconds)
+        if txt2.strip():
+            txt, rc, err, fail, psm = txt2, rc2, err2, fail2, 6
+
+    failure = fail or (None if txt.strip() else "Tesseract exited 0 but returned 0 characters.")
+    return TesseractOcrResult(
+        text=txt,
+        invoked=True,
+        exit_code=rc,
+        stderr=err or None,
+        psm_used=psm,
+        ocr_mode_used="single_column",
+        columns_segmented=1,
+        preprocessing_applied=steps,
+        source_image_width=src_w,
+        source_image_height=src_h,
+        failure_reason=failure,
+    )

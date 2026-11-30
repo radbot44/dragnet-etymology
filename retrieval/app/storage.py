@@ -40,6 +40,9 @@ CREATE TABLE IF NOT EXISTS artifacts (
     content_sha256 TEXT NOT NULL,
     width INTEGER,
     height INTEGER,
+    native_width INTEGER,
+    native_height INTEGER,
+    native_artifact_id TEXT,
     total_pages INTEGER,
     extracted_from_pdf INTEGER NOT NULL DEFAULT 0,
     parent_artifact_id TEXT,
@@ -120,7 +123,26 @@ class RetrievalStorage:
         self._conn = sqlite3.connect(str(self._db_path), check_same_thread=False)
         self._conn.row_factory = sqlite3.Row
         self._conn.executescript(SCHEMA_SQL)
+        self._migrate_schema()
         self._conn.commit()
+
+    def _migrate_schema(self) -> None:
+        """Idempotently add new columns to existing SQLite databases."""
+        cols = {
+            row["name"]
+            for row in self._conn.execute("PRAGMA table_info(artifacts)").fetchall()
+        }
+        for col_name, col_type in (
+            ("native_width", "INTEGER"),
+            ("native_height", "INTEGER"),
+            ("native_artifact_id", "TEXT"),
+        ):
+            if col_name not in cols:
+                self._conn.execute(f"ALTER TABLE artifacts ADD COLUMN {col_name} {col_type}")
+        # Clean up any legacy empty/unavailable OCR documents so retries succeed
+        self._conn.execute(
+            "DELETE FROM ocr_documents WHERE char_count = 0 OR ocr_source = 'unavailable' OR TRIM(text_content) = ''"
+        )
 
     def close(self) -> None:
         with self._lock:
@@ -200,6 +222,9 @@ class RetrievalStorage:
         provenance: ProvenanceRecord,
         width: Optional[int] = None,
         height: Optional[int] = None,
+        native_width: Optional[int] = None,
+        native_height: Optional[int] = None,
+        native_artifact_id: Optional[str] = None,
         total_pages: Optional[int] = None,
         extracted_from_pdf: bool = False,
         parent_artifact_id: Optional[str] = None,
@@ -228,9 +253,10 @@ class RetrievalStorage:
                 INSERT OR REPLACE INTO artifacts (
                     artifact_id, cache_key, kind, provider, item_id, page_number,
                     file_name, mime_type, byte_size, content_sha256, width, height,
+                    native_width, native_height, native_artifact_id,
                     total_pages, extracted_from_pdf, parent_artifact_id, provenance_json,
                     created_at, last_accessed_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     artifact_id,
@@ -245,6 +271,9 @@ class RetrievalStorage:
                     content_sha256,
                     width,
                     height,
+                    native_width,
+                    native_height,
+                    native_artifact_id,
                     total_pages,
                     1 if extracted_from_pdf else 0,
                     parent_artifact_id,
@@ -254,7 +283,10 @@ class RetrievalStorage:
                 ),
             )
             self._conn.commit()
-            self._evict_if_over_limit(protect_ids={artifact_id})
+            protect = {artifact_id}
+            if native_artifact_id:
+                protect.add(native_artifact_id)
+            self._evict_if_over_limit(protect_ids=protect)
             row = self._conn.execute(
                 "SELECT * FROM artifacts WHERE artifact_id = ?", (artifact_id,)
             ).fetchone()
@@ -309,7 +341,10 @@ class RetrievalStorage:
         ocr_source: str,
         provenance: ProvenanceRecord,
         text_content: str,
-    ) -> str:
+    ) -> Optional[str]:
+        """Persist non-empty OCR text into SQLite and FTS5. Never caches empty or failed OCR."""
+        if ocr_source == "unavailable" or not text_content or not text_content.strip():
+            return None
         ocr_id = hashlib.sha256(
             f"ocr:{provider}:{item_id}:{page_number}:{ocr_source}:{artifact_id or ''}".encode("utf-8")
         ).hexdigest()[:24]
@@ -341,18 +376,31 @@ class RetrievalStorage:
                 ),
             )
             self._conn.execute("DELETE FROM ocr_fts WHERE ocr_id = ?", (ocr_id,))
-            if text_content.strip():
-                self._conn.execute(
-                    "INSERT INTO ocr_fts (ocr_id, provider, item_id, text_content) VALUES (?, ?, ?, ?)",
-                    (ocr_id, provider, item_id, text_content),
-                )
+            self._conn.execute(
+                "INSERT INTO ocr_fts (ocr_id, provider, item_id, text_content) VALUES (?, ?, ?, ?)",
+                (ocr_id, provider, item_id, text_content),
+            )
             self._conn.commit()
         return ocr_id
+
+    def delete_ocr_for_artifact(self, artifact_id: str) -> None:
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT ocr_id FROM ocr_documents WHERE artifact_id = ?", (artifact_id,)
+            ).fetchall()
+            for r in rows:
+                self._conn.execute("DELETE FROM ocr_fts WHERE ocr_id = ?", (r["ocr_id"],))
+            self._conn.execute("DELETE FROM ocr_documents WHERE artifact_id = ?", (artifact_id,))
+            self._conn.commit()
 
     def get_ocr_for_artifact(self, artifact_id: str) -> Optional[Dict[str, Any]]:
         with self._lock:
             row = self._conn.execute(
-                "SELECT * FROM ocr_documents WHERE artifact_id = ? ORDER BY created_at DESC LIMIT 1",
+                """
+                SELECT * FROM ocr_documents
+                WHERE artifact_id = ? AND char_count > 0 AND ocr_source != 'unavailable'
+                ORDER BY created_at DESC LIMIT 1
+                """,
                 (artifact_id,),
             ).fetchone()
             return self._row_to_ocr_dict(row) if row else None

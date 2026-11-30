@@ -17,7 +17,7 @@ class ProviderRateLimitConfig:
 
 
 DEFAULT_PROVIDER_RATE_LIMITS: Dict[str, ProviderRateLimitConfig] = {
-    "loc": ProviderRateLimitConfig(requests_per_second=0.4, burst=2, max_concurrency=2),
+    "loc": ProviderRateLimitConfig(requests_per_second=0.3, burst=1, max_concurrency=1),
     "internet_archive": ProviderRateLimitConfig(requests_per_second=0.5, burst=2, max_concurrency=2),
     "wikimedia_commons": ProviderRateLimitConfig(requests_per_second=1.0, burst=3, max_concurrency=2),
 }

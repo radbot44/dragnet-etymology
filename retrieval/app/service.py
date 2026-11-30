@@ -22,6 +22,7 @@ from .models import (
     GetPageOcrRequest,
     GetPageOcrResponse,
     GetRetrievalStatusResponse,
+    OcrDiagnostics,
     ProviderStatus,
     RequestSourceAccessRequest,
     RequestSourceAccessResponse,
@@ -209,6 +210,9 @@ class ArchivalRetrievalService:
                     provenance=meta["provenance"],
                     width=meta["width"],
                     height=meta["height"],
+                    native_width=meta.get("native_width") or meta["width"],
+                    native_height=meta.get("native_height") or meta["height"],
+                    native_resolution_preserved=bool(meta.get("native_artifact_id")),
                     total_pages=meta["total_pages"],
                     extracted_from_pdf=meta["extracted_from_pdf"],
                     artifact_path_url=f"/v1/artifacts/{meta['artifact_id']}",
@@ -252,6 +256,38 @@ class ArchivalRetrievalService:
                     timeout=self.settings.processing_timeout_seconds,
                 )
 
+            # Preserve native high-resolution master separately when source exceeds preview max_dimension
+            native_artifact_id: Optional[str] = None
+            if rendered.native_bytes and rendered.native_mime_type:
+                native_cache_key = self.storage.compute_cache_key(
+                    "native_image",
+                    req.provider,
+                    req.item_id,
+                    req.source_url or "",
+                    req.page_number,
+                )
+                existing_native = self.storage.get_artifact_by_cache_key(native_cache_key)
+                if existing_native:
+                    native_artifact_id = existing_native["artifact_id"]
+                else:
+                    saved_native = self.storage.put_artifact(
+                        cache_key=native_cache_key,
+                        kind="native_image",
+                        provider=req.provider,
+                        item_id=req.item_id,
+                        page_number=req.page_number,
+                        mime_type=rendered.native_mime_type,
+                        data=rendered.native_bytes,
+                        provenance=payload.provenance,
+                        width=rendered.native_width,
+                        height=rendered.native_height,
+                        native_width=rendered.native_width,
+                        native_height=rendered.native_height,
+                        total_pages=rendered.total_pages or payload.total_pages,
+                        extracted_from_pdf=payload.is_pdf,
+                    )
+                    native_artifact_id = saved_native["artifact_id"]
+
             saved = self.storage.put_artifact(
                 cache_key=cache_key,
                 kind="page_image",
@@ -263,6 +299,9 @@ class ArchivalRetrievalService:
                 provenance=payload.provenance,
                 width=rendered.width,
                 height=rendered.height,
+                native_width=rendered.native_width,
+                native_height=rendered.native_height,
+                native_artifact_id=native_artifact_id,
                 total_pages=rendered.total_pages or payload.total_pages,
                 extracted_from_pdf=payload.is_pdf,
             )
@@ -287,6 +326,9 @@ class ArchivalRetrievalService:
                 provenance=saved["provenance"],
                 width=rendered.width,
                 height=rendered.height,
+                native_width=rendered.native_width,
+                native_height=rendered.native_height,
+                native_resolution_preserved=native_artifact_id is not None,
                 total_pages=saved["total_pages"],
                 extracted_from_pdf=payload.is_pdf,
                 artifact_path_url=f"/v1/artifacts/{saved['artifact_id']}",
@@ -315,27 +357,41 @@ class ArchivalRetrievalService:
         try:
             artifact_meta: Optional[Dict[str, Any]] = None
             artifact_bytes: Optional[bytes] = None
+            used_native_resolution = False
+
             if req.artifact_id:
-                existing = self.storage.get_ocr_for_artifact(req.artifact_id)
-                if existing and req.prefer_existing_ocr:
-                    text = existing["text_content"]
-                    truncated = len(text) > req.max_chars
-                    self.storage.record_job_finish(job_id, "completed", detail=f"cache_hit ocr={existing['ocr_id']}")
-                    return GetPageOcrResponse(
-                        artifact_id=req.artifact_id,
-                        ocr_id=existing["ocr_id"],
-                        ocr_source=existing["ocr_source"],
-                        provenance=existing["provenance"],
-                        text=text[: req.max_chars],
-                        truncated=truncated,
-                        char_count=len(text),
-                        word_count=existing["word_count"],
-                        indexed_in_fts=True,
-                    )
+                if req.force_retry:
+                    self.storage.delete_ocr_for_artifact(req.artifact_id)
+                elif req.prefer_existing_ocr:
+                    existing = self.storage.get_ocr_for_artifact(req.artifact_id)
+                    if existing and existing.get("char_count", 0) > 0:
+                        text = existing["text_content"]
+                        truncated = len(text) > req.max_chars
+                        self.storage.record_job_finish(job_id, "completed", detail=f"cache_hit ocr={existing['ocr_id']}")
+                        return GetPageOcrResponse(
+                            artifact_id=req.artifact_id,
+                            ocr_id=existing["ocr_id"],
+                            ocr_source=existing["ocr_source"],
+                            provenance=existing["provenance"],
+                            text=text[: req.max_chars],
+                            truncated=truncated,
+                            char_count=len(text),
+                            word_count=existing["word_count"],
+                            indexed_in_fts=True,
+                            cached=True,
+                        )
+
                 tup = self.storage.read_artifact_bytes(req.artifact_id)
                 if not tup:
                     raise ValueError(f"Unknown artifact_id '{req.artifact_id}'.")
                 artifact_bytes, artifact_meta = tup
+                # Prefer cached native high-resolution master for local OCR if available
+                native_id = artifact_meta.get("native_artifact_id")
+                if native_id:
+                    native_tup = self.storage.read_artifact_bytes(native_id)
+                    if native_tup:
+                        artifact_bytes = native_tup[0]
+                        used_native_resolution = True
 
             provider_id = req.provider or (artifact_meta["provider"] if artifact_meta else None)
             item_id = req.item_id or (artifact_meta["item_id"] if artifact_meta else None)
@@ -347,35 +403,57 @@ class ArchivalRetrievalService:
             text: Optional[str] = None
             ocr_source = "unavailable"
             provenance = artifact_meta["provenance"] if artifact_meta else None
+            diag = OcrDiagnostics(used_native_resolution=used_native_resolution)
 
             if req.prefer_existing_ocr:
-                archive_text, fetched_prov = await prov.fetch_ocr_text(
-                    self.http,
-                    item_id=item_id,
-                    page_number=page_num or 1,
-                    source_url=req.source_url,
-                )
-                provenance = provenance or fetched_prov
-                if archive_text and archive_text.strip():
-                    text = archive_text
-                    ocr_source = "archive_ocr"
+                try:
+                    archive_text, fetched_prov = await prov.fetch_ocr_text(
+                        self.http,
+                        item_id=item_id,
+                        page_number=page_num or 1,
+                        source_url=req.source_url,
+                    )
+                    provenance = provenance or fetched_prov
+                    if archive_text and archive_text.strip():
+                        text = archive_text
+                        ocr_source = "archive_ocr"
+                except Exception as exc:
+                    diag.archive_ocr_error = str(exc)[:300]
+                    logger.warning("Archive OCR fetch failed for %s/%s: %s", provider_id, item_id, exc)
+                    if provenance is None:
+                        raise
 
             if not text and req.run_local_ocr_fallback and artifact_bytes is not None:
-                local_text = await asyncio.wait_for(
+                ocr_timeout = max(self.settings.processing_timeout_seconds, 60.0)
+                tess_res = await asyncio.wait_for(
                     asyncio.to_thread(
                         run_local_tesseract_ocr,
                         artifact_bytes,
                         configured_path=self.settings.tesseract_cmd,
-                        timeout_seconds=self.settings.processing_timeout_seconds,
+                        timeout_seconds=ocr_timeout,
+                        ocr_mode=req.ocr_mode,
+                        tesseract_psm=req.tesseract_psm,
+                        preprocess=req.preprocess,
                     ),
-                    timeout=self.settings.processing_timeout_seconds + 2.0,
+                    timeout=ocr_timeout + 5.0,
                 )
-                if local_text and local_text.strip():
-                    text = local_text
+                diag.tesseract_invoked = tess_res.invoked
+                diag.tesseract_exit_code = tess_res.exit_code
+                diag.tesseract_stderr = tess_res.stderr
+                diag.psm_used = tess_res.psm_used
+                diag.ocr_mode_used = tess_res.ocr_mode_used
+                diag.columns_segmented = tess_res.columns_segmented
+                diag.preprocessing_applied = tess_res.preprocessing_applied
+                diag.source_image_width = tess_res.source_image_width
+                diag.source_image_height = tess_res.source_image_height
+                diag.failure_reason = tess_res.failure_reason
+                if tess_res.text and tess_res.text.strip():
+                    text = tess_res.text
                     ocr_source = "local_tesseract"
 
             assert provenance is not None
             final_text = text or ""
+            # Never cache or index empty / failed OCR results
             ocr_id = self.storage.save_ocr_document(
                 artifact_id=req.artifact_id,
                 provider=provider_id,
@@ -386,7 +464,13 @@ class ArchivalRetrievalService:
                 text_content=final_text,
             )
             truncated = len(final_text) > req.max_chars
-            self.storage.record_job_finish(job_id, "completed", detail=f"source={ocr_source} chars={len(final_text)}")
+            indexed = ocr_id is not None
+            job_status = "completed" if indexed else "failed"
+            self.storage.record_job_finish(
+                job_id,
+                job_status,
+                detail=f"source={ocr_source} chars={len(final_text)}" + (f" err={diag.failure_reason[:120]}" if diag.failure_reason else ""),
+            )
             return GetPageOcrResponse(
                 artifact_id=req.artifact_id,
                 ocr_id=ocr_id,
@@ -396,7 +480,9 @@ class ArchivalRetrievalService:
                 truncated=truncated,
                 char_count=len(final_text),
                 word_count=len(final_text.split()),
-                indexed_in_fts=bool(final_text.strip()),
+                indexed_in_fts=indexed,
+                cached=False,
+                diagnostics=diag,
             )
         except Exception as exc:
             self.storage.record_job_finish(job_id, "failed", detail=str(exc)[:240])
@@ -460,8 +546,18 @@ class ArchivalRetrievalService:
         if not raw_tuple:
             raise ValueError(f"Unknown artifact_id '{req.artifact_id}'.")
         img_bytes, parent_meta = raw_tuple
+        is_native_source = False
+        # For normalized coordinates, crop directly from native-res master if preserved (true native pixels!)
+        if req.normalized and parent_meta.get("native_artifact_id"):
+            native_tup = self.storage.read_artifact_bytes(parent_meta["native_artifact_id"])
+            if native_tup:
+                img_bytes = native_tup[0]
+                is_native_source = True
+        elif not parent_meta.get("native_artifact_id"):
+            # Source image was already at native resolution (<= max_dimension)
+            is_native_source = True
 
-        cropped_bytes, mime, w, h, box = await asyncio.wait_for(
+        cropped_bytes, mime, w, h, box, src_w, src_h, res_source = await asyncio.wait_for(
             asyncio.to_thread(
                 crop_image_region,
                 img_bytes,
@@ -473,6 +569,7 @@ class ArchivalRetrievalService:
                 upscale=req.upscale,
                 enhance_contrast=req.enhance_contrast,
                 image_format=req.image_format,
+                is_native_source=is_native_source,
             ),
             timeout=self.settings.processing_timeout_seconds,
         )
@@ -488,6 +585,8 @@ class ArchivalRetrievalService:
             provenance=parent_meta["provenance"],
             width=w,
             height=h,
+            native_width=src_w,
+            native_height=src_h,
             parent_artifact_id=req.artifact_id,
         )
         b64, omit_reason = self._encode_inline_image(cropped_bytes, req.include_image_base64)
@@ -498,6 +597,10 @@ class ArchivalRetrievalService:
             crop_box_pixels=box,
             width=w,
             height=h,
+            source_width=src_w,
+            source_height=src_h,
+            resolution_source=res_source,  # type: ignore[arg-type]
+            upscale_factor=req.upscale,
             artifact_path_url=f"/v1/artifacts/{saved['artifact_id']}",
             image_mime_type=mime,
             image_base64=b64,

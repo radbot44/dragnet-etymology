@@ -197,20 +197,25 @@ class InternetArchiveProvider(ArchiveProvider):
         )
         details_url = f"https://archive.org/details/{quote(identifier)}/page/n{max(0, page_number - 1)}"
 
-        # 1. Prefer IA IIIF page image endpoint (avoids downloading huge multi-hundred-MB PDFs!)
+        # 1. Prefer IA IIIF page image endpoint at native/high resolution (avoids crushing dense newsprint!)
         leaf_index = max(0, page_number - 1)
-        iiif_url = f"https://iiif.archive.org/iiif/{quote(identifier)}${leaf_index}/full/1800,/0/default.jpg"
+        iiif_candidates = [
+            f"https://iiif.archive.org/iiif/{quote(identifier)}${leaf_index}/full/max/0/default.jpg",
+            f"https://iiif.archive.org/iiif/{quote(identifier)}${leaf_index}/full/1800,/0/default.jpg",
+        ]
         asset_resp = None
         is_pdf = False
         warning: Optional[str] = None
 
-        try:
-            asset_resp = await http.get_bytes("internet_archive", iiif_url)
-            if not asset_resp.content_type.startswith("image/"):
+        for iiif_url in iiif_candidates:
+            try:
+                cand_resp = await http.get_bytes("internet_archive", iiif_url)
+                if cand_resp.content_type.startswith("image/"):
+                    asset_resp = cand_resp
+                    break
+            except RetrievalFetchError as exc:
+                logger.info("IA IIIF fetch unavailable at %s (%s); trying fallback.", iiif_url, exc)
                 asset_resp = None
-        except RetrievalFetchError as exc:
-            logger.info("IA IIIF fetch unavailable for %s leaf %d (%s); falling back to open image/PDF.", identifier, leaf_index, exc)
-            asset_resp = None
 
         # 2. Fallback to open image file or bounded PDF file in item metadata
         if asset_resp is None:

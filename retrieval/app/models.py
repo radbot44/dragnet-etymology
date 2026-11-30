@@ -132,6 +132,9 @@ class FetchArchivePageResponse(BaseModel):
     provenance: ProvenanceRecord
     width: Optional[int] = None
     height: Optional[int] = None
+    native_width: Optional[int] = None
+    native_height: Optional[int] = None
+    native_resolution_preserved: bool = False
     total_pages: Optional[int] = None
     extracted_from_pdf: bool = False
     artifact_path_url: str = Field(..., description="Authenticated relative path to fetch raw image bytes.")
@@ -148,6 +151,21 @@ class FetchArchivePageResponse(BaseModel):
 # 3. get_page_ocr
 # ---------------------------------------------------------------------------
 
+class OcrDiagnostics(BaseModel):
+    tesseract_invoked: bool = False
+    tesseract_exit_code: Optional[int] = None
+    tesseract_stderr: Optional[str] = None
+    psm_used: Optional[int] = None
+    ocr_mode_used: str = "single_column"
+    columns_segmented: int = 1
+    preprocessing_applied: List[str] = Field(default_factory=list)
+    source_image_width: Optional[int] = None
+    source_image_height: Optional[int] = None
+    used_native_resolution: bool = False
+    archive_ocr_error: Optional[str] = None
+    failure_reason: Optional[str] = None
+
+
 class GetPageOcrRequest(BaseModel):
     artifact_id: Optional[str] = Field(None, description="Previously fetched artifact_id from fetch_archive_page.")
     provider: Optional[ProviderId] = None
@@ -156,12 +174,24 @@ class GetPageOcrRequest(BaseModel):
     source_url: Optional[str] = None
     prefer_existing_ocr: bool = Field(True, description="Use archive-supplied OCR before attempting local Tesseract OCR.")
     run_local_ocr_fallback: bool = Field(True, description="Run local Tesseract OCR if archive OCR is absent and Tesseract is installed.")
+    force_retry: bool = Field(False, description="Bypass any cached OCR document and re-run extraction.")
+    ocr_mode: Literal["auto", "single_column", "multi_column"] = Field(
+        "auto",
+        description="Layout mode for local Tesseract OCR ('auto' segments wide dense newspapers into columns).",
+    )
+    tesseract_psm: Optional[int] = Field(
+        None,
+        ge=1,
+        le=13,
+        description="Optional explicit Tesseract --psm override (default: 3 for books, 4/6 for newspaper columns).",
+    )
+    preprocess: bool = Field(True, description="Apply deterministic grayscale/contrast/sharpen preprocessing before local OCR.")
     max_chars: int = Field(50000, ge=500, le=200000)
 
 
 class GetPageOcrResponse(BaseModel):
     artifact_id: Optional[str] = None
-    ocr_id: str
+    ocr_id: Optional[str] = None
     ocr_source: Literal["archive_ocr", "pdf_text_layer", "local_tesseract", "unavailable"]
     provenance: ProvenanceRecord
     text: str
@@ -169,6 +199,8 @@ class GetPageOcrResponse(BaseModel):
     char_count: int = 0
     word_count: int = 0
     indexed_in_fts: bool = False
+    cached: bool = False
+    diagnostics: Optional[OcrDiagnostics] = None
     evidence_warning: str = (
         "OCR text is an unverified search aid only (Trap B). Never promote an OCR match without inspecting the page scan."
     )
@@ -243,6 +275,10 @@ class ExtractScanRegionResponse(BaseModel):
     crop_box_pixels: Dict[str, int]
     width: int
     height: int
+    source_width: Optional[int] = None
+    source_height: Optional[int] = None
+    resolution_source: Literal["native_crop", "preview_crop", "artificially_upscaled"] = "preview_crop"
+    upscale_factor: float = 1.0
     artifact_path_url: str
     image_mime_type: str
     image_base64: Optional[str] = None
