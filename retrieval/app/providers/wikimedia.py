@@ -38,6 +38,16 @@ class WikimediaCommonsProvider(ArchiveProvider):
             parsed = urlparse(raw)
             if "/wiki/" in parsed.path:
                 raw = unquote(parsed.path.split("/wiki/", 1)[1])
+            elif "/wikipedia/commons/" in parsed.path:
+                # Handle direct upload.wikimedia.org/wikipedia/commons/<hash1>/<hash2>/<filename>
+                # as well as /wikipedia/commons/thumb/<hash1>/<hash2>/<filename>/<size>px-<filename>
+                parts = [p for p in parsed.path.split("/") if p]
+                if "thumb" in parts:
+                    t_idx = parts.index("thumb")
+                    if len(parts) > t_idx + 3:
+                        raw = unquote(parts[t_idx + 3])
+                elif parts:
+                    raw = unquote(parts[-1])
         if not raw.lower().startswith("file:"):
             raw = f"File:{raw}"
         return raw.replace("_", " ")

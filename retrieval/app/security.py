@@ -35,12 +35,13 @@ PROVIDER_ALLOWED_HOSTS: dict[str, Set[str]] = {
     },
 }
 
-# Permitted subdomain suffixes for dynamic IA storage nodes (e.g., ia801405.us.archive.org)
+# Permitted subdomain suffixes for dynamic IA storage/CDN nodes
+# (e.g., ia801405.us.archive.org, dn721603.ca.archive.org, dn760101.eu.archive.org)
 PROVIDER_ALLOWED_HOST_PATTERNS: dict[str, Tuple[re.Pattern[str], ...]] = {
     "loc": (),
     "internet_archive": (
-        re.compile(r"^ia\d+\.us\.archive\.org$", re.IGNORECASE),
-        re.compile(r"^dn\d+\.ca\.us\.archive\.org$", re.IGNORECASE),
+        re.compile(r"^ia\d+\.(?:us|ca|eu)\.archive\.org$", re.IGNORECASE),
+        re.compile(r"^dn\d+\.(?:ca|eu|us)(?:\.us)?\.archive\.org$", re.IGNORECASE),
     ),
     "wikimedia_commons": (),
 }
@@ -81,8 +82,8 @@ def is_host_allowed_for_provider(provider: str, hostname: str) -> bool:
 def get_provider_allowed_hosts_display(provider: str) -> list[str]:
     hosts = sorted(PROVIDER_ALLOWED_HOSTS.get(provider, set()) - {"ia600000.us.archive.org"})
     if provider == "internet_archive":
-        hosts.append("ia*.us.archive.org")
-        hosts.append("dn*.ca.us.archive.org")
+        hosts.append("ia*.{us,ca,eu}.archive.org")
+        hosts.append("dn*.{ca,eu,us}.archive.org")
     return hosts
 
 

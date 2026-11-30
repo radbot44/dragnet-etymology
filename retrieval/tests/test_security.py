@@ -45,7 +45,11 @@ def test_provider_allowlists_strict():
     assert not is_host_allowed_for_provider("loc", "archive.org")
     assert is_host_allowed_for_provider("internet_archive", "archive.org")
     assert is_host_allowed_for_provider("internet_archive", "ia801405.us.archive.org")
+    assert is_host_allowed_for_provider("internet_archive", "dn721603.ca.archive.org")
+    assert is_host_allowed_for_provider("internet_archive", "dn760101.eu.archive.org")
+    assert is_host_allowed_for_provider("internet_archive", "dn720001.us.archive.org")
     assert not is_host_allowed_for_provider("internet_archive", "ia.evil.org")
+    assert not is_host_allowed_for_provider("internet_archive", "dn721603.ca.evil.org")
     assert is_host_allowed_for_provider("wikimedia_commons", "commons.wikimedia.org")
     assert is_host_allowed_for_provider("wikimedia_commons", "upload.wikimedia.org")
 

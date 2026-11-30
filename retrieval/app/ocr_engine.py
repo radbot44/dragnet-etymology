@@ -305,6 +305,8 @@ def run_local_tesseract_ocr(
                 [exe, str(img_path), "stdout", "--oem", "1", "--psm", "3", "-l", "eng"],
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 timeout=timeout_seconds,
                 check=False,
             )
