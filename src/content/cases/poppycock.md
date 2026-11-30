@@ -52,7 +52,7 @@ earliestNewDiscovery:
 establishedFacts:
   - 'Published prior art in OED3—reproduced in Nicoline van der Sijs (2009, p. 274) and Francisco Sánchez Romero (2010, p. 78 n. 36)—attests utterance-initial dismissive "Poppycock" in the July 28, 1852 New-York Daily Times (p. 2, col. 5), retained at discovered status pending authorized access to the paywalled newspaper scan (CERT-6100-001).'
   - 'Full-page primary newsprint from the July 30, 1864 Philadelphia Evening Telegraph (Fifth Edition, p. 4, cols. 5–6, signed "A. WARD.") attests "such another pack of poppycock gabblers as the present Congress of the United States of America" (CERT-6100-004).'
-  - 'Line-by-line collation proves the July 30, 1864 Evening Telegraph column (CERT-6100-004) and Part I, Chapter III ("Things in New York", p. 35) of Carleton''s 1865 Artemus Ward; His Travels (CERT-6100-002) belong to the exact same textual family, with 1864 "search Goddlemity''s footstool" bowdlerized to 1865 "sarch the earth".'
+  - 'Line-by-line collation proves the July 30, 1864 Evening Telegraph column (CERT-6100-004) and Part I, Chapter III ("Things in New York", p. 35) of Carleton''s 1865 Artemus Ward; His Travels (CERT-6100-002) belong to the exact same textual family, with 1864 "search Goddlemity''s footstool" revised to 1865 "sarch the earth".'
   - 'J. Dyneley Prince''s 1910 "The Jersey Dutch Dialect" (Dialect Notes Vol. III, Part VI, p. 468, verified across bound volume and Leiden offprint) records Bergen/Passaic County "Over bant; onder strant" ("on top, gay colours; beneath, dung") strictly as a twentieth-century contextual analogue for dung-based anti-foppery ridicule, not an occurrence of poppycock or pre-1852 donor proof (CERT-6100-003).'
 originHypothesis:
   label: 'Disputed Dutch scatological compound (poppekak / poppestront) vs. American burlesque compounding'
@@ -72,7 +72,7 @@ chronologyTimeline:
   - date: '1865'
     form: 'poppycock'
     source: 'Artemus Ward; His Travels, Part I, Ch. III, p. 35'
-    note: 'Bowdlerized book revision ("sarch the earth ... pack of poppycock gabblers") of the July 1864 sketch.'
+    note: 'Revised book version ("sarch the earth ... pack of poppycock gabblers") of the July 1864 sketch.'
     certId: 'CERT-6100-002'
   - date: '1910'
     form: 'Over bant; onder strant'
@@ -98,7 +98,7 @@ reuseKit:
   wikipediaGuidance: 'Cite OED3''s July 28, 1852 New-York Daily Times witness (via van der Sijs 2009, p. 274) as earliest known English evidence, note that Artemus Ward''s famous 1865 congressional quote appeared in newspaper syndication by July 1864, and frame Dutch poppekak / poppestront as a plausible but unproven hypothesis rather than established fact.'
   wiktionaryQuote: "#* '''1864''' July 30, A. Ward [pseudonym; Charles Farrar Browne], “The Great American Showman Returns from California”, in ''The Evening Telegraph'' (Philadelphia), Fifth edition, page 4, column 5:
 #*: I ventur to say that if you search Goddlemity’s footstool all over with a ten-hoss power mikriscope, you won’t be able to find such another pack of '''poppycock''' gabblers as the present Congress of the United States of America."
-  adsLDispatch: 'Case 6100 (poppycock) recovers the full-page July 30, 1864 Philadelphia Evening Telegraph scan of Artemus Ward''s "pack of poppycock gabblers" and proves via full-sketch collation that Carleton''s 1865 book (Part I, Ch. III, p. 35) bowdlerized 1864 "search Goddlemity''s footstool" to "sarch the earth", while stratifying poppekak, unattested *pappekak, and 18th-c. Dutch poppestront.'
+  adsLDispatch: 'Case 6100 (poppycock) recovers the full-page July 30, 1864 Philadelphia Evening Telegraph scan of Artemus Ward''s "pack of poppycock gabblers" and proves via full-sketch collation that Carleton''s 1865 book (Part I, Ch. III, p. 35) changed the 1864 wording "search Goddlemity''s footstool" to "sarch the earth", while stratifying poppekak, unattested *pappekak, and 18th-c. Dutch poppestront.'
   oedSlipSummary: 'No OED submission slips generated: OED3 already cites July 28, 1852 New-York Daily Times, and the 1864 Evening Telegraph witness tightens only the 1865 Artemus Ward literary quotation.'
 ---
 
@@ -108,7 +108,7 @@ Modern scholarship places the earliest known English attestation of *poppycock* 
 
 > 1852 “Justice,” said the policeman, ... “I’m blamed if this will do.” “Poppycock,” answered the Justice, “it’s all right; sit down and mingle.”
 
-Because van der Sijs (2009) and Francisco Sánchez Romero (2010, p. 69) both draw upon *OED Online* rather than constituting independent primary witnesses, and because the original 1852 *New-York Daily Times* page sits behind subscription TimesMachine / ProQuest access, `CERT-6100-001` is preserved strictly at `discovered` status pending authorized primary-scan retrieval. Even in secondary transcription, however, the 1852 courtroom exchange shows *Poppycock* already functioning utterance-initially as a semantically bleached dismissive interjection (`'nonsense!'`), with no trace of literal scatological meaning in English.
+Because van der Sijs (2009) and Francisco Sánchez Romero (2010, p. 78 n. 36) both draw upon *OED Online* rather than constituting independent primary witnesses, and because the original 1852 *New-York Daily Times* page sits behind subscription TimesMachine / ProQuest access, `CERT-6100-001` is preserved strictly at `discovered` status pending authorized primary-scan retrieval. Even in secondary transcription, however, the 1852 courtroom exchange shows *Poppycock* already functioning utterance-initially as a semantically bleached dismissive interjection (`'nonsense!'`), with no trace of literal scatological meaning in English.
 
 ## 2. The 1864–1865 Artemus Ward Textual Family (`CERT-6100-004` & `CERT-6100-002`)
 
@@ -122,7 +122,7 @@ Full-column collation across all eight paragraphs proves that `CERT-6100-004` (J
 | Conditional clause | `I ventur to say that if you search Goddlemity’s footstool all over` | `I venture to say that if you sarch the earth all over` |
 | Target noun phrase | `such another pack of poppycock gabblers as the present Congress of the United States of America.` | `such another pack of poppycock gabblers as the present Congress of the United States of America.` |
 
-When preparing the 1865 book for George W. Carleton, Browne bowdlerized the mild profanity `"Goddlemity's footstool"` (cf. Isaiah 66:1 / Matthew 5:35) to `"the earth"` and adjusted eye-dialect spellings (`ventur` -> `venture`, `search` -> `sarch`), leaving `"pack of poppycock gabblers"` untouched (an even earlier paywalled syndication hit is indexed in the July 20, 1864 *Daily Ohio Statesman*, p. 1). Syntactically, *poppycock* operates in this sketch as an attributive noun modifying *gabblers*, not yet proving an independently lexicalized predicate adjective.
+The 1865 book replaces `"Goddlemity's footstool"` (cf. Isaiah 66:1 / Matthew 5:35) with `"the earth"` and changes eye-dialect spellings (`ventur` -> `venture`, `search` -> `sarch`), leaving `"pack of poppycock gabblers"` untouched. The change is consistent with bowdlerization, but the motivation and responsible editor are not established by collation alone (an even earlier paywalled syndication hit is indexed in the July 20, 1864 *Daily Ohio Statesman*, p. 1). Syntactically, *poppycock* operates in this sketch as an attributive noun modifying *gabblers*, not yet proving an independently lexicalized predicate adjective.
 
 ## 3. Stratifying the Dutch Donor Debate (`CERT-6100-005` & `CERT-6100-003`)
 
