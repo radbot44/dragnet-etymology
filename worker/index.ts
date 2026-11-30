@@ -14,6 +14,8 @@
  *                       (Contents: Read & write, Pull requests: Read & write)
  */
 
+import { ASSIGNMENT_TOOLS, dispatchAssignmentTool } from './agent-assignments';
+
 export interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
   first<T = Record<string, unknown>>(colName?: string): Promise<T | null>;
@@ -1850,6 +1852,7 @@ const READ_SECURITY_META = { securitySchemes: [{ type: 'oauth2', scopes: ['dragn
 const WRITE_SECURITY_META = { securitySchemes: [{ type: 'oauth2', scopes: ['dragnet:write'] }] };
 
 const MCP_TOOLS = [
+  ...ASSIGNMENT_TOOLS,
   {
     name: 'get_profile',
     description:
@@ -2078,6 +2081,7 @@ const COORDINATOR_PROFILE = {
 };
 
 async function dispatchToolCall(name: string, args: Record<string, any>, env: Env): Promise<unknown> {
+  if (ASSIGNMENT_TOOLS.some(tool => tool.name === name)) return dispatchAssignmentTool(name, args, env);
   switch (name) {
     case 'get_profile':
       return COORDINATOR_PROFILE;
@@ -2394,6 +2398,16 @@ function buildOpenApiSpec(origin: string) {
     },
     security: [{ bearerAuth: [] }],
     paths: {
+      ...Object.fromEntries(ASSIGNMENT_TOOLS.map(tool => [
+        '/assignments/' + tool.name,
+        { post: {
+          operationId: tool.name,
+          summary: tool.description,
+          'x-openai-isConsequential': !tool.annotations.readOnlyHint,
+          requestBody: { required: true, content: { 'application/json': { schema: tool.inputSchema } } },
+          responses: { '200': { description: 'Assignment workspace response' } },
+        }},
+      ])),
       '/status': {
         get: {
           operationId: 'getPipelineStatus',
@@ -2672,6 +2686,10 @@ async function handleRestApi(request: Request, url: URL, env: Env): Promise<Resp
     }
     if (request.method === 'POST') {
       const body = (await request.json().catch(() => ({}))) as Record<string, any>;
+      if (sub.startsWith('assignments/')) {
+        const toolName = sub.slice('assignments/'.length);
+        if (ASSIGNMENT_TOOLS.some(tool => tool.name === toolName)) return jsonResponse(await dispatchAssignmentTool(toolName, body, env));
+      }
       if (sub === 'runs/claim') return jsonResponse(await opClaimNextTarget(env, body));
       if (sub === 'runs/resume') return jsonResponse(await opResumePhase2Run(env, body as any));
       if (sub === 'phonetics/score') return jsonResponse(await dispatchToolCall('score_phonetics_and_variants', body, env));
