@@ -2,9 +2,9 @@
 
 ## Scope and disposition
 
-The independent source-first pass visually checked the original 62 locators plus two added alternate carriers. I used source page images, not OCR alone, to check printed date or wrapper, printed page, phrase ink, sense, and reprint context. The final D1 upsert contains 64 citations: 51 agent-verified and 13 still discovered; record types are 19 attestations, 43 contextual records, and two rejected leads.
+The independent source-first pass checked the original citation locators and alternate carriers. Physical page images were used to verify printed date or wrapper, printed page, phrase ink, sense, and reprint context. The D1 readback confirms supported promotions and retained discovery holds.
 
-Promoted rows: 103–105, 110–115, 117–118, 121–124; 201–202, 204–208, 210–215; 301–306, 308; 401–415; and 142. The two rejected leads, 116 and 141, remain discovered. The ten Papers Past raster failures (130–137, 139, 140) and unresolved CERT-5100-203 also remain discovered.
+Promoted rows: 103–105, 110–115, 117–118, 121–124; 201–202, 204–208, 210–215; 301–306, 308; 401–415; and 142. Rejected OCR leads 116 and 141 remain discovered. Papers Past records 130–137, 139, and 140 remain discovered because page rasters were inaccessible; CERT-5100-203 also remains discovered while its page and phrase-bearing ink are unresolved.
 
 ## Trap A: date, edition, and pagination
 
@@ -51,4 +51,4 @@ Papers Past text locators CERT-5100-130 through 137, plus 139 and 140, remained 
 - CERT-5100-213: /scans/out-of-sorts/CERT-5100-213.webp — 453,526 bytes; SHA-256 2def84e902fd6c1685fb7207f5fe571337633c507467f87b7c518bb049d5e83f
 - CERT-5100-406: /scans/out-of-sorts/CERT-5100-406.webp — 236,380 bytes; SHA-256 40f0422749787548e071a3b87b810d1defef24b82f3674e6e7041b7e0659b6f2
 
-D1 upsert receipt: 64 citations; target TGT-025; enforced role redteam.
+D1 upsert receipt: successful; target TGT-025; enforced role redteam.
