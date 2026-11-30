@@ -11,6 +11,7 @@ from app.image_ops import crop_image_region, normalize_raster_image, render_boun
 from app.main import create_app
 from app.models import ProvenanceRecord
 from app.ocr_engine import build_variant_set, compile_dirty_ocr_regex, search_ocr_text_for_variants
+from app.providers.wikimedia import WikimediaCommonsProvider
 from app.service import ArchivalRetrievalService
 from app.storage import RetrievalStorage, utc_now_iso
 from tests.conftest import make_test_pdf_bytes, make_test_png_bytes
@@ -234,3 +235,22 @@ def test_end_to_end_fastapi_with_mocked_providers(test_settings):
         assert stj["cached_artifacts_count"] >= 3
         assert stj["indexed_ocr_documents"] >= 2
         assert stj["pending_source_access_requests"] == 1
+        assert (test_settings.cache_dir / "retrieval.log").is_file()
+
+
+def test_wikimedia_upload_url_normalization():
+    wm = WikimediaCommonsProvider()
+    assert (
+        wm._normalize_file_title(
+            "https://upload.wikimedia.org/wikipedia/commons/9/9d/The_American_slang_dictionary_%28IA_americanslangdic00maitiala%29.pdf",
+            None,
+        )
+        == "File:The American slang dictionary (IA americanslangdic00maitiala).pdf"
+    )
+    assert (
+        wm._normalize_file_title(
+            "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Example_1889.jpg/800px-Example_1889.jpg",
+            None,
+        )
+        == "File:Example 1889.jpg"
+    )

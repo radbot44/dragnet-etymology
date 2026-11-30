@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import logging
+from logging.handlers import RotatingFileHandler
+from pathlib import Path
 import time
 from contextlib import asynccontextmanager
 from typing import Optional
@@ -33,11 +35,23 @@ from .security import SecurityViolationError, extract_bearer_or_header_token, ve
 from .service import ArchivalRetrievalService
 
 
-def configure_console_logging(level: str = "INFO") -> None:
+def configure_console_logging(level: str = "INFO", log_file: Optional[Path] = None) -> None:
+    handlers: list[logging.Handler] = [logging.StreamHandler()]
+    if log_file is not None:
+        log_file.parent.mkdir(parents=True, exist_ok=True)
+        handlers.append(
+            RotatingFileHandler(
+                str(log_file),
+                maxBytes=10 * 1024 * 1024,  # 10 MiB
+                backupCount=3,
+                encoding="utf-8",
+            )
+        )
     logging.basicConfig(
         level=getattr(logging, level.upper(), logging.INFO),
         format="%(asctime)s | %(levelname)-7s | %(name)s | %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
+        handlers=handlers,
         force=True,
     )
 
@@ -48,7 +62,7 @@ def create_app(
     service: Optional[ArchivalRetrievalService] = None,
 ) -> FastAPI:
     cfg = settings or load_settings()
-    configure_console_logging(cfg.log_level)
+    configure_console_logging(cfg.log_level, log_file=cfg.cache_dir / "retrieval.log")
     logger = logging.getLogger("dragnet.retrieval.api")
 
     @asynccontextmanager
