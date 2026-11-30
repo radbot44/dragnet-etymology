@@ -1643,11 +1643,26 @@ async function opOpenCasePullRequest(
   });
   if (Array.isArray(openQuestions.targets)) {
     openQuestions.updated_at = nowIso().slice(0, 10);
+    let matchedTarget = false;
     for (const t of openQuestions.targets) {
       if (t.target_id === run.target_id) {
         t.status = 'published_case';
         t.case_slug = slug;
+        matchedTarget = true;
       }
+    }
+    if (!matchedTarget) {
+      openQuestions.targets.push({
+        target_id: String(target.target_id),
+        headword: String(target.headword || run.headword),
+        category: String(target.category || 'general'),
+        baseline_year: Number(target.baseline_year || 0),
+        baseline_summary: String(target.baseline_summary || `Calibrated baseline (${target.baseline_year || ''})`),
+        open_question: String(target.open_question || `Origin and documentary history of ${target.headword || run.headword}`),
+        status: 'published_case',
+        case_slug: slug,
+      });
+      openQuestions.total_targets = openQuestions.targets.length;
     }
   }
 
