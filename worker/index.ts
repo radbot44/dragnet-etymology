@@ -2398,6 +2398,16 @@ function buildOpenApiSpec(origin: string) {
     },
     security: [{ bearerAuth: [] }],
     paths: {
+      ...Object.fromEntries(ASSIGNMENT_TOOLS.map(tool => [
+        '/assignments/' + tool.name,
+        { post: {
+          operationId: tool.name,
+          summary: tool.description,
+          'x-openai-isConsequential': !tool.annotations.readOnlyHint,
+          requestBody: { required: true, content: { 'application/json': { schema: tool.inputSchema } } },
+          responses: { '200': { description: 'Assignment workspace response' } },
+        }},
+      ])),
       '/status': {
         get: {
           operationId: 'getPipelineStatus',
