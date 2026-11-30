@@ -22,7 +22,7 @@ keywords:
   - health
   - dialect
   - semantic change
-priorArtSummary: 'OED3 dates the health/spirits sense to Samuel Ward’s 1621 The Life of Faith. The cited page has not been inspected here, and OED and the online Ward edition disagree on the page locator. Etymonline also places the phrase in the 1620s and says the original quotation pairs it with “out of tune.” Later dictionaries and printing histories repeat competing explanations, but the primary pages examined here establish examples and senses, not a single origin.'
+priorArtSummary: 'OED3 dates the health/spirits sense to Samuel Ward’s 1621 The Life of Faith. The cited page has not been inspected here, and OED and the online Ward edition disagree on the page locator. Etymonline also places the phrase in the 1620s and says the original quotation pairs it with “out of tune.” Michael Quinion (World Wide Words, 8 April 2000) already questioned a printer-first origin; this case extends his argument with primary witnesses. The primary pages establish examples and senses, not a single origin.'
 earliestKnownAttestation:
   form: out of sorts
   dateDisplay: '1621 (year precision)'
@@ -155,6 +155,12 @@ The evidence separates two propositions that are often collapsed. “Out of sort
 
 The 1621 entry remains a dictionary-reported baseline rather than a page checked in this investigation. The Huntington catalog confirms a copy of Ward’s *The Life of Faith*, but the image was unavailable; the OED and the Ward edition consulted by the Word and Education History Database give different page locators. Etymonline also dates the phrase to the 1620s and notes that the original quotation pairs it with “out of tune,” while leaving open whether the phrase first involved condition or lack of equipment ([Etymonline](https://www.etymonline.com/word/sort)). Its etymological summary traces *sort* through Old French *sorte* to Latin *sors*, with senses including lot, fate, and condition. This is useful lexicographic context, not a direct demonstration of the phrase’s origin.
 
+## Previous explanations and the scope of this investigation
+
+Michael Quinion, in [“Out of sorts” (World Wide Words, 8 April 2000)](https://www.worldwidewords.org/qa-out1.html), had already argued that the recorded figurative expression predates the documented printing use and that Franklin may have applied an existing idiom to his trade. He also considered the older meanings of *sort* relating to fortune, condition and quality. The present investigation extends that account with dated primary witnesses for the range of early senses and the subsequent printing usage; it does not claim the chronological objection to the printing-origin story as a new discovery.
+
+A purported 1562 occurrence in John Heywood also requires caution. As Tinfoil Hat and Laurel explained in a [February 2023 discussion](https://english.stackexchange.com/questions/603590/is-out-of-sorts-in-the-proverbs-of-john-heywood), the cited wording belongs to the word-list of John S. Farmer’s 1906 edition, p. 368, where it glosses Heywood’s *fit*. The target's prior audit already identified this problem. This is a bibliographical warning, not a newly scan-verified rejection in the current citation packet; the 1562 date should not be used as a baseline on the strength of that gloss.
+
 ## The early examples do not share one narrow meaning
 
 Daniel Rogers’s 1642 *Naaman the Syrian* says that, after Naaman’s preferred cure is rejected, “he is out of sorts” and chooses to leave rather than be cured (CERT-5100-401). The passage concerns spiritual discomposure, not a direct diagnosis of bodily illness. It is later than the OED baseline and does not antedate it.
@@ -189,6 +195,6 @@ One proposed early newspaper hit was rejected after visual inspection: the Ripon
 
 ## Assessment
 
-The scan-backed record does not antedate the year-precision 1621 baseline. It establishes varied seventeenth-century uses, later health and mood examples, and a clear technical printing sense. It weighs against saying that a printer’s shortage of type created the entire idiom, since the OED’s reported health/spirits quotation is earlier than its dated printing quotation. It leaves open whether an older sense of *sort* as lot, fortune, condition, or provision supplied the phrase, whether trade use later reinforced it, and whether the recorded sense divisions reflect a semantic path that the surviving sources do not preserve. The evidence supports no single origin story or language-contact explanation.
+The scan-backed record does not antedate the year-precision 1621 baseline. Its contribution is documentary: it extends the chronological argument made by Quinion rather than introducing that argument. It establishes varied seventeenth-century uses, later health and mood examples, and a clear technical printing sense. It weighs against saying that a printer’s shortage of type created the entire idiom, since the OED’s reported health/spirits quotation is earlier than its dated printing quotation. It leaves open whether an older sense of *sort* as lot, fortune, condition, or provision supplied the phrase, whether trade use later reinforced it, and whether the recorded sense divisions reflect a semantic path that the surviving sources do not preserve. The evidence supports no single origin story or language-contact explanation.
 
 
