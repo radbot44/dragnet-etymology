@@ -6,7 +6,7 @@ Modern scholarship places the earliest known English attestation of *poppycock* 
 
 > 1852 “Justice,” said the policeman, ... “I’m blamed if this will do.” “Poppycock,” answered the Justice, “it’s all right; sit down and mingle.”
 
-Because van der Sijs (2009) and Francisco Sánchez Romero (2010, p. 69) both draw upon *OED Online* rather than constituting independent primary witnesses, and because the original 1852 *New-York Daily Times* page sits behind subscription TimesMachine / ProQuest access, `CERT-6100-001` is preserved strictly at `discovered` status pending authorized primary-scan retrieval. Even in secondary transcription, however, the 1852 courtroom exchange shows *Poppycock* already functioning utterance-initially as a semantically bleached dismissive interjection (`'nonsense!'`), with no trace of literal scatological meaning in English.
+Because van der Sijs (2009) and Francisco Sánchez Romero (2010, p. 78 n. 36) both draw upon *OED Online* rather than constituting independent primary witnesses, and because the original 1852 *New-York Daily Times* page sits behind subscription TimesMachine / ProQuest access, `CERT-6100-001` is preserved strictly at `discovered` status pending authorized primary-scan retrieval. Even in secondary transcription, however, the 1852 courtroom exchange shows *Poppycock* already functioning utterance-initially as a semantically bleached dismissive interjection (`'nonsense!'`), with no trace of literal scatological meaning in English.
 
 ## 2. The 1864–1865 Artemus Ward Textual Family (`CERT-6100-004` & `CERT-6100-002`)
 
@@ -20,7 +20,7 @@ Full-column collation across all eight paragraphs proves that `CERT-6100-004` (J
 | Conditional clause | `I ventur to say that if you search Goddlemity’s footstool all over` | `I venture to say that if you sarch the earth all over` |
 | Target noun phrase | `such another pack of poppycock gabblers as the present Congress of the United States of America.` | `such another pack of poppycock gabblers as the present Congress of the United States of America.` |
 
-When preparing the 1865 book for George W. Carleton, Browne bowdlerized the mild profanity `"Goddlemity's footstool"` (cf. Isaiah 66:1 / Matthew 5:35) to `"the earth"` and adjusted eye-dialect spellings (`ventur` -> `venture`, `search` -> `sarch`), leaving `"pack of poppycock gabblers"` untouched (an even earlier paywalled syndication hit is indexed in the July 20, 1864 *Daily Ohio Statesman*, p. 1). Syntactically, *poppycock* operates in this sketch as an attributive noun modifying *gabblers*, not yet proving an independently lexicalized predicate adjective.
+The 1865 book replaces `"Goddlemity's footstool"` (cf. Isaiah 66:1 / Matthew 5:35) with `"the earth"` and changes eye-dialect spellings (`ventur` -> `venture`, `search` -> `sarch`), leaving `"pack of poppycock gabblers"` untouched. The change is consistent with bowdlerization, but the motivation and responsible editor are not established by collation alone (an even earlier paywalled syndication hit is indexed in the July 20, 1864 *Daily Ohio Statesman*, p. 1). Syntactically, *poppycock* operates in this sketch as an attributive noun modifying *gabblers*, not yet proving an independently lexicalized predicate adjective.
 
 ## 3. Stratifying the Dutch Donor Debate (`CERT-6100-005` & `CERT-6100-003`)
 
