@@ -23,7 +23,9 @@ export interface D1PreparedStatement {
 
 export interface D1Database {
   prepare(query: string): D1PreparedStatement;
-  batch<T = unknown>(statements: D1PreparedStatement[]): Promise<Array<{ results?: T[]; success: boolean }>>;
+  batch<T = unknown>(
+    statements: D1PreparedStatement[]
+  ): Promise<Array<{ results?: T[]; success: boolean; meta?: Record<string, unknown> }>>;
 }
 
 export interface R2ObjectBody {
@@ -130,9 +132,9 @@ const SUPPORTED_MCP_VERSIONS = [
 ];
 
 const DRAGNET_CONSTITUTION = [
-  'DRAgNEt Historical Lexicography Hub: Check queue via get_pipeline_status, inspect targets via get_target_brief, search citations via search_corpus, and score phonetics/OCR via score_phonetics_and_variants. Pass 1 Proposer (role="proposer") claims targets (or reopens NEEDS_PHASE_2 runs in place via resume_phase2_run) and logs candidates at verification_level="discovered"; Pass 2 Red-Team (role="redteam") locks AWAITING_AUDIT -> AUDITING_REDTEAM with a distinct agent_name, verifies primary scans blindly first (get_target_brief with blind_audit=true), promotes survivors to "agent_verified", and opens Draft GitHub PRs.',
+  'DRAgNEt Historical Lexicography Hub: Check all active runs via get_pipeline_status, inspect targets via get_target_brief, search citations via search_corpus, and score phonetics/OCR via score_phonetics_and_variants. Independent targets may be claimed and progressed concurrently. Pass 1 Proposer (role="proposer") claims QUEUED targets (or reopens NEEDS_PHASE_2 runs in place via resume_phase2_run) and logs candidates at verification_level="discovered"; Pass 2 Red-Team (role="redteam") acquires a per-run AWAITING_AUDIT -> AUDITING_REDTEAM lock with an agent_name distinct from that run\'s proposer, verifies primary scans blindly first (get_target_brief with blind_audit=true), promotes survivors to "agent_verified", and opens Draft GitHub PRs.',
   'Rules:',
-  '1. Proposer != Judge & Single-Reviewer Lock: Pass 1 submits strictly at verification_level="discovered". Pass 2 must acquire an atomic AUDITING_REDTEAM lock using an agent_name distinct from proposer_agent, inspect primary scans with blind_audit=true before reading proposer prose, and hold that lock to advance to STAGE_B_PACK_READY or NEEDS_PHASE_2.',
+  '1. Proposer != Judge & Per-Run Reviewer Lock: Pass 1 submits strictly at verification_level="discovered". Pass 2 must acquire an atomic AUDITING_REDTEAM lock for the selected run using an agent_name distinct from that run\'s proposer_agent, inspect primary scans with blind_audit=true before reading proposer prose, and hold that lock to advance to STAGE_B_PACK_READY or NEEDS_PHASE_2. This lock does not block other runs.',
   '2. Trap A (Serial/Stereotype Misdating): Verify masthead_year on the physical masthead, running header, or copyright leaf rather than catalog metadata alone.',
   '3. Trap B (Dirty-OCR Ghosts): Verify physical ink letter-by-letter on the page scan.',
   '4. Trap C & D (Homographs & Modern Apparatus): Separate proper names/surnames and reject modern preface/editorial hits.',
@@ -732,12 +734,12 @@ async function opGetPipelineStatus(env: Env, queueLimit = 10) {
   const metaRow = await env.DB.prepare(
     "SELECT value FROM pipeline_meta WHERE key = 'next_open_block'"
   ).first<{ value: string }>();
-  const activeRun = await env.DB.prepare(
+  const activeRuns = await env.DB.prepare(
     `SELECT run_id, block_number, target_id, slug, headword, status, proposer_agent, redteam_agent, pr_url, started_at, updated_at
      FROM runs
      WHERE status IN ('CLAIMING_DISCOVERY', 'AWAITING_AUDIT', 'AUDITING_REDTEAM')
-     ORDER BY updated_at DESC LIMIT 1`
-  ).first();
+     ORDER BY updated_at DESC, block_number DESC`
+  ).all();
   const nextQueued = await env.DB.prepare(
     `SELECT queue_rank, priority_band, target_id, headword, slug, category, etymology_status, baseline_year
      FROM targets
@@ -758,7 +760,9 @@ async function opGetPipelineStatus(env: Env, queueLimit = 10) {
     total_targets: totalTargets,
     next_open_block: Number(metaRow?.value || 3000),
     status_counts: statusCounts,
-    active_run: activeRun ?? null,
+    active_runs: activeRuns.results,
+    // Deprecated compatibility alias. New clients should use active_runs.
+    active_run: activeRuns.results[0] ?? null,
     up_next_queue: nextQueued.results,
   };
 }
@@ -887,78 +891,101 @@ async function opClaimNextTarget(
   env: Env,
   opts: { target_id?: string; agent_name?: string; force?: boolean }
 ) {
-  const active = await env.DB.prepare(
-    `SELECT run_id, block_number, target_id, headword, status, updated_at
-     FROM runs
-     WHERE status IN ('CLAIMING_DISCOVERY', 'AWAITING_AUDIT', 'AUDITING_REDTEAM')
-     ORDER BY updated_at DESC LIMIT 1`
-  ).first<Record<string, unknown>>();
-
-  if (active && !opts.force) {
-    const ageHours = (Date.now() - Date.parse(String(active.updated_at))) / 3_600_000;
-    if (active.status === 'AWAITING_AUDIT' || active.status === 'AUDITING_REDTEAM' || ageHours < 18) {
+  const targetId = opts.target_id?.trim().toUpperCase();
+  const ts = nowIso();
+  if (targetId) {
+    const requestedTarget = await env.DB.prepare('SELECT target_id, headword, status FROM targets WHERE target_id = ? LIMIT 1')
+      .bind(targetId)
+      .first<{ target_id: string; headword: string; status: string }>();
+    if (!requestedTarget) throw new Error(`Target '${targetId}' not found.`);
+    if (requestedTarget.status !== 'QUEUED') {
+      const nextStep = requestedTarget.status === 'NEEDS_PHASE_2' ? ' Use resume_phase2_run to reopen it.' : '';
       throw new Error(
-        `Active run '${active.run_id}' (${active.headword}) is currently '${active.status}'. ` +
-          `Complete Pass 2 Red-Team audit first or pass force=true to override.`
+        `Target ${requestedTarget.target_id} (${requestedTarget.headword}) has status '${requestedTarget.status}' and is not QUEUED.${nextStep}`
       );
     }
-    // Stale CLAIMING_DISCOVERY lock (>18h old): auto-reset to QUEUED
-    await env.DB.batch([
-      env.DB.prepare(`UPDATE runs SET status = 'ABORTED_OR_STALLED', updated_at = ? WHERE run_id = ?`).bind(
-        nowIso(),
-        active.run_id
-      ),
-      env.DB.prepare(`UPDATE targets SET status = 'QUEUED', updated_at = ? WHERE target_id = ?`).bind(
-        nowIso(),
-        active.target_id
-      ),
-    ]);
+  } else {
+    const queuedTarget = await env.DB.prepare(
+      "SELECT target_id FROM targets WHERE status = 'QUEUED' ORDER BY queue_rank ASC LIMIT 1"
+    ).first<{ target_id: string }>();
+    if (!queuedTarget) throw new Error('No eligible QUEUED target found.');
   }
 
-  const target = opts.target_id
-    ? await env.DB.prepare(`SELECT * FROM targets WHERE target_id = ? LIMIT 1`)
-        .bind(opts.target_id.toUpperCase())
-        .first<Record<string, unknown>>()
-    : await env.DB.prepare(`SELECT * FROM targets WHERE status = 'QUEUED' ORDER BY queue_rank ASC LIMIT 1`).first<
-        Record<string, unknown>
-      >();
+  // UPDATE ... RETURNING allocates a distinct block even when several claims
+  // arrive at the same time. A failed target claim may leave a harmless gap.
+  const allocation = await env.DB.prepare(
+    `UPDATE pipeline_meta
+     SET value = CAST(value AS INTEGER) + 100, updated_at = ?
+     WHERE key = 'next_open_block'
+     RETURNING CAST(value AS INTEGER) - 100 AS block_number`
+  )
+    .bind(ts)
+    .first<{ block_number: number }>();
+  if (!allocation) throw new Error("Run block allocator is unavailable; 'next_open_block' was not updated.");
+  const blockNumber = Number(allocation.block_number);
+  if (!Number.isSafeInteger(blockNumber)) throw new Error('Run block allocator returned an invalid block number.');
 
-  if (!target) throw new Error('No eligible QUEUED target found.');
-  if (['LIVE_ON_DRAGNET', 'STAGE_B_PACK_READY', 'EMBARGOED_UNDER_REVIEW'].includes(String(target.status)) && !opts.force) {
-    throw new Error(`Target ${target.target_id} (${target.headword}) has status '${target.status}' and cannot be claimed.`);
-  }
+  const targetPredicate = targetId
+    ? 'target_id = ? AND status = \'QUEUED\''
+    : `target_id = (SELECT target_id FROM targets WHERE status = 'QUEUED' ORDER BY queue_rank ASC LIMIT 1)
+       AND status = 'QUEUED'`;
+  const targetBindings = targetId ? [blockNumber, ts, targetId] : [blockNumber, ts];
 
-  const meta = await env.DB.prepare("SELECT value FROM pipeline_meta WHERE key = 'next_open_block'").first<{
-    value: string;
-  }>();
-  const blockNumber = Number(meta?.value || 3000);
-  const nextBlock = blockNumber + 100;
-  const slug = String(target.slug);
-  const runId = `RUN-${blockNumber}-${slug}`;
-  const ts = nowIso();
-
-  await env.DB.batch([
-    env.DB.prepare("UPDATE pipeline_meta SET value = ?, updated_at = ? WHERE key = 'next_open_block'").bind(
-      String(nextBlock),
-      ts
-    ),
+  // D1 batch is a serial transaction. Selecting the queue head inside the
+  // conditional UPDATE means concurrent default claims take different targets.
+  const claimResults = await env.DB.batch([
     env.DB.prepare(
-      `UPDATE targets SET status = 'CLAIMING_DISCOVERY', assigned_block = ?, updated_at = ? WHERE target_id = ?`
-    ).bind(blockNumber, ts, target.target_id),
+      `UPDATE targets
+       SET status = 'CLAIMING_DISCOVERY',
+           assigned_block = ?,
+           updated_at = ?
+       WHERE ${targetPredicate}
+       RETURNING target_id, slug, headword, assigned_block`
+    ).bind(...targetBindings),
     env.DB.prepare(
       `INSERT INTO runs (run_id, block_number, target_id, slug, headword, status, proposer_agent, started_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, 'CLAIMING_DISCOVERY', ?, ?, ?)`
-    ).bind(runId, blockNumber, target.target_id, slug, target.headword, opts.agent_name || 'mcp-proposer', ts, ts),
+       SELECT 'RUN-' || assigned_block || '-' || slug,
+              assigned_block, target_id, slug, headword, 'CLAIMING_DISCOVERY', ?, ?, ?
+       FROM targets
+       WHERE status = 'CLAIMING_DISCOVERY'
+         AND assigned_block = ?`
+    ).bind(opts.agent_name || 'mcp-proposer', ts, ts, blockNumber),
   ]);
 
-  const brief = await opGetTargetBrief(env, String(target.target_id));
+  const claimedTarget = (claimResults[0]?.results?.[0] || null) as
+    | { target_id: string; slug: string; headword: string; assigned_block: number }
+    | null;
+  if (!claimedTarget) {
+    if (targetId) {
+      const target = await env.DB.prepare('SELECT target_id, headword, status FROM targets WHERE target_id = ? LIMIT 1')
+        .bind(targetId)
+        .first<{ target_id: string; headword: string; status: string }>();
+      if (!target) throw new Error(`Target '${targetId}' not found.`);
+      const nextStep = target.status === 'NEEDS_PHASE_2' ? ' Use resume_phase2_run to reopen it.' : '';
+      throw new Error(`Target ${target.target_id} (${target.headword}) has status '${target.status}' and is not QUEUED.${nextStep}`);
+    }
+    throw new Error('No eligible QUEUED target found.');
+  }
+  if (
+    Number(claimResults[0]?.meta?.changes ?? 0) !== 1 ||
+    Number(claimResults[1]?.meta?.changes ?? 0) !== 1
+  ) {
+    throw new Error(`Atomic claim failed for target '${claimedTarget.target_id}'; refresh the queue and retry.`);
+  }
+
+  if (Number(claimedTarget.assigned_block) !== blockNumber) {
+    throw new Error(`Allocated block mismatch for target '${claimedTarget.target_id}'.`);
+  }
+  const slug = String(claimedTarget.slug);
+  const runId = `RUN-${blockNumber}-${slug}`;
+  const brief = await opGetTargetBrief(env, String(claimedTarget.target_id));
   return {
     claimed_run: {
       run_id: runId,
       block_number: blockNumber,
       certificate_id_prefix: `CERT-${blockNumber}-`,
-      target_id: target.target_id,
-      headword: target.headword,
+      target_id: claimedTarget.target_id,
+      headword: claimedTarget.headword,
       slug,
       status: 'CLAIMING_DISCOVERY',
     },
@@ -975,54 +1002,6 @@ async function opResumePhase2Run(
   if (!runKey) throw new Error('run_id_or_slug is required (e.g. "RUN-3000-doozy", "doozy", or "TGT-029").');
   if (!agentName) throw new Error('agent_name is required to resume a NEEDS_PHASE_2 run.');
 
-  const active = await env.DB.prepare(
-    `SELECT run_id, block_number, target_id, slug, headword, status, proposer_agent, redteam_agent, updated_at
-     FROM runs
-     WHERE status IN ('CLAIMING_DISCOVERY', 'AWAITING_AUDIT', 'AUDITING_REDTEAM')
-     ORDER BY updated_at DESC LIMIT 1`
-  ).first<Record<string, unknown>>();
-
-  if (active) {
-    const matchesSameRun =
-      String(active.run_id) === runKey ||
-      String(active.target_id || '').toUpperCase() === runKey.toUpperCase() ||
-      String(active.slug || '').toLowerCase() === runKey.toLowerCase();
-    if (matchesSameRun && active.status === 'CLAIMING_DISCOVERY' && String(active.proposer_agent || '') === agentName) {
-      const brief = await opGetTargetBrief(env, String(active.target_id));
-      return {
-        resumed_run: {
-          run_id: active.run_id,
-          block_number: Number(active.block_number),
-          certificate_id_prefix: `CERT-${active.block_number}-`,
-          target_id: active.target_id,
-          headword: active.headword,
-          slug: active.slug,
-          status: 'CLAIMING_DISCOVERY',
-          proposer_agent: agentName,
-        },
-        brief,
-      };
-    }
-
-    const ageHours = (Date.now() - Date.parse(String(active.updated_at))) / 3_600_000;
-    if (active.status !== 'CLAIMING_DISCOVERY' || ageHours < 18) {
-      throw new Error(
-        `Active run '${active.run_id}' (${active.headword}) is currently '${active.status}'. ` +
-          `Finish or park the active run before resuming a NEEDS_PHASE_2 run.`
-      );
-    }
-    await env.DB.batch([
-      env.DB.prepare(`UPDATE runs SET status = 'ABORTED_OR_STALLED', updated_at = ? WHERE run_id = ?`).bind(
-        nowIso(),
-        active.run_id
-      ),
-      env.DB.prepare(`UPDATE targets SET status = 'QUEUED', updated_at = ? WHERE target_id = ?`).bind(
-        nowIso(),
-        active.target_id
-      ),
-    ]);
-  }
-
   const run = await env.DB.prepare(
     `SELECT * FROM runs
      WHERE run_id = ? OR UPPER(target_id) = ? OR LOWER(slug) = ?
@@ -1035,32 +1014,50 @@ async function opResumePhase2Run(
     throw new Error(`No existing run found matching '${runKey}'.`);
   }
   if (String(run.status) !== 'NEEDS_PHASE_2') {
+    if (String(run.status) === 'CLAIMING_DISCOVERY' && String(run.proposer_agent || '') === agentName) {
+      const brief = await opGetTargetBrief(env, String(run.target_id));
+      return {
+        resumed_run: {
+          run_id: run.run_id,
+          block_number: Number(run.block_number),
+          certificate_id_prefix: `CERT-${run.block_number}-`,
+          target_id: run.target_id,
+          headword: run.headword,
+          slug: run.slug,
+          status: 'CLAIMING_DISCOVERY',
+          proposer_agent: agentName,
+        },
+        brief,
+      };
+    }
     throw new Error(
       `Run '${run.run_id}' (${run.headword}) has status '${run.status}'; only 'NEEDS_PHASE_2' runs can be resumed in place.`
     );
   }
 
   const ts = nowIso();
-  const casRes = await env.DB.prepare(
-    `UPDATE runs
-     SET status = 'CLAIMING_DISCOVERY',
-         proposer_agent = ?,
-         redteam_agent = NULL,
-         updated_at = ?
-     WHERE run_id = ? AND status = 'NEEDS_PHASE_2'`
-  )
-    .bind(agentName, ts, run.run_id)
-    .run();
+  const resumeResults = await env.DB.batch([
+    env.DB.prepare(
+      `UPDATE targets
+       SET status = 'CLAIMING_DISCOVERY', updated_at = ?
+       WHERE target_id = ? AND status = 'NEEDS_PHASE_2'
+         AND assigned_block = (SELECT block_number FROM runs WHERE run_id = ? AND status = 'NEEDS_PHASE_2')`
+    ).bind(ts, run.target_id, run.run_id),
+    env.DB.prepare(
+      `UPDATE runs
+       SET status = 'CLAIMING_DISCOVERY', proposer_agent = ?, redteam_agent = NULL, updated_at = ?
+       WHERE run_id = ? AND status = 'NEEDS_PHASE_2'
+         AND EXISTS (SELECT 1 FROM targets WHERE target_id = ? AND status = 'CLAIMING_DISCOVERY'
+                     AND assigned_block = runs.block_number)`
+    ).bind(agentName, ts, run.run_id, run.target_id),
+  ]);
 
-  if (Number(casRes.meta?.changes ?? 0) !== 1) {
+  if (
+    Number(resumeResults[0]?.meta?.changes ?? 0) !== 1 ||
+    Number(resumeResults[1]?.meta?.changes ?? 0) !== 1
+  ) {
     throw new Error(`Concurrency conflict: run '${run.run_id}' was concurrently resumed or modified by another agent.`);
   }
-
-  await env.DB.prepare(
-    `UPDATE targets SET status = 'CLAIMING_DISCOVERY', updated_at = ? WHERE target_id = ?`
-  )
-    .bind(ts, run.target_id)
-    .run();
 
   const brief = await opGetTargetBrief(env, String(run.target_id));
   return {
@@ -1333,7 +1330,7 @@ async function opSaveRunArtifactsAndAdvance(
   const proposerAgent = String(run.proposer_agent || '').trim();
   const redteamAgent = String(run.redteam_agent || '').trim();
 
-  // Enforce strict state-machine transitions, Proposer != Judge independence, and single-reviewer locks
+  // Enforce strict state-machine transitions, Proposer != Judge independence, and per-run reviewer locks
   let whereClause = '';
   let whereBinds: unknown[] = [];
   let nextRedteamAgent: string | null = null;
@@ -1341,7 +1338,7 @@ async function opSaveRunArtifactsAndAdvance(
   if (params.next_status === 'CLAIMING_DISCOVERY') {
     if (currentStatus === 'NEEDS_PHASE_2') {
       throw new Error(
-        `Run '${params.run_id}' is closed as 'NEEDS_PHASE_2'. Call resume_phase2_run to verify no other run is active and reopen it safely in place.`
+        `Run '${params.run_id}' is closed as 'NEEDS_PHASE_2'. Call resume_phase2_run to reopen this run in place; other runs may remain active.`
       );
     }
     if (currentStatus !== 'CLAIMING_DISCOVERY') {
@@ -1882,7 +1879,7 @@ const MCP_TOOLS = [
     annotations: READ_ONLY_ANNOTATIONS,
     _meta: READ_SECURITY_META,
     description:
-      'Return total_targets, DRAgNEt queue counts across all tracked targets, any active Proposer/Red-Team run lock, next_open_block, and top queued headwords.',
+      'Return total_targets, queue counts, all active Proposer/Red-Team runs (active_runs), next_open_block, and top queued headwords. Independent targets can run concurrently.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1914,13 +1911,13 @@ const MCP_TOOLS = [
     annotations: WRITE_ANNOTATIONS,
     _meta: WRITE_SECURITY_META,
     description:
-      'Atomically claim the next QUEUED target (or specified target_id) for Pass 1 Proposer discovery, allocate its 100-slot block number, and return its full brief.',
+      'Atomically claim a QUEUED target for Pass 1 Proposer discovery, allocate a unique 100-slot block, and return its full brief. Concurrent claims on different targets are supported; a target can have only one active run. The legacy force flag does not bypass target status.',
     inputSchema: {
       type: 'object',
       properties: {
         target_id: { type: 'string', description: 'Optional specific target_id to claim instead of queue head.' },
         agent_name: { type: 'string', description: 'Identifier of the calling AI model/agent.' },
-        force: { type: 'boolean', description: 'Override active run lock only when explicitly instructed.' },
+        force: { type: 'boolean', description: 'Legacy compatibility flag; concurrent runs need no override, and this flag does not bypass target status.' },
       },
     },
   },
@@ -1929,7 +1926,7 @@ const MCP_TOOLS = [
     annotations: WRITE_ANNOTATIONS,
     _meta: WRITE_SECURITY_META,
     description:
-      'Safely reopen an existing NEEDS_PHASE_2 run in place (preserving its block_number and CERT-XXXX-* citations, verifying no other run is active, and clearing redteam_agent) so follow-up archival discovery can proceed cleanly.',
+      'Reopen an existing NEEDS_PHASE_2 run in place (preserving its block_number and CERT-XXXX-* citations and clearing redteam_agent) while other runs continue independently.',
     inputSchema: {
       type: 'object',
       required: ['run_id_or_slug', 'agent_name'],
@@ -2007,7 +2004,7 @@ const MCP_TOOLS = [
     annotations: WRITE_ANNOTATIONS,
     _meta: WRITE_SECURITY_META,
     description:
-      'Store Markdown artifacts and atomically advance run status with Compare-And-Swap single-reviewer locking (CLAIMING_DISCOVERY -> AWAITING_AUDIT -> AUDITING_REDTEAM -> STAGE_B_PACK_READY or NEEDS_PHASE_2). AUDITING_REDTEAM requires a unique agent_name != proposer_agent and locks the run to that single reviewer.',
+      'Store Markdown artifacts and atomically advance a run with per-run Compare-And-Swap reviewer locking (CLAIMING_DISCOVERY -> AWAITING_AUDIT -> AUDITING_REDTEAM -> STAGE_B_PACK_READY or NEEDS_PHASE_2). AUDITING_REDTEAM requires a unique agent_name != proposer_agent for that run; other runs can proceed concurrently.',
     inputSchema: {
       type: 'object',
       required: ['run_id', 'next_status'],
@@ -2239,7 +2236,7 @@ async function handleSingleJsonRpc(msg: Record<string, any>, env: Env): Promise<
             },
             {
               name: 'redteam_pass2',
-              description: 'Execute Pass 2 Adversarial Red-Team scan audit on the active AWAITING_AUDIT run and open a GitHub PR.',
+              description: 'Execute Pass 2 Adversarial Red-Team scan audit on a selected AWAITING_AUDIT run and open a GitHub PR.',
             },
           ],
         },
@@ -2250,7 +2247,7 @@ async function handleSingleJsonRpc(msg: Record<string, any>, env: Env): Promise<
       const text =
         pName === 'proposer_pass1'
           ? 'Call claim_next_target, calibrate modern scholarly baselines first, sweep newspapers/serials/cant/hinges, upload composite pre-1931 WebP proof plates via upload_proof_scan, upsert candidates via upsert_citations with role="proposer", and advance status to AWAITING_AUDIT with dossier_markdown.'
-          : 'Call get_pipeline_status to inspect the active AWAITING_AUDIT run, acquire the single-reviewer lock via save_run_artifacts_and_advance (next_status="AUDITING_REDTEAM", distinct agent_name), call get_target_brief with blind_audit=true to verify primary scans and mastheads against Traps A-D before reading Pass 1 dossier prose, update records via upsert_citations with role="redteam", save Case File Markdown via save_run_artifacts_and_advance (STAGE_B_PACK_READY), and call open_case_pull_request (draft=true).';
+          : 'Call get_pipeline_status and select a specific AWAITING_AUDIT run from active_runs. Acquire that run\'s single-reviewer lock via save_run_artifacts_and_advance (next_status="AUDITING_REDTEAM", distinct agent_name); other runs remain available to other agents. Call get_target_brief with blind_audit=true to verify primary scans and mastheads against Traps A-D before reading that run\'s Pass 1 dossier prose, update records via upsert_citations with role="redteam", save Case File Markdown via save_run_artifacts_and_advance (STAGE_B_PACK_READY), and call open_case_pull_request (draft=true).';
       return {
         jsonrpc: '2.0',
         id,
@@ -2400,7 +2397,7 @@ function buildOpenApiSpec(origin: string) {
       '/status': {
         get: {
           operationId: 'getPipelineStatus',
-          summary: 'Get queue counts, active run lock, next_open_block, and upcoming queued targets.',
+          summary: 'Get queue counts, all active runs, next_open_block, and upcoming queued targets.',
           'x-openai-isConsequential': false,
           security: [],
           parameters: [{ name: 'limit', in: 'query', schema: { type: 'integer', default: 10 } }],
@@ -2422,7 +2419,7 @@ function buildOpenApiSpec(origin: string) {
       '/runs/claim': {
         post: {
           operationId: 'claimNextTarget',
-          summary: 'Atomically claim the next QUEUED word for Pass 1 Proposer discovery.',
+          summary: 'Atomically claim a QUEUED word for Pass 1 Proposer discovery; concurrent runs on different targets are supported.',
           'x-openai-isConsequential': false,
           requestBody: {
             content: {
@@ -2432,7 +2429,10 @@ function buildOpenApiSpec(origin: string) {
                   properties: {
                     target_id: { type: 'string' },
                     agent_name: { type: 'string' },
-                    force: { type: 'boolean' },
+                    force: {
+                      type: 'boolean',
+                      description: 'Legacy compatibility flag; does not bypass target status and is not needed for concurrent runs.',
+                    },
                   },
                 },
               },
@@ -2444,7 +2444,7 @@ function buildOpenApiSpec(origin: string) {
       '/runs/resume': {
         post: {
           operationId: 'resumePhase2Run',
-          summary: 'Safely reopen a closed NEEDS_PHASE_2 run in place while preserving its block_number and CERT IDs.',
+          summary: 'Reopen a NEEDS_PHASE_2 run in place while preserving its block_number and CERT IDs; other runs may remain active.',
           'x-openai-isConsequential': false,
           requestBody: {
             required: true,
