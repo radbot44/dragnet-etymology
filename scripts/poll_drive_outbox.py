@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""GitHub Actions Google Drive Outbox Poller for DRAgNEt.
+"""GitHub Actions Google Drive Outbox Poller for DRAgNEt (v2.1 — Zero SA Quota).
 
 Lists `.outbox.json` claim tickets and `.dragnet.zip` Pass 1 / Pass 2 bundles inside
 the `dragnet_outbox` Google Drive folder, validates claim ledgers against the local
 repository checkout, syncs scans and citations to the Cloudflare Worker MCP hub,
-and moves each processed Drive file into `processed/` (or `failed/` on error).
+and moves each user-owned Drive file into `processed/` (or `failed/` on error) while
+stamping the JSON receipt onto the file's Drive `description` metadata (never calling
+`drive.files().create()`, which fails on personal Drive folders because Google Cloud
+Service Accounts have zero personal storage quota).
 """
 
 from __future__ import annotations
 
 import argparse
 import base64
-import io
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -70,7 +71,7 @@ class McpBatchClient:
         self.session.headers.update({
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "DRAgNEt-GitHub-Actions-Outbox-Ingester/2.0",
+            "User-Agent": "DRAgNEt-GitHub-Actions-Outbox-Ingester/2.1",
             "Authorization": f"Bearer {api_key}",
         })
 
@@ -304,7 +305,9 @@ def process_local_bundle(
         "ok": True,
         "stage": stage,
         "run_id": run_id,
+        "next_status": next_status,
         "uploaded_scans": uploaded_count,
+        "citation_count": len(citations),
         "advance": adv_res,
         "pull_request": pr_res,
     }
@@ -319,25 +322,41 @@ def build_drive_service(sa_json_raw: str):
     return build("drive", "v3", credentials=creds, cache_discovery=False)
 
 
-def move_drive_file(drive, file_id: str, old_parent: str, new_parent: str) -> None:
-    drive.files().update(
-        fileId=file_id,
-        addParents=new_parent,
-        removeParents=old_parent,
-        fields="id, parents",
-    ).execute()
+def move_and_stamp_drive_file(
+    drive,
+    file_id: str,
+    new_parent: str,
+    metadata_note: Dict[str, Any],
+) -> None:
+    """Move a user-owned Drive file to `new_parent` and store the JSON receipt/error
+    on its `description` field without calling `drive.files().create()` (which fails
+    under Google's zero-quota Service Account policy on personal My Drive folders).
+    """
+    cur = drive.files().get(fileId=file_id, fields="id, parents").execute()
+    cur_parents = [p for p in (cur.get("parents") or []) if p != new_parent]
+    desc = json.dumps(metadata_note, ensure_ascii=False)[:1500]
+
+    update_kwargs: Dict[str, Any] = {
+        "fileId": file_id,
+        "body": {"description": desc},
+        "fields": "id, parents",
+    }
+    if new_parent not in (cur.get("parents") or []):
+        update_kwargs["addParents"] = new_parent
+    if cur_parents:
+        update_kwargs["removeParents"] = ",".join(cur_parents)
+
+    drive.files().update(**update_kwargs).execute()
 
 
-def upload_json_note(drive, parent_id: str, filename: str, payload: Dict[str, Any]) -> None:
-    from googleapiclient.http import MediaIoBaseUpload
-
-    buf = io.BytesIO(json.dumps(payload, indent=2).encode("utf-8"))
-    media = MediaIoBaseUpload(buf, mimetype="application/json", resumable=False)
-    drive.files().create(
-        body={"name": filename, "parents": [parent_id]},
-        media_body=media,
-        fields="id",
-    ).execute()
+def append_step_summary(line: str) -> None:
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "").strip()
+    if summary_path:
+        try:
+            with Path(summary_path).open("a", encoding="utf-8") as fh:
+                fh.write(line + "\n")
+        except OSError:
+            pass
 
 
 def download_drive_file(drive, file_id: str, dest: Path) -> None:
@@ -354,7 +373,7 @@ def download_drive_file(drive, file_id: str, dest: Path) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Poll Google Drive dragnet_outbox and ingest into MCP")
-    ap.add_argument("--max-jobs", type=int, default=4)
+    ap.add_argument("--max-jobs", type=int, default=10)
     ap.add_argument("--repo-dir", default=".")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()
@@ -370,7 +389,7 @@ def main() -> int:
         )
         shutil.rmtree("scratch/test_poller_remap", ignore_errors=True)
         assert cits[0]["id"] == "CERT-6400-101" and txts["case.md"] == "CERT-6400-101"
-        print("POLLER_SELF_TEST_PASSED")
+        print("POLLER_V2_1_SELF_TEST_PASSED (zero files().create() calls)")
         return 0
 
     sa_raw = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
@@ -407,6 +426,7 @@ def main() -> int:
     mcp = McpBatchClient(mcp_url, mcp_key)
     repo_dir = Path(args.repo_dir).resolve()
     failures = 0
+    append_step_summary("### DRAgNEt Google Drive Outbox Ingest Summary\n")
 
     for item in candidates[: args.max_jobs]:
         fid = item["id"]
@@ -415,22 +435,30 @@ def main() -> int:
         shutil.rmtree(stage_dir, ignore_errors=True)
         stage_dir.mkdir(parents=True, exist_ok=True)
         local_path = stage_dir / fname
+        ingested_ok = False
+        result: Dict[str, Any] = {}
         try:
             print(f"Downloading outbox item {fname} ({fid})...")
             download_drive_file(drive, fid, local_path)
             result = process_local_bundle(local_path, mcp, repo_dir, stage_dir / "unpack")
-            move_drive_file(drive, fid, outbox_id, processed_id)
-            upload_json_note(drive, processed_id, f"{fname}.receipt.json", result)
+            ingested_ok = True
+            move_and_stamp_drive_file(drive, fid, processed_id, result)
             print(f"Processed {fname}: {json.dumps(result)}")
+            append_step_summary(f"- **PROCESSED** `{fname}` -> `{result.get('run_id') or result.get('status')}` (`{result.get('next_status', 'claimed')}`)")
         except Exception as exc:
-            failures += 1
             err_msg = str(exc)
-            print(f"ERROR processing {fname}: {err_msg}", file=sys.stderr)
-            try:
-                move_drive_file(drive, fid, outbox_id, failed_id)
-                upload_json_note(drive, failed_id, f"{fname}.error.json", {"ok": False, "file": fname, "error": err_msg})
-            except Exception as move_err:
-                print(f"Failed to quarantine {fname}: {move_err}", file=sys.stderr)
+            if ingested_ok:
+                # MCP ingestion already succeeded; do NOT count a Drive metadata hiccup as a failed bundle or move to failed/
+                print(f"WARNING: {fname} synced to MCP ({json.dumps(result)}), but Drive move/stamp returned: {err_msg}", file=sys.stderr)
+                append_step_summary(f"- **SYNCED (Drive move warning)** `{fname}`: {err_msg}")
+            else:
+                failures += 1
+                print(f"ERROR processing {fname}: {err_msg}", file=sys.stderr)
+                append_step_summary(f"- **FAILED** `{fname}`: `{err_msg[:300]}`")
+                try:
+                    move_and_stamp_drive_file(drive, fid, failed_id, {"ok": False, "file": fname, "error": err_msg})
+                except Exception as move_err:
+                    print(f"Failed to quarantine {fname}: {move_err}", file=sys.stderr)
         finally:
             shutil.rmtree(stage_dir, ignore_errors=True)
 

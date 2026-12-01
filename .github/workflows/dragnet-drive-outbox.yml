@@ -8,7 +8,7 @@ on:
       max_jobs:
         description: 'Maximum outbox items to process in this run'
         required: false
-        default: '4'
+        default: '10'
 
 concurrency:
   group: dragnet-drive-outbox-ingester
@@ -44,5 +44,5 @@ jobs:
       - name: Poll Drive outbox and sync bundles to MCP
         run: |
           python3 scripts/poll_drive_outbox.py \
-            --max-jobs "${{ inputs.max_jobs || '4' }}" \
+            --max-jobs "${{ inputs.max_jobs || '10' }}" \
             --repo-dir "${GITHUB_WORKSPACE}"
