@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""GitHub Actions Google Drive Outbox Poller for DRAgNEt (v2.1 — Zero SA Quota).
+"""GitHub Actions Google Drive Outbox Poller for DRAgNEt (v2.3 — Zero SA Quota + R2 Claim Sync).
 
 Lists `.outbox.json` claim tickets and `.dragnet.zip` Pass 1 / Pass 2 bundles inside
-the `dragnet_outbox` Google Drive folder, validates claim ledgers against the local
-repository checkout, syncs scans and citations to the Cloudflare Worker MCP hub,
+the `dragnet_outbox` Google Drive folder, validates claim ledgers against an isolated
+staging tree, syncs scans and citations to the Cloudflare Worker MCP hub, re-stamps
+SHA-256 claim & agent-review fingerprints against the exact post-upsert R2 scan
+manifest and Worker-normalized citation ledger (preventing `"missing:/scans/..."`
+fingerprint drift when `open_case_pull_request` writes `public/data/r2-scan-manifest.json`),
 and moves each user-owned Drive file into `processed/` (or `failed/` on error) while
 stamping the JSON receipt onto the file's Drive `description` metadata (never calling
 `drive.files().create()`, which fails on personal Drive folders because Google Cloud
@@ -14,11 +17,14 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
+import importlib.util
 import json
 import os
 import shutil
 import subprocess
 import sys
+import urllib.parse
 import zipfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -47,6 +53,9 @@ def remap_block_prefix(
             val.replace(f"CERT-{old_block}-", f"CERT-{new_block}-")
             .replace(f"cert-{old_block}-", f"cert-{new_block}-")
             .replace(f"RUN-{old_block}-", f"RUN-{new_block}-")
+            .replace(f"CLM-{old_block}-", f"CLM-{new_block}-")
+            .replace(f"REV-{old_block}-", f"REV-{new_block}-")
+            .replace(f"Case {old_block}", f"Case {new_block}")
         )
 
     remapped_cits = json.loads(_sub(json.dumps(citations, ensure_ascii=False)))
@@ -62,16 +71,255 @@ def remap_block_prefix(
     return remapped_cits, remapped_scans, remapped_texts
 
 
+def normalize_citation_for_worker(raw: Dict[str, Any], role: str) -> Dict[str, Any]:
+    """Mirror `validateCitationForUpsert` in `worker/index.ts` so staged ledgers
+    hash identically to the D1 `record_json` written by `open_case_pull_request`.
+    """
+    c = dict(raw)
+    c["slug"] = raw.get("slug") or raw.get("case_slug")
+    c["record_subtype"] = raw.get("record_subtype", None)
+    c["verified_by_agent"] = raw.get("verified_by_agent", None)
+    c["human_verified_by"] = raw.get("human_verified_by", None)
+    c["human_verified_date"] = raw.get("human_verified_date", None)
+    c["external_recognition"] = raw.get("external_recognition", None)
+    c["catalog_year"] = raw.get("catalog_year", None)
+    c["masthead_year"] = raw.get("masthead_year", None)
+    c["linguistic_note"] = raw.get("linguistic_note") if raw.get("linguistic_note") is not None else ""
+    c["analysis_notes"] = raw.get("analysis_notes") if raw.get("analysis_notes") is not None else ""
+    if role == "proposer":
+        c["verification_level"] = "discovered"
+
+    scan = c.get("scan")
+    hosted = scan.get("hosted_path") if isinstance(scan, dict) else None
+    if not hosted and scan is None:
+        pub_yr = c.get("publication_year")
+        c["scan"] = {
+            "hosted_path": None,
+            "rights_status": (
+                "in_copyright_link_only"
+                if isinstance(pub_yr, int) and pub_yr > 1930
+                else "not_applicable"
+            ),
+        }
+    return c
+
+
+def _load_validate_claims_module(repo_dir: Path):
+    script_path = repo_dir / "scripts" / "validate_claims.py"
+    spec = importlib.util.spec_from_file_location("dragnet_validate_claims", script_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Unable to load validate_claims.py from {script_path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def reconcile_and_validate_claims(
+    *,
+    claims_raw: str,
+    case_md_raw: Optional[str],
+    citations: List[Dict[str, Any]],
+    role: str,
+    case_slug: str,
+    target_id: str,
+    block_number: Optional[int],
+    provisional_block: Optional[int],
+    r2_entries: Dict[str, Dict[str, Any]],
+    repo_dir: Path,
+    stage_root: Path,
+) -> str:
+    """Stage an isolated PR-equivalent tree (`public/data/r2-scan-manifest.json`,
+    Worker-normalized `public/ledgers/{slug}.json`, `public/claims/{slug}.json`,
+    and `src/content/cases/{slug}.md`), re-stamp claim & fresh non-human review
+    SHA-256 digests against the real R2 WebP hashes, and verify 0 errors via
+    `validate_claims.py`.
+    """
+    shutil.rmtree(stage_root, ignore_errors=True)
+    pub_dir = stage_root / "public"
+    data_dir = pub_dir / "data"
+    ledgers_dir = pub_dir / "ledgers"
+    claims_dir = pub_dir / "claims"
+    cases_dir = stage_root / "src" / "content" / "cases"
+    for d in (data_dir, ledgers_dir, claims_dir, cases_dir):
+        d.mkdir(parents=True, exist_ok=True)
+
+    repo_schemas = repo_dir / "schemas"
+    if repo_schemas.exists():
+        shutil.copytree(repo_schemas, stage_root / "schemas")
+
+    # Merge base repo r2-scan-manifest.json with newly uploaded / resolved R2 scan hashes
+    merged_manifest: Dict[str, Dict[str, Any]] = {}
+    base_manifest_path = repo_dir / "public" / "data" / "r2-scan-manifest.json"
+    if base_manifest_path.exists():
+        try:
+            merged_manifest.update(json.loads(base_manifest_path.read_text(encoding="utf-8")))
+        except Exception:
+            pass
+    for k, v in r2_entries.items():
+        norm_key = "/" + k.lstrip("/")
+        merged_manifest[norm_key] = {"bytes": int(v["bytes"]), "sha256": str(v["sha256"]).lower()}
+    (data_dir / "r2-scan-manifest.json").write_text(
+        json.dumps(merged_manifest, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+    claims_data = json.loads(claims_raw)
+    norm_citations = sorted(
+        (normalize_citation_for_worker(c, role) for c in citations),
+        key=lambda r: (str(r.get("sort_date") or ""), str(r.get("id") or "")),
+    )
+    first_headword = (
+        str(norm_citations[0].get("headword") or claims_data.get("headword") or case_slug)
+        if norm_citations
+        else str(claims_data.get("headword") or case_slug)
+    )
+    resolved_case_num = (
+        f"Case {block_number}"
+        if block_number is not None
+        else str(
+            claims_data.get("case_number")
+            or (f"Case {provisional_block}" if provisional_block is not None else "")
+        )
+    )
+    if block_number is not None:
+        claims_data["case_number"] = f"Case {block_number}"
+
+    (data_dir / "open-questions.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "3.0",
+                "total_targets": 1,
+                "targets": [
+                    {
+                        "target_id": target_id,
+                        "headword": first_headword,
+                        "status": "published_case",
+                        "case_slug": case_slug,
+                    }
+                ],
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    (ledgers_dir / f"{case_slug}.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "3.0",
+                "ledger_id": case_slug,
+                "case_number": resolved_case_num,
+                "target_id": target_id,
+                "headword": first_headword,
+                "citations": norm_citations,
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    if case_md_raw:
+        (cases_dir / f"{case_slug}.md").write_text(case_md_raw, encoding="utf-8")
+
+    vc = _load_validate_claims_module(repo_dir)
+    citation_by_id = {str(c["id"]): c for c in norm_citations if isinstance(c.get("id"), str)}
+    claim_by_id = {
+        str(clm["id"]): clm
+        for clm in claims_data.get("claims", [])
+        if isinstance(clm, dict) and isinstance(clm.get("id"), str)
+    }
+
+    # Check which agent reviews were fresh at bundle creation (either against stored
+    # content_fingerprint or offline no-manifest content_fingerprint) so we never
+    # touch human reviews or un-stale genuinely stale reviews.
+    empty_pub = stage_root / "empty_public"
+    empty_pub.mkdir(parents=True, exist_ok=True)
+    offline_ctx = vc.FingerprintContext(citation_by_id, claim_by_id, empty_pub)
+    fresh_review_keys: set[Tuple[str, int]] = set()
+    for clm in claims_data.get("claims", []):
+        if not isinstance(clm, dict):
+            continue
+        cid = str(clm.get("id") or "")
+        stored_fp = str(clm.get("content_fingerprint") or "")
+        offline_fp = vc.compute_claim_content_fingerprint(clm, offline_ctx)
+        for idx, rev in enumerate(clm.get("reviews") or []):
+            if not isinstance(rev, dict):
+                continue
+            if rev.get("reviewer_kind") not in {"agent", "independent_agent"}:
+                continue
+            mfp = str(rev.get("material_fingerprint_at_review") or "")
+            if mfp and mfp in {stored_fp, offline_fp}:
+                fresh_review_keys.add((cid, idx))
+
+    # Recompute authoritative SHA-256 fingerprints with the real R2 manifest
+    r2_ctx = vc.FingerprintContext(citation_by_id, claim_by_id, pub_dir)
+    for clm in claims_data.get("claims", []):
+        if not isinstance(clm, dict):
+            continue
+        cid = str(clm.get("id") or "")
+        new_fp = vc.compute_claim_content_fingerprint(clm, r2_ctx)
+        new_ev = vc.compute_claim_evidence_fingerprints(clm, r2_ctx)
+        clm["content_fingerprint"] = new_fp
+
+        rev_hist = clm.get("revision_history")
+        if isinstance(rev_hist, list) and rev_hist:
+            matched = False
+            for entry in rev_hist:
+                if isinstance(entry, dict) and entry.get("revision") == clm.get("revision"):
+                    entry["content_fingerprint"] = new_fp
+                    matched = True
+            if not matched and isinstance(rev_hist[-1], dict):
+                rev_hist[-1]["content_fingerprint"] = new_fp
+
+        for idx, rev in enumerate(clm.get("reviews") or []):
+            if (cid, idx) in fresh_review_keys and isinstance(rev, dict):
+                rev["material_fingerprint_at_review"] = new_fp
+                rev["evidence_fingerprints_at_review"] = new_ev
+
+    claims_out = json.dumps(claims_data, indent=2, ensure_ascii=False) + "\n"
+    claims_file = claims_dir / f"{case_slug}.json"
+    claims_file.write_text(claims_out, encoding="utf-8")
+
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(repo_dir / "scripts" / "validate_claims.py"),
+            "--root",
+            str(stage_root),
+            "--claims-dir",
+            str(claims_dir),
+            "--ledgers-dir",
+            str(ledgers_dir),
+            "--cases-dir",
+            str(cases_dir),
+            "--file",
+            str(claims_file),
+        ],
+        cwd=str(repo_dir),
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"validate_claims.py failed:\n{proc.stdout}\n{proc.stderr}")
+
+    return claims_out
+
+
 class McpBatchClient:
     def __init__(self, mcp_url: str, api_key: str) -> None:
         import requests
 
         self.mcp_url = mcp_url
+        parsed = urllib.parse.urlsplit(mcp_url)
+        self.public_origin = f"{parsed.scheme}://{parsed.netloc}"
         self.session = requests.Session()
         self.session.headers.update({
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "DRAgNEt-GitHub-Actions-Outbox-Ingester/2.1",
+            "User-Agent": "DRAgNEt-GitHub-Actions-Outbox-Ingester/2.3",
             "Authorization": f"Bearer {api_key}",
         })
 
@@ -100,16 +348,22 @@ class McpBatchClient:
         citations_by_id: Dict[str, Dict[str, Any]],
         scans_map: Dict[str, Path],
         chunk_size: int = 15,
-    ) -> int:
+    ) -> Tuple[int, Dict[str, Dict[str, Any]]]:
         items = sorted(scans_map.items())
         uploaded = 0
+        manifest_entries: Dict[str, Dict[str, Any]] = {}
         for offset in range(0, len(items), chunk_size):
             chunk = items[offset:offset + chunk_size]
             batch = []
+            local_meta: List[Tuple[str, int, str]] = []
             for idx, (cid, wp) in enumerate(chunk, start=1):
                 cit = citations_by_id.get(cid, {})
                 yr = int(cit.get("publication_year", cit.get("year", 1900)))
-                b64 = base64.b64encode(wp.read_bytes()).decode("ascii")
+                raw_bytes = wp.read_bytes()
+                local_sha = hashlib.sha256(raw_bytes).hexdigest()
+                hosted_path = f"/scans/{case_slug}/{cid}.webp"
+                local_meta.append((hosted_path, len(raw_bytes), local_sha))
+                b64 = base64.b64encode(raw_bytes).decode("ascii")
                 batch.append({
                     "jsonrpc": "2.0",
                     "id": f"up_{offset + idx}_{cid}",
@@ -127,10 +381,33 @@ class McpBatchClient:
             resp = self.session.post(self.mcp_url, json=batch, timeout=180)
             resp.raise_for_status()
             data = resp.json()
-            for item in data:
-                self._unwrap(item)
+            for idx, item in enumerate(data):
+                res_obj = self._unwrap(item)
+                hpath, lbytes, lsha = local_meta[idx]
+                rpath = str(res_obj.get("hosted_path") or hpath)
+                manifest_entries[rpath] = {
+                    "bytes": int(res_obj.get("bytes") or lbytes),
+                    "sha256": str(res_obj.get("sha256") or lsha).lower(),
+                }
                 uploaded += 1
-        return uploaded
+        return uploaded, manifest_entries
+
+    def fetch_public_scan_entry(self, hosted_path: str) -> Dict[str, Any]:
+        url = f"{self.public_origin}/{hosted_path.lstrip('/')}"
+        resp = self.session.get(
+            url,
+            headers={
+                "Accept": "image/webp,*/*",
+                "User-Agent": (
+                    "Mozilla/5.0 (compatible; Google-Agent; "
+                    "+https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+                ),
+            },
+            timeout=60,
+        )
+        resp.raise_for_status()
+        raw = resp.content
+        return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
 
 
 def process_local_bundle(
@@ -189,66 +466,31 @@ def process_local_bundle(
         "corpus_search_summary.json": _read_opt("corpus_search_summary.json"),
     }
 
+    prov_block_raw = job.get("provisional_block")
+    prov_block: Optional[int] = int(prov_block_raw) if prov_block_raw is not None else None
+
+    # Pre-flight structural & schema check BEFORE mutating R2 / D1
     if repo_dir and texts["claims.json"]:
-        claims_parsed = json.loads(texts["claims.json"])
-        claims_tmp_dir = work_dir / "claims_val"
-        ledgers_tmp_dir = work_dir / "ledgers_val"
-        cases_tmp_dir = work_dir / "cases_val"
-        claims_tmp_dir.mkdir(parents=True, exist_ok=True)
-        ledgers_tmp_dir.mkdir(parents=True, exist_ok=True)
-        cases_tmp_dir.mkdir(parents=True, exist_ok=True)
-
-        claims_tmp = claims_tmp_dir / f"{case_slug}.json"
-        claims_tmp.write_text(texts["claims.json"], encoding="utf-8")
-
-        first_headword = (
-            str(citations[0].get("headword") or claims_parsed.get("headword") or case_slug)
-            if citations
-            else str(claims_parsed.get("headword") or case_slug)
+        local_r2_preview = {
+            f"/scans/{case_slug}/{cid}.webp": {
+                "bytes": wp.stat().st_size,
+                "sha256": hashlib.sha256(wp.read_bytes()).hexdigest(),
+            }
+            for cid, wp in scans_map.items()
+        }
+        reconcile_and_validate_claims(
+            claims_raw=texts["claims.json"],
+            case_md_raw=texts["case.md"],
+            citations=citations,
+            role=role,
+            case_slug=case_slug,
+            target_id=target_id,
+            block_number=None,
+            provisional_block=prov_block,
+            r2_entries=local_r2_preview,
+            repo_dir=repo_dir,
+            stage_root=work_dir / "preflight_val",
         )
-        case_num = str(
-            claims_parsed.get("case_number")
-            or (f"Case {job['provisional_block']}" if job.get("provisional_block") else "")
-        )
-        (ledgers_tmp_dir / f"{case_slug}.json").write_text(
-            json.dumps(
-                {
-                    "schema_version": "3.0",
-                    "ledger_id": case_slug,
-                    "case_number": case_num,
-                    "target_id": target_id,
-                    "headword": first_headword,
-                    "citations": citations,
-                },
-                indent=2,
-                ensure_ascii=False,
-            ),
-            encoding="utf-8",
-        )
-        if texts["case.md"]:
-            (cases_tmp_dir / f"{case_slug}.md").write_text(texts["case.md"], encoding="utf-8")
-
-        proc = subprocess.run(
-            [
-                sys.executable,
-                str(repo_dir / "scripts" / "validate_claims.py"),
-                "--root",
-                str(repo_dir),
-                "--claims-dir",
-                str(claims_tmp_dir),
-                "--ledgers-dir",
-                str(ledgers_tmp_dir),
-                "--cases-dir",
-                str(cases_tmp_dir),
-                "--file",
-                str(claims_tmp),
-            ],
-            cwd=str(repo_dir),
-            capture_output=True,
-            text=True,
-        )
-        if proc.returncode != 0:
-            raise RuntimeError(f"validate_claims.py failed:\n{proc.stdout}\n{proc.stderr}")
 
     brief = mcp.call_tool("get_target_brief", {"slug_or_id": target_id}, "brief")
     t_status = str((brief.get("target") or {}).get("status") or "")
@@ -277,10 +519,9 @@ def process_local_bundle(
         else:
             raise RuntimeError(f"Target {target_id} status is '{t_status}', cannot ingest Pass 1.")
 
-        prov_block = job.get("provisional_block")
-        if prov_block is not None and auth_block is not None and int(prov_block) != auth_block:
+        if prov_block is not None and auth_block is not None and prov_block != auth_block:
             citations, scans_map, texts = remap_block_prefix(
-                int(prov_block), auth_block, citations, scans_map, texts, work_dir / "remapped"
+                prov_block, auth_block, citations, scans_map, texts, work_dir / "remapped"
             )
     elif stage == "pass2":
         if not run_id:
@@ -296,7 +537,7 @@ def process_local_bundle(
             raise RuntimeError(f"Run {run_id} status is '{r_status}', expected AWAITING_AUDIT or AUDITING_REDTEAM.")
 
     by_id = {str(c["id"]): c for c in citations}
-    uploaded_count = mcp.upload_scans_chunked(case_slug, by_id, scans_map, chunk_size=15)
+    uploaded_count, r2_manifest_entries = mcp.upload_scans_chunked(case_slug, by_id, scans_map, chunk_size=15)
 
     mcp.call_tool(
         "upsert_citations",
@@ -309,6 +550,41 @@ def process_local_bundle(
         },
         "upsert",
     )
+
+    # Post-upsert R2 manifest & Worker-ledger SHA-256 stamp: ensure every hosted scan
+    # (including unchanged Pass 1 scans already in R2) has its exact R2 SHA-256 before
+    # saving `claims.json` to D1 and opening the Draft PR.
+    if repo_dir and texts["claims.json"]:
+        base_manifest: Dict[str, Any] = {}
+        base_manifest_path = repo_dir / "public" / "data" / "r2-scan-manifest.json"
+        if base_manifest_path.exists():
+            try:
+                base_manifest = json.loads(base_manifest_path.read_text(encoding="utf-8"))
+            except Exception:
+                base_manifest = {}
+
+        for c in citations:
+            scan_obj = c.get("scan")
+            hosted = scan_obj.get("hosted_path") if isinstance(scan_obj, dict) else None
+            if not hosted:
+                continue
+            norm_h = "/" + str(hosted).lstrip("/")
+            if norm_h not in r2_manifest_entries and norm_h not in base_manifest:
+                r2_manifest_entries[norm_h] = mcp.fetch_public_scan_entry(norm_h)
+
+        texts["claims.json"] = reconcile_and_validate_claims(
+            claims_raw=texts["claims.json"],
+            case_md_raw=texts["case.md"],
+            citations=citations,
+            role=role,
+            case_slug=case_slug,
+            target_id=target_id,
+            block_number=auth_block,
+            provisional_block=prov_block,
+            r2_entries=r2_manifest_entries,
+            repo_dir=repo_dir,
+            stage_root=work_dir / "postupsert_val",
+        )
 
     next_status = str(job.get("next_status") or ("AWAITING_AUDIT" if stage == "pass1" else "STAGE_B_PACK_READY"))
     adv_args: Dict[str, Any] = {"run_id": run_id, "next_status": next_status, "agent_name": agent_name}
@@ -419,14 +695,17 @@ def main() -> int:
         cits, scans, txts = remap_block_prefix(
             6300,
             6400,
-            [{"id": "CERT-6300-101", "slug": "cert-6300-101"}],
+            [{"id": "CERT-6300-101", "slug": "cert-6300-101", "case_slug": "slumgullion"}],
             {},
-            {"case.md": "CERT-6300-101"},
+            {"case.md": "CERT-6300-101", "claims.json": '{"case_number": "Case 6300", "id": "CLM-6300-001"}'},
             Path("scratch/test_poller_remap"),
         )
         shutil.rmtree("scratch/test_poller_remap", ignore_errors=True)
-        assert cits[0]["id"] == "CERT-6400-101" and txts["case.md"] == "CERT-6400-101"
-        print("POLLER_V2_1_SELF_TEST_PASSED (zero files().create() calls)")
+        norm = normalize_citation_for_worker(cits[0], "redteam")
+        assert norm["id"] == "CERT-6400-101" and txts["case.md"] == "CERT-6400-101"
+        assert "CLM-6400-001" in (txts["claims.json"] or "")
+        assert norm["linguistic_note"] == "" and norm["record_subtype"] is None
+        print("POLLER_V2_3_SELF_TEST_PASSED (zero files().create() calls + R2 manifest claim sync)")
         return 0
 
     sa_raw = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
@@ -481,12 +760,18 @@ def main() -> int:
             ingested_ok = True
             move_and_stamp_drive_file(drive, fid, processed_id, result)
             print(f"Processed {fname}: {json.dumps(result)}")
-            append_step_summary(f"- **PROCESSED** `{fname}` -> `{result.get('run_id') or result.get('status')}` (`{result.get('next_status', 'claimed')}`)")
+            append_step_summary(
+                f"- **PROCESSED** `{fname}` -> `{result.get('run_id') or result.get('status')}` "
+                f"(`{result.get('next_status', 'claimed')}`)"
+            )
         except Exception as exc:
             err_msg = str(exc)
             if ingested_ok:
-                # MCP ingestion already succeeded; do NOT count a Drive metadata hiccup as a failed bundle or move to failed/
-                print(f"WARNING: {fname} synced to MCP ({json.dumps(result)}), but Drive move/stamp returned: {err_msg}", file=sys.stderr)
+                print(
+                    f"WARNING: {fname} synced to MCP ({json.dumps(result)}), "
+                    f"but Drive move/stamp returned: {err_msg}",
+                    file=sys.stderr,
+                )
                 append_step_summary(f"- **SYNCED (Drive move warning)** `{fname}`: {err_msg}")
             else:
                 failures += 1
