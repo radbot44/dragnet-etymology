@@ -202,7 +202,7 @@ def process_local_bundle(
             wrote_temp_ledger = True
         try:
             proc = subprocess.run(
-                [sys.executable, str(repo_dir / "scripts" / "validate_claims.py"), str(claims_tmp)],
+                [sys.executable, str(repo_dir / "scripts" / "validate_claims.py"), "--root", str(repo_dir), "--file", str(claims_tmp)],
                 cwd=str(repo_dir),
                 capture_output=True,
                 text=True,
