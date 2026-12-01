@@ -190,28 +190,65 @@ def process_local_bundle(
     }
 
     if repo_dir and texts["claims.json"]:
-        claims_tmp = work_dir / f"{case_slug}_claims_check.json"
+        claims_parsed = json.loads(texts["claims.json"])
+        claims_tmp_dir = work_dir / "claims_val"
+        ledgers_tmp_dir = work_dir / "ledgers_val"
+        cases_tmp_dir = work_dir / "cases_val"
+        claims_tmp_dir.mkdir(parents=True, exist_ok=True)
+        ledgers_tmp_dir.mkdir(parents=True, exist_ok=True)
+        cases_tmp_dir.mkdir(parents=True, exist_ok=True)
+
+        claims_tmp = claims_tmp_dir / f"{case_slug}.json"
         claims_tmp.write_text(texts["claims.json"], encoding="utf-8")
-        ledgers_tmp = repo_dir / "public" / "ledgers" / f"{case_slug}.json"
-        wrote_temp_ledger = False
-        if not ledgers_tmp.exists():
-            ledgers_tmp.write_text(
-                json.dumps({"schema_version": "3.0", "ledger_id": case_slug, "citations": citations}, indent=2),
-                encoding="utf-8",
-            )
-            wrote_temp_ledger = True
-        try:
-            proc = subprocess.run(
-                [sys.executable, str(repo_dir / "scripts" / "validate_claims.py"), "--root", str(repo_dir), "--file", str(claims_tmp)],
-                cwd=str(repo_dir),
-                capture_output=True,
-                text=True,
-            )
-            if proc.returncode != 0:
-                raise RuntimeError(f"validate_claims.py failed:\n{proc.stdout}\n{proc.stderr}")
-        finally:
-            if wrote_temp_ledger and ledgers_tmp.exists():
-                ledgers_tmp.unlink()
+
+        first_headword = (
+            str(citations[0].get("headword") or claims_parsed.get("headword") or case_slug)
+            if citations
+            else str(claims_parsed.get("headword") or case_slug)
+        )
+        case_num = str(
+            claims_parsed.get("case_number")
+            or (f"Case {job['provisional_block']}" if job.get("provisional_block") else "")
+        )
+        (ledgers_tmp_dir / f"{case_slug}.json").write_text(
+            json.dumps(
+                {
+                    "schema_version": "3.0",
+                    "ledger_id": case_slug,
+                    "case_number": case_num,
+                    "target_id": target_id,
+                    "headword": first_headword,
+                    "citations": citations,
+                },
+                indent=2,
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+        if texts["case.md"]:
+            (cases_tmp_dir / f"{case_slug}.md").write_text(texts["case.md"], encoding="utf-8")
+
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(repo_dir / "scripts" / "validate_claims.py"),
+                "--root",
+                str(repo_dir),
+                "--claims-dir",
+                str(claims_tmp_dir),
+                "--ledgers-dir",
+                str(ledgers_tmp_dir),
+                "--cases-dir",
+                str(cases_tmp_dir),
+                "--file",
+                str(claims_tmp),
+            ],
+            cwd=str(repo_dir),
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode != 0:
+            raise RuntimeError(f"validate_claims.py failed:\n{proc.stdout}\n{proc.stderr}")
 
     brief = mcp.call_tool("get_target_brief", {"slug_or_id": target_id}, "brief")
     t_status = str((brief.get("target") or {}).get("status") or "")
