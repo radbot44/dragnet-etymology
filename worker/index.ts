@@ -503,6 +503,7 @@ function isAllowedOAuthRedirectUri(rawUri: string): boolean {
       if (u.hostname === 'chatgpt.com' || u.hostname.endsWith('.chatgpt.com')) return true;
       if (u.hostname === 'openai.com' || u.hostname.endsWith('.openai.com')) return true;
       if (u.hostname === 'claude.ai' || u.hostname === 'claude.com') return true;
+      if (u.hostname === 'oauth-redirect.googleusercontent.com') return true;
     }
     if (u.protocol === 'http:' && (u.hostname === '127.0.0.1' || u.hostname === 'localhost')) {
       return true;
@@ -3000,7 +3001,7 @@ async function handleOAuthAndDiscovery(request: Request, url: URL, env: Env): Pr
     const redirectUris = Array.isArray(body.redirect_uris) ? body.redirect_uris.map(String) : [];
     if (redirectUris.length === 0 || !redirectUris.every(isAllowedOAuthRedirectUri)) {
       return jsonResponse(
-        { error: 'invalid_redirect_uri', error_description: 'Redirect URI must be an approved ChatGPT, Claude, or localhost callback.' },
+        { error: 'invalid_redirect_uri', error_description: 'Redirect URI must be an approved ChatGPT, Claude, Gemini, or localhost callback.' },
         400
       );
     }
