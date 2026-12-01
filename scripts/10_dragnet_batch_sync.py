@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """DRAgNEt v2.0 Offline Phonetics, Archive Packager, Read-Only Queue Client & Batch Sync CLI.
 
-Workspace: etymology Google Drive folder (1qBJHNMbrAcXoV27C3edKKZjULcOyaLRz)
-Outbox Folder: dragnet_outbox (1jjJ8jqxP1F6wseJEugu1d0Zzd1ncEark)
-  - processed: 1VmhJOErzu56fcTmgQkHW82OqDfvs1OXr
-  - failed:    1k33COMGArsUF7o6XOHU0t2t6jAFY1Qo4
+Workspace: etymology Google Drive folder
+Outbox: dragnet_outbox (processed and failed subfolders)
 
 Subcommands:
   - phonetics: Local phonetic, OCR-variant, and consonant-skeleton scorer.

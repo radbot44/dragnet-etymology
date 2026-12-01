@@ -29,9 +29,6 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 
-DEFAULT_OUTBOX_ID = "1jjJ8jqxP1F6wseJEugu1d0Zzd1ncEark"
-DEFAULT_PROCESSED_ID = "1VmhJOErzu56fcTmgQkHW82OqDfvs1OXr"
-DEFAULT_FAILED_ID = "1k33COMGArsUF7o6XOHU0t2t6jAFY1Qo4"
 DEFAULT_MCP_URL = "https://dragnet.tch.one/mcp"
 DRIVE_SCOPES = ["https://www.googleapis.com/auth/drive"]
 
@@ -390,6 +387,11 @@ def reconcile_and_validate_claims(
     offline_raw_ctx = vc.FingerprintContext(raw_by_id, claim_by_id, empty_pub)
     r2_raw_ctx = vc.FingerprintContext(raw_by_id, claim_by_id, pub_dir)
 
+    previous_file = repo_dir / "public" / "claims" / f"{case_slug}.json"
+    published_reviews = {}
+    if previous_file.is_file():
+        for claim in json.loads(previous_file.read_text(encoding="utf-8"))["claims"]:
+            published_reviews[claim["id"]] = {r["review_id"] for r in claim.get("reviews", [])}
     fresh_review_keys: set[Tuple[str, int]] = set()
     for clm in claims_data.get("claims", []):
         if not isinstance(clm, dict):
@@ -404,6 +406,8 @@ def reconcile_and_validate_claims(
         candidate_fps.discard("")
         for idx, rev in enumerate(clm.get("reviews") or []):
             if not isinstance(rev, dict):
+                continue
+            if rev.get("review_id") in published_reviews.get(cid, ()):
                 continue
             if rev.get("reviewer_kind") not in {"agent", "independent_agent"}:
                 continue
@@ -511,18 +515,18 @@ class McpBatchClient:
         for offset in range(0, len(items), chunk_size):
             chunk = items[offset:offset + chunk_size]
             batch = []
-            local_meta: List[Tuple[str, int, str]] = []
+            local_meta: Dict[str, Tuple[str, int, str]] = {}
             for idx, (cid, wp) in enumerate(chunk, start=1):
-                cit = citations_by_id.get(cid, {})
+                cit = citations_by_id[cid]
                 yr = int(cit.get("publication_year", cit.get("year", 1900)))
                 raw_bytes = wp.read_bytes()
                 local_sha = hashlib.sha256(raw_bytes).hexdigest()
-                hosted_path = f"/scans/{case_slug}/{cid}.webp"
-                local_meta.append((hosted_path, len(raw_bytes), local_sha))
+                request_id = f"up_{offset + idx}_{cid}"
+                local_meta[request_id] = (cid, len(raw_bytes), local_sha)
                 b64 = base64.b64encode(raw_bytes).decode("ascii")
                 batch.append({
                     "jsonrpc": "2.0",
-                    "id": f"up_{offset + idx}_{cid}",
+                    "id": request_id,
                     "method": "tools/call",
                     "params": {
                         "name": "upload_proof_scan",
@@ -537,15 +541,19 @@ class McpBatchClient:
             resp = self.session.post(self.mcp_url, json=batch, timeout=180)
             resp.raise_for_status()
             data = resp.json()
-            for idx, item in enumerate(data):
+            for item in data:
                 res_obj = self._unwrap(item)
-                hpath, lbytes, lsha = local_meta[idx]
-                rpath = str(res_obj.get("hosted_path") or hpath)
-                manifest_entries[rpath] = {
-                    "bytes": int(res_obj.get("bytes") or lbytes),
-                    "sha256": str(res_obj.get("sha256") or lsha).lower(),
-                }
+                cid, size, digest = local_meta.pop(item["id"])
+                rpath = res_obj["hosted_path"]
+                if res_obj["bytes"] != size or res_obj["sha256"] != digest:
+                    raise ValueError(f"{cid}: uploaded scan differs from the outbox attachment")
+                manifest_entries[rpath] = {"bytes": size, "sha256": digest}
+                scan = citations_by_id[cid].get("scan")
+                if scan and scan.get("hosted_path"):
+                    scan["hosted_path"] = rpath
                 uploaded += 1
+            if local_meta:
+                raise ValueError("Incomplete scan upload response")
         return uploaded, manifest_entries
 
     def fetch_public_scan_entry(self, hosted_path: str) -> Dict[str, Any]:
@@ -702,6 +710,15 @@ def process_local_bundle(
     by_id = {str(c["id"]): c for c in citations}
     uploaded_count, r2_manifest_entries = mcp.upload_scans_chunked(case_slug, by_id, scans_map, chunk_size=15)
 
+    # Offline Gemini bundles use certificate filenames, including in Markdown plates.
+    for cid in scans_map:
+        legacy_path = f"/scans/{case_slug}/{cid}.webp"
+        uploaded_path = (by_id[cid].get("scan") or {}).get("hosted_path")
+        if uploaded_path and uploaded_path != legacy_path:
+            for name, body in texts.items():
+                if body and name.endswith(".md"):
+                    texts[name] = body.replace(legacy_path, uploaded_path)
+
     mcp.call_tool(
         "upsert_citations",
         {
@@ -794,6 +811,21 @@ def build_drive_service(sa_json_raw: str):
     info = json.loads(sa_json_raw)
     creds = service_account.Credentials.from_service_account_info(info, scopes=DRIVE_SCOPES)
     return build("drive", "v3", credentials=creds, cache_discovery=False)
+
+
+def configured_folder(drive, setting: str, name: str, parent: Optional[str] = None) -> str:
+    folder_id = os.environ.get(setting, "").strip()
+    if folder_id:
+        return folder_id
+    # Standalone pollers already have authenticated Drive access.
+    query = f"trashed = false and mimeType = 'application/vnd.google-apps.folder' and name = '{name}'"
+    if parent:
+        query += f" and '{parent}' in parents"
+    response = drive.files().list(q=query, fields="nextPageToken,files(id)", pageSize=2).execute()
+    folders = response.get("files", [])
+    if len(folders) != 1 or response.get("nextPageToken"):
+        raise ValueError(f"Could not uniquely locate {name}. Configure {setting} for this Drive.")
+    return folders[0]["id"]
 
 
 def move_and_stamp_drive_file(
@@ -895,12 +927,11 @@ def main() -> int:
         print("Skipping poll: GOOGLE_SERVICE_ACCOUNT_JSON or DRAGNET_MCP_KEY is not configured yet.")
         return 0
 
-    outbox_id = os.environ.get("DRAGNET_OUTBOX_FOLDER_ID", DEFAULT_OUTBOX_ID)
-    processed_id = os.environ.get("DRAGNET_PROCESSED_FOLDER_ID", DEFAULT_PROCESSED_ID)
-    failed_id = os.environ.get("DRAGNET_FAILED_FOLDER_ID", DEFAULT_FAILED_ID)
     mcp_url = os.environ.get("DRAGNET_MCP_URL", DEFAULT_MCP_URL)
-
     drive = build_drive_service(sa_raw)
+    outbox_id = configured_folder(drive, "DRAGNET_OUTBOX_FOLDER_ID", "dragnet_outbox")
+    processed_id = configured_folder(drive, "DRAGNET_PROCESSED_FOLDER_ID", "processed", outbox_id)
+    failed_id = configured_folder(drive, "DRAGNET_FAILED_FOLDER_ID", "failed", outbox_id)
     query = (
         f"'{outbox_id}' in parents and trashed = false and "
         f"mimeType != 'application/vnd.google-apps.folder'"

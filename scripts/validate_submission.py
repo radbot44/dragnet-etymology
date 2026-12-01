@@ -74,6 +74,9 @@ def extract_frontmatter_fallback(fm_text: str) -> dict[str, Any]:
 
 def check_workspace_leaks(root_dir: Path = ROOT) -> list[str]:
     errors: list[str] = []
+    for workflow in (root_dir / ".github" / "workflows").glob("*.y*ml"):
+        if validate_claims.find_workspace_or_drive_leak(workflow.read_text(encoding="utf-8")):
+            errors.append(f"Private workspace reference in {workflow.relative_to(root_dir)}")
     for folder in (root_dir / "src", root_dir / "public", root_dir / "research-system"):
         if not folder.exists():
             continue

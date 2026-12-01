@@ -14,14 +14,14 @@
  *                       (Contents: Read & write, Pull requests: Read & write)
  */
 
-import { ASSIGNMENT_TOOLS, dispatchAssignmentTool } from './agent-assignments';
+import { ASSIGNMENT_TOOLS, dispatchAssignmentTool } from './agent-assignments.ts';
 import {
   RETRIEVAL_TOOLS,
   buildRetrievalOpenApiPaths,
   dispatchRetrievalTool,
   isRetrievalTool,
   proxyRetrievalArtifact,
-} from './archival-retrieval';
+} from './archival-retrieval.ts';
 
 export interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
@@ -1140,18 +1140,29 @@ async function opUploadProofScan(
   }
 
   const digest = await sha256Hex(bytes);
-  const r2Key = `scans/${params.case_slug}/${params.cert_id}.webp`;
-  await env.SCANS.put(r2Key, bytes, {
-    httpMetadata: {
-      contentType: 'image/webp',
-      cacheControl: 'public, max-age=31536000, immutable',
-    },
-    customMetadata: {
-      sha256: digest,
-      publication_year: String(params.publication_year),
-      cert_id: params.cert_id,
-    },
-  });
+  const prefix = `scans/${params.case_slug}/${params.cert_id}`;
+  const legacyKey = `${prefix}.webp`;
+  const legacy = await env.SCANS.head(legacyKey);
+  // Reuse an identical published plate so its existing review fingerprints stay valid.
+  let legacyDigest = legacy?.customMetadata?.sha256;
+  if (legacy && !legacyDigest && legacy.size === bytes.byteLength) {
+    const original = await env.SCANS.get(legacyKey);
+    if (original) legacyDigest = await sha256Hex(new Uint8Array(await original.arrayBuffer()));
+  }
+  const r2Key = legacyDigest === digest ? legacyKey : `${prefix}.${digest}.webp`;
+  if (r2Key !== legacyKey && !(await env.SCANS.head(r2Key))) {
+    await env.SCANS.put(r2Key, bytes, {
+      httpMetadata: {
+        contentType: 'image/webp',
+        cacheControl: 'public, max-age=31536000, immutable',
+      },
+      customMetadata: {
+        sha256: digest,
+        publication_year: String(params.publication_year),
+        cert_id: params.cert_id,
+      },
+    });
+  }
 
   const hostedPath = `/${r2Key}`;
   return {
@@ -1545,12 +1556,7 @@ async function opOpenCasePullRequest(
   if (!run) throw new Error(`Run '${params.run_id}' not found.`);
 
   const currentStatus = String(run.status);
-  if (currentStatus === 'PR_OPENED') {
-    throw new Error(
-      `Pull request already opened for '${params.run_id}': ${run.pr_url || `PR #${run.pr_number}`}.`
-    );
-  }
-  if (currentStatus !== 'STAGE_B_PACK_READY') {
+  if (currentStatus !== 'STAGE_B_PACK_READY' && currentStatus !== 'PR_OPENED') {
     throw new Error(
       `Run '${params.run_id}' must be in 'STAGE_B_PACK_READY' before opening a pull request (current status: '${currentStatus}').`
     );
@@ -1602,16 +1608,65 @@ async function opOpenCasePullRequest(
   // Acquire atomic PR lock in pipeline_meta (compatible with existing D1 runs.status CHECK constraint)
   const prLockKey = `opening_pr_lock:${params.run_id}`;
   const lockTs = nowIso();
+  const lockOwner = crypto.randomUUID();
+  const expiredBefore = new Date(Date.now() - 10 * 60_000).toISOString();
   const lockRes = await env.DB.prepare(
-    `INSERT INTO pipeline_meta (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO NOTHING`
+    `INSERT INTO pipeline_meta (key, value, updated_at) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE
+     SET value = excluded.value, updated_at = excluded.updated_at
+     WHERE pipeline_meta.updated_at < ?`
   )
-    .bind(prLockKey, lockTs, lockTs)
+    .bind(prLockKey, lockOwner, lockTs, expiredBefore)
     .run();
   if (Number(lockRes.meta?.changes ?? 0) !== 1) {
     throw new Error(`Concurrency conflict: another request is already opening a pull request for '${params.run_id}'.`);
   }
 
+  const baseBranch = env.GITHUB_BASE_BRANCH || 'main';
+  const branchName = `case/${blockNum}-${slug}`;
+  async function recordPullRequest(pr: { html_url: string; number: number; draft?: boolean }, committedFiles: string[]) {
+    const ts = nowIso();
+    if (currentStatus !== 'PR_OPENED') {
+      await env.DB.batch([
+        env.DB.prepare(`UPDATE runs SET status = 'PR_OPENED', pr_url = ?, pr_number = ?, updated_at = ? WHERE run_id = ?`).bind(
+          pr.html_url,
+          pr.number,
+          ts,
+          params.run_id
+        ),
+        env.DB.prepare(`UPDATE targets SET status = 'PR_OPENED', latest_pr_url = ?, updated_at = ? WHERE target_id = ?`).bind(
+          pr.html_url,
+          ts,
+          run.target_id
+        ),
+      ]);
+    }
+
+    return {
+      pr_url: pr.html_url,
+      pr_number: pr.number,
+      draft: Boolean(pr.draft ?? (params.draft ?? true)),
+      branch: branchName,
+      committed_files: committedFiles,
+    };
+  }
+
   try {
+  const repo = env.GITHUB_REPO || 'radbot44/dragnet-etymology';
+  const lookup = new URLSearchParams({ state: 'all', base: baseBranch, head: `${repo.split('/')[0]}:${branchName}` });
+  const prior = (await githubApi(env, `/pulls?${lookup}`)).find(
+    (item: { head: { repo?: { full_name: string } }; state: string; merged_at?: string }) =>
+      item.head.repo?.full_name.toLowerCase() === repo.toLowerCase() && (item.state === 'open' || item.merged_at)
+  );
+  if (prior) {
+    const paths: string[] = [];
+    for (let page = 1; ; page++) {
+      const files = await githubApi(env, `/pulls/${prior.number}/files?per_page=100&page=${page}`);
+      paths.push(...files.map((file: { filename: string }) => file.filename));
+      if (files.length < 100) break;
+    }
+    return await recordPullRequest(prior, paths);
+  }
+  if (currentStatus === 'PR_OPENED') throw new Error(`Recorded pull request is closed: ${run.pr_url}`);
   const ledgerPayload = {
     schema_version: '3.0',
     ledger_id: slug,
@@ -1627,53 +1682,42 @@ async function opOpenCasePullRequest(
     citations: citeRows.results.map((r) => JSON.parse(r.record_json)),
   };
 
-  const baseBranch = env.GITHUB_BASE_BRANCH || 'main';
   const baseRef = await githubApi(env, `/git/ref/heads/${baseBranch}`);
   const baseCommitSha: string = baseRef.object.sha;
   const baseCommit = await githubApi(env, `/git/commits/${baseCommitSha}`);
   const baseTreeSha: string = baseCommit.tree.sha;
 
   // Fetch current open-questions.json & r2-scan-manifest.json from base branch to merge cleanly
-  async function readRepoJson(filePath: string, fallback?: unknown) {
-    try {
-      const f = await githubApi(env, `/contents/${filePath}?ref=${baseCommitSha}`);
-      const bytes = decodeBase64Bytes(String(f.content || ''));
-      return JSON.parse(new TextDecoder().decode(bytes));
-    } catch (error) {
-      if (fallback === undefined) throw error;
-      return fallback;
-    }
+  async function readRepoJson(filePath: string) {
+    const f = await githubApi(env, `/contents/${filePath}?ref=${baseCommitSha}`);
+    return JSON.parse(new TextDecoder().decode(decodeBase64Bytes(f.content)));
   }
 
-  const openQuestions = await readRepoJson('public/data/open-questions.json', {
-    schema_version: '3.0',
-    updated_at: nowIso().slice(0, 10),
-    total_targets: 160,
-    targets: [],
-  });
-  if (Array.isArray(openQuestions.targets)) {
-    openQuestions.updated_at = nowIso().slice(0, 10);
-    let matchedTarget = false;
-    for (const t of openQuestions.targets) {
-      if (t.target_id === run.target_id) {
-        t.status = 'published_case';
-        t.case_slug = slug;
-        matchedTarget = true;
-      }
+  const openQuestions = await readRepoJson('public/data/open-questions.json');
+  if (!Array.isArray(openQuestions?.targets) || !openQuestions.targets.length) {
+    throw new Error('Invalid open-questions registry in base commit.');
+  }
+  openQuestions.updated_at = nowIso().slice(0, 10);
+  let matchedTarget = false;
+  for (const t of openQuestions.targets) {
+    if (t.target_id === run.target_id) {
+      t.status = 'published_case';
+      t.case_slug = slug;
+      matchedTarget = true;
     }
-    if (!matchedTarget) {
-      openQuestions.targets.push({
-        target_id: String(target.target_id),
-        headword: String(target.headword || run.headword),
-        category: String(target.category || 'general'),
-        baseline_year: Number(target.baseline_year || 0),
-        baseline_summary: String(target.baseline_summary || `Calibrated baseline (${target.baseline_year || ''})`),
-        open_question: String(target.open_question || `Origin and documentary history of ${target.headword || run.headword}`),
-        status: 'published_case',
-        case_slug: slug,
-      });
-      openQuestions.total_targets = openQuestions.targets.length;
-    }
+  }
+  if (!matchedTarget) {
+    openQuestions.targets.push({
+      target_id: String(target.target_id),
+      headword: String(target.headword || run.headword),
+      category: String(target.category || 'general'),
+      baseline_year: Number(target.baseline_year || 0),
+      baseline_summary: String(target.baseline_summary || `Calibrated baseline (${target.baseline_year || ''})`),
+      open_question: String(target.open_question || `Origin and documentary history of ${target.headword || run.headword}`),
+      status: 'published_case',
+      case_slug: slug,
+    });
+    openQuestions.total_targets = openQuestions.targets.length;
   }
 
   const r2Manifest: Record<string, { bytes: number; sha256: string }> = await readRepoJson(
@@ -1760,17 +1804,23 @@ async function opOpenCasePullRequest(
     }),
   });
 
-  const branchName = `case/${blockNum}-${slug}`;
+  // Pin the intended commit before changing GitHub. A retry after midnight or a
+  // change to main must still recognize a branch created by the first attempt.
+  const receiptKey = `opening_pr_commit:${params.run_id}`;
+  await env.DB.prepare(`INSERT INTO pipeline_meta (key, value, updated_at)
+    VALUES (?, ?, ?) ON CONFLICT(key) DO NOTHING`).bind(receiptKey, newCommit.sha, nowIso()).run();
+  const receipt = await env.DB.prepare('SELECT value FROM pipeline_meta WHERE key = ?')
+    .bind(receiptKey).first<{ value: string }>();
+  if (!receipt) throw new Error('Missing publication commit receipt.');
   try {
     await githubApi(env, '/git/refs', {
       method: 'POST',
-      body: JSON.stringify({ ref: `refs/heads/${branchName}`, sha: newCommit.sha }),
+      body: JSON.stringify({ ref: `refs/heads/${branchName}`, sha: receipt.value }),
     });
-  } catch {
-    await githubApi(env, `/git/refs/heads/${branchName}`, {
-      method: 'PATCH',
-      body: JSON.stringify({ sha: newCommit.sha, force: true }),
-    });
+  } catch (error) {
+    // A previous attempt may have created the branch before the PR request finished.
+    const ref = await githubApi(env, `/git/ref/heads/${branchName}`);
+    if (ref.object.sha !== receipt.value) throw error;
   }
 
   const prBody = [
@@ -1794,30 +1844,9 @@ async function opOpenCasePullRequest(
     }),
   });
 
-  const ts = nowIso();
-  await env.DB.batch([
-    env.DB.prepare(`UPDATE runs SET status = 'PR_OPENED', pr_url = ?, pr_number = ?, updated_at = ? WHERE run_id = ?`).bind(
-      pr.html_url,
-      pr.number,
-      ts,
-      params.run_id
-    ),
-    env.DB.prepare(`UPDATE targets SET status = 'PR_OPENED', latest_pr_url = ?, updated_at = ? WHERE target_id = ?`).bind(
-      pr.html_url,
-      ts,
-      run.target_id
-    ),
-  ]);
-
-  return {
-    pr_url: pr.html_url,
-    pr_number: pr.number,
-    draft: Boolean(pr.draft ?? (params.draft ?? true)),
-    branch: branchName,
-    committed_files: filesToCommit.map((f) => f.path),
-  };
+  return await recordPullRequest(pr, filesToCommit.map((f) => f.path));
   } finally {
-    await env.DB.prepare(`DELETE FROM pipeline_meta WHERE key = ?`).bind(prLockKey).run();
+    await env.DB.prepare(`DELETE FROM pipeline_meta WHERE key = ? AND value = ?`).bind(prLockKey, lockOwner).run();
   }
 }
 

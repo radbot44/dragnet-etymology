@@ -347,6 +347,21 @@ def main(argv: list[str] | None = None) -> int:
     if claim_arch_doc.exists():
         include_files.append((claim_arch_doc, "docs/claim-architecture.md"))
     include_files.append((provenance_path, "provenance/review-provenance.json"))
+    scan_manifest = root / "public" / "data" / "r2-scan-manifest.json"
+    include_files.append((scan_manifest, "data/r2-scan-manifest.json"))
+    hosted_manifest = json.loads(scan_manifest.read_text(encoding="utf-8"))
+    # A few older plates are bundled static assets with no R2 manifest entry.
+    local_scans = set()
+    for ledger in ledger_files:
+        for citation in json.loads(ledger.read_text(encoding="utf-8"))["citations"]:
+            hosted = (citation.get("scan") or {}).get("hosted_path")
+            if hosted and hosted not in hosted_manifest:
+                local_scans.add(hosted.lstrip("/"))
+    for rel in sorted(local_scans):
+        disk_path = (root / "public" / rel).resolve()
+        if not rel.startswith("scans/") or ".." in Path(rel).parts or not disk_path.is_relative_to((root / "public/scans").resolve()):
+            raise ValueError("Invalid local scan path in citation ledger")
+        include_files.append((disk_path, rel))
     if open_q.exists():
         include_files.append((open_q, "data/open-questions.json"))
     for meta_name in ("LICENSE", "CHANGELOG_CORRECTIONS.md"):
@@ -376,17 +391,8 @@ def main(argv: list[str] | None = None) -> int:
         f"{sha256_file(zip_path)}  {zip_name}",
         f"{sha256_file(provenance_path)}  review-provenance.json",
     ]
-    for lf in ledger_files:
-        checksum_lines.append(f"{sha256_file(lf)}  ledgers/{lf.name}")
-    for cf in claim_files:
-        checksum_lines.append(f"{sha256_file(cf)}  claims/{cf.name}")
-    for sf in schema_files:
-        checksum_lines.append(f"{sha256_file(sf)}  schemas/{sf.name}")
-    if claim_arch_doc.exists():
-        checksum_lines.append(f"{sha256_file(claim_arch_doc)}  docs/claim-architecture.md")
-    checksum_lines.append(f"{sha256_file(provenance_path)}  provenance/review-provenance.json")
-    if open_q.exists():
-        checksum_lines.append(f"{sha256_file(open_q)}  data/open-questions.json")
+    for src, name in include_files:
+        checksum_lines.append(f"{sha256_file(src)}  {name}")
 
     if citation_bytes is not None:
         checksum_lines.append(f"{hashlib.sha256(citation_bytes).hexdigest()}  CITATION.cff")
@@ -439,7 +445,7 @@ Open-access historical lexicography dataset release from **DRAgNEt** (*Deep Rese
 - **Published Case Files**: `{len(ledger_files)}`
 - **Evaluated Citation Records (`schema 3.0`)**: `{tot_eval}` (`{tot_att}` primary attestations, `{tot_ctx}` contextual controls, `{tot_hyp}` linguistic hypotheses, `{tot_rej}` rejected leads & archival traps)
 - **Human-Verified Citations**: `{tot_human}`
-- **Bundled Pre-1931 Public-Domain Scans**: `{tot_scans}`
+- **Hosted Scan References**: `{tot_scans}`
 - **Structured Claim Ledgers (`schema 1.0`)**: `{cc['claim_ledger_count']}` / `{len(ledger_files)}` cases (`{cc['total_claims']}` total claims: `{cc['active_claims']}` active [`{cc['principal_active_claims']}` principal], `{cc['documentary_claims']}` documentary, `{cc['interpretive_claims']}` interpretive)
 - **Claim Review Provenance**: `{clm_rev['human_reviewed']}` `human_reviewed`, `{clm_rev['independently_agent_reviewed']}` `independently_agent_reviewed`, `{clm_rev['agent_reviewed']}` `agent_reviewed`, `{clm_rev['unreviewed']}` `unreviewed` (`{cc['non_stale_reviews']}` active fingerprinted review record(s), `{cc['stale_reviews']}` historical stale review record(s))
 

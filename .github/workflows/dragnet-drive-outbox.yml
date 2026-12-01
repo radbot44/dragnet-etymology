@@ -23,9 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      DRAGNET_OUTBOX_FOLDER_ID: '1jjJ8jqxP1F6wseJEugu1d0Zzd1ncEark'
-      DRAGNET_PROCESSED_FOLDER_ID: '1VmhJOErzu56fcTmgQkHW82OqDfvs1OXr'
-      DRAGNET_FAILED_FOLDER_ID: '1k33COMGArsUF7o6XOHU0t2t6jAFY1Qo4'
+      DRAGNET_OUTBOX_FOLDER_ID: ${{ secrets.DRAGNET_OUTBOX_FOLDER_ID }}
+      DRAGNET_PROCESSED_FOLDER_ID: ${{ secrets.DRAGNET_PROCESSED_FOLDER_ID }}
+      DRAGNET_FAILED_FOLDER_ID: ${{ secrets.DRAGNET_FAILED_FOLDER_ID }}
       DRAGNET_MCP_URL: 'https://dragnet.tch.one/mcp'
       DRAGNET_MCP_KEY: ${{ secrets.DRAGNET_MCP_KEY }}
       GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
