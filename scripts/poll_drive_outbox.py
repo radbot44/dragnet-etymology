@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
-"""GitHub Actions Google Drive Outbox Poller for DRAgNEt (v2.3 — Zero SA Quota + R2 Claim Sync).
+"""GitHub Actions Google Drive Outbox Poller for DRAgNEt (v2.4 — Zero SA Quota + Astro/R2 Sync).
 
 Lists `.outbox.json` claim tickets and `.dragnet.zip` Pass 1 / Pass 2 bundles inside
-the `dragnet_outbox` Google Drive folder, validates claim ledgers against an isolated
-staging tree, syncs scans and citations to the Cloudflare Worker MCP hub, re-stamps
-SHA-256 claim & agent-review fingerprints against the exact post-upsert R2 scan
-manifest and Worker-normalized citation ledger (preventing `"missing:/scans/..."`
-fingerprint drift when `open_case_pull_request` writes `public/data/r2-scan-manifest.json`),
-and moves each user-owned Drive file into `processed/` (or `failed/` on error) while
-stamping the JSON receipt onto the file's Drive `description` metadata (never calling
-`drive.files().create()`, which fails on personal Drive folders because Google Cloud
-Service Accounts have zero personal storage quota).
+the `dragnet_outbox` Google Drive folder, normalizes citation schemas to match Astro's
+`CitationRecord` interface (`date_display`, `source_publication`, `source_archive`,
+`page_and_column`, `scan.rights_note`), syncs scans and citations to the Cloudflare
+Worker MCP hub, re-stamps SHA-256 claim & agent-review fingerprints against the exact
+post-upsert R2 scan manifest and Worker-normalized citation ledger, and moves each
+user-owned Drive file into `processed/` (or `failed/` on error) while stamping the JSON
+receipt onto the file's Drive `description` metadata (never calling `drive.files().create()`).
 """
 
 from __future__ import annotations
@@ -21,6 +19,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -35,6 +34,23 @@ DEFAULT_PROCESSED_ID = "1VmhJOErzu56fcTmgQkHW82OqDfvs1OXr"
 DEFAULT_FAILED_ID = "1k33COMGArsUF7o6XOHU0t2t6jAFY1Qo4"
 DEFAULT_MCP_URL = "https://dragnet.tch.one/mcp"
 DRIVE_SCOPES = ["https://www.googleapis.com/auth/drive"]
+
+ALIAS_DROP_KEYS = {
+    "publication_date",
+    "display_date",
+    "date",
+    "page_or_column",
+    "page_column",
+    "pagination",
+    "sense_gloss",
+    "year",
+    "proposer_agent",
+    "author",
+    "title",
+    "publication",
+    "publisher",
+    "archive",
+}
 
 
 def remap_block_prefix(
@@ -71,37 +87,166 @@ def remap_block_prefix(
     return remapped_cits, remapped_scans, remapped_texts
 
 
+def _infer_source_archive(url: str) -> str:
+    u = url.lower()
+    if "archive.org" in u:
+        return "Internet Archive"
+    if "loc.gov" in u:
+        return "Library of Congress, Chronicling America"
+    if "hathitrust.org" in u:
+        return "HathiTrust Digital Library"
+    if "cdnc.ucr.edu" in u:
+        return "California Digital Newspaper Collection"
+    if "greensdictofslang.com" in u:
+        return "Green's Dictionary of Slang"
+    if "oed.com" in u:
+        return "Oxford English Dictionary"
+    if "merriam-webster.com" in u:
+        return "Merriam-Webster"
+    if "worldwidewords.org" in u:
+        return "World Wide Words"
+    if "books.google." in u or "google.com/books" in u:
+        return "Google Books"
+    host = urllib.parse.urlsplit(url).netloc
+    return host or "External Archive"
+
+
+def _paren_to_bracket(text: str) -> str:
+    cleaned = re.sub(r"\s*\(eds?\.\)", lambda m: ", " + m.group(0).strip("() "), text)
+    return cleaned.replace("(", "[").replace(")", "]")
+
+
+def _synthesize_source_publication(raw: Dict[str, Any]) -> str:
+    existing = raw.get("source_publication")
+    if isinstance(existing, str) and existing.strip():
+        return existing.strip()
+
+    author = str(raw.get("author") or "").strip()
+    title = str(raw.get("title") or "").strip()
+    pub = str(raw.get("publication") or raw.get("publisher") or "").strip()
+
+    is_periodical = bool(re.search(r"\b(?:Vol\.|Whole No\.|Issue|No\.\s*\d)", pub))
+    if is_periodical and pub:
+        details = " — ".join(
+            [x for x in [author, f'"{title}"' if title and not title.startswith('"') else title] if x]
+        )
+        return f"{pub} — {details}" if details else pub
+
+    lead_parts = [_paren_to_bracket(p) for p in (author, title) if p]
+    lead = ", ".join(lead_parts)
+    if lead and pub:
+        pub_clean = pub.strip("[]")
+        return f"{lead} ({pub_clean})"
+    return lead or pub or "Unspecified Source"
+
+
 def normalize_citation_for_worker(raw: Dict[str, Any], role: str) -> Dict[str, Any]:
-    """Mirror `validateCitationForUpsert` in `worker/index.ts` so staged ledgers
-    hash identically to the D1 `record_json` written by `open_case_pull_request`.
+    """Normalize shard alias fields (`publication_date`, `author`/`title`/`publication`,
+    `page_or_column`, `archive`) into canonical `CitationRecord` fields required by
+    Astro (`[id].astro`, `ProofPlateGallery.astro`, `citations/[id].astro`) and mirror
+    `validateCitationForUpsert` in `worker/index.ts`.
     """
-    c = dict(raw)
-    c["slug"] = raw.get("slug") or raw.get("case_slug")
+    c = {k: v for k, v in raw.items() if k not in ALIAS_DROP_KEYS}
+    cid = str(raw.get("id") or "")
+    c["id"] = cid
+    c["slug"] = str(raw.get("slug") or cid.lower())
+    c["case_slug"] = str(raw.get("case_slug") or "")
+    c["headword"] = str(raw.get("headword") or c["case_slug"])
+    c["attested_form"] = str(raw.get("attested_form") or c["headword"])
+    c["record_type"] = raw.get("record_type")
     c["record_subtype"] = raw.get("record_subtype", None)
+    c["verification_level"] = "discovered" if role == "proposer" else raw.get("verification_level")
     c["verified_by_agent"] = raw.get("verified_by_agent", None)
     c["human_verified_by"] = raw.get("human_verified_by", None)
     c["human_verified_date"] = raw.get("human_verified_date", None)
     c["external_recognition"] = raw.get("external_recognition", None)
+
+    pub_yr = raw.get("publication_year", raw.get("year"))
+    c["publication_year"] = int(pub_yr) if isinstance(pub_yr, int) else pub_yr
+    c["sort_date"] = str(raw.get("sort_date") or "")
+
+    date_disp = raw.get("date_display") or raw.get("publication_date") or raw.get("display_date") or raw.get("date")
+    c["date_display"] = str(date_disp if date_disp is not None else (pub_yr or c["sort_date"])).strip()
+
+    c["short_gloss"] = str(raw.get("short_gloss") or raw.get("sense_gloss") or "").strip()
+    c["source_publication"] = _synthesize_source_publication(raw)
+    src_url = str(raw.get("source_url") or "").strip()
+    c["source_url"] = src_url
+    src_arch = raw.get("source_archive") or raw.get("archive")
+    c["source_archive"] = str(src_arch).strip() if isinstance(src_arch, str) and src_arch.strip() else _infer_source_archive(src_url)
+
+    pg = raw.get("page_and_column")
+    if not isinstance(pg, str) or not pg.strip():
+        pg = raw.get("page_or_column") or raw.get("page_column") or raw.get("pagination") or ""
+    c["page_and_column"] = str(pg).strip()
+
+    c["verbatim_quote"] = str(raw.get("verbatim_quote") or "")
+    c["masthead_date_verified"] = bool(raw.get("masthead_date_verified"))
     c["catalog_year"] = raw.get("catalog_year", None)
     c["masthead_year"] = raw.get("masthead_year", None)
-    c["linguistic_note"] = raw.get("linguistic_note") if raw.get("linguistic_note") is not None else ""
-    c["analysis_notes"] = raw.get("analysis_notes") if raw.get("analysis_notes") is not None else ""
-    if role == "proposer":
-        c["verification_level"] = "discovered"
+    c["linguistic_note"] = str(raw.get("linguistic_note") or "")
+    c["analysis_notes"] = str(raw.get("analysis_notes") or "")
 
-    scan = c.get("scan")
-    hosted = scan.get("hosted_path") if isinstance(scan, dict) else None
-    if not hosted and scan is None:
-        pub_yr = c.get("publication_year")
+    scan_in = raw.get("scan")
+    if isinstance(scan_in, dict):
+        hosted = scan_in.get("hosted_path")
+        r_status = str(scan_in.get("rights_status") or (
+            "us_public_domain_pre_1931" if isinstance(c["publication_year"], int) and c["publication_year"] <= 1930 else "in_copyright_link_only"
+        ))
+        r_note = str(scan_in.get("rights_note") or (
+            f"Published {c['publication_year']}; US public domain."
+            if isinstance(c["publication_year"], int) and c["publication_year"] <= 1930
+            else "External archive link only; no scan hosted."
+        ))
+        scan_out: Dict[str, Any] = {
+            "hosted_path": hosted,
+            "rights_status": r_status,
+            "rights_note": r_note,
+        }
+        if "rights_cleared" in scan_in:
+            scan_out["rights_cleared"] = scan_in["rights_cleared"]
+        c["scan"] = scan_out
+    else:
         c["scan"] = {
             "hosted_path": None,
             "rights_status": (
                 "in_copyright_link_only"
-                if isinstance(pub_yr, int) and pub_yr > 1930
+                if isinstance(c["publication_year"], int) and c["publication_year"] > 1930
                 else "not_applicable"
             ),
+            "rights_note": "External archive link only; no scan hosted.",
         }
     return c
+
+
+def assert_astro_citation_fields(citations: List[Dict[str, Any]]) -> None:
+    """Fail fast if any citation lacks a required string field read by Astro templates."""
+    required_non_empty = (
+        "id",
+        "slug",
+        "case_slug",
+        "headword",
+        "attested_form",
+        "date_display",
+        "sort_date",
+        "short_gloss",
+        "source_publication",
+        "source_archive",
+    )
+    required_strings = ("source_url", "page_and_column", "verbatim_quote", "linguistic_note", "analysis_notes")
+    for c in citations:
+        cid = c.get("id", "<missing-id>")
+        for k in required_non_empty:
+            val = c.get(k)
+            if not isinstance(val, str) or not val.strip():
+                raise ValueError(f"{cid}: Astro CitationRecord field '{k}' must be a non-empty string (got {val!r})")
+        for k in required_strings:
+            val = c.get(k)
+            if not isinstance(val, str):
+                raise ValueError(f"{cid}: Astro CitationRecord field '{k}' must be a string (got {val!r})")
+        sc = c.get("scan")
+        if not isinstance(sc, dict) or not isinstance(sc.get("rights_status"), str) or not isinstance(sc.get("rights_note"), str):
+            raise ValueError(f"{cid}: scan.rights_status and scan.rights_note must be strings")
 
 
 def _load_validate_claims_module(repo_dir: Path):
@@ -118,6 +263,7 @@ def reconcile_and_validate_claims(
     *,
     claims_raw: str,
     case_md_raw: Optional[str],
+    raw_citations_before_norm: Optional[List[Dict[str, Any]]] = None,
     citations: List[Dict[str, Any]],
     role: str,
     case_slug: str,
@@ -131,8 +277,8 @@ def reconcile_and_validate_claims(
     """Stage an isolated PR-equivalent tree (`public/data/r2-scan-manifest.json`,
     Worker-normalized `public/ledgers/{slug}.json`, `public/claims/{slug}.json`,
     and `src/content/cases/{slug}.md`), re-stamp claim & fresh non-human review
-    SHA-256 digests against the real R2 WebP hashes, and verify 0 errors via
-    `validate_claims.py`.
+    SHA-256 digests against the normalized citations and real R2 WebP hashes, and
+    verify 0 errors via `validate_claims.py`.
     """
     shutil.rmtree(stage_root, ignore_errors=True)
     pub_dir = stage_root / "public"
@@ -147,7 +293,6 @@ def reconcile_and_validate_claims(
     if repo_schemas.exists():
         shutil.copytree(repo_schemas, stage_root / "schemas")
 
-    # Merge base repo r2-scan-manifest.json with newly uploaded / resolved R2 scan hashes
     merged_manifest: Dict[str, Dict[str, Any]] = {}
     base_manifest_path = repo_dir / "public" / "data" / "r2-scan-manifest.json"
     if base_manifest_path.exists():
@@ -168,6 +313,8 @@ def reconcile_and_validate_claims(
         (normalize_citation_for_worker(c, role) for c in citations),
         key=lambda r: (str(r.get("sort_date") or ""), str(r.get("id") or "")),
     )
+    assert_astro_citation_fields(norm_citations)
+
     first_headword = (
         str(norm_citations[0].get("headword") or claims_data.get("headword") or case_slug)
         if norm_citations
@@ -226,35 +373,44 @@ def reconcile_and_validate_claims(
 
     vc = _load_validate_claims_module(repo_dir)
     citation_by_id = {str(c["id"]): c for c in norm_citations if isinstance(c.get("id"), str)}
+    raw_by_id = (
+        {str(c["id"]): c for c in raw_citations_before_norm if isinstance(c.get("id"), str)}
+        if raw_citations_before_norm
+        else citation_by_id
+    )
     claim_by_id = {
         str(clm["id"]): clm
         for clm in claims_data.get("claims", [])
         if isinstance(clm, dict) and isinstance(clm.get("id"), str)
     }
 
-    # Check which agent reviews were fresh at bundle creation (either against stored
-    # content_fingerprint or offline no-manifest content_fingerprint) so we never
-    # touch human reviews or un-stale genuinely stale reviews.
     empty_pub = stage_root / "empty_public"
     empty_pub.mkdir(parents=True, exist_ok=True)
-    offline_ctx = vc.FingerprintContext(citation_by_id, claim_by_id, empty_pub)
+    offline_norm_ctx = vc.FingerprintContext(citation_by_id, claim_by_id, empty_pub)
+    offline_raw_ctx = vc.FingerprintContext(raw_by_id, claim_by_id, empty_pub)
+    r2_raw_ctx = vc.FingerprintContext(raw_by_id, claim_by_id, pub_dir)
+
     fresh_review_keys: set[Tuple[str, int]] = set()
     for clm in claims_data.get("claims", []):
         if not isinstance(clm, dict):
             continue
         cid = str(clm.get("id") or "")
-        stored_fp = str(clm.get("content_fingerprint") or "")
-        offline_fp = vc.compute_claim_content_fingerprint(clm, offline_ctx)
+        candidate_fps = {
+            str(clm.get("content_fingerprint") or ""),
+            vc.compute_claim_content_fingerprint(clm, offline_norm_ctx),
+            vc.compute_claim_content_fingerprint(clm, offline_raw_ctx),
+            vc.compute_claim_content_fingerprint(clm, r2_raw_ctx),
+        }
+        candidate_fps.discard("")
         for idx, rev in enumerate(clm.get("reviews") or []):
             if not isinstance(rev, dict):
                 continue
             if rev.get("reviewer_kind") not in {"agent", "independent_agent"}:
                 continue
             mfp = str(rev.get("material_fingerprint_at_review") or "")
-            if mfp and mfp in {stored_fp, offline_fp}:
+            if mfp and mfp in candidate_fps:
                 fresh_review_keys.add((cid, idx))
 
-    # Recompute authoritative SHA-256 fingerprints with the real R2 manifest
     r2_ctx = vc.FingerprintContext(citation_by_id, claim_by_id, pub_dir)
     for clm in claims_data.get("claims", []):
         if not isinstance(clm, dict):
@@ -319,7 +475,7 @@ class McpBatchClient:
         self.session.headers.update({
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "DRAgNEt-GitHub-Actions-Outbox-Ingester/2.3",
+            "User-Agent": "DRAgNEt-GitHub-Actions-Outbox-Ingester/2.4",
             "Authorization": f"Bearer {api_key}",
         })
 
@@ -447,7 +603,10 @@ def process_local_bundle(
     case_slug = str(job["case_slug"])
     agent_name = str(job["agent_name"])
     role = str(job.get("role") or ("proposer" if stage == "pass1" else "redteam"))
-    citations = json.loads((work_dir / "citations.json").read_text(encoding="utf-8"))
+    raw_citations_in = json.loads((work_dir / "citations.json").read_text(encoding="utf-8"))
+    citations = [normalize_citation_for_worker(c, role) for c in raw_citations_in]
+    assert_astro_citation_fields(citations)
+
     scans_dir = work_dir / "scans"
     scans_map = {p.stem: p for p in sorted(scans_dir.glob("*.webp"))} if scans_dir.exists() else {}
 
@@ -481,6 +640,7 @@ def process_local_bundle(
         reconcile_and_validate_claims(
             claims_raw=texts["claims.json"],
             case_md_raw=texts["case.md"],
+            raw_citations_before_norm=raw_citations_in,
             citations=citations,
             role=role,
             case_slug=case_slug,
@@ -520,6 +680,9 @@ def process_local_bundle(
             raise RuntimeError(f"Target {target_id} status is '{t_status}', cannot ingest Pass 1.")
 
         if prov_block is not None and auth_block is not None and prov_block != auth_block:
+            raw_citations_in, _, _ = remap_block_prefix(
+                prov_block, auth_block, raw_citations_in, {}, {}, work_dir / "remapped_raw"
+            )
             citations, scans_map, texts = remap_block_prefix(
                 prov_block, auth_block, citations, scans_map, texts, work_dir / "remapped"
             )
@@ -551,9 +714,6 @@ def process_local_bundle(
         "upsert",
     )
 
-    # Post-upsert R2 manifest & Worker-ledger SHA-256 stamp: ensure every hosted scan
-    # (including unchanged Pass 1 scans already in R2) has its exact R2 SHA-256 before
-    # saving `claims.json` to D1 and opening the Draft PR.
     if repo_dir and texts["claims.json"]:
         base_manifest: Dict[str, Any] = {}
         base_manifest_path = repo_dir / "public" / "data" / "r2-scan-manifest.json"
@@ -575,6 +735,7 @@ def process_local_bundle(
         texts["claims.json"] = reconcile_and_validate_claims(
             claims_raw=texts["claims.json"],
             case_md_raw=texts["case.md"],
+            raw_citations_before_norm=raw_citations_in,
             citations=citations,
             role=role,
             case_slug=case_slug,
@@ -641,10 +802,6 @@ def move_and_stamp_drive_file(
     new_parent: str,
     metadata_note: Dict[str, Any],
 ) -> None:
-    """Move a user-owned Drive file to `new_parent` and store the JSON receipt/error
-    on its `description` field without calling `drive.files().create()` (which fails
-    under Google's zero-quota Service Account policy on personal My Drive folders).
-    """
     cur = drive.files().get(fileId=file_id, fields="id, parents").execute()
     cur_parents = [p for p in (cur.get("parents") or []) if p != new_parent]
     desc = json.dumps(metadata_note, ensure_ascii=False)[:1500]
@@ -695,17 +852,41 @@ def main() -> int:
         cits, scans, txts = remap_block_prefix(
             6300,
             6400,
-            [{"id": "CERT-6300-101", "slug": "cert-6300-101", "case_slug": "slumgullion"}],
+            [
+                {
+                    "id": "CERT-6300-304",
+                    "slug": "cert-6300-304",
+                    "case_slug": "slumgullion",
+                    "headword": "slumgullion",
+                    "attested_form": "GULLION",
+                    "record_type": "contextual_evidence",
+                    "verification_level": "agent_verified",
+                    "publication_year": 1808,
+                    "publication_date": "1808",
+                    "sort_date": "1808-01-01",
+                    "author": "John Jamieson",
+                    "title": "An Etymological Dictionary of the Scottish Language, Vol. I",
+                    "publication": "Edinburgh: University Press",
+                    "page_or_column": "sig. 3Y3v",
+                    "short_gloss": "Lowland Scots quagmire.",
+                    "source_url": "https://archive.org/details/etymologicaldict01jami/page/n615/mode/1up",
+                }
+            ],
             {},
-            {"case.md": "CERT-6300-101", "claims.json": '{"case_number": "Case 6300", "id": "CLM-6300-001"}'},
+            {"case.md": "CERT-6300-304", "claims.json": '{"case_number": "Case 6300", "id": "CLM-6300-001"}'},
             Path("scratch/test_poller_remap"),
         )
         shutil.rmtree("scratch/test_poller_remap", ignore_errors=True)
         norm = normalize_citation_for_worker(cits[0], "redteam")
-        assert norm["id"] == "CERT-6400-101" and txts["case.md"] == "CERT-6400-101"
-        assert "CLM-6400-001" in (txts["claims.json"] or "")
-        assert norm["linguistic_note"] == "" and norm["record_subtype"] is None
-        print("POLLER_V2_3_SELF_TEST_PASSED (zero files().create() calls + R2 manifest claim sync)")
+        assert_astro_citation_fields([norm])
+        assert norm["id"] == "CERT-6400-304" and txts["case.md"] == "CERT-6400-304"
+        assert norm["date_display"] == "1808"
+        assert norm["source_archive"] == "Internet Archive"
+        assert norm["page_and_column"] == "sig. 3Y3v"
+        assert norm["source_publication"].split("(")[0].strip() == (
+            "John Jamieson, An Etymological Dictionary of the Scottish Language, Vol. I"
+        )
+        print("POLLER_V2_4_SELF_TEST_PASSED (Astro CitationRecord normalization + R2 manifest claim sync)")
         return 0
 
     sa_raw = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
