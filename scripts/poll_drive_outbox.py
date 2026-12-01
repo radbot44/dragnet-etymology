@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""GitHub Actions Google Drive Outbox Poller for DRAgNEt (v2.4 — Zero SA Quota + Astro/R2 Sync).
+"""GitHub Actions Google Drive Outbox Poller for DRAgNEt (v2.5 — Multi-Volume Content-Addressed R2 Sync).
 
 Lists `.outbox.json` claim tickets and `.dragnet.zip` Pass 1 / Pass 2 bundles inside
-the `dragnet_outbox` Google Drive folder, normalizes citation schemas to match Astro's
+the `dragnet_outbox` Google Drive folder, optionally requeues transient/cascaded items
+from `failed/` (`--requeue-failed`), normalizes citation schemas to match Astro's
 `CitationRecord` interface (`date_display`, `source_publication`, `source_archive`,
-`page_and_column`, `scan.rights_note`), syncs scans and citations to the Cloudflare
-Worker MCP hub, re-stamps SHA-256 claim & agent-review fingerprints against the exact
-post-upsert R2 scan manifest and Worker-normalized citation ledger, and moves each
-user-owned Drive file into `processed/` (or `failed/` on error) while stamping the JSON
-receipt onto the file's Drive `description` metadata (never calling `drive.files().create()`).
+`page_and_column`, `scan.rights_note`), preserves content-addressed R2 `.<sha256>.webp`
+paths across split multi-volume bundles (`part1..partN` + `final`), retries transient
+Cloudflare R2 `(10001)` errors with exponential backoff, circuit-breaks per target/run
+on failure so downstream volumes are not cascaded into `failed/`, re-stamps SHA-256
+claim & agent-review fingerprints against the exact post-upsert R2 scan manifest, and
+moves each user-owned Drive file into `processed/` (or `failed/` on error) without ever
+calling `drive.files().create()`.
 """
 
 from __future__ import annotations
@@ -23,14 +26,33 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.parse
 import zipfile
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Set, Tuple, TypeVar
 
 
 DEFAULT_MCP_URL = "https://dragnet.tch.one/mcp"
 DRIVE_SCOPES = ["https://www.googleapis.com/auth/drive"]
+TERMINAL_TARGET_STATUSES = {
+    "STAGE_B_PACK_READY",
+    "PR_OPENED",
+    "LIVE_ON_DRAGNET",
+    "PUBLISHED",
+}
+TRANSIENT_ERROR_MARKERS = (
+    "(10001)",
+    "we encountered an internal error",
+    "please try again",
+    "temporarily unavailable",
+    "network connection lost",
+    "service unavailable",
+    "bad gateway",
+    "gateway timeout",
+    "timed out",
+    "rate limit",
+)
 
 ALIAS_DROP_KEYS = {
     "publication_date",
@@ -48,6 +70,37 @@ ALIAS_DROP_KEYS = {
     "publisher",
     "archive",
 }
+
+T = TypeVar("T")
+
+
+def _is_transient_error(exc: BaseException) -> bool:
+    msg = str(exc).lower()
+    if any(marker in msg for marker in TRANSIENT_ERROR_MARKERS):
+        return True
+    resp = getattr(exc, "response", None)
+    status_code = getattr(resp, "status_code", None)
+    return status_code in {408, 429, 500, 502, 503, 504}
+
+
+def _retry_transient(label: str, fn: Callable[[], T], max_attempts: int = 4, base_delay: float = 1.5) -> T:
+    last_exc: Optional[BaseException] = None
+    for attempt in range(1, max_attempts + 1):
+        try:
+            return fn()
+        except Exception as exc:
+            last_exc = exc
+            if attempt >= max_attempts or not _is_transient_error(exc):
+                raise
+            delay = base_delay * (2 ** (attempt - 1))
+            print(
+                f"Transient error on {label} (attempt {attempt}/{max_attempts}: {exc}); retrying in {delay:.1f}s...",
+                file=sys.stderr,
+                flush=True,
+            )
+            time.sleep(delay)
+    assert last_exc is not None
+    raise last_exc
 
 
 def remap_block_prefix(
@@ -277,6 +330,8 @@ def reconcile_and_validate_claims(
     SHA-256 digests against the normalized citations and real R2 WebP hashes, and
     verify 0 errors via `validate_claims.py`.
     """
+    repo_dir = repo_dir.resolve()
+    stage_root = stage_root.resolve()
     shutil.rmtree(stage_root, ignore_errors=True)
     pub_dir = stage_root / "public"
     data_dir = pub_dir / "data"
@@ -297,9 +352,17 @@ def reconcile_and_validate_claims(
             merged_manifest.update(json.loads(base_manifest_path.read_text(encoding="utf-8")))
         except Exception:
             pass
+    legacy_manifest: Dict[str, Dict[str, Any]] = dict(merged_manifest)
+    cert_hash_re = re.compile(r"^(/scans/[^/]+/CERT-\d{3,4}-\d{3}[A-Za-z]?)\.[0-9a-fA-F]{64}(\.webp)$")
     for k, v in r2_entries.items():
         norm_key = "/" + k.lstrip("/")
-        merged_manifest[norm_key] = {"bytes": int(v["bytes"]), "sha256": str(v["sha256"]).lower()}
+        entry_val = {"bytes": int(v["bytes"]), "sha256": str(v["sha256"]).lower()}
+        merged_manifest[norm_key] = entry_val
+        legacy_manifest[norm_key] = entry_val
+        m_leg = cert_hash_re.match(norm_key)
+        if m_leg:
+            legacy_manifest[f"{m_leg.group(1)}{m_leg.group(2)}"] = entry_val
+
     (data_dir / "r2-scan-manifest.json").write_text(
         json.dumps(merged_manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
@@ -375,6 +438,11 @@ def reconcile_and_validate_claims(
         if raw_citations_before_norm
         else citation_by_id
     )
+    raw_norm_by_id = {
+        str(c["id"]): normalize_citation_for_worker(c, role)
+        for c in (raw_citations_before_norm or [])
+        if isinstance(c, dict) and isinstance(c.get("id"), str)
+    } or citation_by_id
     claim_by_id = {
         str(clm["id"]): clm
         for clm in claims_data.get("claims", [])
@@ -383,9 +451,18 @@ def reconcile_and_validate_claims(
 
     empty_pub = stage_root / "empty_public"
     empty_pub.mkdir(parents=True, exist_ok=True)
+    legacy_pub = stage_root / "legacy_public"
+    (legacy_pub / "data").mkdir(parents=True, exist_ok=True)
+    (legacy_pub / "data" / "r2-scan-manifest.json").write_text(
+        json.dumps(legacy_manifest, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
     offline_norm_ctx = vc.FingerprintContext(citation_by_id, claim_by_id, empty_pub)
     offline_raw_ctx = vc.FingerprintContext(raw_by_id, claim_by_id, empty_pub)
-    r2_raw_ctx = vc.FingerprintContext(raw_by_id, claim_by_id, pub_dir)
+    offline_raw_norm_ctx = vc.FingerprintContext(raw_norm_by_id, claim_by_id, empty_pub)
+    r2_raw_ctx = vc.FingerprintContext(raw_by_id, claim_by_id, legacy_pub)
+    r2_raw_norm_ctx = vc.FingerprintContext(raw_norm_by_id, claim_by_id, legacy_pub)
 
     previous_file = repo_dir / "public" / "claims" / f"{case_slug}.json"
     published_reviews = {}
@@ -401,7 +478,9 @@ def reconcile_and_validate_claims(
             str(clm.get("content_fingerprint") or ""),
             vc.compute_claim_content_fingerprint(clm, offline_norm_ctx),
             vc.compute_claim_content_fingerprint(clm, offline_raw_ctx),
+            vc.compute_claim_content_fingerprint(clm, offline_raw_norm_ctx),
             vc.compute_claim_content_fingerprint(clm, r2_raw_ctx),
+            vc.compute_claim_content_fingerprint(clm, r2_raw_norm_ctx),
         }
         candidate_fps.discard("")
         for idx, rev in enumerate(clm.get("reviews") or []):
@@ -479,7 +558,7 @@ class McpBatchClient:
         self.session.headers.update({
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "DRAgNEt-GitHub-Actions-Outbox-Ingester/2.4",
+            "User-Agent": "DRAgNEt-GitHub-Actions-Outbox-Ingester/2.5",
             "Authorization": f"Bearer {api_key}",
         })
 
@@ -494,20 +573,23 @@ class McpBatchClient:
         return json.loads(txt)
 
     def call_tool(self, name: str, arguments: Dict[str, Any], req_id: str = "1") -> Dict[str, Any]:
-        resp = self.session.post(
-            self.mcp_url,
-            json={"jsonrpc": "2.0", "id": req_id, "method": "tools/call", "params": {"name": name, "arguments": arguments}},
-            timeout=180,
-        )
-        resp.raise_for_status()
-        return self._unwrap(resp.json())
+        def _do_call() -> Dict[str, Any]:
+            resp = self.session.post(
+                self.mcp_url,
+                json={"jsonrpc": "2.0", "id": req_id, "method": "tools/call", "params": {"name": name, "arguments": arguments}},
+                timeout=180,
+            )
+            resp.raise_for_status()
+            return self._unwrap(resp.json())
+
+        return _retry_transient(f"MCP {name}", _do_call)
 
     def upload_scans_chunked(
         self,
         case_slug: str,
         citations_by_id: Dict[str, Dict[str, Any]],
         scans_map: Dict[str, Path],
-        chunk_size: int = 15,
+        chunk_size: int = 6,
     ) -> Tuple[int, Dict[str, Dict[str, Any]]]:
         items = sorted(scans_map.items())
         uploaded = 0
@@ -515,14 +597,14 @@ class McpBatchClient:
         for offset in range(0, len(items), chunk_size):
             chunk = items[offset:offset + chunk_size]
             batch = []
-            local_meta: Dict[str, Tuple[str, int, str]] = {}
+            local_meta_template: Dict[str, Tuple[str, int, str]] = {}
             for idx, (cid, wp) in enumerate(chunk, start=1):
                 cit = citations_by_id[cid]
                 yr = int(cit.get("publication_year", cit.get("year", 1900)))
                 raw_bytes = wp.read_bytes()
                 local_sha = hashlib.sha256(raw_bytes).hexdigest()
                 request_id = f"up_{offset + idx}_{cid}"
-                local_meta[request_id] = (cid, len(raw_bytes), local_sha)
+                local_meta_template[request_id] = (cid, len(raw_bytes), local_sha)
                 b64 = base64.b64encode(raw_bytes).decode("ascii")
                 batch.append({
                     "jsonrpc": "2.0",
@@ -538,40 +620,78 @@ class McpBatchClient:
                         },
                     },
                 })
-            resp = self.session.post(self.mcp_url, json=batch, timeout=180)
-            resp.raise_for_status()
-            data = resp.json()
-            for item in data:
-                res_obj = self._unwrap(item)
-                cid, size, digest = local_meta.pop(item["id"])
-                rpath = res_obj["hosted_path"]
-                if res_obj["bytes"] != size or res_obj["sha256"] != digest:
-                    raise ValueError(f"{cid}: uploaded scan differs from the outbox attachment")
+
+            def _post_chunk() -> List[Tuple[str, str, int, str]]:
+                resp = self.session.post(self.mcp_url, json=batch, timeout=180)
+                resp.raise_for_status()
+                data = resp.json()
+                remaining = dict(local_meta_template)
+                parsed_rows: List[Tuple[str, str, int, str]] = []
+                for item in data:
+                    res_obj = self._unwrap(item)
+                    cid_item, size, digest = remaining.pop(item["id"])
+                    rpath = res_obj["hosted_path"]
+                    if res_obj["bytes"] != size or res_obj["sha256"] != digest:
+                        raise ValueError(f"{cid_item}: uploaded scan differs from the outbox attachment")
+                    parsed_rows.append((cid_item, rpath, size, digest))
+                if remaining:
+                    raise ValueError("Incomplete scan upload response")
+                return parsed_rows
+
+            chunk_results = _retry_transient(
+                f"upload_proof_scan[{case_slug}:{offset + 1}..{offset + len(chunk)}]",
+                _post_chunk,
+            )
+            for cid, rpath, size, digest in chunk_results:
                 manifest_entries[rpath] = {"bytes": size, "sha256": digest}
                 scan = citations_by_id[cid].get("scan")
                 if scan and scan.get("hosted_path"):
                     scan["hosted_path"] = rpath
                 uploaded += 1
-            if local_meta:
-                raise ValueError("Incomplete scan upload response")
         return uploaded, manifest_entries
 
     def fetch_public_scan_entry(self, hosted_path: str) -> Dict[str, Any]:
-        url = f"{self.public_origin}/{hosted_path.lstrip('/')}"
-        resp = self.session.get(
-            url,
-            headers={
-                "Accept": "image/webp,*/*",
-                "User-Agent": (
-                    "Mozilla/5.0 (compatible; Google-Agent; "
-                    "+https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
-                ),
-            },
-            timeout=60,
-        )
-        resp.raise_for_status()
-        raw = resp.content
-        return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+        origin = getattr(self, "public_origin", "") or ""
+        if not origin:
+            parsed = urllib.parse.urlsplit(self.mcp_url)
+            origin = f"{parsed.scheme}://{parsed.netloc}"
+        url = f"{origin}/{hosted_path.lstrip('/')}"
+
+        def _do_get() -> Dict[str, Any]:
+            resp = self.session.get(
+                url,
+                headers={
+                    "Accept": "image/webp,*/*",
+                    "User-Agent": (
+                        "Mozilla/5.0 (compatible; Google-Agent; "
+                        "+https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+                    ),
+                },
+                timeout=60,
+            )
+            resp.raise_for_status()
+            raw = resp.content
+            return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+        return _retry_transient(f"GET {hosted_path}", _do_get)
+
+
+def _extract_existing_scan_paths(brief: Dict[str, Any]) -> Dict[str, str]:
+    """Map `CERT-XXXX-YYY` -> D1 `scan_hosted_path` from `get_target_brief.existing_citations`
+    so final volumes of multi-part `.dragnet.zip` splits inherit content-addressed
+    `.<sha256>.webp` paths uploaded by `part1..partN-1` (or earlier passes).
+    """
+    out: Dict[str, str] = {}
+    for row in brief.get("existing_citations") or []:
+        if not isinstance(row, dict):
+            continue
+        cid = str(row.get("id") or "").strip()
+        shost = row.get("scan_hosted_path")
+        if not shost and isinstance(row.get("scan"), dict):
+            shost = row["scan"].get("hosted_path")
+        if cid and isinstance(shost, str) and shost.strip():
+            out[cid] = "/" + shost.strip().lstrip("/")
+    return out
 
 
 def process_local_bundle(
@@ -594,6 +714,12 @@ def process_local_bundle(
         if jtype == "lock_pass2":
             rid = str(job["run_id"])
             agent = str(job.get("agent_name") or "gemini-scheduled-redteam")
+            tid_opt = job.get("target_id")
+            if tid_opt:
+                brief_chk = mcp.call_tool("get_target_brief", {"slug_or_id": str(tid_opt).upper()}, "lck_chk")
+                cur_run = brief_chk.get("latest_run") or {}
+                if str(cur_run.get("run_id") or "") == rid and str(cur_run.get("status") or "") == "AUDITING_REDTEAM":
+                    return {"ok": True, "locked": cur_run, "already_locked": True}
             res = mcp.call_tool(
                 "save_run_artifacts_and_advance",
                 {"run_id": rid, "next_status": "AUDITING_REDTEAM", "agent_name": agent},
@@ -661,6 +787,7 @@ def process_local_bundle(
         )
 
     brief = mcp.call_tool("get_target_brief", {"slug_or_id": target_id}, "brief")
+    existing_scan_paths = _extract_existing_scan_paths(brief)
     t_status = str((brief.get("target") or {}).get("status") or "")
     latest_run = brief.get("latest_run") or {}
     run_id = str(job.get("run_id") or latest_run.get("run_id") or "")
@@ -707,29 +834,55 @@ def process_local_bundle(
         elif r_status != "AUDITING_REDTEAM":
             raise RuntimeError(f"Run {run_id} status is '{r_status}', expected AWAITING_AUDIT or AUDITING_REDTEAM.")
 
-    by_id = {str(c["id"]): c for c in citations}
-    uploaded_count, r2_manifest_entries = mcp.upload_scans_chunked(case_slug, by_id, scans_map, chunk_size=15)
+        if prov_block is not None and auth_block is not None and prov_block != auth_block:
+            raw_citations_in, _, _ = remap_block_prefix(
+                prov_block, auth_block, raw_citations_in, {}, {}, work_dir / "remapped_raw"
+            )
+            citations, scans_map, texts = remap_block_prefix(
+                prov_block, auth_block, citations, scans_map, texts, work_dir / "remapped"
+            )
 
-    # Offline Gemini bundles use certificate filenames, including in Markdown plates.
-    for cid in scans_map:
+    by_id = {str(c["id"]): c for c in citations}
+    uploaded_count, r2_manifest_entries = mcp.upload_scans_chunked(case_slug, by_id, scans_map, chunk_size=6)
+
+    # Inherit content-addressed R2 paths (`.<sha256>.webp`) already upserted in D1
+    # by earlier multi-volume shards (`part1..partN-1`) or Pass 1 when not in `scans_map`.
+    for cid, cit in by_id.items():
+        if cid in scans_map:
+            continue
+        scan_obj = cit.get("scan")
+        if not isinstance(scan_obj, dict) or not scan_obj.get("hosted_path"):
+            continue
+        prior_r2_path = existing_scan_paths.get(cid)
+        if prior_r2_path:
+            scan_obj["hosted_path"] = prior_r2_path
+
+    # Rewrite legacy `/scans/{case_slug}/{cid}.webp` paths across ALL Markdown deliverables
+    # (covering both newly uploaded scans in `scans_map` and inherited D1 paths).
+    for cid, cit in by_id.items():
         legacy_path = f"/scans/{case_slug}/{cid}.webp"
-        uploaded_path = (by_id[cid].get("scan") or {}).get("hosted_path")
+        uploaded_path = (cit.get("scan") or {}).get("hosted_path")
         if uploaded_path and uploaded_path != legacy_path:
             for name, body in texts.items():
                 if body and name.endswith(".md"):
                     texts[name] = body.replace(legacy_path, uploaded_path)
 
-    mcp.call_tool(
-        "upsert_citations",
-        {
-            "target_id": target_id,
-            "run_id": run_id,
-            "agent_name": agent_name,
-            "role": role,
-            "citations": citations,
-        },
-        "upsert",
-    )
+    # Chunk `upsert_citations` (<= 25 per Worker invocation) to avoid 60+ sequential R2 `.head()` calls in one request.
+    upsert_chunk_size = 25
+    for offset in range(0, len(citations), upsert_chunk_size):
+        cit_slice = citations[offset:offset + upsert_chunk_size]
+        req_tag = "upsert" if len(citations) <= upsert_chunk_size else f"upsert_{offset // upsert_chunk_size + 1}"
+        mcp.call_tool(
+            "upsert_citations",
+            {
+                "target_id": target_id,
+                "run_id": run_id,
+                "agent_name": agent_name,
+                "role": role,
+                "citations": cit_slice,
+            },
+            req_tag,
+        )
 
     if repo_dir and texts["claims.json"]:
         base_manifest: Dict[str, Any] = {}
@@ -804,6 +957,60 @@ def process_local_bundle(
     }
 
 
+def parse_outbox_filename_meta(name: str) -> Tuple[Optional[str], int, int]:
+    """Extract `(entity_key, stage_rank, volume_rank)` from outbox filenames so:
+    1) Recoverable `failed/` items can be matched to their target/slug and ordered
+       causally (`claim_pass1` -> `pass1 part1..final` -> `lock_pass2` -> `pass2 part1..final`).
+    2) If any volume fails for an `entity_key` (`slug` or `target_id`), downstream
+       items for that same case stay in `dragnet_outbox/` instead of cascading into `failed/`.
+    """
+    m_claim = re.search(r"claim__(TGT-\d+)\.outbox\.json$", name, re.IGNORECASE)
+    if m_claim:
+        return m_claim.group(1).upper(), 0, 0
+
+    m_p1 = re.search(r"pass1__(TGT-\d+)__([a-z0-9-]+?)(?:__(part(\d+)|final(?:_v\d+)?))?\.dragnet\.zip$", name, re.IGNORECASE)
+    if m_p1:
+        slug = m_p1.group(2).lower()
+        vol = int(m_p1.group(4)) if m_p1.group(4) else 999
+        return slug, 1, vol
+
+    m_lock = re.search(r"lock(?:_pass2)?__RUN-(\d+)-([a-z0-9-]+)\.outbox\.json$", name, re.IGNORECASE)
+    if m_lock:
+        return m_lock.group(2).lower(), 2, 0
+
+    m_p2 = re.search(r"pass2__RUN-(\d+)-([a-z0-9-]+?)(?:__(part(\d+)|final(?:_v\d+)?))?\.dragnet\.zip$", name, re.IGNORECASE)
+    if m_p2:
+        slug = m_p2.group(2).lower()
+        vol = int(m_p2.group(4)) if m_p2.group(4) else 999
+        return slug, 3, vol
+
+    return None, 9, 999
+
+
+def list_drive_folder_items(drive, folder_id: str) -> List[Dict[str, Any]]:
+    query = (
+        f"'{folder_id}' in parents and trashed = false and "
+        f"mimeType != 'application/vnd.google-apps.folder'"
+    )
+    items: List[Dict[str, Any]] = []
+    page_token: Optional[str] = None
+    while True:
+        resp = drive.files().list(
+            q=query,
+            orderBy="createdTime asc",
+            pageSize=100,
+            pageToken=page_token,
+            fields="nextPageToken,files(id, name, createdTime, size)",
+        ).execute()
+        for f in resp.get("files", []):
+            if str(f.get("name", "")).endswith((".dragnet.zip", ".outbox.json")):
+                items.append(f)
+        page_token = resp.get("nextPageToken")
+        if not page_token:
+            break
+    return items
+
+
 def build_drive_service(sa_json_raw: str):
     from google.oauth2 import service_account
     from googleapiclient.discovery import build
@@ -817,7 +1024,6 @@ def configured_folder(drive, setting: str, name: str, parent: Optional[str] = No
     folder_id = os.environ.get(setting, "").strip()
     if folder_id:
         return folder_id
-    # Standalone pollers already have authenticated Drive access.
     query = f"trashed = false and mimeType = 'application/vnd.google-apps.folder' and name = '{name}'"
     if parent:
         query += f" and '{parent}' in parents"
@@ -873,10 +1079,46 @@ def download_drive_file(drive, file_id: str, dest: Path) -> None:
             _, done = downloader.next_chunk()
 
 
+def requeue_recoverable_failed_items(
+    drive,
+    mcp: McpBatchClient,
+    failed_id: str,
+    outbox_id: str,
+) -> int:
+    failed_items = list_drive_folder_items(drive, failed_id)
+    if not failed_items:
+        return 0
+    status_cache: Dict[str, str] = {}
+    requeued = 0
+    for f in failed_items:
+        fname = str(f["name"])
+        fid = str(f["id"])
+        entity_key, _, _ = parse_outbox_filename_meta(fname)
+        if entity_key:
+            if entity_key not in status_cache:
+                try:
+                    brief = mcp.call_tool("get_target_brief", {"slug_or_id": entity_key}, f"rq_{entity_key}")
+                    status_cache[entity_key] = str((brief.get("target") or {}).get("status") or "")
+                except Exception:
+                    status_cache[entity_key] = ""
+            if status_cache[entity_key] in TERMINAL_TARGET_STATUSES:
+                print(
+                    f"Skipping failed item {fname} (target '{entity_key}' already in '{status_cache[entity_key]}').",
+                    flush=True,
+                )
+                continue
+        move_and_stamp_drive_file(drive, fid, outbox_id, {"requeued": True, "file": fname})
+        print(f"Requeued {fname} ({fid}) from failed/ -> dragnet_outbox/.", flush=True)
+        append_step_summary(f"- **REQUEUED** `{fname}` from `failed/`")
+        requeued += 1
+    return requeued
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Poll Google Drive dragnet_outbox and ingest into MCP")
-    ap.add_argument("--max-jobs", type=int, default=10)
+    ap.add_argument("--max-jobs", type=int, default=40)
     ap.add_argument("--repo-dir", default=".")
+    ap.add_argument("--requeue-failed", action="store_true", help="Requeue non-terminal items from failed/ before polling")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()
 
@@ -918,7 +1160,11 @@ def main() -> int:
         assert norm["source_publication"].split("(")[0].strip() == (
             "John Jamieson, An Etymological Dictionary of the Scottish Language, Vol. I"
         )
-        print("POLLER_V2_4_SELF_TEST_PASSED (Astro CitationRecord normalization + R2 manifest claim sync)")
+        assert parse_outbox_filename_meta("03_pass1__TGT-006__hornswoggle__part3.dragnet.zip") == ("hornswoggle", 1, 3)
+        assert parse_outbox_filename_meta("04_pass1__TGT-006__hornswoggle__final.dragnet.zip") == ("hornswoggle", 1, 999)
+        assert parse_outbox_filename_meta("05_lock_pass2__RUN-6600-hornswoggle.outbox.json") == ("hornswoggle", 2, 0)
+        assert parse_outbox_filename_meta("09_pass2__RUN-6600-hornswoggle__final.dragnet.zip") == ("hornswoggle", 3, 999)
+        print("POLLER_V2_5_SELF_TEST_PASSED (Multi-volume R2 SHA-256 sync + R2 retry + circuit breaker)")
         return 0
 
     sa_raw = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
@@ -932,33 +1178,57 @@ def main() -> int:
     outbox_id = configured_folder(drive, "DRAGNET_OUTBOX_FOLDER_ID", "dragnet_outbox")
     processed_id = configured_folder(drive, "DRAGNET_PROCESSED_FOLDER_ID", "processed", outbox_id)
     failed_id = configured_folder(drive, "DRAGNET_FAILED_FOLDER_ID", "failed", outbox_id)
-    query = (
-        f"'{outbox_id}' in parents and trashed = false and "
-        f"mimeType != 'application/vnd.google-apps.folder'"
-    )
-    resp = drive.files().list(
-        q=query,
-        orderBy="createdTime asc",
-        pageSize=25,
-        fields="files(id, name, createdTime, size)",
-    ).execute()
-    candidates = [
-        f for f in resp.get("files", [])
-        if str(f.get("name", "")).endswith((".dragnet.zip", ".outbox.json"))
-    ]
+    mcp = McpBatchClient(mcp_url, mcp_key)
 
+    append_step_summary("### DRAgNEt Google Drive Outbox Ingest Summary\n")
+    if args.requeue_failed:
+        requeue_recoverable_failed_items(drive, mcp, failed_id, outbox_id)
+
+    candidates = list_drive_folder_items(drive, outbox_id)
     if not candidates:
-        print("Outbox empty (0 pending .dragnet.zip or .outbox.json items).")
+        print("Outbox empty (0 pending .dragnet.zip or .outbox.json items).", flush=True)
         return 0
 
-    mcp = McpBatchClient(mcp_url, mcp_key)
+    # Sort chronologically by createdTime while enforcing causal stage/volume tie-breaking per case.
+    def _sort_key(item: Dict[str, Any]) -> Tuple[int, int, str, str]:
+        _, stage_rank, vol_rank = parse_outbox_filename_meta(str(item.get("name", "")))
+        ctime = str(item.get("createdTime") or "")
+        return (stage_rank if not ctime else 0, 0, ctime, f"{stage_rank:02d}_{vol_rank:04d}_{item.get('name', '')}")
+
+    # Group per case/entity in causal `(stage_rank, vol_rank, createdTime)` order while preserving cross-case arrival order.
+    entity_first_seen: Dict[str, str] = {}
+    for item in candidates:
+        ekey, _, _ = parse_outbox_filename_meta(str(item.get("name", "")))
+        ctime = str(item.get("createdTime") or "")
+        if ekey and (ekey not in entity_first_seen or ctime < entity_first_seen[ekey]):
+            entity_first_seen[ekey] = ctime
+
+    def _causal_sort_key(item: Dict[str, Any]) -> Tuple[str, str, int, int, str, str]:
+        fname = str(item.get("name", ""))
+        ctime = str(item.get("createdTime") or "")
+        ekey, stage_rank, vol_rank = parse_outbox_filename_meta(fname)
+        if ekey:
+            return (entity_first_seen[ekey], ekey, stage_rank, vol_rank, ctime, fname)
+        return (ctime, "", stage_rank, vol_rank, ctime, fname)
+
+    candidates.sort(key=_causal_sort_key)
+
     repo_dir = Path(args.repo_dir).resolve()
     failures = 0
-    append_step_summary("### DRAgNEt Google Drive Outbox Ingest Summary\n")
+    blocked_entities: Set[str] = set()
 
     for item in candidates[: args.max_jobs]:
         fid = item["id"]
         fname = item["name"]
+        ekey, _, _ = parse_outbox_filename_meta(fname)
+        if ekey and ekey in blocked_entities:
+            print(
+                f"Deferring {fname} ({fid}) in dragnet_outbox/: earlier item for '{ekey}' failed in this run.",
+                flush=True,
+            )
+            append_step_summary(f"- **DEFERRED** `{fname}` (waiting on earlier `{ekey}` fix)")
+            continue
+
         stage_dir = Path("scratch/poller_job") / fid
         shutil.rmtree(stage_dir, ignore_errors=True)
         stage_dir.mkdir(parents=True, exist_ok=True)
@@ -966,12 +1236,12 @@ def main() -> int:
         ingested_ok = False
         result: Dict[str, Any] = {}
         try:
-            print(f"Downloading outbox item {fname} ({fid})...")
+            print(f"Downloading outbox item {fname} ({fid})...", flush=True)
             download_drive_file(drive, fid, local_path)
             result = process_local_bundle(local_path, mcp, repo_dir, stage_dir / "unpack")
             ingested_ok = True
             move_and_stamp_drive_file(drive, fid, processed_id, result)
-            print(f"Processed {fname}: {json.dumps(result)}")
+            print(f"Processed {fname}: {json.dumps(result)}", flush=True)
             append_step_summary(
                 f"- **PROCESSED** `{fname}` -> `{result.get('run_id') or result.get('status')}` "
                 f"(`{result.get('next_status', 'claimed')}`)"
@@ -983,16 +1253,19 @@ def main() -> int:
                     f"WARNING: {fname} synced to MCP ({json.dumps(result)}), "
                     f"but Drive move/stamp returned: {err_msg}",
                     file=sys.stderr,
+                    flush=True,
                 )
                 append_step_summary(f"- **SYNCED (Drive move warning)** `{fname}`: {err_msg}")
             else:
                 failures += 1
-                print(f"ERROR processing {fname}: {err_msg}", file=sys.stderr)
+                if ekey:
+                    blocked_entities.add(ekey)
+                print(f"ERROR processing {fname}: {err_msg}", file=sys.stderr, flush=True)
                 append_step_summary(f"- **FAILED** `{fname}`: `{err_msg[:300]}`")
                 try:
                     move_and_stamp_drive_file(drive, fid, failed_id, {"ok": False, "file": fname, "error": err_msg})
                 except Exception as move_err:
-                    print(f"Failed to quarantine {fname}: {move_err}", file=sys.stderr)
+                    print(f"Failed to quarantine {fname}: {move_err}", file=sys.stderr, flush=True)
         finally:
             shutil.rmtree(stage_dir, ignore_errors=True)
 

@@ -110,6 +110,89 @@ class PublicationTests(unittest.TestCase):
                 self.assertEqual(path, f"/scans/test/{cid}.{digest}.webp")
                 self.assertEqual(manifest[path]["sha256"], digest)
 
+    def test_multivolume_final_inherits_d1_scan_paths_and_retries_r2_10001(self):
+        cid_prior = "CERT-6400-107"
+        cid_final = "CERT-6400-408"
+        prior_digest = hashlib.sha256(b"RIFF0000WEBPprior").hexdigest()
+        prior_r2 = f"/scans/cockamamie/{cid_prior}.{prior_digest}.webp"
+        final_plate = b"RIFF0000WEBPfinal"
+        final_digest = hashlib.sha256(final_plate).hexdigest()
+        final_r2 = f"/scans/cockamamie/{cid_final}.{final_digest}.webp"
+
+        client = McpBatchClient.__new__(McpBatchClient)
+        client.mcp_url = "https://example.test/mcp"
+        client.public_origin = "https://example.test"
+        client.session = Mock()
+
+        transient_err = {
+            "id": f"up_1_{cid_final}",
+            "result": {"isError": True, "content": [{"text": "ERROR: head: We encountered an internal error. Please try again. (10001)"}]},
+        }
+        ok_reply = {
+            "id": f"up_1_{cid_final}",
+            "result": {"content": [{"text": json.dumps({"hosted_path": final_r2, "bytes": len(final_plate), "sha256": final_digest})}]},
+        }
+        resp_fail, resp_ok = Mock(), Mock()
+        resp_fail.json.return_value = [transient_err]
+        resp_ok.json.return_value = [ok_reply]
+        client.session.post.side_effect = [resp_fail, resp_ok]
+
+        upserted = []
+        advanced_dossier = []
+        def call(name, args, request_id):
+            if name == "get_target_brief":
+                return {
+                    "target": {"status": "CLAIMING_DISCOVERY"},
+                    "latest_run": {"run_id": "RUN-6400-cockamamie", "block_number": 6400, "status": "CLAIMING_DISCOVERY"},
+                    "existing_citations": [{"id": cid_prior, "scan_hosted_path": prior_r2}],
+                }
+            if name == "upsert_citations":
+                upserted.extend(args["citations"])
+                return {"upserted_count": len(args["citations"])}
+            if name == "save_run_artifacts_and_advance":
+                advanced_dossier.append(args.get("dossier_markdown", ""))
+                return {"status": args["next_status"]}
+            return {}
+        client.call_tool = call
+
+        with patch("poll_drive_outbox.time.sleep"), TemporaryDirectory() as directory:
+            root = Path(directory)
+            bundle = root / "04_pass1__TGT-007__cockamamie__final.dragnet.zip"
+            with ZipFile(bundle, "w") as zf:
+                zf.writestr("outbox_job.json", json.dumps({
+                    "job_type": "pass1", "target_id": "TGT-007", "case_slug": "cockamamie",
+                    "run_id": "RUN-6400-cockamamie", "provisional_block": 6400,
+                    "agent_name": "gemini-proposer-cockamamie", "next_status": "AWAITING_AUDIT",
+                }))
+                zf.writestr("citations.json", json.dumps([
+                    {
+                        "id": cid_prior, "slug": cid_prior.lower(), "case_slug": "cockamamie", "headword": "cockamamie",
+                        "attested_form": "cockamanies", "publication_year": 1907, "sort_date": "1907-06-11",
+                        "record_type": "contextual_evidence", "verification_level": "discovered", "short_gloss": "prior shard",
+                        "source_publication": "Evening World", "source_url": "https://example.test/107",
+                        "page_and_column": "p. 10", "verbatim_quote": "A verbatim quote from part one shard over forty chars.",
+                        "scan": {"hosted_path": f"/scans/cockamamie/{cid_prior}.webp"},
+                    },
+                    {
+                        "id": cid_final, "slug": cid_final.lower(), "case_slug": "cockamamie", "headword": "cockamamie",
+                        "attested_form": "cockamanies", "publication_year": 1920, "sort_date": "1920-01-01",
+                        "record_type": "contextual_evidence", "verification_level": "discovered", "short_gloss": "final shard",
+                        "source_publication": "Toys Mag", "source_url": "https://example.test/408",
+                        "page_and_column": "p. 68", "verbatim_quote": "A verbatim quote from final shard over forty characters.",
+                        "scan": {"hosted_path": f"/scans/cockamamie/{cid_final}.webp"},
+                    },
+                ]))
+                zf.writestr(f"scans/{cid_final}.webp", final_plate)
+                zf.writestr("dossier.md", f"Plates: /scans/cockamamie/{cid_prior}.webp and /scans/cockamamie/{cid_final}.webp")
+            res = process_local_bundle(bundle, client, None, root / "stage")
+
+        self.assertEqual(res["next_status"], "AWAITING_AUDIT")
+        by_id = {c["id"]: c for c in upserted}
+        self.assertEqual(by_id[cid_prior]["scan"]["hosted_path"], prior_r2)
+        self.assertEqual(by_id[cid_final]["scan"]["hosted_path"], final_r2)
+        self.assertIn(prior_r2, advanced_dossier[0])
+        self.assertIn(final_r2, advanced_dossier[0])
+
 
 if __name__ == "__main__":
     unittest.main()

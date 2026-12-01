@@ -8,7 +8,12 @@ on:
       max_jobs:
         description: 'Maximum outbox items to process in this run'
         required: false
-        default: '10'
+        default: '40'
+      requeue_failed:
+        description: 'Move non-terminal items from failed/ back to outbox before polling'
+        required: false
+        type: boolean
+        default: true
 
 concurrency:
   group: dragnet-drive-outbox-ingester
@@ -21,8 +26,9 @@ jobs:
   ingest-drive-outbox:
     name: Pull Verified Outbox Bundles from Google Drive into MCP Hub
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
+      PYTHONUNBUFFERED: '1'
       DRAGNET_OUTBOX_FOLDER_ID: ${{ secrets.DRAGNET_OUTBOX_FOLDER_ID }}
       DRAGNET_PROCESSED_FOLDER_ID: ${{ secrets.DRAGNET_PROCESSED_FOLDER_ID }}
       DRAGNET_FAILED_FOLDER_ID: ${{ secrets.DRAGNET_FAILED_FOLDER_ID }}
@@ -43,6 +49,8 @@ jobs:
 
       - name: Poll Drive outbox and sync bundles to MCP
         run: |
-          python3 scripts/poll_drive_outbox.py \
-            --max-jobs "${{ inputs.max_jobs || '10' }}" \
-            --repo-dir "${GITHUB_WORKSPACE}"
+          EXTRA_FLAGS=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.requeue_failed }}" != "false" ]; then
+            EXTRA_FLAGS="--requeue-failed"
+          fi
+          python3 scripts/poll_drive_outbox.py             --max-jobs "${{ inputs.max_jobs || '40' }}"             --repo-dir "${GITHUB_WORKSPACE}"             ${EXTRA_FLAGS}
