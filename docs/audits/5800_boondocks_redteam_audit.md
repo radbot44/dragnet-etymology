@@ -1,0 +1,23 @@
+# Independent Pass 2 Red-Team Audit — boondocks (RUN-5800-boondocks), Phase 3
+
+## Audit sequence and citation change
+I called the blind target brief before opening the Phase 3 dossier, then repeated it after the run reached AWAITING_AUDIT and acquired the AUDITING_REDTEAM lock as “Codex Independent Red-Team Boondocks Phase 3.” I reviewed the monograph and prior audit trail only after the lock was granted.
+
+I independently inspected MacKinlay’s 1905 Tagalog grammar at printed p. 44 (IA scan leaf n52). The page reads “The mountain. — Ang bundok.” The former URL for CERT-5800-101, ending in /page/51/mode/2up, opened printed pp. 50–51, not p. 44. I corrected its D1 locator to “p. 44 (scan leaf n52)” and its source_url to https://archive.org/details/handbookgrammaro00mack/page/n52/mode/1up. The record remains agent_verified with scan_hosted_path null. This is a viewer-page versus scan-leaf distinction, not a change to the quote or date.
+
+## Chronology, Tagalog, and Boone
+The monograph does not claim the target brief’s c. 1909–1910 military adoption as fact. It explicitly says no adoption event or date was established, and correctly distinguishes the 1909 copyright notice on Webster’s later copy from a 1909 publication witness. Its Tagalog conclusion is framed as a source hypothesis based on form and meaning, not as a dated borrowing event.
+
+CERT-5800-107 (1911 Webster) was already agent_verified in D1 with a prior audit trail. The Google Books page returned HTTP 429 in this pass, so I did not independently reopen its page image or change its status. CERT-5800-108 (1914 Walnut Grove Tribune) was also already agent_verified with a prior independent audit trail documenting the physical masthead and letter. The current browser hit a Cloudflare security challenge at the image URL, so I could not re-open it. The retained citation gives the exact printed form “bondocks” in the sentence about the Naval Reservation and surrounding area; the monograph correctly does not claim that Cooksey was a servicemember or that this proves military adoption in 1909–1910.
+
+The monograph keeps Daniel Boone separate: it reports no contemporary evidence for a Boone transmission path and treats the later association as folklore. It does not conflate that association with the Tagalog evidence.
+
+## Scan and search checks
+I viewed the original Internet Archive scans for the cited Leatherneck pages. April 1927 p. 11 (printed folio “Eleven”) contains Fellowes’s “miles into the bondocks”; April 1927 p. 35 contains “boon-docks” in Arnheim’s aviation column; November 1927 p. 20 contains “Boondocks” in the Nicaragua aviation account; and January 1935 p. 35 contains “the well known bundocks” in “Quantico Quips,” by Phil Haensler. The visible issue dates and printed folios support the monograph’s corrected page references and its conclusion that the proposed Leatherneck gap through 1935 is false. The post-1930 1935 scan remains linked externally only; CERT-5800-106 has a null hosted path.
+
+I independently viewed the direct scan https://archive.org/download/webstersnewinter00webs/page/n435_wide.jpg. It is printed p. 292 and contains the bun-doc/bondoc entry marked [Tag.], with the mountain gloss and the colloquial English wilds/remote-place sense. The retrieval backend’s raw-tar page n435 maps to printed p. 289, so the direct n435_wide scan is the correct page for this citation. The IA catalog and OCR include a 1930 date and copyright notices for 1909, 1913, and 1923; neither the helper nor I visually located the title/copyright leaf, so the physical-date caveat remains unresolved and CERT-5800-102 stays discovered. The monograph appropriately does not rely on this record to establish the chronology.
+
+The Army and Navy Journal negative is bounded as written: although the catalog search returned issue records dated 1909–1935, the reported coverage stops in 1917; OCR was searched only for 106 of 107 returned 1909–1910 issues, with one retrieval failure. The monograph does not convert this into an exhaustive scan survey or a proof of absence.
+
+## Disposition
+The monograph is safe and useful to package at Stage B. Its chronological and linguistic claims are carefully bounded, the 1914 wording/context is not overstated, the Boone account is separated, and unresolved Webster dating remains visibly at discovered level. The source-link correction for CERT-5800-101 is complete. All post-1930 hosted paths remain null. No PR was opened.
