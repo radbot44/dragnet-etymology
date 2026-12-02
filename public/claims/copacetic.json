@@ -1,0 +1,1237 @@
+{
+  "schema_version": "1.0",
+  "claim_ledger_id": "copacetic",
+  "case_slug": "copacetic",
+  "case_number": "Case 6800",
+  "target_id": "TGT-012",
+  "headword": "copacetic",
+  "updated_at": "2026-12-02",
+  "summary_note": "Case 6800 claim ledger (9 principal claims, 1 supporting negative-lexicon claim): proves zero occurrences of 'copasetic' in Everybody's Magazine (July 1919 - Jan. 1920) vs. three insertions in Bacheller's late-1919 Bobbs-Merrill hardcover, establishes unanimous medial -a- ('copasetic') across 1919-1924 editions (correcting OED2 'copesetic'), integrates 1918-1919 Illinois 'copesthetic'/'copathetic' prior art, traces 1920-1930 Harlem blues and Jack Lait 'copesettee' diffusion, falsifies five foreign/pidgin myths, and quarantines 35 Trap A-D mirages including a 36-year 1957 yearbook misdate.",
+  "claims": [
+    {
+      "id": "CLM-6800-001",
+      "slug": "clm-6800-001",
+      "case_slug": "copacetic",
+      "headword": "copacetic",
+      "target_lexeme": "copacetic / copasetic (early-20th-century American slang adjective)",
+      "case_section": "2. Textual Stratigraphy of Bacheller's A Man for the Ages (1919–1924): Zero Serial Hits vs. Three Hardcover Insertions",
+      "short_label": "Zero occurrences of 'copasetic' in Everybody's Magazine serial (July 1919 – Jan. 1920) vs. three insertions in late-1919 Bobbs-Merrill hardcover",
+      "statement": "Irving Bacheller's seven-part serialization of A Man for the Ages in Everybody's Magazine (Vol. XLI, Nos. 1-6, July-December 1919, and Vol. XLII, No. 1, January 1920) contains zero occurrences of 'copasetic': Bacheller introduced 'copasetic' three times (pp. 69, 287, 401) while revising his serial text for the late-1919 Bobbs-Merrill hardcover (published prior to Albert J. Beveridge's December 7, 1919 New York Times Book Review critique), substituting 'real copasetic' for August 1919 'han'some as a pic'tur!', interpolating the p. 287 jewel gloss after 'coralapus', and substituting 'it is very copasetic' for January 1920 'it looks very coralapus'.",
+      "rationale": "Direct scan-to-scan collation across all corresponding serial and hardcover passages establishes the exact textual moment in mid-to-late 1919 when Bacheller introduced 'copasetic' alongside his earlier serial nonce word 'coralapus'.",
+      "type": "source_relationship",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 10,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Complete absence of 'copasetic' across Everybody's Magazine (July 1919 – January 1920) and deliberate three-locus insertion into the late-1919 Bobbs-Merrill hardcover prior to December 7, 1919.",
+        "does_not_establish": "Whether Bacheller made the substitution in authorial typescript revisions or directly on Bobbs-Merrill page proofs.",
+        "remaining_uncertainty": "Surviving Bobbs-Merrill galley proofs at St. Lawrence University could narrow the exact month between summer and November 1919."
+      },
+      "limitations": [
+        "August 1919 Everybody's Magazine p. 26 (CERT-6800-210) was omitted from Internet Archive's raw OCR under an 'XUM' placeholder and required direct page-scan recovery."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-6800-201",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Late-1919 Bobbs-Merrill 1st ed. Bk. I, Ch. IV, p. 69 ('real copasetic')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-202",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Late-1919 Bobbs-Merrill 1st ed. Bk. III, Ch. XVIII, p. 287 ('jewel' gloss on 'copasetic')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-203",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Late-1919 Bobbs-Merrill 1st ed. Bk. III, Ch. XXIV, p. 401 ('it is very copasetic' vs. Jan. 1920 serial 'coralapus')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-209",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "July 1919 Everybody's Magazine Vol. XLI, No. 1 serial debut of A Man for the Ages",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-210",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Aug. 1919 Everybody's Magazine Vol. XLI, No. 2, p. 26, col. 2 ('han'some as a pic'tur!' where book p. 69 inserts 'copasetic')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-212",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Nov. 1919 Everybody's Magazine Vol. XLI, No. 5, p. 94, col. 2 ('coralapus' followed directly by 'His sykes', lacking book p. 287 'copasetic' gloss)",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-206",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Dec. 7, 1919 Albert J. Beveridge New York Times Book Review critique fixing hardcover terminus ante quem",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "f4baf644d9ae467f0631403db91bacf1e7f0fe1dfd3322dfdc11e4a70435524d",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-02",
+          "author": "DRAgNEt Claim Extraction Pipeline (gemini-scheduled-redteam)",
+          "summary": "Initial v1.0 schema-validated claim synthesis from Case 6800 Pass 1 discovery and blind 4-batch Pass 2 Red-Team audit.",
+          "content_fingerprint": "f4baf644d9ae467f0631403db91bacf1e7f0fe1dfd3322dfdc11e4a70435524d"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6800-001-01",
+          "claim_id": "CLM-6800-001",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-02",
+          "review_scopes": [
+            "structural",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6800-201",
+            "CERT-6800-202",
+            "CERT-6800-203",
+            "CERT-6800-209",
+            "CERT-6800-210",
+            "CERT-6800-212",
+            "CERT-6800-206"
+          ],
+          "findings": "Upheld CLM-6800-001 after independent blind primary-scan, masthead/colophon, and diplomatic verification across all linked Case 6800 certificates.",
+          "objections": [],
+          "material_fingerprint_at_review": "f4baf644d9ae467f0631403db91bacf1e7f0fe1dfd3322dfdc11e4a70435524d",
+          "evidence_fingerprints_at_review": {
+            "CERT-6800-201": "4def0173597e9d66ffeaaf3d92e808d84aec91632722c86717eb5bdcb608fbe5",
+            "CERT-6800-202": "43984ccb51f8156a187b9f77d2948333cdd86ea6090eec369a63320ceebe1c6c",
+            "CERT-6800-203": "32f0050ca9c62877f329d368453714fbe796719b34da5f897c1366728bedcc1a",
+            "CERT-6800-206": "6f6b3b36f1d98b97c62fbbbcd41ceaf04d501bc85f6b883aaa662b9fb80151a5",
+            "CERT-6800-209": "d2e066385012e3e0e77afa2756b359fe68d74c2613f955f6a1285418233fc388",
+            "CERT-6800-210": "6aa7a62580f3e8dc2c831e9c6d252e54f30efe64679ac9dc1768fa584052f507",
+            "CERT-6800-212": "4bf2a044be74a72b8fe64f6997bd668d86e11d96a86d1a520f0f37621d57af2b"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-6800-002",
+      "slug": "clm-6800-002",
+      "case_slug": "copacetic",
+      "headword": "copacetic",
+      "target_lexeme": "copacetic / copasetic (early-20th-century American slang adjective)",
+      "case_section": "2. Textual Stratigraphy of Bacheller's A Man for the Ages (1919–1924): Zero Serial Hits vs. Three Hardcover Insertions",
+      "short_label": "Unanimous medial -a- spelling ('copasetic' / 'copa-setic') across 1919–1924 Bacheller editions and syndications, correcting OED2/HDAS 'copesetic'",
+      "statement": "Every primary 1919-1924 printing and syndication of Bacheller's A Man for the Ages—both 1919 Bobbs-Merrill pressings (Braunworth and Bookwalter-Ball), Constable's 1920 London edition ('copa-setic'), two spring 1922 rural Western newspaper syndications (Snowflake Herald and Glenwood Post), and Grosset & Dunlap's c. 1924 reprint—prints medial -a- ('copasetic'), proving 'copesetic' in OED2 and HDAS quotations of Bacheller is a modern transcription error while calibrating the Grosset & Dunlap reprint to c. 1924 from rear publisher advertisements.",
+      "rationale": "Multi-witness bibliographic collation eliminates phantom 1919 'copesetic' citations and prevents Grosset & Dunlap's 1919 copyright-verso reprint from inflating 1919 edition counts.",
+      "type": "attestation",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 20,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Unanimous 'copasetic' / 'copa-setic' orthography across all inspected 1919-1924 Bacheller book and newspaper witnesses, and a c. 1924 physical printing date for Grosset & Dunlap's popular reprint.",
+        "does_not_establish": "Whether any post-1924 late newspaper serialization introduced a compositor variant.",
+        "remaining_uncertainty": "None beyond standard archival edition bounds."
+      },
+      "limitations": [
+        "Grosset & Dunlap's popular reprint retains 'Copyright, 1919' on its copyright verso without a printing-date statement, requiring rear-catalog advertisement dating (1924 titles)."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-6800-201",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1919 Bobbs-Merrill hardcover p. 69 ('real copasetic', collated across Braunworth and Bookwalter-Ball colophons)",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-207",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1920 Constable 1st UK ed. p. 58 ('copa-setic' hyphenated at line break)",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-101",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Feb. 17, 1922 Snowflake Herald [p. 2], col. 3 syndication ('CHAPTER XXIIII—Continued.', 'it is very copasetic')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-102",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Apr. 20, 1922 Glenwood Post Vol. XXXI, No. 22, [p. 6], col. 2 syndication ('it is very copasetic')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-208",
+          "relationship": "qualifies",
+          "directness": "direct",
+          "reason": "c. 1924 [cop. 1919] Grosset & Dunlap reprint p. 69 ('real copasetic', dated via 1924 rear catalog ads)",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-418",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "OED Online baseline entry (revised March 2026) calibrating 1919 Bacheller baseline",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "b3189cbbaff7043812f2004b4c002c8fcbab038a0f1dbd2d49ee8a97cdd27f03",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-02",
+          "author": "DRAgNEt Claim Extraction Pipeline (gemini-scheduled-redteam)",
+          "summary": "Initial v1.0 schema-validated claim synthesis from Case 6800 Pass 1 discovery and blind 4-batch Pass 2 Red-Team audit.",
+          "content_fingerprint": "b3189cbbaff7043812f2004b4c002c8fcbab038a0f1dbd2d49ee8a97cdd27f03"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6800-002-01",
+          "claim_id": "CLM-6800-002",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-02",
+          "review_scopes": [
+            "structural",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6800-201",
+            "CERT-6800-207",
+            "CERT-6800-101",
+            "CERT-6800-102",
+            "CERT-6800-208",
+            "CERT-6800-418"
+          ],
+          "findings": "Upheld CLM-6800-002 after independent blind primary-scan, masthead/colophon, and diplomatic verification across all linked Case 6800 certificates.",
+          "objections": [],
+          "material_fingerprint_at_review": "b3189cbbaff7043812f2004b4c002c8fcbab038a0f1dbd2d49ee8a97cdd27f03",
+          "evidence_fingerprints_at_review": {
+            "CERT-6800-101": "61c4f72aa1080614518d10719717c184218abeafb72b4f41e7d7a828aea450a0",
+            "CERT-6800-102": "b6c3fceff4456c65675ea966ccb0c9b62242a5110be65303f95680092bf06364",
+            "CERT-6800-201": "4def0173597e9d66ffeaaf3d92e808d84aec91632722c86717eb5bdcb608fbe5",
+            "CERT-6800-207": "e4acde03f9b8819c645809cd881c157b4331b80ee726b90bdff6a30f09369819",
+            "CERT-6800-208": "8fe03715d17af92fc8ef4563567eedb1133849af1c2daab8811d89fe05dce975",
+            "CERT-6800-418": "f8ad10e25889dc27518b8c320ff87fe86960ff13b292dcb1545ee0d21cc2707d"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-6800-003",
+      "slug": "clm-6800-003",
+      "case_slug": "copacetic",
+      "headword": "copacetic",
+      "target_lexeme": "copacetic / copasetic (early-20th-century American slang adjective)",
+      "case_section": "1. The Etymological Enigma and Scholarly Prior Art",
+      "short_label": "Pre-hardcover 1918–1919 Illinois vernacular emergence ('copesthetic' July 10, 1918; 'copathetic' April 26, 1919) prior to Bacheller's book revision",
+      "statement": "Scholarly prior-art discoveries credited to the Oxford Dictionary of African American English team, Fred Shapiro, and Douglas G. Wilson establish that proparoxytonic spelling variants 'copesthetic' (July 10, 1918 Urbana Daily Courier, p. 4, col. 7) and 'copathetic' (April 26, 1919 Chicago Defender, p. 9, col. 1; December 3, 1919 Lincoln Evening State Journal, p. 6, col. 3) were already circulating in Illinois and Midwestern newsprint up to one year and four months before Bacheller's late-1919 hardcover, whereas the March 7, 1893 Buffalo Evening News 'copathetic style' is a semantically distinct homonym meaning 'sympathetic'.",
+      "rationale": "Combining the 1918-1919 Illinois variant witnesses with Bacheller's mid-to-late 1919 serial-to-book revision situates Bacheller's 'copasetic' within active Illinois vernacular currency rather than isolated literary invention.",
+      "type": "historical_context",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 30,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Documented 1918-1919 Illinois and Nebraska newspaper currency of 'copesthetic' and 'copathetic' in the exact 'completely satisfactory / feeling fine' sense prior to or contemporaneous with Bacheller's late-1919 book.",
+        "does_not_establish": "Direct public-domain scan hosting of the 1918 Urbana Daily Courier and 1919 Chicago Defender pages, which currently reside in paywalled Newspapers.com collections cited via ADS-L.",
+        "remaining_uncertainty": "Whether an pre-November 1919 Illinois newspaper also printed the sibilant spelling 'copacetic' or 'copasetic'."
+      },
+      "limitations": [
+        "Primary 1918 Urbana Daily Courier and April 1919 Chicago Defender texts are verified via verbatim scholarly transcriptions in ADS-L Messages 169651 and 169654 rather than open Chronicling America scans."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-6800-117",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Fred Shapiro / ODAAE ADS-L disclosure (July 20, 2026) quoting July 10, 1918 Urbana Daily Courier 'copesthetic' & Apr. 26, 1919 Chicago Defender 'copathetic'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-414",
+          "relationship": "supports",
+          "directness": "contextual",
+          "reason": "Douglas G. Wilson ADS-L post (Jan. 20, 2005) quoting Dec. 3, 1919 Lincoln Evening State Journal 'COPATHETIC'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-415",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "Ben Zimmer, Laurence Horn & Fred Shapiro ADS-L thread (July 20-21, 2026) separating Mar. 7, 1893 Buffalo Evening News 'copathetic style' (= sympathetic)",
+          "witness_note": null
+        },
+        {
+          "ref": "CLM-6800-001",
+          "relationship": "supports",
+          "directness": "contextual",
+          "reason": "Bacheller's late-1919 hardcover insertion of 'copasetic' into 1830s Illinois dialogue immediately follows the 1918-1919 Illinois newspaper witnesses",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "c9ec8e091a5882c85010afd692bbc45d4efdc118534d19b782fe87e296c1b04c",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-02",
+          "author": "DRAgNEt Claim Extraction Pipeline (gemini-scheduled-redteam)",
+          "summary": "Initial v1.0 schema-validated claim synthesis from Case 6800 Pass 1 discovery and blind 4-batch Pass 2 Red-Team audit.",
+          "content_fingerprint": "c9ec8e091a5882c85010afd692bbc45d4efdc118534d19b782fe87e296c1b04c"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6800-003-01",
+          "claim_id": "CLM-6800-003",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-02",
+          "review_scopes": [
+            "structural",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6800-117",
+            "CERT-6800-414",
+            "CERT-6800-415",
+            "CLM-6800-001"
+          ],
+          "findings": "Upheld CLM-6800-003 after independent blind primary-scan, masthead/colophon, and diplomatic verification across all linked Case 6800 certificates.",
+          "objections": [],
+          "material_fingerprint_at_review": "c9ec8e091a5882c85010afd692bbc45d4efdc118534d19b782fe87e296c1b04c",
+          "evidence_fingerprints_at_review": {
+            "CERT-6800-117": "caf51e02a7be94a943bfd5bc964182947f6802ce5794f65ece05008e30904f08",
+            "CERT-6800-414": "b02b2caf557e15f599cc92c27b37e257480736d5a4c57cf5a68a047ae0d7b65c",
+            "CERT-6800-415": "25d0a8eb17456a40a5fc8c06501d2bc6723cf62cbb282e74f4410c6170973a6d",
+            "CLM-6800-001": "f4baf644d9ae467f0631403db91bacf1e7f0fe1dfd3322dfdc11e4a70435524d"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-6800-004",
+      "slug": "clm-6800-004",
+      "case_slug": "copacetic",
+      "headword": "copacetic",
+      "target_lexeme": "copacetic / copasetic (early-20th-century American slang adjective)",
+      "case_section": "3. From Literary Print to Harlem Jazz and Prohibition Underworld Slang (1920–1930)",
+      "short_label": "1920–1921 Harlem speakeasy sheet-music and race-record transmission ('At The New Jump Steady Ball') predating Bill Robinson's 1928 stage billing",
+      "statement": "Tom Delaney and Sidney Easton's 1920 Prohibition song 'At The New Jump Steady Ball' ('Copa-set-ic was the pass word for one and all', published with an Albury Delaney 2259 Seventh Avenue Harlem paste-over) and Ethel Waters's debut commercial vocal recording on Cardinal Record 2036-A (recorded March 1921, released May 1921) transmitted Bacheller's exact '-a-s-' spelling directly into Harlem cabaret and Black vaudeville seven years before Bill 'Bojangles' Robinson's 1928 Broadway star billing.",
+      "rationale": "Primary sheet-music engraving and 78-rpm disc audio bridge the documented gap between 1919 literary print and 1920s African-American entertainment vernacular while refuting Robinson's post-1930 self-coinage anecdotes.",
+      "type": "transmission",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 40,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Print and recorded vocal diffusion of 'Copa-set-ic' / 'Copasetic' in Harlem jazz and vaudeville across 1920 and March-May 1921, refuting post-1928 Bill Robinson coinage claims.",
+        "does_not_establish": "Whether Delaney or Easton first encountered the word in Bacheller's bestseller or in pre-existing Black vaudeville/Chicago speech.",
+        "remaining_uncertainty": "Exact month in 1920 of Palmetto / Albury Delaney sheet-music registration in the Library of Congress Copyright Office."
+      },
+      "limitations": [
+        "Sheet-music cover carries printed 'Copyright MCMXX by Easton and Delaney' without a specific month; Ethel Waters's Cardinal 2036-A disc was recorded March 1921 and advertised May 1921."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-6800-214",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1920 Tom Delaney & Sidney Easton sheet music 'At The New Jump Steady Ball', p. 5 ('Copa-set-ic was the pass word for one and all')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-215",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "May 1921 [rec. March 1921] Ethel Waters & Albury's Blue and Jazz Seven, Cardinal Record 2036-A vocal recording",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-416",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Anatoly Liberman (OUPblog, July 5, 2006) critique of Bill Robinson coinage claims",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-417",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "David Wilton (Wordorigins.org, Jan. 13, 2021) historiographical synthesis on Bill Robinson and early 1920s diffusion",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "4315fad350b397f199e0fed54893f33fb9c36c460df71bd69034273b767c5edb",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-02",
+          "author": "DRAgNEt Claim Extraction Pipeline (gemini-scheduled-redteam)",
+          "summary": "Initial v1.0 schema-validated claim synthesis from Case 6800 Pass 1 discovery and blind 4-batch Pass 2 Red-Team audit.",
+          "content_fingerprint": "4315fad350b397f199e0fed54893f33fb9c36c460df71bd69034273b767c5edb"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6800-004-01",
+          "claim_id": "CLM-6800-004",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-02",
+          "review_scopes": [
+            "structural",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6800-214",
+            "CERT-6800-215",
+            "CERT-6800-416",
+            "CERT-6800-417"
+          ],
+          "findings": "Upheld CLM-6800-004 after independent blind primary-scan, masthead/colophon, and diplomatic verification across all linked Case 6800 certificates.",
+          "objections": [],
+          "material_fingerprint_at_review": "4315fad350b397f199e0fed54893f33fb9c36c460df71bd69034273b767c5edb",
+          "evidence_fingerprints_at_review": {
+            "CERT-6800-214": "f9cae980050c0a8920c1a597b6f62a39c6b79e4792f9ca367857b41fdd0bd5e6",
+            "CERT-6800-215": "25e58968ce5871cbcddfdd42a7ad5ee8b4141a349899183d827b1b85055166e1",
+            "CERT-6800-416": "a7657d97838c2bdc62683a67cd2185f6f8ff89379ca68221a5c7ec943b36ccc8",
+            "CERT-6800-417": "e4afc5a3ba3440c3fde918a3be78ed8d15ef9235a515d24afb268496a9761a65"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-6800-005",
+      "slug": "clm-6800-005",
+      "case_slug": "copacetic",
+      "headword": "copacetic",
+      "target_lexeme": "copacetic / copasetic (early-20th-century American slang adjective)",
+      "case_section": "3. From Literary Print to Harlem Jazz and Prohibition Underworld Slang (1920–1930)",
+      "short_label": "1921–1930 oxytonic '-etty' / '-ettee' suffixal branch ('kopasetty' → Jack Lait's 1930 'copesettee') and secondary origin of 'cop on the settee'",
+      "statement": "Oral diffusion generated an oxytonic '-etty' / '-ettee' suffixal branch first attested as 'kopasetty' on August 16, 1921 (Elmira Star-Gazette) and fully grammaticalized across predicative, personal-health, and adverbial frames as 'copesettee' in four October-December 1930 Washington Times crime-serial installments by Jack Lait ('Is it all copesettee?', 'I'm copesettee', 'gettin' on copesettee', 'everything was copesettee'), whose '-settee' spelling motivated the later folk etymology 'cop on the settee'.",
+      "rationale": "Four primary 1930 newspaper scans paired with Lighter's 1921-1989 variant trajectory document productive underworld usage of '-ettee' and explain the orthographic trigger for the 'cop on the settee' folk tale.",
+      "type": "phonological",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 50,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Productive 1921-1930 currency of oxytonic 'kopasetty' / 'copesettee' across American regional and underworld prose.",
+        "does_not_establish": "Any pre-1919 existence of the phrase 'cop on the settee', which is unattested in historical slang lexicons.",
+        "remaining_uncertainty": "None beyond standard archival edition bounds."
+      },
+      "limitations": [
+        "Chronicling America OCR misread December 1, 1930 'copesettee.' as 'copssettee.'; verified as 'copesettee.' on 400-DPI newsprint scan."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-6800-118",
+          "relationship": "supports",
+          "directness": "contextual",
+          "reason": "Jonathan Lighter ADS-L post (July 21, 2026) citing Aug. 16, 1921 Elmira Star-Gazette 'kopasetty' and 1945 'copasetty'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-103",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Oct. 14, 1930 Washington Times p. 22, col. 1 — Jack Lait, Put on the Spot, Ch. IV ('Is it all copesettee?')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-104",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Nov. 5, 1930 Washington Times p. 19, col. 2 — Jack Lait, Put on the Spot, Ch. XXIII ('Slug hell! I'm copesettee.')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-105",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Nov. 28, 1930 Washington Times p. 30, col. 1 — Jack Lait, Gangster Girl, Ch. 19. ('We was gettin' on copesettee.')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-106",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Dec. 1, 1930 Washington Times p. 15, col. 1 — Jack Lait, Gangster Girl, Ch. XXI ('Yes, everything was copesettee.')",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "9f426cb236b13ea7ac4c6fad3313fff4cb117cdc76a0746c625a2dc47fdf1eca",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-02",
+          "author": "DRAgNEt Claim Extraction Pipeline (gemini-scheduled-redteam)",
+          "summary": "Initial v1.0 schema-validated claim synthesis from Case 6800 Pass 1 discovery and blind 4-batch Pass 2 Red-Team audit.",
+          "content_fingerprint": "9f426cb236b13ea7ac4c6fad3313fff4cb117cdc76a0746c625a2dc47fdf1eca"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6800-005-01",
+          "claim_id": "CLM-6800-005",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-02",
+          "review_scopes": [
+            "structural",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6800-118",
+            "CERT-6800-103",
+            "CERT-6800-104",
+            "CERT-6800-105",
+            "CERT-6800-106"
+          ],
+          "findings": "Upheld CLM-6800-005 after independent blind primary-scan, masthead/colophon, and diplomatic verification across all linked Case 6800 certificates.",
+          "objections": [],
+          "material_fingerprint_at_review": "9f426cb236b13ea7ac4c6fad3313fff4cb117cdc76a0746c625a2dc47fdf1eca",
+          "evidence_fingerprints_at_review": {
+            "CERT-6800-103": "1b453788210959a35bad7315eced4c4df886f6fce3a45d87811bb17d43741378",
+            "CERT-6800-104": "9353997d5be9c9a81eda6ffdfc7e0f2f0815bb5bd259ed64be791df97f8605b3",
+            "CERT-6800-105": "35c1eb74d600af5a6b77e2fb01fe44f91ddb9a4f0d5a62f58575075874859fa7",
+            "CERT-6800-106": "670cc68d4abe85d83ca935394b67ab200f23668125c226a5f710e97c3f63c81b",
+            "CERT-6800-118": "735b76d233153c6e3d85246db7c4d42f6b865268693c1ceed7cd9e721204b116"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-6800-006",
+      "slug": "clm-6800-006",
+      "case_slug": "copacetic",
+      "headword": "copacetic",
+      "target_lexeme": "copacetic / copasetic (early-20th-century American slang adjective)",
+      "case_section": "4. Negative-Lexicon Falsification of the Five Rival Origin Myths (CLM-6800-006–CLM-6800-008)",
+      "short_label": "Falsification of Chinook Jargon '*copasenee' and Louisiana Creole French '*coupé-sétique' ghost-word etymologies",
+      "statement": "Neither Chinook Jargon '*copasenee' ('everything satisfactory') nor Louisiana Creole French '*coupé-sétique' exists in pre-1919 primary documentation: standard Chinook Jargon dictionaries (Gibbs 1863; Shaw 1909) contain zero matching forms across Coo-Cor (attesting only 'coop'-coop' 'dentalium shell money' and 'kloshe' 'good'), and Alcée Fortier's Louisiana Studies (1894) records zero Creole compounds resembling '*coupé-sétique', which was conjectured in 1953.",
+      "rationale": "Direct negative verification in canonical nineteenth- and early-twentieth-century pidgin and Creole reference corpora exposes both proposed etyma as modern ghost words.",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 60,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Complete absence of '*copasenee' in Gibbs (1863) and Shaw (1909) and of '*coupé-sétique' in Fortier (1894), refuting both contact derivations.",
+        "does_not_establish": "Absolute impossibility of unrecorded ephemeral oral slang, though neither contact zone overlaps 1918-1919 rural Illinois.",
+        "remaining_uncertainty": "None beyond standard archival edition bounds."
+      },
+      "limitations": [
+        "Louisiana Creole remains partially oral in nineteenth-century sources, but '*coupé-sétique' is both unattested before 1953 and morphosyntactically anomalous in French/Creole."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-6800-301",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "George Gibbs, Dictionary of the Chinook Jargon (Mar. 1863), p. 4 ('Coop'-coop' shell money; 0 hits for *copasenee)",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-302",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "George C. Shaw, The Chinook Jargon and How to Use It (1909), p. 4 ('Coo'-ley' .. 'Co'-sho'; 0 hits for *copasenee)",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-305",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Alcée Fortier, Louisiana Studies (1894), Part II Creole Dialect (0 hits for *coupé-sétique)",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-417",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "David Wilton (Wordorigins.org, Jan. 13, 2021) summary of 1953 American Speech Creole conjecture",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "4d71804b22130ec54fdff95e4faa9b62fe131b76d0a7291af6a15d294bcede67",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-02",
+          "author": "DRAgNEt Claim Extraction Pipeline (gemini-scheduled-redteam)",
+          "summary": "Initial v1.0 schema-validated claim synthesis from Case 6800 Pass 1 discovery and blind 4-batch Pass 2 Red-Team audit.",
+          "content_fingerprint": "4d71804b22130ec54fdff95e4faa9b62fe131b76d0a7291af6a15d294bcede67"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6800-006-01",
+          "claim_id": "CLM-6800-006",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-02",
+          "review_scopes": [
+            "structural",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6800-301",
+            "CERT-6800-302",
+            "CERT-6800-305",
+            "CERT-6800-417"
+          ],
+          "findings": "Upheld CLM-6800-006 after independent blind primary-scan, masthead/colophon, and diplomatic verification across all linked Case 6800 certificates.",
+          "objections": [],
+          "material_fingerprint_at_review": "4d71804b22130ec54fdff95e4faa9b62fe131b76d0a7291af6a15d294bcede67",
+          "evidence_fingerprints_at_review": {
+            "CERT-6800-301": "1f95ad519503a1338c44e6aef33594a92da2aa1a84924e160cd08a74b9bc6b5a",
+            "CERT-6800-302": "32ff58aefc373dd7c2c11d77adf49a4ba2f112c631904f4d046800260d47054d",
+            "CERT-6800-305": "d2c950065a2db12094753b25ae51eb0e909267f28f0823121c3f8f3f541f5914",
+            "CERT-6800-417": "e4afc5a3ba3440c3fde918a3be78ed8d15ef9235a515d24afb268496a9761a65"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-6800-007",
+      "slug": "clm-6800-007",
+      "case_slug": "copacetic",
+      "headword": "copacetic",
+      "target_lexeme": "copacetic / copasetic (early-20th-century American slang adjective)",
+      "case_section": "4. Negative-Lexicon Falsification of the Five Rival Origin Myths (CLM-6800-006–CLM-6800-008)",
+      "short_label": "Falsification of Hebrew/Yiddish 'hakol beseder' and Italian '*copacetico' / '*kopasette' ('capo colle' collision) donor claims",
+      "statement": "Pre-1919 Yiddish-English and Italian-English lexicons refute both Mediterranean/Jewish contact theories: Alexander Harkavy's 1910 [cop. 1898] Yiddish-English/English-Jewish dictionary attests 'seder' solely as 'order, arrangement, Passover service' (with zero idiomatic 'hakol beseder', a later Israeli Hebrew colloquialism, and lacks any '-tic' source), while Hjalmar Edgren's 1901 Italian dictionary lacks '*copacetico'/'*kopasette' and all four pre-1919 Italian corpus matches resolve on primary scans to 'capo colle' ('head with the [mandibles/antennae]').",
+      "rationale": "Lexicon sweeps paired with 400-DPI scan verification of pre-1919 Italian scientific texts eliminate both phonological and chronological grounds for Hebrew/Yiddish and Italian borrowing.",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 70,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Absence of idiomatic 'hakol beseder' in pre-1919 American Yiddish lexicography and resolution of pre-1919 Italian corpus hits to two-word anatomical 'capo colle'.",
+        "does_not_establish": "Post-1930s folk association between 'copacetic' and Israeli Hebrew 'hakol beseder' among bilingual speakers.",
+        "remaining_uncertainty": "None beyond standard archival edition bounds."
+      },
+      "limitations": [
+        "Harkavy's widely digitized University of Toronto copy (englishyiddishan00harkuoft) is a post-1932 22nd-edition reprint from 77-79 Delancey St. and was replaced in Red-Team audit with the public-domain 1910 6th edition (vollstndigesengl00hark)."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-6800-303",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Alexander Harkavy, Complete English-Jewish / Yiddish-English Dictionary (6th ed., 1910 [cop. 1898]), p. 225 ('seder'; 0 hits for *hakol beseder)",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-304",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Hjalmar Edgren, An Italian and English Dictionary (1901), p. 120 ('còppa' range; 0 hits for *copacetico / *kopasette)",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-317",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Annali del Museo Civico di Genova Vol. XLV (Feb. 28, 1911 [cat. 1870]), p. 214 (Italian 'capo colle mandibole')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-403",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Giuseppe De Lorenzo, Geologia e geografia fisica dell'Italia meridionale (1905 [cat. 1904]), p. 107 ('da capo colle sue cime')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-404",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Bollettino del Laboratorio di Zoologia ... Portici Vol. IX (June 8, 1914 [cat. 1907]), p. 72 ('capo colle antenne')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-405",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Bollettino del Laboratorio di Zoologia ... Portici Vol. XII (Dec. 14, 1917 [cat. 1907]), p. 166 ('capo colle mandibole')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-411",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Denver Jewish News Passover issue (Apr. 4, 1923, p. 8: 'copacity' OCR ghost for 'capacity'; 0 Yiddish copacetic)",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "273c2b1a8d4d56ddc3dcba350a6f4bf3c6e8854a0258bc12cce6ac00e65403e6",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-02",
+          "author": "DRAgNEt Claim Extraction Pipeline (gemini-scheduled-redteam)",
+          "summary": "Initial v1.0 schema-validated claim synthesis from Case 6800 Pass 1 discovery and blind 4-batch Pass 2 Red-Team audit.",
+          "content_fingerprint": "273c2b1a8d4d56ddc3dcba350a6f4bf3c6e8854a0258bc12cce6ac00e65403e6"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6800-007-01",
+          "claim_id": "CLM-6800-007",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-02",
+          "review_scopes": [
+            "structural",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6800-303",
+            "CERT-6800-304",
+            "CERT-6800-317",
+            "CERT-6800-403",
+            "CERT-6800-404",
+            "CERT-6800-405",
+            "CERT-6800-411"
+          ],
+          "findings": "Upheld CLM-6800-007 after independent blind primary-scan, masthead/colophon, and diplomatic verification across all linked Case 6800 certificates.",
+          "objections": [],
+          "material_fingerprint_at_review": "273c2b1a8d4d56ddc3dcba350a6f4bf3c6e8854a0258bc12cce6ac00e65403e6",
+          "evidence_fingerprints_at_review": {
+            "CERT-6800-303": "d61aae8389491fbad687ba0ec100c7603d5a5f0cedcc736cf8f007d134d9deac",
+            "CERT-6800-304": "395498ea1f7df96966f47696053db51ca79ad3330bdcf7670717939023b48e49",
+            "CERT-6800-317": "cdee9b19ad7cacd84915cb0c921f2c45860b4380859f6517a07ec4535a07cb1d",
+            "CERT-6800-403": "e2fa8c4e9adeb58cdbc2a1eb77b5d8a5909b483a62765db6efb060718a88a9a1",
+            "CERT-6800-404": "1f0980d4ccdc95df8a956c061af33d537d3a35612f38e900fd7b5d49ca8319db",
+            "CERT-6800-405": "9d102c7527bd28199c898957e3477aa4807d0cdbbcdfb38df15734852444378d",
+            "CERT-6800-411": "20904763de14e206977f87b4dd117aa1d9186ff925797d338c8ffb93c6a22a64"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-6800-008",
+      "slug": "clm-6800-008",
+      "case_slug": "copacetic",
+      "headword": "copacetic",
+      "target_lexeme": "copacetic / copasetic (early-20th-century American slang adjective)",
+      "case_section": "4. Negative-Lexicon Falsification of the Five Rival Origin Myths (CLM-6800-006–CLM-6800-008)",
+      "short_label": "Zero pre-1918 registration across four major Anglo-American slang and Americanism dictionaries (1889–1912)",
+      "statement": "Systematic inspection of the Coo-Cop alphabetical ranges across Albert Barrère and Charles G. Leland's Dictionary of Slang, Jargon & Cant (1889), John S. Farmer and W. E. Henley's Slang and Its Analogues (Vol. II, 1891), Sylva Clapin's New Dictionary of Americanisms ([1902]), and Richard H. Thornton's American Glossary (Vol. I, 1912) yields zero entries or quotations for 'copacetic', 'copasetic', 'copesthetic', 'copathetic', or 'cop on the settee'.",
+      "rationale": "Consistent non-attestation across all four standard late-nineteenth- and early-twentieth-century slang and Americanism compendia corroborates a post-1912 vernacular emergence rather than deep nineteenth-century cant survival.",
+      "type": "negative_evidence",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 80,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Zero lexicographical registration of any copacetic variant across four canonical 1889-1912 slang and Americanism dictionaries.",
+        "does_not_establish": "Absolute non-existence in unrecorded local oral speech immediately before 1918.",
+        "remaining_uncertainty": "None within the four inspected lexicographical corpora."
+      },
+      "limitations": [
+        "Slang dictionaries lag ephemeral regional coinages by several years, so negative dictionary evidence bounds widespread pre-1910 print currency rather than 1915-1917 local speech."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-6800-306",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Barrère & Leland, A Dictionary of Slang, Jargon & Cant, Vol. I (1889), p. 271 ('Cop-bung' .. 'Coppas'; 0 copacetic)",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-307",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Farmer & Henley, Slang and Its Analogues, Vol. II (1891), p. 180 ('COP' .. 'COPBUSY'; 0 copacetic)",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-308",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Sylva Clapin, A New Dictionary of Americanisms ([1902]), p. 136 ('Copa' .. 'Copperheadism'; 0 copacetic)",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-309",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Richard H. Thornton, An American Glossary, Vol. I (1912), col. 206 ('Copenhagen, v.' .. 'Copper-head'; 0 copacetic)",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": {
+        "corpus_identity": "Four canonical Anglo-American slang and historical Americanism dictionaries: Barrere & Leland Vol. I (1889), Farmer & Henley Vol. II (1891), Clapin ([1902]), and Thornton Vol. I (1912)",
+        "search_date": "2026-12-02",
+        "search_period": "1889-1912",
+        "query_terms": [
+          "copacetic",
+          "copasetic",
+          "copesthetic",
+          "copathetic",
+          "copesetic",
+          "copesettee",
+          "cop on the settee"
+        ],
+        "search_method": "Direct page-scan inspection of the alphabetical Coo-Cop entry ranges paired with full-volume OCR and variant regex sweeps.",
+        "corpus_coverage": "4 reference lexicons (complete Coo-Cop headword spans verified on 400-DPI archival scans)",
+        "known_limitations": [
+          "Published slang and Americanism dictionaries lag newly coined local oral expressions by several years.",
+          "Supplemented by BigQuery American Stories (77.9M articles) and Chronicling America full-text sweeps across 1770-1918."
+        ],
+        "qualifying_results_count": 0
+      },
+      "content_fingerprint": "553c243e6e47e917be6ac8c89e3b8caca285cdc74b7acb64af4ce74419f04aa0",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-02",
+          "author": "DRAgNEt Claim Extraction Pipeline (gemini-scheduled-redteam)",
+          "summary": "Initial v1.0 schema-validated claim synthesis from Case 6800 Pass 1 discovery and blind 4-batch Pass 2 Red-Team audit.",
+          "content_fingerprint": "553c243e6e47e917be6ac8c89e3b8caca285cdc74b7acb64af4ce74419f04aa0"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6800-008-01",
+          "claim_id": "CLM-6800-008",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-02",
+          "review_scopes": [
+            "structural",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6800-306",
+            "CERT-6800-307",
+            "CERT-6800-308",
+            "CERT-6800-309"
+          ],
+          "findings": "Upheld CLM-6800-008 after independent blind primary-scan, masthead/colophon, and diplomatic verification across all linked Case 6800 certificates.",
+          "objections": [],
+          "material_fingerprint_at_review": "553c243e6e47e917be6ac8c89e3b8caca285cdc74b7acb64af4ce74419f04aa0",
+          "evidence_fingerprints_at_review": {
+            "CERT-6800-306": "5bea3fd833633065aaf7f169a85cf5238aad5604bc755a27d30bcb50a00d9156",
+            "CERT-6800-307": "d2d1b69661de0603d2152884afed08754c749e3da6f5016aeba5e2d92f8cd74d",
+            "CERT-6800-308": "aa34e11c59cf9d03d2474e49e0910e826bba3b06041aae485da5096fef1725e0",
+            "CERT-6800-309": "53adb0447c38c7dee1db27393fbdf016f860bd4d1af8b76c416acc0323a474ea"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-6800-009",
+      "slug": "clm-6800-009",
+      "case_slug": "copacetic",
+      "headword": "copacetic",
+      "target_lexeme": "copacetic / copasetic (early-20th-century American slang adjective)",
+      "case_section": "4. Negative-Lexicon Falsification of the Five Rival Origin Myths (CLM-6800-006–CLM-6800-008)",
+      "short_label": "Endogenous American expressive blend hypothesis (co- / congenial + sympathetic / aesthetic → copesthetic / copathetic → copasetic)",
+      "statement": "The earliest attested forms ('copesthetic' July 1918; 'copathetic' April & December 1919; 'copasetic' late 1919) are best explained as an endogenous American vernacular blend combining associative 'co-' / 'congenial' with the proparoxytonic '-hetic' / '-etic' templates of 'sympathetic' and 'aesthetic' ('esthetic'), crystallized in print as 'copasetic' by Irving Bacheller alongside his mock-classical nonce formation 'coralapus'.",
+      "rationale": "Unlike every proposed foreign loanword, an endogenous English blend directly accounts for the attested 1918-1919 '-esthetic' and '-athetic' spellings in Illinois, the exact four-syllable stress contour, and Bacheller's lifelong habit of playful grandiloquent coinages.",
+      "type": "derivation",
+      "assessment": "partially_supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 90,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Phonological, morphological, and chronological plausibility of an endogenous American blend over all tested foreign/pidgin etymologies.",
+        "does_not_establish": "Certitude as to whether 'copesthetic'/'copathetic' generated 'copasetic' by sibilant assimilation or folk-etymologized an unrecorded pre-1918 oral '*copasetic'.",
+        "remaining_uncertainty": "Whether pre-1918 Illinois oral speech favored dental fricative /-θ-/ ('copathetic') or sibilant /-s-/ ('copesthetic' / 'copasetic') first."
+      },
+      "limitations": [
+        "No explicit coiners' testimony survives from 1918 Urbana or 1919 Chicago, leaving the exact directionality between 'copesthetic', 'copathetic', and 'copasetic' partially open."
+      ],
+      "resolution_criteria": [
+        "Discovery of pre-July 1918 Illinois or Midwestern print attestations establishing the chronological priority of either sibilant 'copasetic'/'copacetic' or fricative 'copathetic'/'copesthetic'.",
+        "Recovery of Irving Bacheller's 1918-1919 New Salem research notebooks or Bobbs-Merrill galley proofs recording his source for 'copasetic'."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-6800-401",
+          "relationship": "supports",
+          "directness": "contextual",
+          "reason": "Webster's International Dictionary (1898 [cop. 1890]), p. 1463 ('Sympathetic', 'Aesthetic', 'Co-' morphological templates)",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-117",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "July 10, 1918 Urbana Daily Courier 'copesthetic' & Apr. 26, 1919 Chicago Defender 'copathetic'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-414",
+          "relationship": "supports",
+          "directness": "contextual",
+          "reason": "Douglas G. Wilson (ADS-L, Jan. 20, 2005) blend proposal ('congenial/cozy + sympathetic')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-310",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "Lewis & Short, Harpers' Latin Dictionary (c. 1899 [cop. 1879]), p. 466 (Latin 'copia' mock-classical secondary association)",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-204",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "1919 Bacheller A Man for the Ages p. 210 ('coralapus', demonstrating Mrs. Lukins's mock-learned coinage pattern)",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-205",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "1919 Bacheller A Man for the Ages p. 286 ('coralapus' immediately preceding p. 287 'copasetic')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-216",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "1928 Irving Bacheller, Coming Up the Road, Ch. IV, pp. 70-71 ('Large words caught my fancy')",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "1d32a2b7b0db20cef3da162c0063150a02931d0f60fe39b923d23107b82fa47d",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-02",
+          "author": "DRAgNEt Claim Extraction Pipeline (gemini-scheduled-redteam)",
+          "summary": "Initial v1.0 schema-validated claim synthesis from Case 6800 Pass 1 discovery and blind 4-batch Pass 2 Red-Team audit.",
+          "content_fingerprint": "1d32a2b7b0db20cef3da162c0063150a02931d0f60fe39b923d23107b82fa47d"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6800-009-01",
+          "claim_id": "CLM-6800-009",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-02",
+          "review_scopes": [
+            "structural",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6800-401",
+            "CERT-6800-117",
+            "CERT-6800-414",
+            "CERT-6800-310",
+            "CERT-6800-204",
+            "CERT-6800-205",
+            "CERT-6800-216"
+          ],
+          "findings": "Upheld CLM-6800-009 after independent blind primary-scan, masthead/colophon, and diplomatic verification across all linked Case 6800 certificates.",
+          "objections": [],
+          "material_fingerprint_at_review": "1d32a2b7b0db20cef3da162c0063150a02931d0f60fe39b923d23107b82fa47d",
+          "evidence_fingerprints_at_review": {
+            "CERT-6800-117": "caf51e02a7be94a943bfd5bc964182947f6802ce5794f65ece05008e30904f08",
+            "CERT-6800-204": "6af6ba8c526fbe19779fb6bb279fdc9acffda90076ee9363e285d54b75c4c4f4",
+            "CERT-6800-205": "a1b8ae7ca36ced98e3fbc29d8e110d70f04c7c1740fb3c70f39f892d44ee7f3d",
+            "CERT-6800-216": "81d6482ab7d1a5e9c40229070f61862a26c0fbc69c7bfb446ebd6ad646c27f53",
+            "CERT-6800-310": "92c1d566084e10b5807fad367e5cac88219dbe7cb1405ecf94cb18da1faed286",
+            "CERT-6800-401": "5e0bd4abae9ea88250efde232f1a70198feeae031fb9743446f57a86ab6c8efd",
+            "CERT-6800-414": "b02b2caf557e15f599cc92c27b37e257480736d5a4c57cf5a68a047ae0d7b65c"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-6800-010",
+      "slug": "clm-6800-010",
+      "case_slug": "copacetic",
+      "headword": "copacetic",
+      "target_lexeme": "copacetic / copasetic (early-20th-century American slang adjective)",
+      "case_section": "5. Archival Quarantine: Trap A–D Misdatings, Dirty-OCR Ghosts, and Compositor Misprints (CLM-6800-010)",
+      "short_label": "Primary-scan quarantine of the 36-year 1957 Stockbridge yearbook misdate and 29 pre-1924 dirty-OCR, homograph, and compositor-typo mirages",
+      "statement": "Four-hundred-DPI archival scan and masthead verification falsifies every apparent pre-1918 book and newspaper hit surfaced by dirty-OCR and consonant-skeleton sweeps: the '1921' Stockbridge Shorthorn citation ('Favorite Saying: Copacetic') is a 1957 yearbook misdated by 36 years in catalog metadata, while 29 pre-1924 newspaper and book candidates (1825-1923) resolve to optical OCR ghosts ('me Copaseti', 'Copueotic', 'Capue otic', 'LA PUCELLE'), compositor typos for nominal 'capacity' ('copacity', 'copasity', 'copocity') or 'psychopathic' ('psy-copathetic'), Early Modern 'capacetie(s)', and Arizona Territory's 'Coposity' mine.",
+      "rationale": "Explicit scan-level falsification inoculates historical corpora against recurring false antedatings caused by catalog misdates and 'capacity' vowel confusions.",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 100,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Complete falsification of all 35 rejected_lead mirages across Chronicling America, American Stories, and Internet Archive books (1825-1957).",
+        "does_not_establish": "Exhaustive coverage of non-digitized local American newspapers outside Chronicling America and Newspapers.com.",
+        "remaining_uncertainty": "None across all 35 inspected candidate loci."
+      },
+      "limitations": [
+        "BigQuery dirty-OCR sweeps reflect digitized public-domain runs; paywalled 1918-1919 Illinois hits are tracked separately under CLM-6800-003."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-6800-413",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1957 Stockbridge School '57 Shorthorn, p. 29 (title leaf proves 1957 vs. '1921' IA catalog misdate; fixes 3-column row splice)",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-107",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "May 11, 1854 Litchfield Enquirer [p. 3], col. 1 (verso bleed-through OCR ghost 'me Copaseti')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-109",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "July 26, 1866 Maryland Free Press [p. 4], col. 2 (lead-type foul-case compositor typo 'acting in the copacity of teachers')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-111",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Dec. 17, 1882 Arizona Weekly Citizen Vol. XII, No. 48, [p. 3], col. 6 (proper mining claim '\"Coposity\" mine')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-113",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Sept. 16, 1915 Jones County News [p. 1], col. 4 (compositor misspelling 'The copasity of the plant')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-114",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "May 11, 1917 Norwich Bulletin [p. 1], col. 5 (line-break hyphenation + typo 'psy-copathetic ward of Bellevue')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-116",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Sept. 30, 1919 Bridgeport Times p. 16, col. 4 (Linotype typo 'taxed the copocity of the club')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-311",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1825 [16th-c. MS] Historie and Life of King James the Sext, p. 190 (Middle Scots 'capaceties')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-402",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1893 [c. 1498] Wynkyn de Worde Information for Pilgrims sig. [c2v] (blackletter 'vnder saylle out' read as 'oct Capue otic')",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6800-406",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Apr. 10, 1910 Los Angeles Herald Part III, p. 9, col. 1 (Linotype typo 'larger seating copacity')",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "1e5f90d137193bdd858db5a852b8c2ca997ab8985998ecc09117222db91c7399",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-02",
+          "author": "DRAgNEt Claim Extraction Pipeline (gemini-scheduled-redteam)",
+          "summary": "Initial v1.0 schema-validated claim synthesis from Case 6800 Pass 1 discovery and blind 4-batch Pass 2 Red-Team audit.",
+          "content_fingerprint": "1e5f90d137193bdd858db5a852b8c2ca997ab8985998ecc09117222db91c7399"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6800-010-01",
+          "claim_id": "CLM-6800-010",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-02",
+          "review_scopes": [
+            "structural",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6800-413",
+            "CERT-6800-107",
+            "CERT-6800-109",
+            "CERT-6800-111",
+            "CERT-6800-113",
+            "CERT-6800-114",
+            "CERT-6800-116",
+            "CERT-6800-311",
+            "CERT-6800-402",
+            "CERT-6800-406"
+          ],
+          "findings": "Upheld CLM-6800-010 after independent blind primary-scan, masthead/colophon, and diplomatic verification across all linked Case 6800 certificates.",
+          "objections": [],
+          "material_fingerprint_at_review": "1e5f90d137193bdd858db5a852b8c2ca997ab8985998ecc09117222db91c7399",
+          "evidence_fingerprints_at_review": {
+            "CERT-6800-107": "6996b5c5c375c99efb2f7318ef663b0faac440f2eff1c51af28b7c269d7e108b",
+            "CERT-6800-109": "f112a6ea8d0b5e605c53ba7767086da8a9d3d838eeb952b268814d3f46a72bec",
+            "CERT-6800-111": "a85980e7ca68d6c0ac0160a3bd01aa639d903d99f5459d50db8501f1bdc91590",
+            "CERT-6800-113": "3946b9a777677d543d00440ba878eaada1e79b9084a163298f60e2ef75081e32",
+            "CERT-6800-114": "2f4335ae5c58308cefef660e3a8620d42458a708d6e029da3dbadc66e79794ec",
+            "CERT-6800-116": "35c6e0f835e30108fb6d7ab704241c68a38358c74baf167589c6e814280d8da3",
+            "CERT-6800-311": "fcfd54d95fcd998b68e1a5b51165254285571aa11afba78d2dbcdbdf5b6c125d",
+            "CERT-6800-402": "d2d1d707329a60636b9b7ae05f9e6de8f99baf0bffe867e9804d1f6783a6f0a8",
+            "CERT-6800-406": "8e81d0bebd49cc1de5fddec9d0528032dbd4bd622801abc7099ada9396a71b0c",
+            "CERT-6800-413": "04725e47c00e568b0cd7f9720b342eea37167b7942619aa99e3f3da054587a1c"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    }
+  ]
+}
