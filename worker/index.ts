@@ -757,7 +757,7 @@ async function opGetPipelineStatus(env: Env, queueLimit = 10) {
   const nextQueued = await env.DB.prepare(
     `SELECT queue_rank, priority_band, target_id, headword, slug, category, etymology_status, baseline_year
      FROM targets
-     WHERE status = 'QUEUED'
+     WHERE status = 'QUEUED' AND priority_band != 'OFF_BOARD'
      ORDER BY queue_rank ASC LIMIT ?`
   )
     .bind(Math.min(Math.max(queueLimit, 1), 50))
@@ -903,11 +903,141 @@ async function opGetTargetBrief(env: Env, slugOrId: string, opts: { blind_audit?
 
 async function opClaimNextTarget(
   env: Env,
-  opts: { target_id?: string; agent_name?: string; force?: boolean }
+  opts: {
+    target_id?: string;
+    slug?: string;
+    headword?: string;
+    category?: string;
+    etymology_status?: string;
+    baseline_year?: number;
+    baseline_region?: string;
+    baseline_summary?: string;
+    open_question?: string;
+    agent_name?: string;
+    force?: boolean;
+  }
 ) {
-  const targetId = opts.target_id?.trim().toUpperCase();
+  const rawTidIn = opts.target_id?.trim().toUpperCase();
+  let targetId = rawTidIn && rawTidIn !== 'AUTO' ? rawTidIn : undefined;
+  const rawSlugSource = (opts.slug || opts.headword || '').trim().toLowerCase();
+  const normalizedSlug = rawSlugSource.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   const ts = nowIso();
-  if (targetId) {
+
+  if (normalizedSlug) {
+    const existingBySlug = await env.DB.prepare(
+      'SELECT target_id, headword, slug, status FROM targets WHERE slug = ? LIMIT 1'
+    )
+      .bind(normalizedSlug)
+      .first<{ target_id: string; headword: string; slug: string; status: string }>();
+
+    if (existingBySlug) {
+      targetId = String(existingBySlug.target_id);
+      if (existingBySlug.status !== 'QUEUED') {
+        const nextStep = existingBySlug.status === 'NEEDS_PHASE_2' ? ' Use resume_phase2_run to reopen it.' : '';
+        throw new Error(
+          `Target ${existingBySlug.target_id} (${existingBySlug.headword}) has status '${existingBySlug.status}' and is not QUEUED.${nextStep}`
+        );
+      }
+    } else {
+      // Off-board headword: auto-register an internal OFF_BOARD row (preserving TGT-001..166 for open-questions.json).
+      await env.DB.prepare(
+        `INSERT OR IGNORE INTO pipeline_meta (key, value, updated_at)
+         SELECT 'next_offboard_target_num',
+                CAST(MAX(167, COALESCE(MAX(CAST(SUBSTR(target_id, 5) AS INTEGER)) + 1, 167)) AS TEXT),
+                ?
+         FROM targets
+         WHERE target_id GLOB 'TGT-[0-9]*'`
+      )
+        .bind(ts)
+        .run();
+
+      let allocatedTid: string | undefined;
+      const mReq = targetId ? targetId.match(/^TGT-(\d{3,4})$/) : null;
+      if (mReq && Number(mReq[1]) >= 167) {
+        const reqNum = Number(mReq[1]);
+        const collision = await env.DB.prepare('SELECT 1 AS hit FROM targets WHERE target_id = ? LIMIT 1')
+          .bind(targetId)
+          .first<{ hit: number }>();
+        if (!collision) {
+          allocatedTid = targetId;
+          await env.DB.prepare(
+            `UPDATE pipeline_meta
+             SET value = CAST(MAX(CAST(value AS INTEGER), ?) AS TEXT), updated_at = ?
+             WHERE key = 'next_offboard_target_num'`
+          )
+            .bind(reqNum + 1, ts)
+            .run();
+        }
+      }
+
+      while (!allocatedTid) {
+        const tAlloc = await env.DB.prepare(
+          `UPDATE pipeline_meta
+           SET value = CAST(value AS INTEGER) + 1, updated_at = ?
+           WHERE key = 'next_offboard_target_num'
+           RETURNING CAST(value AS INTEGER) - 1 AS tnum`
+        )
+          .bind(ts)
+          .first<{ tnum: number }>();
+        if (!tAlloc || !Number.isSafeInteger(Number(tAlloc.tnum))) {
+          throw new Error("Off-board target allocator unavailable; 'next_offboard_target_num' was not updated.");
+        }
+        const cand = `TGT-${String(Number(tAlloc.tnum)).padStart(3, '0')}`;
+        const collision = await env.DB.prepare('SELECT 1 AS hit FROM targets WHERE target_id = ? LIMIT 1')
+          .bind(cand)
+          .first<{ hit: number }>();
+        if (!collision) allocatedTid = cand;
+      }
+
+      const hw = (opts.headword || '').trim() || normalizedSlug.replace(/-/g, ' ');
+      const cat = (opts.category || '').trim() || 'vernacular_slang';
+      const etyStatus = (opts.etymology_status || '').trim() || 'origin_unknown';
+      const bYear =
+        typeof opts.baseline_year === 'number' && Number.isInteger(opts.baseline_year) && opts.baseline_year > 0
+          ? opts.baseline_year
+          : 1900;
+
+      await env.DB.prepare(
+        `INSERT OR IGNORE INTO targets (
+           target_id, queue_rank, priority_band, headword, slug, category,
+           etymology_status, baseline_year, baseline_region, baseline_summary,
+           open_question, prior_audit_context, consonant_skeleton, dirty_ocr_regex,
+           search_variants_json, status, updated_at
+         ) VALUES (?, 999999, 'OFF_BOARD', ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, 'QUEUED', ?)`
+      )
+        .bind(
+          allocatedTid,
+          hw,
+          normalizedSlug,
+          cat,
+          etyStatus,
+          bYear,
+          (opts.baseline_region || '').trim(),
+          (opts.baseline_summary || '').trim(),
+          (opts.open_question || '').trim(),
+          consonantSkeleton(hw),
+          compileDirtyOcrRegexPattern(hw),
+          JSON.stringify(generateOcrVariants(hw, 40)),
+          ts
+        )
+        .run();
+
+      const resolvedOffboard = await env.DB.prepare(
+        'SELECT target_id, headword, status FROM targets WHERE slug = ? LIMIT 1'
+      )
+        .bind(normalizedSlug)
+        .first<{ target_id: string; headword: string; status: string }>();
+      if (!resolvedOffboard) {
+        throw new Error(`Failed to register off-board target for slug '${normalizedSlug}'.`);
+      }
+      if (resolvedOffboard.status !== 'QUEUED') {
+        throw new Error(
+          `Target ${resolvedOffboard.target_id} (${resolvedOffboard.headword}) has status '${resolvedOffboard.status}' and is not QUEUED.`
+        );
+      }
+      targetId = String(resolvedOffboard.target_id);
+    }
+  } else if (targetId) {
     const requestedTarget = await env.DB.prepare('SELECT target_id, headword, status FROM targets WHERE target_id = ? LIMIT 1')
       .bind(targetId)
       .first<{ target_id: string; headword: string; status: string }>();
@@ -920,7 +1050,7 @@ async function opClaimNextTarget(
     }
   } else {
     const queuedTarget = await env.DB.prepare(
-      "SELECT target_id FROM targets WHERE status = 'QUEUED' ORDER BY queue_rank ASC LIMIT 1"
+      "SELECT target_id FROM targets WHERE status = 'QUEUED' AND priority_band != 'OFF_BOARD' ORDER BY queue_rank ASC LIMIT 1"
     ).first<{ target_id: string }>();
     if (!queuedTarget) throw new Error('No eligible QUEUED target found.');
   }
@@ -941,7 +1071,7 @@ async function opClaimNextTarget(
 
   const targetPredicate = targetId
     ? 'target_id = ? AND status = \'QUEUED\''
-    : `target_id = (SELECT target_id FROM targets WHERE status = 'QUEUED' ORDER BY queue_rank ASC LIMIT 1)
+    : `target_id = (SELECT target_id FROM targets WHERE status = 'QUEUED' AND priority_band != 'OFF_BOARD' ORDER BY queue_rank ASC LIMIT 1)
        AND status = 'QUEUED'`;
   const targetBindings = targetId ? [blockNumber, ts, targetId] : [blockNumber, ts];
 
@@ -1698,27 +1828,19 @@ async function opOpenCasePullRequest(
   if (!Array.isArray(openQuestions?.targets) || !openQuestions.targets.length) {
     throw new Error('Invalid open-questions registry in base commit.');
   }
-  openQuestions.updated_at = nowIso().slice(0, 10);
-  let matchedTarget = false;
-  for (const t of openQuestions.targets) {
-    if (t.target_id === run.target_id) {
-      t.status = 'published_case';
-      t.case_slug = slug;
-      matchedTarget = true;
+  const isOffBoard = String(target.priority_band || '') === 'OFF_BOARD';
+  let matchedBoardTarget = false;
+  if (!isOffBoard) {
+    for (const t of openQuestions.targets) {
+      if (t.target_id === run.target_id && (!t.case_slug || t.case_slug === slug)) {
+        t.status = 'published_case';
+        t.case_slug = slug;
+        matchedBoardTarget = true;
+      }
     }
-  }
-  if (!matchedTarget) {
-    openQuestions.targets.push({
-      target_id: String(target.target_id),
-      headword: String(target.headword || run.headword),
-      category: String(target.category || 'general'),
-      baseline_year: Number(target.baseline_year || 0),
-      baseline_summary: String(target.baseline_summary || `Calibrated baseline (${target.baseline_year || ''})`),
-      open_question: String(target.open_question || `Origin and documentary history of ${target.headword || run.headword}`),
-      status: 'published_case',
-      case_slug: slug,
-    });
-    openQuestions.total_targets = openQuestions.targets.length;
+    if (matchedBoardTarget) {
+      openQuestions.updated_at = nowIso().slice(0, 10);
+    }
   }
 
   const r2Manifest: Record<string, { bytes: number; sha256: string }> = await readRepoJson(
@@ -1745,7 +1867,9 @@ async function opOpenCasePullRequest(
   const filesToCommit: Array<{ path: string; content: string }> = [
     { path: `public/ledgers/${slug}.json`, content: `${JSON.stringify(ledgerPayload, null, 2)}\n` },
     { path: `src/content/cases/${slug}.md`, content: caseMd.endsWith('\n') ? caseMd : `${caseMd}\n` },
-    { path: 'public/data/open-questions.json', content: `${JSON.stringify(openQuestions, null, 2)}\n` },
+    ...(matchedBoardTarget
+      ? [{ path: 'public/data/open-questions.json', content: `${JSON.stringify(openQuestions, null, 2)}\n` }]
+      : []),
     { path: 'public/data/r2-scan-manifest.json', content: `${JSON.stringify(r2Manifest, null, 2)}\n` },
   ];
 
@@ -1960,7 +2084,15 @@ const MCP_TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        target_id: { type: 'string', description: 'Optional specific target_id to claim instead of queue head.' },
+        target_id: { type: 'string', description: 'Optional specific target_id to claim instead of queue head (or AUTO for off-board words).' },
+        slug: { type: 'string', description: 'Optional case slug (e.g. "spondulicks"); auto-registers an OFF_BOARD target if absent from D1.' },
+        headword: { type: 'string', description: 'Optional display headword when claiming an off-board word.' },
+        category: { type: 'string', description: 'Optional lexical category for off-board words (default "vernacular_slang").' },
+        etymology_status: { type: 'string', description: 'Optional initial status for off-board words (default "origin_unknown").' },
+        baseline_year: { type: 'integer', description: 'Optional prior-art baseline year for off-board words.' },
+        baseline_region: { type: 'string' },
+        baseline_summary: { type: 'string' },
+        open_question: { type: 'string' },
         agent_name: { type: 'string', description: 'Identifier of the calling AI model/agent.' },
         force: { type: 'boolean', description: 'Legacy compatibility flag; concurrent runs need no override, and this flag does not bypass target status.' },
       },
@@ -2722,7 +2854,7 @@ async function handleRestApi(request: Request, url: URL, env: Env): Promise<Resp
       ).first<{ value: string }>();
       const nextOpenBlock = Number(metaRow?.value || 3000);
       const nextTarget = await env.DB.prepare(
-        "SELECT target_id, slug, headword, queue_rank, priority_band, baseline_year FROM targets WHERE status = 'QUEUED' ORDER BY queue_rank ASC LIMIT 1"
+        "SELECT target_id, slug, headword, queue_rank, priority_band, baseline_year FROM targets WHERE status = 'QUEUED' AND priority_band != 'OFF_BOARD' ORDER BY queue_rank ASC LIMIT 1"
       ).first<{ target_id: string; slug: string; headword: string; queue_rank: number; priority_band: string; baseline_year: number }>();
       if (!nextTarget) {
         return jsonResponse({ next_open_block: nextOpenBlock, queued_target: null, brief: null });
