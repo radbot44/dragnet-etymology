@@ -211,6 +211,7 @@ export function validateSite(rootDir = ROOT) {
     }
   }
 
+  const seenCaseTargetIds = new Map();
   for (const cf of caseFiles) {
     const cp = path.join(casesDir, cf);
     const caseSlug = path.basename(cf, '.md');
@@ -233,14 +234,23 @@ export function validateSite(rootDir = ROOT) {
 
     const targetId = extractFrontmatterField(fmText, 'targetId');
     const publicationStatus = extractFrontmatterField(fmText, 'publicationStatus');
-    if (openTargetsById && publicationStatus !== 'under_review') {
-      const tgt = openTargetsById.get(targetId);
-      if (!tgt) {
-        errors.push(`${cf}: Missing open-questions.json target '${targetId || '(no targetId)'}'`);
-      } else if (tgt.status !== 'published_case' || tgt.case_slug !== caseSlug) {
-        errors.push(
-          `${cf}: open-questions.json target '${targetId}' must have status='published_case' and case_slug='${caseSlug}' (got status='${tgt.status}', case_slug='${tgt.case_slug}')`
-        );
+    if (!targetId) {
+      errors.push(`${cf}: Missing YAML frontmatter field 'targetId'`);
+    } else {
+      const prevCase = seenCaseTargetIds.get(targetId);
+      if (prevCase && prevCase !== caseSlug) {
+        errors.push(`${cf}: Duplicate targetId '${targetId}' already claimed by ${prevCase}.md`);
+      } else {
+        seenCaseTargetIds.set(targetId, caseSlug);
+      }
+      if (openTargetsById && publicationStatus !== 'under_review') {
+        const tgt = openTargetsById.get(targetId);
+        // Off-board cases do not need an entry in open-questions.json; only verify board entries when present.
+        if (tgt && (tgt.status !== 'published_case' || tgt.case_slug !== caseSlug)) {
+          errors.push(
+            `${cf}: open-questions.json target '${targetId}' must have status='published_case' and case_slug='${caseSlug}' (got status='${tgt.status}', case_slug='${tgt.case_slug}')`
+          );
+        }
       }
     }
 

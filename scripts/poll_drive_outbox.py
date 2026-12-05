@@ -33,7 +33,8 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple, TypeVar
 
 
-DEFAULT_MCP_URL = "https://dragnet.tch.one/mcp"
+DEFAULT_MCP_HOST = "dragnet.tch.one"
+DEFAULT_MCP_URL = f"https://{DEFAULT_MCP_HOST}/mcp"
 DRIVE_SCOPES = ["https://www.googleapis.com/auth/drive"]
 TERMINAL_TARGET_STATUSES = {
     "STAGE_B_PACK_READY",
@@ -135,6 +136,91 @@ def remap_block_prefix(
 
     remapped_texts = {k: (_sub(v) if isinstance(v, str) else v) for k, v in texts.items()}
     return remapped_cits, remapped_scans, remapped_texts
+
+
+def remap_target_id(
+    old_tid: Optional[str],
+    new_tid: str,
+    citations: List[Dict[str, Any]],
+    texts: Dict[str, Optional[str]],
+) -> Tuple[List[Dict[str, Any]], Dict[str, Optional[str]]]:
+    old_clean = (old_tid or "").strip()
+    new_clean = new_tid.strip().upper()
+    if not new_clean or old_clean.upper() == new_clean:
+        return citations, texts
+
+    remapped_cits: List[Dict[str, Any]] = []
+    for c in citations:
+        c_copy = dict(c)
+        if "target_id" in c_copy:
+            c_copy["target_id"] = new_clean
+        remapped_cits.append(c_copy)
+
+    tok_re = re.compile(rf"\b{re.escape(old_clean)}\b", re.IGNORECASE) if old_clean else None
+    remapped_texts: Dict[str, Optional[str]] = {}
+    for k, v in texts.items():
+        if not isinstance(v, str):
+            remapped_texts[k] = v
+            continue
+        updated = v
+        if k == "case.md":
+            updated = re.sub(r"^targetId:\s*.*$", f"targetId: '{new_clean}'", updated, count=1, flags=re.MULTILINE)
+            if tok_re:
+                updated = tok_re.sub(new_clean, updated)
+        elif k == "claims.json":
+            try:
+                cdata = json.loads(updated)
+                if isinstance(cdata, dict):
+                    cdata["target_id"] = new_clean
+                    updated = json.dumps(cdata, indent=2, ensure_ascii=False) + "\n"
+            except Exception:
+                if tok_re:
+                    updated = tok_re.sub(new_clean, updated)
+        elif tok_re:
+            updated = tok_re.sub(new_clean, updated)
+        remapped_texts[k] = updated
+    return remapped_cits, remapped_texts
+
+
+def _extract_case_metadata(
+    job: Dict[str, Any],
+    citations: List[Dict[str, Any]],
+    case_md: Optional[str],
+) -> Tuple[str, int, str]:
+    case_slug = str(job.get("case_slug") or "").strip()
+    headword = str(job.get("headword") or "").strip()
+    if not headword and case_md:
+        m_hw = re.search(r"^headword:\s*['\"]?([^'\"\n]+)['\"]?$", case_md, re.MULTILINE)
+        if m_hw:
+            headword = m_hw.group(1).strip()
+    if not headword and citations:
+        headword = str(citations[0].get("headword") or "").strip()
+    if not headword:
+        headword = case_slug.replace("-", " ")
+
+    b_year: Optional[int] = None
+    if job.get("baseline_year") is not None:
+        try:
+            b_year = int(job["baseline_year"])
+        except Exception:
+            b_year = None
+    if b_year is None and case_md:
+        m_yr = re.search(r"earliestKnownAttestation:[\s\S]*?\n\s+year:\s*(\d{4})\b", case_md)
+        if m_yr:
+            b_year = int(m_yr.group(1))
+    if b_year is None and citations:
+        yrs = [
+            int(c["publication_year"])
+            for c in citations
+            if isinstance(c.get("publication_year"), int) and 1000 <= int(c["publication_year"]) <= 2100
+        ]
+        if yrs:
+            b_year = min(yrs)
+    if b_year is None or b_year <= 0:
+        b_year = 1900
+
+    category = str(job.get("category") or "").strip() or "vernacular_slang"
+    return headword, b_year, category
 
 
 def _infer_source_archive(url: str) -> str:
@@ -390,6 +476,8 @@ def reconcile_and_validate_claims(
     )
     if block_number is not None:
         claims_data["case_number"] = f"Case {block_number}"
+    if target_id:
+        claims_data["target_id"] = target_id
 
     (data_dir / "open-questions.json").write_text(
         json.dumps(
@@ -694,6 +782,28 @@ def _extract_existing_scan_paths(brief: Dict[str, Any]) -> Dict[str, str]:
     return out
 
 
+def _try_get_brief_for_slug_or_id(
+    mcp: McpBatchClient,
+    case_slug: Optional[str],
+    target_id: Optional[str],
+    req_id: str = "brief",
+) -> Optional[Dict[str, Any]]:
+    lookup_key = (case_slug or "").strip().lower() or (target_id or "").strip().upper()
+    if not lookup_key or lookup_key == "AUTO":
+        return None
+    try:
+        brief = mcp.call_tool("get_target_brief", {"slug_or_id": lookup_key}, req_id)
+    except Exception as exc:
+        if "not found" in str(exc).lower():
+            return None
+        raise
+    t_obj = brief.get("target")
+    if case_slug and isinstance(t_obj, dict) and t_obj.get("slug"):
+        if str(t_obj["slug"]).strip().lower() != case_slug.strip().lower():
+            return None
+    return brief
+
+
 def process_local_bundle(
     local_file: Path,
     mcp: McpBatchClient,
@@ -704,20 +814,36 @@ def process_local_bundle(
         job = json.loads(local_file.read_text(encoding="utf-8"))
         jtype = job.get("job_type")
         if jtype == "claim_pass1":
-            tid = str(job["target_id"]).upper()
+            tid_raw = str(job.get("target_id") or "").strip().upper()
+            tid = tid_raw if tid_raw and tid_raw != "AUTO" else None
+            cslug = str(job.get("case_slug") or job.get("slug") or "").strip().lower() or None
+            hw = str(job.get("headword") or "").strip() or None
             agent = str(job.get("agent_name") or "gemini-scheduled-proposer")
-            brief = mcp.call_tool("get_target_brief", {"slug_or_id": tid}, "chk")
-            if str((brief.get("target") or {}).get("status")) == "CLAIMING_DISCOVERY":
-                return {"ok": True, "status": "already_claimed", "target_id": tid}
-            res = mcp.call_tool("claim_next_target", {"target_id": tid, "agent_name": agent}, "clm")
+            brief = _try_get_brief_for_slug_or_id(mcp, cslug, tid, "chk")
+            if brief and str((brief.get("target") or {}).get("status")) == "CLAIMING_DISCOVERY":
+                resolved_tid = str((brief.get("target") or {}).get("target_id") or tid or cslug)
+                return {"ok": True, "status": "already_claimed", "target_id": resolved_tid}
+            claim_args: Dict[str, Any] = {"agent_name": agent}
+            if tid:
+                claim_args["target_id"] = tid
+            if cslug:
+                claim_args["slug"] = cslug
+            if hw:
+                claim_args["headword"] = hw
+            if job.get("baseline_year") is not None:
+                claim_args["baseline_year"] = int(job["baseline_year"])
+            if job.get("category"):
+                claim_args["category"] = str(job["category"])
+            res = mcp.call_tool("claim_next_target", claim_args, "clm")
             return {"ok": True, "claimed": res.get("claimed_run")}
         if jtype == "lock_pass2":
             rid = str(job["run_id"])
             agent = str(job.get("agent_name") or "gemini-scheduled-redteam")
-            tid_opt = job.get("target_id")
-            if tid_opt:
-                brief_chk = mcp.call_tool("get_target_brief", {"slug_or_id": str(tid_opt).upper()}, "lck_chk")
-                cur_run = brief_chk.get("latest_run") or {}
+            cslug = str(job.get("case_slug") or "").strip().lower() or None
+            tid_opt = str(job.get("target_id") or "").strip().upper() or None
+            if cslug or tid_opt:
+                brief_chk = _try_get_brief_for_slug_or_id(mcp, cslug, tid_opt, "lck_chk")
+                cur_run = (brief_chk or {}).get("latest_run") or {}
                 if str(cur_run.get("run_id") or "") == rid and str(cur_run.get("status") or "") == "AUDITING_REDTEAM":
                     return {"ok": True, "locked": cur_run, "already_locked": True}
             res = mcp.call_tool(
@@ -726,6 +852,15 @@ def process_local_bundle(
                 "lck",
             )
             return {"ok": True, "locked": res}
+        if jtype == "open_pr":
+            rid = str(job["run_id"])
+            pr_args: Dict[str, Any] = {"run_id": rid, "draft": bool(job.get("draft", True))}
+            if job.get("agent_name"):
+                pr_args["agent_name"] = str(job["agent_name"])
+            if job.get("pr_title"):
+                pr_args["pr_title"] = str(job["pr_title"])
+            pr_res = mcp.call_tool("open_case_pull_request", pr_args, "pr_ticket")
+            return {"ok": True, "run_id": rid, "next_status": "PR_OPENED", "pull_request": pr_res}
         raise ValueError(f"Unsupported JSON ticket job_type: {jtype}")
 
     with zipfile.ZipFile(local_file, "r") as zf:
@@ -733,8 +868,8 @@ def process_local_bundle(
 
     job = json.loads((work_dir / "outbox_job.json").read_text(encoding="utf-8"))
     stage = str(job["job_type"])
-    target_id = str(job["target_id"]).upper()
-    case_slug = str(job["case_slug"])
+    target_id = str(job.get("target_id") or "AUTO").strip().upper()
+    case_slug = str(job["case_slug"]).strip().lower()
     agent_name = str(job["agent_name"])
     role = str(job.get("role") or ("proposer" if stage == "pass1" else "redteam"))
     raw_citations_in = json.loads((work_dir / "citations.json").read_text(encoding="utf-8"))
@@ -761,6 +896,10 @@ def process_local_bundle(
 
     prov_block_raw = job.get("provisional_block")
     prov_block: Optional[int] = int(prov_block_raw) if prov_block_raw is not None else None
+    if prov_block is None and citations:
+        m_cblk = re.match(r"^CERT-(\d{3,5})-", str(citations[0].get("id") or ""))
+        if m_cblk:
+            prov_block = int(m_cblk.group(1))
 
     # Pre-flight structural & schema check BEFORE mutating R2 / D1
     if repo_dir and texts["claims.json"]:
@@ -771,14 +910,17 @@ def process_local_bundle(
             }
             for cid, wp in scans_map.items()
         }
+        pf_tid = target_id if re.match(r"^TGT-\d{3,4}$", target_id) else "TGT-999"
+        pf_cits, pf_texts = remap_target_id(target_id, pf_tid, citations, texts)
+        pf_raw_cits, _ = remap_target_id(target_id, pf_tid, raw_citations_in, {})
         reconcile_and_validate_claims(
-            claims_raw=texts["claims.json"],
-            case_md_raw=texts["case.md"],
-            raw_citations_before_norm=raw_citations_in,
-            citations=citations,
+            claims_raw=pf_texts["claims.json"] or texts["claims.json"],
+            case_md_raw=pf_texts["case.md"],
+            raw_citations_before_norm=pf_raw_cits,
+            citations=pf_cits,
             role=role,
             case_slug=case_slug,
-            target_id=target_id,
+            target_id=pf_tid,
             block_number=None,
             provisional_block=prov_block,
             r2_entries=local_r2_preview,
@@ -786,61 +928,131 @@ def process_local_bundle(
             stage_root=work_dir / "preflight_val",
         )
 
-    brief = mcp.call_tool("get_target_brief", {"slug_or_id": target_id}, "brief")
-    existing_scan_paths = _extract_existing_scan_paths(brief)
-    t_status = str((brief.get("target") or {}).get("status") or "")
-    latest_run = brief.get("latest_run") or {}
-    run_id = str(job.get("run_id") or latest_run.get("run_id") or "")
+    brief = _try_get_brief_for_slug_or_id(mcp, case_slug, target_id, "brief")
+    existing_scan_paths = _extract_existing_scan_paths(brief) if brief else {}
+    t_obj = (brief or {}).get("target") or {}
+    auth_target_id = str(t_obj.get("target_id") or (target_id if re.match(r"^TGT-\d{3,4}$", target_id) else ""))
+    t_status = str(t_obj.get("status") or "")
+    latest_run = (brief or {}).get("latest_run") or {}
+    run_id = str(latest_run.get("run_id") or job.get("run_id") or "")
     auth_block: Optional[int] = int(latest_run["block_number"]) if latest_run.get("block_number") else None
 
+    def _claim_offboard_or_queued(claim_agent: str, req_label: str) -> Tuple[str, str, int]:
+        hw, b_yr, cat = _extract_case_metadata(job, citations, texts["case.md"])
+        claim_payload: Dict[str, Any] = {
+            "slug": case_slug,
+            "headword": hw,
+            "baseline_year": b_yr,
+            "category": cat,
+            "agent_name": claim_agent,
+        }
+        if re.match(r"^TGT-\d{3,4}$", target_id):
+            claim_payload["target_id"] = target_id
+        claimed = mcp.call_tool("claim_next_target", claim_payload, req_label)
+        c_run = claimed["claimed_run"]
+        return str(c_run["target_id"]), str(c_run["run_id"]), int(c_run["block_number"])
+
     if stage == "pass1":
-        if t_status == "QUEUED":
-            claimed = mcp.call_tool("claim_next_target", {"target_id": target_id, "agent_name": agent_name}, "claim")
+        if brief is None:
+            auth_target_id, run_id, auth_block = _claim_offboard_or_queued(agent_name, "claim_offboard")
+        elif t_status == "QUEUED":
+            claimed = mcp.call_tool(
+                "claim_next_target",
+                {"target_id": auth_target_id, "slug": case_slug, "agent_name": agent_name},
+                "claim",
+            )
             c_run = claimed["claimed_run"]
+            auth_target_id = str(c_run.get("target_id") or auth_target_id)
             run_id = str(c_run["run_id"])
             auth_block = int(c_run["block_number"])
         elif t_status == "NEEDS_PHASE_2" and job.get("resume_phase2"):
             resumed = mcp.call_tool(
                 "resume_phase2_run",
-                {"run_id_or_slug": run_id or target_id, "agent_name": agent_name},
+                {"run_id_or_slug": run_id or auth_target_id or case_slug, "agent_name": agent_name},
                 "resume",
             )
             r_run = resumed["resumed_run"]
+            auth_target_id = str(r_run.get("target_id") or auth_target_id)
             run_id = str(r_run["run_id"])
             auth_block = int(r_run["block_number"])
         elif t_status == "CLAIMING_DISCOVERY":
             run_id = str(latest_run["run_id"])
             auth_block = int(latest_run["block_number"])
         else:
-            raise RuntimeError(f"Target {target_id} status is '{t_status}', cannot ingest Pass 1.")
-
-        if prov_block is not None and auth_block is not None and prov_block != auth_block:
-            raw_citations_in, _, _ = remap_block_prefix(
-                prov_block, auth_block, raw_citations_in, {}, {}, work_dir / "remapped_raw"
-            )
-            citations, scans_map, texts = remap_block_prefix(
-                prov_block, auth_block, citations, scans_map, texts, work_dir / "remapped"
-            )
+            raise RuntimeError(f"Target {auth_target_id or case_slug} status is '{t_status}', cannot ingest Pass 1.")
     elif stage == "pass2":
-        if not run_id:
-            raise ValueError("Pass 2 bundle missing run_id.")
         r_status = str(latest_run.get("status") or "")
-        if r_status == "AWAITING_AUDIT":
+        if brief is None or t_status == "QUEUED":
+            prop_agent = str(job.get("proposer_agent") or f"{case_slug}-proposer")
+            if prop_agent == agent_name:
+                prop_agent = f"{agent_name}-proposer"
+            auth_target_id, run_id, auth_block = _claim_offboard_or_queued(prop_agent, "claim_offboard_p2")
+            mcp.call_tool(
+                "save_run_artifacts_and_advance",
+                {"run_id": run_id, "next_status": "AWAITING_AUDIT", "agent_name": prop_agent},
+                "adv_p1_offboard",
+            )
+            mcp.call_tool(
+                "save_run_artifacts_and_advance",
+                {"run_id": run_id, "next_status": "AUDITING_REDTEAM", "agent_name": agent_name},
+                "lock_rt_offboard",
+            )
+        elif r_status == "CLAIMING_DISCOVERY":
+            if not run_id:
+                raise ValueError("Pass 2 bundle missing run_id.")
+            prop_owner = str(latest_run.get("proposer_agent") or job.get("proposer_agent") or f"{case_slug}-proposer")
+            if prop_owner == agent_name:
+                raise RuntimeError(
+                    f"Reviewer independence violation on {run_id}: Pass 2 agent '{agent_name}' matches proposer_agent."
+                )
+            mcp.call_tool(
+                "save_run_artifacts_and_advance",
+                {"run_id": run_id, "next_status": "AWAITING_AUDIT", "agent_name": prop_owner},
+                "adv_p1",
+            )
             mcp.call_tool(
                 "save_run_artifacts_and_advance",
                 {"run_id": run_id, "next_status": "AUDITING_REDTEAM", "agent_name": agent_name},
                 "lock_rt",
             )
+        elif r_status == "AWAITING_AUDIT":
+            if not run_id:
+                raise ValueError("Pass 2 bundle missing run_id.")
+            mcp.call_tool(
+                "save_run_artifacts_and_advance",
+                {"run_id": run_id, "next_status": "AUDITING_REDTEAM", "agent_name": agent_name},
+                "lock_rt",
+            )
+        elif r_status in {"STAGE_B_PACK_READY", "PR_OPENED"} and job.get("open_draft_pr"):
+            pr_res = mcp.call_tool(
+                "open_case_pull_request",
+                {"run_id": run_id, "agent_name": agent_name, "draft": bool(job.get("draft", True))},
+                "pr_existing",
+            )
+            return {
+                "ok": True,
+                "stage": stage,
+                "run_id": run_id,
+                "next_status": "PR_OPENED",
+                "uploaded_scans": 0,
+                "citation_count": len(citations),
+                "pull_request": pr_res,
+            }
         elif r_status != "AUDITING_REDTEAM":
             raise RuntimeError(f"Run {run_id} status is '{r_status}', expected AWAITING_AUDIT or AUDITING_REDTEAM.")
 
-        if prov_block is not None and auth_block is not None and prov_block != auth_block:
-            raw_citations_in, _, _ = remap_block_prefix(
-                prov_block, auth_block, raw_citations_in, {}, {}, work_dir / "remapped_raw"
-            )
-            citations, scans_map, texts = remap_block_prefix(
-                prov_block, auth_block, citations, scans_map, texts, work_dir / "remapped"
-            )
+    if auth_target_id and auth_target_id != target_id:
+        raw_citations_in, _ = remap_target_id(target_id, auth_target_id, raw_citations_in, {})
+        citations, texts = remap_target_id(target_id, auth_target_id, citations, texts)
+        target_id = auth_target_id
+
+    if prov_block is not None and auth_block is not None and prov_block != auth_block:
+        raw_citations_in, _, _ = remap_block_prefix(
+            prov_block, auth_block, raw_citations_in, {}, {}, work_dir / "remapped_raw"
+        )
+        citations, scans_map, texts = remap_block_prefix(
+            prov_block, auth_block, citations, scans_map, texts, work_dir / "remapped"
+        )
 
     by_id = {str(c["id"]): c for c in citations}
     uploaded_count, r2_manifest_entries = mcp.upload_scans_chunked(case_slug, by_id, scans_map, chunk_size=6)
@@ -943,7 +1155,7 @@ def process_local_bundle(
     adv_res = mcp.call_tool("save_run_artifacts_and_advance", adv_args, "advance")
     pr_res = None
     if job.get("open_draft_pr") and next_status == "STAGE_B_PACK_READY":
-        pr_res = mcp.call_tool("open_case_pull_request", {"run_id": run_id, "agent_name": agent_name, "draft": True}, "pr")
+        pr_res = mcp.call_tool("open_case_pull_request", {"run_id": run_id, "agent_name": agent_name, "draft": bool(job.get("draft", True))}, "pr")
 
     return {
         "ok": True,
@@ -960,29 +1172,43 @@ def process_local_bundle(
 def parse_outbox_filename_meta(name: str) -> Tuple[Optional[str], int, int]:
     """Extract `(entity_key, stage_rank, volume_rank)` from outbox filenames so:
     1) Recoverable `failed/` items can be matched to their target/slug and ordered
-       causally (`claim_pass1` -> `pass1 part1..final` -> `lock_pass2` -> `pass2 part1..final`).
+       causally (`claim_pass1` -> `pass1 part1..final` -> `lock_pass2` -> `pass2 part1..final` -> `open_pr`).
     2) If any volume fails for an `entity_key` (`slug` or `target_id`), downstream
        items for that same case stay in `dragnet_outbox/` instead of cascading into `failed/`.
     """
-    m_claim = re.search(r"claim__(TGT-\d+)\.outbox\.json$", name, re.IGNORECASE)
+    m_claim = re.search(r"claim__([A-Za-z0-9-]+)\.outbox\.json$", name, re.IGNORECASE)
     if m_claim:
-        return m_claim.group(1).upper(), 0, 0
+        raw_k = m_claim.group(1)
+        key = raw_k.upper() if raw_k.upper().startswith("TGT-") else raw_k.lower()
+        return key, 0, 0
 
-    m_p1 = re.search(r"pass1__(TGT-\d+)__([a-z0-9-]+?)(?:__(part(\d+)|final(?:_v\d+)?))?\.dragnet\.zip$", name, re.IGNORECASE)
+    m_p1 = re.search(
+        r"pass1__(?:[A-Za-z0-9-]+__)?([a-z0-9-]+?)(?:__(part(\d+)|final(?:_v\d+)?))?\.dragnet\.zip$",
+        name,
+        re.IGNORECASE,
+    )
     if m_p1:
-        slug = m_p1.group(2).lower()
-        vol = int(m_p1.group(4)) if m_p1.group(4) else 999
+        slug = m_p1.group(1).lower()
+        vol = int(m_p1.group(3)) if m_p1.group(3) else 999
         return slug, 1, vol
 
-    m_lock = re.search(r"lock(?:_pass2)?__RUN-(\d+)-([a-z0-9-]+)\.outbox\.json$", name, re.IGNORECASE)
+    m_lock = re.search(r"lock(?:_pass2)?__(?:RUN-\d+-)?([a-z0-9-]+)\.outbox\.json$", name, re.IGNORECASE)
     if m_lock:
-        return m_lock.group(2).lower(), 2, 0
+        return m_lock.group(1).lower(), 2, 0
 
-    m_p2 = re.search(r"pass2__RUN-(\d+)-([a-z0-9-]+?)(?:__(part(\d+)|final(?:_v\d+)?))?\.dragnet\.zip$", name, re.IGNORECASE)
+    m_p2 = re.search(
+        r"pass2__(?:RUN-\d+-)?([a-z0-9-]+?)(?:__(part(\d+)|final(?:_v\d+)?))?\.dragnet\.zip$",
+        name,
+        re.IGNORECASE,
+    )
     if m_p2:
-        slug = m_p2.group(2).lower()
-        vol = int(m_p2.group(4)) if m_p2.group(4) else 999
+        slug = m_p2.group(1).lower()
+        vol = int(m_p2.group(3)) if m_p2.group(3) else 999
         return slug, 3, vol
+
+    m_pr = re.search(r"(?:open_)?pr__RUN-(\d+)-([a-z0-9-]+)\.outbox\.json$", name, re.IGNORECASE)
+    if m_pr:
+        return m_pr.group(2).lower(), 4, 0
 
     return None, 9, 999
 
@@ -1000,7 +1226,7 @@ def list_drive_folder_items(drive, folder_id: str) -> List[Dict[str, Any]]:
             orderBy="createdTime asc",
             pageSize=100,
             pageToken=page_token,
-            fields="nextPageToken,files(id, name, createdTime, size)",
+            fields="nextPageToken,files(id, name, createdTime, size, description)",
         ).execute()
         for f in resp.get("files", []):
             if str(f.get("name", "")).endswith((".dragnet.zip", ".outbox.json")):
@@ -1079,11 +1305,19 @@ def download_drive_file(drive, file_id: str, dest: Path) -> None:
             _, done = downloader.next_chunk()
 
 
+AUTO_RECOVERABLE_MARKERS = (
+    "not found in d1 targets table",
+    "unknown target_id",
+    "target '",
+) + TRANSIENT_ERROR_MARKERS
+
+
 def requeue_recoverable_failed_items(
     drive,
     mcp: McpBatchClient,
     failed_id: str,
     outbox_id: str,
+    auto_only: bool = False,
 ) -> int:
     failed_items = list_drive_folder_items(drive, failed_id)
     if not failed_items:
@@ -1093,6 +1327,9 @@ def requeue_recoverable_failed_items(
     for f in failed_items:
         fname = str(f["name"])
         fid = str(f["id"])
+        desc_lower = str(f.get("description") or "").lower()
+        if auto_only and not any(m in desc_lower for m in AUTO_RECOVERABLE_MARKERS):
+            continue
         entity_key, _, _ = parse_outbox_filename_meta(fname)
         if entity_key:
             if entity_key not in status_cache:
@@ -1181,8 +1418,7 @@ def main() -> int:
     mcp = McpBatchClient(mcp_url, mcp_key)
 
     append_step_summary("### DRAgNEt Google Drive Outbox Ingest Summary\n")
-    if args.requeue_failed:
-        requeue_recoverable_failed_items(drive, mcp, failed_id, outbox_id)
+    requeue_recoverable_failed_items(drive, mcp, failed_id, outbox_id, auto_only=not args.requeue_failed)
 
     candidates = list_drive_folder_items(drive, outbox_id)
     if not candidates:

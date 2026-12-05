@@ -194,11 +194,12 @@ def validate_case_file(
         return errors
 
     target_id = str(fm.get("targetId") or "")
-    if open_targets_by_id is not None and fm.get("publicationStatus") != "under_review":
+    if not target_id:
+        errors.append(f"{md_path.name}: Missing YAML frontmatter field 'targetId'")
+    elif open_targets_by_id is not None and fm.get("publicationStatus") != "under_review":
         tgt = open_targets_by_id.get(target_id)
-        if tgt is None:
-            errors.append(f"{md_path.name}: Missing open-questions.json target '{target_id or '(no targetId)'}'")
-        elif tgt.get("status") != "published_case" or tgt.get("case_slug") != md_path.stem:
+        # Off-board cases do not need an entry in open-questions.json; only verify board entries when present.
+        if tgt is not None and (tgt.get("status") != "published_case" or tgt.get("case_slug") != md_path.stem):
             errors.append(
                 f"{md_path.name}: open-questions.json target '{target_id}' must have status='published_case' and case_slug={md_path.stem!r} "
                 f"(got status={tgt.get('status')!r}, case_slug={tgt.get('case_slug')!r})"
@@ -253,8 +254,21 @@ def main() -> int:
     case_files = sorted(CASES_DIR.glob("*.md"))
     if not case_files:
         all_errors.append("No Case File Markdown files found in src/content/cases/")
+    seen_target_ids: dict[str, str] = {}
     for cf in case_files:
         all_errors.extend(validate_case_file(cf, ledger_map, open_targets_by_id))
+        raw_cf = cf.read_text(encoding="utf-8")
+        if raw_cf.startswith("---"):
+            pts = raw_cf.split("---", 2)
+            if len(pts) >= 3:
+                fm_cf = (yaml.safe_load(pts[1]) or {}) if yaml is not None else extract_frontmatter_fallback(pts[1])
+                tid_cf = str(fm_cf.get("targetId") or "")
+                if tid_cf:
+                    prev_cf = seen_target_ids.get(tid_cf)
+                    if prev_cf and prev_cf != cf.stem:
+                        all_errors.append(f"{cf.name}: Duplicate targetId '{tid_cf}' already claimed by {prev_cf}.md")
+                    else:
+                        seen_target_ids[tid_cf] = cf.stem
 
     claim_files = sorted(CLAIMS_DIR.glob("*.json")) if CLAIMS_DIR.exists() else []
     allow_empty_claims = len(case_files) < 18 and len(claim_files) == 0

@@ -194,5 +194,117 @@ class PublicationTests(unittest.TestCase):
         self.assertIn(final_r2, advanced_dossier[0])
 
 
+
+    def test_offboard_direct_pass2_auto_claims_and_remaps_colliding_target_and_block(self):
+        cid_in = "CERT-8300-101"
+        cid_out = "CERT-8900-101"
+        plate = b"RIFF0000WEBPoffboard"
+        digest = hashlib.sha256(plate).hexdigest()
+        published = f"/scans/canoodle/{cid_out}.{digest}.webp"
+
+        client = McpBatchClient.__new__(McpBatchClient)
+        client.mcp_url = "https://example.test/mcp"
+        client.public_origin = "https://example.test"
+        client.session = Mock()
+        reply = {"hosted_path": published, "bytes": len(plate), "sha256": digest}
+        client.session.post.return_value.json.return_value = [
+            {"id": f"up_1_{cid_out}", "result": {"content": [{"text": json.dumps(reply)}]}}
+        ]
+
+        calls = []
+        def call(name, args, request_id):
+            calls.append((name, args))
+            if name == "get_target_brief":
+                raise RuntimeError("MCP tool error: ERROR: Target 'canoodle' not found in D1 targets table.")
+            if name == "claim_next_target":
+                return {
+                    "claimed_run": {
+                        "run_id": "RUN-8900-canoodle",
+                        "block_number": 8900,
+                        "target_id": "TGT-168",
+                        "headword": "canoodle",
+                        "slug": "canoodle",
+                        "status": "CLAIMING_DISCOVERY",
+                    }
+                }
+            if name == "open_case_pull_request":
+                return {"pr_number": 58}
+            return {"ok": True}
+        client.call_tool = call
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            bundle = root / "01_pass2__canoodle__final.dragnet.zip"
+            with ZipFile(bundle, "w") as zf:
+                zf.writestr("outbox_job.json", json.dumps({
+                    "job_type": "pass2",
+                    "target_id": "TGT-165",
+                    "provisional_block": 8300,
+                    "case_slug": "canoodle",
+                    "headword": "canoodle",
+                    "baseline_year": 1864,
+                    "proposer_agent": "gemini-proposer-canoodle",
+                    "agent_name": "gemini-redteam-canoodle",
+                    "open_draft_pr": True,
+                }))
+                zf.writestr("citations.json", json.dumps([{
+                    "id": cid_in,
+                    "slug": cid_in.lower(),
+                    "case_slug": "canoodle",
+                    "headword": "canoodle",
+                    "attested_form": "canoodle",
+                    "publication_year": 1830,
+                    "sort_date": "1830-01-01",
+                    "record_type": "attestation",
+                    "verification_level": "agent_verified",
+                    "masthead_date_verified": True,
+                    "short_gloss": "Early songster witness.",
+                    "source_publication": "Glasgow Shamrock",
+                    "source_url": "https://example.test/shamrock",
+                    "page_and_column": "p. 12",
+                    "verbatim_quote": "A full diplomatic transcription exceeding forty characters on the scan.",
+                    "scan": {"hosted_path": f"/scans/canoodle/{cid_in}.webp"},
+                }]))
+                zf.writestr(f"scans/{cid_in}.webp", plate)
+                zf.writestr("case.md", f"---\ntargetId: 'TGT-165'\ncaseNumber: 'Case 8300'\nledgerSlug: 'canoodle'\nauthorCitation: 'Callahan, Joshua'\n---\nRef CERT-8300-101 [Scan](/scans/canoodle/{cid_in}.webp).")
+            res = process_local_bundle(bundle, client, None, root / "stage")
+
+        self.assertEqual(res["run_id"], "RUN-8900-canoodle")
+        self.assertEqual(res["pull_request"]["pr_number"], 58)
+        self.assertEqual([name for name, _ in calls], [
+            "get_target_brief",
+            "claim_next_target",
+            "save_run_artifacts_and_advance",
+            "save_run_artifacts_and_advance",
+            "upsert_citations",
+            "save_run_artifacts_and_advance",
+            "open_case_pull_request",
+        ])
+        self.assertEqual(calls[1][1]["slug"], "canoodle")
+        self.assertEqual(calls[4][1]["target_id"], "TGT-168")
+        self.assertEqual(calls[4][1]["citations"][0]["id"], cid_out)
+        self.assertIn("targetId: 'TGT-168'", calls[5][1]["case_markdown"])
+        self.assertIn("Case 8900", calls[5][1]["case_markdown"])
+        self.assertIn(published, calls[5][1]["case_markdown"])
+
+    def test_open_pr_outbox_ticket(self):
+        client = McpBatchClient.__new__(McpBatchClient)
+        calls = []
+        def call(name, args, request_id):
+            calls.append((name, args))
+            return {"pr_number": 56}
+        client.call_tool = call
+        with TemporaryDirectory() as directory:
+            ticket = Path(directory) / "00_open_pr__RUN-5200-cahoots.outbox.json"
+            ticket.write_text(json.dumps({
+                "job_type": "open_pr",
+                "run_id": "RUN-5200-cahoots",
+                "draft": False,
+            }), encoding="utf-8")
+            res = process_local_bundle(ticket, client, None, Path(directory) / "stage")
+        self.assertEqual(res["pull_request"]["pr_number"], 56)
+        self.assertEqual(calls, [("open_case_pull_request", {"run_id": "RUN-5200-cahoots", "draft": False})])
+
+
 if __name__ == "__main__":
     unittest.main()

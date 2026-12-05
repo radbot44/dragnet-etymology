@@ -144,3 +144,54 @@ test('publish resumes the pinned branch after a temporary PR creation failure', 
   assert.equal(branch, 'commit1');
   assert.equal(fixture.recorded(), 1);
 });
+
+test('off-board publish leaves open-questions.json untouched', async t => {
+  let pinnedCommit;
+  let treeBody;
+  const run = {
+    run_id: 'RUN-8500-sleazy', slug: 'sleazy', target_id: 'TGT-167', block_number: 8500, headword: 'sleazy',
+    status: 'STAGE_B_PACK_READY', case_markdown: '---\nledgerSlug: sleazy\nauthorCitation: Last, First\n---\n',
+  };
+  const DB = {
+    prepare(sql) {
+      return {
+        bind(...args) {
+          if (sql.includes('ON CONFLICT(key) DO NOTHING')) pinnedCommit ??= args[1];
+          return this;
+        },
+        first() {
+          if (sql.includes('FROM runs')) return run;
+          if (sql.includes('FROM pipeline_meta')) return { value: pinnedCommit };
+          return { target_id: 'TGT-167', priority_band: 'OFF_BOARD', status: 'STAGE_B_PACK_READY' };
+        },
+        all: () => ({ results: [{ id: 'CERT-8500-101', record_json: '{}' }] }),
+        run: () => ({ meta: { changes: 1 } }),
+      };
+    },
+    batch() { run.status = 'PR_OPENED'; },
+  };
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    const path = new URL(url).pathname;
+    const method = init?.method ?? 'GET';
+    if (path.endsWith('/pulls') && method === 'GET') return Response.json([]);
+    if (path.endsWith('/git/ref/heads/main')) return Response.json({ object: { sha: 'base' } });
+    if (path.endsWith('/git/commits/base')) return Response.json({ tree: { sha: 'baseTree' } });
+    if (path.includes('/contents/')) {
+      const data = path.endsWith('open-questions.json') ? { targets: [{ target_id: 'TGT-001' }] } : {};
+      return Response.json({ content: Buffer.from(JSON.stringify(data)).toString('base64') });
+    }
+    if (path.endsWith('/git/blobs')) return Response.json({ sha: 'blobsha' });
+    if (path.endsWith('/git/trees')) {
+      treeBody = JSON.parse(init.body);
+      return Response.json({ sha: 'treesha' });
+    }
+    if (path.endsWith('/git/commits')) return Response.json({ sha: 'commit1' });
+    if (path.endsWith('/git/refs')) return Response.json({ object: { sha: 'commit1' } });
+    if (path.endsWith('/pulls') && method === 'POST') return Response.json({ html_url: 'https://example.test/59', number: 59, draft: true });
+    assert.fail('Unexpected request ' + method + ' ' + path);
+  });
+  const res = await call('open_case_pull_request', { run_id: 'RUN-8500-sleazy' }, { DB, GITHUB_PAT: 'fixture' });
+  assert.equal(res.pr_number, 59);
+  assert.ok(!res.committed_files.includes('public/data/open-questions.json'));
+  assert.ok(!treeBody.tree.some(entry => entry.path === 'public/data/open-questions.json'));
+});
