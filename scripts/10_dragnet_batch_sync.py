@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""DRAgNEt v2.0 Offline Phonetics, Archive Packager, Read-Only Queue Client & Batch Sync CLI.
+"""DRAgNEt v2.6 Offline Phonetics, Archive Packager, Read-Only Queue Client & Batch Sync CLI.
 
-Workspace: etymology Google Drive folder
-Outbox: dragnet_outbox (processed and failed subfolders)
+Supports both seeded Open Questions board targets and unseeded off-board headwords
+end-to-end through Google Drive dragnet_outbox without requiring open-questions.json seeding.
 
 Subcommands:
   - phonetics: Local phonetic, OCR-variant, and consonant-skeleton scorer.
@@ -39,9 +39,10 @@ GOOGLE_AGENT_UA = (
     "Mozilla/5.0 (compatible; Google-Agent; "
     "+https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
 )
-DEFAULT_API_BASE = "https://dragnet.tch.one/api/v1"
-DEFAULT_MCP_URL = "https://dragnet.tch.one/mcp"
-OUTBOX_FOLDER_ID = "1jjJ8jqxP1F6wseJEugu1d0Zzd1ncEark"
+DEFAULT_HOST = "dragnet.tch.one"
+DEFAULT_API_BASE = f"https://{DEFAULT_HOST}/api/v1"
+DEFAULT_MCP_URL = f"https://{DEFAULT_HOST}/mcp"
+OUTBOX_FOLDER_ID = os.environ.get("DRAGNET_OUTBOX_FOLDER_ID", "dragnet_outbox")
 MAX_WEBP_BYTES = 5 * 1024 * 1024
 
 OCR_SUBS: Tuple[Tuple[str, str], ...] = (
@@ -281,7 +282,12 @@ def http_get_json(url: str, timeout: int = 30) -> Dict[str, Any]:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def fetch_next_target_readonly(api_base: str, target_override: Optional[str] = None) -> Dict[str, Any]:
+def fetch_next_target_readonly(
+    api_base: str,
+    target_override: Optional[str] = None,
+    baseline_year: Optional[int] = None,
+    category: Optional[str] = None,
+) -> Dict[str, Any]:
     base = api_base.rstrip("/")
     if target_override:
         enc = urllib.parse.quote(target_override.strip(), safe="")
@@ -300,7 +306,7 @@ def fetch_next_target_readonly(api_base: str, target_override: Optional[str] = N
                 "brief": brief,
             }
         except urllib.error.HTTPError as e:
-            if e.code not in (401, 404):
+            if e.code not in (400, 401, 404):
                 raise
 
     if not target_override:
@@ -309,7 +315,7 @@ def fetch_next_target_readonly(api_base: str, target_override: Optional[str] = N
             res["source"] = "public_queue_next"
             return res
         except urllib.error.HTTPError as e:
-            if e.code not in (401, 404):
+            if e.code not in (400, 401, 404):
                 raise
 
     status = http_get_json(f"{base}/status?limit=50")
@@ -322,6 +328,19 @@ def fetch_next_target_readonly(api_base: str, target_override: Optional[str] = N
             if str(item.get("target_id", "")).lower() == key or str(item.get("slug", "")).lower() == key:
                 chosen = item
                 break
+        if not chosen:
+            raw_hw = target_override.strip()
+            norm_slug = re.sub(r"[^a-z0-9]+", "-", raw_hw.lower()).strip("-")
+            chosen = {
+                "target_id": "AUTO",
+                "headword": raw_hw,
+                "slug": norm_slug,
+                "category": category or "vernacular_slang",
+                "etymology_status": "origin_unknown",
+                "baseline_year": int(baseline_year) if baseline_year else 1900,
+                "priority_band": "OFF_BOARD",
+                "off_board": True,
+            }
     elif queue:
         chosen = queue[0]
 
@@ -410,6 +429,118 @@ def extract_citations_list(raw: Any) -> List[Dict[str, Any]]:
     raise ValueError("Citations JSON must be a list or an object containing a 'citations' list.")
 
 
+
+ALIAS_DROP_KEYS = {
+    "publication_date", "display_date", "date", "page_or_column", "page_column",
+    "pagination", "sense_gloss", "year", "proposer_agent", "author", "title",
+    "publication", "publisher", "archive",
+}
+
+
+def _infer_source_archive(url: str) -> str:
+    u = url.lower()
+    if "archive.org" in u:
+        return "Internet Archive"
+    if "loc.gov" in u:
+        return "Library of Congress, Chronicling America"
+    if "hathitrust.org" in u:
+        return "HathiTrust Digital Library"
+    if "cdnc.ucr.edu" in u:
+        return "California Digital Newspaper Collection"
+    if "greensdictofslang.com" in u:
+        return "Green's Dictionary of Slang"
+    if "oed.com" in u:
+        return "Oxford English Dictionary"
+    if "merriam-webster.com" in u:
+        return "Merriam-Webster"
+    if "worldwidewords.org" in u:
+        return "World Wide Words"
+    if "books.google." in u or "google.com/books" in u:
+        return "Google Books"
+    host = urllib.parse.urlsplit(url).netloc
+    return host or "External Archive"
+
+
+def _paren_to_bracket(text: str) -> str:
+    cleaned = re.sub(r"\s*\(eds?\.\)", lambda m: ", " + m.group(0).strip("() "), text)
+    return cleaned.replace("(", "[").replace(")", "]")
+
+
+def _synthesize_source_publication(raw: Dict[str, Any]) -> str:
+    existing = raw.get("source_publication")
+    if isinstance(existing, str) and existing.strip():
+        return existing.strip()
+    author = str(raw.get("author") or "").strip()
+    title = str(raw.get("title") or "").strip()
+    pub = str(raw.get("publication") or raw.get("publisher") or "").strip()
+    is_periodical = bool(re.search(r"\b(?:Vol\.|Whole No\.|Issue|No\.\s*\d)", pub))
+    if is_periodical and pub:
+        details = " — ".join(
+            [x for x in [author, f'"{title}"' if title and not title.startswith('"') else title] if x]
+        )
+        return f"{pub} — {details}" if details else pub
+    lead_parts = [_paren_to_bracket(pt) for pt in (author, title) if pt]
+    lead = ", ".join(lead_parts)
+    if lead and pub:
+        return f"{lead} ({pub.strip('[]')})"
+    return lead or pub or ""
+
+
+def normalize_citation_for_astro(raw: Dict[str, Any], role: str) -> Dict[str, Any]:
+    c = {k: v for k, v in raw.items() if k not in ALIAS_DROP_KEYS}
+    cid = str(raw.get("id") or "")
+    c["id"] = cid
+    c["slug"] = str(raw.get("slug") or cid.lower())
+    c["case_slug"] = str(raw.get("case_slug") or "")
+    c["headword"] = str(raw.get("headword") or c["case_slug"])
+    c["attested_form"] = str(raw.get("attested_form") or c["headword"])
+    c["record_type"] = raw.get("record_type")
+    c["record_subtype"] = raw.get("record_subtype", None)
+    c["verification_level"] = "discovered" if role == "proposer" else raw.get("verification_level", "discovered")
+    c["verified_by_agent"] = raw.get("verified_by_agent", None)
+    c["human_verified_by"] = raw.get("human_verified_by", None)
+    c["human_verified_date"] = raw.get("human_verified_date", None)
+    c["external_recognition"] = raw.get("external_recognition", None)
+    pub_yr = raw.get("publication_year", raw.get("year"))
+    c["publication_year"] = int(pub_yr) if isinstance(pub_yr, int) else pub_yr
+    c["sort_date"] = str(raw.get("sort_date") or "")
+    date_disp = raw.get("date_display") or raw.get("publication_date") or raw.get("display_date") or raw.get("date")
+    c["date_display"] = str(date_disp if date_disp is not None else (pub_yr or c["sort_date"])).strip()
+    c["short_gloss"] = str(raw.get("short_gloss") or raw.get("sense_gloss") or "").strip()
+    c["source_publication"] = _synthesize_source_publication(raw)
+    src_url = str(raw.get("source_url") or "").strip()
+    c["source_url"] = src_url
+    src_arch = raw.get("source_archive") or raw.get("archive")
+    c["source_archive"] = str(src_arch).strip() if isinstance(src_arch, str) and src_arch.strip() else _infer_source_archive(src_url)
+    pg = raw.get("page_and_column")
+    if not isinstance(pg, str) or not pg.strip():
+        pg = raw.get("page_or_column") or raw.get("page_column") or raw.get("pagination") or ""
+    c["page_and_column"] = str(pg).strip()
+    c["verbatim_quote"] = str(raw.get("verbatim_quote") or "")
+    c["masthead_date_verified"] = bool(raw.get("masthead_date_verified"))
+    c["catalog_year"] = raw.get("catalog_year", None)
+    c["masthead_year"] = raw.get("masthead_year", None)
+    c["linguistic_note"] = str(raw.get("linguistic_note") or "")
+    c["analysis_notes"] = str(raw.get("analysis_notes") or "")
+    if isinstance(raw.get("scan"), dict):
+        sc_in = raw["scan"]
+        scan_out: Dict[str, Any] = {
+            "hosted_path": sc_in.get("hosted_path"),
+            "rights_status": str(sc_in.get("rights_status") or (
+                "us_public_domain_pre_1931" if isinstance(c["publication_year"], int) and c["publication_year"] <= 1930 else "post_1930_external_link_only"
+            )),
+            "rights_note": str(sc_in.get("rights_note") or (
+                f"Published {c['publication_year']}; US public domain."
+                if isinstance(c["publication_year"], int) and c["publication_year"] <= 1930
+                else "Post-1930 external reference; linked externally only."
+            )),
+        }
+        if "rights_cleared" in sc_in:
+            scan_out["rights_cleared"] = sc_in["rights_cleared"]
+        c["scan"] = scan_out
+    return c
+
+
 def validate_v3_citations_and_scans(
     citations: List[Dict[str, Any]],
     scans_by_cert_id: Dict[str, Path],
@@ -437,6 +568,12 @@ def validate_v3_citations_and_scans(
             errors.append(f"{cid}: missing attested_form")
         if not str(c.get("sort_date") or "").strip():
             errors.append(f"{cid}: missing sort_date (YYYY-MM-DD)")
+        for req_f in ("date_display", "short_gloss", "source_publication", "source_archive"):
+            if not isinstance(c.get(req_f), str) or not c[req_f].strip():
+                errors.append(f"{cid}: missing Astro CitationRecord string '{req_f}'")
+        for str_f in ("page_and_column", "linguistic_note", "analysis_notes"):
+            if not isinstance(c.get(str_f), str):
+                errors.append(f"{cid}: '{str_f}' must be a string")
 
         rtype = str(c.get("record_type") or "")
         if rtype not in VALID_RECORD_TYPES:
@@ -534,7 +671,8 @@ def pack_shard_zip(
     allow_missing_pre1931_scans: bool = False,
 ) -> Dict[str, Any]:
     raw = json.loads(citations_json_path.read_text(encoding="utf-8"))
-    citations = extract_citations_list(raw)
+    role_in = "redteam" if allow_missing_pre1931_scans else "proposer"
+    citations = [normalize_citation_for_astro(c, role_in) for c in extract_citations_list(raw)]
     scans_map: Dict[str, Path] = {}
     if scans_dir and scans_dir.exists():
         for p in sorted(scans_dir.glob("*.webp")):
@@ -596,14 +734,20 @@ def load_shards_from_zips(zip_paths: Sequence[Path], work_dir: Path) -> Tuple[Li
 # ============================================================================
 
 def pack_outbox_claim(args: argparse.Namespace) -> Dict[str, Any]:
-    payload = {
+    payload: Dict[str, Any] = {
         "schema_version": "dragnet_outbox_v1",
         "job_type": args.action,
         "created_at": _now_iso(),
-        "target_id": args.target_id.upper() if args.target_id else None,
+        "target_id": args.target_id.upper() if args.target_id else "AUTO",
+        "case_slug": getattr(args, "case_slug", None),
+        "headword": getattr(args, "headword", None),
+        "baseline_year": getattr(args, "baseline_year", None),
+        "category": getattr(args, "category", None),
         "run_id": args.run_id,
         "agent_name": args.agent_name,
     }
+    if args.action == "open_pr":
+        payload["draft"] = not bool(getattr(args, "ready_for_review", False))
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
@@ -621,6 +765,7 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
         citations.sort(key=lambda c: str(c.get("id", "")))
 
         role = "proposer" if stage == "pass1" else "redteam"
+        citations = [normalize_citation_for_astro(c, role) for c in citations]
         errs = validate_v3_citations_and_scans(
             citations,
             scans_map,
@@ -657,7 +802,7 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
             val_script = repo_dir / "scripts" / "validate_claims.py"
             if val_script.exists():
                 proc = subprocess.run(
-                    [sys.executable, str(val_script), str(Path(args.claims_json_file).resolve())],
+                    [sys.executable, str(val_script), "--root", str(repo_dir.resolve()), "--file", str(Path(args.claims_json_file).resolve())],
                     cwd=str(repo_dir),
                     capture_output=True,
                     text=True,
@@ -668,57 +813,122 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
         out_zip = Path(args.out)
         out_zip.parent.mkdir(parents=True, exist_ok=True)
         scan_manifest: Dict[str, Dict[str, Any]] = {}
-
-        job_meta: Dict[str, Any] = {
-            "schema_version": "dragnet_outbox_v1",
-            "job_type": stage,
-            "created_at": _now_iso(),
-            "target_id": args.target_id.upper(),
-            "run_id": args.run_id,
-            "provisional_block": provisional_block,
-            "case_slug": args.case_slug,
-            "agent_name": args.agent_name,
-            "role": role,
-            "next_status": next_status,
-            "best_verified_year": getattr(args, "best_verified_year", None),
-            "open_draft_pr": bool(getattr(args, "open_draft_pr", False)),
-            "resume_phase2": bool(getattr(args, "resume_phase2", False)),
-            "notes": getattr(args, "notes", None),
-        }
-
-        with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-            zf.writestr("citations.json", json.dumps(citations, indent=2, ensure_ascii=False))
-            for cid, wp in sorted(scans_map.items()):
-                b = wp.read_bytes()
-                sha = hashlib.sha256(b).hexdigest()
-                zf.writestr(f"scans/{cid}.webp", b)
-                scan_manifest[f"/scans/{args.case_slug}/{cid}.webp"] = {
-                    "cert_id": cid,
-                    "bytes": len(b),
-                    "sha256": sha,
-                }
-            zf.writestr("local_scan_manifest.json", json.dumps(scan_manifest, indent=2))
-
-            optional_files = {
-                "dossier.md": getattr(args, "dossier_md_file", None),
-                "case.md": getattr(args, "case_md_file", None),
-                "monograph.md": getattr(args, "monograph_md_file", None),
-                "audit_report.md": getattr(args, "audit_md_file", None),
-                "oed_slips.md": getattr(args, "oed_md_file", None),
-                "claims.json": getattr(args, "claims_json_file", None),
-                "prior_art_baselines.json": getattr(args, "prior_art_json_file", None),
-                "corpus_search_summary.json": getattr(args, "corpus_summary_json_file", None),
+        for cid, wp in sorted(scans_map.items()):
+            b = wp.read_bytes()
+            scan_manifest[f"/scans/{args.case_slug}/{cid}.webp"] = {
+                "cert_id": cid,
+                "bytes": len(b),
+                "sha256": hashlib.sha256(b).hexdigest(),
             }
-            included_artifacts: List[str] = []
-            for arc_name, src_path in optional_files.items():
-                if src_path and Path(src_path).exists():
-                    zf.writestr(arc_name, Path(src_path).read_text(encoding="utf-8"))
-                    included_artifacts.append(arc_name)
 
-            job_meta["included_artifacts"] = included_artifacts
-            job_meta["citation_count"] = len(citations)
-            job_meta["webp_count"] = len(scans_map)
-            zf.writestr("outbox_job.json", json.dumps(job_meta, indent=2, ensure_ascii=False))
+        optional_files = {
+            "dossier.md": getattr(args, "dossier_md_file", None),
+            "case.md": getattr(args, "case_md_file", None),
+            "monograph.md": getattr(args, "monograph_md_file", None),
+            "audit_report.md": getattr(args, "audit_md_file", None),
+            "oed_slips.md": getattr(args, "oed_md_file", None),
+            "claims.json": getattr(args, "claims_json_file", None),
+            "prior_art_baselines.json": getattr(args, "prior_art_json_file", None),
+            "corpus_search_summary.json": getattr(args, "corpus_summary_json_file", None),
+        }
+        opt_payloads: Dict[str, str] = {}
+        for arc_name, src_path in optional_files.items():
+            if src_path and Path(src_path).exists():
+                opt_payloads[arc_name] = Path(src_path).read_text(encoding="utf-8")
+
+        # Google Drive MCP create_file enforces a 10,000,000-byte Base64 request limit (~7.2 MB binary).
+        # Auto-split > 6.2 MB bundles into ordered <= 6.2 MB .dragnet.zip volumes (upload sequentially with waitForPreviousTools=true):
+        # volumes 01..N-1 keep run in CLAIMING_DISCOVERY / AUDITING_REDTEAM while uploading scan chunks;
+        # final volume 0N carries the last scan chunk + full citations.json + Markdown/claims deliverables and advances status.
+        max_vol_bytes = int(getattr(args, "max_volume_bytes", 6_200_000) or 6_200_000)
+        cit_by_id = {str(c["id"]): c for c in citations}
+        ordered_cids = [str(c["id"]) for c in citations]
+
+        chunks: List[List[str]] = []
+        cur_chunk: List[str] = []
+        cur_bytes = 180_000  # JSON overhead reserve
+        for cid in ordered_cids:
+            w_bytes = scans_map[cid].stat().st_size if cid in scans_map else 0
+            if cur_chunk and (cur_bytes + w_bytes > max_vol_bytes):
+                chunks.append(cur_chunk)
+                cur_chunk = []
+                cur_bytes = 180_000
+            cur_chunk.append(cid)
+            cur_bytes += w_bytes + 1_500
+        if cur_chunk or not chunks:
+            chunks.append(cur_chunk)
+
+        # Ensure final chunk also has room for optional text artifacts + full citations.json
+        opt_bytes = sum(len(v.encode("utf-8")) for v in opt_payloads.values()) + len(json.dumps(citations).encode("utf-8"))
+        if len(chunks[-1]) > 1:
+            last_scan_bytes = sum(scans_map[cid].stat().st_size for cid in chunks[-1] if cid in scans_map)
+            if last_scan_bytes + opt_bytes + 150_000 > max_vol_bytes:
+                # Split last chunk in half so final volume stays safely under max_vol_bytes
+                mid = max(1, len(chunks[-1]) // 2)
+                tail_a, tail_b = chunks[-1][:mid], chunks[-1][mid:]
+                chunks[-1] = tail_a
+                chunks.append(tail_b)
+
+        hold_status = "CLAIMING_DISCOVERY" if stage == "pass1" else "AUDITING_REDTEAM"
+        base_name = out_zip.name[:-len(".dragnet.zip")] if out_zip.name.endswith(".dragnet.zip") else out_zip.stem
+        volume_paths: List[str] = []
+        volume_sizes: List[int] = []
+
+        for idx, cid_group in enumerate(chunks, start=1):
+            is_final = idx == len(chunks)
+            if len(chunks) == 1:
+                vpath = out_zip
+            else:
+                tag = "final" if is_final else f"part{idx}"
+                vpath = out_zip.parent / f"{idx:02d}_{base_name}__{tag}.dragnet.zip"
+
+            v_cits = citations if is_final else [cit_by_id[c] for c in cid_group]
+            v_scans = {c: scans_map[c] for c in cid_group if c in scans_map}
+            v_manifest = {
+                f"/scans/{args.case_slug}/{c}.webp": scan_manifest[f"/scans/{args.case_slug}/{c}.webp"]
+                for c in sorted(v_scans)
+            }
+            v_meta: Dict[str, Any] = {
+                "schema_version": "dragnet_outbox_v1",
+                "job_type": stage,
+                "created_at": _now_iso(),
+                "volume_index": idx,
+                "volume_count": len(chunks),
+                "target_id": (args.target_id or "AUTO").upper(),
+                "run_id": args.run_id,
+                "provisional_block": provisional_block,
+                "case_slug": args.case_slug,
+                "headword": getattr(args, "headword", None),
+                "baseline_year": getattr(args, "baseline_year", None),
+                "category": getattr(args, "category", None),
+                "proposer_agent": getattr(args, "proposer_agent", None),
+                "agent_name": args.agent_name,
+                "role": role,
+                "next_status": next_status if is_final else hold_status,
+                "best_verified_year": getattr(args, "best_verified_year", None) if is_final else None,
+                "open_draft_pr": bool(getattr(args, "open_draft_pr", False)) if is_final else False,
+                "resume_phase2": bool(getattr(args, "resume_phase2", False)) if idx == 1 else False,
+                "notes": getattr(args, "notes", None) if is_final else f"Outbox scan volume {idx}/{len(chunks)} for {args.case_slug}",
+            }
+
+            with zipfile.ZipFile(vpath, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+                zf.writestr("citations.json", json.dumps(v_cits, indent=2, ensure_ascii=False))
+                for c, wp in sorted(v_scans.items()):
+                    zf.writestr(f"scans/{c}.webp", wp.read_bytes())
+                zf.writestr("local_scan_manifest.json", json.dumps(v_manifest, indent=2))
+                included_artifacts: List[str] = []
+                if is_final:
+                    for arc_name, txt_val in opt_payloads.items():
+                        zf.writestr(arc_name, txt_val)
+                        included_artifacts.append(arc_name)
+                v_meta["included_artifacts"] = included_artifacts
+                v_meta["citation_count"] = len(v_cits)
+                v_meta["webp_count"] = len(v_scans)
+                zf.writestr("outbox_job.json", json.dumps(v_meta, indent=2, ensure_ascii=False))
+
+            vsize = vpath.stat().st_size
+            volume_paths.append(str(vpath))
+            volume_sizes.append(vsize)
 
         if getattr(args, "manifest_out", None):
             Path(args.manifest_out).write_text(json.dumps(scan_manifest, indent=2), encoding="utf-8")
@@ -726,8 +936,11 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
         return {
             "ok": True,
             "stage": stage,
-            "outbox_zip": str(out_zip),
-            "outbox_zip_bytes": out_zip.stat().st_size,
+            "volume_count": len(volume_paths),
+            "outbox_zip": volume_paths[-1],
+            "outbox_zip_bytes": volume_sizes[-1],
+            "volumes": [{"path": vp, "bytes": vs} for vp, vs in zip(volume_paths, volume_sizes)],
+            "upload_note": "Upload volumes sequentially (waitForPreviousTools=true) to preserve createdTime order in dragnet_outbox.",
             "outbox_drive_folder_id": OUTBOX_FOLDER_ID,
             "citation_count": len(citations),
             "webp_count": len(scans_map),
@@ -797,6 +1010,12 @@ def _self_test() -> int:
                 "headword": "testword",
                 "attested_form": "testword",
                 "sort_date": "1888-05-01",
+                "publication_date": "May 1, 1888",
+                "author": "Jane Doe",
+                "title": "Test Gazette",
+                "publication": "New York: Test Press",
+                "page_or_column": "p. 2, col. 1",
+                "short_gloss": "Early 1888 testword witness.",
                 "record_type": "attestation",
                 "verification_level": "agent_verified",
                 "publication_year": 1888,
@@ -816,6 +1035,11 @@ def _self_test() -> int:
                 "headword": "testword",
                 "attested_form": "testword",
                 "sort_date": "2010-01-01",
+                "date_display": "2010",
+                "source_publication": "Oxford English Dictionary Online (Oxford University Press)",
+                "source_archive": "Oxford English Dictionary",
+                "page_and_column": "s.v. testword, n.",
+                "short_gloss": "Modern OED3 baseline.",
                 "record_type": "contextual_evidence",
                 "verification_level": "externally_recognized",
                 "external_recognition": "OED3 baseline",
@@ -898,12 +1122,12 @@ def _self_test() -> int:
     finally:
         shutil.rmtree(test_dir, ignore_errors=True)
 
-    print("ALL_SELF_TESTS_PASSED (v2.0 phonetics, ./scratch shard+outbox packagers, Case Markdown lint, block remapper)")
+    print("ALL_SELF_TESTS_PASSED (v2.4 phonetics + Astro CitationRecord normalizer, ./scratch shard+outbox packagers, Case Markdown lint, block remapper)")
     return 0
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    ap = argparse.ArgumentParser(description="DRAgNEt v2.0 Zero-Network Outbox Packager & Read-Only Queue Tool")
+    ap = argparse.ArgumentParser(description="DRAgNEt v2.4 Zero-Network Outbox Packager & Read-Only Queue Tool")
     sub = ap.add_subparsers(dest="cmd")
     ap.add_argument("--self-test", action="store_true", help="Run offline unit tests inside ./scratch")
 
@@ -913,9 +1137,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_phon.add_argument("--donor-year", type=int, default=None)
     p_phon.add_argument("--baseline-year", type=int, default=None)
 
-    p_fnext = sub.add_parser("fetch-next-target", help="Read-only GET next QUEUED target brief")
+    p_fnext = sub.add_parser("fetch-next-target", help="Read-only GET next QUEUED or off-board target brief")
     p_fnext.add_argument("--api-base", default=DEFAULT_API_BASE)
-    p_fnext.add_argument("--target", default=None, help="Optional target_id or slug override")
+    p_fnext.add_argument("--target", default=None, help="Optional target_id, slug, or off-board headword")
+    p_fnext.add_argument("--baseline-year", type=int, default=None, help="Optional baseline year for off-board headwords")
+    p_fnext.add_argument("--category", default=None, help="Optional category for off-board headwords")
     p_fnext.add_argument("--out", default="scratch/target_brief.json")
 
     p_faud = sub.add_parser("fetch-audit-brief", help="Read-only GET AWAITING_AUDIT run brief (defaults to blind=true)")
@@ -930,16 +1156,25 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_pack.add_argument("--out", required=True, help="Output .zip path")
     p_pack.add_argument("--allow-missing-scans", action="store_true", help="For Red-Team shards that only rebuild changed plates")
 
-    p_claim = sub.add_parser("pack-outbox-claim", help="Write a compact lock ticket for dragnet_outbox")
-    p_claim.add_argument("--action", required=True, choices=["claim_pass1", "lock_pass2"])
-    p_claim.add_argument("--target-id", default=None)
+    p_claim = sub.add_parser("pack-outbox-claim", help="Write a compact claim/lock/PR ticket for dragnet_outbox")
+    p_claim.add_argument("--action", required=True, choices=["claim_pass1", "lock_pass2", "open_pr"])
+    p_claim.add_argument("--target-id", default="AUTO")
+    p_claim.add_argument("--case-slug", default=None)
+    p_claim.add_argument("--headword", default=None)
+    p_claim.add_argument("--baseline-year", type=int, default=None)
+    p_claim.add_argument("--category", default=None)
     p_claim.add_argument("--run-id", default=None)
     p_claim.add_argument("--agent-name", required=True)
+    p_claim.add_argument("--ready-for-review", action="store_true", help="Open non-draft PR when --action open_pr")
     p_claim.add_argument("--out", required=True)
 
     for p_name, stg in (("pack-outbox-pass1", "pass1"), ("pack-outbox-pass2", "pass2")):
         po = sub.add_parser(p_name, help=f"Offline outbox packager for {stg} (.dragnet.zip)")
-        po.add_argument("--target-id", required=True)
+        po.add_argument("--target-id", default="AUTO", help="Board TGT-NNN or AUTO for unseeded off-board words")
+        po.add_argument("--headword", default=None, help="Optional display headword for off-board words")
+        po.add_argument("--baseline-year", type=int, default=None, help="Optional baseline year for off-board words")
+        po.add_argument("--category", default=None, help="Optional category for off-board words")
+        po.add_argument("--proposer-agent", default=None, help="Optional Pass 1 proposer agent identifier for direct Pass 2 off-board bundles")
         po.add_argument("--run-id", default=None)
         po.add_argument("--provisional-block", type=int, default=None)
         po.add_argument("--case-slug", required=True)
@@ -962,6 +1197,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         po.add_argument("--resume-phase2", action="store_true")
         po.add_argument("--manifest-out", default=None)
         po.add_argument("--scratch-dir", default="scratch/outbox_pack_work")
+        po.add_argument("--max-volume-bytes", type=int, default=6_200_000, help="Auto-split volumes <= 6.2 MB for Drive MCP 10 MB Base64 limit")
         po.add_argument("--out", required=True, help="Output .dragnet.zip path")
 
     args = ap.parse_args(argv)
@@ -974,7 +1210,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         ))
         return 0
     if args.cmd == "fetch-next-target":
-        res = fetch_next_target_readonly(args.api_base, args.target)
+        res = fetch_next_target_readonly(args.api_base, args.target, args.baseline_year, args.category)
         out_p = Path(args.out)
         out_p.parent.mkdir(parents=True, exist_ok=True)
         out_p.write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
