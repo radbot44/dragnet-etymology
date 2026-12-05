@@ -1,0 +1,1482 @@
+{
+  "schema_version": "1.0",
+  "claim_ledger_id": "honky-tonk",
+  "case_slug": "honky-tonk",
+  "case_number": "Case 9300",
+  "target_id": "TGT-176",
+  "headword": "honky-tonk",
+  "updated_at": "2026-12-05",
+  "summary_note": "Ten two-pass blind-reviewed evidentiary claims (CLM-9300-001..010) covering the January 24, 1889 Dallas Main Street baseline dateline correction, resolution of Green's 1891 Ardmoreite ghost to February 27, 1894, June 3, 1922 honky-tonk piano (-12y vs OED 1934), December 24, 1897 attributive (-26y 10m 13d vs Green 1924), February 8, 1913 honky tonk music (-8y vs Etymonline 1921), March 13, 1910 verbal honk-a-tonking (-38y vs Green 1948) + December 24, 1910 Donaldsonville Chief honky-tonkers, 7-lexicon 0x ceiling + Nov. 1, 1909 Century Supplement, December 19, 1903 Ernest A. Tonk piano falsification, echoic rhyming reduplication, and falsification of the 'June 28, 1874 Peoria Journal' hoax.",
+  "claims": [
+    {
+      "id": "CLM-9300-001",
+      "slug": "clm-9300-001",
+      "case_slug": "honky-tonk",
+      "headword": "honky-tonk",
+      "target_lexeme": "honky-tonk, n.",
+      "case_section": "1. Step 0 Historiographical Baseline and the Dallas Dateline Correction",
+      "short_label": "January 24, 1889 Fort Worth Daily Gazette Baseline Verification and Dallas Main Street Dateline Correction",
+      "statement": "Primary scan inspection of the Fort Worth Daily Gazette (January 24, 1889, Vol. XIII, No. 205, p. 8, col. 3) verifies OED Online's earliest witness ('asking that the Honky Tonk theater on Main street be reopened') and proves that it stands under the standing dateline 'DALLAS. / [Special to the Gazette.] / DALLAS, TEX., Jan. 23. / PERSONAL AND MINOR MATTERS.', relocating the earliest attested Honky Tonk variety theater from Fort Worth to Main Street in Dallas.",
+      "rationale": "Both Pass 1 and Blind Red-Team Batch 1 independently inspected front-page masthead m1/1 and page 8 col. 3 [of 6] on m1/8, confirming that secondary accounts (such as World Wide Words) mistook the publishing newspaper's city (Fort Worth) for the datelined municipal council (Dallas).",
+      "type": "attestation",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 1,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Verifies exact physical typography, page/column locus, and January 23, 1889 Dallas dateline on OED's January 24, 1889 baseline.",
+        "does_not_establish": "Does not establish when the Dallas Main Street 'Honky Tonk theater' first opened or was closed prior to January 23, 1889.",
+        "remaining_uncertainty": "Unindexed 1887–1888 Dallas municipal court dockets or non-extant Dallas Evening Times Herald issues may preserve the theater's opening notice."
+      },
+      "limitations": [
+        "Capitalized 'Honky Tonk theater' functions onomastically as a specific venue title on Main Street in Dallas, preceding unquoted lowercase common-noun print attestations in 1892."
+      ],
+      "resolution_criteria": [
+        "Inspect surviving 1887–1889 Dallas city directories, Sanborn fire insurance maps for Main Street, and Dallas County grand-jury minutes."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-9300-107",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Jan. 24, 1889 Fort Worth Daily Gazette p. 8 col. 3 [of 6] Dallas Jan. 23 dispatch.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-101",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED Online baseline entry for honky-tonk, n. & adj. citing 1889 Fort Worth Daily Gazette.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-106",
+          "relationship": "qualifies",
+          "directness": "direct",
+          "reason": "Michael Quinion's March 20, 2010 World Wide Words article misattributing the Jan. 1889 council petition to Fort Worth.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "2047c5c9ad09390599f16083a30bc9c93861687c77353edfff3cb36bbd2ff1b2",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "Callahan, Joshua",
+          "summary": "Initial two-pass blind-verified claim (CLM-9300-001) for Case 9300 (honky-tonk).",
+          "content_fingerprint": "2047c5c9ad09390599f16083a30bc9c93861687c77353edfff3cb36bbd2ff1b2"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9300-001-01",
+          "claim_id": "CLM-9300-001",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-honky-tonk",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-redteam-blind-v1",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9300-107",
+            "CERT-9300-101",
+            "CERT-9300-106"
+          ],
+          "findings": "Blind Red-Team Batch 1 (9200-RT1) independently fetched Portal to Texas History metapth87145/m1/1 (masthead) and m1/8 (p. 8, col. 3 [of 6]), verified the standing dateline 'DALLAS. / [Special to the Gazette.] / DALLAS, TEX., Jan. 23. / PERSONAL AND MINOR MATTERS.', rebuilt CERT-9300-107.webp (2400x1650 RGB) from scratch with zero Pass 1 SHA-256 overlap, and confirmed OED Online and World Wide Words baselines.",
+          "objections": [],
+          "material_fingerprint_at_review": "2047c5c9ad09390599f16083a30bc9c93861687c77353edfff3cb36bbd2ff1b2",
+          "evidence_fingerprints_at_review": {
+            "CERT-9300-101": "94fc544bde86939d846ed8a0d2b314406614562592f6c491284e01572b2522ec",
+            "CERT-9300-106": "5fa1eb40225ceb69c191e812650be25e9570f1086dddca59b75a56952895cc20",
+            "CERT-9300-107": "687c11fc956edc26555ab05c0bbb8e7505088cdfce60b24c89cbbdb7c95c5241"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9300-002",
+      "slug": "clm-9300-002",
+      "case_slug": "honky-tonk",
+      "headword": "honky-tonk",
+      "target_lexeme": "honky-tonk, n.",
+      "case_section": "2. Texas, Gulf Coast, and Indian Territory Emergence (1889–1896) and Resolution of the 1891 Ardmore Ghost",
+      "short_label": "Resolution of Green's '1891' Daily Ardmoreite Ghost to February 27, 1894 and 1892–1895 Texas/Louisiana Genericization",
+      "statement": "Green's Dictionary of Slang's '1891 Daily Ardmorite (Ardmore, OK) 24 Feb.' quotation is a misdated transcription of The Daily Ardmoreite, Vol. I, No. 109, February 27, 1894 ([p. 1], col. 4), while primary Texas and Gulf Coast newspaper scans trace generic common-noun lexicalization from January 31, 1892 ('Honka Tonk' in Velasco) and July 28, 1892 (lowercase 'Andrews' honkatonk' in Fort Worth/Galveston) through 1893–1894 'honk-a-tonk' to July 4, 1894 lowercase hyphenated 'Coleman's honky-tonk' in Jeanerette, Louisiana.",
+      "rationale": "Volume I numbering on The Daily Ardmoreite (founded October 1893) proves no 1891 volume existed, and word-for-word visual collation confirms the February 27, 1894 Ardmore page is the physical source of Green's quote. Concurrently, ten 1892–1895 Portal to Texas History and Chronicling America scans map the shift from quoted venue name to unquoted lowercase count noun.",
+      "type": "source_relationship",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 2,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Proves Green's 1891 Ardmore witness dates to February 27, 1894 and documents unquoted lowercase 'honkatonk' by July 28, 1892 and lowercase 'honky-tonk' by July 4, 1894.",
+        "does_not_establish": "Does not rule out unindexed 1890–1891 Texas local weeklies (such as non-digitized Marshall or Dallas papers) preserving generic common-noun tokens.",
+        "remaining_uncertainty": "Etymonline's unverified reference to a May 27, 1892 Marshall (Texas) Messenger 'Honk-E-Tonk district' remains to be checked on local microfilm."
+      },
+      "limitations": [
+        "Several 1890–1892 North and East Texas small-town dailies survive only in broken physical runs outside digital portals."
+      ],
+      "resolution_criteria": [
+        "Inspect Harrison County Historical Museum microfilm of the Marshall Messenger for May 27, 1892."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-9300-113",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Feb. 27, 1894 Daily Ardmoreite Vol. I No. 109 [p. 1] col. 4 [of 6] printing the exact 'ball heads, bachelors' passage.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-104",
+          "relationship": "qualifies",
+          "directness": "direct",
+          "reason": "Green's Dictionary of Slang s.v. honkytonk, n. 1 citing '1891 Daily Ardmorite 24 Feb.'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-108",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Jan. 31, 1892 Velasco Daily Times [p. 3] col. 4 [of 5] 'The \"Honka Tonk\" is a thing of the past'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-110",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "July 28, 1892 Galveston Daily News p. 6 col. 2 [of 7] (Fort Worth July 26 dispatch) lowercase 'Andrews' honkatonk'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-111",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Feb. 1, 1893 Brenham Daily Banner [p. 3] col. 2 [of 7] defining '\"honkatonk,\" a negro variety dance hall'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-112",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "April 11, 1893 Brenham Daily Banner [p. 5] col. 1 [of 5] 'Row at the Honk-a-Tonk'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-114",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Sept. 6, 1893 Galveston Daily News p. 3 col. 1 [of 7] (Houston Sept. 5 dispatch) 2x unquoted 'near the honk-a-tonk'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-116",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "April 10, 1894 Wichita Daily Eagle p. 4 col. 4 [of 7] 'The Honkatonk of Perry'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-117",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "July 4, 1894 Galveston Daily News p. 3 col. 3 [of 7] lowercase hyphenated 'Coleman's honky-tonk'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-109",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "April 19, 1895 Honey Grove Signal [p. 2] col. 1 [of 5] 'raid on a \"honkatonk\" at Houston'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-118",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Nov. 14, 1895 San Antonio Daily Light [p. 4] col. 3 [of 5] 'The \"Honky-Tonk,\" is the style of a tough joint'.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "82a3e8ecc68e446773ba0124c9cc9c35bfb9ab71828bb6f4f65a6be95f545262",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "Callahan, Joshua",
+          "summary": "Initial two-pass blind-verified claim (CLM-9300-002) for Case 9300 (honky-tonk).",
+          "content_fingerprint": "82a3e8ecc68e446773ba0124c9cc9c35bfb9ab71828bb6f4f65a6be95f545262"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9300-002-01",
+          "claim_id": "CLM-9300-002",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-honky-tonk",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-redteam-blind-v1",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9300-113",
+            "CERT-9300-104",
+            "CERT-9300-108",
+            "CERT-9300-110",
+            "CERT-9300-111",
+            "CERT-9300-112",
+            "CERT-9300-114",
+            "CERT-9300-116",
+            "CERT-9300-117",
+            "CERT-9300-109",
+            "CERT-9300-118"
+          ],
+          "findings": "Blind Red-Team Batch 1 (9200-RT1) independently inspected Chronicling America sn85042303/1894-02-27/ed-1/?sp=1 (Vol. I, No. 109, [p. 1], col. 4 [of 6]) confirming Green's '1891' Ardmore ghost, corrected Honey Grove Signal 'Sid Freston' to physical ink 'Sid Preston' on CERT-9300-109, recovered Fort Worth July 26 and Houston Sept. 5 dispatches on CERT-9300-110/114, verified 'Jeanerette, Ala.' [sic, La.] on CERT-9300-117, calibrated CERT-9300-118 to contextual_evidence, and rebuilt all 12 pre-1931 WebP plates.",
+          "objections": [],
+          "material_fingerprint_at_review": "82a3e8ecc68e446773ba0124c9cc9c35bfb9ab71828bb6f4f65a6be95f545262",
+          "evidence_fingerprints_at_review": {
+            "CERT-9300-104": "4f0f9b6c3161b210721d2801c76d604e95f543231f5f5eccf1069b047515da25",
+            "CERT-9300-108": "3dfcefd970272d26bb6ad81cb47cc5f749790b7ca7a14c0557c7e78cc41668dc",
+            "CERT-9300-109": "0b3402e17e4c06164ff6570530c05af7f0ccbbcc85b4d8875c4d093631474e36",
+            "CERT-9300-110": "75447bc81da8846eb6551b47fdf3860d7cb7e43ce4656628ff88ddf7e4884714",
+            "CERT-9300-111": "9ebb8b2b1d7245341ff9d187ac2f48aad7bcecbb405306e15a2edea9bf019034",
+            "CERT-9300-112": "1166b852af8bd33d0bbf0070c753cb5d42ebfaf7d6063ef72e67cc8d4517a647",
+            "CERT-9300-113": "92e80fe0ea0fc7e4846d0c3ff63f0226f77c06eabf9f763d2d818415ab4a4cb1",
+            "CERT-9300-114": "ffe58d66196a6a091ce377ed24d8ef0b24d5806727af8649aa55579c379f8a20",
+            "CERT-9300-116": "6d66d822c4666678ebc3380e78e4708a7473d3a756332b7cf40c2fe440b54c23",
+            "CERT-9300-117": "9f68a23ec0d24ec03569ff505f5a91e524ce7c961d7f2a1cae47f953cdaddd22",
+            "CERT-9300-118": "27f3dbd09195218a6986b7de47af17fcb71d60dca61e47e6c5bf6138866f58c5"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9300-003",
+      "slug": "clm-9300-003",
+      "case_slug": "honky-tonk",
+      "headword": "honky-tonk",
+      "target_lexeme": "honky-tonk piano, n.",
+      "case_section": "3. National Diffusion, Ragtime Sheet Music, and the Musical Sense Shift (1897–1928)",
+      "short_label": "June 3, 1922 Saturday Evening Post Antedating of honky-tonk piano, n. (12 Calendar Years Ahead of OED 1934)",
+      "statement": "Primary scan inspection of The Saturday Evening Post (Philadelphia, June 3, 1922, Vol. 194, No. 49, p. 46, col. 4, leaf n47, 'Hard to Pick ''Em') verifies 'an old nickel-in-the-slot honky-tonk piano rattled from noon until late at night,' advancing OED Online's 1934 Corsicana (Texas) Daily Sun baseline for the compound noun honky-tonk piano, n. by 12 calendar years.",
+      "rationale": "Both Pass 1 and Blind Red-Team Batch 2 verified cover masthead leaf n0 (June 3, 1922, Vol. 194, No. 49) and p. 46 col. 4 [of 4] on leaf n47, demonstrating that 'honky-tonk piano' already designated a rattling mechanical/saloon upright piano in mass-circulation national prose twelve years before OED's 1934 entry.",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 3,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Verifies exact compound-noun attestation of 'honky-tonk piano' on June 3, 1922, 12 calendar years prior to OED's 1934 baseline.",
+        "does_not_establish": "Does not prove whether 'honky-tonk piano' first referred to coin-operated nickelo-pianos or human-played upright pianos with tacked hammers.",
+        "remaining_uncertainty": "1914–1921 player-piano and coin-machine trade journals (such as Presto or Billboard) may preserve a slightly earlier token of 'honky-tonk piano'."
+      },
+      "limitations": [
+        "Attests Sense 1 ('a tinny, rattling saloon/nickelodeon upright piano') rather than the later post-1930s country-piano subgenre sense."
+      ],
+      "resolution_criteria": [
+        "Sweep 1913–1921 issues of The Billboard, Variety, and Talking Machine World for earlier 'honky-tonk piano' collocations."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-9300-218",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "June 3, 1922 Saturday Evening Post Vol. 194 No. 49 p. 46 col. 4 'an old nickel-in-the-slot honky-tonk piano'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-201",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED Online baseline entry for honky-tonk piano, n. (earliest evidence 1934 Corsicana Daily Sun).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-217",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "May 23, 1922 Washington Herald [p. 14] col. 2 'to the honky-tonk of a noisy jazz orchestra'.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary (OED Online)",
+        "entry_and_sense": "honky-tonk piano, n. ('an upright piano having a tinny, percussive sound associated with honky-tonks')",
+        "edition_or_revision": "OED3, revised March 2014; Factsheet modified July 2023 (first published OEDS2 1976)",
+        "baseline_date": "1934",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://www.oed.com/dictionary/honky-tonk-piano_n",
+        "checked_date": "2026-12-05",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-9300-218",
+        "attested_date": "1922-06-03",
+        "attested_date_precision": "day",
+        "computed_advance_display": "12 calendar years",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "966a086af28f1e57c6707f37c7dbb21326ffc33e0680add6e1b456c53b98047a",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "Callahan, Joshua",
+          "summary": "Initial two-pass blind-verified claim (CLM-9300-003) for Case 9300 (honky-tonk).",
+          "content_fingerprint": "966a086af28f1e57c6707f37c7dbb21326ffc33e0680add6e1b456c53b98047a"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9300-003-01",
+          "claim_id": "CLM-9300-003",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-honky-tonk",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-redteam-blind-v1",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9300-218",
+            "CERT-9300-201",
+            "CERT-9300-217"
+          ],
+          "findings": "Blind Red-Team Batch 2 (9200-RT2) independently inspected Internet Archive sim_saturday-evening-post_1922-06-03_194_49 cover leaf n0 and p. 46 col. 4 [of 4] on leaf n47, verified '[By] a Village Movie Man' and 'an old nickel-in-the-slot honky-tonk piano rattled from noon until late at night', rebuilt CERT-9300-218.webp from scratch, and confirmed the 12-calendar-year advance ahead of OED Online's 1934 Corsicana Daily Sun baseline.",
+          "objections": [],
+          "material_fingerprint_at_review": "966a086af28f1e57c6707f37c7dbb21326ffc33e0680add6e1b456c53b98047a",
+          "evidence_fingerprints_at_review": {
+            "CERT-9300-201": "157d7daaa935a887283f09522fe33e6302c3fd8873be982942cb3a421498276b",
+            "CERT-9300-217": "295465e3032188463bcbbe09c429d812f6adf5df8d61782c1b9388aff14d4689",
+            "CERT-9300-218": "0f8be3b6f7f68de7c515f8429878e05ff6a898d95e56a772e123e55a029508c9"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9300-004",
+      "slug": "clm-9300-004",
+      "case_slug": "honky-tonk",
+      "headword": "honky-tonk",
+      "target_lexeme": "honky-tonk, adj.",
+      "case_section": "3. National Diffusion, Ragtime Sheet Music, and the Musical Sense Shift (1897–1928)",
+      "short_label": "December 24, 1897 Wichita Daily Eagle and January 27, 1900 Langston City Herald Antedatings of Attributive/Adjectival honky-tonk",
+      "statement": "Primary newspaper scans verify qualitative attributive/adjectival usage in The Wichita Daily Eagle [ex El Reno Star] on December 24, 1897 (p. 4, col. 5: 'an aggregation of honk-a-tonk \"actors\" and chair-warmers of the lowest degree'), The Daily Texarkanian on November 2, 1899 ([p. 3], col. 3: 'on the \"honkatonk\" order'), and The Langston City Herald on January 27, 1900 ([p. 1], col. 2: 'a \"honky-tonk\" manager'), advancing Green's Dictionary of Slang's November 6, 1924 baseline for honkytonk, adj. ('seedy, sordid, run down, mediocre') by 26 years, 10 months, and 13 days.",
+      "rationale": "Whereas April 8, 1894 'honk-a-tonk theaters' (CERT-9300-115) modifies a venue noun directly, December 24, 1897 'honk-a-tonk \"actors\"' and November 2, 1899 'on the \"honkatonk\" order' detach the modifier from literal saloon architecture to grade low-rent touring performers and risqué shows at municipal opera houses.",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 4,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Establishes pejorative attributive/adjectival honk-a-tonk / honkatonk / honky-tonk in 1897–1900, 26 years, 10 months, and 13 days ahead of Green's Nov. 6, 1924 baseline.",
+        "does_not_establish": "Does not establish predicate-adjective syntax ('the show was honky-tonk') or comparative/superlative grading ('more honky-tonk') prior to 1924.",
+        "remaining_uncertainty": "Surviving files of the El Reno (Okla. Terr.) Star from mid-December 1897 would supply the original local printing a few days ahead of Wichita's December 24 exchange reprint."
+      },
+      "limitations": [
+        "English noun-adjunct and adjectival modifiers overlap syntactically before predicate or degree-modified uses emerge."
+      ],
+      "resolution_criteria": [
+        "Check Oklahoma Historical Society microfilm for December 1897 issues of the El Reno Star."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-9300-203",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Dec. 24, 1897 Wichita Daily Eagle p. 4 col. 5 [of 7] (ex El Reno Star) 'honk-a-tonk \"actors\"'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-205",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Nov. 2, 1899 Daily Texarkanian [p. 3] col. 3 [of 7] 'on the \"honkatonk\" order'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-206",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Jan. 27, 1900 Langston City Herald [p. 1] col. 2 [of 7] 'a \"honky-tonk\" manager'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-115",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "April 8, 1894 Fort Worth Gazette p. 6 col. 5 [of 7] earlier venue-modifying 'honk-a-tonk theaters'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-407",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "June 26, 1905 New-York Tribune p. 14 col. 1 [of 7] 'queen of the \"honkatonk\" circuit'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-202",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Green's Dictionary of Slang s.v. honkytonk, adj. citing Nov. 6, 1924 O. O. McIntyre.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Green's Dictionary of Slang",
+        "entry_and_sense": "honkytonk, adj. ('seedy, sordid, run down, mediocre')",
+        "edition_or_revision": "Digital edition (checked 2026)",
+        "baseline_date": "1924-11-06",
+        "baseline_date_precision": "day",
+        "source_url_or_ref": "https://greensdictofslang.com/entry/celkl6y",
+        "checked_date": "2026-12-05",
+        "comparison_kind": "earlier_spelling",
+        "advancing_citation_ref": "CERT-9300-203",
+        "attested_date": "1897-12-24",
+        "attested_date_precision": "day",
+        "computed_advance_display": "26 years, 10 months, and 13 days",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "da35e89b46d99aa651497da14c7fad58ca1c1ef7e0c0ff630750dd940694736d",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "Callahan, Joshua",
+          "summary": "Initial two-pass blind-verified claim (CLM-9300-004) for Case 9300 (honky-tonk).",
+          "content_fingerprint": "da35e89b46d99aa651497da14c7fad58ca1c1ef7e0c0ff630750dd940694736d"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9300-004-01",
+          "claim_id": "CLM-9300-004",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-honky-tonk",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-redteam-blind-v1",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9300-203",
+            "CERT-9300-205",
+            "CERT-9300-206",
+            "CERT-9300-115",
+            "CERT-9300-407",
+            "CERT-9300-202"
+          ],
+          "findings": "Blind Red-Team Batch 2 (9200-RT2) independently verified Chronicling America scans for Dec. 24, 1897 Wichita Daily Eagle (remediating column count to p. 4, col. 5 [of 7] under 'Outlines of Oklahoma'), Nov. 2, 1899 Daily Texarkanian ([p. 3], col. 3 [of 7]), and Jan. 27, 1900 Langston City Herald ([p. 1], col. 2 [of 7], preserving 'commmitted [sic]'), upholding the 26-year, 10-month, 13-day advance ahead of Green's Nov. 6, 1924 adjectival baseline.",
+          "objections": [],
+          "material_fingerprint_at_review": "da35e89b46d99aa651497da14c7fad58ca1c1ef7e0c0ff630750dd940694736d",
+          "evidence_fingerprints_at_review": {
+            "CERT-9300-115": "fe0d2afe6bfe6b38b997e9c47cb062c846539f9dc510e4e6f6a52afd515de4a2",
+            "CERT-9300-202": "7a25a6328f708239505d264c80bcbc0e1b10b5b1b3b3476e1dcce53306244fd9",
+            "CERT-9300-203": "300facd2cdc217a85af3fbf7fdc450766265c343f4ee6a21b7316518e88463fd",
+            "CERT-9300-205": "b353d6af2c92d807f6e236bb3d62bebe8a4ad9d8165b3f55209227e8d437b57b",
+            "CERT-9300-206": "517c24dce5b651d3d32e0ed6aaf99b538b81d4ffd6ad2e62c2202b5b07eb9751",
+            "CERT-9300-407": "2b788d63e025b09739b9c438886ea2d83cbcda2f27fbc8e6f16e1ff2b42868a4"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9300-005",
+      "slug": "clm-9300-005",
+      "case_slug": "honky-tonk",
+      "headword": "honky-tonk",
+      "target_lexeme": "honky-tonk, n. (musical sense)",
+      "case_section": "3. National Diffusion, Ragtime Sheet Music, and the Musical Sense Shift (1897–1928)",
+      "short_label": "February 8, 1913 New York Clipper 'honky tonk music' Antedating (8 Calendar Years Ahead of Etymonline 1921) and 1910–1922 Ragtime/Jazz Shift",
+      "statement": "Primary theatrical and copyright scans trace the metonymic shift from dive venue to musical style through 'That Honka Tonk Rag' (Nov. 13, 1910) and Chris Smith's 'HONKY TONKY MONKEY RAG' (copyrighted July 5, 1911; GPO TPQ Aug. 3, 1911) into unquoted generic 'Sweet strains of the honky tonk music' in The New York Clipper on February 8, 1913 (p. 6, col. 3), advancing Etymonline's 1921 musical-sense benchmark by 8 calendar years and culminating in May 23, 1922 acoustic 'to the honky-tonk of a noisy jazz orchestra'.",
+      "rationale": "Blind Red-Team Batch 2 verified both the cover/editorial mastheads of The New York Clipper (Vol. LX, No. 52, Feb. 8, 1913) and the GPO Catalogue of Copyright Entries fascicle dates for Smith (1911) and McCarron & Smith (1916), establishing continuous ragtime/midway/jazz musical usage well before 1921.",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 5,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Verifies unquoted 'honky tonk music' on February 8, 1913 (8 calendar years ahead of Etymonline 1921) and standalone acoustic 'the honky-tonk of a noisy jazz orchestra' on May 23, 1922.",
+        "does_not_establish": "Does not attest the later mid-1930s Texas/Oklahoma string-band country subgenre sense (Wiktionary sense 4).",
+        "remaining_uncertainty": "Sheet-music covers or vaudeville trade notices between 1908 and 1912 may contain unquoted 'honky-tonk music' or 'honkatonk rag' in prose reviews."
+      },
+      "limitations": [
+        "In February 1913 New York Clipper, 'honky tonk music' describes raucous midway/sideshow accompaniment rather than solo barrelhouse piano exclusively."
+      ],
+      "resolution_criteria": [
+        "Inspect 1908–1912 runs of The New York Clipper, Variety, and The Freeman for earlier prose 'honky-tonk music' collocations."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-9300-213",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Feb. 8, 1913 New York Clipper Vol. LX No. 52 p. 6 col. 3 [of 5] 'Sweet strains of the honky tonk music'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-103",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Etymonline s.v. honky-tonk (n.) dating musical sense 'by 1921'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-211",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Nov. 13, 1910 Bisbee Daily Review p. 3 col. 2 song title 'That Honka Tonk Rag'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-212",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1911 [© July 5, 1911; TPQ Aug. 3, 1911] GPO copyright entry for Chris Smith's 'HONKY TONKY MONKEY RAG'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-214",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Feb. 23, 1913 New York Times Pt. 3 p. 7 col. 2 'old Forty-niners' honky-tonk Fandango' / 'The honky-tonk starts at 8'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-215",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1916 [© Aug. 12, 1916; TPQ Oct. 21, 1916] GPO copyright entry for McCarron & Smith's 'DOWN IN HONKY TONKY TOWN'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-216",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Sept. 15, 1916 Bridgeport Evening Farmer p. 17 col. 4 Columbia record review of 'Honky Tonky' one-step.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-217",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "May 23, 1922 Washington Herald [p. 14] col. 2 'to the honky-tonk of a noisy jazz orchestra'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-105",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "English Wiktionary s.v. honky-tonk summarizing the later country-music genre.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Online Etymology Dictionary (Douglas Harper)",
+        "entry_and_sense": "honky-tonk (n.), musical sense ('a type of music played in that sort of low saloon')",
+        "edition_or_revision": "Online edition (© 2001–2026)",
+        "baseline_date": "1921",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://www.etymonline.com/word/honky-tonk",
+        "checked_date": "2026-12-05",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-9300-213",
+        "attested_date": "1913-02-08",
+        "attested_date_precision": "day",
+        "computed_advance_display": "8 calendar years",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "7673b3ac594abc1af41d2580dcc1211cebd279a4a71e643ba73f5c353f39b7e4",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "Callahan, Joshua",
+          "summary": "Initial two-pass blind-verified claim (CLM-9300-005) for Case 9300 (honky-tonk).",
+          "content_fingerprint": "7673b3ac594abc1af41d2580dcc1211cebd279a4a71e643ba73f5c353f39b7e4"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9300-005-01",
+          "claim_id": "CLM-9300-005",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-honky-tonk",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-redteam-blind-v1",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9300-213",
+            "CERT-9300-103",
+            "CERT-9300-211",
+            "CERT-9300-212",
+            "CERT-9300-214",
+            "CERT-9300-215",
+            "CERT-9300-216",
+            "CERT-9300-217",
+            "CERT-9300-105"
+          ],
+          "findings": "Blind Red-Team Batch 2 (9200-RT2) independently audited Feb. 8, 1913 New York Clipper p. 6 col. 3 [of 5] ('Sweet strains of the honky tonk music', preserving 'bank role [sic]' and 'is [sic]'), recovered GPO internal fascicle TPQ dates Aug. 3, 1911 (CERT-9300-212) and Oct. 21, 1916 (CERT-9300-215), restored all four tokens on Feb. 23, 1913 NY Times (CERT-9300-214), calibrated pure song/disc title mentions (CERT-9300-211, 216) to contextual_evidence, and recovered Washington Herald No. 5,678 & 'Busy Eyes' on CERT-9300-217.",
+          "objections": [],
+          "material_fingerprint_at_review": "7673b3ac594abc1af41d2580dcc1211cebd279a4a71e643ba73f5c353f39b7e4",
+          "evidence_fingerprints_at_review": {
+            "CERT-9300-103": "d1e238da0fe8001aa8412f9187b1494831d628eaf5e99c866feefa7ffa007468",
+            "CERT-9300-105": "e637c2b8f91e42f20614a6b4239c31efb8ba723353872d6859957c830da635a7",
+            "CERT-9300-211": "d4e18f6823d86b8d37d40248d8f6f03406e50720a0bc3d1a7fa69f7c0c21e629",
+            "CERT-9300-212": "8fbc3e9cc1b3d2c50afe991c5164d448b1e42cb362e59127a82beb6a0e9df73a",
+            "CERT-9300-213": "4ceb320fe680067fa956bb476a755d9a575a80b38763c6bbcabe4bd56af4ec5a",
+            "CERT-9300-214": "ccdeb7deb05ad7bec43217bd38074a40c9872657225495a429e8f46f0de695eb",
+            "CERT-9300-215": "f95ecc35634132d575f908e14a038b781e41c888d09d1886d8f4165662928db9",
+            "CERT-9300-216": "233459bd86265aad48a2921bd83c449d79b1b57f63ded8133a4f46724d39a490",
+            "CERT-9300-217": "295465e3032188463bcbbe09c429d812f6adf5df8d61782c1b9388aff14d4689"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9300-006",
+      "slug": "clm-9300-006",
+      "case_slug": "honky-tonk",
+      "headword": "honky-tonk",
+      "target_lexeme": "honky-tonk, v. / honky-tonker, n. / honky-tonky, adj. & n.",
+      "case_section": "4. Word-Family Derivatives: honky-tonker (1910), honk-a-tonking (1910), and honky-tonky (1911–1928)",
+      "short_label": "March 13, 1910 Verbal honk-a-tonking Antedating (-38y vs. Green 1948), Dec. 24, 1910 OED honky-tonker Locus, and 1917–1928 honky-tonky",
+      "statement": "Primary newspaper scans verify intransitive participial 'And the cowboys honk-a-tonking, out for cheer!' in The Chicago Sunday Tribune on March 13, 1910 (Pt. IX, p. 5, col. 3, advancing Green's 1948 baseline for honky-tonk, v. by 38 calendar years), recover OED Online's exact 1910 baseline for honky-tonker, n. on December 24, 1910 in The Donaldsonville Chief ([p. 4], col. 1: 'the Gretna honky-tonkers'), and document lowercase attributive 'A honky-tonky dance' on December 12, 1917 (25 calendar years ahead of Green 1942) and nominal 'proprietress of a honky tonky' on March 23, 1928.",
+      "rationale": "Blind Red-Team Batch 4 verified column geometry (col. 3 [of 8] on Chicago Sunday Tribune; col. 7 [of 7] on Birmingham Age-Herald) and exact punctuation ('free state of Jefferson?' on Donaldsonville Chief), locking down pre-1930 inflections and suffixal derivatives across the word family.",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 6,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Establishes participial verb honk-a-tonking on March 13, 1910 (38 calendar years ahead of Green 1948), pinpoints OED's 1910 honky-tonker witness to December 24, 1910, and verifies lowercase honky-tonky in 1917 (adj.) and 1928 (n.).",
+        "does_not_establish": "Does not attest finite uninflected verbal forms ('to honky-tonk', 'honky-tonked') or Irish musical-playing verb sense 2 prior to 1948.",
+        "remaining_uncertainty": "Pre-1910 Louisiana parish weeklies (such as Gretna or New Orleans sporting papers) may preserve singular 'honky-tonker' slightly ahead of December 24, 1910."
+      },
+      "limitations": [
+        "The March 13, 1910 Chicago Sunday Tribune token uses trisyllabic stem spelling honk-a-tonking in rhymed stage verse ('honking / bronching / honk-a-tonking')."
+      ],
+      "resolution_criteria": [
+        "Search 1900–1910 New Orleans Item and Daily Picayune files for earlier singular 'honky-tonker' or finite 'honky-tonked'."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-9300-405",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "March 13, 1910 Chicago Sunday Tribune Pt. IX p. 5 col. 3 [of 8] 'And the cowboys honk-a-tonking, out for cheer!'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-401",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Green's Dictionary of Slang s.v. honky-tonk, v. opening at 1948 Hank Williams 'Honky Tonkin''.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-404",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "June 6, 1909 Washington Sunday Star Pt. 2 p. 2 col. 5 excursion-noun 'during their honkatonk through Colorado'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-402",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Dec. 24, 1910 Donaldsonville Chief Vol. XL No. 20 [p. 4] col. 1 [of 6] 'the Gretna honky-tonkers'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-102",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED Online s.v. honky-tonker, n. citing 1910 Donaldsonville Chief.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-403",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "March 15, 1918 Washington Herald p. 6 col. 5 [of 7] O. O. McIntyre 'the honky-tonkers of the Barbary Coast'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-408",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "May 3, 1916 Valdez Daily Prospector p. 3 col. 3 [of 6] '\"honk-a-tonk\" keepers'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-409",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Dec. 12, 1917 Birmingham Age-Herald p. 4 col. 7 [of 7] 'A honky-tonky dance' (-25 calendar years vs. Green 1942).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-410",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "March 23, 1928 New Britain Herald Second Sec. p. 23 col. 3 [of 8] 'proprietress of a honky tonky'.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Green's Dictionary of Slang",
+        "entry_and_sense": "honky-tonk, v., Sense 1 ('to visit a honkytonk, ext. to general going out on the town')",
+        "edition_or_revision": "Digital edition (2026)",
+        "baseline_date": "1948",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://greensdictofslang.com/entry/wj56l4q",
+        "checked_date": "2026-12-05",
+        "comparison_kind": "earlier_derivative_or_inflected",
+        "advancing_citation_ref": "CERT-9300-405",
+        "attested_date": "1910-03-13",
+        "attested_date_precision": "day",
+        "computed_advance_display": "38 calendar years",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "31b449e67f8221573bf7d621958f49f5900768881e30309c115e854470864e1a",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "Callahan, Joshua",
+          "summary": "Initial two-pass blind-verified claim (CLM-9300-006) for Case 9300 (honky-tonk).",
+          "content_fingerprint": "31b449e67f8221573bf7d621958f49f5900768881e30309c115e854470864e1a"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9300-006-01",
+          "claim_id": "CLM-9300-006",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-honky-tonk",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-redteam-blind-v1",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9300-405",
+            "CERT-9300-401",
+            "CERT-9300-404",
+            "CERT-9300-402",
+            "CERT-9300-102",
+            "CERT-9300-403",
+            "CERT-9300-408",
+            "CERT-9300-409",
+            "CERT-9300-410"
+          ],
+          "findings": "Blind Red-Team Batch 4 (9200-RT4) independently inspected March 13, 1910 Chicago Sunday Tribune leaf n72 (remediating column locus to Pt. IX, p. 5, col. 3 [of 8] and restoring the full 6-line rhymed stanza), verified Dec. 24, 1910 Donaldsonville Chief [p. 4] col. 1 [of 6] (fixing closing punctuation to 'Jefferson?'), remediated June 6, 1909 Sunday Star heading to 'Motoring' (CERT-9300-404) and Dec. 12, 1917 Birmingham Age-Herald to col. 7 [of 7] (CERT-9300-409), and rebuilt all 17 pre-1931 WebP plates.",
+          "objections": [],
+          "material_fingerprint_at_review": "31b449e67f8221573bf7d621958f49f5900768881e30309c115e854470864e1a",
+          "evidence_fingerprints_at_review": {
+            "CERT-9300-102": "1df97fce27947d6117432b92383c022087cbcd779e040dda1636009fc97f143d",
+            "CERT-9300-401": "0f57211acc7a1c65ddb13f6dc043af4d1d37854dac13bff7d955d7d1aeae85bd",
+            "CERT-9300-402": "601d37d16194b3e82ab9ab6ac3004463d1039a572d8fe54f0c042293f3f3ca91",
+            "CERT-9300-403": "c699b83e4a72120c9ea4246560562ab8df45e16bcd6861876c123b57dcad49ad",
+            "CERT-9300-404": "b0d854b1cd7d1f96970ed7f429799cd551a55521676499ab13bee161795427d9",
+            "CERT-9300-405": "e0cbbce58ad75bddd9fc5a118bf2b250f3b0afdb04f48e664fbdc0ff387e081a",
+            "CERT-9300-408": "f6c4946d58aeac548736c49a1cffa5d4333882b247e23a6ecb6e856a81155126",
+            "CERT-9300-409": "621107c959978e669c1e8622a577f0920c6fd9c496b276ec204ea07c52a855b0",
+            "CERT-9300-410": "e7a7729f4ea1876bdb7c8e521539478c290b0a1ffdff3907b06023807beb89a7"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9300-007",
+      "slug": "clm-9300-007",
+      "case_slug": "honky-tonk",
+      "headword": "honky-tonk",
+      "target_lexeme": "honky-tonk, n.",
+      "case_section": "5. Lexicographic Silence Ceiling, Donor Falsifications, and Echoic Reduplication",
+      "short_label": "Seven-Lexicon 0x Absence Ceiling (1877–1912) and November 1, 1909 Century Dictionary Supplement First Registration",
+      "statement": "Direct page-level inspection across seven major slang, Americanism, and historical dictionaries published between 1877 and 1912—Bartlett (4th ed., Nov. 1877), Farmer (1889), Whitney's Century Dictionary Part X (1889), Maitland (1891), Farmer & Henley Vol. III (1893), Clapin ([1902]), and Thornton Vol. I (1912)—confirms 0x entries for honky-tonk or any variant, while Benjamin E. Smith's Century Dictionary Supplement Vol. XI (Prefatory Note Nov. 1, 1909; p. 597, col. 2) supplies the earliest general-dictionary registration ('honky-tonk (hong″ki-tongk′), n. A low groggery').",
+      "rationale": "Blind Red-Team Batch 3 audited every exact alphabetical slot between honey-suckle / honk and hoodlebug / honor / honorable across all seven reference works, confirming complete lexicographic absence prior to November 1909 and corroborating the Cairo Bulletin's May 3, 1907 statement that the word was 'not to be found in any dictionary'.",
+      "type": "negative_evidence",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 7,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Proves 0x registration across seven standard Americanism and slang dictionaries (1877–1912) and pinpoints first general-dictionary canonization to November 1, 1909.",
+        "does_not_establish": "Does not prove absence from regional university dialect word-lists (such as Dialect Notes fascicles between 1900 and 1909).",
+        "remaining_uncertainty": "Specialized regional glossaries in Dialect Notes Vols. II–III (1900–1912) could preserve brief word-list notices contemporaneous with the 1909 Century Supplement."
+      },
+      "limitations": [
+        "Nineteenth-century Americanism compilers (Bartlett, Clapin, Thornton) relied heavily on literary and Congressional excerpts rather than Southwestern police-court newsprint."
+      ],
+      "resolution_criteria": [
+        "Collate cumulative index of Dialect Notes Vols. I–IV (1890–1917) for Texas/Northwest Arkansas slang lists."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-9300-301",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Bartlett Nov. 1877 4th ed. p. 293 (HON—HOO; 0x honky-tonk before Honor).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-302",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Farmer 1889 p. 303 col. 2 sig. [38_4r] (0x between honeysuckle and HONORABLE).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-303",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Whitney Century Dictionary Part X 1889 p. 2874 col. 2 (honk, honker -> honor; 0x honky-tonk).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-304",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Maitland 1891 p. 143 (Honey-fugle -> Honor bright; 0x honky-tonk).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-306",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Farmer & Henley 1893 Vol. III p. 339 col. 1 (HONY-POT -> HONOUR BRIGHT!; 0x honky-tonk).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-305",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Clapin [1902] p. 231 sig. [15_4r] (honey suckle -> Hoodlebug; 0x honky-tonk).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-308",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Thornton 1912 Vol. I p. 444 sig. [P14v] (Honey-gum -> Honorable; 0x honky-tonk).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-307",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Smith Century Dictionary Supplement Vol. XI (Nov. 1, 1909) p. 597 col. 2 earliest general-dictionary headword.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-210",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "May 3, 1907 Cairo Bulletin [p. 2] col. 1 noting '\"Honkey Tonk\" ... is not to be found in any dictionary'.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": {
+        "corpus_identity": "Seven pre-1915 Americanism, slang, and encyclopedic English lexicons (Bartlett 1877, Farmer 1889, Century 1889, Maitland 1891, Farmer & Henley 1893, Clapin 1902, Thornton 1912) plus pre-1889 Chronicling America, Portal to Texas History, and American Stories newspapers",
+        "search_date": "2026-12-05",
+        "search_period": "1870–1912 (lexicons 1877–1912; pre-baseline newspaper sweep 1870–1888)",
+        "query_terms": [
+          "honky-tonk",
+          "honkytonk",
+          "honk-a-tonk",
+          "honkatonk",
+          "honka tonk",
+          "honk-e-tonk",
+          "honketonk",
+          "honkey tonk"
+        ],
+        "search_method": "Direct visual alphabetical-slot inspection of digitized dictionary pages combined with full-text OCR variant regex sweeps across Chronicling America, Portal to Texas History, and BigQuery american_stories.",
+        "corpus_coverage": "Complete H-volume alphabetical slots across 7 canonical dictionaries and >15 million digitized 1870–1888 U.S. newspaper pages.",
+        "known_limitations": [
+          "Many 1880–1888 local Texas and Indian Territory newspapers lack surviving runs or have high newsprint OCR error rates."
+        ],
+        "qualifying_results_count": 0
+      },
+      "content_fingerprint": "6967b4c2eba088b3e670f539504ada897bc28b37dc5958f892e593dd3fe0fbbb",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "Callahan, Joshua",
+          "summary": "Initial two-pass blind-verified claim (CLM-9300-007) for Case 9300 (honky-tonk).",
+          "content_fingerprint": "6967b4c2eba088b3e670f539504ada897bc28b37dc5958f892e593dd3fe0fbbb"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9300-007-01",
+          "claim_id": "CLM-9300-007",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-honky-tonk",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-redteam-blind-v1",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9300-301",
+            "CERT-9300-302",
+            "CERT-9300-303",
+            "CERT-9300-304",
+            "CERT-9300-306",
+            "CERT-9300-305",
+            "CERT-9300-308",
+            "CERT-9300-307",
+            "CERT-9300-210"
+          ],
+          "findings": "Blind Red-Team Batch 3 (9200-RT3) directly inspected the exact alphabetical gap where honky-tonk would stand across all seven 1877–1912 lexicons—remediating 5 out-of-slot quotes (CERT-9300-301, 302, 305, 306, 308) and supplying gathering signatures sig. [38_4r], sig. [15_4r], and sig. [P14v]—and verified Benjamin E. Smith's Nov. 1, 1909 Prefatory Note and double-prime pronunciation '(hong″ki-tongk′)' in Century Dictionary Supplement Vol. XI p. 597 col. 2 (CERT-9300-307).",
+          "objections": [],
+          "material_fingerprint_at_review": "6967b4c2eba088b3e670f539504ada897bc28b37dc5958f892e593dd3fe0fbbb",
+          "evidence_fingerprints_at_review": {
+            "CERT-9300-210": "f43128ec4767b6bb8a0f83cf350d2e1a4a8c27b6cf87a5b51aecd27a66026bce",
+            "CERT-9300-301": "2a7e99ca8edbb06e49fc41a5771d53df50b1013535d00a31cfc97a078f468f88",
+            "CERT-9300-302": "fa168175505993e46098c64b4dcd6a1fe8b552eac7ae02085e699d2584f6eff5",
+            "CERT-9300-303": "825320ef2844e7a846058c2415ba858a1df7fcc6b3ef806c9dbb7734b753744b",
+            "CERT-9300-304": "c62aa5b14e65d74f4a694b0b32ead74c22c91ef6265fc4b5be04d8d378c18fc7",
+            "CERT-9300-305": "9007babb51031441e5c2248623f07c48542dce525c5ce91b4025ac63fbc21420",
+            "CERT-9300-306": "f903c3216791478c9a5ad6d98cf99c91a78f770d25534a8893a0b2f708c6c37c",
+            "CERT-9300-307": "d2feda2a7c9a24b61a74e2e71ee0d7b190c5686d310a9110b1696146da84fad2",
+            "CERT-9300-308": "63b2df2fb95f4bdbcbd66aef1b450693f02fc66ec088c2e90e34013688568f38"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9300-008",
+      "slug": "clm-9300-008",
+      "case_slug": "honky-tonk",
+      "headword": "honky-tonk",
+      "target_lexeme": "honky-tonk, n.",
+      "case_section": "5. Lexicographic Silence Ceiling, Donor Falsifications, and Echoic Reduplication",
+      "short_label": "Primary Music-Trade Falsification of the William Tonk & Bro. / 'Ernest A. Tonk' Piano Myth (First Shipped December 19, 1903) and Tonkawa Conjecture",
+      "statement": "Primary music-trade catalogs, exposition reports, and The Music Trade Review (December 26, 1903, Vol. XXXVII, No. 26, p. 13, col. 3, 'Surprise William Tonk') prove that Max Tonk's Chicago Tonk Manufacturing Co. (est. 1873) made piano stools and scarfs, William Tonk & Bro. (est. 1881, New York) wholesaled small musical merchandise prior to its piano venture, and the very first 'Ernest A. Tonk' upright piano ever completed was shipped on Saturday, December 19, 1903—14 years, 10 months, and 25 days after the January 24, 1889 Dallas Honky Tonk theater—decisively refuting the piano-manufacturer etymology alongside the Tonkawa (< Waco Tonkawéya) ethnonym conjecture.",
+      "rationale": "Popular accounts conflate Dolge's 1911 tabular founding year '1881' for Wm. Tonk & Bro. (or Ernest A. Tonk the painter's 1889 birth year) with the date of 'Ernest A. Tonk' upright pianos. Direct scan verification of the December 26, 1903 Music Trade Review fixes the inaugural Ernest A. Tonk piano shipment to December 19, 1903, rendering any pre-1889 derivation from Tonk-branded pianos chronologically impossible.",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 8,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Proves the first Ernest A. Tonk piano shipped December 19, 1903, exposes Dolge's 1911 '1881' table entry as a corporate-founding date, and establishes Tonkawa < Waco Tonkawéya ('they all stay together').",
+        "does_not_establish": "Does not exclude minor post-1904 folk-etymological reinforcement once 'Tonk' and 'Ernest A. Tonk' upright pianos entered American saloons.",
+        "remaining_uncertainty": "William Tonk's 1926 Memoirs of a Manufacturer could be consulted in print libraries solely to confirm his own post-1897 account of entering piano manufacturing."
+      },
+      "limitations": [
+        "Refutes origin of honky-tonk (attested 1889), though post-1904 saloon pianists encountering 'Tonk' fallboards may have fueled the later twentieth-century legend."
+      ],
+      "resolution_criteria": [
+        "Optional archival check of William Tonk's Memoirs of a Manufacturer (New York: Presto, 1926) for secondary corroboration of the 1903 factory launch."
+      ],
+      "evidence": [
+        {
+          "ref": "CLM-9300-001",
+          "relationship": "depends_on",
+          "directness": "direct",
+          "reason": "Fixes the Dallas Honky Tonk theater in print on January 24, 1889.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-314",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Dec. 26, 1903 Music Trade Review p. 13 col. 3 proving the first 'Ernest A. Tonk' piano shipped Dec. 19, 1903.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-309",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Abbott May 1, 1895 World's Columbian Exposition p. 148 proving Chicago's Tonk Mfg. Co. (1873) made stools and supplies.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-310",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Tonk & Co. 1896–1897 Catalogue p. [3] Index listing piano stools, benches, chairs, and covers (0x pianos).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-311",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "William Tonk & Bro. 1897–1898 Supplement wrapper listing guitars, mandolins, Solophone, and strings (0x pianos).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-312",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "March 17, 1900 Music Trade Review p. 27 cols. 1–2 'A Chat With Chas. J. Tonk' under 'THE \"SMALL GOODS\" TRADE'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-313",
+          "relationship": "qualifies",
+          "directness": "direct",
+          "reason": "Dolge April 1911 Pianos and Their Makers Appendix p. 463 listing 'Tonk, Wm., & Bro. | 1881 | New York'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-315",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Hodge 1910 BAE Handbook Pt. 2 p. 778 col. 2 deriving Tonkawa from Waco Tonkawéya ('they all stay together').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-106",
+          "relationship": "qualifies",
+          "directness": "direct",
+          "reason": "Quinion March 20, 2010 World Wide Words repeating the 1889 Ernest A. Tonk manufacturing date while rejecting the myth.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "a372422ff35dbe2cdf24b180d2fc302e47f30f8fd722d529cebcc1c3e083d129",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "Callahan, Joshua",
+          "summary": "Initial two-pass blind-verified claim (CLM-9300-008) for Case 9300 (honky-tonk).",
+          "content_fingerprint": "a372422ff35dbe2cdf24b180d2fc302e47f30f8fd722d529cebcc1c3e083d129"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9300-008-01",
+          "claim_id": "CLM-9300-008",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-honky-tonk",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-redteam-blind-v1",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CLM-9300-001",
+            "CERT-9300-314",
+            "CERT-9300-309",
+            "CERT-9300-310",
+            "CERT-9300-311",
+            "CERT-9300-312",
+            "CERT-9300-313",
+            "CERT-9300-315",
+            "CERT-9300-106"
+          ],
+          "findings": "Blind Red-Team Batch 3 (9200-RT3) independently fetched Arcade Museum Music Trade Review PDFs/scans for March 17, 1900 (p. 27, cols. 1–2) and December 26, 1903 (p. 13, col. 3), verifying verbatim that the very first 'Ernest A. Tonk' piano completed by Wm. Tonk & Bro., Inc. shipped on Saturday, December 19, 1903; fixed Dolge's April 1911 table transcription ('Technola Piano Co. | “ ——') on CERT-9300-313, Abbott's May 1, 1895 Introductory TPQ on CERT-9300-309, and Hodge's acute accents ('Títskan wátitch', 'Tonkawéya') & sig. [49_5v] on CERT-9300-315.",
+          "objections": [],
+          "material_fingerprint_at_review": "a372422ff35dbe2cdf24b180d2fc302e47f30f8fd722d529cebcc1c3e083d129",
+          "evidence_fingerprints_at_review": {
+            "CERT-9300-106": "5fa1eb40225ceb69c191e812650be25e9570f1086dddca59b75a56952895cc20",
+            "CERT-9300-309": "a2f3318e0df0d557ef0d18129440330c7112b953a27ff65ee78435a5a6c4157a",
+            "CERT-9300-310": "4172060eeeee2720e34182e9fa20b8a3dd5cb859f94ca4b1b66e396d51269e4e",
+            "CERT-9300-311": "f2f3860ddad55dfe0c26d98c96c88c3e294a81311bc91063ac75526c9ba31f3d",
+            "CERT-9300-312": "25d1e6453daad50808f84ab13f461906d889801a7866af0e2533b8a9ae7c6d66",
+            "CERT-9300-313": "9aed3105fa25b22f1801b2dec87d5db4a95126409b68260043a486adffa2d925",
+            "CERT-9300-314": "1571aea868edda13195676d263f16a87faca61e8052180ce13ff676bd21d4b9c",
+            "CERT-9300-315": "205d6740de1d5ebdac8d6183fc8094fc1f0a371c73f88eac5daf178159fe1448",
+            "CLM-9300-001": "2047c5c9ad09390599f16083a30bc9c93861687c77353edfff3cb36bbd2ff1b2"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9300-009",
+      "slug": "clm-9300-009",
+      "case_slug": "honky-tonk",
+      "headword": "honky-tonk",
+      "target_lexeme": "honky-tonk, n.",
+      "case_section": "5. Lexicographic Silence Ceiling, Donor Falsifications, and Echoic Reduplication",
+      "short_label": "Endogenous Late-1880s American Echoic Rhyming Reduplication (honk + Linking Vowel -a-/-y- + tonk 'Resonant Strike/Clang')",
+      "statement": "With external eponymous and Indigenous etymons falsified, honky-tonk (~ honk-a-tonk ~ honkatonk ~ Honka Tonk ~ Honketonk) is best reconstructed as a late-1880s Texas/Indian Territory ideophonic rhyming compound pairing imitative honk ('nasal brass or wild-goose blast', Century Dictionary 1889) with echoic/dialectal tonk ('resonant percussive blow or ringing metallic clang', Wright EDD 1905) across a rhythmic unstressed medial vowel (-a- / -y-) to evoke the noisy music and uproar of frontier variety-and-saloon halls.",
+      "rationale": "Early 1889–1898 orthography alternates freely among medial -a-, -e-, and -y- (Honky Tonk 1889, Honka Tonk 1892, honkatonk 1892, honk-a-tonk 1893, Honketonk 1898) while preserving double stress (hong″ki-tongk′ in 1909 Century Supplement), matching English musical/uproar rhyming reduplicatives such as hurdy-gurdy (OED1 Oct. 1899) and independent echoic honk-tonk (Aug. 4, 1911).",
+      "type": "derivation",
+      "assessment": "partially_supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 9,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Demonstrates convergent phonological, prosodic, orthographic, and semantic alignment with English rhyming musical-noise reduplicatives after falsifying rival proper-name donors.",
+        "does_not_establish": "Cannot prove an explicit eyewitness account of the first pre-1889 speaker or variety promoter coining the compound.",
+        "remaining_uncertainty": "Whether African American dance-hall musicians, white variety-theater managers, or frontier rail/cattle crews coined 'honk-a-tonk' / 'honky-tonk' in the mid-1880s remains undocumented in contemporary print."
+      },
+      "limitations": [
+        "No pre-1895 newspaper provides a reliable non-speculative firsthand account of the compound's moment of coinage.",
+        "English Dialect Dictionary attests percussive tonk in British Midland dialects (Northamptonshire/Cheshire), while pre-1889 American print records of simplex tonk are sparse."
+      ],
+      "resolution_criteria": [
+        "Locate pre-1889 Texas, Louisiana, or Indian Territory playbills, variety-theater handbills, or dialect sketches attesting honk-a-tonk or simplex percussive tonk."
+      ],
+      "evidence": [
+        {
+          "ref": "CLM-9300-001",
+          "relationship": "depends_on",
+          "directness": "indirect",
+          "reason": "Anchors earliest print appearance in a Dallas variety theater on January 24, 1889.",
+          "witness_note": null
+        },
+        {
+          "ref": "CLM-9300-002",
+          "relationship": "depends_on",
+          "directness": "indirect",
+          "reason": "Establishes 1892–1894 oscillation between Honka Tonk, honkatonk, honk-a-tonk, and honky-tonk.",
+          "witness_note": null
+        },
+        {
+          "ref": "CLM-9300-008",
+          "relationship": "depends_on",
+          "directness": "indirect",
+          "reason": "Eliminates William Tonk & Bro. / Ernest A. Tonk pianos and Tonkawa as rival donors.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-303",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Whitney Century Dictionary Part X (1889) p. 2874 col. 2 recording imitative honk ('The cry of the wild goose').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-316",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Wright English Dialect Dictionary Vol. VI (1905) p. [28] col. 1 recording tonk ('a blow ... to make a ringing noise by striking anything together').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-317",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Murray OED1 Vol. V (Oct. 1899 fascicle) p. 464 col. 2 Hurdy-gurdy ('a riming combination suggested by the sound of the instrument').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-318",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Aug. 4, 1911 Nevada County Picayune [p. 4] col. 4 independent echoic 'Honk-tonk of an automobile'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-307",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Nov. 1, 1909 Century Dictionary Supplement Vol. XI p. 597 recording oxytone stress (hong″ki-tongk′).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-406",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Sept. 4, 1898 Cuero Daily Record [p. 3] col. 3 medial schwa spelling 'Honketonk'.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "54046a0f89271d7bc0a7ccf4b7bc580fceefbaedf51d32cff99e07bacbdca6ec",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "Callahan, Joshua",
+          "summary": "Initial two-pass blind-verified claim (CLM-9300-009) for Case 9300 (honky-tonk).",
+          "content_fingerprint": "54046a0f89271d7bc0a7ccf4b7bc580fceefbaedf51d32cff99e07bacbdca6ec"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9300-009-01",
+          "claim_id": "CLM-9300-009",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-honky-tonk",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-redteam-blind-v1",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CLM-9300-001",
+            "CLM-9300-002",
+            "CLM-9300-008",
+            "CERT-9300-303",
+            "CERT-9300-316",
+            "CERT-9300-317",
+            "CERT-9300-318",
+            "CERT-9300-307",
+            "CERT-9300-406"
+          ],
+          "findings": "Blind Red-Team Batches 1, 3, and 4 independently verified Wright's EDD Vol. VI p. [28] col. 1 sig. [E2v] ('tonk Nhp.¹ [taŋk.] ... to make a ringing noise by striking anything together', CERT-9300-316), OED1 Oct. 1899 fascicle p. 464 col. 2 sig. [58_4v] ('Hurdy-gurdy (hə̄·ɹdiˌgə̄·ɹdi)', CERT-9300-317), Nevada County Picayune Vol. 34 No. 19 (fixing No. 29) 'Honk-tonk of an automobile' (CERT-9300-318), and Cuero Daily Record 'Honketonk' ('yerterday' [sic], CERT-9300-406), upholding the calibrated partially_supported echoic reduplication synthesis.",
+          "objections": [],
+          "material_fingerprint_at_review": "54046a0f89271d7bc0a7ccf4b7bc580fceefbaedf51d32cff99e07bacbdca6ec",
+          "evidence_fingerprints_at_review": {
+            "CERT-9300-303": "825320ef2844e7a846058c2415ba858a1df7fcc6b3ef806c9dbb7734b753744b",
+            "CERT-9300-307": "d2feda2a7c9a24b61a74e2e71ee0d7b190c5686d310a9110b1696146da84fad2",
+            "CERT-9300-316": "5c52c442d74d1899205f99586b7cecfde01a57ec8210660fac5188e7baf47828",
+            "CERT-9300-317": "80685b593c21e9cfcf2bc544571a3d227eaaaf9acfd1aa49ca7cc531406e8112",
+            "CERT-9300-318": "abdaffb7ce378a948c151e5b5cb7d03e922cc34c5d8701b01cab161d7da2c2f9",
+            "CERT-9300-406": "b779440608a147e942909fca3cbe1fdd0ab267b5140cd7064262eced54a55d2a",
+            "CLM-9300-001": "2047c5c9ad09390599f16083a30bc9c93861687c77353edfff3cb36bbd2ff1b2",
+            "CLM-9300-002": "82a3e8ecc68e446773ba0124c9cc9c35bfb9ab71828bb6f4f65a6be95f545262",
+            "CLM-9300-008": "a372422ff35dbe2cdf24b180d2fc302e47f30f8fd722d529cebcc1c3e083d129"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9300-010",
+      "slug": "clm-9300-010",
+      "case_slug": "honky-tonk",
+      "headword": "honky-tonk",
+      "target_lexeme": "honky-tonk, n.",
+      "case_section": "6. Adversarial Trap A–D Shields and Falsification of the 1874 Peoria Journal Hoax",
+      "short_label": "Falsification of the Spurious 'June 28, 1874 Peoria Journal' Hoax and Seven Pre-1890 OCR / Catalog-Misdate Traps",
+      "statement": "Primary scan inspection of The Peoria Journal (August 1, 1885, Vol. XX, No. 125, leaf n0) proves semi-annual volume numbering from the paper's founding on December 3, 1877—decisively falsifying the widely circulated 'June 28, 1874 Peoria Journal' honkytonk snippet from the 1930s WPA Peoriana typescript—while seven additional primary scans retire the Internet Archive '1874' serial-start MARC misdate on Bowker's August 1922 Publishers' Trade List Annual and six pre-1890 dirty-OCR/surname ghosts (S. B. Hopkins, Hong Kong, hanky-panky, donkey-cart, Tonk-ing, and Mrs. Mary Tonk).",
+      "rationale": "Blind Red-Team Batch 4 verified the exact August 1, 1885 masthead ('THE PEORIA JOURNAL. VOL. XX---NO. 125'), George Sully & Co.'s 1922–1923 catalog leaf n4440 inside Bowker's August 1922 PTLA, and the physical letterforms on all six 1880–1889 Chronicling America and Texas newspaper scans, ensuring zero false pre-1889 antedatings.",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 10,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Eliminates the 'June 28, 1874 Peoria Journal' hoax, the '1874' PTLA catalog misdate, and six representative pre-1890 OCR/toponym/surname false positives.",
+        "does_not_establish": "Does not identify whether Adaline Cole composed the 'June 28, 1874' Peoriana paragraph as deliberate 1930s pastiche or misattributed a 1930s column.",
+        "remaining_uncertainty": "Peoria Public Library's local history collection could clarify the exact date in the mid-1930s when Cole compiled the Peoriana binder."
+      },
+      "limitations": [
+        "Addresses known digital-archive false positives rather than unindexed physical manuscripts."
+      ],
+      "resolution_criteria": [
+        "Maintain Trap A–D masthead and serial-volume verification on any newly surfaced pre-1889 candidate hit."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-9300-411",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Aug. 1, 1885 The Peoria Journal Vol. XX No. 125 [p. 1] proving Dec. 3, 1877 founding vs. impossible 'June 28, 1874'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-417",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Aug. 1922 Publishers' Trade List Annual (Sully cat. p. 39, leaf n4478) exposing IA MARC catalog_year 1874 misdate.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-412",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Aug. 27, 1889 Dallas Morning News [p. 1] col. 6 cashier 'S. B. Hopkins' misread by OCR as 'B. Honkins'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-413",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Feb. 24, 1882 Portland Daily Press [p. 2] col. 6 'Hong Kong' misread by OCR as 'Hong Tong'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-414",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Nov. 13, 1886 Los Angeles Daily Herald p. 8 col. 1 reduplicative neighbor 'hanky-panky'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-415",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "March 24, 1880 Connecticut Western News [p. 4] col. 5 'donkey-cart' OCR false positive.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-416",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "April 11, 1885 Democratic Advocate [p. 2] col. 1 line-wrapped toponym 'Tonk-ing' ('Tonkin').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9300-418",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "March 21, 1886 New-York Tribune p. 2 col. 6 personal surname 'Mrs. Mary Tonk'.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "2448a81df22b2727c781eadf02615f409dd1bfb1a39d1fc0d9603e4a4cab7af1",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "Callahan, Joshua",
+          "summary": "Initial two-pass blind-verified claim (CLM-9300-010) for Case 9300 (honky-tonk).",
+          "content_fingerprint": "2448a81df22b2727c781eadf02615f409dd1bfb1a39d1fc0d9603e4a4cab7af1"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9300-010-01",
+          "claim_id": "CLM-9300-010",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-honky-tonk",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-redteam-blind-v1",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9300-411",
+            "CERT-9300-417",
+            "CERT-9300-412",
+            "CERT-9300-413",
+            "CERT-9300-414",
+            "CERT-9300-415",
+            "CERT-9300-416",
+            "CERT-9300-418"
+          ],
+          "findings": "Blind Red-Team Batch 4 (9200-RT4) inspected The Peoria Journal leaf n0 (remediating masthead title from 'THE PEORIA DAILY JOURNAL.' to exact printed 'THE PEORIA JOURNAL. VOL. XX---NO. 125. PEORIA, ILL., SATURDAY, AUGUST 1, 1885', proving Dec. 3, 1877 founding vs. impossible 'June 28, 1874'), verified George Sully's 1922–1923 catalog leaf n4440 and author Thomas K. Holmes inside Bowker's Aug. 1922 PTLA (CERT-9300-417), and remediated broadsheet column counts and hyphenation across CERT-9300-412..416 and 418.",
+          "objections": [],
+          "material_fingerprint_at_review": "2448a81df22b2727c781eadf02615f409dd1bfb1a39d1fc0d9603e4a4cab7af1",
+          "evidence_fingerprints_at_review": {
+            "CERT-9300-411": "9d34d25dc2fd0edacd095e3f5a0f522768af02725fce8bbfb6376043127831b0",
+            "CERT-9300-412": "09c9ed45a1854f372cdf45fc5348abebfe6bf18dcd307bff02e925edd47970b8",
+            "CERT-9300-413": "a1235450eda131f088809c8429eb654b1065692b4ed9d9e135e48c89bb39c9ae",
+            "CERT-9300-414": "ed72ebd0ecbb862299025e5995f34809206da94517984a8bf77c12441993ec82",
+            "CERT-9300-415": "63d7703f392b42b90362672685a4169d2a2919e2f2c51895a274e0a3ee8902c1",
+            "CERT-9300-416": "37fa325da3af5de65151250c1842c2a1efb7feb0f5aa7f651cd0677e302549d8",
+            "CERT-9300-417": "15dd0d1747faa96815551d6f7c99c9a1eac5f4867581f2a23c6bf9848b6a17a1",
+            "CERT-9300-418": "e27dde5a40fc43ce621d5cadef49d24f802a3883f4487cecdce6d7c799f1c1e8"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    }
+  ]
+}
