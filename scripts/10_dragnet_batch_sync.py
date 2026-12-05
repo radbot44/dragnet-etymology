@@ -972,7 +972,16 @@ def remap_block_prefix(
     new_run = f"RUN-{new_block}-"
 
     def _sub_str(s: str) -> str:
-        return s.replace(old_cert, new_cert).replace(old_cert_slug, new_cert_slug).replace(old_run, new_run)
+        return (
+            s.replace(old_cert, new_cert)
+            .replace(old_cert_slug, new_cert_slug)
+            .replace(old_run, new_run)
+            .replace(f"CLM-{old_block}-", f"CLM-{new_block}-")
+            .replace(f"clm-{old_block}-", f"clm-{new_block}-")
+            .replace(f"REV-{old_block}-", f"REV-{new_block}-")
+            .replace(f"rev-{old_block}-", f"rev-{new_block}-")
+            .replace(f"Case {old_block}", f"Case {new_block}")
+        )
 
     new_citations = json.loads(_sub_str(json.dumps(citations, ensure_ascii=False)))
     rename_dir.mkdir(parents=True, exist_ok=True)
