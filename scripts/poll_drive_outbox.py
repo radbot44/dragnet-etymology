@@ -120,8 +120,8 @@ def remap_block_prefix(
             val.replace(f"CERT-{old_block}-", f"CERT-{new_block}-")
             .replace(f"cert-{old_block}-", f"cert-{new_block}-")
             .replace(f"RUN-{old_block}-", f"RUN-{new_block}-")
-            .replace(f"CLM-{old_block}-", f"CLM-{new_block}-")
-            .replace(f"REV-{old_block}-", f"REV-{new_block}-")
+            .replace(f"CLM-{old_block}-", f"CLM-{new_block}-").replace(f"clm-{old_block}-", f"clm-{new_block}-")
+            .replace(f"REV-{old_block}-", f"REV-{new_block}-").replace(f"rev-{old_block}-", f"rev-{new_block}-")
             .replace(f"Case {old_block}", f"Case {new_block}")
         )
 
