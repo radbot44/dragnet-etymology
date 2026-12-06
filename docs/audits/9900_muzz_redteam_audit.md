@@ -18,7 +18,7 @@
 - **Red-Team Judge**: `gemini-redteam-muzz` (`9800-RT1`, Independent Blind Audit)
 - **Audit Date**: `2026-12-05`
 - **Assigned Range**: `CERT-9900-101` .. `CERT-9900-118` (`6` post-1930 link-only baselines + `12` pre-1931 primary-scan records)
-- **Blindness & Zero-POST Compliance**: Strictly blinded to `9803_muzz_blind_redteam_brief.json` (`15YyQ-WItXe9a7kfap968t2Z9udadUI9o`) ONLY; zero `9805*` Pass 1 Proposer shards or memories accessed; zero Connected App state-mutating calls or HTTP `POST`/`PUT`/`PATCH` requests issued.
+- **Blindness & Zero-POST Compliance**: Strictly blinded to `9803_muzz_blind_redteam_brief.json` ONLY; zero `9805*` Pass 1 Proposer shards or memories accessed; zero Connected App state-mutating calls or HTTP `POST`/`PUT`/`PATCH` requests issued.
 
 ## 1. Executive Summary of Audit Outcomes
 
@@ -180,7 +180,7 @@ Across the 1699–1908 lexicographical and donor corpus audited in `RT3`, no for
 - **Target Headword**: `muzz` (`case_slug: "muzz"`, Provisional Series `9800`, `target_id: "TGT-9800"`)
 - **Red-Team Judge**: `gemini-redteam-muzz` (`Batch RT4: CERT-9900-401 .. CERT-9900-418`)
 - **Audit Date**: `2026-12-05`
-- **Architectural Blindness & Zero-POST Compliance**: Strictly blinded to `9803_muzz_blind_redteam_brief.json` (`15YyQ-WItXe9a7kfap968t2Z9udadUI9o`); zero Pass 1 `9805*` shards or memories accessed; zero Connected App POST/mutation calls executed.
+- **Architectural Blindness & Zero-POST Compliance**: Strictly blinded to `9803_muzz_blind_redteam_brief.json`; zero Pass 1 `9805*` shards or memories accessed; zero Connected App POST/mutation calls executed.
 - **Deliverable Summary**: `18/18` citations promoted to `agent_verified` (`2` post-1930 OED Online link-only baselines, `10` pre-1931 word-family primary-scan attestations, `6` pre-1931 Trap A–C `rejected_lead` primary-scan shields); `16/16` `2400x1650` RGB WebP proof plates rebuilt independently from raw archival images (`0/16` SHA-256 overlap with Pass 1); `18/18` `source_url`s 100% unique across all 72 case records (`RT1`–`RT4`).
 
 ## Executive Summary of Pass 1 Defects Caught & Remediated
