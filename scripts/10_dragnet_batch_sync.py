@@ -405,8 +405,8 @@ def fetch_audit_brief_readonly(
 
 VALID_RECORD_TYPES = {"attestation", "contextual_evidence", "hypothesis", "rejected_lead"}
 VALID_VER_LEVELS = {"discovered", "agent_verified", "human_verified", "externally_recognized"}
-CERT_ID_EXACT_RE = re.compile(r"^CERT-\d{3,4}-\d{3}[A-Za-z]?$")
-CERT_ID_FIND_RE = re.compile(r"\bCERT-\d{3,4}-\d{3}[A-Za-z]?\b")
+CERT_ID_EXACT_RE = re.compile(r"^CERT-\d{3,}-\d{3}[A-Za-z]?$")
+CERT_ID_FIND_RE = re.compile(r"\bCERT-\d{3,}-\d{3}[A-Za-z]?\b")
 FLOAT_4DEC_RE = re.compile(r"\b0\.\d{4}\b")
 DECIMAL_YEAR_RE = re.compile(r"\b\d+\.\d+\s*(?:years?|yrs?)\b", re.IGNORECASE)
 FORBIDDEN_TEXT_RE = re.compile(
@@ -783,7 +783,7 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
 
         provisional_block: Optional[int] = args.provisional_block
         if provisional_block is None and citations:
-            m_blk = re.match(r"^CERT-(\d{3,4})-", str(citations[0]["id"]))
+            m_blk = re.match(r"^CERT-(\d{3,})-", str(citations[0]["id"]))
             if m_blk:
                 provisional_block = int(m_blk.group(1))
 
