@@ -1,20 +1,127 @@
 ---
 title: "Quiz: From Georgian Oxbridge 'Proto-Nerd' to Philadelphia Medical Drilling and the Falsified 1791 Dublin Wager"
-headword: "quiz"
-caseNumber: "Case 9800"
-targetId: "TGT-114"
-ledgerSlug: "quiz"
-publicationStatus: "working_paper"
-category: "vernacular_slang"
-etymologyStatus: "origin_unknown"
-originSummary: "Emerged in Oxford and Cambridge university slang by 1780–1783 ('an eccentric or studiously unsociable collegian', plausibly from a traditional English school-Latin pun on Horace's 'Vir bonus est quis? -> The good man is a Quiz', reinforced by inquisitive / dialectal quiset); transferred in University of Pennsylvania medical classes by October 1820 ('quizzing class', 'to quiz the pupil') to oral examination drilling, thirty-three calendar years before 1853; Richard Daly's 1791 Dublin chalk-graffiti wager myth is an 1835 newspaper plagiarism of the 1789 London Quoz craze."
-baselineYear: 1782
-bestVerifiedYear: 1780
-publishedDate: "2026-12-05"
-updatedDate: "2026-12-05"
-author: "Joshua Callahan"
-authorCitation: "Callahan, Joshua"
-summary: "Dual-pass primary-scan investigation of quiz (72 verified Schema v3.0 citations, 60 rebuilt pre-1931 proof plates, 10 SHA-256 claims): calibrates the 1780–1785 Georgian Oxbridge debut and Francis Grose's 1785 first-edition print entry; proves the '24 June 1782 Fanny Burney' quote was written by Charlotte Ann Burney and first printed in 1889; discovers October 1820 University of Pennsylvania medical 'quizzing classes' (-33 calendar years vs. 1853), February 1894 textbook 'Quizzer' (-35 calendar years vs. OED3 1929), January 1866 'quiz-master' (-12 calendar years vs. OED3 1878), and September 1805 'quizzee' (-20 calendar years vs. OED3 1825); and demolishes Richard Daly's 1791 Dublin wager fable."
+subtitle: "A two-pass primary-scan investigation calibrating the 1780–1785 Georgian Oxbridge debut and Francis Grose's 1785 first-edition print entry, correcting the Charlotte Ann Burney 1782/1889 attribution, antedating Philadelphia medical quizzing classes (-33 years), quizzer (-35 years), quizmaster (-12 years), quizzee (-20 years), and quizzing (-2/-4 years), and demolishing Richard Daly's 1791 Dublin wager myth (Case 9800)."
+headword: 'quiz'
+relatedForms:
+  - 'Quizzes'
+  - 'quizzical'
+  - 'Quizzy'
+  - 'quizzing'
+  - 'quizzing glass'
+  - 'quizzee'
+  - 'quizzing class'
+  - 'quiz class'
+  - 'quizmaster'
+  - 'quizzer'
+  - 'Quoz'
+targetId: 'TGT-114'
+caseNumber: 'Case 9800'
+ledgerSlug: 'quiz'
+publicationStatus: 'working_paper'
+publicationStatusNote: "Working paper; all 72 citation records and 60 pre-1931 composite 2400x1650 RGB WebP proof scans independently verified via blind Pass 2 Red-Team inspection and calibrated against OED Online, Green's Dictionary of Slang, Online Etymology Dictionary, and Wiktionary."
+pubDate: '2026-12-05'
+updatedDate: '2026-12-05'
+author: 'Joshua Callahan'
+authorCitation: 'Callahan, Joshua'
+reviewedBy: 'DRAgNEt Independent Blind Red-Team Audit'
+keywords:
+  - 'quiz'
+  - 'quizzing class'
+  - 'quizmaster'
+  - 'quizzer'
+  - 'quizzee'
+  - 'Quoz'
+  - 'Richard Daly'
+  - 'Oxbridge slang'
+  - 'Philadelphia medical education'
+  - 'historical lexicography'
+priorArtSummary: "OED Online (CERT-9800-101, CERT-9800-201, CERT-9800-401) and Green's Dictionary of Slang (CERT-9800-102) mark quiz 'of unknown origin', tracing the noun to 'R. Wittol's' 1780 Oxford verse epistle An Incredible Bore and the 1782 Burney diary, while Online Etymology Dictionary (CERT-9800-103) dates American educational quizzing class to 1853 and pedagogical quiz, v. to 1886, and OED3 dates quizzing, n. to 1795, quizzee to 1825, quizmaster to 1878, and quizzer (study manual) to 1929."
+earliestKnownAttestation:
+  label: 'OED3 / Board Georgian Oxbridge Baseline (1780 Wittol; 1782 Burney) & 1853 Educational Benchmark'
+  form: 'Quiz (1780 / 1782 n.) / quizzing class (1853) / quizmaster (1878) / quizzer (1929)'
+  dateDisplay: '1780 (OED3); 1782 (Board / Etymonline); 1853 (quizzing class)'
+  year: 1780
+  source: 'An Incredible Bore (Oxford, 1780), documented in OED Online s.v. quiz, n. (CERT-9800-101); cf. Etymonline (1782 / 1853, CERT-9800-103)'
+  citedIn: "Oxford English Dictionary Online, Green's Dictionary of Slang, and Online Etymology Dictionary"
+  url: 'https://www.oed.com/dictionary/quiz_n'
+  certId: 'CERT-9800-101'
+earliestNewDiscovery:
+  label: 'October 1820 Philadelphia Medical Quizzing Classes (-33 yrs vs. 1853), 1793 Quizzing, 1805 Quizzee (-20 yrs), 1866 Quiz-master (-12 yrs), & 1894 Quizzer (-35 yrs)'
+  summaryLabel: 'Earliest New Discovery'
+  summaryNote: 'Advances American academic quizzing class by 33 calendar years (Oct. 1820 vs. 1853) and pedagogical quiz, v. by 66 calendar years (Oct. 1820 vs. 1886), alongside word-family antedatings across four OED3 subentries.'
+  form: 'quizzing / quizzing class / quizzer / quizzed / to quiz the pupil'
+  dateDisplay: 'October 1820'
+  year: 1820
+  source: 'The American Medical Recorder, Vol. III, No. IV (Philadelphia, October 1820), p. 604'
+  location: 'Philadelphia, Pennsylvania (University of Pennsylvania medical school)'
+  antedatingSummary: '33 calendar years earlier than Etymonline 1853 for quizzing class and 66 calendar years earlier than 1886 for pedagogical quiz, v.'
+  archiveUrl: 'https://archive.org/details/sim_american-medical-recorder_1820-10_3_4/page/n143/mode/1up'
+  certId: 'CERT-9800-207'
+establishedFacts:
+  - "Contemporaneous print anchors quiz ('an eccentric or studiously unsociable collegian') in Oxford and Cambridge slang between July 1780 (CERT-9800-107), Vicesimus Knox's 1782 Essays Moral and Literary (CERT-9800-108), 1783 Advice to the Universities (CERT-9800-110), and Francis Grose's authentic 1785 first edition (CERT-9800-304)."
+  - "OED1's canonical '1782 Mad. D'Arblay Early Diary 24 June' quotation (CERT-9800-118) was written by Charlotte Ann Burney and first printed in 1889 under uncertain dating '[1781, or 1782.]' (CERT-9800-109)."
+  - "In October 1820, The American Medical Recorder (Philadelphia, p. 604, CERT-9800-207) explicitly defined University of Pennsylvania 'quizzing classes', 'quizzer', 'quizzed', and 'to quiz the pupil'—33 calendar years before Etymonline's 1853 baseline and 66 calendar years before 1886."
+  - "Primary-ink verification antedates OED3 baselines for quizzing, n./adj. to December 1793 (CERT-9800-404), quizzee to September 24, 1805 (-20 years, CERT-9800-408), quizmaster to January 1866 (-12 years, CERT-9800-410), and quizzer (study manual) to February 10, 1894 (-35 years, CERT-9800-411)."
+  - "Richard Daly's 1791 Dublin chalk-graffiti wager myth is falsified by eleven years of prior print, contemporary Dublin silence, 1835 newspaper plagiarism of the genuine 1789 London Quoz wager (CERT-9800-309, CERT-9800-310, CERT-9800-312), and Porter's 1875 calendar contradiction (August 21, 1791 was a Sunday, CERT-9800-316)."
+originHypothesis:
+  label: "Oxbridge School-Latin Horatian Pun ('Vir bonus est quis? -> The good man is a Quiz') Reinforced by Inquisitive / Dialectal Quiset"
+  summary: "The earliest Oxford, Cambridge, and Eton witnesses (1783 Advice to the Universities, CERT-9800-110; 1787 The Microcosm, CERT-9800-308) explicitly pair Quiz with Horace's Epistles 1.16.40 ('Vir bonus est quis? -> The good man is a Quiz'), matching traditional English Latin pronunciation of quis (/kwɪz/) and explaining the original sense 'studious, rule-keeping collegian', subsequently reinforced in verbal usage by inquisitive and dialectal aphetic quiset / quizzit (CERT-9800-317)."
+  boundaryNote: "Graded partially_supported in the Claim Ledger (CLM-9800-009): no pre-1780 manuscript gloss yet proves whether the Horatian school-Latin pun generated Quiz or rationalized an existing Oxbridge coinage, so OED3's 'origin unknown' label remains conservative."
+chronologyTimeline:
+  - date: 'July 1780 – 1783'
+    form: 'Quiz / Quizzes'
+    source: "The Critical Review (July 1780, p. 72); Vicesimus Knox, Essays Moral and Literary (1782, II:82–83); Advice to the Universities (1783, pp. 36–37)"
+    note: 'Anchors Oxford and Cambridge undergraduate slang for a solitary, bookish collegian and rescues Knox 1782 from DjVu OCR <Qaixxes>.'
+    certId: 'CERT-9800-108'
+  - date: '1785 – June 4, 1787'
+    form: 'QUIZ / quizzical / The good man is a Quiz'
+    source: "Francis Grose, Classical Dictionary of the Vulgar Tongue (1st ed. 1785, sig. [T3r]); Ten Minutes Advice to Freshmen (1785); The Microcosm (June 4, 1787, p. 333)"
+    note: "Proves Grose printed QUIZ in 1785—six years before Daly's alleged 1791 wager—and documents the Eton Horatian pun."
+    certId: 'CERT-9800-304'
+  - date: 'Dec. 1793 – Sept. 24, 1805'
+    form: 'Quizzing / quizzing glass / quizzor and quizzee'
+    source: "Anthologia Hibernica (Dublin, Dec. 1793, p. 456); The Lady's Monthly Museum (Apr. 1801, p. 285); The Balance (Hudson, N.Y., Sept. 24, 1805, p. 307)"
+    note: 'Antedates OED3 quizzing, n./adj. (1795/1797) and advances OED3 quizzee (1825) by 20 calendar years.'
+    certId: 'CERT-9800-408'
+  - date: 'Oct. 1820 – 1821'
+    form: 'quizzing / quizzing class / quizzer / quizzed / to quiz the pupil'
+    source: 'The American Medical Recorder (Philadelphia, Oct. 1820, p. 604); Granville Sharp Pattison, Final Reply (Baltimore, 1821, pp. 34–35)'
+    note: 'Establishes University of Pennsylvania medical-school examination drilling 33 calendar years before 1853 and 66 years before 1886.'
+    certId: 'CERT-9800-207'
+  - date: 'Jan. 1866 – Feb. 10, 1894'
+    form: 'quiz-master / written quiz / Quizzer No. 1'
+    source: "American Journal of the Medical Sciences (Jan. 1866, p. 222); Chronicle-Argonaut (Nov. 1, 1890, p. 45); The Publishers' Weekly (Feb. 10, 1894)"
+    note: 'Antedates OED3 quizmaster (1878) by 12 calendar years and OED3 quizzer study manual (1929) by 35 calendar years.'
+    certId: 'CERT-9800-411'
+featuredScanIds:
+  - 'CERT-9800-108'
+  - 'CERT-9800-110'
+  - 'CERT-9800-304'
+  - 'CERT-9800-404'
+  - 'CERT-9800-408'
+  - 'CERT-9800-207'
+  - 'CERT-9800-410'
+  - 'CERT-9800-411'
+rejectedLeadIds:
+  - 'CERT-9800-312'
+  - 'CERT-9800-313'
+  - 'CERT-9800-316'
+  - 'CERT-9800-412'
+  - 'CERT-9800-413'
+  - 'CERT-9800-414'
+  - 'CERT-9800-415'
+  - 'CERT-9800-416'
+  - 'CERT-9800-417'
+  - 'CERT-9800-418'
+openQuestions:
+  - 'Whether any pre-1780 Oxford or Cambridge manuscript letter, commonplace book, or satire attests Quiz prior to Roger Wittol (July 1780).'
+  - 'Whether the Horatian school-Latin pun (Vir bonus est quis?) generated Quiz or rationalized an already-current university coinage.'
+reuseKit:
+  wikipediaPrimaryRef: 'The American Medical Recorder, Vol. III, No. IV (Philadelphia, October 1820), p. 604 (CERT-9800-207); Francis Grose, A Classical Dictionary of the Vulgar Tongue (London: S. Hooper, 1785), sig. [T3r] (CERT-9800-304).'
+  wikipediaGuidance: "Cite the 1780–1785 Oxbridge witnesses and Grose's 1785 first edition to refute the 1791 Richard Daly Dublin wager myth, and cite the October 1820 American Medical Recorder for American academic quizzing classes."
+  wiktionaryQuote: '1820 October, The American Medical Recorder, volume III, number IV, Philadelphia, page 604: "The professor is the quizzer, his pupils are the quizzed; and to receive $100, from fifty or sixty students for drilling them to answer questions, is really and truly to quiz the pupil."'
+  adsLDispatch: 'Case 9800 (quiz): Calibrates 1780–1785 Oxbridge debut & Grose 1785 1st ed.; corrects Charlotte Ann Burney 1782/1889; antedates quizzing class to Oct. 1820 (-33 yrs), quizzee to 1805 (-20 yrs), quizmaster to 1866 (-12 yrs), and quizzer manual to 1894 (-35 yrs).'
+  oedSlipSummary: 'Six primary-scan-verified OED submission slips (docs/oed-slips/quiz.md) covering 1793 quizzing, 1805 quizzee, 1820 Philadelphia medical quizzing class / quiz, v., 1866 quiz-master, and 1894 Quizzer study manual.'
 ---
 
 ## Executive Synthesis {#executive-synthesis}
