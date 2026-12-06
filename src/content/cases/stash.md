@@ -1,20 +1,134 @@
 ---
 title: "Stash: From Georgian Old Bailey Cessation Cant to American Circus-and-Yegg Concealment and the Falsified Stow + Cache Origin"
-headword: "stash"
-caseNumber: "Case 10300"
-targetId: "TGT-145"
-ledgerSlug: "stash"
-publicationStatus: "working_paper"
-category: "underworld_and_cant"
-etymologyStatus: "origin_unknown"
-originSummary: "Emerged in metropolitan London thieves' cant by September 17, 1794 ('ſtaſh', 'stop, desist, hush up') and c. 1793–1795 ('STACH, to conceal a robbery'), plausibly via an underworld imperative blend of inherited cant stow! ('hold your peace; hoard') and Anglo-Romani (h)atch! (< atchava, 'stop, halt'), reinforced by stanch and squash/quash; shifted in turn-of-the-twentieth-century American circus and yegg slang—via phrasal stash away (April 15, 1899) and secondary attraction to North American fur-trade cache—to physical concealment and the 1914 noun, while 'stache / 'stash ('moustache', May 29, 1887 / August 17, 1916) is an independent apheretic clipping."
-baselineYear: 1797
-bestVerifiedYear: 1794
-publishedDate: "2026-12-06"
-updatedDate: "2026-12-06"
-author: "Joshua Callahan"
-authorCitation: "Callahan, Joshua"
-summary: "Dual-pass primary-scan investigation of stash (72 verified Schema v3.0 citations, 62 independently rebuilt pre-1931 proof plates, 10 SHA-256 claims): verifies italic double-long-s 'ſtaſh' on September 17, 1794 in the Old Bailey Sessions Papers (2 years and 3 months before the 1797 baseline) and collates Humphry Potter's post-March 1793 issues to refute Green's 'a.1790' ghost date; uncovers 1834 action-noun 'stash' (-80 calendar years vs. OED stash, n.1 1914), May 18, 1897 'Stash up' (-11 years and 9 months vs. OED 1909), April 15, 1899 'stash away' (-39 calendar years vs. Green 1938), June 25, 1929 Prohibition cornfield 'stash' and 1930 gangster 'Meeting place', plus polygenetic May 29, 1887 'STACHE' (-76 calendar years vs. OED 1963) and August 17, 1916 <'stash> (-24 calendar years vs. OED 1940); and demolishes the anachronistic stow + cache origin myth."
+subtitle: "A two-pass primary-scan investigation verifying italic double-long-s 'ſtaſh' in the September 17, 1794 Old Bailey Sessions Papers (-2 years and 3 months vs. 1797), refuting Potter's 'a.1790' ghost date, antedating 1834 action-noun stash (-80 years), 1897 stash up (-11 years and 9 months), 1899 stash away (-39 years), 1930 gangster stash (-5 years), and polygenetic 1887 'STACHE (-76 years) / 1916 'stash (-24 years), and demolishing the stow + cache origin myth (Case 10300)."
+headword: 'stash'
+relatedForms:
+  - 'ſtaſh'
+  - 'STACH'
+  - 'stash it'
+  - 'stash up'
+  - 'stash away'
+  - 'stashed'
+  - 'stashing'
+  - "'stache"
+  - "'stash"
+targetId: 'TGT-145'
+caseNumber: 'Case 10300'
+ledgerSlug: 'stash'
+publicationStatus: 'working_paper'
+publicationStatusNote: "Working paper; all 72 citation records and 62 pre-1931 composite 2400x1650 RGB WebP proof scans independently verified via blind Pass 2 Red-Team inspection and calibrated against OED Online, Green's Dictionary of Slang, Merriam-Webster, Online Etymology Dictionary, and Wiktionary."
+pubDate: '2026-12-06'
+updatedDate: '2026-12-06'
+author: 'Joshua Callahan'
+authorCitation: 'Callahan, Joshua'
+reviewedBy: 'DRAgNEt Independent Blind Red-Team Audit'
+keywords:
+  - 'stash'
+  - 'stach'
+  - 'stash away'
+  - 'stash up'
+  - 'stache'
+  - 'London cant'
+  - 'Old Bailey Sessions Papers'
+  - 'circus slang'
+  - 'stow + cache'
+  - 'historical lexicography'
+priorArtSummary: "OED Online (CERT-10300-101, CERT-10300-102, CERT-10300-402, CERT-10300-403) dates stash, v. to 1794, stash, n.1 to 1914, stash, n.2 ('moustache') to 1940, and stache, n. to 1963, while Online Etymology Dictionary (CERT-10300-105) and Merriam-Webster (CERT-10300-106) retain a 1797 baseline and popularize a stow + cache blend, and Green's Dictionary of Slang (CERT-10300-103, CERT-10300-104) cites Potter as 'a.1790' and dates stash away to 1938 and meeting-place stash to 1935."
+earliestKnownAttestation:
+  label: "1797 Etymonline / Merriam-Webster / Board Baseline & OED1 1811 / OED Online 1794 Benchmark"
+  form: 'STACH (1797) / stash, v. (1794 / 1811) / stash, n.1 (1914)'
+  dateDisplay: '1797 (Etymonline / Merriam-Webster / Board); 1794 (OED Online); 1811 (OED1); 1914 (stash, n.1)'
+  year: 1797
+  source: "Humphry Tristram Potter's Cant and Flash Languages (c. 1797 baseline in Etymonline, CERT-10300-105, and Merriam-Webster, CERT-10300-106); cf. OED Online s.v. stash, v. (1794, CERT-10300-101) and stash, n.1 (1914, CERT-10300-102)"
+  citedIn: "Oxford English Dictionary Online, Green's Dictionary of Slang, Merriam-Webster, and Online Etymology Dictionary"
+  url: 'https://www.oed.com/dictionary/stash_v'
+  certId: 'CERT-10300-101'
+earliestNewDiscovery:
+  label: "Sept. 17, 1794 Old Bailey 'ſtaſh' (-2 yrs 3 mos vs. 1797), 1834 Noun 'stash' (-80 yrs), 1897 'Stash up' (-11 yrs 9 mos), 1899 'stash away' (-39 yrs), & 1887 'STACHE' (-76 yrs)"
+  summaryLabel: 'Earliest New Discovery'
+  summaryNote: "Recovers italic double-long-s 'ſtaſh' from microfilm of the September 17, 1794 Old Bailey Sessions Papers (hidden behind Old Bailey Online's XML typo 'stasb'), advancing the 1797 baseline by 2 years and 3 months, alongside multi-decade antedatings for nominal stash, stash up, stash away, and 'stache / 'stash."
+  form: 'ſtaſh'
+  dateDisplay: 'September 17, 1794'
+  year: 1794
+  source: 'Old Bailey Sessions Papers, Trial of Isaac Bothrow (London: Henry Fenwick, September 17, 1794), p. 1200, col. 2'
+  location: 'London, England'
+  antedatingSummary: '2 years and 3 months earlier than the 1797 Etymonline / Merriam-Webster baseline (and 16 years and 3 months earlier than OED1 1811)'
+  archiveUrl: 'https://www.oldbaileyonline.org/record/t17940917-111'
+  certId: 'CERT-10300-107'
+establishedFacts:
+  - "Microfilm inspection of the Old Bailey Sessions Papers for September 17, 1794 (Trial of Isaac Bothrow, p. 1200, col. 2, CERT-10300-107) recovers italic double-long-s 'ſtaſh' (mis-keyed as 'stasb' in Old Bailey Online XML), advancing the 1797 baseline by 2 years and 3 months."
+  - "Three-issue collation of Humphry Tristram Potter's Cant and Flash Languages proves Issue 1 is dedicated 'to the late Sir SAMPSON WRIGHT, Knt.' (died March 23, 1793), refuting Hotten's '1790' and Green's 'a.1790' ghost date (CERT-10300-108, CERT-10300-109)."
+  - "Primary scans uncover 1834 action-noun stash in Philadelphia prose (-80 calendar years vs. OED stash, n.1 1914, CERT-10300-201), May 18, 1897 British phrasal 'Stash up' (-11 years and 9 months vs. OED 1909, CERT-10300-210), and April 15, 1899 American 'stash away' (-39 calendar years vs. Green 1938, CERT-10300-212)."
+  - "Primary newspaper scans push polygenetic moustache-clipping 'STACHE back 76 calendar years to May 29, 1887 (CERT-10300-409) and <-sh> 'stash back 24 calendar years to August 17, 1916 (CERT-10300-410)."
+  - "Fur-trade and OED1 scans (CERT-10300-306, CERT-10300-307, CERT-10300-316) refute stow + cache as a 1794 London origin: Canadian voyageur cache entered English prose after 1794 and converged with stash only in turn-of-the-twentieth-century America (CERT-10300-218)."
+originHypothesis:
+  label: "London Underworld Imperative Blend of Cant stow! + Anglo-Romani (h)atch! (< atchava, 'stop, halt'), Reinforced by Stanch and Squash/Quash"
+  summary: "After refuting anachronistic stow + cache, Shelta, Irish stad, and Rotwelsch stike, 1790s London underworld co-presence supports a composite imperative blend of inherited cant stow! ('hold your peace!', CERT-10300-301, CERT-10300-112) and Anglo-Romani (h)atch! ('stop, halt!', CERT-10300-309, CERT-10300-310), yielding Potter's 1795 affricate <stach> and, with sibilant smoothing reinforced by stanch and squash/quash, 1794 <ſtaſh>."
+  boundaryNote: "Graded partially_supported in the Claim Ledger (CLM-10300-009): while primary scans refute stow + cache as a 1794 origin and establish the exact London cessation-to-American-concealment trajectory, no pre-1794 London manuscript documents the exact moment of coinage."
+chronologyTimeline:
+  - date: 'Sept. 17, 1794 – [c. 1793–1796]'
+    form: 'ſtaſh / STACH'
+    source: 'Old Bailey Sessions Papers (Sept. 17, 1794, p. 1200, col. 2); Humphry Tristram Potter, Cant and Flash Languages ([c. 1793–1795], p. 55)'
+    note: "Recovers 1794 italic 'ſtaſh' behind XML 'stasb' and establishes post-March 1793 dating for Potter's Issue 1."
+    certId: 'CERT-10300-107'
+  - date: 'Feb. 18, 1807 – 1819'
+    form: 'ſtaſh / Stash it / STASH'
+    source: 'Old Bailey Trial of Robert Waples (Feb. 18, 1807, p. 180); Lexicon Balatronicum (1811, sig. [N8r]); James Hardy Vaux (1819, II:214)'
+    note: 'Earliest verified modern-s <Stash> and explicit flash equivalence between stash and stow.'
+    certId: 'CERT-10300-110'
+  - date: '1834 – Nov. 14, 1851'
+    form: 'a stash / stash his tomahawk there'
+    source: 'The Life of Andrew Jackson (Philadelphia, 1834, p. 126); Herman Melville, Moby-Dick (Nov. 14, 1851, p. 27)'
+    note: "Earliest nominal conversion ('a stop or check', 80 years before 1914) and Melville's pragmatic bridge from cessation to putting away an object."
+    certId: 'CERT-10300-201'
+  - date: 'May 18, 1897 – Apr. 15, 1899'
+    form: 'Stash up / stash away'
+    source: 'London Fun (May 18, 1897, p. 186); St. Louis Post-Dispatch (Apr. 15, 1899, p. 4, col. 5)'
+    note: 'Antedates OED stash up (1909) by 11 years and 9 months and Green stash away (1938) by 39 calendar years.'
+    certId: 'CERT-10300-212'
+  - date: 'Nov. 29, 1906 – Oct. 3, 1914'
+    form: 'stash / Stash (circus patter) / STASH (v. & n.)'
+    source: 'Los Angeles Herald (Nov. 29, 1906, p. 6); Washington Sunday Star (Feb. 14, 1909); Jackson & Hellyer, Vocabulary of Criminal Slang (1914, p. 80)'
+    note: 'Documents bare transitive American yegg/circus concealment and secondary convergence with Western American cache.'
+    certId: 'CERT-10300-218'
+  - date: 'May 29, 1887 – Aug. 17, 1916'
+    form: "'STACHE / 'stash"
+    source: 'St. Paul Sunday Globe (May 29, 1887, p. 6, col. 2); Nevada County Picayune (Aug. 17, 1916, p. 2)'
+    note: 'Antedates OED stache, n. (1963) by 76 calendar years and OED stash, n.2 (1940) by 24 calendar years.'
+    certId: 'CERT-10300-409'
+featuredScanIds:
+  - 'CERT-10300-107'
+  - 'CERT-10300-108'
+  - 'CERT-10300-110'
+  - 'CERT-10300-201'
+  - 'CERT-10300-210'
+  - 'CERT-10300-212'
+  - 'CERT-10300-218'
+  - 'CERT-10300-409'
+rejectedLeadIds:
+  - 'CERT-10300-217'
+  - 'CERT-10300-307'
+  - 'CERT-10300-308'
+  - 'CERT-10300-311'
+  - 'CERT-10300-312'
+  - 'CERT-10300-313'
+  - 'CERT-10300-411'
+  - 'CERT-10300-412'
+  - 'CERT-10300-413'
+  - 'CERT-10300-414'
+  - 'CERT-10300-415'
+  - 'CERT-10300-416'
+  - 'CERT-10300-417'
+  - 'CERT-10300-418'
+openQuestions:
+  - 'Whether any pre-1794 London sessions paper, broadside, or cant manuscript attests stash or stach prior to September 17, 1794.'
+  - 'Whether intermediate 1860s–1890s American circus or tramp glossaries document the transition from cessation stash to concealment stash away.'
+reuseKit:
+  wikipediaPrimaryRef: 'Old Bailey Sessions Papers, Trial of Isaac Bothrow (London: Henry Fenwick, September 17, 1794), p. 1200, col. 2 (CERT-10300-107); St. Louis Post-Dispatch (April 15, 1899), p. 4, col. 5 (CERT-10300-212).'
+  wikipediaGuidance: "Cite the September 17, 1794 Old Bailey microfilm ('ſtaſh') and Humphry Potter's post-March 1793 dedication to Sir Sampson Wright, and avoid the anachronistic stow + cache origin myth for 1794 London cant."
+  wiktionaryQuote: '1794 September 17, Old Bailey Sessions Papers, Trial of Isaac Bothrow, page 1200, column 2: "he says, Miller, it is, stash, I am satisfied"'
+  adsLDispatch: "Case 10300 (stash): Verifies Sept. 17, 1794 Old Bailey 'ſtaſh' (behind XML 'stasb'); refutes Potter 'a.1790'; antedates 1834 noun stash (-80 yrs), 1897 stash up (-11 yrs 9 mos), 1899 stash away (-39 yrs), 1887 'STACHE (-76 yrs), and 1916 'stash (-24 yrs)."
+  oedSlipSummary: 'Primary-scan-verified OED submission slips (docs/oed-slips/stash.md) covering 1794 Old Bailey ſtaſh, 1834 noun stash, 1897 stash up, 1899 stash away, 1929/1930 Prohibition stash, and 1887/1916 moustache clippings.'
 ---
 
 ## Executive Synthesis {#executive-synthesis}
