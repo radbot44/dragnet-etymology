@@ -395,6 +395,28 @@ def _load_validate_claims_module(repo_dir: Path):
     return mod
 
 
+def _load_repo_r2_manifest(repo_dir: Path) -> Dict[str, Dict[str, Any]]:
+    manifest: Dict[str, Dict[str, Any]] = {}
+    base_manifest_path = repo_dir / "public" / "data" / "r2-scan-manifest.json"
+    if base_manifest_path.exists():
+        try:
+            data = json.loads(base_manifest_path.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                manifest.update(data)
+        except Exception:
+            pass
+    per_case_dir = repo_dir / "public" / "data" / "r2-scan-manifests"
+    if per_case_dir.is_dir():
+        for mf in sorted(per_case_dir.glob("*.json")):
+            try:
+                data = json.loads(mf.read_text(encoding="utf-8"))
+                if isinstance(data, dict):
+                    manifest.update(data)
+            except Exception:
+                pass
+    return manifest
+
+
 def reconcile_and_validate_claims(
     *,
     claims_raw: str,
@@ -431,13 +453,7 @@ def reconcile_and_validate_claims(
     if repo_schemas.exists():
         shutil.copytree(repo_schemas, stage_root / "schemas")
 
-    merged_manifest: Dict[str, Dict[str, Any]] = {}
-    base_manifest_path = repo_dir / "public" / "data" / "r2-scan-manifest.json"
-    if base_manifest_path.exists():
-        try:
-            merged_manifest.update(json.loads(base_manifest_path.read_text(encoding="utf-8")))
-        except Exception:
-            pass
+    merged_manifest: Dict[str, Dict[str, Any]] = _load_repo_r2_manifest(repo_dir)
     legacy_manifest: Dict[str, Dict[str, Any]] = dict(merged_manifest)
     cert_hash_re = re.compile(r"^(/scans/[^/]+/CERT-\d{3,}-\d{3}[A-Za-z]?)\.[0-9a-fA-F]{64}(\.webp)$")
     for k, v in r2_entries.items():
@@ -1097,13 +1113,7 @@ def process_local_bundle(
         )
 
     if repo_dir and texts["claims.json"]:
-        base_manifest: Dict[str, Any] = {}
-        base_manifest_path = repo_dir / "public" / "data" / "r2-scan-manifest.json"
-        if base_manifest_path.exists():
-            try:
-                base_manifest = json.loads(base_manifest_path.read_text(encoding="utf-8"))
-            except Exception:
-                base_manifest = {}
+        base_manifest: Dict[str, Any] = _load_repo_r2_manifest(repo_dir)
 
         for c in citations:
             scan_obj = c.get("scan")
