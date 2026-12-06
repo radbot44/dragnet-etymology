@@ -1,0 +1,1453 @@
+{
+  "schema_version": "1.0",
+  "claim_ledger_id": "hep",
+  "case_slug": "hep",
+  "case_number": "Case 9600",
+  "target_id": "TGT-103",
+  "headword": "hep",
+  "updated_at": "2026-12-05",
+  "summary_note": "Ten structured SHA-256 claims and ten embedded independent Red-Team reviews covering the Feb. 12, 1899 Chicago Chronicle provenance fix, Dec. 21, 1902 St. Louis Republic racetrack bridge, Dec. 5, 1905 hip v.5 (-26y+) and Dec. 19, 1914 hepped to (-1y+) antedatings, 9-lexicon 0x ceiling, Wolof /x/ & semantic disproof, saloonkeeper/detective/opium refutations, drill-cadence × circus \"Joe Hepp\" convergence, 1904–1922 hep->hip trajectory, and Trap B/C shields.",
+  "claims": [
+    {
+      "id": "CLM-9600-001",
+      "slug": "clm-9600-001",
+      "case_slug": "hep",
+      "headword": "hep",
+      "target_lexeme": "hep, adj.",
+      "case_section": "2. Remediating the 1899 Debut & Bridging the 1899–1908 Emergence",
+      "short_label": "Feb. 12, 1899 Washington Times p. 13 locus & Chicago Chronicle provenance remediation",
+      "statement": "The earliest known English print attestation of epistemic hep, adj. in The Times (Washington, D.C.) of February 12, 1899 appears on continuous page 13, column 2 (correcting OED3's \"Part II. 4/2\") and carries the explicit exchange credit \"(From the Chicago Chronicle.)\", relocating its composition to pre-February 12, 1899 Chicago street and police-beat journalism.",
+      "rationale": "Full-issue microfilm collation of Number 1761 (\"EIGHTEEN PAGES\") confirms continuous pagination through page 18 and verifies the parenthetical credit \"(From the Chicago Chronicle.)\" directly beneath the deck of \"The Night Hawk's Woes\", corroborating the dialogue's internal Chicago North Side geography.",
+      "type": "attestation",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 1,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Exact continuous page/column locus (p. 13, col. 2 of 7) and Chicago Chronicle exchange provenance of the February 12, 1899 \"I'm hep that the water's froze\" witness.",
+        "does_not_establish": "The exact January or early February 1899 publication date of the original Chicago Chronicle issue or oral coinage date prior to 1899.",
+        "remaining_uncertainty": "Surviving January–February 1899 Chicago Chronicle issues are not digitized online to supply the exact day-offset prior to February 12, 1899."
+      },
+      "limitations": [
+        "Original January–February 1899 Chicago Chronicle newsprint run requires physical microfilm inspection to determine exact day of initial Chicago publication."
+      ],
+      "resolution_criteria": [
+        "Physical collation of January–February 1899 Chicago Chronicle reels at the Abraham Lincoln Presidential Library or Newberry Library."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-9600-109",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Primary February 12, 1899 Washington Times p. 13, col. 2 scan displaying \"(From the Chicago Chronicle.)\" and \"I'm hep that the water's froze.\"",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-101",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED Online hep, adj. (rev. March 2018) baseline entry citing the February 12, 1899 witness as \"Part II. 4/2\" without noting the Chicago Chronicle credit.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-107",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Merriam-Webster hep entry adopting OED's 1899 adjective date.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "585ad030f2f400d055499f46e5a2b92f3fea0ba37af1659fdd4ff69e2348f423",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-hep",
+          "summary": "Initial claim synthesis and Red-Team primary-scan reconciliation for CLM-9600-001.",
+          "content_fingerprint": "585ad030f2f400d055499f46e5a2b92f3fea0ba37af1659fdd4ff69e2348f423"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9600-001-01",
+          "claim_id": "CLM-9600-001",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-hep",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9600-109",
+            "CERT-9600-101",
+            "CERT-9600-107"
+          ],
+          "findings": "Independently audited all 3 linked evidence record(s) from prose-stripped blind brief 9603 against raw IIIF/BookReader page scans, front-page mastheads, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP plates from scratch with zero Pass 1 SHA-256 overlaps and verified full diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "585ad030f2f400d055499f46e5a2b92f3fea0ba37af1659fdd4ff69e2348f423",
+          "evidence_fingerprints_at_review": {
+            "CERT-9600-101": "60cb5f29d60b27dd74e4115197ed3058b3741d6b8a908f56d7693e168cfbcce2",
+            "CERT-9600-107": "61e9130ec57e0fb26f2900544aaf43968202c6bc2e9992f574aee2d0f7874bd2",
+            "CERT-9600-109": "41c50e1cbb96471f91aa5d5a92213a772de5d8665fa6ff9e4db6e83be59741e7"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9600-002",
+      "slug": "clm-9600-002",
+      "case_slug": "hep",
+      "headword": "hep",
+      "target_lexeme": "hep, adj. / get hep to",
+      "case_section": "2. Remediating the 1899 Debut & Bridging the 1899–1908 Emergence",
+      "short_label": "Dec. 21, 1902 St. Louis Republic racetrack witness (\"got 'hep' to a mile\")",
+      "statement": "The St. Louis Republic of December 21, 1902 (Part II, [p. 6], cols. 1–2) attests inchoative-prepositional \"got 'hep' to a mile\" in Western thoroughbred racetrack reporting, antedating Green's Dictionary of Slang's 1905 [pub. 1906] baseline for hep, adj. Sense 1 by more than 2 years and supplying the second earliest known witness to hep in English.",
+      "rationale": "Collating Part I (14 pages) and Part II (12 pages, ?sp=15..26) of the December 21, 1902 Sunday issue verifies physical ink \"Mr. Maginn's rail birds got 'hep' to a mile Mr. Crawford worked one Sunday morning\", preceding the May 9, 1903 Cincinnati Enquirer \"Hept\" glossary entry by 4 months and 18 days and Helen Green's 1905/1906 stories by over two years.",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 2,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Verified print currency of inchoative get \"hep\" to in St. Louis racetrack cant on December 21, 1902.",
+        "does_not_establish": "An antedating of OED3's February 12, 1899 opening attestation for simple predicative hep, adj.",
+        "remaining_uncertainty": "None beyond standard archival edition bounds."
+      },
+      "limitations": [
+        "The target word is set in quotation marks (\"hep\"), indicating perceived slang novelty in late-1902 metropolitan sports journalism."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-9600-110",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Primary December 21, 1902 St. Louis Republic Part II, [p. 6], cols. 1–2 scan attesting \"Mr. Maginn's rail birds got 'hep' to a mile\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-104",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Green's Dictionary of Slang hep, adj. baseline opening Sense 1 at 1905 [pub. 1906] in Helen Green.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-102",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "OED Online hepped, adj. baseline citing May 9, 1903 Cincinnati Enquirer \"Hept\", previously the second earliest known witness in the word family.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Green's Dictionary of Slang (Digital ed., 2026)",
+        "entry_and_sense": "hep, adj., Sense 1 (\"aware, sophisticated, in the know\")",
+        "edition_or_revision": "Digital edition, consulted December 2026",
+        "baseline_date": "1905",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://greensdictofslang.com/entry/od24sry",
+        "checked_date": "2026-12-05",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-9600-110",
+        "attested_date": "1902-12-21",
+        "attested_date_precision": "day",
+        "computed_advance_display": "more than 2 years",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "78efcd63ef1a05b10fc5d85dfe1485b452e7624a781c2f1816a14d1afc34c2fa",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-hep",
+          "summary": "Initial claim synthesis and Red-Team primary-scan reconciliation for CLM-9600-002.",
+          "content_fingerprint": "78efcd63ef1a05b10fc5d85dfe1485b452e7624a781c2f1816a14d1afc34c2fa"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9600-002-01",
+          "claim_id": "CLM-9600-002",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-hep",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9600-110",
+            "CERT-9600-104",
+            "CERT-9600-102"
+          ],
+          "findings": "Independently audited all 3 linked evidence record(s) from prose-stripped blind brief 9603 against raw IIIF/BookReader page scans, front-page mastheads, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP plates from scratch with zero Pass 1 SHA-256 overlaps and verified full diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "78efcd63ef1a05b10fc5d85dfe1485b452e7624a781c2f1816a14d1afc34c2fa",
+          "evidence_fingerprints_at_review": {
+            "CERT-9600-102": "8d49d17b06178834965cc31e42219d5f823bee5386813f893c7d3dd6bf632a9e",
+            "CERT-9600-104": "68b4dbd7f3043be1b8b1bc36c6e14be99659f40f163f592221b0aad8f37bf9bc",
+            "CERT-9600-110": "9694f126b1ef0359e25f1ccdbafc78dde6cf93527834ce03d0726742aac7e2b8"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9600-003",
+      "slug": "clm-9600-003",
+      "case_slug": "hep",
+      "headword": "hep",
+      "target_lexeme": "hip, v.5",
+      "case_section": "3. Word-Family Conversions: The 1905 hip, v. & 1914 hepped to Antedatings",
+      "short_label": "Dec. 5, 1905 St. Louis Republic 26-year antedating of verbal hip, v.5",
+      "statement": "The St. Louis Republic of December 5, 1905 (p. 7, col. 7) attests infinitival verbal \"to 'hip' to\" (\"to understand, catch on to\") in a police-court hobo-slang sketch, antedating OED Online hip, v.5 (1932–) by more than 26 years.",
+      "rationale": "Direct high-DPI verification of reel frame 0135 (?sp=7, printed p. 7, col. 7) confirms Special Officer Elmer Skipper Williams asking hobo Thomas Martin \"How do you expect us to 'hip' to the sort of hot air that you've been spielin'?\", unambiguously governed by infinitival marker \"to\" following \"expect us\".",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 3,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Intransitive prepositional verbal conversion hip to (\"understand, be wise to\") in St. Louis print on December 5, 1905.",
+        "does_not_establish": "Transitive causative syntax (\"hip someone to something\") prior to 1907–1932.",
+        "remaining_uncertainty": "None beyond standard archival edition bounds."
+      },
+      "limitations": [
+        "Attests intransitive prepositional syntax (\"to 'hip' to X\") rather than transitive causative syntax (\"hip Y to X\")."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-9600-407",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Primary December 5, 1905 St. Louis Republic p. 7, col. 7 scan attesting \"How do you expect us to 'hip' to the sort of hot air that you've been spielin'?\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-403",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED Online hip, v.5 (rev. March 2018) baseline recording 1932 (Evening Sun, Baltimore) as earliest known evidence.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary Online (OED3)",
+        "entry_and_sense": "hip, v.5",
+        "edition_or_revision": "Revised March 2018 (modified December 2025)",
+        "baseline_date": "1932",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://www.oed.com/dictionary/hip_v5",
+        "checked_date": "2026-12-05",
+        "comparison_kind": "earlier_derivative_or_inflected",
+        "advancing_citation_ref": "CERT-9600-407",
+        "attested_date": "1905-12-05",
+        "attested_date_precision": "day",
+        "computed_advance_display": "more than 26 years",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "dbe733878bc38c907e8aad67766ff7286c6e1f0e09a811d39252a5458e185439",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-hep",
+          "summary": "Initial claim synthesis and Red-Team primary-scan reconciliation for CLM-9600-003.",
+          "content_fingerprint": "dbe733878bc38c907e8aad67766ff7286c6e1f0e09a811d39252a5458e185439"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9600-003-01",
+          "claim_id": "CLM-9600-003",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-hep",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9600-407",
+            "CERT-9600-403"
+          ],
+          "findings": "Independently audited all 2 linked evidence record(s) from prose-stripped blind brief 9603 against raw IIIF/BookReader page scans, front-page mastheads, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP plates from scratch with zero Pass 1 SHA-256 overlaps and verified full diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "dbe733878bc38c907e8aad67766ff7286c6e1f0e09a811d39252a5458e185439",
+          "evidence_fingerprints_at_review": {
+            "CERT-9600-403": "420f23b1aad3e38aefed43be765c634675ab89e747b96818ed6e17d282c791ce",
+            "CERT-9600-407": "36b36467d126f37df8e6488811f61ad66bfbbefa81bcab3d95bec85738e0786e"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9600-004",
+      "slug": "clm-9600-004",
+      "case_slug": "hep",
+      "headword": "hep",
+      "target_lexeme": "hep, v.",
+      "case_section": "3. Word-Family Conversions: The 1905 hip, v. & 1914 hepped to Antedatings",
+      "short_label": "Dec. 19, 1914 Huttig News passive verbal \"was hepped to it\" antedating",
+      "statement": "Clarence L. Cullen's syndicated monologue \"Mousie the Manicurist\" in The Huttig News of December 19, 1914 ([p. 1], col. 4) attests passive participial \"when the family was hepped to it\", antedating OED Online hep, v. (1916–) by more than 1 year.",
+      "rationale": "Whereas May 1903 \"Hept — To get wise or next\" (OED hepped, adj.) represents a predicate adjective/glossary form, passive \"the family was hepped to it\" presupposes transitive causative verb hep (\"inform/put [someone] wise to [something]\") over a year ahead of OED's 1916 baseline.",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 4,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Passive verbal construction \"be hepped to [it]\" in syndicated American newspaper fiction on December 19, 1914.",
+        "does_not_establish": "Finite active transitive \"hep [someone]\" prior to 1916.",
+        "remaining_uncertainty": "Earlier metropolitan printings of Cullen's syndicated \"Mousie the Manicurist\" installment in late 1914 may advance the date by several days or weeks."
+      },
+      "limitations": [
+        "Attests passive participial syntax (\"was hepped to it\") rather than finite active voice."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-9600-410",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Primary December 19, 1914 Huttig News [p. 1], col. 4 scan attesting \"when the family was hepped to it\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-402",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED Online hep, v. (rev. March 2018) baseline dating verbal hep from 1916.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary Online (OED3)",
+        "entry_and_sense": "hep, v.",
+        "edition_or_revision": "Revised March 2018",
+        "baseline_date": "1916",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://www.oed.com/dictionary/hep_v",
+        "checked_date": "2026-12-05",
+        "comparison_kind": "earlier_derivative_or_inflected",
+        "advancing_citation_ref": "CERT-9600-410",
+        "attested_date": "1914-12-19",
+        "attested_date_precision": "day",
+        "computed_advance_display": "more than 1 year",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "e82c1f90b09054ff4010dbb0c00f47b3efc0caf7a7ed090a61ef7de35b64c4ae",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-hep",
+          "summary": "Initial claim synthesis and Red-Team primary-scan reconciliation for CLM-9600-004.",
+          "content_fingerprint": "e82c1f90b09054ff4010dbb0c00f47b3efc0caf7a7ed090a61ef7de35b64c4ae"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9600-004-01",
+          "claim_id": "CLM-9600-004",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-hep",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9600-410",
+            "CERT-9600-402"
+          ],
+          "findings": "Independently audited all 2 linked evidence record(s) from prose-stripped blind brief 9603 against raw IIIF/BookReader page scans, front-page mastheads, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP plates from scratch with zero Pass 1 SHA-256 overlaps and verified full diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "e82c1f90b09054ff4010dbb0c00f47b3efc0caf7a7ed090a61ef7de35b64c4ae",
+          "evidence_fingerprints_at_review": {
+            "CERT-9600-402": "ef40f5383824dfbea9503037527a3fca1625addcf1efdaca1ca731863f6f8272",
+            "CERT-9600-410": "c3ef9611ea8d618384be25f9a2ae1effe412d3c2d3cd74dcb82268c2e44dc2ad"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9600-005",
+      "slug": "clm-9600-005",
+      "case_slug": "hep",
+      "headword": "hep",
+      "target_lexeme": "hep / hip / Joe Hep",
+      "case_section": "4.1 The Nine-Lexicon Pre-1903 Slang Ceiling",
+      "short_label": "Zero epistemic hep/hip/Joe Hep entries across 9 slang/dialect lexicons (1859–1912) & Hapgood (1903)",
+      "statement": "Epistemic hep, hip (\"wise, aware\"), and Joe Hep are completely absent (0 qualifying entries) across nine foundational Anglo-American cant, slang, and regional dictionaries published between 1859 and 1912—including James Maitland's 1891 Chicago American Slang Dictionary—as well as Hutchins Hapgood's May 1903 Autobiography of a Thief.",
+      "rationale": "Page-level inspection of the alphabetical Hea–Hip intervals across Matsell (1859), Hotten (1864/1865), Bartlett (1884), Farmer (1889), Barrère & Leland (1889), Maitland (Chicago, 1891), Clapin ([1902]), Wright EDD Vol. III (1902), and Thornton (1912), alongside full-text verification of Hapgood (1903), confirms zero epistemic entries, bounding general print lexicalization to the late 1890s.",
+      "type": "negative_evidence",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 5,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Total absence of epistemic hep, hip, and Joe Hep from major published Anglo-American slang/dialect lexicons through 1902 (and historical-principles Thornton 1912) and from Hapgood's 1903 New York thief narrative.",
+        "does_not_establish": "Absence of oral circulation in closed 1870s–1890s circus, midway, or police-court subcultures prior to print registration.",
+        "remaining_uncertainty": "None within the ten inspected volumes."
+      },
+      "limitations": [
+        "Published nineteenth-century slang dictionaries lagged oral underworld and tent-show argot by one to two decades."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-9600-301",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Matsell 1859 Vocabulum p. 41: 0x hep / Joe Hep.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-302",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Hotten 1865 [Pref. 1864] Slang Dictionary p. 153: 0x hep.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-303",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Bartlett 1884 Dictionary of Americanisms p. 284: 0x hep.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-304",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Farmer 1889 Americanisms—Old & New p. 294: 0x hep.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-305",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Barrère & Leland 1889 Slang, Jargon & Cant Vol. I p. 459: 0x hep.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-306",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Maitland 1891 Chicago American Slang Dictionary p. 140: 0x hep / Joe Hep alongside circus \"Hey, Rube\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-307",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Clapin [1902] New Dictionary of Americanisms p. 225: 0x hep.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-308",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Wright 1902 English Dialect Dictionary Vol. III p. [143]: HEP cross-referred solely to Heap and Hip (\"rose-hip\", \"hop\").",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-309",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Thornton 1912 American Glossary Vol. I p. 429: 0x pre-1900 hep.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-318",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Hapgood May 1903 Autobiography of a Thief: 0x hep and 0x hip across all 363 leaves.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": {
+        "corpus_identity": "Nine canonical Anglo-American slang/cant/dialect dictionaries (1859–1912) plus Hutchins Hapgood, The Autobiography of a Thief (1903)",
+        "search_date": "2026-12-05",
+        "search_period": "1859-1912",
+        "query_terms": [
+          "hep",
+          "hepp",
+          "hept",
+          "hip",
+          "Joe Hep",
+          "Joe Hepp"
+        ],
+        "search_method": "Direct visual inspection of alphabetical Hea–Hip dictionary pages paired with full-text BookReader inside.php queries across digitized Internet Archive volumes.",
+        "corpus_coverage": "10 complete reference and cant volumes (over 4,800 pages total)",
+        "known_limitations": [
+          "Lexicographical lag behind unrecorded oral circus, carnival, and municipal police-beat speech."
+        ],
+        "qualifying_results_count": 0
+      },
+      "content_fingerprint": "97a0eb893bb6a3ccfd81daff71ad70b0ac498468d8acfac2e80e8a0845710084",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-hep",
+          "summary": "Initial claim synthesis and Red-Team primary-scan reconciliation for CLM-9600-005.",
+          "content_fingerprint": "97a0eb893bb6a3ccfd81daff71ad70b0ac498468d8acfac2e80e8a0845710084"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9600-005-01",
+          "claim_id": "CLM-9600-005",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-hep",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9600-301",
+            "CERT-9600-302",
+            "CERT-9600-303",
+            "CERT-9600-304",
+            "CERT-9600-305",
+            "CERT-9600-306",
+            "CERT-9600-307",
+            "CERT-9600-308",
+            "CERT-9600-309",
+            "CERT-9600-318"
+          ],
+          "findings": "Independently audited all 10 linked evidence record(s) from prose-stripped blind brief 9603 against raw IIIF/BookReader page scans, front-page mastheads, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP plates from scratch with zero Pass 1 SHA-256 overlaps and verified full diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "97a0eb893bb6a3ccfd81daff71ad70b0ac498468d8acfac2e80e8a0845710084",
+          "evidence_fingerprints_at_review": {
+            "CERT-9600-301": "74bd3c954f712053c700ddaf2acac3d00bc7b352f74be1fe5795022f09ec6390",
+            "CERT-9600-302": "122e54bbdbea5b0cc112b84b486f7083956f6e350a2c47a7c0ec8421ef2fdd94",
+            "CERT-9600-303": "30044b5e0d909b068d0a407b2425c8a8a31a967fdd686d779d7c4c092c9f6236",
+            "CERT-9600-304": "dc426db62b3f425b2ecbe402f50766e830a147e2a1cb105f78a87d49d63472e4",
+            "CERT-9600-305": "d49eb2b61d5b702174c460661ac5437a0aa81513f23f2e92f50f4e13f73b77b5",
+            "CERT-9600-306": "c55fae19d5f21255ae26a429316c7f1f5dbe3d1e46f0c4011603f59f6328f0b2",
+            "CERT-9600-307": "594c5177e576bb0858a9ce0c1d68235cbdfaacaf7b9610aef00505536d14d856",
+            "CERT-9600-308": "481d4191a117ec28d960b2401e10fed4fb95cf3bcf3e792aacb7a860e106625b",
+            "CERT-9600-309": "527cad5545dce556eddbc2c6a2f1782ed89472ddb757fe9431fd1c8d5dbb474f",
+            "CERT-9600-318": "80504fd87b111454c8912ffea99391a1e0b8e448bbbed9b69553d371a9f2bc95"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9600-006",
+      "slug": "clm-9600-006",
+      "case_slug": "hep",
+      "headword": "hep",
+      "target_lexeme": "Wolof *hepi / *hipi (xéppi / xippi)",
+      "case_section": "4.2 Paleographic, Phonological & Semantic Refutation of Wolof xéppi / xippi",
+      "short_label": "Multi-axis refutation of the West African Wolof hepi / hipi loan hypothesis",
+      "statement": "The hypothesis deriving American slang hep and hip from West African Wolof hepi / hipi (\"to open one's eyes, be aware\") is contradicted by primary 1855–1923 Senegambian missionary lexicons proving that sub-diaeresis <h̤épi, h̤ipi> encodes voiceless dorsal fricative /x/ (modern Wolof xéppi, xippi), denotes strictly physical eyelid-unclosing rather than cognitive awareness (votu, gis), and lacks any nineteenth-century Afro-Atlantic or Southern American bridge.",
+      "rationale": "400%–600% inspection of the 1855 Spiritan Dakar dictionary, Guy-Grand (1890, leaf n7 & p. 501), Faidherbe (1887, p. 136), and Kobès & Abiven (1923, p. III & p. 146) exposes a paleographic misreading in modern secondary literature: missionary h̤épi / h̤ipi (and 1923 unmarked HIPI, HÉPI vs. aspirate *H) begins with /x/ (\"comme le j espagnol et le ch allemand\"), means strictly physical eyelid-unclosing (opposed to gem), is separated on the same column of Guy-Grand from figurative \"ouvrir les yeux, faire attention, remarquer = votu, gis\", and reverses the attested English chronology (1899/1902 hep -> Oct. 1904 hip).",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 6,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Phonological (/x/ != /h/), semantic (somatic eyelid-opening vs. cognitive votu, gis), and chronological refutation of the Wolof hepi/hipi donor claim.",
+        "does_not_establish": "That African-American jazz musicians played any lesser role in the post-1920 semantic enrichment and global popularization of hep, hip, hepcat, and hipster.",
+        "remaining_uncertainty": "None regarding the 1855–1923 Wolof lexical and orthographic record."
+      },
+      "limitations": [
+        "Evaluates documented nineteenth- and early-twentieth-century Senegambian Wolof lexicons and pre-1900 North American print corpora."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-9600-310",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1855 Dakar Spiritan Dictionnaires français-wolof p. 164 printing sub-diaeresis h̤épi (/x/) solely for physical \"ouvrir les yeux\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-311",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Guy-Grand 1890 Dictionnaire français-volof leaf n7 (/x/ key) & p. 501 separating somatic \"h̤épi, h̤ipi\" from cognitive \"faire attention, remarquer, votu, gis\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-312",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Kobès & Abiven 1923 Dictionnaire volof-français p. III (*H = [h] vs. H = /x/) & p. 146 \"HIPI, HÉPI, v. n. ouvrir les yeux\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-313",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Faidherbe 1887 Langues sénégalaises p. 136 glossing Ouvrir solely as Oubi (0x khepi/hipi).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-106",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Etymonline hep entry noting and rejecting the Wolof etymology.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-108",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Wiktionary hep entry summarizing the disputed Wolof hypothesis.",
+          "witness_note": null
+        },
+        {
+          "ref": "CLM-9600-005",
+          "relationship": "depends_on",
+          "directness": "indirect",
+          "reason": "Nine-lexicon pre-1903 negative ceiling confirming zero nineteenth-century Southern or Gullah print attestations.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "ff8643b8c548bb03cae7035cf160ccf639639d7f5f1d7bfcf99e4c4a7527b0f4",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-hep",
+          "summary": "Initial claim synthesis and Red-Team primary-scan reconciliation for CLM-9600-006.",
+          "content_fingerprint": "ff8643b8c548bb03cae7035cf160ccf639639d7f5f1d7bfcf99e4c4a7527b0f4"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9600-006-01",
+          "claim_id": "CLM-9600-006",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-hep",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9600-310",
+            "CERT-9600-311",
+            "CERT-9600-312",
+            "CERT-9600-313",
+            "CERT-9600-106",
+            "CERT-9600-108",
+            "CLM-9600-005"
+          ],
+          "findings": "Independently audited all 7 linked evidence record(s) from prose-stripped blind brief 9603 against raw IIIF/BookReader page scans, front-page mastheads, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP plates from scratch with zero Pass 1 SHA-256 overlaps and verified full diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "ff8643b8c548bb03cae7035cf160ccf639639d7f5f1d7bfcf99e4c4a7527b0f4",
+          "evidence_fingerprints_at_review": {
+            "CERT-9600-106": "94c49f9343451b2830aacde973d34d2dfef3000c0c13d835c83d64e9e28b4433",
+            "CERT-9600-108": "a7627ba615c20e7988d1b29d3b04a56f2f2ceef21faf226782e9cd31cc534c67",
+            "CERT-9600-310": "a9807acb793cd5bda4fde7c88f2e8677d8535aff83ab4ace9e3add2cd2848706",
+            "CERT-9600-311": "cfd25f3e1ba3e6225bebfe86c78d91c55ba5568e993a9491fbfc2a441a9aaeeb",
+            "CERT-9600-312": "02a2aeebf7381980c878dde2c70e13fc252135819515f87a0da5511b82d11a18",
+            "CERT-9600-313": "602f58d04628ee9abd4c80f3867b5ebf5ee1f6d78c39e392f561337dd9c69f96",
+            "CLM-9600-005": "97a0eb893bb6a3ccfd81daff71ad70b0ac498468d8acfac2e80e8a0845710084"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9600-007",
+      "slug": "clm-9600-007",
+      "case_slug": "hep",
+      "headword": "hep",
+      "target_lexeme": "Saloonkeeper Joe Hep / Cincinnati Detective / Opium \"on the hip\"",
+      "case_section": "4.3 Refuting the Saloonkeeper, Detective & Opium-Pipe Legends",
+      "short_label": "Refutation of Chicago saloonkeeper \"Joe Hep\", Cincinnati detective, and opium-pipe folk etymologies",
+      "statement": "The post-hoc folk etymologies deriving hep from an 1890s Chicago saloonkeeper named \"Joe Hep\", a real Cincinnati police detective named \"Joe Hep\", or opium smokers \"lying on the hip\" are refuted by 1885–1899 Chicago business directories (0x \"Joe Hepp\" saloonkeepers), Jackson & Hellyer's explicit \"legend has it\" framing alongside real Ohio Valley Hepp surname bearers, and Helen Green's strict lexical separation of anatomical \"layin' on the hip\" from epistemic hep.",
+      "rationale": "Marquis's 1886–87 Chicago directory (corroborating Archer Taylor 1952) lists zero \"Joe Hepp\" saloonkeepers; Jackson & Hellyer (1914) treat the Cincinnati detective as underworld legend while 1888 AP dispatches show ordinary Covington brakeman \"Joe Hepp\"; and Helen Green (1906) uses \"layin' on the hip, smokin' up a few\" strictly as a literal posture phrase in the very volume attesting \"I'm hep\" and \"get Joe Hep to\".",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 7,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Non-existence of a documented 1885–1899 Chicago saloonkeeper named \"Joe Hep(p)\" and lexical non-identity between opium-den \"on the hip\" and epistemic hep.",
+        "does_not_establish": "Non-existence of circus/carnival sobriquet \"Joe Hepp\" (which is positively attested in 1906–1913 show-world print).",
+        "remaining_uncertainty": "None regarding Chicago business directories or Helen Green's 1906 usage."
+      },
+      "limitations": [
+        "Informal back-room nicknames of unlicensed Chicago bartenders would not appear under legal proprietors' names in municipal directories."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-9600-204",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1886–87 Marquis Handy Business Directory of Chicago p. 174 confirming 0x \"Joe Hepp\" saloonkeepers.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-203",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Senelick (2010) synthesizing Archer Taylor's 1952 audit of 1885–1899 Chicago directories (0x Joe Hepp saloon owners).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-215",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Jackson & Hellyer (Oct. 3, 1914) p. 43 explicitly framing the Cincinnati detective story as \"fabulous ... the legend has it\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-413",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Jan. 2, 1888 Morning Journal and Courier casualty list documenting real Covington, Ky. brakeman \"Joe Hepp\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-207",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Helen Green 1906 p. 198 keeping literal opium-den posture \"layin' on the hip, smokin' up a few\" separate from epistemic hep.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-201",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Green's Dictionary of Slang joe hep, n. entry.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-202",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Green's Dictionary of Slang joe hep, adj. entry citing Maurer 1940.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "a0a5c8cac49f630e0cd715700900060f78fbb612c9225233109ab37f9d5287ac",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-hep",
+          "summary": "Initial claim synthesis and Red-Team primary-scan reconciliation for CLM-9600-007.",
+          "content_fingerprint": "a0a5c8cac49f630e0cd715700900060f78fbb612c9225233109ab37f9d5287ac"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9600-007-01",
+          "claim_id": "CLM-9600-007",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-hep",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9600-204",
+            "CERT-9600-203",
+            "CERT-9600-215",
+            "CERT-9600-413",
+            "CERT-9600-207",
+            "CERT-9600-201",
+            "CERT-9600-202"
+          ],
+          "findings": "Independently audited all 7 linked evidence record(s) from prose-stripped blind brief 9603 against raw IIIF/BookReader page scans, front-page mastheads, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP plates from scratch with zero Pass 1 SHA-256 overlaps and verified full diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "a0a5c8cac49f630e0cd715700900060f78fbb612c9225233109ab37f9d5287ac",
+          "evidence_fingerprints_at_review": {
+            "CERT-9600-201": "eaebf358dd4f3dece6075eac63779465a7f9eed9bcc33cdfdcc40fa745fb2431",
+            "CERT-9600-202": "e62fb6e592a92b04af34be47e928d0f6621bb7fe6d2ebc141c4c66811db790de",
+            "CERT-9600-203": "409080406ed0fb3664e7cec837f805c3d4a6ee80dec21c9ef2bca9836be3fb68",
+            "CERT-9600-204": "7e878e789b94dd2187f9e04f899f4ee6de8b458d6a33e700122d02a8f39bf771",
+            "CERT-9600-207": "231ef6c9fabdd39e3279cd96cf938a11ca47a56871d7e676f1ae92f282984d2c",
+            "CERT-9600-215": "1edc9ffa1e0fb84128efabaa4ece2c9c222c8fe37d03e3de034fb74f5408ae01",
+            "CERT-9600-413": "1d451ec9d3604fdf3cc2bf5feec61817d901fc48c109a672df0dae8d3c90465a"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9600-008",
+      "slug": "clm-9600-008",
+      "case_slug": "hep",
+      "headword": "hep",
+      "target_lexeme": "hep, adj. & Joe Hep",
+      "case_section": "5. Positive Synthesis: Drill-Cadence \"Hep! Hep!\" × Circus \"Joe Hepp\" Convergence",
+      "short_label": "1890s Midwestern convergence of U.S. Army drill-cadence \"Hep! Hep!\" with circus \"Joe Hepp\"",
+      "statement": "Epistemic hep (\"in the know, alert, wise to\") emerged in late-nineteenth-century Chicago and Midwestern street, circus, carnival, and racetrack vernacular via convergence of the U.S. Army marching-cadence step call \"Hep! Hep!\" (\"in step, coordinated\", figuratively attested by 1890 and predicatively as \"it's hep\" on February 12, 1899) with the circus and midway sobriquet \"Joe Hepp\" / \"Joe Hep\" (compounding cant JOE \"wise\" with Hep(p)).",
+      "rationale": "Both donor streams co-circulated in the exact milieu and moment of emergence: U.S. drill cadence \"Hep, hep\" was already used figuratively for keeping step with progress on May 8, 1890 and appears as predicative \"So, it's hep\" on p. 17 of the exact February 12, 1899 Washington Times issue carrying \"I'm hep\" on p. 13; simultaneously, Helen Green's 1906 circus shell-game hinge \"get Joe Hep to\", Louis E. Cooke's 1913 W. W. Cole's Circus memoir, Warren A. Patrick's Chicago \"Joe Hepp\" Clipper column, and Jackson & Hellyer's 1914 JOE (\"Wise; sophisticated\") anchor the show-world persona.",
+      "type": "derivation",
+      "assessment": "partially_supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 8,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Primary pre-1899/1899 figurative and predicative drill-cadence \"hep\" alongside 1906–1914 circus/cant \"Joe Hep(p)\" syntactic bridges in the exact geographic and social corridor where epistemic hep arose.",
+        "does_not_establish": "A single pre-1899 manuscript or circus route-book text explicitly recording the moment drill \"Hep!\" and circus \"Joe Hepp\" fused into standalone predicate \"I'm hep\".",
+        "remaining_uncertainty": "Whether circus sobriquet \"Joe Hepp\" (recalled from the 1870s–1880s by Cooke in 1913) preceded and yielded clipped hep, or crystallized interactively alongside drill-step \"hep\" (\"in step\") in 1890s Midwestern street slang."
+      },
+      "limitations": [
+        "Louis E. Cooke's February 15, 1913 New York Clipper memoir of 1870s W. W. Cole's Circus \"Joe Hepp\" is retrospective by roughly thirty-five years."
+      ],
+      "resolution_criteria": [
+        "Recovery of pre-1899 printed or manuscript attestations of \"Joe Hep(p)\" or adjectival \"hep\" in 1875–1898 circus route books, carnival couriers, or Chicago police-court columns."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-9600-315",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "May 8, 1890 Sharp County Record figurative progress-march step call \"Hep, hep, hep right hep\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-316",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Dec. 14, 1898 Daily Morning Journal and Courier Spanish-American War camp cadence \"the hoarse 'hep, hep,'\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-317",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Feb. 12, 1899 Washington Times Part 2, p. 17, col. 7 marching songs (\"Hep! Hep!\" & predicative \"So, it's hep\") in the exact same issue as CERT-9600-109.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-206",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Helen Green 1906 p. 316 circus shell-game syntactic bridge \"can't get Joe Hep to which shell the pea's under?\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-213",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Louis E. Cooke Feb. 15, 1913 New York Clipper p. 10 memoir identifying \"Joe Hepp\" on W. W. Cole's Shows.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-214",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Warren A. Patrick Feb. 15, 1913 New York Clipper p. 11 Tent Show Directory edited from Chicago as \"Joe Hepp\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-216",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Jackson & Hellyer Oct. 3, 1914 p. 50 defining underworld JOE as \"Wise; sophisticated. See 'Hep,' of which 'JOE' and 'JAKE' are subdivisions\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CLM-9600-001",
+          "relationship": "depends_on",
+          "directness": "direct",
+          "reason": "Establishes pre-February 12, 1899 Chicago Chronicle street/police-beat emergence.",
+          "witness_note": null
+        },
+        {
+          "ref": "CLM-9600-006",
+          "relationship": "depends_on",
+          "directness": "indirect",
+          "reason": "Eliminates the competing West African Wolof donor conjecture.",
+          "witness_note": null
+        },
+        {
+          "ref": "CLM-9600-007",
+          "relationship": "depends_on",
+          "directness": "indirect",
+          "reason": "Eliminates the Chicago saloonkeeper, Cincinnati detective, and opium-pipe folk myths.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "8bd10dc2010f901bf78b160cf8737784a4b5ef9fcce5b9e4ba1e7cffc64f0566",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-hep",
+          "summary": "Initial claim synthesis and Red-Team primary-scan reconciliation for CLM-9600-008.",
+          "content_fingerprint": "8bd10dc2010f901bf78b160cf8737784a4b5ef9fcce5b9e4ba1e7cffc64f0566"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9600-008-01",
+          "claim_id": "CLM-9600-008",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-hep",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9600-315",
+            "CERT-9600-316",
+            "CERT-9600-317",
+            "CERT-9600-206",
+            "CERT-9600-213",
+            "CERT-9600-214",
+            "CERT-9600-216",
+            "CLM-9600-001",
+            "CLM-9600-006",
+            "CLM-9600-007"
+          ],
+          "findings": "Independently audited all 10 linked evidence record(s) from prose-stripped blind brief 9603 against raw IIIF/BookReader page scans, front-page mastheads, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP plates from scratch with zero Pass 1 SHA-256 overlaps and verified full diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "8bd10dc2010f901bf78b160cf8737784a4b5ef9fcce5b9e4ba1e7cffc64f0566",
+          "evidence_fingerprints_at_review": {
+            "CERT-9600-206": "5a4053d191260fc18c891ec3c2ac3d14710b2bdf630032b87870f9a51700ea5d",
+            "CERT-9600-213": "e6d0079d821b33098fa843ce9784174ab58df2f6da4149c93c23e433e4f63e5f",
+            "CERT-9600-214": "bc51eaea6381556539a6990cbe7fcbdd3dfe1248c6ac99c54277e4749c80edf3",
+            "CERT-9600-216": "04b936915794b81a66358671a1265fb415e0fb18c0d1e1ab1b01750f396c1006",
+            "CERT-9600-315": "e0275672839b684bab8ae4304be83d5c1116c34e6e5a5867b21d1983240ae5ae",
+            "CERT-9600-316": "de247c2a8cb748171ac83bc98df8dceef04ccf11506718597a4bd63b5766af65",
+            "CERT-9600-317": "37a56280c272ff4cb7cc6d152aaa3ba6ed686006ec75bec66aee9e3867cca801",
+            "CLM-9600-001": "585ad030f2f400d055499f46e5a2b92f3fea0ba37af1659fdd4ff69e2348f423",
+            "CLM-9600-006": "ff8643b8c548bb03cae7035cf160ccf639639d7f5f1d7bfcf99e4c4a7527b0f4",
+            "CLM-9600-007": "a0a5c8cac49f630e0cd715700900060f78fbb612c9225233109ab37f9d5287ac"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9600-009",
+      "slug": "clm-9600-009",
+      "case_slug": "hep",
+      "headword": "hep",
+      "target_lexeme": "hep ~ hip ~ hept -> Hep Bird / hepcat / hepster",
+      "case_section": "2. Remediating the 1899 Debut & Bridging the 1899–1908 Emergence",
+      "short_label": "1904–1922 hep -> hip vowel-raising trajectory, hept allomorphy, and swing-era compound bridge",
+      "statement": "Raised-vowel hip, adj. (October 1904 Hobart; October 8, 1906 Los Angeles Herald; March 7, 1910 San Francisco Call) and excrescent-dental hept (1903; April 26, 1911 Nome Daily Nugget) developed as secondary American variants of earlier hep (1899, 1902), with speakers explicitly remarking by December 27, 1922 (\"Once your friends put you hep but now they put you hip\") on the generational vowel shift alongside 1922 vaudeville \"the Hep Bird\" prior to 1937–1939 swing-era hepcat, hepster, and hepped up.",
+      "rationale": "Chronological alignment across eighteen primary witnesses from 1904 to 1922—anchored against OED and Merriam-Webster 1914–1939 derivative baselines—demonstrates continuous syntactic identity across hep to, hip to, and hept to, Hobart's own 1904 hip -> 1908 hep oscillation, and explicit 1922 speaker awareness of hip superseding hep.",
+      "type": "phonological",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 9,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Secondary chronological and syntactic derivation of hip (Oct. 1904–) and hept (1903–1911) from hep (1899–) and explicit 1922 metalinguistic recognition of the hep -> hip shift.",
+        "does_not_establish": "Pre-1931 print attestations of closed swing-era compounds hepcat (1937) or hepster (1938).",
+        "remaining_uncertainty": "None beyond standard archival edition bounds."
+      },
+      "limitations": [
+        "Swing-era compounds hepcat (1937), hepster (1938), and affective hepped up (1939) remain post-1930 developments documented via lexicographical baselines."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-9600-111",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Hobart Oct. 1904 Jim Hickey p. 15 earliest raised-vowel \"are you hip?\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-103",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED Online hip, adj. (1904–) baseline.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-105",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Green's Dictionary of Slang hip, adj. baseline showing 1904->1917 gap.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-116",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Oct. 8, 1906 Los Angeles Herald Personals \"Hube got hip.\" bridging 1904–1917 gap.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-211",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Mar. 7, 1910 San Francisco Call \"hip to the fact that...\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-212",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Apr. 26, 1911 Nome Daily Nugget excrescent-dental \"get hept to\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-112",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Aug. 20, 1905 NY Sun \"I got hep to that\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-113",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Aug. 28, 1905 Washington Times \"Fitz gets hep that...\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-114",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Oct. 7, 1905 Montgomery Advertiser \"Are you hep?\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-115",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Nov. 4, 1905 Evening Star \"not 'hep' to the boarding house game\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-205",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Helen Green 1906 p. 31 \"'I'm hep,' said Terence\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-408",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Dec. 17, 1905 Birmingham Age-Herald \"put him hep to\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-209",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Nov. 29, 1907 NY Sun 4-token newsboy \"put yuh hep tuh dis\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-117",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Chester Apr. 1908 Wallingford p. 441 \"I was hep to you\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-409",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "May 10, 1908 NY Sun \"put me hep to it\" & \"got hep to me\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-118",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Aug. 21, 1908 Virginia Enterprise showing Hobart shifting back to \"hep to\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-208",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Helen Green Oct. 1908 Maison de Shine p. 61 \"be put hep to everything\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-210",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Aug. 1, 1909 Birmingham Age-Herald streetcar grafter \"always put me hep\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-217",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Sinclair Lewis Sept. 1922 Babbitt p. 172 animate vaudeville compound \"the Hep Bird\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-218",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Dec. 27, 1922 Bemidji Daily Pioneer explicit observation \"Once your friends put you hep but now they put you hip.\"",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-401",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "OED Online hep, n.2 (1914–) baseline.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-404",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "OED Online hepcat, n. (1937–) baseline.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-405",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "OED Online hepster, n. (1938–) baseline.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-406",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Merriam-Webster hepped up (1939) baseline.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "18693bb5c785bf10f3cf925e4baecb43c64a91a3f0db7ea1a1bd791682dfb83d",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-hep",
+          "summary": "Initial claim synthesis and Red-Team primary-scan reconciliation for CLM-9600-009.",
+          "content_fingerprint": "18693bb5c785bf10f3cf925e4baecb43c64a91a3f0db7ea1a1bd791682dfb83d"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9600-009-01",
+          "claim_id": "CLM-9600-009",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-hep",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9600-111",
+            "CERT-9600-103",
+            "CERT-9600-105",
+            "CERT-9600-116",
+            "CERT-9600-211",
+            "CERT-9600-212",
+            "CERT-9600-112",
+            "CERT-9600-113",
+            "CERT-9600-114",
+            "CERT-9600-115",
+            "CERT-9600-205",
+            "CERT-9600-408",
+            "CERT-9600-209",
+            "CERT-9600-117",
+            "CERT-9600-409",
+            "CERT-9600-118",
+            "CERT-9600-208",
+            "CERT-9600-210",
+            "CERT-9600-217",
+            "CERT-9600-218",
+            "CERT-9600-401",
+            "CERT-9600-404",
+            "CERT-9600-405",
+            "CERT-9600-406"
+          ],
+          "findings": "Independently audited all 24 linked evidence record(s) from prose-stripped blind brief 9603 against raw IIIF/BookReader page scans, front-page mastheads, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP plates from scratch with zero Pass 1 SHA-256 overlaps and verified full diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "18693bb5c785bf10f3cf925e4baecb43c64a91a3f0db7ea1a1bd791682dfb83d",
+          "evidence_fingerprints_at_review": {
+            "CERT-9600-103": "192ba5da5d5cad72da87b99a701c79fb2418f5a3e7e40003f17f6296fcbff443",
+            "CERT-9600-105": "026a196b1bc7070eebcac1c5105cebea1efd9d1d5b2ecc6d0bac30ea4380e922",
+            "CERT-9600-111": "27804d6a25346ba688b5c8f005e74154829db33a02517679b6e0e70a0ba9fcee",
+            "CERT-9600-112": "ae257921afe9e84e9e2c2a21c5bcf00143d83540db026c7d154eba97e0670988",
+            "CERT-9600-113": "8ed5f85a64f1bea0defd32de5c38bd229878af780cc7b25812577e384a695b22",
+            "CERT-9600-114": "f6afe2f163db42edb60d596b6da97c735289631263dccd8bebb1aab430ff8b7a",
+            "CERT-9600-115": "36ea6f0ff5f3a292d798cfbfdf770730bcb008571217dd5ebb1a7bf1dca4b6d2",
+            "CERT-9600-116": "a03c339db36f27537fe33ace48d932a872e9029ae96cd508e0a7113da67f0b5e",
+            "CERT-9600-117": "8734ab7d9697b72fc809dbd6efb1ef5c39fadc04cc791f0656020722644eb84a",
+            "CERT-9600-118": "faf5e8fed6720dac6e8e3aa787c60d646ba6625c57613d708a44ca7bb17c41ee",
+            "CERT-9600-205": "30c3e4b155055aaa6e8da35565107fd840b9cf992f3323fe8342fe40b7f15ca6",
+            "CERT-9600-208": "28f2398cbf8e2227e8f556f2b119151e662bc45e95793cb3b472032c1287d364",
+            "CERT-9600-209": "4dfa321ad16b867f2decc163e0054874031d6141ab5d766fed932c476b23e555",
+            "CERT-9600-210": "ea31aba4742f0200908399b8c6d035551777e29772af0a7d399f9c3d6db4a99d",
+            "CERT-9600-211": "a96e7ad2bbee5c6e26fe885e296ec1e4aefce778ce165c8ac4ac6debb5821763",
+            "CERT-9600-212": "e2f50abd15c0e8c20a84212e4819b046a2f111afbc8dda578c804d38f86323c9",
+            "CERT-9600-217": "0341f44e180a78de915e7c5ceb3140708b4240a59689d4698c42a561cdf0984c",
+            "CERT-9600-218": "c9c290575621772c689548abd4cee7be64ae6ce1cf625e06bd9cff3cee83eb62",
+            "CERT-9600-401": "966db38b13d4d13f180221bbe3d1c4591693dfbf6d1b197e76f019e3b5eb6007",
+            "CERT-9600-404": "a1477dce3f8045d7cfd386d8d6755132f01c93c5c5517eb0c8a1c20a0fd55072",
+            "CERT-9600-405": "fd7c3cada69aecb6078cf64c6bfe6e61a38c35814cd7e4b14a089bb3fc070bea",
+            "CERT-9600-406": "aa67d6abe7191605b5abdaa9100c342789a31f33fbfa8f3a9af6b55a980e6722",
+            "CERT-9600-408": "2b282d5dbb25bc2203a1f9ccd1ffb8c64832775b80faf77f24e7feac1da8a45c",
+            "CERT-9600-409": "9933885037a2d3961135c12df7c6b1e4d1c582384f19c6d586ddacaf6bd224dc"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-9600-010",
+      "slug": "clm-9600-010",
+      "case_slug": "hep",
+      "headword": "hep",
+      "target_lexeme": "Trap B/C homographs & OCR mirages",
+      "case_section": "6. Archival Hazard Controls: Eye-Dialect, Line-Wraps & Dirty OCR",
+      "short_label": "Disqualification of 1880–1921 dialectal he'p/hepped, Hep-burn line-wraps, foul-case hept, and OCR mirages",
+      "statement": "Apparent pre-1899 and early-twentieth-century newspaper matches for hep, hept, hepped, hip to, Joe Hep, and Johnny Hep in raw OCR indices resolve upon physical letterpress inspection to Southern l-vocalized eye-dialect <he'p / hepped> (\"help / helped\"), end-of-line hyphenations of surname Hepburn, an 1880 foul-case misprint (\"hept up\" for \"kept up\"), broken-serif OCR misreads (\"kept to\" -> \"hept to\"; \"trip to\" -> \"hip to\"), and the unrelated 1819 German Hep-Hep riot cry.",
+      "rationale": "High-DPI page and column verification across eight targeted Trap B/C/D newspaper witnesses (1880–1921) demonstrates exact paleographic and syntactic mechanisms generating phantom pre-1899 hits in full-text newspaper searches.",
+      "type": "source_relationship",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 10,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Paleographic and linguistic disqualification of representative 1880–1921 dialectal, onomastic, compositorial, and neural-OCR false positives.",
+        "does_not_establish": "That genuine pre-February 1899 Chicago street-slang printings cannot exist in unindexed newspapers.",
+        "remaining_uncertainty": "None regarding the eight inspected primary newspaper pages."
+      },
+      "limitations": [
+        "Covers the primary classes of false positives surfaced across Chronicling America / American Stories (1860–1930)."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-9600-411",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Jan. 24, 1885 Arkansaw Traveler eye-dialect \"hepped him grease his wagon\" = \"helped\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-412",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Aug. 16, 1884 Arkansaw Traveler pairing <he'p me> with <be hepped> (\"help me ... be helped\").",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-414",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Sept. 2, 1904 Montgomery Advertiser end-of-line split \"Joe Hep- / burn\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-415",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Dec. 27, 1921 New York Tribune col. 7 boxing split \"Johnny Hep- / burn\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-416",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Aug. 12, 1880 Morning Journal and Courier foul-case lead type \"hept up\" for \"kept up\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-417",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Dec. 28, 1904 St. Louis Republic broken-serif OCR \"hept to\" for physical ink \"Powell kept to\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-418",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Sept. 7, 1898 Arizona Republican ligature OCR \"hip to\" for physical ink \"business trip to\".",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-9600-314",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Aug. 29, 1883 Indiana State Sentinel control for 1819 German antisemitic \"Hep, hep, hurrah!\" riot cry.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "dd68520662918a221f181775de0ef828181e632f638cdeb15133bf79b9c90b14",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-hep",
+          "summary": "Initial claim synthesis and Red-Team primary-scan reconciliation for CLM-9600-010.",
+          "content_fingerprint": "dd68520662918a221f181775de0ef828181e632f638cdeb15133bf79b9c90b14"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-9600-010-01",
+          "claim_id": "CLM-9600-010",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-hep",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9600-411",
+            "CERT-9600-412",
+            "CERT-9600-414",
+            "CERT-9600-415",
+            "CERT-9600-416",
+            "CERT-9600-417",
+            "CERT-9600-418",
+            "CERT-9600-314"
+          ],
+          "findings": "Independently audited all 8 linked evidence record(s) from prose-stripped blind brief 9603 against raw IIIF/BookReader page scans, front-page mastheads, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP plates from scratch with zero Pass 1 SHA-256 overlaps and verified full diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "dd68520662918a221f181775de0ef828181e632f638cdeb15133bf79b9c90b14",
+          "evidence_fingerprints_at_review": {
+            "CERT-9600-314": "36f66230f8a864371034bff6a1ac2d9f0e80b2ed6989e0e6397044cec0cd834e",
+            "CERT-9600-411": "8415f5f70a8bb73647295a1a879b24067dc87e65c056a9805b985d26be7e898f",
+            "CERT-9600-412": "96069db2eb903c50adfd9bb457305b2a63befcac8011324f30274ef345c7d41e",
+            "CERT-9600-414": "77c4d68a84a31fec3e470f747cbdc51f18e340192bf0b9493868775c17a35dbb",
+            "CERT-9600-415": "1dcab6f2e95ec149ddae2a2ed221dff9e16d3387b1d01e00a3a16c8848b3c7d5",
+            "CERT-9600-416": "76982a5c96e4030c8c62f36f34076a83b65a4d76a1890258065230ef1c3dfe60",
+            "CERT-9600-417": "032f9d00d83d3ac3e40912a926354150d317ffea6f2a66eb1a7f0284a77895de",
+            "CERT-9600-418": "8004d04eb63c1a3c58bb26d1c217f5020de6d86923e53cc1607beb6be87defb8"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    }
+  ]
+}
