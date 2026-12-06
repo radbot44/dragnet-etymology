@@ -305,6 +305,48 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(res["pull_request"]["pr_number"], 56)
         self.assertEqual(calls, [("open_case_pull_request", {"run_id": "RUN-5200-cahoots", "draft": False})])
 
+    def test_per_case_r2_scan_manifest_merge(self):
+        import validate_claims
+        import validate_submission
+
+        sha_base = "a" * 64
+        sha_case_a = "b" * 64
+        sha_override = "c" * 64
+        with TemporaryDirectory() as directory:
+            pub = Path(directory) / "public"
+            (pub / "data" / "r2-scan-manifests").mkdir(parents=True)
+            (pub / "data" / "r2-scan-manifest.json").write_text(
+                json.dumps({
+                    "/scans/legacy/CERT-100-101.webp": {"bytes": 1000, "sha256": sha_base},
+                    "/scans/alpha/CERT-200-101.webp": {"bytes": 1111, "sha256": sha_base},
+                }),
+                encoding="utf-8",
+            )
+            (pub / "data" / "r2-scan-manifests" / "alpha.json").write_text(
+                json.dumps({
+                    "/scans/alpha/CERT-200-101.webp": {"bytes": 2222, "sha256": sha_override},
+                    "/scans/alpha/CERT-200-102.webp": {"bytes": 3333, "sha256": sha_case_a},
+                }),
+                encoding="utf-8",
+            )
+
+            merged_claims = validate_claims.read_scan_manifest(pub)
+            self.assertEqual(merged_claims["/scans/legacy/CERT-100-101.webp"]["sha256"], sha_base)
+            self.assertEqual(merged_claims["/scans/alpha/CERT-200-101.webp"]["sha256"], sha_override)
+            self.assertEqual(merged_claims["/scans/alpha/CERT-200-102.webp"]["bytes"], 3333)
+
+            merged_sub, errs = validate_submission.load_r2_scan_manifest(pub)
+            self.assertEqual(errs, [])
+            self.assertEqual(merged_sub, merged_claims)
+
+            # Duplicate entry across two per-case manifests must report an error
+            (pub / "data" / "r2-scan-manifests" / "beta.json").write_text(
+                json.dumps({"/scans/alpha/CERT-200-102.webp": {"bytes": 3333, "sha256": sha_case_a}}),
+                encoding="utf-8",
+            )
+            _, dup_errs = validate_submission.load_r2_scan_manifest(pub)
+            self.assertTrue(any("Duplicate scan entry" in e for e in dup_errs))
+
 
 if __name__ == "__main__":
     unittest.main()
