@@ -146,7 +146,7 @@ def build_migration(
             status = "LIVE_ON_DRAGNET"
             slug = str((pub_ledger or {}).get("ledger_id") or t.get("case_slug") or slugify(hw))
             case_num_str = str((pub_ledger or {}).get("case_number", ""))
-            m_blk = re.search(r"(\d{3,4})", case_num_str)
+            m_blk = re.search(r"(\d{3,})", case_num_str)
             assigned_block = int(m_blk.group(1)) if m_blk else None
             band = "PUBLISHED"
             sort_tuple = (90, int(tid.split("-")[1]))

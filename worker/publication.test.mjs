@@ -195,3 +195,22 @@ test('off-board publish leaves open-questions.json untouched', async t => {
   assert.ok(!res.committed_files.includes('public/data/open-questions.json'));
   assert.ok(!treeBody.tree.some(entry => entry.path === 'public/data/open-questions.json'));
 });
+
+test('upload_proof_scan accepts 5-digit block cert_id (e.g. CERT-10300-107)', async () => {
+  const bytes = Buffer.from('RIFF0000WEBPfiveDigitBlock');
+  const objects = new Map();
+  const SCANS = {
+    head: key => objects.get(key),
+    put(key, data, metadata) {
+      objects.set(key, { size: data.length, ...metadata });
+    },
+  };
+  const plate = await call('upload_proof_scan', {
+    case_slug: 'stash',
+    cert_id: 'CERT-10300-107',
+    publication_year: 1900,
+    image_base64: bytes.toString('base64'),
+  }, { SCANS });
+  assert.equal(plate.hosted_path, '/scans/stash/CERT-10300-107.' + plate.sha256 + '.webp');
+  assert.equal(plate.bytes, bytes.length);
+});

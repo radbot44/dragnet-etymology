@@ -85,7 +85,7 @@ RAW_SCORE_KV_RE = re.compile(
 )
 FOUR_DEC_PAREN_RE = re.compile(r"\(\s*\d\.\d{4}\s*\)")
 DECIMAL_YEAR_RE = re.compile(r"(-?\b\d+)\.(\d+)\s*(yrs?|years?)\b", re.IGNORECASE)
-CERT_ID_RE = re.compile(r"\b(CERT-\d{3,4}-\d{3}[A-Za-z]?)\b")
+CERT_ID_RE = re.compile(r"\b(CERT-\d{3,}-\d{3}[A-Za-z]?)\b")
 MAX_SCAN_BYTES = 5 * 1024 * 1024
 
 PUBLICATION_STATUS_DEFAULTS = {
