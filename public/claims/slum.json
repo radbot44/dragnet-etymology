@@ -1,0 +1,1470 @@
+{
+  "schema_version": "1.0",
+  "claim_ledger_id": "slum",
+  "case_slug": "slum",
+  "case_number": "Case 10100",
+  "target_id": "TGT-144",
+  "headword": "slum",
+  "updated_at": "2026-12-05",
+  "summary_note": "Ten structured SHA-256 v1.0 claims and ten embedded independent Red-Team reviews covering the 6-lexicon 1699–1811 zero ceiling, 1718/1782/[1791] sub-lexicographical witnesses, Vaux 1812/1819 room vs. Egan 1821 back-slums semantics, April 8, 1824 Wilmingtonian / NY National Advocate unprefixed slums (-1y vs. OED3/M-W 1825), June 1855 slum-dom (-23y), August 6, 1884 slumlord (-10y) & June 3/14, 1884 slumming party (-14y), March 9, 1895 pitchman slum (-5y), Hooson 1747 'A SLAWM.' calibration & donor refutations, colloquial slum ('slumber') × pejorative sl- synthesis, and six Trap A–C shields.",
+  "claims": [
+    {
+      "id": "CLM-10100-001",
+      "slug": "clm-10100-001",
+      "case_slug": "slum",
+      "headword": "slum",
+      "target_lexeme": "slum, n.2",
+      "case_section": "2. Pre-1812 Sub-Lexicographical Cant Trajectory & the Six-Lexicon Zero Ceiling",
+      "short_label": "Six-lexicon 1699–1811 zero-headword ceiling & 1838/1849 polite-prose controls",
+      "statement": "Across six canonical early modern and Georgian canting and general English dictionaries published between c. 1699 and 1811—B. E. ([c. 1699]), A New Canting Dictionary (1725), Johnson (1755), Grose (1785 1st ed.), Tufts (1807), and Clarke's Lexicon Balatronicum (1811)—nominal slum occurs zero times as a headword, and remains absent (0x) across all three volumes of Dickens's Oliver Twist (1838) and Beames's 'The Rookeries of London' in The Anglo-Saxon (April 1849).",
+      "rationale": "Direct visual inspection of alphabetical Slu–Sly lexicon pages (including Grose's displaced SLUG block on sig. [Y1v] and Tufts's Dover flash glossary printing 'Qua  a jail') paired with full-volume OCR sweeps of Oliver Twist and The Anglo-Saxon Vol. I confirms complete lexicographical exclusion before Vaux (1812/1819) and persistent register avoidance in polite pre-1850 prose.",
+      "type": "negative_evidence",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 1,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Complete absence of nominal slum from six standard and canting dictionaries (1699–1811) and two major London low-life / rookery texts (1838, 1849).",
+        "does_not_establish": "Absence of slum from unrecorded oral cant or ephemeral courtroom/broadside speech prior to 1812.",
+        "remaining_uncertainty": "Surviving unindexed 18th-century provincial cant broadsides or manuscript gaol glossaries outside digitized repositories could preserve additional pre-1812 tokens."
+      },
+      "limitations": [
+        "Printed canting dictionaries exhibit substantial lag behind spoken London flash and provincial criminal argot."
+      ],
+      "resolution_criteria": [
+        "Collation of unindexed 18th-century British sessions papers and manuscript thief-taker notebooks."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-10100-304",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "B. E. [c. 1699] sig. L3r passes directly from Slug to Slur with 0x Slum.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-305",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "A New Canting Dictionary (1725) sig. [O4r] passes directly from SLUG to SLUR with 0x SLUM.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-306",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Johnson's Dictionary Vol. II (April 15, 1755) sig. 18N2r passes from SLU'ICY to TO SLU'MBER with 0x SLUM.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-307",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Grose's Vulgar Tongue 1st ed. (1785) sig. Y1r–[Y1v] (including displaced SLUG block) contains 0x SLUM.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-110",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Henry Tufts's 1807 Flash Language glossary (pp. 316–317) records 'Qua  a jail' and 0x slum.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-308",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Clarke's Lexicon Balatronicum (1811) sig. O3r passes from SLUICE YOUR GOB to SLUR with 0x SLUM.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-209",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Dickens's Oliver Twist (Nov. 1838, 3 vols.) contains 0x slum/slums even in Field-lane scenes ('Plummy and slam!').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-212",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Rev. Thomas Beames's 'The Rookeries of London' (The Anglo-Saxon, Vol. I, Part II, April 1849) contains 0x slum/slums.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": {
+        "corpus_identity": "Six Anglo-American canting and general dictionaries (c. 1699–1811) plus Dickens's Oliver Twist (1838, 3 vols.) and Beames's Rookeries of London in The Anglo-Saxon Vol. I (1849)",
+        "search_date": "2026-12-05",
+        "search_period": "1699-1849",
+        "query_terms": [
+          "slum",
+          "slums",
+          "ſlum",
+          "back-slum",
+          "back slums"
+        ],
+        "search_method": "Direct visual collation of alphabetical Slu–Sly dictionary signatures paired with full-volume BookReader OCR sweeps across digitized Internet Archive witnesses.",
+        "corpus_coverage": "8 complete primary reference and literary/sociological works spanning 1699–1849",
+        "known_limitations": [
+          "Published canting lexicons copy heavily from earlier editions (B. E. -> 1725; Grose 1785 -> Clarke 1811) and omit ephemeral oral slang."
+        ],
+        "qualifying_results_count": 0
+      },
+      "content_fingerprint": "fee7268df1cdb075cfcba7dbc4a966cb83a2dc943821d1519c308c1381fc21bc",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-slum",
+          "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-001.",
+          "content_fingerprint": "fee7268df1cdb075cfcba7dbc4a966cb83a2dc943821d1519c308c1381fc21bc"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10100-001-01",
+          "claim_id": "CLM-10100-001",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-slum",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10100-304",
+            "CERT-10100-305",
+            "CERT-10100-306",
+            "CERT-10100-307",
+            "CERT-10100-110",
+            "CERT-10100-308",
+            "CERT-10100-209",
+            "CERT-10100-212"
+          ],
+          "findings": "Independently audited all 8 linked evidence record(s) from prose-stripped blind brief 5703 against raw IIIF/BookReader page scans, frontmatter/masthead imprints, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP proof plates from scratch with zero Pass 1 SHA-256 overlaps and verified diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "fee7268df1cdb075cfcba7dbc4a966cb83a2dc943821d1519c308c1381fc21bc",
+          "evidence_fingerprints_at_review": {
+            "CERT-10100-110": "381afe178c5d33209c973b1f13241953328780d0fcd60274c804a8a5171fd58e",
+            "CERT-10100-209": "3f4eb916da41e35ab9918d3359659aef5cd558430a92d61245753f7a604e9bbb",
+            "CERT-10100-212": "1a6661165f9cbefe7434ca77f29cdf3d212916ba2c3ecf5b15343acbdd0e034e",
+            "CERT-10100-304": "f1dbc6fc0303fd18d0f397c881c6c36cdde9ce23179c958f04c20b4f9467b019",
+            "CERT-10100-305": "bfb6a5382a6026a1a8ab1a0fac55746305476fa69eb8bd2d3e19cefcb6af7520",
+            "CERT-10100-306": "467a17347ef8eae0a04b260349a329f19889c3f5140655a03b565e61c2bb76d6",
+            "CERT-10100-307": "5bebdceb27b886345655ef0f70536180c5f8e362369741505704ebfe527bee01",
+            "CERT-10100-308": "01dc81d3d8bb7e4f91f7454dbf2ac3883e2f3df1356bbfa963c78660b16dda73"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-10100-002",
+      "slug": "clm-10100-002",
+      "case_slug": "slum",
+      "headword": "slum",
+      "target_lexeme": "slum, v.1 / slum, n.2",
+      "case_section": "2. Pre-1812 Sub-Lexicographical Cant Trajectory & the Six-Lexicon Zero Ceiling",
+      "short_label": "Three verified pre-1812 sub-lexicographical witnesses (1718 Hitchin, 1782 Old Bailey, [1791]/1885 Mount)",
+      "statement": "Prior to James Hardy Vaux's July 5, 1812 Newcastle vocabulary (published 1819), primary print preserves three distinct sub-lexicographical witnesses across the slum cluster: Charles Hitchin's 1718 transitive burglary verb 'To ſlum the Ken, alias to break into the Houſe', Alice Redman's italicized July 3, 1782 Old Bailey courtroom noun 'then I fell into a ſlum' ('slumber'), and Thomas Mount's [1791] Newport Flash Language entry 'Knocked down upon the slum,  A place of confinement, or castle' diplomatically transcribed by T. W. Higginson in October 1885.",
+      "rationale": "High-resolution inspection of Hitchin (1718, p. (19), sig. C 2), Gurney's Old Bailey session proceedings (July 3, 1782, p. [452], sig. [5Y1v]), and Higginson's Science collation (Oct. 2, 1885, p. 285, from D. B. Updike's title-page-wanting Newport copy) verifies each witness in primary ink while keeping their syntactic and semantic strata strictly distinguished.",
+      "type": "attestation",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 2,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Exact diplomatic text, bibliographic collation, and semantic stratification of the 1718 burglary verb, 1782 London vernacular 'slumber' noun, and [1791]/1885 Newport 'place of confinement' cant noun.",
+        "does_not_establish": "Direct photography of an intact 1791 Newport Peter Edes page 19 leaf (known here via Higginson's verbatim 1885 diplomatic transcript of Updike's copy).",
+        "remaining_uncertainty": "Whether an unrecorded mid-18th-century cant compound directly linked Hitchin's 1718 housebreaking verb or Redman's 1782 'slumber' noun to Mount's [1791] 'place of confinement'."
+      },
+      "limitations": [
+        "Mount's [1791] Newport Flash Language entry is verified on the October 2, 1885 Science diplomatic edition rather than a direct photograph of ESTC W30315."
+      ],
+      "resolution_criteria": [
+        "Direct photographic collation of p. 19 of ESTC W30315 at the Rhode Island Historical Society or John Carter Brown Library."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-10100-107",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1718 Charles Hitchin Regulator p. (19) sig. C 2 attesting 'To ſlum the Ken, alias to break into the Houſe.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-108",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "July 3, 1782 Old Bailey Proceedings p. [452] sig. [5Y1v] attesting italicized vernacular 'then I fell into a ſlum.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-109",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Oct. 2, 1885 T. W. Higginson Science p. 285 diplomatic transcript of [1791] Thomas Mount Flash Language: 'Knocked down upon the slum,  A place of confinement, or castle.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-103",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED Online slum, v.1 baseline citing 1718 Hitchin as opening witness.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-104",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Green's Dictionary of Slang slum, n.1 ('[? SE slumber]') citing 1791 Mount as opening witness.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "0ec967a7a2a637e17dd465598eee5fc0ffd02e6212e8751e9c179c0a574acbb5",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-slum",
+          "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-002.",
+          "content_fingerprint": "0ec967a7a2a637e17dd465598eee5fc0ffd02e6212e8751e9c179c0a574acbb5"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10100-002-01",
+          "claim_id": "CLM-10100-002",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-slum",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10100-107",
+            "CERT-10100-108",
+            "CERT-10100-109",
+            "CERT-10100-103",
+            "CERT-10100-104"
+          ],
+          "findings": "Independently audited all 5 linked evidence record(s) from prose-stripped blind brief 5703 against raw IIIF/BookReader page scans, frontmatter/masthead imprints, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP proof plates from scratch with zero Pass 1 SHA-256 overlaps and verified diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "0ec967a7a2a637e17dd465598eee5fc0ffd02e6212e8751e9c179c0a574acbb5",
+          "evidence_fingerprints_at_review": {
+            "CERT-10100-103": "ab5fdc582dc38ca5559353c7a46e46d6116e395f928aacdabb485d86a9536092",
+            "CERT-10100-104": "a3c87bcd9844fbedc17f112aa35b928c97fe6a69d36a42b7d3af2d1c0dbbfac0",
+            "CERT-10100-107": "789d2832bd6fee15dfa863146537d4151570b0d820bc151755d86642e9f38e4f",
+            "CERT-10100-108": "cecdebc913acadd68b0b116f83aaca02e9561f768db7a2fb2e6c615a9c90f8cd",
+            "CERT-10100-109": "0b2fe14f26a5511666ca45f1730b84af44a0d4c7ddb665e3abbe062988f56117"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-10100-003",
+      "slug": "clm-10100-003",
+      "case_slug": "slum",
+      "headword": "slum",
+      "target_lexeme": "slum, n.2 / back-slum, n.",
+      "case_section": "3. From Enclosed Room to Squalid District: Vaux (1819), Egan (1821), and the April 8, 1824 Unprefixed Topographical Slums Antedating",
+      "short_label": "Vaux 1812/1819 enclosed-room sense vs. Egan July 1821 St. Giles plural topographical shift",
+      "statement": "James Hardy Vaux's Vocabulary (datelined July 5, 1812; printed 1819, Vol. II, pp. 154, 206) defines SLUM strictly as 'a room' (separately cross-referencing discursive/criminal 'RACKET and LODGING-SLUM') and BACK-SLUM as 'a back room ; also the back entrance to any house or premises'—never 'a narrow alleyway'—whereas the urban district meaning arose specifically in the plural compound back-slums in Pierce Egan's Life in London (July 15, 1821, p. 274 fn. 3: 'Low, unfrequented parts of the town', anchored to St. Giles's 'Holy Land' rookery).",
+      "rationale": "Page-level collation of Vaux (1819), Jack Randall's Diary (1820), Real Life in London (May 26, 1821), Egan's Life in London (July 15, 1821), Egan's Grose (1823), Badcock's Slang (May 1823), and Robins's London and Dublin Magazine (Jan. 1827) demonstrates that 'circuitous way through the streets' belonged to adjacent BACK-SLANG, while crowded St. Giles single rooms ('eighteen or twenty beds spread on the floor ... in the back slums of St. Giles's') bridged 'back rooms' to 'squalid district'.",
+      "type": "semantic",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 3,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Exact lexical separation between Vaux's enclosed-room sense, Regency 'bother / gammon' cant, and Egan's July 1821 plural topographical shift in St. Giles.",
+        "does_not_establish": "Exact oral date prior to July 1821 at which London speakers first pluralized back-slums to denote an entire neighborhood.",
+        "remaining_uncertainty": "Serial numbers of Life in London issued between autumn 1820 and July 1821 reflect pre-existing spoken St. Giles flash usage."
+      },
+      "limitations": [
+        "Published Regency sporting glossaries capture metropolitan slang after oral diffusion among prize-ring and rookery networks."
+      ],
+      "resolution_criteria": [
+        "Collation of 1813–1820 London police-office reports in The Morning Chronicle and Bell's Life priors."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-10100-111",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Vaux 1819 Vol. II p. 154 contrasting BACK-SLANG ('circuitous or private way through the streets') with BACK-SLUM ('a back room ; also the back entrance').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-112",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Vaux 1819 Vol. II p. 206 printing separate entries 'SLUM, a room.' and 'SLUM. See RACKET and LODGING-SLUM.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-113",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Jack Randall's Diary (1820) p. 22 l. 5 & fn. * glossing 'without more slum*' as '* Bother.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-116",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Real Life in London Vol. I (May 26, 1821) p. 131 l. 14 & fn. || glossing 'rum slum' as 'Gammon—queer talk or actions'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-114",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Pierce Egan, Life in London (July 15, 1821), Book II, Ch. V, p. 274 fn. 3 defining plural 'back-slums' as 'Low, unfrequented parts of the town.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-115",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Egan & I. R & G. Cruickshank aquatint plate facing p. 346 (July 1821) locating the 'Back Slums' in St. Giles's 'Holy Land'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-204",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Egan's Grose (1823) sig. [O4r] preserving 'SLUM. A room. Cant.' alongside 'SLUM. Gammon.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-205",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "John Badcock's Slang (May 1823) p. 161 documenting room-scale modifiers ('the little slum', 'a dirty slum', 'the back slum', 'a slum in front').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-206",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Robins's London and Dublin Magazine (Jan. 1827) p. 84 preserving the room-to-rookery bridge in 'the back slums of St. Giles's'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-102",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Philip Durkin's July 2023 OED Word Story analyzing the transition from Vaux's 'room' to Egan's 'back-slums'.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "2f7e86db523b3355bd9b89a1c162b181edaad018f4c310df1ce82336023d9c9e",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-slum",
+          "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-003.",
+          "content_fingerprint": "2f7e86db523b3355bd9b89a1c162b181edaad018f4c310df1ce82336023d9c9e"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10100-003-01",
+          "claim_id": "CLM-10100-003",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-slum",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10100-111",
+            "CERT-10100-112",
+            "CERT-10100-113",
+            "CERT-10100-116",
+            "CERT-10100-114",
+            "CERT-10100-115",
+            "CERT-10100-204",
+            "CERT-10100-205",
+            "CERT-10100-206",
+            "CERT-10100-102"
+          ],
+          "findings": "Independently audited all 10 linked evidence record(s) from prose-stripped blind brief 5703 against raw IIIF/BookReader page scans, frontmatter/masthead imprints, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP proof plates from scratch with zero Pass 1 SHA-256 overlaps and verified diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "2f7e86db523b3355bd9b89a1c162b181edaad018f4c310df1ce82336023d9c9e",
+          "evidence_fingerprints_at_review": {
+            "CERT-10100-102": "488df4090e7e087a1ac7ccce7b4a4edd7d378a4863404b6c9138424cb2f1a59e",
+            "CERT-10100-111": "b98114f573a4d60a47a1537d95b14ed8a396acdc590f22fb3e8963cdadbcb440",
+            "CERT-10100-112": "e9101066efd848e5b8538d2649c7a63350fc0e5bbbc91a830b86b9577aecfb85",
+            "CERT-10100-113": "1532d0123febc287311833858128bf27ef55664078ced0ed2858fc449af2bcf0",
+            "CERT-10100-114": "1e11409ddabdb5b7d1bac43315b9150eae38921ec3cc8b1a5bd5c013ab7c45f7",
+            "CERT-10100-115": "25483d4064c8d488e221d4d375e8ec6edc205a4fe2859b0023b4dff7a1582f24",
+            "CERT-10100-116": "03a8509b47d9f5c3d54474f95dcc6fe3d0272d2b1720a1cf473e34834fe8120b",
+            "CERT-10100-204": "b7232660e4d0964364934e08db914408e9a5283385d644c4df6e291980b7ce04",
+            "CERT-10100-205": "b515fda2bb8a99a270572f139493fd01997afe68f99733bc6c24518eacdc82c1",
+            "CERT-10100-206": "0413d3f150db437805b7c305619126da830d55059b2db24ac50191564b19aaa1"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-10100-004",
+      "slug": "clm-10100-004",
+      "case_slug": "slum",
+      "headword": "slum",
+      "target_lexeme": "slum, n.2 (Sense 2a: unprefixed topographical plural slums)",
+      "case_section": "3. From Enclosed Room to Squalid District: Vaux (1819), Egan (1821), and the April 8, 1824 Unprefixed Topographical Slums Antedating",
+      "short_label": "April 8, 1824 Wilmingtonian (ex NY National Advocate) unprefixed topographical slums antedating",
+      "statement": "The Wilmingtonian. (Wilmington, Del.) of April 8, 1824 ([p. 3], col. 1, crediting 'From the New York Advocata.' [New York National Advocate, late March 1824]) attests unprefixed topographical plural slums in 'no slums of the holy land to visit', antedating OED Online (slum, n.2) and Merriam-Webster's 1825 Westmacott English Spy baseline by 1 calendar year and preceding Etymonline's 1845 unprefixed benchmark by 21 years.",
+      "rationale": "Full-page Library of Congress Chronicling America IIIF inspection of Vol. I, No. 30 (sp=1 masthead and sp=3 col. 1) verifies the April 8, 1824 imprint and the Tom-and-Jerry police sketch contrasting Manhattan with London's 'slums of the holy land' and 'almacks in the east', followed in Britain by Westmacott (1825/1826), Mactaggart (1829, 'famous slums of Holborn'), and Fraser's Magazine (Aug. 1838, 'slums of Paris').",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 4,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Verified April 8, 1824 print attestation of unprefixed topographical plural slums (reprinted from a late-March 1824 Manhattan newspaper), advancing the 1825 Westmacott baseline by 1 calendar year.",
+        "does_not_establish": "The exact late-March or early-April 1824 calendar day of initial Manhattan publication in the New York National Advocate.",
+        "remaining_uncertainty": "Physical collation of March–April 1824 New York National Advocate holdings at the New-York Historical Society would supply the exact Manhattan issue date a few days prior to April 8, 1824."
+      },
+      "limitations": [
+        "Digitized Chronicling America holdings capture the April 8, 1824 Delaware reprint rather than the late-March 1824 Manhattan original."
+      ],
+      "resolution_criteria": [
+        "Physical inspection of late-March 1824 New York National Advocate issues."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-10100-117",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "The Wilmingtonian., April 8, 1824, [p. 3], col. 1 ('From the New York Advocata.'): 'no slums of the holy land to visit'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-101",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED Online slum, n.2 (rev. July 2023) citing 1825 Westmacott English Spy as earliest unprefixed plural slums.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-106",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Merriam-Webster slum baseline giving 1825 as First Known Use of the noun.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-105",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Etymonline slum baseline dating unprefixed 'dirty, overcrowded neighborhood' to 1845.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-118",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Westmacott, The English Spy, Vol. II (bound imprint 1826 [serial part 1825]), p. 129: 'You to visit the Finish or Slums'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-207",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "John Mactaggart, Three Years in Canada, Vol. II (1829), p. 325: 'The famous slums of Holborn teem with such inventors'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-208",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Fraser's Magazine (August 1838), p. 173, col. 2: 'in a certain dark alley in the slums of Paris'.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary Online (OED3) & Merriam-Webster",
+        "entry_and_sense": "slum, n.2, Sense 2a (unprefixed plural slums, 'squalid or overcrowded urban district')",
+        "edition_or_revision": "Revised July 2023 (modified June 2026)",
+        "baseline_date": "1825",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://www.oed.com/dictionary/slum_n2",
+        "checked_date": "2026-12-05",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-10100-117",
+        "attested_date": "1824-04-08",
+        "attested_date_precision": "day",
+        "computed_advance_display": "1 calendar year",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "bc9eb4953b680736ef5bbccbbf036658fc6afd4cb311613658a2cc47dcb562d2",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-slum",
+          "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-004.",
+          "content_fingerprint": "bc9eb4953b680736ef5bbccbbf036658fc6afd4cb311613658a2cc47dcb562d2"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10100-004-01",
+          "claim_id": "CLM-10100-004",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-slum",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10100-117",
+            "CERT-10100-101",
+            "CERT-10100-106",
+            "CERT-10100-105",
+            "CERT-10100-118",
+            "CERT-10100-207",
+            "CERT-10100-208"
+          ],
+          "findings": "Independently audited all 7 linked evidence record(s) from prose-stripped blind brief 5703 against raw IIIF/BookReader page scans, frontmatter/masthead imprints, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP proof plates from scratch with zero Pass 1 SHA-256 overlaps and verified diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "bc9eb4953b680736ef5bbccbbf036658fc6afd4cb311613658a2cc47dcb562d2",
+          "evidence_fingerprints_at_review": {
+            "CERT-10100-101": "d365ea13c6189ea6555c9b22b05892282ddeb9d88c07e778cdee5477c0ecab06",
+            "CERT-10100-105": "599410eeb9af736af2fa8d4118d337a857c30c7a84d941e3959b1578b42212e9",
+            "CERT-10100-106": "62a1b8434fffe5f57e02759d220e4ed1cd131bc16a02c4cad9388dd3f754f4ed",
+            "CERT-10100-117": "9715f00f6e3b38dc8ba1f3e0e4c8f355067a635cb0cf34192a98655c271b16ae",
+            "CERT-10100-118": "ecd9a97b73b31578cec327be33b4058d11eddc0dbaa16126922e80a9159b9dc0",
+            "CERT-10100-207": "3d2b292cbfae6e094e0061072635d822bf9316985cad2098cd3ee523e1478984",
+            "CERT-10100-208": "21cfeebc432f98611155f93f2d1cb6f02b43a96d7fbace928964741f669e0f91"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-10100-005",
+      "slug": "clm-10100-005",
+      "case_slug": "slum",
+      "headword": "slum",
+      "target_lexeme": "slumdom, n. / slum-like, adj. / slummy, adj.2",
+      "case_section": "4. Victorian Institutional Compounds & Pitchman Slum Antedatings",
+      "short_label": "June 1855 slum-dom (-23y vs. OED 1878) & 1864 Mayhew '“back-slum”-like' (-19y precursor)",
+      "statement": "Following Cardinal Wiseman's November 1850 Westminster 'alleys and slums' controversy and mid-1854 transatlantic diffusion, The Baptist Reporter of June 1855 (p. 184, col. 1, quoting The Freeman) attests 'sustained the character of the slum-dom you had come to visit', antedating OED Online slumdom, n. (1878) by 23 calendar years, while Henry Mayhew's German Life and Manners (1864 [Dedication dated Aug. 21, 1863], Vol. I, p. 167) attests '“back-slum”-like string of buildings' nineteen years before OED slum-like, adj. (1883).",
+      "rationale": "Primary-scan verification of Wiseman (Nov. 1850), Litchfield Enquirer (June 22, 1854), Tait's Edinburgh Magazine (Dec. 1854 'mostest slummy'), Baptist Reporter (June 1855 'slum-dom'), and Mayhew (1864 '“back-slum”-like') documents immediate post-1850 suffixation across -y, -dom, and -like.",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 5,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "A 23-calendar-year antedating of OED Online slumdom, n. (1878 -> June 1855) alongside verified 1850–1864 adjectival and mainstream prose milestones.",
+        "does_not_establish": "Exact day in spring 1855 when The Freeman originally printed 'Baptist Chapels in London' prior to its June 1855 Baptist Reporter reprinting.",
+        "remaining_uncertainty": "Surviving spring 1855 issues of The Freeman (London Baptist weekly) may advance the June 1855 witness by several weeks within 1855."
+      },
+      "limitations": [
+        "Mayhew's 1864 compound retains the prefix back- ('“back-slum”-like') rather than unprefixed slum-like (OED 1883)."
+      ],
+      "resolution_criteria": [
+        "Inspection of 1855 issues of The Freeman at the Angus Library and Archive (Regent's Park College, Oxford)."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-10100-406",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "The Baptist Reporter (June 1855), p. 184, col. 1: 'vermin in great variety sustained the character of the slum-dom you had come to visit.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-403",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED Online slumlord, n. & Nearby Entries baseline indexing slumdom, n. (1878–) and slum-like, adj. (1883–).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-407",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Henry Mayhew, German Life and Manners, Vol. I (1864 [Dedication Aug. 21, 1863]), p. 167: '“back-slum”-like string of buildings'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-405",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Tait's Edinburgh Magazine (December 1854), p. 745: 'Where the slums were mostest slummy' (-19y vs. Etymonline 1873).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-401",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED Online slummy, adj.2 & n.1 (rev. July 2023, mod. March 2026) baseline (1847–).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-213",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Cardinal Nicholas Wiseman, Appeal (Nov. 1850), p. 30 ('lanes and courts, and alleys and slums'), triggering mainstream British adoption.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-214",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "The Litchfield Enquirer (June 22, 1854), [p. 1], col. 3: 'phrases that were nurtured in the slums and stables, quite domicilitated in the parlor.'",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary Online (OED3)",
+        "entry_and_sense": "slumdom, n.",
+        "edition_or_revision": "Revised July 2023 (Nearby Entries index verified December 2025)",
+        "baseline_date": "1878",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://www.oed.com/dictionary/slumlord_n",
+        "checked_date": "2026-12-05",
+        "comparison_kind": "earlier_derivative_or_inflected",
+        "advancing_citation_ref": "CERT-10100-406",
+        "attested_date": "1855-06",
+        "attested_date_precision": "month",
+        "computed_advance_display": "23 calendar years",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "1be927ba0aa96a667a63f38d9fbb12a6edd528f471491dccf1d0ed1a61b08dfe",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-slum",
+          "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-005.",
+          "content_fingerprint": "1be927ba0aa96a667a63f38d9fbb12a6edd528f471491dccf1d0ed1a61b08dfe"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10100-005-01",
+          "claim_id": "CLM-10100-005",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-slum",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10100-406",
+            "CERT-10100-403",
+            "CERT-10100-407",
+            "CERT-10100-405",
+            "CERT-10100-401",
+            "CERT-10100-213",
+            "CERT-10100-214"
+          ],
+          "findings": "Independently audited all 7 linked evidence record(s) from prose-stripped blind brief 5703 against raw IIIF/BookReader page scans, frontmatter/masthead imprints, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP proof plates from scratch with zero Pass 1 SHA-256 overlaps and verified diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "1be927ba0aa96a667a63f38d9fbb12a6edd528f471491dccf1d0ed1a61b08dfe",
+          "evidence_fingerprints_at_review": {
+            "CERT-10100-213": "3fafce10fc7c1ebb64da3531ab434b66aafb8fadfef60ac73343938598ea6457",
+            "CERT-10100-214": "6ef9526dd89824f0553d44d734fa4b19386a6a424a589a56722476779bc661b2",
+            "CERT-10100-401": "7b48a58dd892d9519179c1f2e1d52d4d24758f86bb8b3a03b0f6b2eb7b048762",
+            "CERT-10100-403": "6de223494b4523592c95ed57fd60f63693f026d7be187410cae63f2e79fe0181",
+            "CERT-10100-405": "a8c3b1e014225e3226e28c98233b81e67f28a0a66069a1106ae4358ee33d18a2",
+            "CERT-10100-406": "e53168b844d79a1596c91d57526c46039428ad56f5ec4531863655a295be518b",
+            "CERT-10100-407": "22cb9b665a2813acf453f9ef7153d9d93f8049e9336e8fcb6e2624a917926674"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-10100-006",
+      "slug": "clm-10100-006",
+      "case_slug": "slum",
+      "headword": "slum",
+      "target_lexeme": "slumlord, n. / slumming party, n.",
+      "case_section": "4. Victorian Institutional Compounds & Pitchman Slum Antedatings",
+      "short_label": "August 6, 1884 Fun solid slumlord (-10y vs. OED 1894) & June 3/14, 1884 slumming party (-14y vs. Green 1898)",
+      "statement": "London's satirical weekly Fun of August 6, 1884 (New Series Vol. XL, p. 63) prints solid unhyphenated slumlord ('to make sit up ze slumlord zat turn out ze labouring poor'), antedating OED Online slumlord, n. (1894, J. Keir Hardie) by 10 calendar years and Etymonline (1899) by 15 years, amid the 1884 transatlantic 'Slumming' boom documented in Punch (Jan. 12, 1884), The National Police Gazette (June 14 [LC deposit June 3], 1884, 'slumming party;', 14 years before Green 1898), The New-York Times (Sept. 14, 1884), and Clinton Dent's 'London slum-landlord' (1885 [Pref. Sept. 1884]).",
+      "rationale": "Primary-scan collation verifies the August 6, 1884 Fun parliamentary satire on Lord Salisbury's housing motion, the physical June 3, 1884 Library of Congress deposit stamp on the June 14 National Police Gazette cover, and the rapid 1884 coinages of slumming, slumming party, slummer, slum-landlord, and blended slumlord.",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 6,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "A 10-calendar-year primary-scan antedating of solid unhyphenated slumlord, n. (1894 -> August 6, 1884) and a 14-year antedating of Green's slumming party (1898 -> June 3/14, 1884).",
+        "does_not_establish": "Whether an earlier spring 1884 issue of the Royal Commission on the Housing of the Working Classes press coverage printed unhyphenated slumlord ahead of August 6, 1884.",
+        "remaining_uncertainty": "Inspection of Fox's Illustrated Week's Doings No. 60 (May 31, 1884, advertised in CERT-10100-408) could push slumming party back four days into May 1884."
+      },
+      "limitations": [
+        "Fun sets 'ze slumlord' within a comic French-accented parliamentary column, showing immediate playful blending of slum + landlord/lord."
+      ],
+      "resolution_criteria": [
+        "Search of spring 1884 London radical weeklies (Justice, Pall Mall Gazette) during the Royal Commission housing hearings."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-10100-409",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Fun (London), August 6, 1884, p. 63, cols. 1–2: 'to make sit up ze slumlord zat turn out ze labouring poor'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-403",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED Online slumlord, n. (rev. July 2023, mod. Dec. 2025) giving 1894 (J. Keir Hardie) as earliest evidence.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-408",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "The National Police Gazette, June 14, 1884 [LC stamp June 3, 1884], p. 3, col. 4: 'sample episodes of a slumming party;'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-402",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED Online slumming, adj. (rev. July 2023) baseline at 1884.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-202",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Green's Dictionary of Slang slum, v.3 entry indexing slumming party at 1898.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-217",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Punch, January 12, 1884, p. 18: 'TODESON TAKES TO \"SLUMMING\"' in Bethnal Green.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-218",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "The New-York Times, September 14, 1884, p. 4, col. 5: 'SLUMMING PARTIES TO BE THE RAGE THIS WINTER ... MRS. LANGTRY AS A SLUMMER.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-410",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Clinton Dent, Above the Snow Line (1885 [Preface Sept. 1884]), p. 105: 'a London slum-landlord.'",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary Online (OED3)",
+        "entry_and_sense": "slumlord, n.",
+        "edition_or_revision": "Revised July 2023 (modified December 2025)",
+        "baseline_date": "1894",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://www.oed.com/dictionary/slumlord_n",
+        "checked_date": "2026-12-05",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-10100-409",
+        "attested_date": "1884-08-06",
+        "attested_date_precision": "day",
+        "computed_advance_display": "10 calendar years",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "8bc7036e65d450b0334f2bfaa28f71af422fc0c0538030067d0fbfbb92c32805",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-slum",
+          "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-006.",
+          "content_fingerprint": "8bc7036e65d450b0334f2bfaa28f71af422fc0c0538030067d0fbfbb92c32805"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10100-006-01",
+          "claim_id": "CLM-10100-006",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-slum",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10100-409",
+            "CERT-10100-403",
+            "CERT-10100-408",
+            "CERT-10100-402",
+            "CERT-10100-202",
+            "CERT-10100-217",
+            "CERT-10100-218",
+            "CERT-10100-410"
+          ],
+          "findings": "Independently audited all 8 linked evidence record(s) from prose-stripped blind brief 5703 against raw IIIF/BookReader page scans, frontmatter/masthead imprints, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP proof plates from scratch with zero Pass 1 SHA-256 overlaps and verified diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "8bc7036e65d450b0334f2bfaa28f71af422fc0c0538030067d0fbfbb92c32805",
+          "evidence_fingerprints_at_review": {
+            "CERT-10100-202": "ac5c72c23f18d85ba09d1ef6d255c936a14001f3ee3b2f6a18b04a81ab926195",
+            "CERT-10100-217": "f7263216fd6acf8bb8aa2b8abc1cfd27bcd54e60813fe572e7364e2a587ef829",
+            "CERT-10100-218": "0eefb7aef326243faa37fbe82d9dd1660ca920368b4951e28a569e82f6017528",
+            "CERT-10100-402": "dfa5146495f8419354034ec8939a8b9253ebe9bc530f16debf9bf9e34cb6f1c3",
+            "CERT-10100-403": "6de223494b4523592c95ed57fd60f63693f026d7be187410cae63f2e79fe0181",
+            "CERT-10100-408": "9a947ee80a3e4fa9b6e6431d15abab2e6328ce81d6faf4651ad6f4270cdcdc7e",
+            "CERT-10100-409": "dd9eb8b80e50b7c80dd8e3fb679cc71d3514570c449c07ea10999e9da9be1d28",
+            "CERT-10100-410": "cae1df59876c5eba0d5dd7346ed4ab80f98983fb7671ebf5c00186f6675ec14b"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-10100-007",
+      "slug": "clm-10100-007",
+      "case_slug": "slum",
+      "headword": "slum",
+      "target_lexeme": "slum, adj. & n.4 / slum-worker, n.",
+      "case_section": "4. Victorian Institutional Compounds & Pitchman Slum Antedatings",
+      "short_label": "March 9, 1895 New York Clipper pitchman slum (-5y vs. OED 1900) & July 26, 1902 SLUM WORKERS",
+      "statement": "The New York Clipper of March 9, 1895 (Vol. XLIII, No. 1, p. 14, cols. 4–5) attests street-pitchman nominal slum ('cheap, trashy merchandise') in 'Do not sell slum and call it medicine because it is cheap', antedating OED Online slum, adj. & n.4 (1900) by 5 calendar years and Green's slum, n.3 (1909) by 14 years, followed on July 26, 1902 in The Billboard (p. 30) by 'JEWELRY SLUM WORKERS' (-48 years vs. Green's 1950 slum-worker), evolving out of the mid-19th-century criminal cant sense 'package / sham goods' (1859–1864).",
+      "rationale": "Native-resolution scans of the 1895 Umatilla Indian Medicine Co. trade notice and 1902 Holsman & Alter wholesale streetmen's jewelry ad connect 1859–1864 Anglo-American cant ('SLUM, a package of bank bills' / 'SLUM, a chest, or package' / 'SLUMMING, passing bad money') directly to turn-of-the-century pitchman and carnival prize argot.",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 7,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "A 5-calendar-year antedating of OED Online slum, adj. & n.4 (1900 -> March 9, 1895) and a 1902 wholesale trade witness for JEWELRY SLUM WORKERS.",
+        "does_not_establish": "Exact decade between 1865 and 1894 when American medicine-show pitchmen narrowed cant slum ('package / spurious bills') to cheap street-peddler novelties.",
+        "remaining_uncertainty": "1880–1894 runs of The New York Clipper and showmen's supply catalogs may yield 1880s pitchman tokens."
+      },
+      "limitations": [
+        "The March 9, 1895 witness attests the mass noun slum ('cheap/trashy pitchman goods') whereas the July 26, 1902 witness attests attributive/compound SLUM WORKERS."
+      ],
+      "resolution_criteria": [
+        "Systematic search of 1880–1894 New York Clipper medicine-show and streetmen advertising columns."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-10100-411",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "The New York Clipper, March 9, 1895, p. 14, cols. 4–5: 'Do not sell slum and call it medicine because it is cheap'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-404",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED Online slum, adj. & n.4 (rev. July 2023) baseline at 1900.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-412",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "The Billboard, July 26, 1902, p. 30, cols. 1–2: 'JEWELRY SLUM WORKERS ... Jewelry for Streetmen, Pick outs, etc.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-210",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Ducange Anglicus (1859) p. 32 recording '*SLUMMING—passing bad money' [1839 Brandon] and April 2, 1859 Times coin-darkening sense.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-215",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "George W. Matsell, Vocabulum (1859 [c. 1877]), p. 81: 'SLUM. A package of bank bills; a low drinking-place. / SLUMING. Passing spurious bills.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-216",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "John Camden Hotten, Slang Dictionary (June 1, 1864), p. 236: 'SLUM, a chest, or package.—See SLOPS.' and 'SLUM, a letter.—Prison Cant.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-203",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Green's Dictionary of Slang slum, v.2 entry documenting fraudulent/deceptive cant senses.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary Online (OED3)",
+        "entry_and_sense": "slum, adj. & n.4 (cheap merchandise/novelties sold by pitchmen)",
+        "edition_or_revision": "Revised July 2023",
+        "baseline_date": "1900",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://www.oed.com/dictionary/slum_adj",
+        "checked_date": "2026-12-05",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-10100-411",
+        "attested_date": "1895-03-09",
+        "attested_date_precision": "day",
+        "computed_advance_display": "5 calendar years",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "ec7d135afe456374f04e815cf8d2dadf97b0dc6ad0441c4628aebf260875fcb4",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-slum",
+          "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-007.",
+          "content_fingerprint": "ec7d135afe456374f04e815cf8d2dadf97b0dc6ad0441c4628aebf260875fcb4"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10100-007-01",
+          "claim_id": "CLM-10100-007",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-slum",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10100-411",
+            "CERT-10100-404",
+            "CERT-10100-412",
+            "CERT-10100-210",
+            "CERT-10100-215",
+            "CERT-10100-216",
+            "CERT-10100-203"
+          ],
+          "findings": "Independently audited all 7 linked evidence record(s) from prose-stripped blind brief 5703 against raw IIIF/BookReader page scans, frontmatter/masthead imprints, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP proof plates from scratch with zero Pass 1 SHA-256 overlaps and verified diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "ec7d135afe456374f04e815cf8d2dadf97b0dc6ad0441c4628aebf260875fcb4",
+          "evidence_fingerprints_at_review": {
+            "CERT-10100-203": "128b6beac6be8b543abded776c63844136c937c8a0ca83bc4e11f978fdab3df8",
+            "CERT-10100-210": "a02f41f94af41cc821ba330e8192637a283e8951c21a5daf360843c0f046d1bc",
+            "CERT-10100-215": "be216feb9bf99fd2d2e5f6a4b2f684a6aeba18b22aa3d788e856e6330c3bfef9",
+            "CERT-10100-216": "b49fbc5ee1b749dfec237679ba26b391f1a1b043381f4a345f93f807ffe9dc0a",
+            "CERT-10100-404": "3af6b853b3120a3b38b84c0258e69d08b4751aa11c97c74f553eadaf026436b0",
+            "CERT-10100-411": "da111e9ccf3ffc004744f268a0f8614e654cd844ff7173bbf7a67e9b65f29d21",
+            "CERT-10100-412": "b2bcf12f2f7a910fad98ac8cbbf039cd88c5fbedf467ec47d19eb3073528b2eb"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-10100-008",
+      "slug": "clm-10100-008",
+      "case_slug": "slum",
+      "headword": "slum",
+      "target_lexeme": "slum, n.1 / slum, n.2",
+      "case_section": "5. Hooson (1747) Primary-Ink Calibration, Donor Falsifications & Etymological Synthesis",
+      "short_label": "Hooson 1747 'A SLAWM.' primary-ink calibration & falsification of Romani, Gaelic, and < asylum myths",
+      "statement": "Primary-scan collation establishes that William Hooson's Miners Dictionary (1747, sig. T1r)—cited by OED Online as the 1747 opening witness for slum, n.1—actually prints exclusively 'A SLAWM.' / 'Slawms' (0x <Slum> in the volume), and refutes proposed derivations of urban slum from Anglo-Romani (0x sl-m in Smart & Crofton 1875), Scottish Gaelic sluagh-mór ('great multitude', Mackay 1877 p. 432), and aphetic < asylum (Stokesley in Notes and Queries, March 22, 1851).",
+      "rationale": "Inspection of Hooson (1747 leaf n150) proves diphthongal <Slawm> for lead-mining clay joints; Smart & Crofton (1875 p. 139) confirms zero Romani sl-m roots; and both Gaelic sluagh-mór ('crowd') and < asylum (1851) violate phonological laws and invert the verified [1791]/1812 'single cell/room' chronology.",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 8,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Diplomatic calibration of Hooson 1747 ('A SLAWM.') and primary-source falsification of the Romani, Gaelic sluagh-mór, and < asylum hypotheses.",
+        "does_not_establish": "When British miners first monophthongized or respelled Hooson's 1747 Slawm / sloam as <slum> in later 19th-century glossaries.",
+        "remaining_uncertainty": "Later 19th-century Derbyshire and Cornish mining glossaries quoted inside OED3 slum, n.1 track the secondary <slum> spelling of sloam."
+      },
+      "limitations": [
+        "Continental Romani dialects beyond British Anglo-Romani were cross-checked via Smart & Crofton's Miklosich/Liebich/Paspati citations."
+      ],
+      "resolution_criteria": [
+        "Audit of 1750–1850 Derbyshire Barmote Court and lead-mining glossaries for transitional sloam/slum spellings."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-10100-309",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "William Hooson, The Miners Dictionary (1747), sig. T1r printing 'A SLAWM. ... called by the Name of Slawms' (0x <Slum>).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-302",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED Online slum, n.1 factsheet summarizing earliest evidence as '1747, in a dictionary by W. Hooson'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-312",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Smart & Crofton, Dialect of the English Gypsies (2nd ed., 1875), p. 139 passing from Slugus to Sménting with 0x sl-m.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-313",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Charles Mackay, Gaelic Etymology (1877), p. 432 proposing Gaelic sluagh-mor ('great multitude'), refuted by 1791/1812 single-room chronology.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-318",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "W. M. W. [Stokesley], Notes and Queries (March 22, 1851), p. 224 conjecturing < asylum after Wiseman's 1850 Westminster pamphlet.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "874be270a40b52b978d408416b711392579e49119d10968fe12bfb51bf42e6b4",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-slum",
+          "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-008.",
+          "content_fingerprint": "874be270a40b52b978d408416b711392579e49119d10968fe12bfb51bf42e6b4"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10100-008-01",
+          "claim_id": "CLM-10100-008",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-slum",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10100-309",
+            "CERT-10100-302",
+            "CERT-10100-312",
+            "CERT-10100-313",
+            "CERT-10100-318"
+          ],
+          "findings": "Independently audited all 5 linked evidence record(s) from prose-stripped blind brief 5703 against raw IIIF/BookReader page scans, frontmatter/masthead imprints, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP proof plates from scratch with zero Pass 1 SHA-256 overlaps and verified diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "874be270a40b52b978d408416b711392579e49119d10968fe12bfb51bf42e6b4",
+          "evidence_fingerprints_at_review": {
+            "CERT-10100-302": "7c279a1afffeaf171efd9422f5958aa1df1f5064bd9d45de9c80f20ee0b97fe2",
+            "CERT-10100-309": "3f60a96b7bded1904911c90b28311f30447decf309b803049261b7686348b46a",
+            "CERT-10100-312": "cd696b351c1fd0958aeb73d1167f0cca2fea9c290a5979a3fcd9ae756943a27a",
+            "CERT-10100-313": "95730d091140addac1445d8ea64af18380436dbdfe34d37a36b82fe136ef6f9c",
+            "CERT-10100-318": "0e96e5a93804268effa7782c69f834f088138ec36614bfba41eb89946f0705b6"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-10100-009",
+      "slug": "clm-10100-009",
+      "case_slug": "slum",
+      "headword": "slum",
+      "target_lexeme": "slum, n.2",
+      "case_section": "5. Hooson (1747) Primary-Ink Calibration, Donor Falsifications & Etymological Synthesis",
+      "short_label": "Two-stage endogenous cant nominalization of vernacular slum ('slumber') × pejorative sl- convergence",
+      "statement": "Spatial cant slum ('place of confinement' [1791]; 'room', 'lodging-slum' 1812/1819) most plausibly originated inside 18th-century British underworld speech as an apocopated cant nominalization of colloquial/dialectal slum 'slumber, light doze; sleeping-place' (< OE slūma, attested directly in London Old Bailey speech on July 3, 1782 and explicitly adduced by John Badcock in May 1823), and was secondarily reinforced during its 1821–1829 rookery pluralization by the pejorative English sl- phonestheme (slump, slime, Low German/German slam / Schlamm).",
+      "rationale": "Combines direct pre-1791 London vernacular attestation ('fell into a ſlum', July 3, 1782), provincial sloum/sloom/slum ('slumber', Wright EDD V:538), Vaux's LODGING-SLUM (1812/1819), and Badcock's May 1823 cant gloss ('the molls and coves \"napping nine winks\" at those places') with the post-1821 semantic attraction toward mire/filth words analyzed by Whitney (1891), Grimm (1899), Skeat (1910), Craigie (1912), Weekley (1921), and Liberman (2019).",
+      "type": "derivation",
+      "assessment": "partially_supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 9,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Verified pre-1791 spoken London existence of nominal ſlum ('slumber'), contemporary 1823 cant speaker association with sleeping-rooms, and chronological priority of 'room' over 'muddy street'.",
+        "does_not_establish": "An explicit 1720–1790 printed transitional compound (*slum-ken or *sleeping-slum) or a proven morphological bridge to Hitchin's 1718 burglary verb 'To ſlum the Ken'.",
+        "remaining_uncertainty": "Because underworld cant deliberately obscures semantic shifts and leaves an undocumented 1718–1790 print gap, direct continuity from 'slumber' (or 1718 'ſlum the Ken') remains probabilistic rather than closed."
+      },
+      "limitations": [
+        "Northern dialectal sloum/sloom typically preserves a long back vowel whereas cant slum has /ʌ/, requiring either early shortening (parallel to slumber) or cant vowel remodeling."
+      ],
+      "resolution_criteria": [
+        "Discovery of 1720–1790 canting dialogues or trial transcripts attesting *slum-ken / lodging-slum prior to Mount [1791]."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-10100-108",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "July 3, 1782 Old Bailey testimony proving apocopated nominal ſlum ('slumber') in spoken London prior to 1791.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-205",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "John Badcock, Slang (May 1823), p. 161 deriving cant 'A Slum' ('room') from 'slumber, to sleep; the molls and coves \"napping nine winks\" at those places'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-310",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Joseph Wright, English Dialect Dictionary, Vol. V (1905), p. [538] documenting provincial sloum / sloom / slum ('a slumber; to slumber').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-211",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Sinks of London Laid Open (1848), p. 96 glossing 'Abram, to sham, to slum, to pretend sickness'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-301",
+          "relationship": "supports",
+          "directness": "contextual",
+          "reason": "Anatoly Liberman (March 13, 2019) analyzing pejorative sl- phonaesthetics (slim–slam–slum) and Goranson's 1821 back-slums comment.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-303",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "OED Online slum, v.2 (1825–, 'scamp or slur over work') illustrating parallel pejorative verbal sl- formations.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-311",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Grimm, Deutsches Wörterbuch, Bd. IX (1899), col. 428 documenting German Schlamm ('mire') and MLG slam ('inferior millers' husks').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-314",
+          "relationship": "supports",
+          "directness": "contextual",
+          "reason": "Walter W. Skeat, Etymological Dictionary (4th ed., 1910), p. 573 linking slums to provincial slump ('muddy place') and LG slam.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-315",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "W. A. Craigie, OED1 fascicle Sleep–Sniggle (June 1912), p. 247 separating cant Slum, sb.1 ('1. A room') from U.S. mining/slime Slum, sb.2.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-316",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Whitney, Century Dictionary, Part XIX (1891), p. 5703 separating ore-slime slum1 from cant-derived slum2, n. & v. i.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-317",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Ernest Weekley, Etymological Dictionary (1921), col. 1364 synthesizing Vaux's 1812 'room' cant origin.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-201",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "English Wiktionary s.v. slum (Oct. 2026) summarizing spatial and discursive cant branches.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "5884c77946924b73db264a5241f45c1eeb05ca7b9a20c6960ebaca8ea1d55bf8",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-slum",
+          "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-009.",
+          "content_fingerprint": "5884c77946924b73db264a5241f45c1eeb05ca7b9a20c6960ebaca8ea1d55bf8"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10100-009-01",
+          "claim_id": "CLM-10100-009",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-slum",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10100-108",
+            "CERT-10100-205",
+            "CERT-10100-310",
+            "CERT-10100-211",
+            "CERT-10100-301",
+            "CERT-10100-303",
+            "CERT-10100-311",
+            "CERT-10100-314",
+            "CERT-10100-315",
+            "CERT-10100-316",
+            "CERT-10100-317",
+            "CERT-10100-201"
+          ],
+          "findings": "Independently audited all 12 linked evidence record(s) from prose-stripped blind brief 5703 against raw IIIF/BookReader page scans, frontmatter/masthead imprints, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP proof plates from scratch with zero Pass 1 SHA-256 overlaps and verified diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "5884c77946924b73db264a5241f45c1eeb05ca7b9a20c6960ebaca8ea1d55bf8",
+          "evidence_fingerprints_at_review": {
+            "CERT-10100-108": "cecdebc913acadd68b0b116f83aaca02e9561f768db7a2fb2e6c615a9c90f8cd",
+            "CERT-10100-201": "ee17e7b31c5de4a4641d48f8236d98c7aa32a133ba088b2f4d08825d86a259e2",
+            "CERT-10100-205": "b515fda2bb8a99a270572f139493fd01997afe68f99733bc6c24518eacdc82c1",
+            "CERT-10100-211": "3421fbbca9296a0cda914876b70a6c265b2191597d601f59fde9b44208d808c8",
+            "CERT-10100-301": "51c4895a7d5963ddf46faf1b7a42e0e50ba6a587caa77d3cc795a7ce15bc3d0d",
+            "CERT-10100-303": "d3bca44feb5a2faddd9da992f22099c113833ee0e9782834ef3d03440a10bd4b",
+            "CERT-10100-310": "41161397e7f91aacd8a3080f204d56a734207f80a1da34d3ae824d4917dafbb4",
+            "CERT-10100-311": "18098db3a45178de8cd1c1e2a41d018b80f06fb8b3499541e4dab47c96e83389",
+            "CERT-10100-314": "4b4ea8a7bc3c6454a797ef4bb78f25db97c6f79c2eb21ab24144ceffec6e0d52",
+            "CERT-10100-315": "dced09387636775dcef917c292ef6dee4979c0fc06a7a87b10e33c99c47fa96e",
+            "CERT-10100-316": "7bbfdf17f09fccf28f39350cf82c1b8e5b1312efc6c4ca6c04b0fc29ffd1a186",
+            "CERT-10100-317": "64d45aa38ed53636ef6d03333da171f49279c0a7b3358915f4784d11aa264bf7"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-10100-010",
+      "slug": "clm-10100-010",
+      "case_slug": "slum",
+      "headword": "slum",
+      "target_lexeme": "slum, n.2 / slum, n.3",
+      "case_section": "6. Archival Hazard Controls: Catalog Misdates, Long-ſ OCR Ghosts & the U.S. Army Stew Homograph",
+      "short_label": "Quarantine of 1800 catalog misdates, pre-1812 long-ſ/broken-type OCR ghosts, and 1896 Army stew 'slum'",
+      "statement": "Six apparent pre-1824 or homographic slum hits in digital book and newspaper indexes are non-qualifying Trap A–C artifacts on primary scans: GDELT/Internet Archive '1800' catalog misdates of Turton ([1910]), Washburn ([c. 1912]), and Spalding's Almanac (1903, where broken type turns 'Minn.' into 'Slum.'), pre-1812 OCR ghosts in Dibdin ([1800], printed 'ſhun') and the December 17, 1810 Maryland Republican (printed 'from'), and the polygenetic U.S. Army stew homograph '“slum”' (< slumgullion) in the November 7, 1896 Evening Star.",
+      "rationale": "Direct visual inspection of title pages, edition statements, Library of Congress deposit stamps, and high-resolution line crops resolves all five bibliographic/OCR false positives and isolates the 1896 military stew clipping (antedating OED3 slum, n.3 [1909] by 13 years) from urban slum, n.2.",
+      "type": "source_relationship",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 10,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Definitive primary-scan exclusion of five '1800–1810' catalog/OCR false positives and clean homographic separation of 1896 military stew slum (< slumgullion).",
+        "does_not_establish": "Exhaustive enumeration of every post-1825 long-ſ OCR false positive in unindexed provincial newspapers.",
+        "remaining_uncertainty": "None regarding the six inspected witnesses; each is resolved unambiguously on primary page ink."
+      },
+      "limitations": [
+        "Automated dirty-OCR book indexes routinely default undated early-20th-century imprints to catalog_year = 1800."
+      ],
+      "resolution_criteria": [
+        "Mandatory title-page, edition-statement, and line-level scan verification before admitting any pre-1825 candidate."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-10100-413",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "W. H. Turton, Truth of Christianity ([1910], Seventh Edition, Twentieth Thousand), p. 59 misdated to '1800' in IA/GDELT metadata.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-414",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Josephine M. Washburn, Holiness Church Work ([c. 1912], referencing May 1911 events), p. 151 misdated to '1800' in IA/GDELT metadata.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-415",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Charles Dibdin, Complete History of the English Stage, Vol. V ([1800]), p. 25 printing 'ſhun' (mis-OCR'd as 'flum').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-416",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Maryland Republican, December 17, 1810, [p. 4], col. 2 printing 'from a place of worship' (mis-OCR'd as 'ftum').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-417",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Spalding's Official Athletic Almanac for 1903 (LC stamp Feb. 5, 1903), p. 115 printing 'St. Paul, Minn.' (misdated '1800' & mis-OCR'd 'Slum.').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-418",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "The Evening Star (Washington, D.C.), November 7, 1896, p. 23, col. 4 attesting U.S. Army breakfast stew '“slum”' (< slumgullion, OED3 slum, n.3).",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "0159bea97168a041f9f1d0688069be0df4f4cede468c4b16ca6b170d06e2e399",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-05",
+          "author": "gemini-proposer-slum",
+          "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-010.",
+          "content_fingerprint": "0159bea97168a041f9f1d0688069be0df4f4cede468c4b16ca6b170d06e2e399"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10100-010-01",
+          "claim_id": "CLM-10100-010",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam-slum",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro-preview",
+          "review_date": "2026-12-05",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10100-413",
+            "CERT-10100-414",
+            "CERT-10100-415",
+            "CERT-10100-416",
+            "CERT-10100-417",
+            "CERT-10100-418"
+          ],
+          "findings": "Independently audited all 6 linked evidence record(s) from prose-stripped blind brief 5703 against raw IIIF/BookReader page scans, frontmatter/masthead imprints, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP proof plates from scratch with zero Pass 1 SHA-256 overlaps and verified diplomatic accuracy.",
+          "objections": [],
+          "material_fingerprint_at_review": "0159bea97168a041f9f1d0688069be0df4f4cede468c4b16ca6b170d06e2e399",
+          "evidence_fingerprints_at_review": {
+            "CERT-10100-413": "1d71e8e07ac515e1f98051fb78bd3cc9f4d3181ebed682476304a7451d57c6e7",
+            "CERT-10100-414": "bea4be907810730de9aabdfc1fc52a52573fe8c852e8c42d05a120aa7f069b49",
+            "CERT-10100-415": "70142ace95f71ef9fd7a6475eb6929d6a6be8c8c97f55e22bcee71e02c8d34a9",
+            "CERT-10100-416": "017b6e604c25c97edc11b8231ab58780829e9aa32bab6f07a25d839445e0cdf5",
+            "CERT-10100-417": "0b5b0eb49cdaca3afecaad4587f09c6349294d7cbdf75d4d1454faf198973da8",
+            "CERT-10100-418": "e1577210781bf2f24fe7a3fa8a80aa860fb94844b2ed537f64123dfcf89eb269"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    }
+  ]
+}
