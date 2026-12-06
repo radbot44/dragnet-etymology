@@ -347,9 +347,10 @@ def main(argv: list[str] | None = None) -> int:
     if claim_arch_doc.exists():
         include_files.append((claim_arch_doc, "docs/claim-architecture.md"))
     include_files.append((provenance_path, "provenance/review-provenance.json"))
-    scan_manifest = root / "public" / "data" / "r2-scan-manifest.json"
-    include_files.append((scan_manifest, "data/r2-scan-manifest.json"))
-    hosted_manifest = json.loads(scan_manifest.read_text(encoding="utf-8"))
+    hosted_manifest = dict(sorted(validate_claims.read_scan_manifest(root / "public").items()))
+    merged_scan_manifest_bytes = (
+        json.dumps(hosted_manifest, indent=2, ensure_ascii=False) + "\n"
+    ).encode("utf-8")
     # A few older plates are bundled static assets with no R2 manifest entry.
     local_scans = set()
     for ledger in ledger_files:
@@ -384,6 +385,7 @@ def main(argv: list[str] | None = None) -> int:
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for src_path, arc_name in include_files:
             zf.write(src_path, arcname=f"dragnet-ledgers-{tag}/{arc_name}")
+        zf.writestr(f"dragnet-ledgers-{tag}/data/r2-scan-manifest.json", merged_scan_manifest_bytes)
         if citation_bytes is not None:
             zf.writestr(f"dragnet-ledgers-{tag}/CITATION.cff", citation_bytes)
 
@@ -393,6 +395,7 @@ def main(argv: list[str] | None = None) -> int:
     ]
     for src, name in include_files:
         checksum_lines.append(f"{sha256_file(src)}  {name}")
+    checksum_lines.append(f"{hashlib.sha256(merged_scan_manifest_bytes).hexdigest()}  data/r2-scan-manifest.json")
 
     if citation_bytes is not None:
         checksum_lines.append(f"{hashlib.sha256(citation_bytes).hexdigest()}  CITATION.cff")
