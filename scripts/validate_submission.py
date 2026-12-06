@@ -57,7 +57,7 @@ WORKSPACE_LEAK_RE = re.compile(
 )
 RAW_SCORE_RE = re.compile(r"\b(?:SLPL|JW|jaro[_ -]?winkler|skeleton_similarity)\s*=\s*\d\.\d{3,4}\b", re.IGNORECASE)
 DECIMAL_YEAR_RE = re.compile(r"(?:-?\b\d+\.\d+\s*(?:yrs?|years?)\b)", re.IGNORECASE)
-CERT_ID_RE = re.compile(r"\bCERT-\d{3,4}-\d{3}[A-Za-z]?\b")
+CERT_ID_RE = re.compile(r"\bCERT-\d{3,}-\d{3}[A-Za-z]?\b")
 
 
 def extract_frontmatter_fallback(fm_text: str) -> dict[str, Any]:
@@ -91,9 +91,61 @@ def check_workspace_leaks(root_dir: Path = ROOT) -> list[str]:
     return errors
 
 
-def validate_ledger(ledger_path: Path, public_dir: Path = PUBLIC_DIR) -> tuple[set[str], int, list[str]]:
+def load_r2_scan_manifest(public_dir: Path = PUBLIC_DIR) -> tuple[dict[str, dict[str, Any]], list[str]]:
+    manifest: dict[str, dict[str, Any]] = {}
+    errors: list[str] = []
+    sha256_re = re.compile(r"^[a-f0-9]{64}$", re.IGNORECASE)
+
+    base_path = public_dir / "data" / "r2-scan-manifest.json"
+    if base_path.exists():
+        try:
+            base_data = json.loads(base_path.read_text(encoding="utf-8"))
+            if not isinstance(base_data, dict):
+                errors.append("r2-scan-manifest.json: Expected a JSON object")
+            else:
+                for k, v in base_data.items():
+                    if not isinstance(v, dict) or not isinstance(v.get("sha256"), str) or not sha256_re.fullmatch(v["sha256"]):
+                        errors.append(f"r2-scan-manifest.json [{k}]: Expected a SHA-256 digest")
+                    else:
+                        manifest[k] = v
+        except Exception as exc:
+            errors.append(f"r2-scan-manifest.json: Invalid JSON: {exc}")
+
+    per_case_dir = public_dir / "data" / "r2-scan-manifests"
+    if per_case_dir.is_dir():
+        seen_per_case: dict[str, str] = {}
+        for mf in sorted(per_case_dir.glob("*.json")):
+            try:
+                data = json.loads(mf.read_text(encoding="utf-8"))
+            except Exception as exc:
+                errors.append(f"r2-scan-manifests/{mf.name}: Invalid JSON: {exc}")
+                continue
+            if not isinstance(data, dict):
+                errors.append(f"r2-scan-manifests/{mf.name}: Expected a JSON object")
+                continue
+            for k, v in data.items():
+                if not isinstance(v, dict) or not isinstance(v.get("sha256"), str) or not sha256_re.fullmatch(v["sha256"]):
+                    errors.append(f"r2-scan-manifests/{mf.name} [{k}]: Expected a SHA-256 digest")
+                    continue
+                prev = seen_per_case.get(k)
+                if prev and prev != mf.name:
+                    errors.append(f"r2-scan-manifests/{mf.name} [{k}]: Duplicate scan entry already defined in r2-scan-manifests/{prev}")
+                seen_per_case[k] = mf.name
+                manifest[k] = v
+
+    return manifest, errors
+
+
+def validate_ledger(
+    ledger_path: Path,
+    public_dir: Path = PUBLIC_DIR,
+    r2_manifest: dict[str, dict[str, Any]] | None = None,
+) -> tuple[set[str], int, list[str]]:
     errors: list[str] = []
     hosted_count = 0
+    if r2_manifest is None:
+        r2_manifest, manifest_errs = load_r2_scan_manifest(public_dir)
+        errors.extend(manifest_errs)
     try:
         data = json.loads(ledger_path.read_text(encoding="utf-8"))
     except Exception as exc:
@@ -139,13 +191,7 @@ def validate_ledger(ledger_path: Path, public_dir: Path = PUBLIC_DIR) -> tuple[s
         pub_yr = c.get("publication_year")
         if hosted:
             disk_path = public_dir / str(hosted).lstrip("/")
-            r2_manifest_path = public_dir / "data" / "r2-scan-manifest.json"
-            r2_entry = None
-            if not disk_path.exists() and r2_manifest_path.exists():
-                try:
-                    r2_entry = (json.loads(r2_manifest_path.read_text(encoding="utf-8")) or {}).get(str(hosted))
-                except Exception:
-                    r2_entry = None
+            r2_entry = None if disk_path.exists() else r2_manifest.get(str(hosted))
             if disk_path.exists():
                 hosted_count += 1
                 sz = disk_path.stat().st_size
@@ -157,7 +203,7 @@ def validate_ledger(ledger_path: Path, public_dir: Path = PUBLIC_DIR) -> tuple[s
                 if sz > MAX_IMAGE_BYTES:
                     errors.append(f"{ledger_path.name} [{cid}]: R2-hosted scan {hosted} exceeds 5 MB ({sz} bytes)")
             else:
-                errors.append(f"{ledger_path.name} [{cid}]: Missing hosted scan file {hosted} (not in public/scans/ or r2-scan-manifest.json)")
+                errors.append(f"{ledger_path.name} [{cid}]: Missing hosted scan file {hosted} (not in public/scans/, r2-scan-manifest.json, or r2-scan-manifests/)")
             if isinstance(pub_yr, int) and pub_yr > 1930 and not scan.get("rights_cleared"):
                 errors.append(
                     f"{ledger_path.name} [{cid}]: Work published in {pub_yr} (> 1930) may not bundle hosted scan {hosted} without explicit rights_cleared=true"
@@ -234,9 +280,12 @@ def main() -> int:
     if not ledger_files:
         all_errors.append("No JSON ledgers found in public/ledgers/")
 
+    r2_manifest, manifest_errs = load_r2_scan_manifest(PUBLIC_DIR)
+    all_errors.extend(manifest_errs)
+
     total_hosted = 0
     for lf in ledger_files:
-        ids, h_cnt, errs = validate_ledger(lf, PUBLIC_DIR)
+        ids, h_cnt, errs = validate_ledger(lf, PUBLIC_DIR, r2_manifest=r2_manifest)
         ledger_map[lf.stem] = ids
         total_hosted += h_cnt
         all_errors.extend(errs)

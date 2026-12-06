@@ -134,7 +134,7 @@ const WORKSPACE_LEAK_RE =
   /(?:drive\.google\.com|docs\.google\.com|googledrive:\/\/|workspace_drive_folder_id|evidence_scans_folder_id|scan_evidence_drive_id|zenodo)/i;
 const RAW_SCORE_RE = /\b(?:SLPL|JW|jaro[_ -]?winkler|skeleton_similarity)\s*=\s*\d\.\d{3,4}\b/i;
 const DECIMAL_YEAR_RE = /(?:-?\b\d+\.\d+\s*(?:yrs?|years?)\b)/i;
-const CERT_ID_RE = /\bCERT-\d{3,4}-\d{3}[A-Za-z]?\b/g;
+const CERT_ID_RE = /\bCERT-\d{3,}-\d{3}[A-Za-z]?\b/g;
 
 const SUPPORTED_MCP_VERSIONS = [
   '2026-07-28',
@@ -621,8 +621,8 @@ async function validateCitationForUpsert(
     verification_level: role === 'proposer' ? 'discovered' : raw.verification_level,
   };
 
-  if (!c.id || !/^CERT-\d{3,4}-\d{3}[A-Za-z]?$/.test(c.id)) {
-    errors.push(`Invalid citation id '${c.id}' (expected CERT-XXXX-YYY).`);
+  if (!c.id || !/^CERT-\d{3,}-\d{3}[A-Za-z]?$/.test(c.id)) {
+    errors.push(`Invalid citation id '${c.id}' (expected CERT-<block>-<seq>, e.g. CERT-10300-107).`);
   }
   if (!c.case_slug) errors.push(`${c.id}: Missing case_slug.`);
   if (!c.headword) errors.push(`${c.id}: Missing headword.`);
@@ -952,7 +952,7 @@ async function opClaimNextTarget(
         .run();
 
       let allocatedTid: string | undefined;
-      const mReq = targetId ? targetId.match(/^TGT-(\d{3,4})$/) : null;
+      const mReq = targetId ? targetId.match(/^TGT-(\d{3,})$/) : null;
       if (mReq && Number(mReq[1]) >= 167) {
         const reqNum = Number(mReq[1]);
         const collision = await env.DB.prepare('SELECT 1 AS hit FROM targets WHERE target_id = ? LIMIT 1')
@@ -1230,8 +1230,8 @@ async function opUploadProofScan(
     fetch_from_url?: string;
   }
 ) {
-  if (!/^CERT-\d{3,4}-\d{3}[A-Za-z]?$/.test(params.cert_id)) {
-    throw new Error(`Invalid cert_id '${params.cert_id}' (expected CERT-XXXX-YYY).`);
+  if (!/^CERT-\d{3,}-\d{3}[A-Za-z]?$/.test(params.cert_id)) {
+    throw new Error(`Invalid cert_id '${params.cert_id}' (expected CERT-<block>-<seq>, e.g. CERT-10300-107).`);
   }
   if (!/^[a-z0-9-]+$/.test(params.case_slug)) {
     throw new Error(`Invalid case_slug '${params.case_slug}'.`);
@@ -1843,9 +1843,9 @@ async function opOpenCasePullRequest(
     }
   }
 
-  const r2Manifest: Record<string, { bytes: number; sha256: string }> = await readRepoJson(
-    'public/data/r2-scan-manifest.json'
-  );
+  // Build a per-case R2 scan manifest (public/data/r2-scan-manifests/{slug}.json)
+  // so concurrent case PRs never conflict on the shared r2-scan-manifest.json file.
+  const caseR2Entries: Array<[string, { bytes: number; sha256: string }]> = [];
   for (const row of citeRows.results) {
     const hostedPath = row.scan_hosted_path;
     if (!hostedPath) continue;
@@ -1861,8 +1861,10 @@ async function opOpenCasePullRequest(
       bytes = scan.size;
       digest = await sha256Hex(new Uint8Array(await scan.arrayBuffer()));
     }
-    r2Manifest[hostedPath] = { bytes, sha256: digest.toLowerCase() };
+    caseR2Entries.push([hostedPath, { bytes, sha256: digest.toLowerCase() }]);
   }
+  caseR2Entries.sort((a, b) => a[0].localeCompare(b[0]));
+  const caseR2Manifest: Record<string, { bytes: number; sha256: string }> = Object.fromEntries(caseR2Entries);
 
   const filesToCommit: Array<{ path: string; content: string }> = [
     { path: `public/ledgers/${slug}.json`, content: `${JSON.stringify(ledgerPayload, null, 2)}\n` },
@@ -1870,7 +1872,9 @@ async function opOpenCasePullRequest(
     ...(matchedBoardTarget
       ? [{ path: 'public/data/open-questions.json', content: `${JSON.stringify(openQuestions, null, 2)}\n` }]
       : []),
-    { path: 'public/data/r2-scan-manifest.json', content: `${JSON.stringify(r2Manifest, null, 2)}\n` },
+    ...(caseR2Entries.length > 0
+      ? [{ path: `public/data/r2-scan-manifests/${slug}.json`, content: `${JSON.stringify(caseR2Manifest, null, 2)}\n` }]
+      : []),
   ];
 
   if (run.monograph_markdown) {
@@ -2218,7 +2222,7 @@ const MCP_TOOLS = [
     annotations: WRITE_ANNOTATIONS,
     _meta: WRITE_SECURITY_META,
     description:
-      'Assemble public/ledgers/{slug}.json, src/content/cases/{slug}.md, open-questions.json, and r2-scan-manifest.json from D1 for a STAGE_B_PACK_READY run and open an automated Draft GitHub Pull Request on dragnet-etymology.',
+      'Assemble public/ledgers/{slug}.json, src/content/cases/{slug}.md, open-questions.json, and public/data/r2-scan-manifests/{slug}.json from D1 for a STAGE_B_PACK_READY run and open an automated Draft GitHub Pull Request on dragnet-etymology.',
     inputSchema: {
       type: 'object',
       required: ['run_id'],
