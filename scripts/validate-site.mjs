@@ -64,9 +64,45 @@ export function validateSite(rootDir = ROOT) {
   const claimsDir = path.join(rootDir, 'public', 'claims');
   const publicDir = path.join(rootDir, 'public');
   const r2ManifestPath = path.join(publicDir, 'data', 'r2-scan-manifest.json');
-  const r2Manifest = fs.existsSync(r2ManifestPath)
-    ? JSON.parse(fs.readFileSync(r2ManifestPath, 'utf-8'))
-    : {};
+  const r2ManifestDir = path.join(publicDir, 'data', 'r2-scan-manifests');
+  const r2Manifest = {};
+  if (fs.existsSync(r2ManifestPath)) {
+    const baseEntries = JSON.parse(fs.readFileSync(r2ManifestPath, 'utf-8'));
+    for (const [hostedPath, entry] of Object.entries(baseEntries)) {
+      if (typeof entry?.sha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(entry.sha256)) {
+        errors.push(`r2-scan-manifest.json [${hostedPath}]: Expected a SHA-256 digest`);
+      }
+      r2Manifest[hostedPath] = entry;
+    }
+  }
+  if (fs.existsSync(r2ManifestDir)) {
+    const seenPerCase = new Map();
+    for (const file of fs.readdirSync(r2ManifestDir).filter((f) => f.endsWith('.json')).sort()) {
+      const filePath = path.join(r2ManifestDir, file);
+      let entries;
+      try {
+        entries = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+      } catch (err) {
+        errors.push(`r2-scan-manifests/${file}: Invalid JSON (${err.message})`);
+        continue;
+      }
+      if (!entries || typeof entries !== 'object' || Array.isArray(entries)) {
+        errors.push(`r2-scan-manifests/${file}: Expected a JSON object`);
+        continue;
+      }
+      for (const [hostedPath, entry] of Object.entries(entries)) {
+        if (typeof entry?.sha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(entry.sha256)) {
+          errors.push(`r2-scan-manifests/${file} [${hostedPath}]: Expected a SHA-256 digest`);
+        }
+        const prev = seenPerCase.get(hostedPath);
+        if (prev && prev !== file) {
+          errors.push(`r2-scan-manifests/${file} [${hostedPath}]: Duplicate scan entry already defined in r2-scan-manifests/${prev}`);
+        }
+        seenPerCase.set(hostedPath, file);
+        r2Manifest[hostedPath] = entry;
+      }
+    }
+  }
 
   // 1. Check workspace leaks
   const checkExts = new Set(['.json', '.md', '.astro', '.ts', '.js', '.mjs', '.py']);
@@ -77,12 +113,6 @@ export function validateSite(rootDir = ROOT) {
       if (m) {
         errors.push(`Workspace identifier/URL leak '${m[0]}' in ${path.relative(rootDir, f)}`);
       }
-    }
-  }
-
-  for (const [hostedPath, entry] of Object.entries(r2Manifest)) {
-    if (typeof entry?.sha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(entry.sha256)) {
-      errors.push(`r2-scan-manifest.json [${hostedPath}]: Expected a SHA-256 digest`);
     }
   }
 
@@ -176,7 +206,7 @@ export function validateSite(rootDir = ROOT) {
           }
           totalHostedScans += 1;
         } else {
-          errors.push(`${lf} [${cid}]: Missing hosted scan file '${hosted}' (not in public/scans/ or r2-scan-manifest.json)`);
+          errors.push(`${lf} [${cid}]: Missing hosted scan file '${hosted}' (not in public/scans/, r2-scan-manifest.json, or r2-scan-manifests/)`);
         }
         if (typeof pubYr === 'number' && pubYr > 1930 && c.scan.rights_cleared !== true) {
           errors.push(
