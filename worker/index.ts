@@ -134,7 +134,7 @@ const WORKSPACE_LEAK_RE =
   /(?:drive\.google\.com|docs\.google\.com|googledrive:\/\/|workspace_drive_folder_id|evidence_scans_folder_id|scan_evidence_drive_id|zenodo)/i;
 const RAW_SCORE_RE = /\b(?:SLPL|JW|jaro[_ -]?winkler|skeleton_similarity)\s*=\s*\d\.\d{3,4}\b/i;
 const DECIMAL_YEAR_RE = /(?:-?\b\d+\.\d+\s*(?:yrs?|years?)\b)/i;
-const CERT_ID_RE = /\bCERT-\d{3,4}-\d{3}[A-Za-z]?\b/g;
+const CERT_ID_RE = /\bCERT-\d{3,}-\d{3}[A-Za-z]?\b/g;
 
 const SUPPORTED_MCP_VERSIONS = [
   '2026-07-28',
@@ -621,8 +621,8 @@ async function validateCitationForUpsert(
     verification_level: role === 'proposer' ? 'discovered' : raw.verification_level,
   };
 
-  if (!c.id || !/^CERT-\d{3,4}-\d{3}[A-Za-z]?$/.test(c.id)) {
-    errors.push(`Invalid citation id '${c.id}' (expected CERT-XXXX-YYY).`);
+  if (!c.id || !/^CERT-\d{3,}-\d{3}[A-Za-z]?$/.test(c.id)) {
+    errors.push(`Invalid citation id '${c.id}' (expected CERT-<block>-<seq>, e.g. CERT-10300-107).`);
   }
   if (!c.case_slug) errors.push(`${c.id}: Missing case_slug.`);
   if (!c.headword) errors.push(`${c.id}: Missing headword.`);
@@ -952,7 +952,7 @@ async function opClaimNextTarget(
         .run();
 
       let allocatedTid: string | undefined;
-      const mReq = targetId ? targetId.match(/^TGT-(\d{3,4})$/) : null;
+      const mReq = targetId ? targetId.match(/^TGT-(\d{3,})$/) : null;
       if (mReq && Number(mReq[1]) >= 167) {
         const reqNum = Number(mReq[1]);
         const collision = await env.DB.prepare('SELECT 1 AS hit FROM targets WHERE target_id = ? LIMIT 1')
@@ -1230,8 +1230,8 @@ async function opUploadProofScan(
     fetch_from_url?: string;
   }
 ) {
-  if (!/^CERT-\d{3,4}-\d{3}[A-Za-z]?$/.test(params.cert_id)) {
-    throw new Error(`Invalid cert_id '${params.cert_id}' (expected CERT-XXXX-YYY).`);
+  if (!/^CERT-\d{3,}-\d{3}[A-Za-z]?$/.test(params.cert_id)) {
+    throw new Error(`Invalid cert_id '${params.cert_id}' (expected CERT-<block>-<seq>, e.g. CERT-10300-107).`);
   }
   if (!/^[a-z0-9-]+$/.test(params.case_slug)) {
     throw new Error(`Invalid case_slug '${params.case_slug}'.`);

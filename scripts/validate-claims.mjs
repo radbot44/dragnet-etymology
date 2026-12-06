@@ -216,12 +216,12 @@ const ALLOWED_EXTERNAL_REC_KEYS = new Set([
 ]);
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const CASE_NUMBER_RE = /^Case (\d{3,4})$/;
-const TARGET_ID_RE = /^TGT-\d{3,4}$/;
-const CLAIM_ID_RE = /^CLM-(\d{3,4})-(\d{3})$/;
-const CLAIM_SLUG_RE = /^clm-\d{3,4}-\d{3}$/;
-const CERT_ID_RE = /^CERT-\d{3,4}-\d{3}[A-Za-z]?$/;
-const REVIEW_ID_RE = /^REV-\d{3,4}-\d{3}-\d{2,3}$/;
+const CASE_NUMBER_RE = /^Case (\d{3,})$/;
+const TARGET_ID_RE = /^TGT-\d{3,}$/;
+const CLAIM_ID_RE = /^CLM-(\d{3,})-(\d{3})$/;
+const CLAIM_SLUG_RE = /^clm-\d{3,}-\d{3}$/;
+const CERT_ID_RE = /^CERT-\d{3,}-\d{3}[A-Za-z]?$/;
+const REVIEW_ID_RE = /^REV-\d{3,}-\d{3}-\d{2,3}$/;
 const SHA256_RE = /^[0-9a-f]{64}$/;
 const PARTIAL_ISO_DATE_RE = /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/;
 

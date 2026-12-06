@@ -57,7 +57,7 @@ WORKSPACE_LEAK_RE = re.compile(
 )
 RAW_SCORE_RE = re.compile(r"\b(?:SLPL|JW|jaro[_ -]?winkler|skeleton_similarity)\s*=\s*\d\.\d{3,4}\b", re.IGNORECASE)
 DECIMAL_YEAR_RE = re.compile(r"(?:-?\b\d+\.\d+\s*(?:yrs?|years?)\b)", re.IGNORECASE)
-CERT_ID_RE = re.compile(r"\bCERT-\d{3,4}-\d{3}[A-Za-z]?\b")
+CERT_ID_RE = re.compile(r"\bCERT-\d{3,}-\d{3}[A-Za-z]?\b")
 
 
 def extract_frontmatter_fallback(fm_text: str) -> dict[str, Any]:

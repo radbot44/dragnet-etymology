@@ -32,12 +32,12 @@
     },
     "case_number": {
       "type": "string",
-      "pattern": "^Case \\d{3,4}$",
+      "pattern": "^Case \\d{3,}$",
       "description": "Canonical case number label matching the citation ledger (e.g., 'Case 1800')."
     },
     "target_id": {
       "type": "string",
-      "pattern": "^TGT-\\d{3,4}$",
+      "pattern": "^TGT-\\d{3,}$",
       "description": "Target board identifier matching the citation ledger (e.g., 'TGT-033')."
     },
     "headword": {
@@ -76,17 +76,17 @@
     },
     "ClaimId": {
       "type": "string",
-      "pattern": "^CLM-\\d{3,4}-\\d{3}$",
+      "pattern": "^CLM-\\d{3,}-\\d{3}$",
       "description": "Permanent monotonic claim ID scoped to case_number digits (e.g., 'CLM-1800-004')."
     },
     "ClaimSlug": {
       "type": "string",
-      "pattern": "^clm-\\d{3,4}-\\d{3}$",
+      "pattern": "^clm-\\d{3,}-\\d{3}$",
       "description": "Lowercase URL slug matching ClaimId (e.g., 'clm-1800-004')."
     },
     "EvidenceRef": {
       "type": "string",
-      "pattern": "^(?:CERT-\\d{3,4}-\\d{3}[A-Za-z]?|CLM-\\d{3,4}-\\d{3})$",
+      "pattern": "^(?:CERT-\\d{3,}-\\d{3}[A-Za-z]?|CLM-\\d{3,}-\\d{3})$",
       "description": "Citation record ID (CERT-...) or claim record ID (CLM-...); supports both intra-case and cross-case references."
     },
     "ClaimType": {
@@ -279,7 +279,7 @@
         },
         "advancing_citation_ref": {
           "type": "string",
-          "pattern": "^CERT-\\d{3,4}-\\d{3}[A-Za-z]?$",
+          "pattern": "^CERT-\\d{3,}-\\d{3}[A-Za-z]?$",
           "description": "Primary witness CERT-* ID establishing attested_date (must also appear in claim.evidence)."
         },
         "attested_date": {
@@ -418,7 +418,7 @@
       "properties": {
         "review_id": {
           "type": "string",
-          "pattern": "^REV-\\d{3,4}-\\d{3}-\\d{2,3}$",
+          "pattern": "^REV-\\d{3,}-\\d{3}-\\d{2,3}$",
           "description": "Globally unique review identifier (e.g., 'REV-1800-004-01'). Note: is_stale is NEVER serialized on disk; it is computed dynamically at load/validation time."
         },
         "claim_id": {

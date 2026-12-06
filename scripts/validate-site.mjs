@@ -33,7 +33,7 @@ const WORKSPACE_LEAK_RE =
   /(?:drive\.google\.com|docs\.google\.com|googledrive:\/\/|workspace_drive_folder_id|evidence_scans_folder_id|scan_evidence_drive_id)/i;
 const RAW_SCORE_RE = /\b(?:SLPL|JW|jaro[_ -]?winkler|skeleton_similarity)\s*=\s*\d\.\d{3,4}\b/i;
 const DECIMAL_YEAR_RE = /(?:-?\b\d+\.\d+\s*(?:yrs?|years?)\b)/i;
-const CERT_ID_RE = /\bCERT-\d{3,4}-\d{3}[A-Za-z]?\b/g;
+const CERT_ID_RE = /\bCERT-\d{3,}-\d{3}[A-Za-z]?\b/g;
 
 function walkFiles(dir, exts) {
   const out = [];

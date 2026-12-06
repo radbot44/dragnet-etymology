@@ -439,7 +439,7 @@ def reconcile_and_validate_claims(
         except Exception:
             pass
     legacy_manifest: Dict[str, Dict[str, Any]] = dict(merged_manifest)
-    cert_hash_re = re.compile(r"^(/scans/[^/]+/CERT-\d{3,4}-\d{3}[A-Za-z]?)\.[0-9a-fA-F]{64}(\.webp)$")
+    cert_hash_re = re.compile(r"^(/scans/[^/]+/CERT-\d{3,}-\d{3}[A-Za-z]?)\.[0-9a-fA-F]{64}(\.webp)$")
     for k, v in r2_entries.items():
         norm_key = "/" + k.lstrip("/")
         entry_val = {"bytes": int(v["bytes"]), "sha256": str(v["sha256"]).lower()}
@@ -897,7 +897,7 @@ def process_local_bundle(
     prov_block_raw = job.get("provisional_block")
     prov_block: Optional[int] = int(prov_block_raw) if prov_block_raw is not None else None
     if prov_block is None and citations:
-        m_cblk = re.match(r"^CERT-(\d{3,5})-", str(citations[0].get("id") or ""))
+        m_cblk = re.match(r"^CERT-(\d{3,})-", str(citations[0].get("id") or ""))
         if m_cblk:
             prov_block = int(m_cblk.group(1))
 
@@ -910,7 +910,7 @@ def process_local_bundle(
             }
             for cid, wp in scans_map.items()
         }
-        pf_tid = target_id if re.match(r"^TGT-\d{3,4}$", target_id) else "TGT-999"
+        pf_tid = target_id if re.match(r"^TGT-\d{3,}$", target_id) else "TGT-999"
         pf_cits, pf_texts = remap_target_id(target_id, pf_tid, citations, texts)
         pf_raw_cits, _ = remap_target_id(target_id, pf_tid, raw_citations_in, {})
         reconcile_and_validate_claims(
@@ -931,7 +931,7 @@ def process_local_bundle(
     brief = _try_get_brief_for_slug_or_id(mcp, case_slug, target_id, "brief")
     existing_scan_paths = _extract_existing_scan_paths(brief) if brief else {}
     t_obj = (brief or {}).get("target") or {}
-    auth_target_id = str(t_obj.get("target_id") or (target_id if re.match(r"^TGT-\d{3,4}$", target_id) else ""))
+    auth_target_id = str(t_obj.get("target_id") or (target_id if re.match(r"^TGT-\d{3,}$", target_id) else ""))
     t_status = str(t_obj.get("status") or "")
     latest_run = (brief or {}).get("latest_run") or {}
     run_id = str(latest_run.get("run_id") or job.get("run_id") or "")
@@ -946,7 +946,7 @@ def process_local_bundle(
             "category": cat,
             "agent_name": claim_agent,
         }
-        if re.match(r"^TGT-\d{3,4}$", target_id):
+        if re.match(r"^TGT-\d{3,}$", target_id):
             claim_payload["target_id"] = target_id
         claimed = mcp.call_tool("claim_next_target", claim_payload, req_label)
         c_run = claimed["claimed_run"]

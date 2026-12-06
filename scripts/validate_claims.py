@@ -221,12 +221,12 @@ ALLOWED_EXTERNAL_REC_KEYS = {
 }
 
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-CASE_NUMBER_RE = re.compile(r"^Case (\d{3,4})$")
-TARGET_ID_RE = re.compile(r"^TGT-\d{3,4}$")
-CLAIM_ID_RE = re.compile(r"^CLM-(\d{3,4})-(\d{3})$")
-CLAIM_SLUG_RE = re.compile(r"^clm-\d{3,4}-\d{3}$")
-CERT_ID_RE = re.compile(r"^CERT-\d{3,4}-\d{3}[A-Za-z]?$")
-REVIEW_ID_RE = re.compile(r"^REV-\d{3,4}-\d{3}-\d{2,3}$")
+CASE_NUMBER_RE = re.compile(r"^Case (\d{3,})$")
+TARGET_ID_RE = re.compile(r"^TGT-\d{3,}$")
+CLAIM_ID_RE = re.compile(r"^CLM-(\d{3,})-(\d{3})$")
+CLAIM_SLUG_RE = re.compile(r"^clm-\d{3,}-\d{3}$")
+CERT_ID_RE = re.compile(r"^CERT-\d{3,}-\d{3}[A-Za-z]?$")
+REVIEW_ID_RE = re.compile(r"^REV-\d{3,}-\d{3}-\d{2,3}$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 PARTIAL_ISO_DATE_RE = re.compile(r"^\d{4}(?:-\d{2}(?:-\d{2})?)?$")
 
