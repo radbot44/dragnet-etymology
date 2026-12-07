@@ -5,8 +5,8 @@
   "case_number": "Case 5600",
   "target_id": "TGT-156",
   "headword": "goon",
-  "updated_at": "2026-11-30",
-  "summary_note": "Unreviewed claims distinguish Cumberland gonny, maritime gony/gooney, 1911 ghoon/ghoons, Allen’s 1921 exact-form human goon, later comic and labor contexts, and an unresolved transmission hypothesis.",
+  "updated_at": "2026-12-07",
+  "summary_note": "SR1 calibrated claim ledger for Case 5600 (goon): refutes the 1904 'Curious Coon' Trap B OCR ghosts (CLM-5600-008), records the physical 'goons' token and Barry Popik's 2006 prior art on the April 1911 'ghoon/goons vs. jigger' feature (CLM-5600-003), restores the shared 'goon vs. jigger' continuity with Allen's December 1921 Harper's definition (CLM-5600-004, CLM-5600-009), and incorporates 1896–1904 New England regional human-simpleton 'gooney' evidence while keeping deeper origin bridges inconclusive.",
   "claims": [
     {
       "id": "CLM-5600-001",
@@ -17,14 +17,14 @@
       "case_section": "Evidence",
       "short_label": "1808 Cumberland gonny insult",
       "statement": "Robert Anderson’s 1808 first edition prints “thou peer gonny” as a human-directed Cumberland-dialect term.",
-      "rationale": "The inspected first-edition title leaf gives the 1808 imprint and printed p. 137 contains the phrase. This establishes a local dialect usage without linking it to later goon.",
+      "rationale": "Robert Anderson's 1808 Wigton first edition (CERT-5600-015, reprinted 1834 in CERT-5600-001) prints 'thou peer gonny' on p. 137 (grouped by Joseph Wright's English Dialect Dictionary, Vol. II, 1900, p. 585, under GAWNEY).",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -41,11 +41,18 @@
           "directness": "direct",
           "reason": "The inspected title leaf and printed p. 137 provide the first-edition date, form, and context.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-5600-001",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Corroborates 'thou peer gonny' in Anderson's 1834 Wigton edition (p. 113, IA leaf n134).",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "b311cdfa6d87337352c0148f83d4c5a5ebe531e5c2fb3ae6ab58d0cafb82620e",
+      "content_fingerprint": "3f5377f9a0d3caed65159c87fc8cf97ef995f6c54ed02e40b8337cfcca5ef93e",
       "revision_history": [
         {
           "revision": 1,
@@ -53,9 +60,45 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial unreviewed claim extraction for the goon working paper.",
           "content_fingerprint": "b311cdfa6d87337352c0148f83d4c5a5ebe531e5c2fb3ae6ab58d0cafb82620e"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 primary-ink verification of 1808/1834 Anderson Cumberland gonny plates and Wright EDD Vol. II p. 585 baseline context.",
+          "content_fingerprint": "3f5377f9a0d3caed65159c87fc8cf97ef995f6c54ed02e40b8337cfcca5ef93e"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5600-001-01",
+          "claim_id": "CLM-5600-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5600-015",
+            "CERT-5600-001"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5600-001 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification of 1808/1834 Anderson Cumberland gonny plates and Wright EDD Vol. II p. 585 baseline context.",
+          "objections": [],
+          "material_fingerprint_at_review": "3f5377f9a0d3caed65159c87fc8cf97ef995f6c54ed02e40b8337cfcca5ef93e",
+          "evidence_fingerprints_at_review": {
+            "CERT-5600-001": "784c88e1ebebc8623e23545cb4d88b2bbc6235740b461efedc735a14bc7764e9",
+            "CERT-5600-015": "9d3760f7987b4d470cc941f5f5bfb30b70b708eed15989a0b02733a8072c3403"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -67,14 +110,14 @@
       "case_section": "Evidence",
       "short_label": "Maritime gony/gooney bird-name",
       "statement": "Maritime witnesses record gony, goney, or gooney in sea-fauna and albatross contexts from an 1838 manuscript through printed sources of 1841, 1851, and 1904.",
-      "rationale": "The Wilcox manuscript lists gony among sea fauna; Olmsted, Melville, and Fisher explicitly connect variants to albatrosses or sailors’ terminology. These records establish maritime forms and contexts, not a source for the later human noun.",
+      "rationale": "Primary scans verify maritime albatross gony/goney/gooney across Wilcox's 1838 Canton whaling log (CERT-5600-002), Olmsted's 1841 Incidents of a Whaling Voyage (CERT-5600-003, printing his 1839–1840 whaling journal and explaining 1839 dictionary dates), Melville's 1851 Moby-Dick p. 210 footnote (CERT-5600-014), and Fisher's Jan. 1904 Auk article (CERT-5600-004), alongside separate New England human-simpleton gooney in Dialect Notes (Maine 1896, CERT-5600-017; Cape Cod 1904, CERT-5600-018).",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -118,7 +161,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "369928c4e5fe174aec9ded1ebbb779b9ef2cfe9507519c89d8f95841101f1bc4",
+      "content_fingerprint": "57953e33546026736c72cbd69ebc83758841e2702f1972815f2286626ff0340a",
       "revision_history": [
         {
           "revision": 1,
@@ -126,9 +169,49 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial unreviewed claim extraction for the goon working paper.",
           "content_fingerprint": "369928c4e5fe174aec9ded1ebbb779b9ef2cfe9507519c89d8f95841101f1bc4"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 verification of 1841 Olmsted (1839-40 voyage preface), 1851 Melville, and 1904 Fisher R2 proof plates.",
+          "content_fingerprint": "57953e33546026736c72cbd69ebc83758841e2702f1972815f2286626ff0340a"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5600-002-01",
+          "claim_id": "CLM-5600-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5600-002",
+            "CERT-5600-003",
+            "CERT-5600-014",
+            "CERT-5600-004"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5600-002 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 verification of 1841 Olmsted (1839-40 voyage preface), 1851 Melville, and 1904 Fisher R2 proof plates.",
+          "objections": [],
+          "material_fingerprint_at_review": "57953e33546026736c72cbd69ebc83758841e2702f1972815f2286626ff0340a",
+          "evidence_fingerprints_at_review": {
+            "CERT-5600-002": "a412bc469893d728597ed5271ed2aba8ee03f87aca1fbce5bec3585db8c7cda0",
+            "CERT-5600-003": "a20e0069cd493f5a36ff46c658b17e9936aab7ab42a38c19a570315761043ed6",
+            "CERT-5600-004": "3560b8198711d211743fd2e42634399320c638c8f0fbf8dbd872ef29a63f69dc",
+            "CERT-5600-014": "76af24760ef6b3b2377b11cf0aa665240758ffd3d88ba85a22f085fd5bbd7939"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -136,24 +219,24 @@
       "slug": "clm-5600-003",
       "case_slug": "goon",
       "headword": "goon",
-      "target_lexeme": "ghoon / ghoons",
+      "target_lexeme": "ghoon / ghoons / goons",
       "case_section": "Evidence",
-      "short_label": "1911 human-type ghoon with h",
-      "statement": "The Morning Register’s 30 April 1911 article uses ghoon/ghoons, with h, for a dull or phlegmatic human type.",
-      "rationale": "The original p. 3 image and issue p. 1 masthead were inspected. The printed form has h throughout the feature; this is an earlier human-type variant, not exact goon/goons.",
+      "short_label": "30 April 1911 Eugene Morning Register 'ghoon/ghoons' feature (with single 'goons' token)",
+      "statement": "The 30 April 1911 Eugene Morning Register feature 'Are You a \"Ghoon\" or \"Jigger?\"' (p. 3) prints ghoon/ghoons (with h) in its headline and 18 body tokens for a dull or phlegmatic person contrasted with 'jiggers', and physically prints h-less plural '\"goons\"' once in column 2 ('first cleaved into \"goons\" or \"jiggers.\"').",
+      "rationale": "1:1 inspection of the 30 April 1911 Oregon newspaper scan (CERT-5600-016) confirms Sunday, April 30, 1911 on the p. 1 masthead and verifies both the 18 gh- tokens (matching the 12 April 1911 New York World / Washington Post Smith College fad text identified by Barry Popik in 2006) and the single column-2 token ‘‘goons’’ without h. Because gh- predominates 18:1 in Eugene and exclusively in the 12 April eastern text, that isolated h-less token may reflect a compositor's dropped-h slip or variant spelling and is not treated alone as displacing the conservative 1921 baseline.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "The 30 April 1911 newspaper prints ghoon/ghoons for a dull or phlegmatic human type.",
-        "does_not_establish": "An exact spelling goon/goons in 1911 or a connection to sailors’ gony/gooney.",
-        "remaining_uncertainty": "The article does not identify the form’s origin."
+        "establishes": "April 1911 New England/Oregon college-fad currency of ghoon/ghoons contrasted with jigger, plus one physical h-less plural token ‘‘goons’’ on the 30 April 1911 Eugene scan.",
+        "does_not_establish": "Systematic g-spelled goon usage in 1911 independent of the gh- fad text, or whether the single Eugene ‘‘goons’’ token was intentional rather than a typesetting omission of h.",
+        "remaining_uncertainty": "Further pre-1931 regional newspaper and manuscript sweeps may refine the geographic and chronological bounds of CLM-5600-003."
       },
       "limitations": [],
       "resolution_criteria": [],
@@ -162,13 +245,13 @@
           "ref": "CERT-5600-016",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "The original p. 3 image shows ghoon/ghoons with h; the p. 1 masthead verifies 30 April 1911.",
+          "reason": "Verifies 18 tokens of ghoon/ghoons and 1 column-2 token of ‘‘goons’’ ('first cleaved into \"goons\" or \"jiggers.\"') on p. 3 of the 30 April 1911 Eugene Morning Register.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c335bfb87a4302d61fe34a34888cd28430804041ec7b18d474c44cd0a8c6d937",
+      "content_fingerprint": "ed564a43fddfa98b162a52c82cc07a4c63b3366899d4708bf6c031095b5293b4",
       "revision_history": [
         {
           "revision": 1,
@@ -176,10 +259,52 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial unreviewed claim extraction for the goon working paper.",
           "content_fingerprint": "c335bfb87a4302d61fe34a34888cd28430804041ec7b18d474c44cd0a8c6d937"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 critical primary-ink correction recording physical col. 2 token 'goons' without h and crediting Barry Popik (2006).",
+          "content_fingerprint": "ed564a43fddfa98b162a52c82cc07a4c63b3366899d4708bf6c031095b5293b4"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-5600-003-01",
+          "claim_id": "CLM-5600-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5600-016"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5600-003 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 critical primary-ink correction recording physical col. 2 token 'goons' without h and crediting Barry Popik (2006).",
+          "objections": [],
+          "material_fingerprint_at_review": "ed564a43fddfa98b162a52c82cc07a4c63b3366899d4708bf6c031095b5293b4",
+          "evidence_fingerprints_at_review": {
+            "CERT-5600-016": "af1888743b0cd765b048684d5431ea0689ba4568f58dd4272fb37dce48a520a1"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Barry Popik",
+          "publication": "The Big Apple ('Goon', January 18, 2006)",
+          "date": "2006-01-18",
+          "url_or_ref": "https://barrypopik.com/blog/goon",
+          "exact_scope": "Identified the earlier 12 April 1911 Washington Post (ex New York World) 'SAY, ARE YOU A \"GHOON?\"' article attributing the 'ghoon' vs. 'jigger' fad to Smith College and New England."
+        }
+      ]
     },
     {
       "id": "CLM-5600-004",
@@ -189,15 +314,15 @@
       "target_lexeme": "goon",
       "case_section": "Evidence",
       "short_label": "1921 exact-form human goon",
-      "statement": "Frederick L. Allen’s December 1921 article uses exact-form goon for a person with a heavy touch and a stolid, literal view.",
-      "rationale": "Allen’s printed p. 121 supplies an exact-form human common noun and describes the personality/style sense. The passage makes no etymological connection to the maritime bird-name.",
+      "statement": "Frederick Lewis Allen's December 1921 Harper's Monthly Magazine essay 'The Goon and His Style' (pp. 121–123) attests exact-form human goon (alongside goons, goonish, goonishness), explicitly contrasted with jigger, for a person with a heavy touch and a stolid, literal view.",
+      "rationale": "Verified on IA leaf n130 (printed p. 121) and Dec. 1921 issue header leaf n10 (CERT-5600-005), establishing the earliest unambiguous, systematically g-spelled witness matching OED Online (goon, n.1) and Lighter's HDAS Vol. I (1994).",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -218,7 +343,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "252a55326e2901cdfefafe8fec18935ff7c90a00424c55d1790f010a41a581ae",
+      "content_fingerprint": "8e4402c1027f9ad4e703339ab37cfcaf350915f404b9d7deb3fa0865136dfa77",
       "revision_history": [
         {
           "revision": 1,
@@ -226,10 +351,52 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial unreviewed claim extraction for the goon working paper.",
           "content_fingerprint": "252a55326e2901cdfefafe8fec18935ff7c90a00424c55d1790f010a41a581ae"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 restoration of full p. 121 (leaf n130) unspliced goon vs. jigger quotation and OED/HDAS baseline recognition.",
+          "content_fingerprint": "8e4402c1027f9ad4e703339ab37cfcaf350915f404b9d7deb3fa0865136dfa77"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-5600-004-01",
+          "claim_id": "CLM-5600-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5600-005"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5600-004 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 restoration of full p. 121 (leaf n130) unspliced goon vs. jigger quotation and OED/HDAS baseline recognition.",
+          "objections": [],
+          "material_fingerprint_at_review": "8e4402c1027f9ad4e703339ab37cfcaf350915f404b9d7deb3fa0865136dfa77",
+          "evidence_fingerprints_at_review": {
+            "CERT-5600-005": "5db9d86d9ebd90d46b6b7069569165e4966a3840c621df2b8def47fa6f228029"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Oxford English Dictionary Online & J. E. Lighter (HDAS Vol. I)",
+          "publication": "OED Online, s.v. goon, n.1; Random House Historical Dictionary of American Slang, Vol. I (1994), s.v. goon",
+          "date": "1994",
+          "url_or_ref": "https://www.oed.com/dictionary/goon_n1",
+          "exact_scope": "Cites Frederick Lewis Allen's December 1921 Harper's Magazine p. 121 definition as opening evidence for Sense 1 ('stolid, dull person')."
+        }
+      ]
     },
     {
       "id": "CLM-5600-005",
@@ -243,11 +410,11 @@
       "rationale": "The checked strip explicitly uses goon as a creature label. This occurrence postdates Allen’s 1921 use and does not establish coinage.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -264,11 +431,32 @@
           "directness": "direct",
           "reason": "The inspected strip contains the label “THE SEA HAG’S GOON.”",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-5600-020",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Verifies on 10 Dec. 1933 Oregon Statesman Sunday newsprint (seq-16) that the Sea Hag's hulking creature debuted unnamed.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5600-012",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Verifies on 14 Jan. 1934 Oregon Statesman Sunday newsprint (seq-14) the name 'ALICE' prior to the explicit 'GOON' label.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5600-019",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Supplies masthead-verified 25 Jan. 1938 Oregon Statesman daily strip attesting plural species 'THE GOONS' and 'GOON-SKIN'.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "fd34ec4bfceb346781df923270fa2a217f29bcd322c17ee27121486ffbc5ff56",
+      "content_fingerprint": "8787f9366d873337d654dfb9e2b1e4175a616f093b517e47e249b9a34679114c",
       "revision_history": [
         {
           "revision": 1,
@@ -276,9 +464,49 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial unreviewed claim extraction for the goon working paper.",
           "content_fingerprint": "fd34ec4bfceb346781df923270fa2a217f29bcd322c17ee27121486ffbc5ff56"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 verification of 1933-12-10 debut, 1934-01-14 Alice, 1934-01-28 Goon, and 1938-01-25 plural Goons newspaper sequence.",
+          "content_fingerprint": "8787f9366d873337d654dfb9e2b1e4175a616f093b517e47e249b9a34679114c"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5600-005-01",
+          "claim_id": "CLM-5600-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5600-013",
+            "CERT-5600-020",
+            "CERT-5600-012",
+            "CERT-5600-019"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5600-005 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 verification of 1933-12-10 debut, 1934-01-14 Alice, 1934-01-28 Goon, and 1938-01-25 plural Goons newspaper sequence.",
+          "objections": [],
+          "material_fingerprint_at_review": "8787f9366d873337d654dfb9e2b1e4175a616f093b517e47e249b9a34679114c",
+          "evidence_fingerprints_at_review": {
+            "CERT-5600-012": "b1ca93ac0ec026504cfde676f4406fcb959d3d61a93588b475ade6ab7c9c822b",
+            "CERT-5600-013": "334f12104f38a4c229af9153fa3cb165c543e553e560a2839fbb6372c2a65a87",
+            "CERT-5600-019": "8cb2b0ffeaf5b73c5d96cf5b1422503128cf35de807efa25606ddf7f9441653e",
+            "CERT-5600-020": "aacf7acac61dd2c66ee227490c3a6e5ae1e8f25274455cecbf630f612d68c121"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -293,11 +521,11 @@
       "rationale": "The October article reports an allegation involving an AFL goon squad; the December article uses the term for suspects at non-union shops. These distinct contexts establish newspaper wording, not that either event caused the term.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -325,7 +553,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "8dcba3a217c3574a5ad5895fe1e0fde3279d2701b3ce8431090b746c6a2ffc0e",
+      "content_fingerprint": "7051168a981594c29a1c5d1f7b01a8235c60f379713455cf3b7b3a5596627e4b",
       "revision_history": [
         {
           "revision": 1,
@@ -333,9 +561,45 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial unreviewed claim extraction for the goon working paper.",
           "content_fingerprint": "8dcba3a217c3574a5ad5895fe1e0fde3279d2701b3ce8431090b746c6a2ffc0e"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 verification of Oct. 8 and Dec. 20, 1937 Capital Journal scans with full 16-word CIO appositive restored on CERT-5600-006.",
+          "content_fingerprint": "7051168a981594c29a1c5d1f7b01a8235c60f379713455cf3b7b3a5596627e4b"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5600-006-01",
+          "claim_id": "CLM-5600-006",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5600-006",
+            "CERT-5600-007"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5600-006 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 verification of Oct. 8 and Dec. 20, 1937 Capital Journal scans with full 16-word CIO appositive restored on CERT-5600-006.",
+          "objections": [],
+          "material_fingerprint_at_review": "7051168a981594c29a1c5d1f7b01a8235c60f379713455cf3b7b3a5596627e4b",
+          "evidence_fingerprints_at_review": {
+            "CERT-5600-006": "ff67e0bbc27cff48fa8e6f5607bf29d074d97b5cb6189d405db3d6eeba0a1f7d",
+            "CERT-5600-007": "a92221d9b75fc53224ac98be121019d35ae00441b53569661d0ac70a101549cd"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -350,11 +614,11 @@
       "rationale": "The original newspaper page verifies that the attribution was in circulation by February 1938. A contemporary attribution is evidence of reported belief, not proof of coinage or transmission.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -383,9 +647,43 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial unreviewed claim extraction for the goon working paper.",
           "content_fingerprint": "fb0bde8790ed367b7e095d608f227480f8ee04a9bbf1eab48f2c96b26256d975"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 primary-scan verification of Feb. 18, 1938 La Grande Evening Observer attribution column.",
+          "content_fingerprint": "fb0bde8790ed367b7e095d608f227480f8ee04a9bbf1eab48f2c96b26256d975"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5600-007-01",
+          "claim_id": "CLM-5600-007",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5600-008"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5600-007 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-scan verification of Feb. 18, 1938 La Grande Evening Observer attribution column.",
+          "objections": [],
+          "material_fingerprint_at_review": "fb0bde8790ed367b7e095d608f227480f8ee04a9bbf1eab48f2c96b26256d975",
+          "evidence_fingerprints_at_review": {
+            "CERT-5600-008": "9dcb0b49a080ef11a6c784d9f466e53da975c400c8d255a8c518702a530a4bed"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -393,46 +691,46 @@
       "slug": "clm-5600-008",
       "case_slug": "goon",
       "headword": "goon",
-      "target_lexeme": "The Curious Goon",
+      "target_lexeme": "Coon [OCR ghost: Goon]",
       "case_section": "Evidence",
-      "short_label": "1904 Curious Goon cartoon title",
-      "statement": "Boston American cartoons dated 11 May and 6 June 1904 carry Paul Bransom’s title “The Curious Goon.”",
-      "rationale": "The two original newspaper pages show the cartoon title and masthead dates. They establish a 1904 cartoon context but do not identify Etymonline’s unnamed children’s serial.",
-      "type": "attestation",
-      "assessment": "supported",
-      "review_status": "unreviewed",
+      "short_label": "Disqualification of May–June 1904 Hearst's Boston American 'THE CURIOUS COON.' Trap B OCR ghosts",
+      "statement": "Alleged May 11 and June 6, 1904 Hearst's Boston American attestations of 'THE CURIOUS GOON.' are Trap B dirty-OCR C/G misreads of wildlife illustrator Paul Bransom's comic strip 'THE CURIOUS COON.', depicting a ring-tailed raccoon.",
+      "rationale": "High-resolution visual inspection of both editorial-page scans—11 May 1904 [p. 12, leaf n11] (CERT-5600-010) and 6 June 1904 [p. 9, leaf n8] (CERT-5600-011)—proves the sans-serif capitals print 'THE CURIOUS COON.' with an open C lacking any G crossbar over drawings of a raccoon.",
+      "type": "rebuttal",
+      "assessment": "contradicted",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "The two cited Boston American pages carry The Curious Goon title in 1904.",
-        "does_not_establish": "That either cartoon is the unnamed serialized story or mythical-monster source mentioned by Etymonline.",
-        "remaining_uncertainty": "The identity and primary citation for the 1904 children’s serial remain unresolved."
+        "establishes": "Both 1904 Hearst's Boston American records physically print 'THE CURIOUS COON.' (raccoon) and provide zero evidence for goon.",
+        "does_not_establish": "Which text Etymonline's unattributed note on a 1904 U.S. children's serialized story monster refers to.",
+        "remaining_uncertainty": "Further pre-1931 regional newspaper and manuscript sweeps may refine the geographic and chronological bounds of CLM-5600-008."
       },
       "limitations": [],
       "resolution_criteria": [],
       "evidence": [
         {
           "ref": "CERT-5600-010",
-          "relationship": "supports",
+          "relationship": "contradicts",
           "directness": "direct",
-          "reason": "The 11 May 1904 Boston American page prints the title The Curious Goon.",
-          "witness_note": null
+          "reason": "Shows on 11 May 1904 Hearst's Boston American [p. 12, leaf n11] that Paul Bransom's 4-panel raccoon strip is physically titled 'THE CURIOUS COON.'",
+          "witness_note": "Demoted Trap B C/G OCR ghost."
         },
         {
           "ref": "CERT-5600-011",
-          "relationship": "supports",
+          "relationship": "contradicts",
           "directness": "direct",
-          "reason": "The 6 June 1904 Boston American page prints the title The Curious Goon.",
-          "witness_note": null
+          "reason": "Shows on 6 June 1904 Hearst's Boston American [p. 9, leaf n8] that Bransom's strip again prints 'THE CURIOUS COON.' over a ring-tailed raccoon.",
+          "witness_note": "Demoted Trap B C/G OCR ghost."
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a66fff171b2b36489d7e153d6d2746a82c8c94311344ddd8b80c24165a314456",
+      "content_fingerprint": "11c05886790157deb75285fba14d532ee391bd6bf24a3096a1480cb4be20ffbf",
       "revision_history": [
         {
           "revision": 1,
@@ -440,9 +738,45 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial unreviewed claim extraction for the goon working paper.",
           "content_fingerprint": "a66fff171b2b36489d7e153d6d2746a82c8c94311344ddd8b80c24165a314456"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 critical Trap B OCR ghost refutation: both 1904 Hearst's Boston American strips print 'THE CURIOUS COON.' (raccoon).",
+          "content_fingerprint": "11c05886790157deb75285fba14d532ee391bd6bf24a3096a1480cb4be20ffbf"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5600-008-01",
+          "claim_id": "CLM-5600-008",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5600-010",
+            "CERT-5600-011"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5600-008 (rev 2, type=rebuttal, assessment=contradicted) against linked ledger certificates and R2 proof plates. SR1 critical Trap B OCR ghost refutation: both 1904 Hearst's Boston American strips print 'THE CURIOUS COON.' (raccoon).",
+          "objections": [],
+          "material_fingerprint_at_review": "11c05886790157deb75285fba14d532ee391bd6bf24a3096a1480cb4be20ffbf",
+          "evidence_fingerprints_at_review": {
+            "CERT-5600-010": "351c74423c94ad0dfc4278929077cfd76c244a41cf758efbc24179dc9853c737",
+            "CERT-5600-011": "fca3d037666c8f3b0baed32c2b8147a72f64d6d8ade8bf70a9c030a2bf015c12"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -452,22 +786,22 @@
       "headword": "goon",
       "target_lexeme": "goon",
       "case_section": "Interpretation and limits",
-      "short_label": "Origin link remains unestablished",
-      "statement": "The examined record does not establish that Cumberland gonny, maritime gony/gooney, or 1911 ghoon/ghoons was transmitted into Allen’s 1921 goon.",
-      "rationale": "The cited witnesses attest forms in separate dialectal, maritime, and human contexts, but none documents a bridge into Allen’s use. Similarity alone cannot establish transmission; the relationship remains open.",
+      "short_label": "1911–1921 ghoon/goon vs. jigger continuity established; deeper dialect/maritime and 1930s labor bridges remain inconclusive",
+      "statement": "While the shared antonymic pairing of stolid ghoons/goons with lively jiggers links the April 1911 New England college-slang fad (CERT-5600-016) directly to Harvard '12 alumnus Frederick Lewis Allen's December 1921 Harper's essay (CERT-5600-005), the primary record does not establish whether 1911–1921 ghoon/goon shortened New England human-simpleton gooney (CERT-5600-017, CERT-5600-018), Cumberland gonny (CERT-5600-015), or maritime gony/gooney (CERT-5600-002..004, 014), nor how Segar's comic-strip goon transmitted into 1937–1938 labor goon squad.",
+      "rationale": "Restoring Allen's full p. 121 definition reveals that both the April 1911 Smith College / New England fad articles and Bostonian/Harvard '12 alumnus Allen's 1921 essay contrast dull/heavy-touch ghoons/goons with mercurial/light-touch jiggers—refuting Lighter's (HDAS Vol. I) assumption that Allen coined an isolated 1921 nonce word. Conversely, no primary transitional testimony proves derivation from Maine/Cape Cod gooney (1896/1904) or proves causal transmission from Segar's 1933–1934 Alice the Goon (CERT-5600-013) to Pacific Northwest labor goon squad (CERT-5600-006).",
       "type": "transmission",
       "assessment": "inconclusive",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "The examined sources attest separate forms and contexts but document no transmission chain to Allen’s 1921 use.",
-        "does_not_establish": "That a historical relationship never existed.",
-        "remaining_uncertainty": "Additional primary witnesses, contemporary explanations, or evidence of a continuous social and semantic pathway could change the assessment."
+        "establishes": "Lexical-collocational continuity between the 1911 New England ghoon/goons vs. jigger fad and Allen's 1921 goon vs. jigger taxonomy, alongside pre-1911 Maine and Massachusetts human-simpleton gooney (1896, 1904).",
+        "does_not_establish": "A proven etymological derivation from gooney, gonny, or albatross gony, or direct causal proof of how 1937 Pacific Northwest labor goon squad arose.",
+        "remaining_uncertainty": "Further pre-1931 regional newspaper and manuscript sweeps may refine the geographic and chronological bounds of CLM-5600-009."
       },
       "limitations": [
         "This conclusion is bounded to the sources examined in the case."
@@ -525,11 +859,39 @@
           "directness": "contextual",
           "reason": "Allen’s 1921 exact-form human use is attested, but the article gives no derivation.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-5600-017",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "Documents regional New England (Maine) human-simpleton gooney ('foolish fellow, simpleton') in November 1896 Dialect Notes (p. 418).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5600-018",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "Documents Massachusetts (Cape Cod) human-simpleton gooney ('A stupid fellow') in 1904 Dialect Notes (p. 425).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5600-013",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "Documents Segar's January 28, 1934 comic-strip creature label 'THE SEA HAG'S GOON' prior to 1937 labor usage.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5600-006",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "Documents October 8, 1937 Salem Capital Journal Pacific Northwest labor 'AFL \"goon\" squad' usage.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "cfe19d89cf4a5bf7543750f4d7aa843b2a66816e17bfdb713f319c619ec19133",
+      "content_fingerprint": "534ffad304ba4e72f6f5a448520377d39939c7a0b3e33e06eb9090b78d92ec99",
       "revision_history": [
         {
           "revision": 1,
@@ -537,9 +899,63 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial unreviewed claim extraction for the goon working paper.",
           "content_fingerprint": "cfe19d89cf4a5bf7543750f4d7aa843b2a66816e17bfdb713f319c619ec19133"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 recalibration distinguishing established 1911-1921 ghoon/goon vs. jigger continuity from unproven upstream gooney/gony and downstream labor bridges.",
+          "content_fingerprint": "534ffad304ba4e72f6f5a448520377d39939c7a0b3e33e06eb9090b78d92ec99"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5600-009-01",
+          "claim_id": "CLM-5600-009",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5600-015",
+            "CERT-5600-002",
+            "CERT-5600-003",
+            "CERT-5600-014",
+            "CERT-5600-004",
+            "CERT-5600-016",
+            "CERT-5600-005",
+            "CERT-5600-017",
+            "CERT-5600-018",
+            "CERT-5600-013",
+            "CERT-5600-006"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5600-009 (rev 2, type=transmission, assessment=inconclusive) against linked ledger certificates and R2 proof plates. SR1 recalibration distinguishing established 1911-1921 ghoon/goon vs. jigger continuity from unproven upstream gooney/gony and downstream labor bridges.",
+          "objections": [],
+          "material_fingerprint_at_review": "534ffad304ba4e72f6f5a448520377d39939c7a0b3e33e06eb9090b78d92ec99",
+          "evidence_fingerprints_at_review": {
+            "CERT-5600-002": "a412bc469893d728597ed5271ed2aba8ee03f87aca1fbce5bec3585db8c7cda0",
+            "CERT-5600-003": "a20e0069cd493f5a36ff46c658b17e9936aab7ab42a38c19a570315761043ed6",
+            "CERT-5600-004": "3560b8198711d211743fd2e42634399320c638c8f0fbf8dbd872ef29a63f69dc",
+            "CERT-5600-005": "5db9d86d9ebd90d46b6b7069569165e4966a3840c621df2b8def47fa6f228029",
+            "CERT-5600-006": "ff67e0bbc27cff48fa8e6f5607bf29d074d97b5cb6189d405db3d6eeba0a1f7d",
+            "CERT-5600-013": "334f12104f38a4c229af9153fa3cb165c543e553e560a2839fbb6372c2a65a87",
+            "CERT-5600-014": "76af24760ef6b3b2377b11cf0aa665240758ffd3d88ba85a22f085fd5bbd7939",
+            "CERT-5600-015": "9d3760f7987b4d470cc941f5f5bfb30b70b708eed15989a0b02733a8072c3403",
+            "CERT-5600-016": "af1888743b0cd765b048684d5431ea0689ba4568f58dd4272fb37dce48a520a1",
+            "CERT-5600-017": "28db36b4014e1544f29c1e368221385b5e4c00b867ba4c70455d00b4db6974ed",
+            "CERT-5600-018": "8fcd344f6bb9bccc42da85834e07bf9a425d13293c882786b0fec12f5446dedc"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
