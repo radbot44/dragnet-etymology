@@ -5,7 +5,7 @@
   "case_number": "Case 2600",
   "target_id": "TGT-002",
   "headword": "skedaddle",
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-12-07",
   "summary_note": "Claim-level evidence decomposition for Case 2600 (skedaddle, dictionary_submitted): anchors intransitive skedaddle, v. at June 23, 1859 (Kenosha Telegraph and Tribune), collapses the 1859–1860 'Chickenville' exchange reprints, establishes July 11, 1861 Kansas–Missouri military usage and Bethany, MO provenance for OED's August 10, 1861 baseline, antedates nominal skedaddle, n. to July 25, 1861 and skedaddler, n. to May 9, 1862 (correcting Kenealy 1850 -> 1865), separates post-October 1862 British transitive 'spill' glosses from pre-1859 Northern British scaddle/skaddle ('bolt in fright'), and refutes Greek, Scandinavian, and Gaelic folk etymologies across all 53 top-level ledger citations.",
   "claims": [
     {
@@ -16,7 +16,7 @@
       "target_lexeme": "skedaddle, v. (intransitive: 'depart hastily, clear out, flee')",
       "case_section": "1. Prior Scholarship and Lexicographical Baseline",
       "short_label": "June 23, 1859 Kenosha Telegraph and Tribune antedating of skedaddle, v. ('skedaddled for home')",
-      "statement": "M. Loraine Taylor's 'A Pike's Peak Song' in The Kenosha Telegraph and Tribune (Kenosha, WI, June 23, 1859, p. 1, col. 4: 'Got aboard of the cars and skedaddled for home', narrating disillusioned gold-seekers reaching St. Joseph, Missouri on June 1, 1859) supplies the earliest known verified print attestation of skedaddle, v., antedating OED Online's August 10, 1861 baseline by 2 years, 1 month, and 18 days, Green's Dictionary of Slang's January 12, 1860 baseline by 6 months and 20 days, and Goranson & Liberman's August 13, 1859 Red Wing Sentinel baseline by 1 month and 21 days (51 days).",
+      "statement": "M. Loraine Taylor's 'A Pike's Peak Song' in The Kenosha Telegraph and Tribune (Kenosha, WI, June 23, 1859, p. 1, col. 4: 'Got aboard of the cars and skedaddled for home') provides the earliest known open-archive primary-scan-verified print attestation of skedaddle, v., antedating OED Online's August 10, 1861 baseline by 2 years, 1 month, and 18 days (while Garson O'Toole [ADS-L, Mar. 16, 2021] identified an 11-day-earlier June 12, 1859 paywalled printing of the identical ballad in the St. Louis Daily Missouri Republican).",
       "rationale": "Direct masthead and column-ink inspection of the June 23, 1859 Kenosha Telegraph and Tribune confirms unquoted past-tense 'skedaddled for home' in a contemporary St. Joseph / Hannibal & St. Joseph Railroad overland return ballad two years before the American Civil War.",
       "type": "antedating",
       "assessment": "supported",
@@ -24,7 +24,7 @@
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -80,8 +80,8 @@
         "edition_or_revision": "OED Online entry (from OED2 1989; consulted November 2026)",
         "baseline_date": "1861-08-10",
         "baseline_date_precision": "day",
-        "source_url_or_ref": "https://www.loc.gov/resource/sn83030213/1861-08-10/ed-1/?sp=5",
-        "checked_date": "2026-11-26",
+        "source_url_or_ref": "https://www.oed.com/dictionary/skedaddle_v",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2600-101",
         "attested_date": "1859-06-23",
@@ -90,7 +90,7 @@
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a56003e07359c71598b0749062f3f68d45f410e10e6f57f1cb434640d23d7b42",
+      "content_fingerprint": "1cd5cce7ac3f7734871a4dbcebb2fe1f1fc8de263afd9b01146b7f115a18b219",
       "revision_history": [
         {
           "revision": 1,
@@ -98,6 +98,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for June 23, 1859 Kenosha Telegraph and Tribune verbal antedating.",
           "content_fingerprint": "a56003e07359c71598b0749062f3f68d45f410e10e6f57f1cb434640d23d7b42"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Qualified June 23, 1859 Kenosha scan as earliest open-archive primary scan, credited Garson O'Toole's June 12, 1859 St. Louis ADS-L discovery, and set canonical OED baseline URL.",
+          "content_fingerprint": "1cd5cce7ac3f7734871a4dbcebb2fe1f1fc8de263afd9b01146b7f115a18b219"
         }
       ],
       "reviews": [
@@ -132,9 +139,51 @@
             "CERT-2600-311": "5447e366f3e948d652aaa34d0e0094ab27eacf8da8dfe754377e46cfa8bb2b2d"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-2600-001-02",
+          "claim_id": "CLM-2600-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2600 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2600-101",
+            "CERT-2600-308",
+            "CERT-2600-309",
+            "CERT-2600-310",
+            "CERT-2600-311"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2600-001 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "1cd5cce7ac3f7734871a4dbcebb2fe1f1fc8de263afd9b01146b7f115a18b219",
+          "evidence_fingerprints_at_review": {
+            "CERT-2600-101": "2ce58bf1154e08c71f72948bdef4bf1bf937a820f84f69a45348eb4133582404",
+            "CERT-2600-308": "c7226c99c4a32ed736630fefa61a8b615c8bc646f90358062ba1b366307e65c2",
+            "CERT-2600-309": "7f3d44056d27ee2b163655c8cf166e6c7a6c45591eb64a9493b5d45ddacabe43",
+            "CERT-2600-310": "1e408d66eb054401b9d2fdc8556934252425f75192d1bfe2fdeec24c04b6f8de",
+            "CERT-2600-311": "4fc9231aed8bb96cf6da67d14df33fb594a771dd36511745c1f272e9606d2d06"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "Garson O'Toole",
+          "publication": "ADS-L (2021-March/159407.html)",
+          "date": "2021-03-16",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2021-March/159407.html",
+          "exact_scope": "Identified the June 12, 1859 Daily Missouri Republican (St. Louis, MO, p. 2, via Newspapers.com) printing of M. Loraine Taylor's 'A Pike's Peak Song'."
+        }
+      ]
     },
     {
       "id": "CLM-2600-002",
@@ -144,15 +193,15 @@
       "target_lexeme": "skedaddle, v. (1859–1860 'Chickenville / Franklin' exchange-reprint substitution)",
       "case_section": "1. Prior Scholarship and Lexicographical Baseline",
       "short_label": "1859–1860 'Chickenville' exchange-reprint collation proving minimal-pair replacement of 'scatter'",
-      "statement": "Textual collation across The Red Wing Sentinel (August 13, 1859, 'ske- / daddle' across a line break), The Daily Pittsburgh Post (December 13, 1859, earliest unhyphenated printing), and The Wellsboro Agitator (January 12, 1860) proves that all three pre-1861 items are newspaper-exchange reprints of one humorous 'Chickenville / steamboat Franklin' Hoosier flatboat sketch originally printed in 1850–1852 with the punchline 'You'd oughter see[n] the/that gang scatter', demonstrating exact syntactic and semantic substitution of skedaddle for intransitive scatter in summer 1859.",
+      "statement": "Textual collation across The Sioux City Register (August 11, 1859, 'skedad-dle'), The Red Wing Sentinel (August 13, 1859, 'ske- / daddle'), The Daily Pittsburgh Post (December 13, 1859), and The Wellsboro Agitator (January 12, 1860) proves that a summer-1859 Missouri-corridor exchange editor substituted skedaddle directly for 'scatter' in the closing line of an older 1850–1852 'Chickenville / Franklin' flatboat yarn ('You'd oughter see the gang scatter' -> 'You'd oughter seen that gang skedaddle').",
       "rationale": "Matching the 1859–1860 text word-for-word against the April 25, 1850 Star of the North and July 14, 1852 Palmetto Standard versions prevents false triple-counting of regional exchange reprints while supplying a controlled minimal pair ('scatter' -> 'skedaddle').",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -165,6 +214,12 @@
       ],
       "resolution_criteria": [],
       "evidence": [
+        {
+          "ref": "CERT-2600-119",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Provides the newly recovered August 11, 1859 Sioux City Register open Chronicling America scan (2 days earlier than Red Wing Sentinel)."
+        },
         {
           "ref": "CERT-2600-102",
           "relationship": "supports",
@@ -196,7 +251,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "31925bd8e6ce1509d8318c2a119dd0f9168f58008a8b4824903420e4dc3f115e",
+      "content_fingerprint": "42cc0695850ae81a14b806dc444cf5ab4a52b4ae8ed839872a0d00b03a29001f",
       "revision_history": [
         {
           "revision": 1,
@@ -204,10 +259,67 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 source-relationship claim collapsing the three 1859–1860 'Chickenville' reprints.",
           "content_fingerprint": "31925bd8e6ce1509d8318c2a119dd0f9168f58008a8b4824903420e4dc3f115e"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Added August 11, 1859 Sioux City Register open LoC scan (CERT-2600-119) and credited Bonnie Taylor-Blake (2021), John Baker (2016), and Dave Wilton (2007/2021).",
+          "content_fingerprint": "42cc0695850ae81a14b806dc444cf5ab4a52b4ae8ed839872a0d00b03a29001f"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2600-002-01",
+          "claim_id": "CLM-2600-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2600 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2600-119",
+            "CERT-2600-102",
+            "CERT-2600-103",
+            "CERT-2600-104",
+            "CERT-2600-311"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2600-002 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "42cc0695850ae81a14b806dc444cf5ab4a52b4ae8ed839872a0d00b03a29001f",
+          "evidence_fingerprints_at_review": {
+            "CERT-2600-102": "9374bc01a98f8a7d4616f290ccb51ab4985db3f277c576ca7e368b4006e32879",
+            "CERT-2600-103": "91f90c82e3565121662750b53bc33aaa289bd501663548f56b7349865766f95d",
+            "CERT-2600-104": "4f927e6dadd6d28543e8c9f3b36a7d6e2aebac46ba5ee78fa3ec13db0bbd9484",
+            "CERT-2600-119": "0372560eb5b7a8d846daf00918c255447a2df5fcc81608268b0fda88135354ff",
+            "CERT-2600-311": "4fc9231aed8bb96cf6da67d14df33fb594a771dd36511745c1f272e9606d2d06"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Bonnie Taylor-Blake",
+          "publication": "ADS-L (2021-March/159400.html)",
+          "date": "2021-03-16",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2021-March/159400.html",
+          "exact_scope": "First reported the August 13, 1859 Red Wing Sentinel printing of the Chickenville flatboat story (and Sept. 15/22, 1859 'skedaddling')."
+        },
+        {
+          "recognizer": "John Baker & Dave Wilton",
+          "publication": "ADS-L (Apr. 17, 2016) & Wordorigins.org (2007/2021)",
+          "date": "2016-04-17",
+          "url_or_ref": "https://www.wordorigins.org/big-list-entries/skedaddle",
+          "exact_scope": "Traced the January 1860 Chickenville flatboat reprints prior to 1859 recoveries."
+        }
+      ]
     },
     {
       "id": "CLM-2600-003",
@@ -217,15 +329,15 @@
       "target_lexeme": "skedaddle, v. (pre-Civil War Missouri–Kansas–Platte prose currency)",
       "case_section": "1. Prior Scholarship and Lexicographical Baseline",
       "short_label": "February 28 and March 23, 1861 Kansas and Colorado prose antedatings prior to Fort Sumter",
-      "statement": "Independent pre-Fort Sumter prose attestations in Sol. Miller's White Cloud Kansas Chief (February 28, 1861, '\"skedaddled\" for home', printed directly across the Missouri River from Holt County, Missouri) and Rocky Mountain hunting correspondence signed 'ALGUNO' in New York's Wilkes' Spirit of the Times (March 23, 1861, 'before they skedaddle', unquoted near Denver) antedate OED Online's August 10, 1861 baseline by 5 months and 13 days and prove active Missouri–Kansas–Platte currency independent of the 1859 flatboat exchange item.",
+      "statement": "Independent pre-Fort Sumter prose attestations in Sol. Miller's White Cloud Kansas Chief (February 28, 1861, p. 2, col. 1: '\"skedaddled\" for the cars', and March 21, 1861, p. 2, col. 6: 'came, saw, and skeedaddled with a flea in his ear') and Wilkes' Spirit of the Times (March 23, 1861, p. 100, col. 1)—alongside the January 19, 1861 Atchison Freedom's Champion ('skedaddled along') cited by Jonathan Lighter—prove prewar prose currency along the Kansas–Missouri–Rocky Mountain corridor more than five months before OED's August 10, 1861 baseline.",
       "rationale": "Both early-1861 witnesses are newly composed non-syndicated prose texts along the same St. Joseph–White Cloud–Platte River overland corridor as the June 23, 1859 Pike's Peak ballad, confirming regional vernacular entrenchment before the outbreak of Civil War hostilities on April 12, 1861.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -244,6 +356,12 @@
           "directness": "direct",
           "reason": "Supplies the February 28, 1861 White Cloud Kansas Chief prose witness ('\"skedaddled\" for home') on the Kansas–Missouri border.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-2600-121",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Supplies the March 21, 1861 White Cloud Kansas Chief (p. 2, col. 6) unquoted pre-Sumter prose scan ('came, saw, and skeedaddled with a flea in his ear')."
         },
         {
           "ref": "CERT-2600-106",
@@ -273,8 +391,8 @@
         "edition_or_revision": "OED Online entry (from OED2 1989; consulted November 2026)",
         "baseline_date": "1861-08-10",
         "baseline_date_precision": "day",
-        "source_url_or_ref": "https://www.loc.gov/resource/sn83030213/1861-08-10/ed-1/?sp=5",
-        "checked_date": "2026-11-26",
+        "source_url_or_ref": "https://www.oed.com/dictionary/skedaddle_v",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2600-105",
         "attested_date": "1861-02-28",
@@ -283,7 +401,7 @@
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "77ba783d33d26eb20660b0ccfb679b0f811e209c62d608a8262664cca38f95cb",
+      "content_fingerprint": "68f61a9ac48a55176a5a672480c9806425bad050e63f0b724059b60c9a8f017e",
       "revision_history": [
         {
           "revision": 1,
@@ -291,10 +409,60 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for February–March 1861 pre-Sumter frontier prose attestations.",
           "content_fingerprint": "77ba783d33d26eb20660b0ccfb679b0f811e209c62d608a8262664cca38f95cb"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Added March 21, 1861 White Cloud Kansas Chief scan (CERT-2600-121) and credited Peter Reitan (2015) and Jonathan Lighter (2016).",
+          "content_fingerprint": "68f61a9ac48a55176a5a672480c9806425bad050e63f0b724059b60c9a8f017e"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2600-003-01",
+          "claim_id": "CLM-2600-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2600 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2600-105",
+            "CERT-2600-121",
+            "CERT-2600-106",
+            "CERT-2600-101",
+            "CERT-2600-309"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2600-003 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "68f61a9ac48a55176a5a672480c9806425bad050e63f0b724059b60c9a8f017e",
+          "evidence_fingerprints_at_review": {
+            "CERT-2600-101": "2ce58bf1154e08c71f72948bdef4bf1bf937a820f84f69a45348eb4133582404",
+            "CERT-2600-105": "2d0463759cb14f179f790814ab51b734ba38d8b4c48aa67ce1b43d9d64f4f3b4",
+            "CERT-2600-106": "d1d70713b3e5704f8e701852c43c1fc5e4a4ea50951d2d642f6acc3e64b2f4d9",
+            "CERT-2600-121": "5204e2309c674b7550a0c632702123aa294b2a32e127e7107ee0b25b749a94e7",
+            "CERT-2600-309": "7f3d44056d27ee2b163655c8cf166e6c7a6c45591eb64a9493b5d45ddacabe43"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Peter Reitan & Jonathan Lighter",
+          "publication": "Early Sports and Pop Culture History Blog (Feb. 10, 2015) & ADS-L (Apr. 18, 2016)",
+          "date": "2015-02-10",
+          "url_or_ref": "https://esnpc.blogspot.com/2015/02/skedaddle-from-pikes-peak-to-civil-war.html",
+          "exact_scope": "Identified early 1861 Kansas newspaper attestations in White Cloud Kansas Chief (Feb.–Mar. 1861) and Atchison Freedom's Champion (Jan. 19, 1861)."
+        }
+      ]
     },
     {
       "id": "CLM-2600-004",
@@ -304,15 +472,15 @@
       "target_lexeme": "skedaddle, v. (Civil War military-rout sense)",
       "case_section": "1. Prior Scholarship and Lexicographical Baseline",
       "short_label": "July 11, 1861 Kansas–Missouri military-raid antedating and Bethany, MO provenance of OED's 1861 baseline",
-      "statement": "Primary newsprint scans prove that skedaddle entered Civil War military reporting along the Kansas–Missouri border on July 11, 1861 in the White Cloud Kansas Chief (ten days before First Bull Run, reporting Iowa and Kansas Union troops arresting Holt County, Missouri secessionists who had not 'skedaddled'), and demonstrate that OED Online's canonical August 10, 1861 New-York Daily Tribune witness ('skiddaddled') was reprinted 'From The Missouri Democrat' (datelined Bethany, Harrison County, Missouri, July 31, 1861) with an explicit Iowa/Northwest Missouri Home-Guard slang gloss.",
+      "statement": "Primary newsprint scans prove that skedaddle entered Civil War military reporting along the Kansas–Missouri border by May 23, 1861 in the White Cloud Kansas Chief (p. 2, col. 3: 'Jeff and his ragamuffin crew \"skeedaddled\" full tilt for home, hid their regimentals') and July 11, 1861 (p. 2, col. 6)—79 days before OED's August 10, 1861 New-York Daily Tribune baseline (itself reprinted from the St. Louis Missouri Democrat, datelined Bethany, MO, July 31, 1861) and two months before First Bull Run.",
       "rationale": "Inspecting the full column of OED's August 10, 1861 Tribune citation alongside the July 11, 1861 Kansas Chief and 1862 Louisville/Chicago/Des Moines editorial testimonies overturns popular claims that the military verb was coined at First Bull Run in Virginia on July 21, 1861, pinning the military pivot to Iowa and Missouri regiments in northern Missouri.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -325,6 +493,12 @@
       ],
       "resolution_criteria": [],
       "evidence": [
+        {
+          "ref": "CERT-2600-120",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Supplies the May 23, 1861 White Cloud Kansas Chief (p. 2, col. 3) scan describing M. Jeff Thompson's St. Joseph militia ('\"skeedaddled\" full tilt for home, hid their regimentals')."
+        },
         {
           "ref": "CERT-2600-107",
           "relationship": "supports",
@@ -371,20 +545,20 @@
       "antedating_baseline": {
         "authority": "Oxford English Dictionary Online (OED3)",
         "entry_and_sense": "skedaddle, v. (Civil War military-flight usage)",
-        "edition_or_revision": "OED Online entry (from OED2 1989; consulted November 2026)",
+        "edition_or_revision": "OED Online entry (consulted December 2026)",
         "baseline_date": "1861-08-10",
         "baseline_date_precision": "day",
         "source_url_or_ref": "https://www.oed.com/dictionary/skedaddle_v",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
-        "advancing_citation_ref": "CERT-2600-107",
-        "attested_date": "1861-07-11",
+        "advancing_citation_ref": "CERT-2600-120",
+        "attested_date": "1861-05-23",
         "attested_date_precision": "day",
-        "computed_advance_display": "30 days (1861-07-11 vs. 1861-08-10)",
+        "computed_advance_display": "2 months and 18 days / 79 days (1861-05-23 vs. 1861-08-10)",
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f707cc6e9944802fd838e924fceb7e9fddeb1260dbdedada3e2906724345f8bf",
+      "content_fingerprint": "d64038da3f46624273f727320d54ea1e62cd7f618bf1da7e0414abd0fc49bb59",
       "revision_history": [
         {
           "revision": 1,
@@ -399,10 +573,64 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Set OED3 baseline source_url_or_ref to canonical OED entry URL and inspection_mode to inherited_from_existing_research.",
           "content_fingerprint": "f707cc6e9944802fd838e924fceb7e9fddeb1260dbdedada3e2906724345f8bf"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Advanced Civil War military-rout witness by 49 days to May 23, 1861 (CERT-2600-120, 79 days before OED Aug. 10, 1861), fixed CERT-2600-107 col. 6, and credited Peter Reitan (2015).",
+          "content_fingerprint": "d64038da3f46624273f727320d54ea1e62cd7f618bf1da7e0414abd0fc49bb59"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2600-004-01",
+          "claim_id": "CLM-2600-004",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Auditor — Case 2600 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2600-120",
+            "CERT-2600-107",
+            "CERT-2600-109",
+            "CERT-2600-112",
+            "CERT-2600-113",
+            "CERT-2600-309",
+            "CLM-2600-001"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2600-004 (rev 3).",
+          "objections": [],
+          "material_fingerprint_at_review": "d64038da3f46624273f727320d54ea1e62cd7f618bf1da7e0414abd0fc49bb59",
+          "evidence_fingerprints_at_review": {
+            "CERT-2600-107": "954c958250172a751f25cdbcd395adcd94b230b3bc2115ea2233509b411f8c0f",
+            "CERT-2600-109": "da4f3853c601c61549fd121642350d88092b13b1ed33e6d63f8636a5eff0ea74",
+            "CERT-2600-112": "d869fc741c62f7659dfbcfbca83864d8543b3590608182d7105de85a637e8201",
+            "CERT-2600-113": "2f5ca48901b6c2384e52192c65462628c5c2898002e73408636ba02d545acf8f",
+            "CERT-2600-120": "fe5d0cd3458c5fdc94e1324e44f9292dba41b41956d0515248a730e2abd6c155",
+            "CERT-2600-309": "7f3d44056d27ee2b163655c8cf166e6c7a6c45591eb64a9493b5d45ddacabe43",
+            "CLM-2600-001": "1cd5cce7ac3f7734871a4dbcebb2fe1f1fc8de263afd9b01146b7f115a18b219"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Peter Reitan",
+          "publication": "Early Sports and Pop Culture History Blog",
+          "date": "2015-02-10",
+          "url_or_ref": "https://esnpc.blogspot.com/2015/02/skedaddle-from-pikes-peak-to-civil-war.html",
+          "exact_scope": "Identified the May 23 and July 11, 1861 White Cloud Kansas Chief military-rout attestations."
+        }
+      ]
     },
     {
       "id": "CLM-2600-005",
@@ -416,11 +644,11 @@
       "rationale": "Cross-checking the Tribune report with eyewitness regiment correspondence corrects a persistent ethnic misattribution ('German soldiers') and documents independent Army of the Potomac adoption in October 1861.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -429,7 +657,7 @@
         "remaining_uncertainty": "Location of the original October 26, 1861 New York Evening Post newspaper page from which Frank Moore's Rebellion Record Vol. III reprinted Sgt. Otis's October 23, 1861 letter."
       },
       "limitations": [
-        "CERT-2600-111 is verified on scan in Frank Moore's Rebellion Record Vol. III (1862/1866, ' Poetry and Incidents', p. 71), reprinting the October 26, 1861 New York Evening Post."
+        "CERT-2600-111 is verified on scan in Frank Moore's Rebellion Record Vol. III (1862/1866, ' Poetry and Incidents', pp. 65–66), reprinting the October 26, 1861 New York Evening Post."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -450,7 +678,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "0fee01422d3a973fffead4fa08b7a040a268e92fde74d31cc234807e361d5334",
+      "content_fingerprint": "632f78d5071d228b21e1f1459b3462b1e028095abf7e56a0f594da7d3b66c06b",
       "revision_history": [
         {
           "revision": 1,
@@ -458,9 +686,45 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for October 1861 'Fort Skadaddle' prosopography in Virginia.",
           "content_fingerprint": "0fee01422d3a973fffead4fa08b7a040a268e92fde74d31cc234807e361d5334"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Corrected Rebellion Record Vol. III folio in limitations from p. 71 to printed pp. 65–66.",
+          "content_fingerprint": "632f78d5071d228b21e1f1459b3462b1e028095abf7e56a0f594da7d3b66c06b"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2600-005-01",
+          "claim_id": "CLM-2600-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2600 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2600-110",
+            "CERT-2600-111"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2600-005 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "632f78d5071d228b21e1f1459b3462b1e028095abf7e56a0f594da7d3b66c06b",
+          "evidence_fingerprints_at_review": {
+            "CERT-2600-110": "738bc097949f7d554875bfa5dc851ea2a14b90e43e5b7dfa93c5a38622d68ca7",
+            "CERT-2600-111": "e8a2dd28a45154f4ddf53699768e2cd32798074293aea44f8965fe22604b6538"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -471,15 +735,15 @@
       "target_lexeme": "skedaddle, n. ('hasty flight or retreat') and skedaddling, ppl. adj.",
       "case_section": "1. Prior Scholarship and Lexicographical Baseline",
       "short_label": "July 25, 1861 White Cloud Kansas Chief antedating of nominal skedaddle, n. by 9 calendar years",
-      "statement": "White Cloud Kansas Chief (July 25, 1861, p. 2, col. 4: headline 'ANOTHER \"SKEDADDLE.\"' and body text 'So ended the \"Skedaddling\" expedition against St. Joseph') antedates OED1 and OED Online's 1870 baseline for nominal skedaddle, n. by nine calendar years (and Wilton's September 11, 1862 San Francisco Steamer Bulletin baseline by more than thirteen months), supplies the earliest verified participial adjective 'Skedaddling', and precedes August 23, 1862 Vanity Fair nominal and attributive usage ('Saddle vs. Skedaddle', 'Skedaddle horses').",
+      "statement": "White Cloud Kansas Chief (July 25, 1861, p. 2, col. 4: headline 'ANOTHER \"SKEDADDLE.\"' and closing sentence 'So ended the \"Skedaddling\" expedition against St. Joseph.') antedates OED Online's 1870 nominal baseline for skedaddle, n. by 9 calendar years and Green's Dictionary of Slang's November 1, 1861 nominal baseline by 3 months and 7 days (while HDAS cites 1861, and Bonnie Taylor-Blake [ADS-L, Mar. 16, 2021] noted verbal participial 'skedaddling' in a Sept. 15/22, 1859 Illinois Central freight-car item).",
       "rationale": "Direct scan inspection of the July 25, 1861 Kansas Chief confirms full count-noun conversion with indefinite determiner 'ANOTHER' four days after First Bull Run, proving immediate nominalization along the Missouri border.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -534,8 +798,8 @@
         "edition_or_revision": "OED Online entry modified December 2024 (consulted November 2026)",
         "baseline_date": "1870",
         "baseline_date_precision": "year",
-        "source_url_or_ref": "https://archive.org/details/newenglishdictio91unse/page/n141/mode/1up",
-        "checked_date": "2026-11-26",
+        "source_url_or_ref": "https://www.oed.com/dictionary/skedaddle_n",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2600-108",
         "attested_date": "1861-07-25",
@@ -544,7 +808,7 @@
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "577772ba700e191314284601a164392d5eb2708a9797c2ca47c855ec3ab7c047",
+      "content_fingerprint": "6ffebeb942132e80ae6144b257484e0af661980850a0892e006caad0432a5070",
       "revision_history": [
         {
           "revision": 1,
@@ -552,10 +816,60 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for July 25, 1861 nominal skedaddle, n. antedating.",
           "content_fingerprint": "577772ba700e191314284601a164392d5eb2708a9797c2ca47c855ec3ab7c047"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Added unclipped closing sentence ('\"Skedaddling\" expedition'), noted HDAS (1861), GDoS (1861-11-01), and Taylor-Blake's 1859 verbal -ing note, and credited Peter Reitan (2015).",
+          "content_fingerprint": "6ffebeb942132e80ae6144b257484e0af661980850a0892e006caad0432a5070"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2600-006-01",
+          "claim_id": "CLM-2600-006",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2600 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2600-108",
+            "CERT-2600-203",
+            "CERT-2600-308",
+            "CERT-2600-309",
+            "CERT-2600-310"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2600-006 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "6ffebeb942132e80ae6144b257484e0af661980850a0892e006caad0432a5070",
+          "evidence_fingerprints_at_review": {
+            "CERT-2600-108": "a47ca8ef9b9e6f5b22160f0116acfeb23df61b839f57616a81e0d4881fd6c60a",
+            "CERT-2600-203": "699bdb6a023091ebcc2c61cfef1f3252565088a1f68449b4c599992b9a2b22d1",
+            "CERT-2600-308": "c7226c99c4a32ed736630fefa61a8b615c8bc646f90358062ba1b366307e65c2",
+            "CERT-2600-309": "7f3d44056d27ee2b163655c8cf166e6c7a6c45591eb64a9493b5d45ddacabe43",
+            "CERT-2600-310": "1e408d66eb054401b9d2fdc8556934252425f75192d1bfe2fdeec24c04b6f8de"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Peter Reitan",
+          "publication": "Early Sports and Pop Culture History Blog",
+          "date": "2015-02-10",
+          "url_or_ref": "https://esnpc.blogspot.com/2015/02/skedaddle-from-pikes-peak-to-civil-war.html",
+          "exact_scope": "Identified the July 25, 1861 White Cloud Kansas Chief 'Another \"Skedaddle\"' headline and column."
+        }
+      ]
     },
     {
       "id": "CLM-2600-007",
@@ -569,11 +883,11 @@
       "rationale": "Comparing Kenealy's 1850 and 1865 printings removes a false pre-Civil War British derivative mirage, restoring agentive skedaddler, n. and nonce-formation Skedaddledom to spring-1862 Union Civil War journalism.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -628,8 +942,8 @@
         "edition_or_revision": "E. V. Kenealy, A New Pantomime (London: Reeves & Turner, 1865, p. 393; misdated 1850 in GDoS)",
         "baseline_date": "1865",
         "baseline_date_precision": "year",
-        "source_url_or_ref": "https://greensdictofslang.com/entry/ebr6wyy",
-        "checked_date": "2026-11-26",
+        "source_url_or_ref": "https://greensdictofslang.com/entry/v36ryqi",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2600-114",
         "attested_date": "1862-05-09",
@@ -638,7 +952,7 @@
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "8abc197179d5362a296c38b543179efc5f0e83036672613cf57c52a3bea9b82c",
+      "content_fingerprint": "e7d49922bd37dba4905ebc07f71a422cd81b6dcf7503d5b328291b212139fa68",
       "revision_history": [
         {
           "revision": 1,
@@ -653,10 +967,60 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Replaced mis-pasted Matsell 1859 IA URL on skedaddler baseline with Green's Dictionary of Slang entry URL and set inspection_mode to inherited_from_existing_research.",
           "content_fingerprint": "8abc197179d5362a296c38b543179efc5f0e83036672613cf57c52a3bea9b82c"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Credited Dave Wilton (2021) for noting Green's 1850->1865 Kenealy edition misdate and linked GDoS entry v36ryqi directly.",
+          "content_fingerprint": "e7d49922bd37dba4905ebc07f71a422cd81b6dcf7503d5b328291b212139fa68"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2600-007-01",
+          "claim_id": "CLM-2600-007",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Auditor — Case 2600 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2600-114",
+            "CERT-2600-315",
+            "CERT-2600-115",
+            "CERT-2600-218",
+            "CERT-2600-309"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2600-007 (rev 3).",
+          "objections": [],
+          "material_fingerprint_at_review": "e7d49922bd37dba4905ebc07f71a422cd81b6dcf7503d5b328291b212139fa68",
+          "evidence_fingerprints_at_review": {
+            "CERT-2600-114": "015f731475303071ba0d44f2c8a0f1f7c8e1a06d55c8d160c38e4456230bd42f",
+            "CERT-2600-115": "b2d4b4c71e53f86d03087d98cb7bc0bc96534b125cfa8ae6ad3dadbd0aaec102",
+            "CERT-2600-218": "30e3eab90c87084c2bd990c263e7273985a3fa433f0347c69b1f67a8d6ee6d6c",
+            "CERT-2600-309": "7f3d44056d27ee2b163655c8cf166e6c7a6c45591eb64a9493b5d45ddacabe43",
+            "CERT-2600-315": "0ae63250b95f99efcb31de6651c1f93ddc3c3b7337ca7f4fa2f4a34d359374af"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Dave Wilton",
+          "publication": "Wordorigins.org ('skedaddle')",
+          "date": "2021-11-10",
+          "url_or_ref": "https://www.wordorigins.org/big-list-entries/skedaddle",
+          "exact_scope": "Noted that Edward Vaughan Kenealy's 'base Skedaddler' belongs to the 1865 revised New Pantomime rather than the 1850 first edition."
+        }
+      ]
     },
     {
       "id": "CLM-2600-008",
@@ -670,11 +1034,11 @@
       "rationale": "Authenticated manuscript and book scans trace both rapid wartime prestige adoption in the United States and contemporaneous British metalinguistic perception of skedaddle as a novel imported Americanism in 1867.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -705,21 +1069,21 @@
           "ref": "CERT-2600-215",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Documents soldier-songbook canonization of 'Skedaddle!' in Frank Moore's 1864 Songs of the Soldiers (pp. 123–124).",
+          "reason": "Documents soldier-songbook canonization of T. B. Aldrich's 'Skedaddle' in Frank Moore's Songs of the Soldiers (1864, pp. 94–96).",
           "witness_note": "Anthology reprint of T. B. Aldrich's parody."
         },
         {
           "ref": "CERT-2600-216",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests British domestic literary reception ('you can skedaddle out of the house' — 'Oh, Lily, what a word!') in Anthony Trollope's 1867 Last Chronicle of Barset.",
+          "reason": "Attests British domestic literary reception in Anthony Trollope's The Last Chronicle of Barset (1867, Vol. I, p. 260: 'Mamma, Major Grantly has —skedaddled.').",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-217",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests unglossed Anglo-Australian/colonial prose usage ('made the elephants \"skedaddle\"') in James Inglis's Tent Life in Tigerland (1888/1892).",
+          "reason": "Attests Anglo-Indian / Australian colonial prose adoption in James Inglis's Tent Life in Tigerland (1888/1892, p. 107: \"an untried elephant will not unnaturally turn tail and incontinently 'skedaddle'\").",
           "witness_note": null
         },
         {
@@ -739,7 +1103,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c597da0900ad94068b39542f9c254b6acc8a17da1f548a92becb313383e513c3",
+      "content_fingerprint": "22b5f7dfc5efca0273292500c37a174ada37010f2298f2fb1e1233411c5359fe",
       "revision_history": [
         {
           "revision": 1,
@@ -747,9 +1111,55 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for 1862–1892 national and imperial register diffusion.",
           "content_fingerprint": "c597da0900ad94068b39542f9c254b6acc8a17da1f548a92becb313383e513c3"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Corrected CERT-2600-215 folio (pp. 94–96) and restored exact verbatim quotations on CERT-2600-216 and CERT-2600-217.",
+          "content_fingerprint": "22b5f7dfc5efca0273292500c37a174ada37010f2298f2fb1e1233411c5359fe"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2600-008-01",
+          "claim_id": "CLM-2600-008",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2600 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2600-213",
+            "CERT-2600-214",
+            "CERT-2600-215",
+            "CERT-2600-216",
+            "CERT-2600-217",
+            "CERT-2600-201",
+            "CERT-2600-202"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2600-008 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "22b5f7dfc5efca0273292500c37a174ada37010f2298f2fb1e1233411c5359fe",
+          "evidence_fingerprints_at_review": {
+            "CERT-2600-201": "dd55f28b1a6498608e48f70ef03899f512ec0dfd8af4b1f0ea686da21cbf9194",
+            "CERT-2600-202": "90e5730a2ad2ee599d591c979f6250772dabee27cc22a7cbfd6e974685eaa28b",
+            "CERT-2600-213": "e2cb25b748135108c0e94252b777a5c848dee5dfe8b38986cd294d85e96ef092",
+            "CERT-2600-214": "327529a34fedf7e089f65a67bc7f76c3dbea3e5605e3469b3b04859f1638e845",
+            "CERT-2600-215": "f5cd795d52189a46e21adb85341792b66b03c78a31ebf2378a2ec1ed649b1ba9",
+            "CERT-2600-216": "bab9093f0b0874ef5742e82552d7f5e580ef3982c668d7906f4fa45a4027aaa8",
+            "CERT-2600-217": "d4d54713c3e6474dcc1d3909819f0fdc5247e2e0524afcd5a6472739259318fa"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -764,11 +1174,11 @@
       "rationale": "Separating documented print chronology from retrospective oral memory shows a 3-year, 3-month, and 20-day American print priority (June 23, 1859 vs. October 13, 1862) and exposes extensive post-1862 textual copying from Lord Hill, the London Spectator, and Atlantic Monthly into Hotten (1864), Mackay (1888), and Wright's EDD (1904/1905).",
       "type": "semantic",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -793,14 +1203,14 @@
           "ref": "CERT-2600-204",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Supplies the October 25, 1862 Notes and Queries reprint of Viscount Hill's October 13, 1862 London Times letter first asserting Dumfriesshire/Cheshire 'to spill, to scatter' ('skedaddling all that milk').",
+          "reason": "Supplies the October 25, 1862 Notes and Queries reprint of Viscount Hill's October 13, 1862 Times letter claiming Dumfries-shire oral 'skedaddling' of milk.",
           "witness_note": "Earliest printed British 'spill' claim (postdating US print by over 3 years)."
         },
         {
           "ref": "CERT-2600-205",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Preserves the October 1862 London Spectator rebuttal ('Lord Hill must allow us to doubt...') in Rebellion Record Vol. VI (1863, p. 16).",
+          "reason": "Preserves the October 1862 London Spectator rebuttal reprinted in The Rebellion Record, Vol. VI (1863, p. 10).",
           "witness_note": "Parent text copied verbatim without credit in Hotten 1864 (CERT-2600-207)."
         },
         {
@@ -814,14 +1224,14 @@
           "ref": "CERT-2600-208",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Documents Schele De Vere (1872, pp. 634–635) repeating the post-1862 Scottish milk-spilling report alongside Civil War theories.",
+          "reason": "Documents Maximilian Schele De Vere's Americanisms (1872, pp. 284–285) discussion of post-1862 British dialect claims.",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-209",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Documents Bartlett (4th ed., 1877, p. 604) summarizing the post-1862 British dialect correspondence after omitting skedaddle in 1848–1860.",
+          "reason": "Documents John Russell Bartlett's Dictionary of Americanisms, 4th ed. (1877, pp. 596–598).",
           "witness_note": null
         },
         {
@@ -862,7 +1272,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "b53e0262937f47d2f90b338070a7946402ba4d566921f1f9577ff0ca1f6e92eb",
+      "content_fingerprint": "551f6cbcdf690cec60013f0a818d5e007bddf2965cfe09e04b229461e7c907b3",
       "revision_history": [
         {
           "revision": 1,
@@ -870,9 +1280,63 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 semantic and print-chronology claim separating British 'spill' glosses from 1859 US 'flee' attestations.",
           "content_fingerprint": "b53e0262937f47d2f90b338070a7946402ba4d566921f1f9577ff0ca1f6e92eb"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Removed unprinted 'Cheshire' from CERT-2600-204 and aligned printed page numbers on CERT-2600-205 (p. 10), 208 (pp. 284–285), and 209 (pp. 596–598).",
+          "content_fingerprint": "551f6cbcdf690cec60013f0a818d5e007bddf2965cfe09e04b229461e7c907b3"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2600-009-01",
+          "claim_id": "CLM-2600-009",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2600 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2600-210",
+            "CERT-2600-204",
+            "CERT-2600-205",
+            "CERT-2600-207",
+            "CERT-2600-208",
+            "CERT-2600-209",
+            "CERT-2600-211",
+            "CERT-2600-212",
+            "CERT-2600-307",
+            "CERT-2600-310",
+            "CLM-2600-001"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2600-009 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "551f6cbcdf690cec60013f0a818d5e007bddf2965cfe09e04b229461e7c907b3",
+          "evidence_fingerprints_at_review": {
+            "CERT-2600-204": "4c01da1a53b3224999081f5419ad17b123fd610a28ec2cdd04f876bfa79d9c5a",
+            "CERT-2600-205": "c0b88e0a86c7acb25df937d4aa7e371822939b11025e154c4980d4a27c823d9a",
+            "CERT-2600-207": "31a1beec7614a0e4f6dc6d89d27f0599a2d2161a644b15a7eec467b2e4287d53",
+            "CERT-2600-208": "2605128c7234c390f7c03a6d9170ca89931fc47b756cad04c3572e81ee2cfd3e",
+            "CERT-2600-209": "ed8b17ab7601ce0fc8ce6d9607522fd9d7f3343d98a7112828214f2b45496c34",
+            "CERT-2600-210": "4e210cf7b458f8920f86ddff8b4d28f3ef8843e4fc7a2303d9197a4715636906",
+            "CERT-2600-211": "032afd20b900ad5c614fcd4e6d55b621836c24a00c4a5fde94af307bbb0532fa",
+            "CERT-2600-212": "c5427d40e13fc91165156e19b5601ae127bd2d1dff014302fbe04b57ae1cf596",
+            "CERT-2600-307": "1472823a42280335a403155a8b6ec3d2f8d67757d43dcab94d181e492c788d94",
+            "CERT-2600-310": "1e408d66eb054401b9d2fdc8556934252425f75192d1bfe2fdeec24c04b6f8de",
+            "CLM-2600-001": "1cd5cce7ac3f7734871a4dbcebb2fe1f1fc8de263afd9b01146b7f115a18b219"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -887,11 +1351,11 @@
       "rationale": "Immediate pre-summer-1859 absence from both Manhattan underworld cant and comprehensive Eastern Americanism dictionaries corroborates contemporary Midwestern newspaper testimony that skedaddle circulated orally on the Western frontier before entering national print.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -915,7 +1379,7 @@
           "ref": "CERT-2600-209",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Confirms skedaddle was added to Bartlett's Dictionary of Americanisms only in the 4th edition (1877, p. 604).",
+          "reason": "Confirms skedaddle was added to Bartlett's Dictionary of Americanisms only in the 4th edition (1877, pp. 596–598).",
           "witness_note": null
         }
       ],
@@ -939,7 +1403,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "2a27d4313ddb46a3bc413821bbd1184b1b21f6dcd70bb633767cc4af26df79ba",
+      "content_fingerprint": "feb82e77912f092083d219be53f13fbe7ef2ba4de10b06fd423df76c7ea44ad1",
       "revision_history": [
         {
           "revision": 1,
@@ -947,9 +1411,45 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 negative-evidence claim covering Matsell (1859) and Bartlett (1848–1860).",
           "content_fingerprint": "2a27d4313ddb46a3bc413821bbd1184b1b21f6dcd70bb633767cc4af26df79ba"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Corrected Bartlett 4th ed. (1877) page numbers from p. 604 to printed pp. 596–598.",
+          "content_fingerprint": "feb82e77912f092083d219be53f13fbe7ef2ba4de10b06fd423df76c7ea44ad1"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2600-010-01",
+          "claim_id": "CLM-2600-010",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2600 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2600-315",
+            "CERT-2600-209"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2600-010 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "feb82e77912f092083d219be53f13fbe7ef2ba4de10b06fd423df76c7ea44ad1",
+          "evidence_fingerprints_at_review": {
+            "CERT-2600-209": "ed8b17ab7601ce0fc8ce6d9607522fd9d7f3343d98a7112828214f2b45496c34",
+            "CERT-2600-315": "0ae63250b95f99efcb31de6651c1f93ddc3c3b7337ca7f4fa2f4a34d359374af"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -960,15 +1460,15 @@
       "target_lexeme": "skedaddle, v. (< Northern British scaddle / skaddle + expressive -addle)",
       "case_section": "1. Prior Scholarship and Lexicographical Baseline",
       "short_label": "Northern British/Scots-Irish scaddle/skaddle ('bolt in fright') + expressive -addle derivation hypothesis",
-      "statement": "Pre-1859 Northern English and Scots-border dialectal scaddle / SKADDLE ('skittish, wild, spoken of young horses that fly out; to scare, run off in a fright'—verified in Ray 1691, Grose 1787 'North.', Carr Craven 1828 SKADDLE beside SKALE 'disperse', Brockett 1846, and Wright EDD 1904/1905), reinforced by Scots skail ('disperse under terror', Jamieson 1808) and expressive American gait/motion verbs in -addle (straddle, waddle, paddle, scuddle/scuttle, Webster 1828), provides the strongest phonological and semantic pathway to American intransitive skedaddle (/skɪˈdæd.əl/).",
+      "statement": "Early English regional scaddle ('that will not abide touching: spoken of young Horses that fly out', first printed in John Ray's 1691 South and East-Countrey Words, p. 111, and Francis Grose's 1787 Provincial Glossary, sig. K2r) and documented nineteenth-century Northern English <sk-> SKADDLE / SCADDLE ('Wild, frisky'; 'to scare, run off in a fright' in Carr's 1828 Craven Glossary II:133, Brockett 1829/1846, and Wright's EDD V:231)—expanded via expressive frequentative -addle alongside scuddle/straddle—provide the most phonologically and semantically coherent source pathway for American skedaddle, though no pre-1859 transitional print token directly bridges them.",
       "rationale": "Unlike post-1862 transitive milk-spilling glosses or impossible Greek/Swedish/Gaelic etymologies, Northern British scaddle/skaddle is primary-scan verified from 1691–1846 in the exact intransitive 'bolt/run off in fright' semantic field and requires only standard American unstressed-prefix/expressive frequentative remodeling (Liberman 2008).",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 110,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -987,28 +1487,28 @@
           "ref": "CERT-2600-301",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests 'Scaddle; To scare, or fright' and 'Scaddle, wild, mischievous, spoken of young horses that fly out' in John Ray's 1691 Collection of English Words (2nd ed., p. 159; absent in 1674 1st ed.).",
+          "reason": "Attests 'Scaddle; that will not abide touching: spoken of young Horses that fly out' under South and East-Countrey Words in John Ray (2nd ed. 1691, p. 111; 1st ed. 1674, pp. 75–76).",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-302",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Reclassifies 'SCADDLE' explicitly as Northern English ('North.') in Francis Grose's 1787 Provincial Glossary.",
+          "reason": "Repeats Ray's runaway-horse gloss for 'SCADDLE' (unlabeled) and adds Kentish 'thievish, rapacious' in Francis Grose's Provincial Glossary (1787, sig. K2r).",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-303",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests Scots 'To SKAIL, SKALE' ('to disperse, scatter under the impression of terror') in Jamieson's 1808 Dictionary (and 1825 Supplement 'SCAWPATE').",
+          "reason": "Attests Scots 'To SKAIL, SKALE' ('to disperse', 1808 Vol. II) and 'To SCUDDLE' (1825 Suppl. Vol. II, p. 355) in Jamieson.",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-304",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests Northern English <sk-> spelling 'SKADDLE' ('wild, mischievous, frightening') alongside 'SKALE' ('disperse') in William Carr's 1828 Yorkshire Craven Glossary.",
+          "reason": "Attests Northern English (Yorkshire Craven) <sk-> spelling 'SKADDLE, Wild, frisky. Vid. scaddle' in William Carr (2nd ed. 1828, Vol. II, p. 133).",
           "witness_note": null
         },
         {
@@ -1029,7 +1529,7 @@
           "ref": "CERT-2600-307",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Documents regional British 'SCADDLE, v. To run off in a fright' (p. 233) alongside 'SKEDADDLE' in Wright's English Dialect Dictionary (1904/1905).",
+          "reason": "Documents regional British 'SCADDLE, v. To run off in a fright' (p. 231) alongside 'SKEDADDLE' in Wright's English Dialect Dictionary (1904/1905).",
           "witness_note": null
         },
         {
@@ -1056,7 +1556,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "9ad191fa515a522dc6448d590bc088f2faa12b82e8bd906c75c161f19b56c67a",
+      "content_fingerprint": "753c915a2322703f915d70c90e530be68c99e252061fe7552f2c208f114bfc60",
       "revision_history": [
         {
           "revision": 1,
@@ -1064,9 +1564,61 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 derivation claim for Northern British scaddle/skaddle + expressive -addle.",
           "content_fingerprint": "9ad191fa515a522dc6448d590bc088f2faa12b82e8bd906c75c161f19b56c67a"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Corrected dialectal geography and page numbers for Ray 1691 (South and East-Countrey Words, p. 111), Grose 1787 (sig. K2r), Jamieson 1825 ('To SCUDDLE'), Carr 1828 ('Wild, frisky'), and Wright EDD (p. 231).",
+          "content_fingerprint": "753c915a2322703f915d70c90e530be68c99e252061fe7552f2c208f114bfc60"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2600-011-01",
+          "claim_id": "CLM-2600-011",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2600 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2600-301",
+            "CERT-2600-302",
+            "CERT-2600-303",
+            "CERT-2600-304",
+            "CERT-2600-305",
+            "CERT-2600-306",
+            "CERT-2600-307",
+            "CERT-2600-310",
+            "CLM-2600-001",
+            "CLM-2600-009"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2600-011 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "753c915a2322703f915d70c90e530be68c99e252061fe7552f2c208f114bfc60",
+          "evidence_fingerprints_at_review": {
+            "CERT-2600-301": "bee53471109bb59d025b0e618c9a1fcc525a19e0a491937d892759fbfd6ede73",
+            "CERT-2600-302": "feb95605f83b166d0905ce846643d0e3c76fe2ea446bc4bf4c6212e39ab01f3d",
+            "CERT-2600-303": "f295ea9e62bd29a87b35d51799c08ec1421f9d4a94093d998d16fcde4f845f64",
+            "CERT-2600-304": "b07db2dfc11667023cb0f24a5e4763d121e2edb3c19c5b6c17c17a8669f418a0",
+            "CERT-2600-305": "bc24fee7b6c2e6c664d2fcc1237bbf4b00d707c734d43b1a33fb35db851187bc",
+            "CERT-2600-306": "f31be0fc4aa994bc2490409c70e8c686cbab0777469395261db89f537a6673c4",
+            "CERT-2600-307": "1472823a42280335a403155a8b6ec3d2f8d67757d43dcab94d181e492c788d94",
+            "CERT-2600-310": "1e408d66eb054401b9d2fdc8556934252425f75192d1bfe2fdeec24c04b6f8de",
+            "CLM-2600-001": "1cd5cce7ac3f7734871a4dbcebb2fe1f1fc8de263afd9b01146b7f115a18b219",
+            "CLM-2600-009": "551f6cbcdf690cec60013f0a818d5e007bddf2965cfe09e04b229461e7c907b3"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1081,11 +1633,11 @@
       "rationale": "Primary scans of Liddell & Scott (1851) and the 1862–1874 press/Hotten chain prove the Greek comparison was a facetious post-hoc Civil War pun invented after skedaddle reached Eastern newspapers in late 1861.",
       "type": "rebuttal",
       "assessment": "contradicted",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 120,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1102,7 +1654,7 @@
           "ref": "CERT-2600-312",
           "relationship": "contradicts",
           "directness": "direct",
-          "reason": "Verifies Greek stem morphology (σκεδάννυμι, fut. σκεδάσω) in Liddell & Scott (1851, p. 1344) and documents Hotten's 1874 deletion of his 1864 Greek etymology.",
+          "reason": "Verifies Greek stem morphology (σκεδάννυμι, fut. σκεδάσω) in Liddell & Scott (1851, p. 1338) and documents Hotten's 1874 deletion of his 1864 Greek etymology.",
           "witness_note": null
         },
         {
@@ -1143,7 +1695,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "6ba41a6c64b2b2dd498a0970e12a7d88e119c5a860411d6d86164050eb8b49ac",
+      "content_fingerprint": "27b21cd07eb7d0cc4535195012c891704b616cae95c2fb4d93b2ab14f8038b29",
       "revision_history": [
         {
           "revision": 1,
@@ -1151,9 +1703,53 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 rebuttal claim falsifying the Civil War Ancient Greek σκεδάννυμι folk etymology.",
           "content_fingerprint": "6ba41a6c64b2b2dd498a0970e12a7d88e119c5a860411d6d86164050eb8b49ac"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Corrected Liddell & Scott (1851) page reference from p. 1344 to printed p. 1338.",
+          "content_fingerprint": "27b21cd07eb7d0cc4535195012c891704b616cae95c2fb4d93b2ab14f8038b29"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2600-012-01",
+          "claim_id": "CLM-2600-012",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2600 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2600-312",
+            "CERT-2600-201",
+            "CERT-2600-202",
+            "CERT-2600-205",
+            "CERT-2600-207",
+            "CLM-2600-001"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2600-012 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "27b21cd07eb7d0cc4535195012c891704b616cae95c2fb4d93b2ab14f8038b29",
+          "evidence_fingerprints_at_review": {
+            "CERT-2600-201": "dd55f28b1a6498608e48f70ef03899f512ec0dfd8af4b1f0ea686da21cbf9194",
+            "CERT-2600-202": "90e5730a2ad2ee599d591c979f6250772dabee27cc22a7cbfd6e974685eaa28b",
+            "CERT-2600-205": "c0b88e0a86c7acb25df937d4aa7e371822939b11025e154c4980d4a27c823d9a",
+            "CERT-2600-207": "31a1beec7614a0e4f6dc6d89d27f0599a2d2161a644b15a7eec467b2e4287d53",
+            "CERT-2600-312": "da56a41b6f953e7e42d27b33f4310e04049cbe1f5d9e8126297cb3bfeacbe2ae",
+            "CLM-2600-001": "c64f116948a4139b3735ef193791ab3681f074d9aee7e8d7db07a0c181334783"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1168,11 +1764,11 @@
       "rationale": "Direct inspection of pre-1859 Swedish and Danish lexicons confirms OED1's 1911 skepticism: neither language possesses a '-dahl/-dehl' compound verb meaning 'flee', and Swedish palatalizes sk- before front vowels rather than preserving English [skɪ-].",
       "type": "rebuttal",
       "assessment": "contradicted",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 130,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1196,7 +1792,7 @@
           "ref": "CERT-2600-208",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Documents Schele De Vere's 1872 Americanisms (pp. 634–635) printing the spurious forms 'skuddadahl' and 'skyededehl'.",
+          "reason": "Documents Schele De Vere's 1872 Americanisms (pp. 284–285) printing the spurious forms 'skuddadahl' and 'skyededehl'.",
           "witness_note": null
         },
         {
@@ -1209,7 +1805,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "7554feeb4d1c1efaedd3ef52b98f8506370d537c0ffafcd295c8b6c7c77386c7",
+      "content_fingerprint": "1bb93990be473db67ff49718cbd53bd2fc4f3e9fdfda1b5b1ae8141d60979a2c",
       "revision_history": [
         {
           "revision": 1,
@@ -1224,9 +1820,47 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Corrected Deleen (1829, p. 413) and Ferrall & Repp (1845, p. 288) dictionary pages and changed OED1 edge to contextualizes.",
           "content_fingerprint": "7554feeb4d1c1efaedd3ef52b98f8506370d537c0ffafcd295c8b6c7c77386c7"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Corrected Schele De Vere (1872) page reference from pp. 634–635 to printed pp. 284–285.",
+          "content_fingerprint": "1bb93990be473db67ff49718cbd53bd2fc4f3e9fdfda1b5b1ae8141d60979a2c"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2600-013-01",
+          "claim_id": "CLM-2600-013",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Auditor — Case 2600 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2600-313",
+            "CERT-2600-208",
+            "CERT-2600-308"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2600-013 (rev 3).",
+          "objections": [],
+          "material_fingerprint_at_review": "1bb93990be473db67ff49718cbd53bd2fc4f3e9fdfda1b5b1ae8141d60979a2c",
+          "evidence_fingerprints_at_review": {
+            "CERT-2600-208": "2605128c7234c390f7c03a6d9170ca89931fc47b756cad04c3572e81ee2cfd3e",
+            "CERT-2600-308": "c7226c99c4a32ed736630fefa61a8b615c8bc646f90358062ba1b366307e65c2",
+            "CERT-2600-313": "4bfceb6d1f17c8a7f6bb6297250f3b734251d6d0a061a98e3d82737991b02f11"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1241,7 +1875,7 @@
       "rationale": "Checking O'Reilly (1817), Macbain (1896), and William Daniel's 1602 Tiomna Nuadh exposes '*sgedad ol' (repeated uncritically by Schele De Vere 1872 and Bartlett 1877) as a fabricated biblical ghost quotation.",
       "type": "rebuttal",
       "assessment": "contradicted",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 140,
       "lifecycle_status": "active",
@@ -1299,7 +1933,40 @@
           "content_fingerprint": "982b47f7e56fbbf20d2d0ed75d1f3a51ae7c96ffe2b4f8a8556cd81d1e583aec"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2600-014-01",
+          "claim_id": "CLM-2600-014",
+          "claim_revision": 1,
+          "reviewer_id": "SR1 Auditor — Case 2600 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2600-314",
+            "CERT-2600-206",
+            "CERT-2600-208",
+            "CERT-2600-209"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2600-014 (rev 1).",
+          "objections": [],
+          "material_fingerprint_at_review": "982b47f7e56fbbf20d2d0ed75d1f3a51ae7c96ffe2b4f8a8556cd81d1e583aec",
+          "evidence_fingerprints_at_review": {
+            "CERT-2600-206": "650b72bae2797fdc92f136fb8fec7f843b79335bf679def5c214a8dd256e29be",
+            "CERT-2600-208": "2605128c7234c390f7c03a6d9170ca89931fc47b756cad04c3572e81ee2cfd3e",
+            "CERT-2600-209": "ed8b17ab7601ce0fc8ce6d9607522fd9d7f3343d98a7112828214f2b45496c34",
+            "CERT-2600-314": "0a4a8ffc799f465364e6fac70eadcc92d3cea487854c2d80b94ed797ddd4bc65"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1314,7 +1981,7 @@
       "rationale": "Direct ink verification eliminates the sole pre-1859 newspaper OCR candidate surfaced in Pennsylvania and Chronicling America/Open-ONI searches.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 150,
       "lifecycle_status": "active",
@@ -1351,7 +2018,34 @@
           "content_fingerprint": "1c7904f309b4dc157267ceba3e248ea04e980c7a73c940a599a176dcce269d3c"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2600-015-01",
+          "claim_id": "CLM-2600-015",
+          "claim_revision": 1,
+          "reviewer_id": "SR1 Auditor — Case 2600 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2600-116"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2600-015 (rev 1).",
+          "objections": [],
+          "material_fingerprint_at_review": "1c7904f309b4dc157267ceba3e248ea04e980c7a73c940a599a176dcce269d3c",
+          "evidence_fingerprints_at_review": {
+            "CERT-2600-116": "95dec0c4a22a446f63f723a1e3883a5190051ee066e92ed447a3f86ec9891ed1"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1366,11 +2060,11 @@
       "rationale": "Verifying Ditson's plate-number sequence (1858 plates ~18900 vs. 21820 = 1862–1863) and bound-periodical issue headers protects the June 23, 1859 baseline from spurious 1841–1859 catalog metadata.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 160,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1394,14 +2088,14 @@
           "ref": "CERT-2600-118",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Proves Google Books '1859' Vanity Fair hit ('Skedaddle!') prints in Vol. 5, No. 127 (May 31, 1862, p. 262).",
+          "reason": "Proves Google Books '1859' Vanity Fair hit ('Skedaddle!') prints in Vol. 5, No. 127 (May 31, 1862, p. 261).",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-316",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Proves Google Books '1841' Punch hit prints in Vol. XLIII (November 15, 1862, p. 199).",
+          "reason": "Proves Google Books '1841' Punch hit prints in Vol. XLIII (November 15, 1862, p. 203).",
           "witness_note": null
         },
         {
@@ -1414,7 +2108,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "cf7ba587707e2041bcbbaa1e6329ae52d58e8bc193c5d3a2e13434e335f771d3",
+      "content_fingerprint": "e5fbedef88fbd0f968a47782fe6cc723cb2fb1d1d866f267ae3f37cbe31e6b76",
       "revision_history": [
         {
           "revision": 1,
@@ -1422,9 +2116,49 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 source-relationship claim disqualifying plate-number and serial founding-year misdates.",
           "content_fingerprint": "cf7ba587707e2041bcbbaa1e6329ae52d58e8bc193c5d3a2e13434e335f771d3"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Corrected Vanity Fair (May 31, 1862) folio to p. 261 and Punch (Nov. 15, 1862) folio to p. 203.",
+          "content_fingerprint": "e5fbedef88fbd0f968a47782fe6cc723cb2fb1d1d866f267ae3f37cbe31e6b76"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2600-016-01",
+          "claim_id": "CLM-2600-016",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2600 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2600-117",
+            "CERT-2600-118",
+            "CERT-2600-316",
+            "CERT-2600-317"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2600-016 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "e5fbedef88fbd0f968a47782fe6cc723cb2fb1d1d866f267ae3f37cbe31e6b76",
+          "evidence_fingerprints_at_review": {
+            "CERT-2600-117": "87dae3880da145f9b099f7283733aabb21f931b615e5f5084a7b788cf4903917",
+            "CERT-2600-118": "dc820a9625402433b5fd155cbc79cdeaa9898980ac978059e1f3d7387bf258f9",
+            "CERT-2600-316": "f84f74cbd97fbe16ad478d90e3dcb6f9646e6c87a0ad5f39d1fd652d063e33fe",
+            "CERT-2600-317": "94f3d43b18f5769358e17959358861e27d7a861aae001a12f0e9a64c29253db7"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
