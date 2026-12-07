@@ -5,7 +5,7 @@
   "case_number": "Case 2400",
   "target_id": "TGT-054",
   "headword": "skulduggery",
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-12-07",
   "summary_note": "Concise v1.0 claim ledger for Case 2400 (skulduggery, TGT-054) covering all 66 citations across 10 atomic documentary and interpretive claims.",
   "claims": [
     {
@@ -20,11 +20,11 @@
       "rationale": "Zero clerk hits across Elgin, Strathbogie, and Aberdeen ecclesiastical records prove sculdudry originated as colloquial satire on kirk-treasurer surveillance rather than formal church-court terminology.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -33,7 +33,8 @@
         "remaining_uncertainty": "Whether unprinted seventeenth-century Scottish presbytery loose papers preserve pre-1663 informal occurrences."
       },
       "limitations": [
-        "Argyll's 1663 letter (CERT-2400-101) is verified from the 1829 Bannatyne Club edition."
+        "Argyll's 1663 letter (CERT-2400-101) is verified from the 1829 Bannatyne Club edition.",
+        "Argyll's 1 September 1663 letter survives via an Advocates' Library copy printed in 1829 by the Bannatyne Club ('sculdudry') and partially printed 62 years earlier by Lord Hailes in A Catalogue of the Lords of Session (1767, p. 11 n., 'ſculdudrie')."
       ],
       "resolution_criteria": [
         "Collate Argyll's 1 September 1663 autograph letter in Edinburgh archival custody."
@@ -86,7 +87,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "e151856a6a1421f23a71713bd833e7c62aab3bfea8606a04509fcd9d375c00cf",
+      "content_fingerprint": "85b0aa05b08c922d18c32d8cb8617917053b831301001d48eaecce52760a14ef",
       "revision_history": [
         {
           "revision": 1,
@@ -94,9 +95,49 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2400.",
           "content_fingerprint": "e151856a6a1421f23a71713bd833e7c62aab3bfea8606a04509fcd9d375c00cf"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Added 1767 Lord Hailes ('ſculdudrie') print-witness collation to limitations on Argyll's 1663 letter.",
+          "content_fingerprint": "85b0aa05b08c922d18c32d8cb8617917053b831301001d48eaecce52760a14ef"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2400-001-01",
+          "claim_id": "CLM-2400-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2400 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2400-305",
+            "CERT-2400-101",
+            "CERT-2400-102",
+            "CERT-2400-203"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2400-001 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "85b0aa05b08c922d18c32d8cb8617917053b831301001d48eaecce52760a14ef",
+          "evidence_fingerprints_at_review": {
+            "CERT-2400-101": "5157196e1aaf1aed8617e20c671d4dcba3bd2db63a945128039879f9068340c2",
+            "CERT-2400-102": "fa1c07c5772792fe02f00618ffbdd963f754f0b7aacec80a6e31fe8bc30b2e50",
+            "CERT-2400-203": "bbe81653965c3e33eda1403a908764b2fc9fb94e42420bd9726d9fa85769811e",
+            "CERT-2400-305": "cdc8205c6f07bf4508c6523d2c0ff2015b51ba44b8337e3c5f651b95677f7c2a"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -104,18 +145,18 @@
       "slug": "clm-2400-002",
       "case_slug": "skulduggery",
       "headword": "skulduggery",
-      "target_lexeme": "Sculduddery",
+      "target_lexeme": "Sculduddery (Scots -dd- donor variant)",
       "case_section": "2. The Kirk-Session to Caucus Semantic Hinge (1663–1847)",
       "short_label": "1720 Anti-Priapeia antedating of quadrisyllabic Sculduddery (-101 calendar years vs. Etymonline 1821)",
-      "statement": "The 1720 Edinburgh satire Anti-Priapeia (p. 15, rhyming 'Sculduddery' : 'Bahuddery') attests quadrisyllabic -duddery 101 calendar years before Etymonline's 1821 date, corroborated in prose by Edward Burt (1754).",
+      "statement": "The dated 1720 Edinburgh satire Anti-Priapeia (p. 22, rhyming 'Sculduddery' : 'Bahuddery:') attests quadrisyllabic Scots -duddery 34 calendar years before Edward Burt's 1754 Letters from a Gentleman in the North of Scotland—the earliest quadrisyllabic -duddery print quotation cited under OED Online's sculduddery, n.",
       "rationale": "ECCO scans establish that the four-syllable geminate template (/skʌlˈdʌd.ər.i/) was active in Scottish verse by 1720 and prose by 1754.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -132,7 +173,7 @@
           "ref": "CERT-2400-304",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1720 Anti-Priapeia p. 15 rhyme 'Sculduddery' : 'Bahuddery'.",
+          "reason": "1720 dated Edinburgh Anti-Priapeia p. 22 (leaf n25; title leaf n2 'MDCCXX') rhyme 'Sculduddery' : 'Bahuddery:'.",
           "witness_note": "Includes Burt 1754 comparison band."
         },
         {
@@ -151,22 +192,22 @@
         }
       ],
       "antedating_baseline": {
-        "authority": "Online Etymology Dictionary (Etymonline)",
-        "entry_and_sense": "skulduggery (cited date for Scots sculduddery spelling)",
-        "edition_or_revision": "Online entry, consulted November 2026",
-        "baseline_date": "1821",
+        "authority": "Oxford English Dictionary Online (OED)",
+        "entry_and_sense": "sculduddery, n. (earliest cited quadrisyllabic -duddery quotation: 1754 E. Burt Letters I. 231)",
+        "edition_or_revision": "Unrevised 1911 entry, modified September 2026 (consulted December 2026)",
+        "baseline_date": "1754",
         "baseline_date_precision": "year",
-        "source_url_or_ref": "https://www.etymonline.com/word/skulduggery",
-        "checked_date": "2026-11-26",
+        "source_url_or_ref": "https://www.oed.com/dictionary/sculduddery_n",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_spelling",
         "advancing_citation_ref": "CERT-2400-304",
         "attested_date": "1720",
         "attested_date_precision": "year",
-        "computed_advance_display": "101 calendar years (1720 vs. 1821)",
-        "inspection_mode": "inherited_from_existing_research"
+        "computed_advance_display": "34 calendar years (1720 vs. 1754)",
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "e26b5c5772e84ae8e295c03371d99eb5b25a7017791b13f635fa873f6b96639f",
+      "content_fingerprint": "5b6d47687e206791f842660c14eb45de046a00df794085fd86d0c5fe9c7c86aa",
       "revision_history": [
         {
           "revision": 1,
@@ -174,10 +215,56 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2400.",
           "content_fingerprint": "e26b5c5772e84ae8e295c03371d99eb5b25a7017791b13f635fa873f6b96639f"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Re-benchmarked against OED sculduddery, n.'s 1754 Burt quadrisyllabic baseline (34 calendar years), switched CERT-2400-304 to dated MDCCXX p. 22 scan, and credited EL&U user499756.",
+          "content_fingerprint": "5b6d47687e206791f842660c14eb45de046a00df794085fd86d0c5fe9c7c86aa"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2400-002-01",
+          "claim_id": "CLM-2400-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2400 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2400-304",
+            "CERT-2400-204",
+            "CLM-2400-010"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2400-002 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "5b6d47687e206791f842660c14eb45de046a00df794085fd86d0c5fe9c7c86aa",
+          "evidence_fingerprints_at_review": {
+            "CERT-2400-204": "b91824926d22fdae5bc7ad50c16b09832fb4993a160069b131f5342373d425e2",
+            "CERT-2400-304": "eec936d913d50db6715d26542e3ec369cf361d482b86ad0b31f9fb38373656b7",
+            "CLM-2400-010": "e3296bcdfea2ecd2495faca5a19e6dc35d88b069134f6cb9b810234ebdedd801"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "user499756 (English Language & Usage Stack Exchange)",
+          "publication": "EL&U Answer 632421",
+          "date": "2025-07-22",
+          "url_or_ref": "https://english.stackexchange.com/a/632421",
+          "exact_scope": "Quoted the 1720 Anti-Priapeia 'Sculduddery / Bahuddery' couplet from the undated p. 15 reprint."
+        }
+      ]
     },
     {
       "id": "CLM-2400-003",
@@ -188,20 +275,20 @@
       "case_section": "2. The Kirk-Session to Caucus Semantic Hinge (1663–1847)",
       "short_label": "1791 William Thomson 'SKULL-DUDDERY' antedating of initial sk-/skull- spelling (-27 calendar years vs. OED 1818)",
       "statement": "William Thomson's 1791 Prospects and Observations (p. 220) defines parish-elder oversight of 'petty offences... below the cognizance of the law, and which pass under the general name of SKULL-DUDDERY', antedating OED's 1818 sk- baseline by 27 calendar years.",
-      "rationale": "Unrecorded in OED, DOST, and SND, Thomson's 1791 quarto scan proves both 'SKULL-' folk-segmentation and non-sexual sub-legal broadening preceded American migration.",
+      "rationale": "Unrecorded in OED, DOST, and SND, Thomson's 1791 quarto scan proves both 'SKULL-' folk-segmentation and non-sexual sub-legal broadening preceded American migration. Negative collation of Thomson's 1788 1st edition confirms 'SKULL-DUDDERY' entered in 1791, and Robert Bisset's 1800 Douglas (Vol. I, p. 121, SND's earliest sk- citation) explicitly footnotes '* See Newte's Tour', proving Thomson 1791 was Bisset's direct source.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
         "establishes": "Primary-scan 1791 attestation of 'SKULL-DUDDERY' and non-sexual petty-offence semantics.",
         "does_not_establish": "Velar consonant shift (-dd- -> -gg-).",
-        "remaining_uncertainty": "Whether Thomson's shorter 1788 Tour edition already contained the passage."
+        "remaining_uncertainty": "Thomson's 1788 first edition lacks the passage (confirming 1791 introduction); whether any pre-1791 Scottish parish pamphlet printed initial sk- remains open."
       },
       "limitations": [
         "Both attested_date ('1791') and OED sk- baseline ('1818') carry year precision."
@@ -226,20 +313,20 @@
       "antedating_baseline": {
         "authority": "Oxford English Dictionary Online",
         "entry_and_sense": "sculduddery, n. (initial sk- spelling and non-sexual petty-offence sense)",
-        "edition_or_revision": "Entry modified December 2025",
+        "edition_or_revision": "Unrevised 1911 entry, modified September 2026",
         "baseline_date": "1818",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/sculduddery_n",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_spelling",
         "advancing_citation_ref": "CERT-2400-306",
         "attested_date": "1791",
         "attested_date_precision": "year",
         "computed_advance_display": "27 calendar years (1791 vs. 1818)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "244dce41d7f9012ef2c7d572d24f6c480b56aca6bdc50a26f9309dd8764eceee",
+      "content_fingerprint": "8c7ff207bd7dfb166349b5b7f266affa7b5bd62ff4fcf19b5c7adeffb9858ff7",
       "revision_history": [
         {
           "revision": 1,
@@ -247,9 +334,45 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2400.",
           "content_fingerprint": "244dce41d7f9012ef2c7d572d24f6c480b56aca6bdc50a26f9309dd8764eceee"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Added negative collation of Thomson 1788 and Robert Bisset's 1800 footnote bridge ('* See Newte's Tour') linking SND's 1800 skulduddery directly to Thomson 1791.",
+          "content_fingerprint": "8c7ff207bd7dfb166349b5b7f266affa7b5bd62ff4fcf19b5c7adeffb9858ff7"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2400-003-01",
+          "claim_id": "CLM-2400-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2400 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2400-306",
+            "CERT-2400-206"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2400-003 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "8c7ff207bd7dfb166349b5b7f266affa7b5bd62ff4fcf19b5c7adeffb9858ff7",
+          "evidence_fingerprints_at_review": {
+            "CERT-2400-206": "b40dedd2f80efb0fb81b574f974f3af8790b4cf2070edffed5032111a77d548e",
+            "CERT-2400-306": "071cb77bdaa0465d821abea0491393b46d063ec7cdae9907daa45a8164e93c16"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -264,11 +387,11 @@
       "rationale": "Ten scans prove British and American readers encountered de-eroticized political and colloquial sculduddery / SCULLDUDDERY more than twenty years before the 1845 Tennessee legislature.",
       "type": "semantic",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -320,7 +443,7 @@
           "ref": "CERT-2400-209",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1824 Edinburgh Redgauntlet Vol. I 'skulduddery'.",
+          "reason": "1824 Edinburgh Redgauntlet Vol. I 'sculduddry'.",
           "witness_note": null
         },
         {
@@ -361,7 +484,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c4b029e8e9406705b6360f6914d485be517722b51ac6c56eb707434ba9e9c042",
+      "content_fingerprint": "6406ab766ee867b8b2d359e3ede9a5292d446a80aed7e129e8996315027fe128",
       "revision_history": [
         {
           "revision": 1,
@@ -369,9 +492,63 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2400.",
           "content_fingerprint": "c4b029e8e9406705b6360f6914d485be517722b51ac6c56eb707434ba9e9c042"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Corrected CERT-2400-209 spelling in evidence description to verbatim 'sculduddry'.",
+          "content_fingerprint": "6406ab766ee867b8b2d359e3ede9a5292d446a80aed7e129e8996315027fe128"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2400-004-01",
+          "claim_id": "CLM-2400-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2400 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2400-207",
+            "CERT-2400-211",
+            "CERT-2400-205",
+            "CERT-2400-210",
+            "CERT-2400-208",
+            "CERT-2400-209",
+            "CERT-2400-212",
+            "CERT-2400-103",
+            "CERT-2400-214",
+            "CLM-2400-003",
+            "CLM-2400-010"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2400-004 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "6406ab766ee867b8b2d359e3ede9a5292d446a80aed7e129e8996315027fe128",
+          "evidence_fingerprints_at_review": {
+            "CERT-2400-103": "2ef0684d92272d3b6cb5ae925f29ec799e022e6e8ffb400dbe75f4672fbcebca",
+            "CERT-2400-205": "f4f801e6c2d03755fcc658b5b0bd814f76789ebe2d8e2d216c796e565b8df20f",
+            "CERT-2400-207": "81fd0b1d6d20561956b1dfb707ef3b5bc95b06493c0ff19d4756ba216f86dc5c",
+            "CERT-2400-208": "89d3bb99ee3c739bfec4a151bc52fafeb5079eda0c3a5e7436d6482027fa8118",
+            "CERT-2400-209": "9c0498a14c55b00ed51d4454e31bf28e6d35767f0593f0e90c1178e7e476f2e0",
+            "CERT-2400-210": "0a9b453cc507b3bdd3c2eab1b90d484cfa7c6cc4af2fbb337adc25b0fa465c32",
+            "CERT-2400-211": "9c4bd9a1fd86930e946c5aabb7d570ff0f30dffad39f02460437d80bb6909494",
+            "CERT-2400-212": "289f08688c9a65eb9ea292c2ea334f626fce7f05b5db740c370c1c6c97dd2ca4",
+            "CERT-2400-214": "ce837f46dfacffe80ed4d919d3e81bc647e86a384ee212af1d15e7e08ac87895",
+            "CLM-2400-003": "8c7ff207bd7dfb166349b5b7f266affa7b5bd62ff4fcf19b5c7adeffb9858ff7",
+            "CLM-2400-010": "e3296bcdfea2ecd2495faca5a19e6dc35d88b069134f6cb9b810234ebdedd801"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -382,15 +559,15 @@
       "target_lexeme": "1845–1858 discovered prior art (scullduggery / skulduggery / skulldug)",
       "case_section": "3. From Tipton County, Tennessee, up the Mississippi Corridor to Lincoln's Desk (1845–1867)",
       "short_label": "Secondary-reported 1845–1858 Nashville, Muscatine, St. Paul, Brookville, and Kansas -gg- / skulldug prior art (discovered)",
-      "statement": "Merriam-Webster (2020), Quinion, and Bonnie Taylor-Blake (2021) report paywalled newspaper printings from 9–15 December 1845 ('scullduggery') and 30 January 1846 ('skulduggery', Nashville), 18 August 1852 (Muscatine), 25 May 1854 (St. Paul), 13 June 1856 (Brookville), and 16 September 1858 transitive verb 'skulldug' (Wyandotte, 78 calendar years before OED's 1936 skuldug, v.), all held at discovered status.",
+      "statement": "Merriam-Webster (2020), Bonnie Taylor-Blake (2021), and Garson O'Toole (2023) document early American -gg- newspaper printings from 12–15 December 1845 (debates of 8–9 December) in Nashville ('scullduggery') and 30 January 1846 ('skulduggery') through 18 August 1852 in Muscatine, Iowa, and 16 September 1858 in Wyandotte, Kansas (intransitive verb 'skulldug for office'), now joined by open Library of Congress scans for 27 May 1854 in St. Paul (CERT-2400-107), 13 June 1856 in Brookville, Indiana (CERT-2400-114), and 31 August 1858 in Burlington, Iowa (CERT-2400-117).",
       "rationale": "Grouping all six un-scanned commercial-archive citations into a dedicated partially_supported claim credits prior scholars while keeping open-scan claims strictly scan-verified.",
       "type": "attestation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -409,7 +586,7 @@
           "ref": "CERT-2400-104",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "9 & 15 December 1845 Nashville 'scullduggery' (discovered).",
+          "reason": "12 & 15 December 1845 Nashville 'scullduggery' reports (debates of 8–9 Dec. 1845).",
           "witness_note": null
         },
         {
@@ -429,28 +606,28 @@
         {
           "ref": "CERT-2400-107",
           "relationship": "supports",
-          "directness": "indirect",
-          "reason": "25 May 1854 St. Paul Daily Minnesotan Monroe pardon item (discovered).",
+          "directness": "direct",
+          "reason": "27 May 1854 St. Paul Weekly Minnesotian (sub-dated 25 May) open LoC scan ('collusion and \"skullduggery\"').",
           "witness_note": null
         },
         {
           "ref": "CERT-2400-114",
           "relationship": "supports",
-          "directness": "indirect",
-          "reason": "13 June 1856 Brookville Indiana American calibrating 1856 baseline (discovered).",
+          "directness": "direct",
+          "reason": "13 June 1856 Brookville Indiana American open LoC scan ('studied practical skull dug-gery, &c., in Lawrence').",
           "witness_note": null
         },
         {
           "ref": "CERT-2400-117",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "28 August 1858 Burlington noun and 16 September 1858 Wyandotte Western Argus verb 'skulldug' (discovered).",
+          "reason": "27–31 August 1858 Burlington 'political skulduggery' (verified on open LoC Weekly Hawk-Eye scan) + 16 September 1858 Wyandotte 'skulldug for office'.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "41c0d0f2f29e0f2574db48eb286dde2c4a61075784c9663eb97f7cd9e976800b",
+      "content_fingerprint": "572c75f7a3b4d579d8f843cee97d8917d39164c0370c363aea7f611a480a2fab",
       "revision_history": [
         {
           "revision": 1,
@@ -458,9 +635,53 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2400.",
           "content_fingerprint": "41c0d0f2f29e0f2574db48eb286dde2c4a61075784c9663eb97f7cd9e976800b"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Corrected Nashville Politician issue date to 12 Dec. 1845 (crediting O'Toole 2023), fixed intransitive 'skulldug for office', and upgraded CERT-2400-107 and 114 to direct open-scan evidence.",
+          "content_fingerprint": "572c75f7a3b4d579d8f843cee97d8917d39164c0370c363aea7f611a480a2fab"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2400-005-01",
+          "claim_id": "CLM-2400-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2400 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2400-104",
+            "CERT-2400-105",
+            "CERT-2400-106",
+            "CERT-2400-107",
+            "CERT-2400-114",
+            "CERT-2400-117"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2400-005 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "572c75f7a3b4d579d8f843cee97d8917d39164c0370c363aea7f611a480a2fab",
+          "evidence_fingerprints_at_review": {
+            "CERT-2400-104": "206b44ec77a9de3532f66a71ce1cf07fa2b09196bfd2ac3a26d376369e6c8592",
+            "CERT-2400-105": "d67bec0d8f25ff4fe48d8d9826a91b9b8fc5b722e3e92ebf1d4c42e57c3af4e8",
+            "CERT-2400-106": "74392f8d38428dbd7b56713f8fed79243e932afa38ff8b2f10c3b719277466a0",
+            "CERT-2400-107": "248d7dc86816c70422fe7a0d758447a3e7d95cf97abb29fd89ed6df7c26be96b",
+            "CERT-2400-114": "a04b2e72f2e910d17a1dee767240e97a025f580c864cde5e552fbdc70005afd6",
+            "CERT-2400-117": "565ba50c8c8559d0fbe15699ef2bc1048e47abe012e74d11c58cfc3f86f3b64d"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [
         {
           "recognizer": "Merriam-Webster",
@@ -475,6 +696,13 @@
           "date": "2021-07-25",
           "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2021-July/160120.html",
           "exact_scope": "Published the 9 Dec 1845, 30 Jan 1846, 18 Aug 1852, 25 May 1854, and 16 Sep 1858 'skulldug' citations."
+        },
+        {
+          "recognizer": "Garson O'Toole",
+          "publication": "ADS-L thread 163605",
+          "date": "2023-05-30",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2023-May/163605.html",
+          "exact_scope": "Verified the 12 December 1845 publication date of The Politician (No. 35) and uncovered the p. 552 (8 Dec. debate) 'scullduggery' occurrence."
         }
       ]
     },
@@ -486,15 +714,15 @@
       "target_lexeme": "skulduggery, n. and skulduggers",
       "case_section": "3. From Tipton County, Tennessee, up the Mississippi Corridor to Lincoln's Desk (1845–1867)",
       "short_label": "30 May 1854 St. Paul earliest open-scan skulduggery (-13 calendar years vs. OED 1867), 1855/1863 skulduggers, and 1858 Kansas Scull-duddery",
-      "statement": "St. Paul's Minnesota Weekly Times (30 May 1854: 'no \"collusion or skulduggery\"') provides the earliest open scan of canonical skulduggery—13 calendar years before OED's 1867 baseline—followed on open scans by unrecorded agent noun skullduggers/skulduggers (1855, 1863), 7 December 1858 Kansas 'Scull-duddery' ('political trickery'), and 1862–1867 nationalization including DAE's 1863 Frank Leslie's source.",
+      "statement": "St. Paul's Weekly Minnesotian (27 May 1854 [sub-dated 25 May], p. 2, col. 4: 'collusion and \"skullduggery\"') and Minnesota Weekly Times (30 May 1854 [sub-dated 26 May], p. 3, col. 1: 'no \"collusion or skulduggery\"') provide the earliest open-access primary newspaper scans of American -gg- skullduggery / canonical single-l skulduggery, antedating OED Online's 1867 baseline by 13 calendar years.",
       "rationale": "Fifteen open-access scans verify St. Paul l/ll variation, rapid '-er' back-formation, direct 1858 dental-to-velar coexistence in Kansas, and Civil War coast-to-coast spread.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -507,6 +735,12 @@
       ],
       "resolution_criteria": [],
       "evidence": [
+        {
+          "ref": "CERT-2400-107",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "27 May 1854 St. Paul Weekly Minnesotian [25 May sub-masthead] open LoC scan ('collusion and \"skullduggery\"')."
+        },
         {
           "ref": "CERT-2400-108",
           "relationship": "supports",
@@ -627,16 +861,16 @@
         "baseline_date": "1867",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/skulduggery_n",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
-        "advancing_citation_ref": "CERT-2400-108",
-        "attested_date": "1854-05-30",
+        "advancing_citation_ref": "CERT-2400-107",
+        "attested_date": "1854-05-27",
         "attested_date_precision": "day",
-        "computed_advance_display": "13 calendar years (30 May 1854 vs. 1867)",
-        "inspection_mode": "inherited_from_existing_research"
+        "computed_advance_display": "13 calendar years (27 May 1854 vs. 1867)",
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "cd491f23a7da7b8492b312c5df72a1b7b2ff1be032bae6b14b06c06686dc6c32",
+      "content_fingerprint": "44a0ef5a973735d11c69c84af166e2661098cbb4d8fc722dd322c69ae4ebda4f",
       "revision_history": [
         {
           "revision": 1,
@@ -644,10 +878,84 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2400.",
           "content_fingerprint": "cd491f23a7da7b8492b312c5df72a1b7b2ff1be032bae6b14b06c06686dc6c32"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Added newly recovered 27 May 1854 Weekly Minnesotian open LoC scan (CERT-2400-107) alongside 30 May 1854 (CERT-2400-108) and credited Bonnie Taylor-Blake (2021).",
+          "content_fingerprint": "44a0ef5a973735d11c69c84af166e2661098cbb4d8fc722dd322c69ae4ebda4f"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2400-006-01",
+          "claim_id": "CLM-2400-006",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2400 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2400-107",
+            "CERT-2400-108",
+            "CERT-2400-109",
+            "CERT-2400-110",
+            "CERT-2400-111",
+            "CERT-2400-112",
+            "CERT-2400-113",
+            "CERT-2400-115",
+            "CERT-2400-116",
+            "CERT-2400-118",
+            "CERT-2400-124",
+            "CERT-2400-125",
+            "CERT-2400-126",
+            "CERT-2400-127",
+            "CERT-2400-128",
+            "CERT-2400-129",
+            "CLM-2400-010"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2400-006 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "44a0ef5a973735d11c69c84af166e2661098cbb4d8fc722dd322c69ae4ebda4f",
+          "evidence_fingerprints_at_review": {
+            "CERT-2400-107": "248d7dc86816c70422fe7a0d758447a3e7d95cf97abb29fd89ed6df7c26be96b",
+            "CERT-2400-108": "ca3ee1367bc21e1f5028ce808b1ceafb2c197ba74bd22acc90143ce99cabd6a1",
+            "CERT-2400-109": "e6707356c7298c9b58356435f2c5452021202db1c96a99c3ec88d68fded2f28e",
+            "CERT-2400-110": "b48cd7231743b082efcb56a4f45aca05b693f7c1d4b6dd05fd8634772b50c500",
+            "CERT-2400-111": "2f14fc46a4629804d187e7d07e2527e86dbb38e9b10299587a95b275628c5616",
+            "CERT-2400-112": "997cf5a024f6d3359cdc80bb704dff5151faccf7334980f3cc025f58588f902b",
+            "CERT-2400-113": "0d5084c7364852521c34e57989ecab5ce04d46192df4e186f4f28cc21da5f0a9",
+            "CERT-2400-115": "fbe879fbc0d59eeae7b779676128245e0062b80c7aebe3cebb2643cb5b084106",
+            "CERT-2400-116": "6d8dfe8b74549de6ab05b5131085f31f54035c6912644dd086c4770a3e6502a4",
+            "CERT-2400-118": "305444ffc5ced3699e5e3856886081052f21e8be8d67c27ac8f4c9f47e787632",
+            "CERT-2400-124": "930b41935c5ef2ba27c338c66440598ea58df9b8aa860540f2fb9472d4de3c30",
+            "CERT-2400-125": "e6d58f93587ed5a16694a4f683869cfa24e363c0e71812d2ec68b8c0f65fc461",
+            "CERT-2400-126": "daa3b26f3f2c79dafa8eb594721408f7dcb1dd007f6cc06d9e7cde17386d03ba",
+            "CERT-2400-127": "d929330e954526bb9ffc648fd5a3b4718487c3b82112ca7e50faef3dc99ce8d2",
+            "CERT-2400-128": "29c1c423cc84711edeabb48d09a310bb2ecf3e2aa0904ab057408afbcd7768f2",
+            "CERT-2400-129": "6c0bacf409f5c5def218322f35d772398cb2b625aad4c3a5f1bd65285e5f0d9b",
+            "CLM-2400-010": "e3296bcdfea2ecd2495faca5a19e6dc35d88b069134f6cb9b810234ebdedd801"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Bonnie Taylor-Blake",
+          "publication": "ADS-L threads 160120 & 160122",
+          "date": "2021-07-25",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2021-July/160120.html",
+          "exact_scope": "Previously reported the 25 May 1854 Daily Minnesotian, 6 June 1854 Minnesota Weekly Times, 3 Oct. 1854 New-York Daily Times, and 12 June 1855 'skullduggers' items."
+        }
+      ]
     },
     {
       "id": "CLM-2400-007",
@@ -665,7 +973,7 @@
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -674,7 +982,8 @@
         "remaining_uncertainty": "None regarding manuscript authenticity or Lincoln's autograph docket."
       },
       "limitations": [
-        "OED Online's 1867 baseline carries year precision, bounding formal antedating_baseline display to 8 calendar years."
+        "OED Online's 1867 baseline carries year precision, bounding formal antedating_baseline display to 8 calendar years.",
+        "Chronologically preceded for the general American political noun by the 1845–1858 newspaper printings in CLM-2400-005 and CLM-2400-006; upheld specifically as the earliest holograph manuscript witness and earliest public-funds malversation attestation ('skulduggery with the public moneys')."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -714,16 +1023,16 @@
         "baseline_date": "1867",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/skulduggery_n",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2400-121",
         "attested_date": "1859-09-10",
         "attested_date_precision": "day",
         "computed_advance_display": "8 calendar years (10 September 1859 vs. 1867)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d7e65b248821a3fa3cd28a58e551af2ee5a6e4c45f5fc7c416b0d4def878ca79",
+      "content_fingerprint": "e51c66d5c3c799f248d7da4a26bb43d824bfe1253d930b9c8938016f570db937",
       "revision_history": [
         {
           "revision": 1,
@@ -731,6 +1040,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2400.",
           "content_fingerprint": "d7e65b248821a3fa3cd28a58e551af2ee5a6e4c45f5fc7c416b0d4def878ca79"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Added scope note clarifying precedence of 1845–1854 printings for general noun while upholding CERT-2400-121 for manuscript and public-funds malversation sense.",
+          "content_fingerprint": "e51c66d5c3c799f248d7da4a26bb43d824bfe1253d930b9c8938016f570db937"
         }
       ],
       "reviews": [
@@ -763,6 +1079,38 @@
             "CERT-2400-122": "ff0e6e123a25788a1b324af3c2de39ef196edf5d41cd10fc2e0b1873ed69daba"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-2400-007-02",
+          "claim_id": "CLM-2400-007",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2400 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2400-121",
+            "CERT-2400-119",
+            "CERT-2400-120",
+            "CERT-2400-122"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2400-007 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "e51c66d5c3c799f248d7da4a26bb43d824bfe1253d930b9c8938016f570db937",
+          "evidence_fingerprints_at_review": {
+            "CERT-2400-119": "7186f95478e03d40d2a13425ad7da4be51b2339b7bba585d500ec0bdf958742b",
+            "CERT-2400-120": "bb34af6877b45f454d3449a2267a11508fbcd494ae08eb6bb9fac24521fd5141",
+            "CERT-2400-121": "709a3e803e2075796358059a626011738bdccf0a33fd06c3edd462ef1e54e6db",
+            "CERT-2400-122": "ff0e6e123a25788a1b324af3c2de39ef196edf5d41cd10fc2e0b1873ed69daba"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -779,7 +1127,7 @@
       "rationale": "Every early adopter belonged to Mississippi-Valley Whig/Democratic politics rather than Scandinavian immigrant communities, with Gov. Medary personally carrying 'official sculduggery' from Minnesota and Kansas to Ohio (1862).",
       "type": "historical_context",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
@@ -846,7 +1194,42 @@
           "content_fingerprint": "a6ade1a54f4c512f95fc5de22c50a90f9e2c671699aca0681990b5222800db58"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2400-008-01",
+          "claim_id": "CLM-2400-008",
+          "claim_revision": 1,
+          "reviewer_id": "SR1 Auditor — Case 2400 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2400-217",
+            "CERT-2400-218",
+            "CERT-2400-219",
+            "CERT-2400-223",
+            "CERT-2400-123"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2400-008 (rev 1).",
+          "objections": [],
+          "material_fingerprint_at_review": "a6ade1a54f4c512f95fc5de22c50a90f9e2c671699aca0681990b5222800db58",
+          "evidence_fingerprints_at_review": {
+            "CERT-2400-123": "78d8fa337ca8c57ef720765f42a4e47e0a7dc21e7c9ead5626cb777f7c7e8834",
+            "CERT-2400-217": "65e33ea4cbb36db8750be7fb03b2dd323bb45bc5de7803797b860723cb039238",
+            "CERT-2400-218": "1073cb6dcc4c97327b1026c4ee6fb8ca89b039c84c55df7a3b31df2fad5a026d",
+            "CERT-2400-219": "b2c4a0b2d226ebac1e4a0e2f65e60eafb1202f2c950d53055fe5863b432dedf9",
+            "CERT-2400-223": "075bfcca8b3007d3ca8bcfd2cceca72e2ceab48f4dd94f8ddc8c6cd874549853"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -858,14 +1241,14 @@
       "case_section": "4. Phonological Mechanism (`-dd-` to `-gg-`) and Deeper Scots Origins",
       "short_label": "American velar assimilation + Humbuggery/Doggery/hugger-muggery analogy vs. rival donors, *duggery myth, and Traps A–D",
       "statement": "With zero British -gg- forms in Wright's EDD (1900–1904) and 1858 Kansas 'Scull-duddery' surviving in the political sense, American -dd- -> -gg- plausibly arose via progressive velar assimilation (/k...d-d/ -> /k...ɡ/) reinforced by Jacksonian Humbuggery, Doggery, and hugger-muggery (while thuggery is unrepresented in skulduggery.json), outweighing OFr./Irish/Scandinavian donor proposals, the cant *duggery ghost word, and eight Trap A–D misdate/OCR/toponym false leads.",
-      "rationale": "Primary scans document Humbuggery, Doggery, and hugger-muggery in 1830–1845 caucus rhetoric, evaluate Norse-Scots skuld- + duddery (inconclusive pre-1663), trace internet '*duggery = cheating' to Farmer & Henley's 1891 'DOGGERY', and refute Burke-and-Hare, pirate, 'BUGGERY'/'doggery' OCR, Old Norwegian 'skuldug', Ulster townland 'Duggery', and 1807–1866 serial misdates.",
+      "rationale": "Primary scans document Humbuggery, Doggery, and hugger-muggery in 1830–1845 caucus rhetoric, evaluate Norse-Scots skuld- + duddery (inconclusive pre-1663), trace internet '*duggery = cheating' to Farmer & Henley's 1891 'DOGGERY', and refute Burke-and-Hare, pirate, 'BUGGERY'/'doggery' OCR, Old Norwegian 'skuldug', Ulster townland 'Duggery', and 1807–1866 serial misdates. Also evaluates William Sayers ('Skulduggery: Etymology', ANQ 34.3, 2021 [online 2019]: 180–181), whose Old Norse skáld + Old French dauneur/dodneur -> *dudderie conjecture requires an unattested Anglo-Norman hybrid compound.",
       "type": "phonological",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -961,7 +1344,7 @@
           "ref": "CERT-2400-132",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1847 Diplomatarium Norvegicum Old Norwegian legal adjective 'skuldug'.",
+          "reason": "1878 Diplomatarium Norvegicum Vol. X [printing 1525 Middle Low German/Dano-Norwegian charter 'skuldug is'; mis-cataloged 1847] false friend.",
           "witness_note": null
         },
         {
@@ -1037,7 +1420,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "5885a36a8ca10bba15302ffd7a9074dc855415002fc3dec39b06d70c9ef7d2e9",
+      "content_fingerprint": "c73a3c666b31e70762e4f1257426480e5b5de8a6a40eee9c9be82c86d6fdadee",
       "revision_history": [
         {
           "revision": 1,
@@ -1045,9 +1428,85 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2400.",
           "content_fingerprint": "5885a36a8ca10bba15302ffd7a9074dc855415002fc3dec39b06d70c9ef7d2e9"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Corrected CERT-2400-132 date to 1878 Vol. X [doc. 1525; cat. 1847] and evaluated William Sayers (ANQ 2019/2021).",
+          "content_fingerprint": "c73a3c666b31e70762e4f1257426480e5b5de8a6a40eee9c9be82c86d6fdadee"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2400-009-01",
+          "claim_id": "CLM-2400-009",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2400 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2400-308",
+            "CERT-2400-309",
+            "CERT-2400-310",
+            "CERT-2400-314",
+            "CERT-2400-315",
+            "CERT-2400-318",
+            "CERT-2400-316",
+            "CERT-2400-317",
+            "CERT-2400-319",
+            "CERT-2400-313",
+            "CERT-2400-320",
+            "CERT-2400-132",
+            "CERT-2400-323",
+            "CERT-2400-324",
+            "CERT-2400-002",
+            "CERT-2400-131",
+            "CERT-2400-321",
+            "CERT-2400-322",
+            "CERT-2400-325",
+            "CLM-2400-004",
+            "CLM-2400-006",
+            "CLM-2400-008"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2400-009 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "c73a3c666b31e70762e4f1257426480e5b5de8a6a40eee9c9be82c86d6fdadee",
+          "evidence_fingerprints_at_review": {
+            "CERT-2400-002": "b8bfbab42d567cb9bac32abe917a5d10b939002b8d3fba03d095d078e9c73fd2",
+            "CERT-2400-131": "e155312e3e81c8ce3c1da997ca1aca0cb60b518f2b83665b1713614a95bb615b",
+            "CERT-2400-132": "71d6b6e2d40ebb72b19c2ac8cb5b2dae3140b0b7847ecd6aa5575d489eeb2f5d",
+            "CERT-2400-308": "d620e7731b52856fa0b3ab72c6e9ec39dadcfd43f29c2d0e4f2148788e525a1c",
+            "CERT-2400-309": "5bf7d81ae9d78e6e69d465e04cc26b958a84f8c7e7e25cc48d1bfd253d6481dc",
+            "CERT-2400-310": "f97e636315d41b5d6a0766826a306b30df7a05fe7e0bef4fe9cdef9ebfc53bb0",
+            "CERT-2400-313": "71175a051f35bc05d4b69b5664aac5e377c12ebd3d4387a0e4e9f6d8b3462cf4",
+            "CERT-2400-314": "1b4899bfafe9d56b7168dd73e4a65b26723f0a11c97a2818b2dd9f780495cecd",
+            "CERT-2400-315": "dbd23b1c88dfad4441123ffd6e158e6032d7ccc2f195597cc79997963556c643",
+            "CERT-2400-316": "f6395ab8c2dac2b4a81625c3e9458647c0594295e79767e44c047a21eabd4dc2",
+            "CERT-2400-317": "095fa6c344896a3e75f0e4a3f2f02d70bd275ac44cc46ee727851d983f1dd470",
+            "CERT-2400-318": "b37dfdd3afe8b063e7667f24cdbb141371874c67a759c7965f8c94908534d1db",
+            "CERT-2400-319": "cc184c6c843f161f3c0822d54dc28e2660f7c678c6302b08e33e11150f92884f",
+            "CERT-2400-320": "a54b510fdca518495948c9714181a0ba0347bcadd4ceb06fa18b3e53f8dd4a0c",
+            "CERT-2400-321": "0b20b69f2e9865995e1fdba78a640a6ef892cdebcc26dbae0f04542c9e49d78c",
+            "CERT-2400-322": "121744d8d5b2a170f506440c9c9b5a7d52a9666c36cefc2f0d43f6e5a9d42097",
+            "CERT-2400-323": "12a52e8bb1e5ea36b19952e674d0b6d83a749ae2799d07246118d4cffeb09510",
+            "CERT-2400-324": "3a8e9bb5d92239aeb1f0e8b88bf67af1691aa1e43c24488853257a3068df8cd5",
+            "CERT-2400-325": "c95a3eea3dcd1ae07e22223a7f4b8ff11869dd20d9f083f8022a7850fb52d0d1",
+            "CLM-2400-004": "6406ab766ee867b8b2d359e3ede9a5292d446a80aed7e129e8996315027fe128",
+            "CLM-2400-006": "44a0ef5a973735d11c69c84af166e2661098cbb4d8fc722dd322c69ae4ebda4f",
+            "CLM-2400-008": "a6ade1a54f4c512f95fc5de22c50a90f9e2c671699aca0681990b5222800db58"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1062,16 +1521,16 @@
       "rationale": "Separating transatlantic reprints, role splits, and multi-turn newspaper feuds prevents double-counting independent attestations.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
         "establishes": "Exact edition-pair, proof-plate, role-split, and polemic-cluster links in skulduggery.json.",
-        "does_not_establish": "Open scans for paywalled items 104, 105, and 107.",
+        "does_not_establish": "Open scans for paywalled items 104 and 105.",
         "remaining_uncertainty": "Locating the lost 24 May 1854 daily issue of the Minnesota Daily Times."
       },
       "limitations": [
@@ -1187,7 +1646,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "49432cf83c623d5670befac3fbf87ce451450da8ba196226355bc6dadc88b9d0",
+      "content_fingerprint": "ef6c523e11a6193b93a98aaa3206ba54932d41bf78c297dd3d58292bf3b33ded",
       "revision_history": [
         {
           "revision": 1,
@@ -1195,9 +1654,71 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2400.",
           "content_fingerprint": "49432cf83c623d5670befac3fbf87ce451450da8ba196226355bc6dadc88b9d0"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Updated witness-cluster boundary to reflect open LoC weekly scan recovery for CERT-2400-107 and CERT-2400-114.",
+          "content_fingerprint": "ef6c523e11a6193b93a98aaa3206ba54932d41bf78c297dd3d58292bf3b33ded"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2400-010-01",
+          "claim_id": "CLM-2400-010",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 2400 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2400-304",
+            "CERT-2400-204",
+            "CERT-2400-205",
+            "CERT-2400-315",
+            "CERT-2400-206",
+            "CERT-2400-210",
+            "CERT-2400-207",
+            "CERT-2400-211",
+            "CERT-2400-209",
+            "CERT-2400-212",
+            "CERT-2400-104",
+            "CERT-2400-105",
+            "CERT-2400-107",
+            "CERT-2400-108",
+            "CERT-2400-109"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-2400-010 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "ef6c523e11a6193b93a98aaa3206ba54932d41bf78c297dd3d58292bf3b33ded",
+          "evidence_fingerprints_at_review": {
+            "CERT-2400-104": "206b44ec77a9de3532f66a71ce1cf07fa2b09196bfd2ac3a26d376369e6c8592",
+            "CERT-2400-105": "d67bec0d8f25ff4fe48d8d9826a91b9b8fc5b722e3e92ebf1d4c42e57c3af4e8",
+            "CERT-2400-107": "248d7dc86816c70422fe7a0d758447a3e7d95cf97abb29fd89ed6df7c26be96b",
+            "CERT-2400-108": "ca3ee1367bc21e1f5028ce808b1ceafb2c197ba74bd22acc90143ce99cabd6a1",
+            "CERT-2400-109": "e6707356c7298c9b58356435f2c5452021202db1c96a99c3ec88d68fded2f28e",
+            "CERT-2400-204": "b91824926d22fdae5bc7ad50c16b09832fb4993a160069b131f5342373d425e2",
+            "CERT-2400-205": "f4f801e6c2d03755fcc658b5b0bd814f76789ebe2d8e2d216c796e565b8df20f",
+            "CERT-2400-206": "b40dedd2f80efb0fb81b574f974f3af8790b4cf2070edffed5032111a77d548e",
+            "CERT-2400-207": "81fd0b1d6d20561956b1dfb707ef3b5bc95b06493c0ff19d4756ba216f86dc5c",
+            "CERT-2400-209": "9c0498a14c55b00ed51d4454e31bf28e6d35767f0593f0e90c1178e7e476f2e0",
+            "CERT-2400-210": "0a9b453cc507b3bdd3c2eab1b90d484cfa7c6cc4af2fbb337adc25b0fa465c32",
+            "CERT-2400-211": "9c4bd9a1fd86930e946c5aabb7d570ff0f30dffad39f02460437d80bb6909494",
+            "CERT-2400-212": "289f08688c9a65eb9ea292c2ea334f626fce7f05b5db740c370c1c6c97dd2ca4",
+            "CERT-2400-304": "eec936d913d50db6715d26542e3ec369cf361d482b86ad0b31f9fb38373656b7",
+            "CERT-2400-315": "dbd23b1c88dfad4441123ffd6e158e6032d7ccc2f195597cc79997963556c643"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
