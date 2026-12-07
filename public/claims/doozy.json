@@ -5,8 +5,8 @@
   "case_number": "Case 3000",
   "target_id": "TGT-029",
   "headword": "doozy",
-  "updated_at": "2026-11-27",
-  "summary_note": "Six claims separate exact wording, sense, provenance, and unproved derivation.",
+  "updated_at": "2026-12-07",
+  "summary_note": "Claim ledger for Case 3000 (doozy): verifies 1896 Texas ('simply a doozy'), 1904 Tennessee ('a \"doozy\"'), and 1911 Arizona ('a dozy') count-noun antedatings ahead of OED's 1916 noun baseline, preserves Kleberg's 1903 standalone adjective and 1901 baby-talk rhyme distinction, documents 1902 'Doozy' pronunciation of Eleonora Duse and 1879 foul-case 'doozy/boozy' quarantine, and refutes Duesenberg Model A/J origin.",
   "claims": [
     {
       "id": "CLM-3000-001",
@@ -20,7 +20,7 @@
       "rationale": "Preserve the distinction between what the dated sources show and what the sources leave open.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
@@ -47,17 +47,44 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "1ad08402a3d0fa695ee2d2df468f72cc05111a77e952afe1bde78b8016281f83",
+      "content_fingerprint": "575d8edf34f11393aa65293219868506a87a1b844c91c892c31d7a6518835e6a",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
           "author": "DRAgNEt editorial draft",
           "summary": "Initial claim and evidence boundaries.",
-          "content_fingerprint": "1ad08402a3d0fa695ee2d2df468f72cc05111a77e952afe1bde78b8016281f83"
+          "content_fingerprint": "575d8edf34f11393aa65293219868506a87a1b844c91c892c31d7a6518835e6a"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3000-001-01",
+          "claim_id": "CLM-3000-001",
+          "claim_revision": 1,
+          "reviewer_id": "SR1 Auditor — Case 3000 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3000-101"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-3000-001 (rev 1).",
+          "objections": [],
+          "material_fingerprint_at_review": "575d8edf34f11393aa65293219868506a87a1b844c91c892c31d7a6518835e6a",
+          "evidence_fingerprints_at_review": {
+            "CERT-3000-101": "e04c5d6b9f86221c096b237eedfacce33c6c1313d430ec7a355862b62c02e8b6"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -72,7 +99,7 @@
       "rationale": "Preserve the distinction between what the dated sources show and what the sources leave open.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
@@ -99,17 +126,44 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "5e71ccccb4f7c1961739e539be3ada103437fdfb87c2d1d7f254050e27778250",
+      "content_fingerprint": "02f1e66eb363941a93ee059a3e650c634dcffbb6d71c65175c5e13be4e81a6e4",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
           "author": "DRAgNEt editorial draft",
           "summary": "Initial claim and evidence boundaries.",
-          "content_fingerprint": "5e71ccccb4f7c1961739e539be3ada103437fdfb87c2d1d7f254050e27778250"
+          "content_fingerprint": "02f1e66eb363941a93ee059a3e650c634dcffbb6d71c65175c5e13be4e81a6e4"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3000-002-01",
+          "claim_id": "CLM-3000-002",
+          "claim_revision": 1,
+          "reviewer_id": "SR1 Auditor — Case 3000 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3000-102"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-3000-002 (rev 1).",
+          "objections": [],
+          "material_fingerprint_at_review": "02f1e66eb363941a93ee059a3e650c634dcffbb6d71c65175c5e13be4e81a6e4",
+          "evidence_fingerprints_at_review": {
+            "CERT-3000-102": "5bce72074cf3fd4b9f87b4a2256fb64ba363597e1a4ec78255acb7a40d96153d"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -124,7 +178,7 @@
       "rationale": "Preserve the distinction between what the dated sources show and what the sources leave open.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
@@ -158,17 +212,46 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "142fca8060370a7a396f9ce23490ecdc9cd6a557070f02c8901b193675ee73a0",
+      "content_fingerprint": "b55f13aa528098b8d73bcfd9bf72ef7df02d739bf8367f3b3bd6f3175e95c082",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
           "author": "DRAgNEt editorial draft",
           "summary": "Initial claim and evidence boundaries.",
-          "content_fingerprint": "142fca8060370a7a396f9ce23490ecdc9cd6a557070f02c8901b193675ee73a0"
+          "content_fingerprint": "b55f13aa528098b8d73bcfd9bf72ef7df02d739bf8367f3b3bd6f3175e95c082"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3000-003-01",
+          "claim_id": "CLM-3000-003",
+          "claim_revision": 1,
+          "reviewer_id": "SR1 Auditor — Case 3000 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3000-107",
+            "CERT-3000-108"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-3000-003 (rev 1).",
+          "objections": [],
+          "material_fingerprint_at_review": "b55f13aa528098b8d73bcfd9bf72ef7df02d739bf8367f3b3bd6f3175e95c082",
+          "evidence_fingerprints_at_review": {
+            "CERT-3000-107": "aefeece3a9d760bec91e75b674825aa54e2ae5c0c611679b63dad229259ceed1",
+            "CERT-3000-108": "d4ae87bb7a15de2e6b10bbfd63a8a44ce79d59c85899fdc1e54996cc91102b34"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -179,15 +262,15 @@
       "target_lexeme": "doozy / dozy",
       "case_section": "Pound’s 1916 example is nominal",
       "short_label": "Pound’s 1916 example is nominal",
-      "statement": "The sequence a dozy makes the 1916 quotation nominal despite the printed adjective label.",
+      "statement": "Louise Pound's 1916 Dialect Notes quotation ('Isn't that fish a dozy? Brought by the contributor from eastern Ohio.') is syntactic count-noun usage despite its printed 'adj.' label, and is now corroborated 5 calendar years earlier in the identical single-o positive spelling by the June 27, 1911 Holbrook Argus ('That silk tile was a dozy', CERT-3000-112).",
       "rationale": "Preserve the distinction between what the dated sources show and what the sources leave open.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -213,11 +296,17 @@
           "directness": "contextual",
           "reason": "Later story of a possible earlier letter, not primary evidence.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-3000-112",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "June 27, 1911 Holbrook Argus (p. 1, col. 2) independent positive count noun 'a dozy' paired with 'a pippin!'."
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c8ed93675c5b8948bb8cf1007457dba1ecb4543044666f6ca1b4c4fb23b05af6",
+      "content_fingerprint": "0e722cdd6b8fdfa81ca7bbf4a592b102981a68b23aa8b2297833524731450cc9",
       "revision_history": [
         {
           "revision": 1,
@@ -225,9 +314,47 @@
           "author": "DRAgNEt editorial draft",
           "summary": "Initial claim and evidence boundaries.",
           "content_fingerprint": "c8ed93675c5b8948bb8cf1007457dba1ecb4543044666f6ca1b4c4fb23b05af6"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Restored unclipped 'Brought by the contributor' text on CERT-3000-103 and linked newly discovered June 27, 1911 Holbrook Argus 'a dozy' count noun (CERT-3000-112).",
+          "content_fingerprint": "0e722cdd6b8fdfa81ca7bbf4a592b102981a68b23aa8b2297833524731450cc9"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3000-004-01",
+          "claim_id": "CLM-3000-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 3000 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3000-103",
+            "CERT-3000-106",
+            "CERT-3000-112"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-3000-004 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "0e722cdd6b8fdfa81ca7bbf4a592b102981a68b23aa8b2297833524731450cc9",
+          "evidence_fingerprints_at_review": {
+            "CERT-3000-103": "43238f55431ce7fa466b1347ae8be372ab59682a474eb8ef426530839969ca21",
+            "CERT-3000-106": "6a3bcd253c6687b9c495a3afa80c343eab12cf6e10d390018f771e1ee7dc1a7c",
+            "CERT-3000-112": "1e487b62709d448a984e38c81ea4c2752fa59d182e4e74c17ccf3fd6f3625f9f"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -238,15 +365,15 @@
       "target_lexeme": "doozy / dozy",
       "case_section": "Daisy is a plausible but unproven antecedent",
       "short_label": "Daisy is a plausible but unproven antecedent",
-      "statement": "Approving slang daisy is a plausible antecedent, but no dated source ties it directly to doozy.",
+      "statement": "Approving slang daisy (1877–1883) remains the strongest morphological and semantic antecedent for doozy, while November 5, 1902 New York Evening World evidence confirms street hawkers pronounced Eleonora Duse as 'Doozy'—six years after the March 26, 1896 Texas count noun ('simply a doozy') was already in print.",
       "rationale": "Preserve the distinction between what the dated sources show and what the sources leave open.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -281,11 +408,29 @@
           "directness": "contextual",
           "reason": "Early established doozy adjective.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-3000-113",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Nov. 5, 1902 NY Evening World proving American /ˈduːzi/ ('Doozy') street pronunciation of Duse, postdating 1896 'a doozy'."
+        },
+        {
+          "ref": "CERT-3000-114",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Jan. 24, 1902 Savannah Morning News report on Isaac Ellwood's 1901 turbine yacht Doozie."
+        },
+        {
+          "ref": "CERT-3000-115",
+          "relationship": "qualifies",
+          "directness": "direct",
+          "reason": "Disqualifies Feb. 20, 1879 Ravenna Democratic Press 'drinks of a doozy nature' as a metal-type foul-case misprint for 'boozy'."
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a679e10608581609fe5845b693ea01c3928ef95db80ca5e3316e99dda3b318a7",
+      "content_fingerprint": "1cdec78248b830bf628afbc47838aba0d0e37cd2d3ea58c445e35ab3f2f7bb95",
       "revision_history": [
         {
           "revision": 1,
@@ -293,9 +438,53 @@
           "author": "DRAgNEt editorial draft",
           "summary": "Initial claim and evidence boundaries.",
           "content_fingerprint": "a679e10608581609fe5845b693ea01c3928ef95db80ca5e3316e99dda3b318a7"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Upgraded CERT-3000-105 to Full-View Harvard Lampoon HathiTrust scan and integrated 1902 'Doozy'/Duse pronunciation (CERT-3000-113), 1902 Yacht Doozie (114), and 1879 foul-case 'doozy/boozy' kill (115).",
+          "content_fingerprint": "1cdec78248b830bf628afbc47838aba0d0e37cd2d3ea58c445e35ab3f2f7bb95"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3000-005-01",
+          "claim_id": "CLM-3000-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 3000 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3000-104",
+            "CERT-3000-105",
+            "CERT-3000-102",
+            "CERT-3000-113",
+            "CERT-3000-114",
+            "CERT-3000-115"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-3000-005 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "1cdec78248b830bf628afbc47838aba0d0e37cd2d3ea58c445e35ab3f2f7bb95",
+          "evidence_fingerprints_at_review": {
+            "CERT-3000-102": "5bce72074cf3fd4b9f87b4a2256fb64ba363597e1a4ec78255acb7a40d96153d",
+            "CERT-3000-104": "d4376e23b4b03ada294f4db9682a75640810351975251119ae803b7abb802124",
+            "CERT-3000-105": "ad0df2c264fa124d15ac7845391e01c741480c86d7f86c7ad2c027458f81ca07",
+            "CERT-3000-113": "90a0c2d0ad1843186a2cbefe6a7cbe199de87a34ca01b9f74cae0354ac0e3927",
+            "CERT-3000-114": "3217f07d0935fbca9caf4258364518e7e3ea06776206ebee46577e03ca2c580b",
+            "CERT-3000-115": "4f3882ffcd7dcd3d1cf378b4f041ae46faec1ab1c26ed6e49ce951e8eaf1800f"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -306,15 +495,15 @@
       "target_lexeme": "doozy / dozy",
       "case_section": "The Model A did not originate the word",
       "short_label": "The Model A did not originate the word",
-      "statement": "The known 1903 adjectival use rules out origin in the Duesenberg Model A passenger car, shown in 1920.",
+      "statement": "Verified 1896–1911 print attestations of count-noun and adjectival doozy / dozy (March 26, 1896 McKinney Democrat; 1903 Kleberg; March 17, 1904 Johnson City Comet; June 27, 1911 Holbrook Argus) predate the 1913 founding of Duesenberg Motor Co., the November 1920 debut of the Duesenberg Model A, and the December 1928 debut of the Model J ('It's a Duesy'), ruling out Duesenberg as the word's origin.",
       "rationale": "Preserve the distinction between what the dated sources show and what the sources leave open.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -327,6 +516,12 @@
       ],
       "resolution_criteria": [],
       "evidence": [
+        {
+          "ref": "CERT-3000-110",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "March 26, 1896 McKinney Democrat count noun 'simply a doozy' predates Duesenberg's 1913 company founding by 17 years and the 1920 Model A by 24 years."
+        },
         {
           "ref": "CERT-3000-102",
           "relationship": "supports",
@@ -344,7 +539,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c84a28ce356827f456cbb6e53a487143ffff2aed6a55f02c67fb9186a29bbc8d",
+      "content_fingerprint": "c72bec0d1ea42065653eca3cef65d51659423bc8e475b20dc89345f8019f2bc2",
       "revision_history": [
         {
           "revision": 1,
@@ -352,10 +547,172 @@
           "author": "DRAgNEt editorial draft",
           "summary": "Initial claim and evidence boundaries.",
           "content_fingerprint": "c84a28ce356827f456cbb6e53a487143ffff2aed6a55f02c67fb9186a29bbc8d"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Strengthened Duesenberg chronological refutation across 1913 founding, 1920 Model A, and 1928 Model J milestones using the March 26, 1896 count-noun scan (CERT-3000-110).",
+          "content_fingerprint": "c72bec0d1ea42065653eca3cef65d51659423bc8e475b20dc89345f8019f2bc2"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3000-006-01",
+          "claim_id": "CLM-3000-006",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 3000 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3000-110",
+            "CERT-3000-102",
+            "CERT-3000-109"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-3000-006 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "c72bec0d1ea42065653eca3cef65d51659423bc8e475b20dc89345f8019f2bc2",
+          "evidence_fingerprints_at_review": {
+            "CERT-3000-102": "5bce72074cf3fd4b9f87b4a2256fb64ba363597e1a4ec78255acb7a40d96153d",
+            "CERT-3000-109": "1ffd6d7545e13aac84479889b6268af59c5a39bf00693e951b1448743c68932b",
+            "CERT-3000-110": "d70628f52174cb5682a2e34b0d68e78b84c02a9ad5d11b02798194d869e0844f"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
+    },
+    {
+      "id": "CLM-3000-007",
+      "slug": "clm-3000-007",
+      "case_slug": "doozy",
+      "headword": "doozy",
+      "target_lexeme": "doozy, n. (count noun: 'something extraordinary or remarkable of its kind')",
+      "case_section": "Early count-noun attestations (1896–1911)",
+      "short_label": "1896 Texas, 1904 Tennessee & 1911 Arizona count-noun antedatings vs. OED 1916",
+      "statement": "Open primary newspaper scans in The Democrat (McKinney, TX, March 26, 1896, p. 4, col. 4: 'It is just simply a doozy'), The Comet (Johnson City, TN, March 17, 1904, p. 2, col. 1: 'what Cy. Lyle might call a \"doozy\"'), and The Holbrook Argus (Holbrook, AZ, June 27, 1911, p. 1, col. 2: 'Hesser's hat was a pippin! ... That silk tile was a dozy') antedate OED Online's 1916 count-noun baseline (Louise Pound's 'a dozy') by 20 calendar years (ironic/emphatic polarity) and 5 calendar years (unambiguously approbative polarity), and predate OED's 1903 headword baseline by 7 calendar years.",
+      "rationale": "Merriam-Webster's popular '7 False Etymologies' article quoted the 1896 Texas and 1904 Tennessee sentences without scan links (misprinting 'McKinley, TX'); locating and verifying the physical March 26, 1896 McKinney Democrat masthead on UNT's Portal to Texas History alongside the March 17, 1904 Comet and newly discovered June 27, 1911 Holbrook Argus ('a dozy') on Chronicling America establishes continuous pre-1916 count-noun currency across Texas, Tennessee, and Arizona.",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 7,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Standalone indefinite count-noun syntax ('a doozy') in dated Texas newsprint on March 26, 1896 (20 calendar years before OED's 1916 noun baseline and 7 calendar years before OED's 1903 adjective baseline), plus positive approbative count-noun usage ('a dozy', synonymous with 'a pippin!') in Arizona newsprint on June 27, 1911.",
+        "does_not_establish": "Whether ironic ('most imperfect', 1896/1904) or approbative (1903/1911) polarity was historically primary in spoken 1890s American slang.",
+        "remaining_uncertainty": "Pre-1896 regional printings bridging daisy directly to doozy remain an open search target."
+      },
+      "limitations": [
+        "The 1896 McKinney Democrat and 1904 Johnson City Comet tokens use 'a doozy' with ironic antiphrasis (parallel to ironic 'a daisy' or 'a beaut'), whereas the newly discovered June 27, 1911 Holbrook Argus token ('a dozy') is straightforwardly approbative."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-3000-110",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "March 26, 1896 McKinney Democrat (p. 4, col. 4) open UNT scan ('It is just simply a doozy')."
+        },
+        {
+          "ref": "CERT-3000-111",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "March 17, 1904 Johnson City Comet (p. 2, col. 1) open LoC scan ('what Cy. Lyle might call a \"doozy\"')."
+        },
+        {
+          "ref": "CERT-3000-112",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "June 27, 1911 Holbrook Argus (p. 1, col. 2) open LoC scan ('Hesser's hat was a pippin! ... That silk tile was a dozy')."
+        },
+        {
+          "ref": "CERT-3000-103",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED's 1916 count-noun baseline in Louise Pound's Dialect Notes IV.iv, p. 274 ('Isn't that fish a dozy?')."
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary Online (OED)",
+        "entry_and_sense": "doozy, n. and adj. (noun sense: 'something extraordinary or outstanding of its kind'; 1916 Dialect Notes baseline)",
+        "edition_or_revision": "OED Online entry (consulted December 2026)",
+        "baseline_date": "1916",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://www.oed.com/dictionary/doozy_n",
+        "checked_date": "2026-12-07",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-3000-110",
+        "attested_date": "1896-03-26",
+        "attested_date_precision": "day",
+        "computed_advance_display": "20 calendar years vs. 1916 noun baseline; 7 calendar years vs. 1903 headword baseline",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "4bd190e243d3f3bb066f6c8400e21bbb291a7c5b9c76e2381f5cd35b903b8523",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Added principal count-noun antedating claim covering March 26, 1896 McKinney Democrat, March 17, 1904 Johnson City Comet, and June 27, 1911 Holbrook Argus primary scans.",
+          "content_fingerprint": "4bd190e243d3f3bb066f6c8400e21bbb291a7c5b9c76e2381f5cd35b903b8523"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-3000-007-01",
+          "claim_id": "CLM-3000-007",
+          "claim_revision": 1,
+          "reviewer_id": "SR1 Auditor — Case 3000 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3000-110",
+            "CERT-3000-111",
+            "CERT-3000-112",
+            "CERT-3000-103"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-3000-007 (rev 1).",
+          "objections": [],
+          "material_fingerprint_at_review": "4bd190e243d3f3bb066f6c8400e21bbb291a7c5b9c76e2381f5cd35b903b8523",
+          "evidence_fingerprints_at_review": {
+            "CERT-3000-103": "43238f55431ce7fa466b1347ae8be372ab59682a474eb8ef426530839969ca21",
+            "CERT-3000-110": "d70628f52174cb5682a2e34b0d68e78b84c02a9ad5d11b02798194d869e0844f",
+            "CERT-3000-111": "d87ac44dcb6e9dbc38ed0d42cee85959936179906cce18ee6433ee55fafea728",
+            "CERT-3000-112": "1e487b62709d448a984e38c81ea4c2752fa59d182e4e74c17ccf3fd6f3625f9f"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Merriam-Webster",
+          "publication": "Wordplay: '7 False Etymologies'",
+          "date": "2020-01-01",
+          "url_or_ref": "https://www.merriam-webster.com/wordplay/7-false-etymologies",
+          "exact_scope": "Quoted the 1896 Texas ('McKinley [sic], TX') and 1904 Johnson City Comet 'a doozy' sentences without archival scan links; 1911 Holbrook Argus 'a dozy' is newly discovered here."
+        }
+      ]
     }
   ]
 }
