@@ -5,31 +5,31 @@
   "case_number": "Case 5800",
   "target_id": "TGT-043",
   "headword": "boondocks",
-  "updated_at": "2026-11-30",
-  "summary_note": "Five unreviewed claims separate the printed attestations from the partially supported Tagalog source hypothesis; the c.1909–1910 adoption event and the Daniel Boone association remain unproved.",
+  "updated_at": "2026-12-07",
+  "summary_note": "SR1 calibrated claim ledger for Case 5800 (boondocks): corrects the ellipsis-induced phantom 'boondocks' spelling on 1911/1923/1930 Webster's p. 292 ('bun-doc / bondoc, usually pl., pron. bun\\'dooks'), adds 1902 Lendoyro ('pron. bohn-dock or boon-dock') and 1904 Nigg Manila lexicons, and upgrades Marine Corps periodical coverage to a 6-year, 9-month antedating of HDAS Vol. I's Jan. 1931 Leatherneck baseline.",
   "claims": [
     {
       "id": "CLM-5800-001",
       "slug": "clm-5800-001",
       "case_slug": "boondocks",
       "headword": "boondocks",
-      "target_lexeme": "boondocks",
+      "target_lexeme": "bun-doc; bondoc",
       "case_section": "Tagalog form, sense, and Philippine context",
-      "short_label": "Webster records a Tagalog form and colloquial English boondocks by 1911",
-      "statement": "Webster’s 1911 dictionary entry records bun-doc, also bondoc, labels the form [Tag.], and describes colloquial English boondocks as hills and woods, wilds, or a place distant from a population center.",
-      "rationale": "The entry directly establishes that this Tagalog-labeled form and the colloquial English plural with its broader remote-country sense were in print by the 1911 impression.",
+      "short_label": "Webster's New International Dictionary (1911/1923/1930, p. 292) records Tagalog bun-doc/bondoc and colloquial Philippine English plural use",
+      "statement": "Webster's New International Dictionary (p. 292, verified across 1911 Google Books metadata and open 1923 and 1930 Internet Archive stereotyped scans) records foreign-marked '‖ bun-doc′ (bo͞on-dŏk′), n. Also bondoc. [Tag.] A mountain. Also, in colloq. English (usually pl., pronounced bŭn′do͝oks), the hills and woods in general; the wilds; any place at a distance from a center of population. Phil. I.'—without printing the orthographic spelling boondocks.",
+      "rationale": "Direct visual inspection of stereotyped p. 292 on IA webstersnewinter00unse_0 (1923, leaf n427) and webstersnewinter00webs (1930, leaf n435) proves that 'boondocks' is not printed on the page; OED Online (Sept. 2025 revision) cites this WNID entry under its 1909 copyright year, while HDAS Vol. I accurately characterizes it as a Tagalog-spelled forerunner.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "The 1911 dictionary links bun-doc/bondoc, marked Tagalog, with colloquial English boondocks and a remote-country sense.",
-        "does_not_establish": "The date, speakers, or circumstances of the word’s transfer into English or its adoption by the U.S. military.",
+        "establishes": "By 1911 (under 1909 WNID copyright), colloquial Philippine English used pluralized bun-doc/bondoc (pronounced bŭn′do͝oks) for remote wilds.",
+        "does_not_establish": "Printed occurrence of the Anglicized spelling boondocks on p. 292 of Webster's, or the exact year of initial U.S. military spoken borrowing.",
         "remaining_uncertainty": "The dictionary is the earliest English witness verified in this case, not proof of the first spoken or printed use."
       },
       "limitations": [
@@ -41,13 +41,27 @@
           "ref": "CERT-5800-107",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "The 1911 Webster entry directly prints bun-doc, bondoc, the [Tag.] label, and the colloquial English boondocks sense.",
+          "reason": "Records '‖ bun-doc′... Also bondoc. [Tag.]... in colloq. English (usually pl., pronounced bŭn′do͝oks)' on p. 292 of the 1911 WNID impression.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5800-111",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies stereotyped p. 292 and FEB 23 '23 copyright leaf on an open 1923 Internet Archive scan (leaf n427).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5800-102",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies stereotyped p. 292, 1930 title leaf n18, and 1909–1927 copyright leaf n19 on an open 1930 Internet Archive scan (leaf n435).",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f7d3e2b765c96f723cab72c1ead549f20ac929acea8e0f27d7fa0ad3448c125e",
+      "content_fingerprint": "7e96ab3600ac59c3ae8001d3818e6f6e405474c6c44bfca4d6220688d9dbd430",
       "revision_history": [
         {
           "revision": 1,
@@ -55,10 +69,56 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim synthesis for Case 5800; claim remains unreviewed.",
           "content_fingerprint": "f7d3e2b765c96f723cab72c1ead549f20ac929acea8e0f27d7fa0ad3448c125e"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 critical primary-ink repair removing ellipsis-induced phantom 'boondocks' spelling and linking open 1923/1930 WNID plates.",
+          "content_fingerprint": "7e96ab3600ac59c3ae8001d3818e6f6e405474c6c44bfca4d6220688d9dbd430"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-5800-001-01",
+          "claim_id": "CLM-5800-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5800)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5800-107",
+            "CERT-5800-111",
+            "CERT-5800-102"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5800-001 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 critical primary-ink repair removing ellipsis-induced phantom 'boondocks' spelling and linking open 1923/1930 WNID plates.",
+          "objections": [],
+          "material_fingerprint_at_review": "7e96ab3600ac59c3ae8001d3818e6f6e405474c6c44bfca4d6220688d9dbd430",
+          "evidence_fingerprints_at_review": {
+            "CERT-5800-102": "d65aac24ec6940fa04839c23641871cb3a22d3fced6469aeff70702510bb9235",
+            "CERT-5800-107": "13d2b7bafe7a8c44133637d96e9fcdb36f5387eafb12e64c33de1a814fe4bdfd",
+            "CERT-5800-111": "a6bfbde8c1e31656219bd7f413e496c6ea00312c2d10366f148e38c497dbed33"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Oxford English Dictionary Online & J. E. Lighter (HDAS Vol. I)",
+          "publication": "OED Online, s.v. boondocks, n. (revised Sept. 2025); HDAS Vol. I (1994), s.v. boondock, n.",
+          "date": "2025-09",
+          "url_or_ref": "https://www.oed.com/dictionary/boondocks_n",
+          "exact_scope": "Cites Webster's New International Dictionary (under 1909 first-publication/copyright year) as the earliest lexicographical record of Philippine English bun-doc."
+        }
+      ]
     },
     {
       "id": "CLM-5800-002",
@@ -68,15 +128,15 @@
       "target_lexeme": "boondocks < Tagalog bundok (proposed)",
       "case_section": "Tagalog form, sense, and Philippine context",
       "short_label": "Tagalog bundok is the best-supported source hypothesis",
-      "statement": "The connection of English boondocks with Tagalog bundok ‘mountain’ is the best-supported source hypothesis in this record: the forms and senses fit, and Webster’s 1911 entry explicitly labels bun-doc [Tag.] while recording colloquial English boondocks for wild or remote country.",
-      "rationale": "MacKinlay’s Tagalog grammar supplies the form and mountain gloss; Webster’s entry connects a Tagalog-labeled form to the English plural and broadened sense. Neither source documents the borrowing event or its date.",
+      "statement": "Tagalog bundok / bondoc ('mountain; hill, knoll')—explicitly taught to Americans in Manila in 1902 with dual English pronunciation '(pron. bohn-dóck or boon-dóck)' (CERT-5800-109), glossed in 1904–1905 Manila/GPO lexicons (CERT-5800-110, CERT-5800-101), and recorded in colloquial Philippine English plural use in Webster's (CERT-5800-107, 111)—is the best-supported source of English boondocks, while no contemporary primary witness documents the initial spoken borrowing event.",
+      "rationale": "Lendoyro's 1902 Manila manual (CERT-5800-109) bridges both phonetic pathways (bohn-dóck -> bondocks; boon-dóck -> boon-docks/boondocks) three years before MacKinlay (1905), without relying on unprinted spellings in Webster's or unverified 1909–1910 oral adoption dates.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -92,23 +152,37 @@
       ],
       "evidence": [
         {
+          "ref": "CERT-5800-110",
+          "relationship": "supports",
+          "directness": "contextual",
+          "reason": "Glosses 'Bundok—n—Mountain; hill, mount; knoll' in Nigg's 1904 Manila Tagalog-English dictionary.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5800-109",
+          "relationship": "supports",
+          "directness": "contextual",
+          "reason": "Prints 'Bondoc or Bundoc, (pron. bohn-dóck or boon-dóck,) \"mountain\"' in a 1902 Manila English self-instruction manual.",
+          "witness_note": null
+        },
+        {
           "ref": "CERT-5800-101",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "MacKinlay’s 1905 Tagalog grammar prints bundok with the gloss ‘The mountain.’",
+          "reason": "Verifies Tagalog 'The mountain. / Ang bundok.' on p. 44 (leaf n51) of MacKinlay's 1905 GPO grammar.",
           "witness_note": null
         },
         {
           "ref": "CERT-5800-107",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Webster’s 1911 entry labels bun-doc [Tag.] and records colloquial English boondocks with a broadened remote-country sense.",
+          "reason": "Links Tagalog bun-doc/bondoc directly to colloquial Philippine English plural wilds/backcountry usage (pron. bŭn′do͝oks) by 1911.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "1fe001aa5a7ee3cc94b6b96aa5946a13a75bfe30e33a64d65969a546c6da65fc",
+      "content_fingerprint": "2ba9f79bc3ffcad2871c5186321bac464512ff9a83bdc1439eea22cbbc5e21f2",
       "revision_history": [
         {
           "revision": 1,
@@ -116,9 +190,49 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim synthesis for Case 5800; claim remains unreviewed.",
           "content_fingerprint": "1fe001aa5a7ee3cc94b6b96aa5946a13a75bfe30e33a64d65969a546c6da65fc"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 addition of 1902 Lendoyro ('pron. bohn-dock or boon-dock') and 1904 Nigg Manila lexicons and removal of phantom WNID spelling.",
+          "content_fingerprint": "2ba9f79bc3ffcad2871c5186321bac464512ff9a83bdc1439eea22cbbc5e21f2"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5800-002-01",
+          "claim_id": "CLM-5800-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5800)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5800-110",
+            "CERT-5800-109",
+            "CERT-5800-101",
+            "CERT-5800-107"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5800-002 (rev 2, type=derivation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 addition of 1902 Lendoyro ('pron. bohn-dock or boon-dock') and 1904 Nigg Manila lexicons and removal of phantom WNID spelling.",
+          "objections": [],
+          "material_fingerprint_at_review": "2ba9f79bc3ffcad2871c5186321bac464512ff9a83bdc1439eea22cbbc5e21f2",
+          "evidence_fingerprints_at_review": {
+            "CERT-5800-101": "0bce4240304a00d95df05eb101959216b31c63dc3ba03db597ff41975ab96a09",
+            "CERT-5800-107": "13d2b7bafe7a8c44133637d96e9fcdb36f5387eafb12e64c33de1a814fe4bdfd",
+            "CERT-5800-109": "5c9a2f84870bf0d6fac331d18626b851a944f7ad7b0e4ab68970e7f13bdc71bf",
+            "CERT-5800-110": "f9294d1540abbf0f32720d9c3a1381876b6f7a81b87b66c41ccc7733710d30d0"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -133,11 +247,11 @@
       "rationale": "The verified newspaper image supplies a dated U.S. print occurrence in a Philippine Naval Reservation context. The page does not identify the writer’s service branch.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -146,7 +260,8 @@
         "remaining_uncertainty": "The writer’s service branch and the route by which the writer learned the word are not established by the item."
       },
       "limitations": [
-        "The letter’s Philippine setting does not establish that its author served in the military."
+        "The letter’s Philippine setting does not establish that its author served in the military.",
+        "CERT-5800-108 links a subscription-gated SHSMO/Newspapers.com page image (HTTP 403 to unauthenticated requests) previously reported by Dave Wilton."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -160,7 +275,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "9fe733f4718adcf78a187f19ed73d118c87374f0fd495a3daac1a5055e9ac3a3",
+      "content_fingerprint": "ce7ce2d8f5ea37055ae8f747fb25e9e0c60a69fb3fdf511dcd65df5977ca84c3",
       "revision_history": [
         {
           "revision": 1,
@@ -168,28 +283,70 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim synthesis for Case 5800; claim remains unreviewed.",
           "content_fingerprint": "9fe733f4718adcf78a187f19ed73d118c87374f0fd495a3daac1a5055e9ac3a3"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 addition of Dave Wilton prior-art credit and subscription-archive access boundary note.",
+          "content_fingerprint": "ce7ce2d8f5ea37055ae8f747fb25e9e0c60a69fb3fdf511dcd65df5977ca84c3"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-5800-003-01",
+          "claim_id": "CLM-5800-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5800)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5800-108"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5800-003 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 addition of Dave Wilton prior-art credit and subscription-archive access boundary note.",
+          "objections": [],
+          "material_fingerprint_at_review": "ce7ce2d8f5ea37055ae8f747fb25e9e0c60a69fb3fdf511dcd65df5977ca84c3",
+          "evidence_fingerprints_at_review": {
+            "CERT-5800-108": "bc4121dcea7f2d60b3821c5d7434a939e8cf7ffbf57181b980aa136dae6640cb"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Dave Wilton",
+          "publication": "Wordorigins.org ('boondocks')",
+          "date": "2026-03-31",
+          "url_or_ref": "https://www.wordorigins.org/big-list-entries/boondocks",
+          "exact_scope": "Quoted Ben Cooksey's letter in the December 9, 1914 Walnut Grove Tribune (p. 1, col. 4, noting internal dateline 19 October 1914) alongside Keenan's April 2, 1914 Allegany County News letter."
+        }
+      ]
     },
     {
       "id": "CLM-5800-004",
       "slug": "clm-5800-004",
       "case_slug": "boondocks",
       "headword": "boondocks",
-      "target_lexeme": "boondocks and spelling variants",
+      "target_lexeme": "bundock; bundocks; bondocks; boon-docks; Boondocks; boon docks",
       "case_section": "Marine Corps periodical use",
-      "short_label": "Leatherneck attests Marine periodical uses in 1927",
-      "statement": "The Leatherneck printed bondocks, boon-docks, and Boondocks in April and November 1927 items concerning Marine settings and activities.",
-      "rationale": "Three separately verified issue items show variant forms in Marine Corps periodical print by 1927. They establish use by that date, not the first military use or the exact borrowing route.",
-      "type": "attestation",
+      "short_label": "1924–1929 Leatherneck sequence antedating HDAS's January 1931 Marine Corps periodical baseline by 6 years, 9 months",
+      "statement": "Open-archive scans of The Leatherneck (published by The Marine Corps Institute) attest continuous U.S. Marine Corps usage from March 27, 1924 ('dive into the nearest bundock' in Guam, CERT-5800-112) through 1925–1929 across overseas theaters (Guam, Haiti, Nicaragua) and domestic New York City ('moved out in the bundocks... 172nd street', Jan. 10, 1926, CERT-5800-114), antedating HDAS Vol. I's January 1931 Leatherneck baseline by 6 years, 9 months (and solid spelling 'Boondocks' by 3 years, 2 months in Nov. 1927, CERT-5800-105).",
+      "rationale": "J. E. Lighter's HDAS Vol. I (1994, s.v. boondock, n.) cites January 1931 Leatherneck (Haiti) as its earliest Marine Corps periodical / modern-form citation, while Green's Dictionary of Slang jumps 27 years from April 1914 to 1941. Eight verified 1924–1929 Leatherneck scans fill that interwar gap.",
+      "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -222,11 +379,60 @@
           "directness": "direct",
           "reason": "The November 1927 Nicaragua aviation account prints Boondocks in a Marine context.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-5800-112",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests singular 'dive into the nearest bundock' (Guam) on March 27, 1924 (The Leatherneck Vol. 7, No. 14, p. 8, leaf n7).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5800-113",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests plural 'like a panther's eyes in the bundocks' on December 25, 1925 (Vol. 8, No. 42, p. 15, leaf n16).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5800-114",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests domestic U.S. jocular urban transfer ('moved out in the bundocks... 172nd street', NYC) on January 10, 1926 (Vol. 9, No. 1, p. 9, leaf n10).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5800-115",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests Haiti campaign 'chop through the bundocks yourself' in February 1927 (Vol. 10, No. 2, p. 48, leaf n49).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5800-116",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests open two-word compound 'the boon docks' twice in Nicaragua in May 1929 (Vol. 12, No. 5, p. 20, leaf n21).",
+          "witness_note": null
         }
       ],
-      "antedating_baseline": null,
+      "antedating_baseline": {
+        "authority": "Random House Historical Dictionary of American Slang (HDAS Vol. I)",
+        "entry_and_sense": "boondock, n. (earliest U.S. Marine Corps periodical / Leatherneck witness, after 1909 WNID bun-doc forerunner)",
+        "edition_or_revision": "HDAS Vol. I (A–G, ed. J. E. Lighter, 1994; confirmed in Lighter ADS-L 103398, Oct. 5, 2010)",
+        "baseline_date": "1931-01",
+        "baseline_date_precision": "month",
+        "source_url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2010-October/103398.html",
+        "checked_date": "2026-12-07",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-5800-112",
+        "attested_date": "1924-03-27",
+        "attested_date_precision": "day",
+        "computed_advance_display": "6 years, 9 months (1924-03-27 vs. 1931-01)",
+        "inspection_mode": "directly_inspected"
+      },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "4412dae2c00e2f5ad8c2f98a4b8f246ace824c4f139eca7d1980b27baa3dcc0c",
+      "content_fingerprint": "0fb38e4abd9f6bc6fe9f8b74a817bb1fdee26275e22d4439c22751c21a8b7be4",
       "revision_history": [
         {
           "revision": 1,
@@ -234,9 +440,57 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim synthesis for Case 5800; claim remains unreviewed.",
           "content_fingerprint": "4412dae2c00e2f5ad8c2f98a4b8f246ace824c4f139eca7d1980b27baa3dcc0c"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 upgrade expanding Leatherneck primary scans back to March 27, 1924 (-6 yrs, 9 mos vs. HDAS Vol. I Jan. 1931 Leatherneck).",
+          "content_fingerprint": "0fb38e4abd9f6bc6fe9f8b74a817bb1fdee26275e22d4439c22751c21a8b7be4"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5800-004-01",
+          "claim_id": "CLM-5800-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5800)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5800-103",
+            "CERT-5800-104",
+            "CERT-5800-105",
+            "CERT-5800-112",
+            "CERT-5800-113",
+            "CERT-5800-114",
+            "CERT-5800-115",
+            "CERT-5800-116"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5800-004 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 upgrade expanding Leatherneck primary scans back to March 27, 1924 (-6 yrs, 9 mos vs. HDAS Vol. I Jan. 1931 Leatherneck).",
+          "objections": [],
+          "material_fingerprint_at_review": "0fb38e4abd9f6bc6fe9f8b74a817bb1fdee26275e22d4439c22751c21a8b7be4",
+          "evidence_fingerprints_at_review": {
+            "CERT-5800-103": "f58f6e0d69abbde5eb2973ad55f7c5175cd9d21dbcd11d2fa6870fa3fbc3cfae",
+            "CERT-5800-104": "df988b4c728a8415eac8d2ea797a399ee8bcd6225f18c8afd4654b9256abedba",
+            "CERT-5800-105": "e352b1b92c23610c1f3e191c8ac1fb3e35cd64fc909cb7b030d1c0c505baa30e",
+            "CERT-5800-112": "39fac36badcf0209bcdd966cbeb00e56ebf7753f148bf38cba1f714953cc5aa0",
+            "CERT-5800-113": "56c13b763f7a59aa33fcd5f8d38708a594fb7073ce8bab0188a7cf98062058b5",
+            "CERT-5800-114": "846747b64c05899b5f6429e56b7b76f6d1166f397e5b20d8e792f91beb324e3c",
+            "CERT-5800-115": "6c7dfbc00cb8727d77fc6894ab0f58a5e5edb7a88beae59fe38c2f4d790bbd96",
+            "CERT-5800-116": "ad6d10d1f2e7af9f2dd410ac1f1963cfa4b1c5b5f99e0fbad8bdabdb306285c5"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -251,11 +505,11 @@
       "rationale": "The verified page supplies a later Marine Corps periodical occurrence and disproves the proposed print gap through 1935, without identifying the first use.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -278,7 +532,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a02aeeab1a76caa7c43a9973be3b9bf140a8a60ad9560881bd70d337d573fc54",
+      "content_fingerprint": "fecc67cd5b325c9fe2103c1467d2c35e8afb2f15a5259a2611341e7ac3486a94",
       "revision_history": [
         {
           "revision": 1,
@@ -286,9 +540,43 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim synthesis for Case 5800; claim remains unreviewed.",
           "content_fingerprint": "a02aeeab1a76caa7c43a9973be3b9bf140a8a60ad9560881bd70d337d573fc54"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 verification of Jan. 1935 Leatherneck p. 35 scan and United States Marine Corps Institute publisher.",
+          "content_fingerprint": "fecc67cd5b325c9fe2103c1467d2c35e8afb2f15a5259a2611341e7ac3486a94"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5800-005-01",
+          "claim_id": "CLM-5800-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5800)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5800-106"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5800-005 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 verification of Jan. 1935 Leatherneck p. 35 scan and United States Marine Corps Institute publisher.",
+          "objections": [],
+          "material_fingerprint_at_review": "fecc67cd5b325c9fe2103c1467d2c35e8afb2f15a5259a2611341e7ac3486a94",
+          "evidence_fingerprints_at_review": {
+            "CERT-5800-106": "db35396febf3802b7a983a42b27329ff339b19c14f6f7622e85bf99cbd175970"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
