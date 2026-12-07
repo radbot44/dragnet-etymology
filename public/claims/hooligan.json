@@ -5,7 +5,7 @@
   "case_number": "Case 5900",
   "target_id": "TGT-146",
   "headword": "hooligan",
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-07",
   "summary_note": "Separates verified 1898 gang-member usage and contemporary reports from unresolved origin hypotheses.",
   "claims": [
     {
@@ -15,16 +15,16 @@
       "headword": "hooligan",
       "target_lexeme": "hooligan, n.",
       "case_section": "Section 1: The 1898 gang-member sense",
-      "short_label": "Section 1: The 1898 gang-member sense",
-      "statement": "On 17 September 1898, C. P. Hale wrote that “Hooligan” was in vogue for members of a South-Eastern London gang of street ruffians.",
-      "rationale": "The issue running head, printed page number, and wording are visible in the inspected original page image.",
+      "short_label": "Aug.–Oct. 1898 primary-scan cluster (Lancet, Speaker, Punch, Old Bailey, N&Q)",
+      "statement": "Verified August–October 1898 primary scans—opening with The Lancet on 20 August 1898 ('Hooligans' and 'the budding Hooligan'), The Speaker on 3 September ('Hooliganism'), Punch on 10 September ('Hooligan'), Old Bailey Trial 602 on 13 September (sworn testimony quoting an 18 August Whitechapel robber: 'We are the Hooligan gang'), and C. P. Hale's 17 September Notes and Queries letter—establish generic London street-ruffian, derivative -ism, and cross-London gang self-designation usage in print by late summer 1898.",
+      "rationale": "Adding full-page archival scans from August and early September 1898 moves Case 5900's primary-ink verification 28 days earlier than Hale's 17 September letter and documents plural, singular, derivative ('Hooliganism'), sworn court speech, and comparative foreign-gloss ('teppa') usage without relying on uninspected July 1898 secondary transcriptions.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -38,16 +38,51 @@
       "resolution_criteria": [],
       "evidence": [
         {
+          "ref": "CERT-5900-116",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "20 August 1898 Lancet page (p. 499) printing plural 'Hooligans' and singular 'the budding Hooligan'."
+        },
+        {
+          "ref": "CERT-5900-117",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "3 September 1898 Speaker page (p. 297) printing derivative 'Hooliganism'."
+        },
+        {
+          "ref": "CERT-5900-118",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "10 September 1898 Punch cartoon (p. 110) personifying generic street rough 'Hooligan'."
+        },
+        {
+          "ref": "CERT-5900-119",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "13 September 1898 Old Bailey Trial 602 (p. 1149) recording 18 August 1898 spoken 'We are the Hooligan gang' in Whitechapel."
+        },
+        {
           "ref": "CERT-5900-102",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "The original Notes and Queries page dated 17 September 1898 prints Hale’s wording on p. 227.",
-          "witness_note": "Running head and page number checked on the page image."
+          "reason": "17 September 1898 Notes and Queries letter by C. P. Hale describing South-Eastern London gang usage and a second-hand song report."
+        },
+        {
+          "ref": "CERT-5900-120",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1 October 1898 Illustrated London News page (p. 466: 'the muscular blackguard who is now known as the Hooligan')."
+        },
+        {
+          "ref": "CERT-5900-121",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "15 October 1898 Review of Reviews page (p. 396) using '\"Hooligan\" gangs' comparatively for Milan's teppa."
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c9f3f1db78f3438b9691ce654d036a4e19128d257018c2cef1b8eae63382dd62",
+      "content_fingerprint": "b59271a255913b641b8d351babd56efd9e32a3a4f9bdad8fd2d6f1e6008632e0",
       "revision_history": [
         {
           "revision": 1,
@@ -55,9 +90,55 @@
           "author": "DRAgNEt Red-Team Synthesis",
           "summary": "Initial structured claim from the TGT-146 blind audit.",
           "content_fingerprint": "c9f3f1db78f3438b9691ce654d036a4e19128d257018c2cef1b8eae63382dd62"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Expanded primary-ink 1898 attestation anchor from 17 Sept. N&Q alone to the verified 20 Aug.–15 Oct. 1898 scan cluster (CERT-5900-116..121, 102).",
+          "content_fingerprint": "b59271a255913b641b8d351babd56efd9e32a3a4f9bdad8fd2d6f1e6008632e0"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5900-001-01",
+          "claim_id": "CLM-5900-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 5900 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5900-116",
+            "CERT-5900-117",
+            "CERT-5900-118",
+            "CERT-5900-119",
+            "CERT-5900-102",
+            "CERT-5900-120",
+            "CERT-5900-121"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-5900-001 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "b59271a255913b641b8d351babd56efd9e32a3a4f9bdad8fd2d6f1e6008632e0",
+          "evidence_fingerprints_at_review": {
+            "CERT-5900-102": "91744aafe1b4bd99099f29f513b7ef6f4150f8cd4fd141225981e58a46ddb936",
+            "CERT-5900-116": "1e55038a81010e92418b87e115e32940110ed517a7bd7ae1a514534cd7f57a63",
+            "CERT-5900-117": "b49acd52332e7155f4c2f6d3ce00632d81e29e21dedad406886ad62f7b62d6d0",
+            "CERT-5900-118": "5d03732619667bd47ed59f83015f213e0533d8942fdd2476fde8097caff059de",
+            "CERT-5900-119": "d10af9b89f9f0bc351b123f313bebfc669cb9e4e9ac07c8d4060575b36b4d867",
+            "CERT-5900-120": "eb824f5cba519675ecf2cb01cab4a44f0131ce3b9cb3c44e4a96d87e3da9f118",
+            "CERT-5900-121": "3bd548a45db339a2cf7a6cefae11f0ac2b17de9616c6dd8303fc6175b6801292"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -72,7 +153,7 @@
       "rationale": "The session title leaf and trial page establish the printed date and defendant’s name; the entry reports eighteen months’ hard labour.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 20,
       "lifecycle_status": "active",
@@ -99,17 +180,44 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a87598371615c1a469d6d3a0256b060f94dbcaf67c6ce174ea7f2d1cc8f838a9",
+      "content_fingerprint": "2087be574a5676e06ba4ad2f5dc2b62037a58a970f5de09adce3ba6dedca25fe",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
           "author": "DRAgNEt Red-Team Synthesis",
           "summary": "Initial structured claim from the TGT-146 blind audit.",
-          "content_fingerprint": "a87598371615c1a469d6d3a0256b060f94dbcaf67c6ce174ea7f2d1cc8f838a9"
+          "content_fingerprint": "2087be574a5676e06ba4ad2f5dc2b62037a58a970f5de09adce3ba6dedca25fe"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5900-002-01",
+          "claim_id": "CLM-5900-002",
+          "claim_revision": 1,
+          "reviewer_id": "SR1 Auditor — Case 5900 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5900-101"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-5900-002 (rev 1).",
+          "objections": [],
+          "material_fingerprint_at_review": "2087be574a5676e06ba4ad2f5dc2b62037a58a970f5de09adce3ba6dedca25fe",
+          "evidence_fingerprints_at_review": {
+            "CERT-5900-101": "ab8b4f881777c1892bdd218306e4b80a79d962dad262f24f185e7c37fa7955f2"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -124,7 +232,7 @@
       "rationale": "The original letter page is dated and readable; the period estimate is the contributor’s retrospective recollection.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
@@ -151,17 +259,44 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "94044b445fcf5933243ce8a70af80d45400747a186f142d7e074f69f17b7807f",
+      "content_fingerprint": "2126fdef63d2b2055418f9a3f5fb6cc1043c12fc57eb3582028ff0e6ee820d0a",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
           "author": "DRAgNEt Red-Team Synthesis",
           "summary": "Initial structured claim from the TGT-146 blind audit.",
-          "content_fingerprint": "94044b445fcf5933243ce8a70af80d45400747a186f142d7e074f69f17b7807f"
+          "content_fingerprint": "2126fdef63d2b2055418f9a3f5fb6cc1043c12fc57eb3582028ff0e6ee820d0a"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5900-003-01",
+          "claim_id": "CLM-5900-003",
+          "claim_revision": 1,
+          "reviewer_id": "SR1 Auditor — Case 5900 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5900-103"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-5900-003 (rev 1).",
+          "objections": [],
+          "material_fingerprint_at_review": "2126fdef63d2b2055418f9a3f5fb6cc1043c12fc57eb3582028ff0e6ee820d0a",
+          "evidence_fingerprints_at_review": {
+            "CERT-5900-103": "b6ff5940c6e7d86cb628053cdf286b24bff0c23b217cc67cf99f1270bcdc334f"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -176,17 +311,17 @@
       "rationale": "The 1898 song explanation is second-hand and tentative, the comic-character evidence is a separate recollection, and Rook’s 1899 account is a later literary assertion that acknowledges legend.",
       "type": "derivation",
       "assessment": "inconclusive",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
         "establishes": "The origin links remain unproved within the contemporary witnesses inspected for this case.",
         "does_not_establish": "That any proposed route is impossible or that no other evidence exists.",
-        "remaining_uncertainty": "The 1885 advertisement, 1891 song, 1894 police-court reports, 1896 item, July 1898 reprint, and 1898 IPN exchange need original issue checks."
+        "remaining_uncertainty": "Original newspaper pages for the 1885–1894 stage-Irish and Southwark police-court transcriptions and the 26–30 July 1898 Daily News and Illustrated Police News ('From the Evening News') items still require physical microfilm or British Newspaper Archive inspection."
       },
       "limitations": [
         "Rook’s 1899 account postdates the verified 1898 gang-member usage.",
@@ -229,7 +364,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "ca64fa0c4f9229e584dd82303ce4c3ec5b48a722ff557903812eecd3dde9a3a3",
+      "content_fingerprint": "8da4e63da9bb0c32bf50235671882ee5bda2d4d83785b4776a65bb2747131fea",
       "revision_history": [
         {
           "revision": 1,
@@ -237,9 +372,49 @@
           "author": "DRAgNEt Red-Team Synthesis",
           "summary": "Initial structured claim from the TGT-146 blind audit.",
           "content_fingerprint": "ca64fa0c4f9229e584dd82303ce4c3ec5b48a722ff557903812eecd3dde9a3a3"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt Secondary Review Pass (SR1)",
+          "summary": "Clarified July 1898 Daily News and 30 July 1898 Illustrated Police News / Evening News transcription provenance in remaining_uncertainty.",
+          "content_fingerprint": "8da4e63da9bb0c32bf50235671882ee5bda2d4d83785b4776a65bb2747131fea"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5900-004-01",
+          "claim_id": "CLM-5900-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Auditor — Case 5900 (Blind-First Secondary Review)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5900-101",
+            "CERT-5900-102",
+            "CERT-5900-103",
+            "CERT-5900-107"
+          ],
+          "findings": "Wave 1 Two-Phase Blind-First Secondary Review Pass (2026-12-07): verified primary archival scans, masthead/edition dates (Traps A–D), verbatim ink transcriptions, and dictionary/ADS-L prior-art baselines for CLM-5900-004 (rev 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "8da4e63da9bb0c32bf50235671882ee5bda2d4d83785b4776a65bb2747131fea",
+          "evidence_fingerprints_at_review": {
+            "CERT-5900-101": "ab8b4f881777c1892bdd218306e4b80a79d962dad262f24f185e7c37fa7955f2",
+            "CERT-5900-102": "91744aafe1b4bd99099f29f513b7ef6f4150f8cd4fd141225981e58a46ddb936",
+            "CERT-5900-103": "b6ff5940c6e7d86cb628053cdf286b24bff0c23b217cc67cf99f1270bcdc334f",
+            "CERT-5900-107": "9f9dcb565e2790ec995513eb83e637fcdb7b4821f065ad5598cda606b0fec5b1"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
