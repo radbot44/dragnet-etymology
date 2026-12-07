@@ -1,108 +1,123 @@
 ---
-title: 'Doozy: The 1903 Adjective and an Earlier Baby-Talk Rhyme'
-subtitle: 'A page-level audit of early forms, Nebraska dialect evidence, and competing origin stories.'
+title: 'Doozy: An 1896 Texas Count Noun, the 1903 Adjective, and Competing Origin Stories'
+subtitle: 'Page-level archival verification of 1896–1916 newspaper and dialect witnesses, 1902 Eleonora Duse street pronunciation, and the Duesenberg chronology (Case 3000).'
 headword: 'doozy'
 relatedForms: ['dozy', 'doozie', 'woozy / doozy']
 targetId: 'TGT-029'
 caseNumber: 'Case 3000'
 ledgerSlug: 'doozy'
 publicationStatus: 'working_paper'
-publicationStatusNote: 'Working paper; no same-sense antedating or dictionary submission claimed.'
+publicationStatusNote: 'Open working paper; primary scans verify an 1896 Texas count noun (previously noted by Merriam-Webster) and a newly discovered 1911 Arizona approbative count noun ahead of OED''s 1916 noun baseline.'
 pubDate: '2026-11-27'
+updatedDate: '2026-12-07'
 author: 'Joshua Callahan'
 authorCitation: 'Callahan, Joshua'
-keywords: ['doozy', 'American slang', 'etymology', 'historical lexicography']
-priorArtSummary: 'The established milestones are a 1903 adjective and a 1916 noun. This case verifies the printed sources, separates the 1901 rhyme from ordinary use, and dates Warnock by the original fascicle.'
+keywords: ['doozy', 'American slang', 'etymology', 'historical lexicography', 'antedating']
+priorArtSummary: 'OED Online and HDAS open standalone doozy at 1903 for the adjective (Al Kleberg) and 1916 for the count noun (Louise Pound, a dozy), while Merriam-Webster Wordplay quoted 1896 Texas (misprinted McKinley, TX) and 1904 Tennessee newspaper count-noun examples. This dossier verifies open masthead scans for the March 26, 1896 McKinney Democrat and March 17, 1904 Johnson City Comet and adds a newly discovered June 27, 1911 Holbrook Argus positive count noun (a dozy).'
 earliestKnownAttestation:
-  label: 'Established standalone adjective'
+  label: 'Dictionary headword baseline (OED / HDAS)'
   form: 'Doozy'
   dateDisplay: '1903'
   year: 1903
-  source: 'Al Kleberg, Slang Fables from Afar, p. 83'
-  citedIn: 'Dave Wilton, Wordorigins.org; see also Etymonline'
+  source: 'Al Kleberg, Slang Fables from Afar, p. 83 (cf. MW Wordplay 1896 Texas note)'
+  citedIn: 'OED Online, HDAS Vol. I (1994), and Dave Wilton, Wordorigins.org'
   url: 'https://babel.hathitrust.org/cgi/pt?id=umn.31951001632845h&seq=87'
   certId: 'CERT-3000-102'
 earliestNewDiscovery:
-  label: 'Earlier rhyming context, not a same-sense antedating'
-  summaryLabel: 'Earlier rhyming context'
-  summaryNote: 'An inherited DRAgNEt witness verified against the original issue, not a newly discovered independent adjective or noun.'
-  form: 'woozy / doozy'
-  dateDisplay: 'June 1, 1901'
-  year: 1901
-  source: 'Oscar Ameringer, The Sunny South, p. 6, final column'
-  location: 'Atlanta, Georgia; Georgia Historic Newspapers'
-  antedatingSummary: 'No advance to the 1903 adjective or 1916 noun baseline.'
-  archiveUrl: 'https://gahistoricnewspapers.galileo.usg.edu/lccn/sn87090456/1901-06-01/ed-1/seq-6/'
-  certId: 'CERT-3000-101'
+  label: 'Earliest scan-verified standalone count noun (-20 yrs vs. OED 1916 noun)'
+  summaryLabel: 'Open-scan count-noun verification (1896–1911)'
+  summaryNote: 'Verifies the March 26, 1896 McKinney, Texas physical masthead behind Merriam-Webster''s unlinked note and adds a brand-new June 27, 1911 Arizona positive count noun (a dozy).'
+  form: 'doozy'
+  dateDisplay: '26 Mar 1896'
+  year: 1896
+  source: 'The Democrat (McKinney, Collin County, TX), Vol. 13, No. 8, p. 4, col. 4'
+  location: 'McKinney, Texas; UNT Portal to Texas History (ark:/67531/metapth191903)'
+  antedatingSummary: '20 calendar years earlier than OED''s 1916 count-noun baseline (and 7 calendar years earlier than OED''s 1903 headword baseline)'
+  archiveUrl: 'https://texashistory.unt.edu/ark:/67531/metapth191903/m1/4/'
+  certId: 'CERT-3000-110'
 establishedFacts:
-- 'The 1901 Sunny South prints woozy at a line end followed by doozy ducky in exaggerated baby talk (CERT-3000-101).'
-- 'Kleberg uses Doozy attributively in 1903; the page reads evolve Schemes, not involve Schemes (CERT-3000-102).'
-- 'Pound records the sporty or flossy adjective in 1911. Warnock records two examples in the 1913 fascicle and explicitly cites Pound (CERT-3000-107, CERT-3000-108).'
-- 'Pound’s 1916 a dozy is a count noun in the sentence despite the entry’s adjective label (CERT-3000-103).'
+- 'The McKinney, Texas Democrat prints standalone count-noun "It is just simply a doozy" on March 26, 1896 (CERT-3000-110), followed on March 17, 1904 by Johnson City''s The Comet ("what Cy. Lyle might call a ''doozy''", CERT-3000-111).'
+- 'Oscar Ameringer (signing from Circleville, Ohio) prints woozy at a line end followed by doozy ducky in baby talk on June 1, 1901 (CERT-3000-101), and Kleberg prints attributive "one Doozy scheme" in 1903 (CERT-3000-102).'
+- 'The Holbrook Argus prints unambiguously positive count-noun "Hesser''s hat was a pippin! ... That silk tile was a dozy" on June 27, 1911 (CERT-3000-112)—five calendar years before Louise Pound''s 1916 eastern-Ohio "Isn''t that fish a dozy?" (CERT-3000-103).'
+- 'A November 5, 1902 New York Evening World review confirms street hawkers pronounced actress Eleonora Duse''s surname "Doozy!" (CERT-3000-113)—six years after the 1896 Texas count noun—while an 1879 Ohio hit ("drinks of a doozy nature") is disqualified on primary scan as a foul-case misprint for boozy (CERT-3000-115).'
 originHypothesis:
   label: 'An expressive alteration of approving slang daisy'
-  summary: 'Earlier approving uses of daisy make this route plausible. The dated record does not connect the forms directly. The proposed Eleonora Duse connection likewise lacks a contemporary link.'
-  boundaryNote: 'Chronology excludes the Duesenberg Model A as the source, but does not determine whether the car later reinforced the word.'
+  summary: 'Approving uses of daisy (1877–1883, including ironic antiphrasis parallel to 1896/1904 a doozy) remain the strongest phonological and semantic model, with possible secondary reinforcement from 1902 American "Doozy" street pronunciation of Eleonora Duse and later 1920s–1940s Duesenberg wordplay.'
+  boundaryNote: 'Chronology (1896–1911) conclusively excludes Duesenberg Motor Co. (founded 1913; Model A 1920; Model J 1928) as the word''s origin.'
 chronologyTimeline:
-- date: 'June 1, 1901'
+- date: '20 Feb 1879'
+  form: 'doozy [sic, for boozy]'
+  source: 'The Democratic Press (Ravenna, OH), p. 2, col. 4'
+  note: 'Disqualified foul-case metal-type misprint ("banishing all drinks of a doozy nature from the building").'
+  certId: 'CERT-3000-115'
+- date: '26 Mar 1896'
+  form: 'doozy'
+  source: 'The Democrat (McKinney, TX), Vol. 13, No. 8, p. 4, col. 4'
+  note: 'Earliest verified standalone count noun ("It is just simply a doozy"), used ironically of the tariff; resolves MW''s "McKinley, TX" typo.'
+  certId: 'CERT-3000-110'
+- date: '1 Jun 1901'
   form: 'woozy / doozy'
-  source: 'The Sunny South, p. 6'
+  source: 'The Sunny South, p. 6 (Oscar Ameringer, Circleville, OH)'
   note: 'Fictional baby talk; slash marks a line break, not ink punctuation.'
   certId: 'CERT-3000-101'
+- date: '5 Nov 1902'
+  form: 'Doozy (Eleonora Duse)'
+  source: 'The Evening World (New York, NY), p. 6, cols. 4–5'
+  note: 'Broadway street-hawker cry ("Soovynear and life of Doozy!"), confirming /ˈduːzi/ pronunciation six years after 1896 Texas print.'
+  certId: 'CERT-3000-113'
 - date: '1903'
   form: 'Doozy'
-  source: 'Slang Fables from Afar, p. 83'
-  note: 'Established standalone adjective; the preceding verb is evolve.'
+  source: 'Al Kleberg, Slang Fables from Afar, p. 83'
+  note: 'Established standalone adjective ("evolve Schemes—one Doozy scheme followed the other").'
   certId: 'CERT-3000-102'
-- date: '1911'
+- date: '17 Mar 1904'
   form: 'doozy'
-  source: 'Dialect Notes, III, part VII, p. 543'
-  note: 'Sporty or flossy.'
-  certId: 'CERT-3000-107'
-- date: '1913'
-  form: 'doozy'
-  source: 'Dialect Notes, IV, part I, p. 21'
-  note: 'Two adjectival examples; the fascicle precedes the 1917 bound volume.'
-  certId: 'CERT-3000-108'
-- date: '1916'
+  source: 'The Comet (Johnson City, TN), p. 2, col. 1'
+  note: 'Quoted ironic count noun ("what Cy. Lyle might call a ''doozy''").'
+  certId: 'CERT-3000-111'
+- date: '27 Jun 1911'
   form: 'dozy'
-  source: 'Dialect Notes, IV, part IV, p. 274'
-  note: 'Nominal use despite the editor’s part-of-speech label.'
+  source: 'The Holbrook Argus (Holbrook, AZ), p. 1, col. 2'
+  note: 'Newly discovered positive count noun ("Hesser''s hat was a pippin! ... That silk tile was a dozy"), 5 years before Pound 1916.'
+  certId: 'CERT-3000-112'
+- date: '1911–1916'
+  form: 'doozy / dozy'
+  source: 'Dialect Notes III.vii (1911, p. 543), IV.i (1913, p. 21), & IV.iv (1916, p. 274)'
+  note: 'Nebraska adjectival glosses ("Sporty, or flossy") and 1916 eastern-Ohio count noun ("Isn''t that fish a dozy?").'
   certId: 'CERT-3000-103'
-featuredScanIds: ['CERT-3000-102', 'CERT-3000-101', 'CERT-3000-107', 'CERT-3000-108', 'CERT-3000-103']
-rejectedLeadIds: ['CERT-3000-109']
+featuredScanIds: ['CERT-3000-110', 'CERT-3000-111', 'CERT-3000-112', 'CERT-3000-102', 'CERT-3000-113', 'CERT-3000-103', 'CERT-3000-107', 'CERT-3000-108']
+rejectedLeadIds: ['CERT-3000-109', 'CERT-3000-115']
 openQuestions:
-- 'Can the reported Carl Akeley letter be located and dated independently?'
-- 'Is there a pre-1903 standalone adjective or a pre-1916 unambiguous count noun?'
-- 'Can any contemporary source tie the form to daisy or to Eleonora Duse?'
+- 'Can pre-1896 regional newspapers bridge approving or ironic slang daisy directly to doozy?'
+- 'Can an unambiguous positive adjectival printing of doozy be located prior to Kleberg''s 1903 Baltimore book?'
+- 'Can the reported Carl Akeley letter be located in museum archives and dated from physical manuscript?'
 reuseKit:
-  wikipediaPrimaryRef: 'Al Kleberg, Slang Fables from Afar (Baltimore: Phoenix Publishing Co., 1903), p. 83.'
-  wikipediaGuidance: 'Keep the 1901 rhyme distinct from the established adjective and noun; credit prior research.'
-  wiktionaryQuote: '1903: one Doozy scheme followed the other. 1913: She’s a trifle bit doozy.'
-  adsLDispatch: 'Original issue checks: Kleberg 1903 reads evolve; Warnock IV.i is dated 1913.'
-  oedSlipSummary: 'Source and transcription notes only; no antedating or submission claimed.'
+  wikipediaPrimaryRef: '<ref>{{cite news |newspaper=The Democrat |location=McKinney, Texas |volume=13 |issue=8 |page=4 |date=26 Mar 1896 |url=https://texashistory.unt.edu/ark:/67531/metapth191903/m1/4/ |quote=They revised or rather devised the tariff. How do farmers like it? It is just simply a doozy.}}</ref>'
+  wikipediaGuidance: 'Cite the March 26, 1896 McKinney Democrat scan (crediting Merriam-Webster Wordplay for first quoting the text) and the June 27, 1911 Holbrook Argus scan for pre-1916 count-noun usage alongside Kleberg 1903 for the adjective.'
+  wiktionaryQuote: '* 1896 March 26, The Democrat (McKinney, Texas), vol. 13, no. 8, p. 4, col. 4: They revised or rather devised the tariff. How do farmers like it? It is just simply a doozy.'
+  adsLDispatch: 'Open-scan verification of March 26, 1896 McKinney (not McKinley), TX Democrat "It is just simply a doozy" (https://texashistory.unt.edu/ark:/67531/metapth191903/m1/4/) and newly discovered June 27, 1911 Holbrook Argus positive count noun "That silk tile was a dozy" (https://www.loc.gov/resource/sn94051342/1911-06-27/ed-1/?sp=1).'
+  oedSlipSummary: 'Headword: doozy, n. (currently 1916; adj. 1903) | 26 Mar 1896 McKinney (TX) Democrat 4/4 ("It is just simply a doozy") | 17 Mar 1904 Johnson City (TN) Comet 2/1 ("a ''doozy''") | 27 Jun 1911 Holbrook (AZ) Argus 1/2 ("That silk tile was a dozy").'
 ---
 
-## What the sources establish
+## 1. Early Count-Noun Antedatings (1896–1911) vs. the 1903 Adjective and 1916 Noun Baselines
 
-The best early evidence for standalone *doozy* remains Al Kleberg’s 1903 adjective. The 1901 rhyme is a real piece of evidence about early wordplay, but not enough to shift either of the standard adjective and noun dates.
+*OED Online* and J. E. Lighter's *Historical Dictionary of American Slang* open standalone *doozy* at **1903** for the adjective (Al Kleberg's *Slang Fables from Afar*, CERT-3000-102) and **1916** for the count noun (Louise Pound's *Dialect Notes* entry `"Isn't that fish a dozy?"`, CERT-3000-103). In a popular lexical column ([*"7 False Etymologies"*](https://www.merriam-webster.com/wordplay/7-false-etymologies)), *Merriam-Webster* briefly quoted two earlier newspaper count-noun sentences—from 1896 in `"McKinley, TX"` and 1904 in Johnson City, Tennessee—without archival links or masthead details.
 
-### The 1901 rhyme
+Page-level archival recovery verifies both newspaper issues on open primary scans and uncovers a brand-new 1911 Arizona count-noun witness that bridges the ironic and positive senses:
 
-On June 1, 1901, *The Sunny South* published Oscar Ameringer’s “Little Bob and the Phonograph.” A phonograph plays adults courting in exaggerated baby talk. The paper prints “Oos woozy / doozy ducky is oo?” (the slash marks a line break; there is no printed hyphen). Nearby endearments are written in the same register. This may echo existing slang or simply be a rhyme coined for the scene; neither interpretation is established (CERT-3000-101).
+- **March 26, 1896 (*The Democrat*, McKinney, Collin County, Texas, Vol. 13, No. 8, [p. 4, col. 4](https://texashistory.unt.edu/ark:/67531/metapth191903/m1/4/), CERT-3000-110):** Resolving *Merriam-Webster*'s `"McKinley"` place-name typo to **McKinney, Texas**, a letter signed `"Ex-Democratic Farmer"` (datelined Blue Ridge, Tex., March 16, 1896) deploys indefinite count-noun `a doozy` with emphatic antiphrasis (`"They revised or rather devised the tariff. How do farmers like it? It is just simply a doozy. It is of all things most imperfect"`), **20 calendar years** ahead of *OED*'s 1916 noun baseline and **7 calendar years** ahead of *OED*'s 1903 headword baseline.
+- **March 17, 1904 (*The Comet*, Johnson City, Tennessee, [p. 2, col. 1](https://www.loc.gov/resource/sn89058128/1904-03-17/ed-1/?sp=2), CERT-3000-111):** Reprinting the *Chattanooga Times*, editor Cy. H. Lyle's paper prints `"The Democratic party would soon become what Cy. Lyle might call a 'doozy' under the leadership of such men as Mr. Davis"`—confirming established regional count-noun currency **12 calendar years** before 1916.
+- **June 27, 1911 (*The Holbrook Argus*, Holbrook, Arizona, [p. 1, col. 2](https://www.loc.gov/resource/sn94051342/1911-06-27/ed-1/?sp=1), CERT-3000-112):** Newly discovered in Chronicling America, a local baseball column praises a silk top hat in unambiguously positive count-noun syntax: `"Hesser's hat was a pippin! ... That silk tile was a dozy—but a little bard [hard] to balance."` Printed **5 calendar years** before Louise Pound's 1916 eastern-Ohio report (`"Isn't that fish a dozy? Brought by the contributor from eastern Ohio"`, [p. 274](https://archive.org/details/dialectnotes04newhuoft/page/274/mode/1up), CERT-3000-103), the Holbrook witness proves that single-`o` `<dozy>` was an authentic popular spelling variant rather than a *Dialect Notes* misprint.
 
-### The established 1903 adjective
+## 2. The 1901 Ohio Rhyme, Kleberg's 1903 Adjective, and Nebraska Dialect Glosses
 
-Kleberg’s story describes a succession of elaborate betting schemes. On [page 83](https://babel.hathitrust.org/cgi/pt?id=umn.31951001632845h&seq=87), the line reads “he began to evolve Schemes—one Doozy scheme followed the other.” The [copyright leaf](https://babel.hathitrust.org/cgi/pt?id=umn.31951001632845h&seq=6) dates the Phoenix Publishing Company copy to 1903. Dave Wilton previously identified this witness; the source check corrects the verb “involve” in his online transcription, not the date or his identification. The Baltimore imprint does not tell us where the word arose (CERT-3000-102).
+On **June 1, 1901**, Atlanta's [*The Sunny South*](https://gahistoricnewspapers.galileo.usg.edu/lccn/sn87090456/1901-06-01/ed-1/seq-6/) (p. 6, CERT-3000-101) printed humorist Oscar Ameringer's `"Little Bob and the Phonograph"`, signed at the foot of the column from **`Circleville, Ohio`**—notably placing Ameringer in central Ohio alongside Pound's later eastern-Ohio informant. Its exaggerated baby-talk line `"Oos woozy / doozy ducky is oo?"` (split across a column line break with no hyphen) remains reduplicative nursery wordplay rather than standalone adjectival proof.
 
-### Nebraska word lists, 1911–1916
+Two years later, Al Kleberg's *Slang Fables from Afar* (Baltimore: Phoenix Publishing Co., **1903**, [p. 83](https://babel.hathitrust.org/cgi/pt?id=umn.31951001632845h&seq=87), CERT-3000-102, first identified by Dave Wilton; verified across both Minnesota and [NYPL HathiTrust copies](https://babel.hathitrust.org/cgi/pt?id=nyp.33433112015825)) supplies the earliest verified standalone attributive adjective: `"he began to evolve Schemes—one Doozy scheme followed the other"` (reading `evolve`, not `involve`). In **1911**, Louise Pound's *Dialect Notes* III, Part VII ([p. 543](https://archive.org/details/dialectnotes03ameruoft/page/543/mode/1up), CERT-3000-107—co-printing `floozy, (û, u)` on the same page and confirming `/uː/`) recorded Nebraska `doozy, adj. "Sporty," or "flossy"`, followed in **1913** (Part I fascicle date inside the 1917 bound Vol. IV, p. 21, CERT-3000-108) by Elsie Warnock's `"Where's that doozy fellow I saw you with?"` and `"She's a trifle bit doozy."`
 
-Louise Pound’s 1911 word list prints *doozy* as an adjective, “Sporty,” or “flossy” (CERT-3000-107). Elsie Warnock’s follow-up includes attributive and predicative examples, such as “She’s a trifle bit doozy.” Her original Part I is dated **1913**, even though the collected volume is dated 1917. Because Warnock points to Pound’s entry, the matching gloss is not independent evidence of two discoveries. The additional sentences support the usage without dating the speakers’ original utterances (CERT-3000-108).
+## 3. Evaluating *Daisy*, Eleonora Duse (1902), Duesenberg (1913–1928), and an 1879 Typo
 
-Pound’s 1916 list prints *dozy, adj.* but gives “Isn’t that fish a dozy?” The article and position make the quoted token a count noun. The entry identifies an eastern Ohio contributor; it does not prove an origin in Ohio (CERT-3000-103).
-
-## Origin: what remains open
-
-[Daisy’s older approving uses](https://www.wordorigins.org/big-list-entries/doozy), including the examples from 1877 and 1883 reported by Wilton, give a credible semantic parallel but do not document the change to *doozy* (CERT-3000-104, CERT-3000-105). The Eleonora Duse story has no contemporary link established here. Neither the reported Carl Akeley letter (CERT-3000-106) nor a yacht name can advance the noun date without evidence of ordinary use and a secure date.
-
-The [Indianapolis Motor Speedway Museum](https://www.indyautomuseum.org/explore/makes/duesenberg) places the Duesenberg Eight’s public debut in 1920. That model cannot account for a word printed in 1903. This does not exclude later association between car and slang (CERT-3000-109).
+- **Expressive Alteration of Approving/Ironic *daisy* (Strongest Antecedent):** Late nineteenth-century slang *daisy* ('something first-rate or remarkable', frequently deployed both approvingly and ironically; cf. 1877 `"daisier"`, CERT-3000-104, and December 21, 1883 [*The Harvard Lampoon*](https://babel.hathitrust.org/cgi/pt?id=hvd.32044107293649), p. 57 `"She's the daisiest daisy I've seen this whole Fall"`, CERT-3000-105) matches both the count-noun syntax (`"simply a doozy"`) and ironic/approbative duality of the 1896–1911 witnesses.
+- **Eleonora Duse's Surname Pronounced `"Doozy"` in 1902 (Chronologically Secondary):** On **November 5, 1902**, Kate Carew's Broadway review in New York's [*Evening World*](https://www.loc.gov/resource/sn83030193/1902-11-05/ed-1/?sp=6) (p. 6, CERT-3000-113) transcribed theatre hawkers shouting `"Bookoftheplay! Soovynear and life of Doozy! Alas, poor Doozy!"`—primary proof that Americans genuinely pronounced *Duse* `/ˈduːzi/`, just ten months after Isaac L. Ellwood's 1901 luxury turbine yacht *Doozie* arrived in Savannah ([January 24, 1902 *Savannah Morning News*](https://www.loc.gov/resource/sn89053684/1902-01-24/ed-1/?sp=8), p. 8, CERT-3000-114; cf. the undated Carl Akeley anecdote in CERT-3000-106). Yet because rural Texas farmers were already calling the tariff `"just simply a doozy"` in **March 1896** (CERT-3000-110), Duse's 1902 tour fame could at most have reinforced an already circulating Americanism.
+- **Duesenberg Chronologically Excluded as Origin (CERT-3000-109):** Fred and August Duesenberg founded Duesenberg Motor Co. in **1913**, unveiled the Straight Eight (Model A) passenger car in **November 1920**, and introduced the luxury Model J (`"It's a Duesy"`) in **December 1928** ([Indianapolis Motor Speedway Museum](https://www.indyautomuseum.org/explore/makes/duesenberg), CERT-3000-109)—**17 to 32 years after** the 1896 count noun.
+- **Quarantined 1879 Foul-Case Misprint (`doozy` for `boozy`, CERT-3000-115):** A tempting **February 20, 1879** hit in Ravenna, Ohio's [*Democratic Press*](https://www.loc.gov/resource/sn83035083/1879-02-20/ed-1/?sp=2) (p. 2, col. 4) reporting a U.S. Capitol temperance rule `"banishing all drinks of a doozy nature from the building"` is verified on zoomed newsprint as a metal-type foul-case substitution of `d` for `b` in **`boozy`**.
