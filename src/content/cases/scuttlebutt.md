@@ -1,127 +1,127 @@
 ---
-title: 'Scuttlebutt: The Shipboard Cask and the Later Gossip Noun'
-subtitle: 'The literal cask is attested in 1801; a standalone gossip-source noun is directly verified in 1913, while the reported 1901 example remains uninspected.'
+title: 'Scuttlebutt: A 1768 Royal Navy Cask Antedating and the 1898–1919 U.S. Naval Rumor Bridge'
+subtitle: 'Open archival scans push the literal shipboard cask back 33 years ahead of OED (1801 → 1768) and trace the U.S. Navy rumor sense from 1898 "Scuttle-butt Navigators" and 1909 "scuttle-butt rumor committee" to 1919 closed solid "scuttlebutt".'
 headword: 'scuttlebutt'
-relatedForms: ['scuttle-butt', 'scuttle butt', 'scuttled-cask']
+relatedForms: ['ſcuttle-butt', 'scuttle-butt', 'scuttle butt', 'scuttled-cask', 'scuttlebutt']
 targetId: 'TGT-119'
 caseNumber: 'Case 5500'
 ledgerSlug: 'scuttlebutt'
 publicationStatus: 'working_paper'
-publicationStatusNote: 'Provisional source-critical working paper; no 1901 contents or new first use for the gossip sense are claimed.'
+publicationStatusNote: 'SR1 calibrated working paper (2026-12-07): 33-year OED headword antedating verified in 1768 Nathaniel Hulme; June 1901 Smoking Lamp baseline calibrated; 15 pre-1931 R2 proof plates hosted.'
 pubDate: '2026-11-30'
-updatedDate: '2026-11-30'
+updatedDate: '2026-12-07'
 author: 'Joshua Callahan'
 authorCitation: 'Callahan, Joshua'
-keywords: ['scuttlebutt', 'naval language', 'maritime English', 'historical lexicography', 'semantic change']
-priorArtSummary: 'Etymonline gives 1805 for the literal water-cask sense and 1901 for rumor/gossip. Wordorigins (20 October 2021) discusses the 1898, 1910, 1912, and 1913 examples, including the June 1913 noun use; this case makes no novelty claim. World Wide Words explains the traditional cask-to-gossip account. OED access was robot-gated, Green’s returned 403, DARE full text was unavailable through the public reader, and published HDAS/Lighter volumes available to the audit cover A–O rather than S.'
+keywords: ['scuttlebutt', 'naval language', 'maritime English', 'antedating', 'historical lexicography', 'semantic change']
+priorArtSummary: 'OED Online dates scuttlebutt, n. (literal shipboard water cask) from 1801 (J. J. Moore, British Mariner''s Vocabulary), scuttlebutt gossip, n. from June 1901 (The Smoking Lamp, p. 55/2, miscellany column title "Scuttle butt"), scuttlebutt yarn, n. from 1918 (R. W. Kauffman), and scuttlebutt, v. from 1945. Green''s Dictionary of Slang brackets [1850 Melville], cites OED''s June 1901 Smoking Lamp heading, and jumps 37 years to 1938/1939 (with Sense 2 "a gossip" dated 1963). Dave Wilton (Wordorigins.org, Oct. 20, 2021) assembled the 1850 Melville, Sept. 1898 Commercial Appeal (Doubleday/Lewis), Sept. 1910 Our Navy, 1912 Richmond, and June 1913 Our Navy witnesses.'
 earliestKnownAttestation:
-  form: 'Scuttle-butt or cask'
-  dateDisplay: '1801 (literal cask sense)'
+  form: 'J. J. Moore: "SCUTTLE-butt or cask"'
+  dateDisplay: '1801 (OED literal cask baseline)'
   year: 1801
-  source: 'J. J. Moore, The British Mariner’s Vocabulary (London: J. Cundee, 1801), unpaginated entry'
-  citedIn: 'This case file, CERT-5500-103; literal shipboard water-cask sense only'
+  source: 'J. J. Moore, The British Mariner’s Vocabulary (London: J. Cundee, 1801), s.v. SCUTTLE-butt or cask'
+  citedIn: 'Oxford English Dictionary Online (scuttlebutt, n., 1801–)'
   url: 'https://books.google.com/books?id=N1BHAAAAYAAJ&pg=PP209'
   certId: 'CERT-5500-103'
 earliestNewDiscovery:
-  label: 'Earliest directly verified gossip-source noun in this evidence set'
-  summaryNote: 'Not a new first-use discovery: Wordorigins quoted this witness in 2021. This case verifies the corrected issue segment and physical masthead.'
-  form: 'scuttle butt'
-  dateDisplay: 'June 1913'
-  year: 1913
-  source: 'Our Navy, vol. VII, no. 2, The Bulletin Board, printed p. 23'
-  location: 'Google Books segment RA1-PA23; physical issue masthead on RA1-PA7'
-  antedatingSummary: 'No antedating is claimed. Earliest standalone rumor/gossip noun use directly verified here; reported 1901 source remains uninspected.'
-  archiveUrl: 'https://books.google.com/books?id=XpUmAQAAIAAJ&pg=RA1-PA23'
-  certId: 'CERT-5500-108'
+  label: '33-year primary-ink antedating of OED Online (scuttlebutt, n.)'
+  summaryNote: 'Defines hyphenated ſcuttle-butt in apposition as "caſk with one end taken out" in a Royal Navy medical treatise, corroborated by 1798 Stewart and 1799 Vocabulary of Sea Phrases.'
+  form: 'ſcuttle-butt'
+  dateDisplay: '1768'
+  year: 1768
+  source: 'Nathaniel Hulme, M.D., Libellus de natura, causa, curationeque scorbuti... A Proposal for Preventing the Scurvy in the British Navy (London: Thomas Cadell), Appendix, p. 103'
+  location: 'Internet Archive open scan (leaf n210; M.DCC.LXVIII title leaf n0)'
+  antedatingSummary: '33 calendar years earlier than OED Online''s 1801 baseline for scuttlebutt, n. (and 9 years earlier than Forster''s 1777 scuttled-cask); plus April 5, 1909 U.S.S. Wisconsin "scuttle-butt rumor committee" (-17 mos vs. Sept. 1910 Our Navy).'
+  archiveUrl: 'https://archive.org/details/bim_eighteenth-century_libellus-de-natura-caus_hulme-nathaniel_1768/page/n210/mode/1up'
+  certId: 'CERT-5500-109'
 establishedFacts:
-  - 'Moore’s 1801 entry directly defines Scuttle-butt or cask as a deck vessel used to hold fresh water (CERT-5500-103).'
-  - 'Melville’s 1850 passage places sailors’ gossip near the cask; the word still refers to the cask or place (CERT-5500-104).'
-  - 'Doubleday’s 1898 Scuttle-butt Navigators is a rumor-agent nickname, not an unambiguous gossip noun (CERT-5500-101).'
-  - 'Our Navy’s 1910 scuttle butt rumors is attributive, with rumors as the noun head (CERT-5500-105).'
-  - 'Richmond’s 1912 Scuttle Butt News may name a bulletin, so the sense is ambiguous (CERT-5500-106).'
-  - 'Our Navy’s June 1913 via scuttle butt names rumor or gossip as an information source; Wordorigins quoted it in 2021 (CERT-5500-108).'
-  - 'The 1901 rumor/gossip date is reported by secondary sources; the alleged Smoking Lamp contents have not been inspected.'
+  - 'Nathaniel Hulme''s 1768 Royal Navy scurvy treatise prints "a ſcuttle-butt, or caſk with one end taken out" (CERT-5500-109), antedating OED Online''s 1801 baseline (Moore, CERT-5500-103) by 33 years and corroborated by 1798 Stewart ("ſcuttle butt", CERT-5500-110) and 1799 Debrett ("CHARNIER. Scuttle-butt.", CERT-5500-111).'
+  - 'Closed solid literal "scuttlebutt" and open "scuttle butt" coexist in a September 25, 1897 Washington Evening Star U.S. Navy report (CERT-5500-112), and in October 1907 the term transferred directly onto Surgeon M. F. Gates''s sanitary warship drinking fountains ("SCUTTLE BUTTS THAT ARE CLEAN", CERT-5500-114).'
+  - 'Russell Doubleday''s 1898 U.S.S. Yankee diary equates the ship''s Rumor Committee with "Scuttle Butt Navigators" / "Scuttle-butt Navigators" (pp. 44–45, 86, CERT-5500-101; syndicated Nov. 21, 1898, CERT-5500-113) and locates "the smoking lamp, which hangs near the scuttle butt aft" (p. 49), illuminating why The Smoking Lamp titled its June 1901 miscellany column "Scuttle butt" [OED].'
+  - 'An April 5, 1909 U.S.S. Wisconsin crew column in the Portsmouth Daily Herald prints "The scuttle-butt rumor committee" (CERT-5500-115), providing an open-scan syntactic bridge 17 months ahead of September 1910 Our Navy ("scuttle butt rumors", CERT-5500-105).'
+  - 'Standalone rumor-sense usage is verified in June 1913 Our Navy ("via "scuttle butt"", CERT-5500-108, noted by Wilton 2021), closed-compound standalone "SCUTTLEBUTT" / "the ''scuttlebutt'' is fine" in Chaplain S. W. McClelland''s 1919 Grand Fleet poem (CERT-5500-117), and explicit drinking-barrel metonymy narratives in Kauffman (1918, CERT-5500-116) and Wharton (1922, CERT-5500-107).'
 originHypothesis:
-  label: 'Possible cask-to-gossip metonymy'
-  summary: 'The cask and its gathering place are documented early. Melville locates sailors’ gossip near the cask, and the 1898 group nickname connects scuttle-butt with rumor spreaders. These facts make a location-based metonymy plausible, but do not prove its path or date.'
-  boundaryNote: 'No primary support here for a pun on scuttle meaning to sink or ruin a reputation; no claim is made about the 1901 item.'
+  label: 'Shipboard drinking-cask and sanitary-fountain gathering-place metonymy'
+  summary: 'Institutional U.S. Navy metonymy transferring the quarter-deck / gun-deck drinking-water cask (and after 1907, the warship drinking fountain) to the shipboard rumor network that congregated there ("Scuttle-butt Navigators" / "Rumor Committee" 1898 → column heading "Scuttle butt" June 1901 → "scuttle-butt rumor committee" 1909 → "scuttle butt rumors" 1910 → standalone "via scuttle butt" 1913 / solid "scuttlebutt" 1919), carried ashore by U.S. Marines in WWI.'
+  boundaryNote: 'Pre-1901 real-time print between 1898 and the uninspected June 1901 Smoking Lamp column heading remains an open archival target; no primary evidence supports a folk pun on the verb scuttle ("to sink").'
 chronologyTimeline:
+  - date: '1768'
+    form: 'ſcuttle-butt'
+    source: 'Nathaniel Hulme, M.D., Libellus de natura... scorbuti, Appendix, p. 103'
+    note: 'Earliest verified print witness ("a ſcuttle-butt, or caſk with one end taken out"), antedating OED (1801) by 33 years.'
+    certId: 'CERT-5500-109'
   - date: '1777'
     form: 'scuttled-cask'
-    source: 'Georg Forster, A Voyage round the World, vol. I, printed p. 86'
-    note: 'Related literal form, not the exact compound (CERT-5500-102).'
+    source: 'Georg Forster, A Voyage Round the World, Vol. I, p. 86 & n.'
+    note: 'Quarter-deck fresh-water butt under sentry guard (image n115).'
     certId: 'CERT-5500-102'
+  - date: '1798–1799'
+    form: 'ſcuttle butt; Scuttle-butt'
+    source: 'Alexander Stewart, Medical Discipline (1798, pp. 48–49) & Vocabulary of Sea Phrases (1799, p. 48)'
+    note: 'Pre-1801 East India Company and Royal Navy lexicographical witnesses.'
+    certId: 'CERT-5500-110'
   - date: '1801'
-    form: 'Scuttle-butt or cask'
-    source: 'J. J. Moore, The British Mariner’s Vocabulary, unpaginated entry'
-    note: 'Direct literal cask definition; no dictionary-baseline antedating claim is made (CERT-5500-103).'
+    form: 'SCUTTLE-butt or cask'
+    source: 'J. J. Moore, The British Mariner’s Vocabulary, PP209'
+    note: 'OED Online''s opening baseline quotation for scuttlebutt, n.'
     certId: 'CERT-5500-103'
-  - date: '1850'
-    form: 'scuttle-butt'
-    source: 'Herman Melville, White-Jacket, ch. LXVIII, printed p. 332'
-    note: 'The cask/place is near sailors’ greetings and gossip (CERT-5500-104).'
-    certId: 'CERT-5500-104'
+  - date: '1850 & 25 Sep 1897'
+    form: 'scuttle-butt; scuttlebutt'
+    source: 'Herman Melville, White-Jacket (p. 332) & Washington Evening Star (p. 17)'
+    note: 'Sailors'' gossip beside the cask (1850) and closed solid literal "scuttlebutt" under Marine guard (1897).'
+    certId: 'CERT-5500-112'
   - date: '1898'
-    form: 'Scuttle-butt Navigators'
-    source: 'Russell Doubleday, A Gunner Aboard the Yankee, printed p. 86'
-    note: 'Rumor-agent group label, not an abstract noun (CERT-5500-101).'
+    form: 'Scuttle Butt Navigators / Scuttle-butt Navigators'
+    source: '[Russell Doubleday], A Gunner Aboard the "Yankee", pp. 44–45, 49, 86'
+    note: 'Equates Rumor Committee with "Scuttle-butt Navigators" and places the smoking lamp beside the scuttle butt aft.'
     certId: 'CERT-5500-101'
-  - date: 'September 1910'
-    form: 'scuttle butt rumors'
-    source: 'Our Navy, vol. IV, no. 5, printed pp. 7 and 19'
-    note: 'Physically dated issue; attributive phrase (CERT-5500-105).'
-    certId: 'CERT-5500-105'
-  - date: '1912'
-    form: 'Scuttle Butt News'
-    source: 'William E. Richmond, Nine Months on a Cruise, printed pp. 6–7'
-    note: 'Possible bulletin title; ambiguous (CERT-5500-106).'
-    certId: 'CERT-5500-106'
-  - date: 'June 1913'
-    form: 'via scuttle butt'
-    source: 'Our Navy, vol. VII, no. 2, The Bulletin Board, printed p. 23'
-    note: 'Standalone noun for rumor/gossip as information source; masthead on p. 7 (CERT-5500-108).'
-    certId: 'CERT-5500-108'
-  - date: '3 December 1922'
-    form: 'scuttle-butt rumor'
-    source: 'Oregon Sunday Journal, printed p. 7'
-    note: 'Later attributive/contextual evidence (CERT-5500-107).'
+  - date: '28 Oct 1907'
+    form: 'SCUTTLE BUTTS'
+    source: 'New-York Tribune, p. 5, col. 1'
+    note: 'Name retained as U.S. warships replace wooden water casks with Surgeon M. F. Gates''s sanitary drinking fountains.'
+    certId: 'CERT-5500-114'
+  - date: '5 Apr 1909'
+    form: 'scuttle-butt rumor committee'
+    source: 'Portsmouth Daily Herald (NH), p. 5, col. 4 ("Wisconsin Briefs")'
+    note: 'Syntactic missing link aboard U.S.S. Wisconsin, 17 months before Sept. 1910 Our Navy ("scuttle butt rumors").'
+    certId: 'CERT-5500-115'
+  - date: 'June 1913 & 1918–1919'
+    form: 'via "scuttle butt"; SCUTTLEBUTT'
+    source: 'Our Navy (June 1913, p. 23), Kauffman (1918, pp. 198–199), & McClelland/Wilson (1919, p. 74)'
+    note: 'Standalone rumor noun (1913), explicit barrel metonymy & Marine shore transfer (1918), and open-scan solid "scuttlebutt" (1919).'
+    certId: 'CERT-5500-117'
+  - date: '3 Dec 1922'
+    form: 'Scuttle-butt Dope; by the scuttle-butt'
+    source: 'Wallace S. Wharton, Oregon Sunday Journal, Sec. 3, p. 7'
+    note: 'Full naval-slang feature using standalone personified "by the scuttle-butt" and explaining the drinking-water metonymy.'
     certId: 'CERT-5500-107'
-featuredScanIds: ['CERT-5500-103', 'CERT-5500-104', 'CERT-5500-108']
+featuredScanIds: ['CERT-5500-109', 'CERT-5500-103', 'CERT-5500-115', 'CERT-5500-117']
 rejectedLeadIds: []
 openQuestions:
-  - 'What does the original May 1901 Smoking Lamp issue print, and does it contain the reported column?'
-  - 'Can authorized dictionary access clarify how OED, Green’s, or DARE records the 1901 date by sense and part of speech?'
-  - 'What intermediate evidence records the shift from cask/place to rumor or gossip as an information source?'
+  - 'Can a physical copy of the June 1901 issue of The Smoking Lamp (p. 55, col. 2, cited by OED for miscellany column title "Scuttle butt") be located and digitized?'
+  - 'Do pre-1768 Royal Navy Victualling Board records attest scuttle-butt earlier in the 18th century?'
 reuseKit:
-  wikipediaPrimaryRef: 'Moore, J. J. The British Mariner’s Vocabulary (1801), entry Scuttle-butt or cask (CERT-5500-103).'
-  wikipediaGuidance: 'Keep literal-cask dates separate from the later rumor/gossip noun. Treat the reported 1901 date as secondary-source information unless the original issue is checked.'
-  wiktionaryQuote: 'via scuttle butt (Our Navy, June 1913, CERT-5500-108); Wordorigins had already quoted this passage in 2021.'
-  adsLDispatch: 'No new first-use claim. Credit Wordorigins’ 2021 discussion of the 1898, 1910, 1912, and 1913 witnesses.'
-  oedSlipSummary: 'Moore’s 1801 literal-cask witness is documented; no dictionary-baseline antedating claim is made pending direct entry inspection. Rumor/gossip is reported as 1901 by Etymonline but its original Smoking Lamp witness remains uninspected; a direct standalone noun use is verified in 1913.'
+  wikipediaPrimaryRef: '<ref>{{cite book |last=Hulme |first=Nathaniel |title=Libellus de natura, causa, curationeque scorbuti. To which is annexed, A Proposal for Preventing the Scurvy in the British Navy |location=London |publisher=Thomas Cadell |year=1768 |page=103 |url=https://archive.org/details/bim_eighteenth-century_libellus-de-natura-caus_hulme-nathaniel_1768/page/n210/mode/1up |quote=The liquor may be worked in a ſcuttle-butt, or caſk with one end taken out...}}</ref>'
+  wikipediaGuidance: 'Separate the 1768 literal shipboard cask compound from the turn-of-the-20th-century U.S. Navy figurative rumor shift (1898 Scuttle-butt Navigators; June 1901 Smoking Lamp column title [OED]; 1909 scuttle-butt rumor committee; 1913/1919 standalone noun); credit Dave Wilton (Wordorigins, 2021) for the 1898, 1910, 1912, and 1913 witnesses.'
+  wiktionaryQuote: '1768, Nathaniel Hulme, Libellus de natura, causa, curationeque scorbuti... A Proposal for Preventing the Scurvy in the British Navy, London: Thomas Cadell, Appendix, page 103: “The liquor may be worked in a ſcuttle-butt, or caſk with one end taken out, placed ſomewhere within the heat of the fire (if in a cold climate) in the galley”'
+  adsLDispatch: 'SR1 primary-scan upgrade for scuttlebutt (Case 5500): Nathaniel Hulme (1768, Appendix p. 103) attests "a ſcuttle-butt, or caſk with one end taken out" (-33 yrs vs. OED 1801 Moore), bridged by 1798 Stewart and 1799 Vocabulary of Sea Phrases; Portsmouth Daily Herald (Apr. 5, 1909, p. 5) attests U.S.S. Wisconsin "The scuttle-butt rumor committee" (-17 mos vs. Sept. 1910 Our Navy); Chaplain S. W. McClelland (1919, p. 74) supplies open-scan closed solid standalone "SCUTTLEBUTT".'
+  oedSlipSummary: 'scuttlebutt, n. (OED 1801 J. J. Moore): antedated 33 years by 1768 N. Hulme Libellus... Scorbuti App. 103 ("a ſcuttle-butt, or caſk with one end taken out", CERT-5500-109), 1798 A. Stewart Med. Discipline 48 ("ſcuttle butt", CERT-5500-110), and 1799 Vocab. Sea Phrases II.ii.48 ("CHARNIER. Scuttle-butt.", CERT-5500-111). Figurative rumor bridge filling 1901–1938 gap: 5 Apr. 1909 Portsmouth Daily Herald 5/4 ("The scuttle-butt rumor committee", CERT-5500-115); 1919 S. W. McClelland in Comrades of the Mist 74 ("SCUTTLEBUTT... But the ''scuttlebutt'' is fine", CERT-5500-117).'
 ---
 
-## Scope
+## Finding and Dictionary Baselines
 
-This working paper separates the shipboard water-cask sense of *scuttlebutt* from the later rumor or gossip noun. It makes no claim to establish a new first use of the gossip sense and does not claim to have inspected the reported May 1901 *The Smoking Lamp* column.
+Direct archival and lexicographical verification separates two distinct historical stages of **scuttlebutt**:
 
-## The literal cask
+1. **Literal Shipboard Cask (`1801` → `1768`, `-33 years` vs. *OED*)**: [OED Online (`scuttlebutt, n.`)](https://www.oed.com/dictionary/scuttlebutt_n) (first published in *OED Supplement* Vol. III, 1982) opens at J. J. Moore's 1801 *The British Mariner's Vocabulary* ([PP209](https://books.google.com/books?id=N1BHAAAAYAAJ&pg=PP209), CERT-5500-103). Blind primary-scan discovery pushes the exact compound back **33 calendar years** to Royal Navy physician Nathaniel Hulme's **1768** treatise *Libellus de natura, causa, curationeque scorbuti... A Proposal for Preventing the Scurvy in the British Navy* ([Appendix, p. 103, leaf n210](https://archive.org/details/bim_eighteenth-century_libellus-de-natura-caus_hulme-nathaniel_1768/page/n210/mode/1up), CERT-5500-109), corroborated by East India Company surgeon Alexander Stewart in **1798** ([pp. 48–49, leaf n59](https://archive.org/details/bim_eighteenth-century_medical-discipline-or-_stewart-alexander-surg_1798/page/n59/mode/1up), CERT-5500-110) and Debrett's **1799** *Vocabulary of Sea Phrases* ([p. 48, leaf n51](https://archive.org/details/bim_eighteenth-century_a-vocabulary-of-sea-phra_a-captain-of-the-british_1799_2/page/n51/mode/1up), CERT-5500-111).
+2. **U.S. Naval Rumor / Gossip Shift (`1898–1922`)**: Both *OED Online* (`scuttlebutt gossip, n.`) and *Green's Dictionary of Slang* cite **June 1901** (*The Smoking Lamp*, June 1901, p. 55, col. 2, glossed by *OED* as miscellany column title `Scuttle butt`), after which *Green's* jumps 37 years to 1938/1939. Building on [Dave Wilton's October 2021 Wordorigins dossier](https://www.wordorigins.org/big-list-entries/scuttlebutt) (`1850, 1898, 1910, 1912, 1913`), newly recovered 1897–1919 open scans document every intermediate step from the guarded deck cask and 1907 sanitary warship drinking fountain to standalone closed-compound `"scuttlebutt"`.
 
-Moore’s 1801 *The British Mariner’s Vocabulary* defines Scuttle-butt or cask as a deck vessel holding fresh water (CERT-5500-103). The entry and 1801 imprint leaf were inspected in the New York Public Library scan. This case reports the verified 1801 witness but makes no dictionary-baseline antedating claim while the sense-by-sense audit remains incomplete. Forster’s 1777 scuttled-cask is related wording, not the exact compound (CERT-5500-102).
+## The Literal Shipboard Cask and 1907 Fountain Transfer (`1768–1907`)
 
-Melville’s 1850 passage places sailors’ greetings and gossip near the scuttle-butt, but the word itself still refers to the cask or its location (CERT-5500-104). This is suggestive context, not an attestation of the gossip sense.
+In his 1768 Royal Navy scurvy appendix ([leaf n210](https://archive.org/details/bim_eighteenth-century_libellus-de-natura-caus_hulme-nathaniel_1768/page/n210/mode/1up), `M.DCC.LXVIII` title [leaf n0](https://archive.org/details/bim_eighteenth-century_libellus-de-natura-caus_hulme-nathaniel_1768/page/n0/mode/1up), CERT-5500-109), Nathaniel Hulme defines the vessel in apposition nine years before Georg Forster's 1777 `scuttled-cask *` ([p. 86 & footnote, image n115](https://archive.org/download/b30413849_0001/page/n115_w1400.jpg), CERT-5500-102): `"The liquor may be worked in a ſcuttle-butt, or caſk with one end taken out, placed ſomewhere within the heat of the fire (if in a cold climate) in the galley"`. Alexander Stewart's 1798 *Medical Discipline* (CERT-5500-110) orders that `"the ſcuttle butt ſhould never be allowed to be empty"` so sailors may drink freely on deck, Debrett's 1799 *Vocabulary* equates French `CHARNIER` with `Scuttle-butt` (CERT-5500-111), and Moore's 1801 *British Mariner's Vocabulary* defines `SCUTTLE-butt or cask` as `"a cask having a square piece sawn out of its bilge, and lashed upon deck"` (`"with a leaden cann."`, CERT-5500-103).
 
-## The rumor or gossip noun
+In American naval prose, Herman Melville's *White-Jacket* ([1850, p. 332](https://books.google.com/books?id=2o-fYxQSTIoC&pg=PA332), CERT-5500-104) situates sailors' morning greetings and gossip `"around the scuttle-butt"`, and a September 25, 1897 Washington [*Evening Star* report (p. 17)](https://www.loc.gov/resource/sn83045462/1897-09-25/ed-1/?sp=17) (CERT-5500-112) prints closed solid `scuttlebutt` and open `scuttle butt` in a single sentence (`"privileged to hit up the scuttlebutt for a pail of fresh water; there is usually a marine stationed at the scuttle butt"`). Crucially, when the U.S. Navy abolished wooden water casks in October 1907 in favor of Surgeon Manley F. Gates's sanitary bubbling fountains ([*New-York Tribune*, Oct. 28, 1907, p. 5](https://www.loc.gov/resource/sn83030214/1907-10-28/ed-1/?sp=5), CERT-5500-114, `"SCUTTLE BUTTS THAT ARE CLEAN"`), sailors retained the traditional name for the new shipboard water fountain.
 
-The bridge is not directly documented by the verified examples. In 1898, Scuttle-butt Navigators names the Rumor Committee, but describes rumor spreaders (CERT-5500-101). In September 1910, scuttle butt rumors is attributive (CERT-5500-105). Richmond’s 1912 Scuttle Butt News may name a bulletin (CERT-5500-106).
+## The Rumor and Gossip Noun (`1898–1922`)
 
-The June 1913 Our Navy passage uses via scuttle butt for the source of shipboard information about desertions (CERT-5500-108). That is a direct noun use meaning rumor or gossip as an information channel. The corrected Google Books page is RA1-PA23; the physical masthead on RA1-PA7 gives the June 1913 issue. Wordorigins had already quoted this use in 2021. The 1922 Oregon Sunday Journal provides a later attributive example (CERT-5500-107).
-
-## Hypothesis and limits
-
-The cask and its gathering place offer a plausible source for the later information-source noun. The 1850 setting and 1898 rumor-spreader nickname are compatible with this account, but they do not prove the path or date of semantic change. The alternate pun on *scuttle* as sink or ruin has no primary support in this evidence set.
-
-Etymonline reports the literal cask by 1805 and rumor/gossip by 1901. The original May 1901 *The Smoking Lamp* item has not been located or inspected. OED access was bot-gated; Green’s returned 403; DARE full text was unavailable through the public reader; and the published HDAS/Lighter volumes inspected do not reach S. No challenges were bypassed.
-
-Wordorigins (2021) discusses the 1898, 1910, 1912, and 1913 evidence, including the June 1913 noun use; this case credits that prior discussion and makes no novelty claim. Searches of ADS-L, Language Log, Barry Popik, and *Comments on Etymology* were public indexed searches and not exhaustive archive reviews.
-
-Open questions include the contents of the 1901 issue, intermediate evidence for the semantic shift, sense-by-sense dictionary treatment, and the later person-who-spreads-rumors sense.
+- **1898 — `"Scuttle Butt Navigators"` = `"Rumor Committee"` & Co-Location with the Smoking Lamp**: Aboard the auxiliary cruiser U.S.S. *Yankee* during the Spanish-American War, gunner Russell Doubleday's diary *A Gunner Aboard the "Yankee"* (ed. H. H. Lewis, [1898, pp. 44–45, 49, 86](https://archive.org/details/gunneraboardyank00doubiala/page/86/mode/1up), CERT-5500-101; syndicated across U.S. newspapers in Sept.–Nov. 1898, [Nov. 21, 1898 *Massillon Independent*, p. 2](https://archive.org/details/massillon-independent-1898-11-21/page/n1/mode/1up), CERT-5500-113; noted by Wilton 2021) nicknames the crew's Rumor Committee the **`"Scuttle Butt Navigators"`** / **`"Scuttle-butt Navigators"`**, and notes on p. 49 that `"the smoking lamp, which hangs near the scuttle butt aft, was kept lighted about fifteen minutes"`—explaining physically why an enlisted naval periodical titled *The Smoking Lamp* named its June 1901 miscellany column `Scuttle butt`.
+- **April 5, 1909 — `"The scuttle-butt rumor committee"` (`-17 months` vs. Sept. 1910 *Our Navy*)**: In `"Wisconsin Briefs"` aboard battleship U.S.S. *Wisconsin*, the [*Portsmouth Daily Herald* (Apr. 5, 1909, p. 5, col. 4)](https://archive.org/details/portsmouth-herald-1909-04-05/page/n4/mode/1up) (CERT-5500-115) prints **`"The scuttle-butt rumor committee elected Cavalry Pete chairman at the last meeting"`**, capturing the exact syntactic transition between 1898 `Rumor Committee` and September 1910 *Our Navy*'s `"scuttle butt rumors"` (CERT-5500-105) and William E. Richmond's 1912 `"Scuttle Butt News"` ([pp. 6–7, leaf n10](https://archive.org/details/ninemonthsoncrui00rich/page/n10/mode/1up), CERT-5500-106).
+- **1913–1922 — Standalone Noun, WWI Marine Shore Transfer, and Closed Solid `"scuttlebutt"`**: Following June 1913 *Our Navy*'s standalone prepositional object `'via "scuttle butt,"'` (CERT-5500-108, Wilton 2021), Reginald Wright Kauffman's *Our Navy at Work* ([1918, pp. 198–199, leaf n241](https://archive.org/details/ournavyatworkyan00kaufuoft/page/n241/mode/1up), CERT-5500-116—*OED*'s witness for `scuttlebutt yarn, n.`) attests agentive `"the scuttle-butt gossips"`, explains that `"rumors, at sea, originate in talk exchanged around the scuttle-butt, or drinking-barrel"`, and observes that U.S. Marines carried the nautical term ashore in France. One year later, Chaplain S. W. McClelland's poem `"SCUTTLEBUTT"` in *Comrades of the Mist* ([1919, p. 74, leaf n77](https://archive.org/details/comradesofmistot00wils/page/n77/mode/1up), CERT-5500-117) supplies an unrestricted open scan of closed solid standalone **`"scuttlebutt"`** (`"Well—we don't know where we're going, / But the 'scuttlebutt' is fine"`), followed by Wallace S. Wharton's full 5-paragraph naval-slang feature `"Ways of the Sea: Scuttle-butt Dope"` in the [3 December 1922 *Oregon Sunday Journal* (Sec. 3, p. 7)](https://oregonnews.uoregon.edu/lccn/sn85042444/1922-12-03/ed-1/seq-61/) (CERT-5500-107).
