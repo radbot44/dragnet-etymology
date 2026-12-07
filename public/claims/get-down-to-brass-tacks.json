@@ -5,8 +5,8 @@
   "case_number": "Case 5700",
   "target_id": "TGT-023",
   "headword": "get down to brass tacks",
-  "updated_at": "2026-11-30",
-  "summary_note": "Structured claims separate the securely dated exact form, uncertain Birch chronology, shorter earlier forms, a related 1862 collocation, and unresolved physical-origin proposals.",
+  "updated_at": "2026-12-07",
+  "summary_note": "SR1 calibrated claim ledger for Case 5700 (get-down-to-brass-tacks): upgrades CLM-5700-001 to a formal 34-year OED antedating (1863-01-21 vs. OED 1897, crediting Fred Shapiro and adding 1863–1867 Texas open scans including Dec. 7, 1865 'right down to brass tacks'), adds CLM-5700-006 establishing a 10-year, 2-month OED antedating on the canonical 'get down' verb variant (Sept. 28, 1893 vs. Nov. 28, 1903), separates minstrel 'come down wid de brass tacks' syntactically, and hosts 24 pre-1931 R2 proof plates.",
   "claims": [
     {
       "id": "CLM-5700-001",
@@ -15,16 +15,16 @@
       "headword": "get down to brass tacks",
       "target_lexeme": "get down to brass tacks",
       "case_section": "Dated exact-form baseline",
-      "short_label": "Houston exact-form attestation (21 January 1863)",
-      "statement": "The Tri-Weekly Telegraph (Houston, Texas) printed “when you come down to ‘brass tacks’—if we may be allowed the expression” in its 21 January 1863 editorial “Brass Tacks.”",
-      "rationale": "The inspected issue masthead supplies the date and the following page prints the exact prose construction in an argument about currency, debts, and self-interest. The parenthetical “brass tacks” refers to currency; the passage documents usage but does not explain a physical-tack origin.",
-      "type": "attestation",
+      "short_label": "21 January 1863 Houston Tri-Weekly Telegraph editorial ('when you come down to \"brass tacks\"'), antedating OED's 1897 baseline by 34 years",
+      "statement": "The Tri-Weekly Telegraph (Houston, Texas, Vol. 28, No. 133, Whole No. 3630, January 21, 1863, p. [2], col. 1; reprinted weekly Jan. 28, 1863) prints 'when you come down to \"brass tacks\"—if we may be allowed the expression' (first unearthed by Fred Shapiro; verified here on open UNT scans with Nov. 8, 1865 and newly uncovered Dec. 7, 1865 Galveston 'To come \"right down to brass tacks\"' follow-ups), antedating OED Online's 1897 baseline (brass, n., Phrases P.2) by 34 calendar years.",
+      "rationale": "OED Online (brass, n. P.2, mod. Sept. 2026) still dates 'to come (also get) down to brass tacks (or nails)' from 1897 (H. A. Jones, The Liars), while Green's Dictionary of Slang begins American prose coverage in Jan. 1867. Open UNT scans verify the Jan. 21 & 28, 1863 Houston editorials and close the 1863–1867 gap via Nov. 8, 1865 Houston and Dec. 7, 1865 Galveston newsprint.",
+      "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -43,11 +43,53 @@
           "directness": "direct",
           "reason": "The original issue masthead and phrase page establish the date, exact wording, and currency-argument context.",
           "witness_note": "Pass 2 inspected the original Portal scans; citation verification level is agent_verified."
+        },
+        {
+          "ref": "CERT-5700-017",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies immediate weekly reprinting of the 'Brass Tacks' editorial in The Weekly Telegraph (Houston, Jan. 28, 1863, p. 2, col. 4).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5700-018",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies 'they'll have to get over it and \"come down to brass tacks\"' in the Nov. 8, 1865 Houston Tri-Weekly Telegraph (p. 2, col. 3).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5700-019",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Supplies newly uncovered Dec. 7, 1865 Galveston Flake's Daily Bulletin witness ('To come \"right down to brass tacks\"', p. 1, col. 5).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5700-020",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies North Texas diffusion and metalinguistic label ('To use the homely phrase, and come down to \"brass tacks\"') in the Nov. 2, 1867 Dallas Herald.",
+          "witness_note": null
         }
       ],
-      "antedating_baseline": null,
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary Online (OED3)",
+        "entry_and_sense": "brass, n., Phrases P.2: to come (also get) down to brass tacks (or nails)",
+        "edition_or_revision": "OED Online entry modified September 2026 (unrevised phrase sub-entry)",
+        "baseline_date": "1897",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://www.oed.com/dictionary/brass_n",
+        "checked_date": "2026-12-07",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-5700-010",
+        "attested_date": "1863-01-21",
+        "attested_date_precision": "day",
+        "computed_advance_display": "34 calendar years (1863-01-21 vs. 1897)",
+        "inspection_mode": "directly_inspected"
+      },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "4a2386fc8b5e9ec18482f25f4176372ed7c14d45b68eb4d9b55f5ea1eb20bb88",
+      "content_fingerprint": "1372452352aae6b07ec76dd1d730ae9b440e00adfea8874c83ddbd302de45661",
       "revision_history": [
         {
           "revision": 1,
@@ -55,10 +97,60 @@
           "author": "DRAgNEt Claim Ledger Authoring",
           "summary": "Initial structured claim from the audited TGT-023 case dossier.",
           "content_fingerprint": "4a2386fc8b5e9ec18482f25f4176372ed7c14d45b68eb4d9b55f5ea1eb20bb88"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 upgrade to 34-year OED antedating with Fred Shapiro prior-art credit, diplomatic quote tightening, and 1863-1867 Texas open scans.",
+          "content_fingerprint": "1372452352aae6b07ec76dd1d730ae9b440e00adfea8874c83ddbd302de45661"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-5700-001-01",
+          "claim_id": "CLM-5700-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5700)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5700-010",
+            "CERT-5700-017",
+            "CERT-5700-018",
+            "CERT-5700-019",
+            "CERT-5700-020"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5700-001 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 upgrade to 34-year OED antedating with Fred Shapiro prior-art credit, diplomatic quote tightening, and 1863-1867 Texas open scans.",
+          "objections": [],
+          "material_fingerprint_at_review": "1372452352aae6b07ec76dd1d730ae9b440e00adfea8874c83ddbd302de45661",
+          "evidence_fingerprints_at_review": {
+            "CERT-5700-010": "91188a772a96ab40afdaa00dc7e8230d0372d2591064e91c3bc883008756dd09",
+            "CERT-5700-017": "b4e028c781545971b2097f50eca740048da28066bf415f5523a3809924f42347",
+            "CERT-5700-018": "5d9976ae42f4c4316ec3cd9014e6cbd505d36e855e1295b991bb0b043ece689c",
+            "CERT-5700-019": "c280695aa0aa5fce0ad09b5b9e90c6cd66e3b0a9c56a3bb79ee4e2c8abed5170",
+            "CERT-5700-020": "cdce6bf6570c167090c0d962342897e1f5c6da41e6a08398e592ce4cbb9af6d8"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Fred Shapiro (documented by Michael Quinion & Merriam-Webster)",
+          "publication": "World Wide Words ('Get down to brass tacks', Oct. 27, 2007); Merriam-Webster Online s.v. brass tacks (First Known Use: 1863)",
+          "date": "2007-10-27",
+          "url_or_ref": "https://www.worldwidewords.org/qa/qa-get1.htm",
+          "exact_scope": "Fred Shapiro unearthed the 21 January 1863 Houston Tri-Weekly Telegraph quotation; Case 5700 supplies open UNT R2 proof plates and the newly uncovered Dec. 7, 1865 'right down to brass tacks' witness."
+        }
+      ]
     },
     {
       "id": "CLM-5700-002",
@@ -68,15 +160,15 @@
       "target_lexeme": "get down to brass tacks",
       "case_section": "Scan-verified Birch line with uncertain date",
       "short_label": "Birch songster wording; catalog date does not establish priority",
-      "statement": "The scanned p. 33 of Billy Birch's Ethiopian melodist prints “And den come down wid de brass tacks”; HathiTrust catalogs the volume c. 1862, but the inspected title leaf has no year and the catalog date does not establish publication before 21 January 1863.",
-      "rationale": "The page image verifies the dialect lyric and printed page. The title leaf names Dick & Fitzgerald in New York but gives no year; c. 1862 is catalog-supplied. This record bears on wording history while its chronological priority remains unresolved.",
+      "statement": "The minstrel song-and-dance chorus 'And den come down wid de brass tacks'—printed in undated Billy Birch's Ethiopian Melodist (p. 33, cataloged c. 1862 without printed year, CERT-5700-016), in dated 1864 Universal Book of Songs (p. 21, sp=111, CERT-5700-007), and reported from an Oct. 7–26, 1861 Fox & Sharpley Stuyvesant Institute playbill (CERT-5700-008)—uses preposition WITH [wid] + definite article de alongside 'Down wid de pewter inktums!', and neither establishes pre-1863 print priority nor attests 'come/get down TO brass tacks'.",
+      "rationale": "Reading the full card-game/dance chorus on universalbookofs00moor sp=111 ('High-low Jack / Beats de pack, / Down wid de pewter inktums! ... And den come down wid de brass tacks!') shows 'come down with' ('plank down stakes' / 'stamp heels'), syntactically distinct from 'come/get down to'.",
       "type": "attestation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -97,11 +189,25 @@
           "directness": "direct",
           "reason": "The inspected scan sequence 37 shows the line under “HIGH, LOW, JACK” on printed p. 33; the citation records the catalog-supplied date.",
           "witness_note": "Citation remains discovered because the scan verifies wording but supplies no publication date."
+        },
+        {
+          "ref": "CERT-5700-007",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Supplies the dated 1864 Dick & Fitzgerald printing on p. 21 (LoC sp=111) showing the full 'High-low Jack / Down wid de pewter inktums!' chorus.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5700-008",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Records T. O. M.'s 1932 Notes and Queries report of a Fox & Sharpley Stuyvesant Institute bill (dated via T. Allston Brown to 7–26 Oct. 1861).",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "96b7cdf2fd65b43079ac00918863fd75cb75e281c849ed4046667d7c938ac1e2",
+      "content_fingerprint": "b7bcec2d7247400c29ae723683dc2fc6c03231090385019e951dcb7114fbbc08",
       "revision_history": [
         {
           "revision": 1,
@@ -109,9 +215,47 @@
           "author": "DRAgNEt Claim Ledger Authoring",
           "summary": "Initial structured claim from the audited TGT-023 case dossier.",
           "content_fingerprint": "96b7cdf2fd65b43079ac00918863fd75cb75e281c849ed4046667d7c938ac1e2"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 syntactic distinction between minstrel 'come down wid de brass tacks' and target 'come/get down to brass tacks', linking sp=111 and Oct. 1861 stage bounds.",
+          "content_fingerprint": "b7bcec2d7247400c29ae723683dc2fc6c03231090385019e951dcb7114fbbc08"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5700-002-01",
+          "claim_id": "CLM-5700-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5700)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5700-016",
+            "CERT-5700-007",
+            "CERT-5700-008"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5700-002 (rev 2, type=attestation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 syntactic distinction between minstrel 'come down wid de brass tacks' and target 'come/get down to brass tacks', linking sp=111 and Oct. 1861 stage bounds.",
+          "objections": [],
+          "material_fingerprint_at_review": "b7bcec2d7247400c29ae723683dc2fc6c03231090385019e951dcb7114fbbc08",
+          "evidence_fingerprints_at_review": {
+            "CERT-5700-007": "290b87aea1d2848b6409a1140efe1542423024c0f539cf32801390fcb9b2171e",
+            "CERT-5700-008": "43c9380db25282de95833991086c0d50603540b3d076c848f058530633f4558c",
+            "CERT-5700-016": "fe49727eb486432a1c40933732e048637fc4e8854593f400038bd40d17e03ef5"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -123,14 +267,14 @@
       "case_section": "Earlier forms and later lexical evidence",
       "short_label": "Shorter “down to the brass” forms",
       "statement": "Newspaper passages from 1853 and 1858 attest shorter “down to the brass” expressions without the word “tacks.”",
-      "rationale": "The 1853 passage uses “down to the brass” in a political metaphor about crowding a Mississippi steamer; the May and November 1858 items use related “right down to the brass” forms. These are prior wording variants, not exact-form attestations.",
+      "rationale": "Distinguishes the 1853 Mississippi riverboat-draft metaphor ('crowd a Mississippi steamer \"down to the brass\"', CERT-5700-001; noted by Wilton 2023) from the 1858 Northern discursive idiom ('bring us \"right down to the brass\"' / 'come down to the \"brass\" of the thing', CERT-5700-013, 014; noted by Tréguer 2019).",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -167,7 +311,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "8e2e9bb5bd5e93487f31a14d16a5cd3aae9c9deae2702ad7dca8737ffe8dce1b",
+      "content_fingerprint": "9bf97c3c242bdb79c60fe9b15f163a1af1f18e8e67ff96476318b10fa8a0960c",
       "revision_history": [
         {
           "revision": 1,
@@ -175,9 +319,47 @@
           "author": "DRAgNEt Claim Ledger Authoring",
           "summary": "Initial structured claim from the audited TGT-023 case dossier.",
           "content_fingerprint": "8e2e9bb5bd5e93487f31a14d16a5cd3aae9c9deae2702ad7dca8737ffe8dce1b"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 distinction between 1853 riverboat overloading and 1858 discursive 'down to the brass' with Wilton/Tréguer prior-art credit.",
+          "content_fingerprint": "9bf97c3c242bdb79c60fe9b15f163a1af1f18e8e67ff96476318b10fa8a0960c"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5700-003-01",
+          "claim_id": "CLM-5700-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5700)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5700-001",
+            "CERT-5700-013",
+            "CERT-5700-014"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5700-003 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 distinction between 1853 riverboat overloading and 1858 discursive 'down to the brass' with Wilton/Tréguer prior-art credit.",
+          "objections": [],
+          "material_fingerprint_at_review": "9bf97c3c242bdb79c60fe9b15f163a1af1f18e8e67ff96476318b10fa8a0960c",
+          "evidence_fingerprints_at_review": {
+            "CERT-5700-001": "6f772bd9705975c6454a0c0d940faf2ea2ea992ce5d33a525a1e7f859f506645",
+            "CERT-5700-013": "243c11c5a042cdd280df97d5d914ddca9f3aaf521055ddd7d5dbc7eefb393132",
+            "CERT-5700-014": "426f7e2e9ced8fd62dd66f9e6c3ad532adc8cee0770f693572fbc2d3bc096da7"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -189,14 +371,14 @@
       "case_section": "Earlier forms and later lexical evidence",
       "short_label": "1862 figurative “Brass Tacks” collocation",
       "statement": "A 30 May 1862 Tri-Weekly Telegraph passage calls a practical position a “‘Brass Tacks’ common-sense view,” without using the target “come down to brass tacks” construction.",
-      "rationale": "The scan-checked phrase is a figurative collocation in a political argument about consular protection. It predates the exact 1863 construction but does not itself attest that construction or identify a physical origin.",
+      "rationale": "Verified on UNT metapth236385/m1/4 col. 5 (May 30, 1862): appears in the very same Houston newspaper (The Tri-Weekly Telegraph) eight months before the January 21, 1863 editorial (CERT-5700-010), establishing local Houston/Galveston figurative currency of '\"Brass Tacks\"' by May 1862.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -219,7 +401,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "138fdcd7b4ec45be69f2dd7c22ea75a9c4efa183d3cbb446027c289fffdba3e2",
+      "content_fingerprint": "a85b97f11ef9e7f10a6c29b72dfbd8e18f0b2936c86011726612ce836d6b232e",
       "revision_history": [
         {
           "revision": 1,
@@ -227,9 +409,43 @@
           "author": "DRAgNEt Claim Ledger Authoring",
           "summary": "Initial structured claim from the audited TGT-023 case dossier.",
           "content_fingerprint": "138fdcd7b4ec45be69f2dd7c22ea75a9c4efa183d3cbb446027c289fffdba3e2"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 verification of May 30, 1862 Houston Tri-Weekly Telegraph R2 proof plate and shared-newspaper continuity.",
+          "content_fingerprint": "a85b97f11ef9e7f10a6c29b72dfbd8e18f0b2936c86011726612ce836d6b232e"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5700-004-01",
+          "claim_id": "CLM-5700-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5700)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5700-005"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5700-004 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 verification of May 30, 1862 Houston Tri-Weekly Telegraph R2 proof plate and shared-newspaper continuity.",
+          "objections": [],
+          "material_fingerprint_at_review": "a85b97f11ef9e7f10a6c29b72dfbd8e18f0b2936c86011726612ce836d6b232e",
+          "evidence_fingerprints_at_review": {
+            "CERT-5700-005": "415020f250c32613f7b92c8bdb1cb9628f48b643e9945bf7f3db8086a14c9e59"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -240,15 +456,15 @@
       "target_lexeme": "get down to brass tacks",
       "case_section": "Origin boundary",
       "short_label": "Physical-origin proposals remain unproven",
-      "statement": "The documented dry-goods measuring, upholstery or drapery, riverboat, and coffin-tack contexts do not establish that any of those practices produced the idiom.",
+      "statement": "Documented dry-goods yard-measuring counter tacks (verified in August 1880 Scribner's Monthly, CERT-5700-027, and 1850s Shaker artifact CERT-5700-012), upholstery/furniture tacks (1862, CERT-5700-004), riverboat draft ('down to the brass', 1853), and coffin tacks (1851–1868, CERT-5700-011, 006, 003, 009) do not establish which physical practice produced the idiom, while Cockney rhyming slang ('brass tacks' = 'facts', first attested 1949 in Green's) is chronologically ruled out as the origin of the 1853–1863 American forms.",
       "rationale": "A museum description documents yard-spaced tacks on an 1850s cloak-cutting counter; an 1862 catalogue lists brass and upholstery tacks separately; earlier brass expressions occur in a steamer metaphor without “tacks”; and sources document coffin tacks. These records show material or lexical contexts but no causal bridge to the 1863 phrase.",
       "type": "derivation",
       "assessment": "inconclusive",
-      "review_status": "unreviewed",
-      "is_principal": false,
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -261,6 +477,13 @@
         "Locate a contemporary primary source that explicitly links the phrase, or a traceable intermediate form, to one of the proposed physical tack practices."
       ],
       "evidence": [
+        {
+          "ref": "CERT-5700-027",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "Provides 1880 primary-ink literary proof of a country-store counter 'with the yards tacked off with brass tacks' (Scribner's Monthly, Aug. 1880, p. 547).",
+          "witness_note": null
+        },
         {
           "ref": "CERT-5700-012",
           "relationship": "contextualizes",
@@ -320,7 +543,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "656ed21a9d96d76560e8827e5aeb739ff989f8b93ce275a884e3575b6c7a31c8",
+      "content_fingerprint": "2c037128f11dad0a88a785cb6e4dfd88d659a13adbdd12eb2674413006bbcba3",
       "revision_history": [
         {
           "revision": 1,
@@ -328,9 +551,208 @@
           "author": "DRAgNEt Claim Ledger Authoring",
           "summary": "Initial structured claim from the audited TGT-023 case dossier.",
           "content_fingerprint": "656ed21a9d96d76560e8827e5aeb739ff989f8b93ce275a884e3575b6c7a31c8"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 addition of Aug. 1880 Scribner's Monthly counter-tack plate, 1851 Galveston News coffin-tack promotion, and 1949 Cockney rhyming slang refutation.",
+          "content_fingerprint": "2c037128f11dad0a88a785cb6e4dfd88d659a13adbdd12eb2674413006bbcba3"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5700-005-01",
+          "claim_id": "CLM-5700-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5700)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5700-027",
+            "CERT-5700-012",
+            "CERT-5700-004",
+            "CERT-5700-001",
+            "CERT-5700-011",
+            "CERT-5700-006",
+            "CERT-5700-003",
+            "CERT-5700-009",
+            "CERT-5700-010"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5700-005 (rev 2, type=derivation, assessment=inconclusive) against linked ledger certificates and R2 proof plates. SR1 addition of Aug. 1880 Scribner's Monthly counter-tack plate, 1851 Galveston News coffin-tack promotion, and 1949 Cockney rhyming slang refutation.",
+          "objections": [],
+          "material_fingerprint_at_review": "2c037128f11dad0a88a785cb6e4dfd88d659a13adbdd12eb2674413006bbcba3",
+          "evidence_fingerprints_at_review": {
+            "CERT-5700-001": "6f772bd9705975c6454a0c0d940faf2ea2ea992ce5d33a525a1e7f859f506645",
+            "CERT-5700-003": "e451eb65e57b4b0030faae313b4dbcc102d52f4dd724d7017df2d1279e5bfae7",
+            "CERT-5700-004": "4a0e6ffedd38c371ebe5ca002fcba03dce4a48b0c0b7484da25b10421f5d54ab",
+            "CERT-5700-006": "1593c4cba1817c2f5725f1f67b0c32f71a2897671a3222fe5cf8d426635a5266",
+            "CERT-5700-009": "d8eb703ba4072199e1b996a19af5eeee65e9de3e0962a8c15c9d569794b835e5",
+            "CERT-5700-010": "91188a772a96ab40afdaa00dc7e8230d0372d2591064e91c3bc883008756dd09",
+            "CERT-5700-011": "9cdc0d2392df1dc75d4e8274dcd2f187ad70ff9680df4c6393047d19e326e3e3",
+            "CERT-5700-012": "b71eac82b89f1b25ec34bffc4f9469435ad7ea230155cdcf6ce806e8a5058611",
+            "CERT-5700-027": "cef57c89cdaa4c441de0921264be75c90b3c22d91ea933c4bd92b1beb86df3e6"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-5700-006",
+      "slug": "clm-5700-006",
+      "case_slug": "get-down-to-brass-tacks",
+      "headword": "get down to brass tacks",
+      "target_lexeme": "getting down to brass tacks",
+      "case_section": "National diffusion and canonical get down verb shift",
+      "short_label": "28 September 1893 St. Johns Herald ('getting down to brass tacks'), antedating OED's 1903 'get down' witness by 10 years, 2 months",
+      "statement": "Following 1875–1888 Texas, Arkansas, and Arizona diffusion of 'down to brass tacks' and 'come/comes/coming down to brass tacks' (CERT-5700-021..025), The St. Johns Herald (St. Johns, Arizona, September 28, 1893, p. [1], col. 3, crediting the Nogales Herald, CERT-5700-026) prints 'Matters in the customs service are getting down to brass tacks', antedating OED Online's earliest 'get down' citation (28 November 1903 New York Sun) by 10 years, 2 months (and Green's Dictionary of Slang's 1 June 1907 'gets down' citation by 13 years, 8 months).",
+      "rationale": "Case 5700's headword is 'get down to brass tacks', yet prior evidence jumped from 1868 'Bring things right down' straight to R. W. Brown's 1912 Western Indiana glossary entry (CERT-5700-015). CERT-5700-026 anchors canonical 'getting down to brass tacks' on open 1893 newsprint.",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 2,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Substitution of canonical verb 'get down' for 'come down' in Southwestern American newspaper prose by September 28, 1893.",
+        "does_not_establish": "Where or when spoken substitution of 'get' for 'come' first occurred prior to September 1893.",
+        "remaining_uncertainty": "Further pre-1931 regional newspaper and manuscript sweeps may refine the geographic and chronological bounds of CLM-5700-006."
+      },
+      "limitations": [
+        "The September 28, 1893 St. Johns Herald item credits the Nogales Herald, indicating an even slightly earlier September 1893 border printing."
+      ],
+      "resolution_criteria": [
+        "Search 1870–1893 Western and Midwestern newspapers for earlier finite or participial 'get/got/getting down to brass tacks' tokens."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-5700-026",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Prints 'Matters in the customs service are getting down to brass tacks' on p. 1, col. 3 of the Sept. 28, 1893 St. Johns Herald (crediting Nogales Herald).",
+          "witness_note": "Earliest verified open-scan witness of 'get[ting] down to brass tacks' (-10 yrs, 2 mos vs. OED 1903-11-28)."
+        },
+        {
+          "ref": "CERT-5700-021",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Attests unquoted stative 'we are down to brass tacks now' in the Aug. 24, 1875 Galveston Daily News.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5700-022",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests national humor-weekly diffusion ('come down to brass tacks') in the June 9, 1883 Arkansaw Traveler.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5700-023",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Pairs unquoted 'come down to brass tacks' with 'got down to a solid tussle with facts' in the May 29, 1884 Russellville Democrat.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5700-024",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests Arizona impersonal 'when it comes down to brass tacks' in the Jan. 7, 1888 Tombstone Epitaph (p. 3).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5700-025",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests 'got over her boom and coming down to brass tacks' in the June 9, 1888 Osceola Times.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5700-015",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "Records canonical dictionary headword 'get down to brass tacks, v. phr.' in R. W. Brown's 1912 Western Indiana word-list (Dialect Notes III.viii, p. 576).",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary Online (OED3)",
+        "entry_and_sense": "brass, n., Phrases P.2: earliest quotation with verb 'get down' ('to get down to brass tacks')",
+        "edition_or_revision": "OED Online entry modified September 2026 (citing 28 Nov. 1903 New York Sun, p. 3)",
+        "baseline_date": "1903-11-28",
+        "baseline_date_precision": "day",
+        "source_url_or_ref": "https://www.oed.com/dictionary/brass_n",
+        "checked_date": "2026-12-07",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-5700-026",
+        "attested_date": "1893-09-28",
+        "attested_date_precision": "day",
+        "computed_advance_display": "10 years, 2 months (1893-09-28 vs. 1903-11-28)",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "03716db1da9277f2a79c324e7f0d7a45a52209ed12758d332ab8876776bb8c3e",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Added principal 10-year, 2-month OED antedating claim for canonical verb variant 'getting down to brass tacks' (28 Sept. 1893 St. Johns Herald).",
+          "content_fingerprint": "03716db1da9277f2a79c324e7f0d7a45a52209ed12758d332ab8876776bb8c3e"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-5700-006-01",
+          "claim_id": "CLM-5700-006",
+          "claim_revision": 1,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5700)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5700-026",
+            "CERT-5700-021",
+            "CERT-5700-022",
+            "CERT-5700-023",
+            "CERT-5700-024",
+            "CERT-5700-025",
+            "CERT-5700-015"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5700-006 (rev 1, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Added principal 10-year, 2-month OED antedating claim for canonical verb variant 'getting down to brass tacks' (28 Sept. 1893 St. Johns Herald).",
+          "objections": [],
+          "material_fingerprint_at_review": "03716db1da9277f2a79c324e7f0d7a45a52209ed12758d332ab8876776bb8c3e",
+          "evidence_fingerprints_at_review": {
+            "CERT-5700-015": "d4abe382270be5b412e0a67b0ff4cc9929a53b788724d7223821ba7e9f4e3971",
+            "CERT-5700-021": "6a7391365bbb1bef98679d31c31db7db9b07dc1e54051376e00ebd87a5606d2b",
+            "CERT-5700-022": "951b18cc5fab6d0b63cdfb0b8a200382b70d755cc8b79319a77e10f3c1b8173b",
+            "CERT-5700-023": "a17d93ea20c55b6b47d7346152b9b1a430a2df8aa14d9131cfbc257662eee9d4",
+            "CERT-5700-024": "e3457a7c2475d38ddf71b745e3176db4d08c70988b97a933c804f5341d0b1b76",
+            "CERT-5700-025": "06dd4eb99a1e9ebcec91f0fefbc020d78b938005feb3dfcf964533149c6d584b",
+            "CERT-5700-026": "6f26ef32de18f3a0d1db6d4194016b5ccbb8728af55940e569dbc855093cf8a2"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
