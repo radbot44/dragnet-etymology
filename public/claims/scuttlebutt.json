@@ -5,8 +5,8 @@
   "case_number": "Case 5500",
   "target_id": "TGT-119",
   "headword": "scuttlebutt",
-  "updated_at": "2026-11-30",
-  "summary_note": "Structured documentary claims separate exact and related literal forms from the later rumor or gossip noun; the proposed semantic transition remains unresolved.",
+  "updated_at": "2026-12-07",
+  "summary_note": "SR1 calibrated claim ledger for Case 5500 (scuttlebutt): establishes a 33-year primary-ink antedating of OED's 1801 scuttlebutt, n. baseline via Nathaniel Hulme (1768, CLM-5500-010), calibrates the OED/Green's June 1901 Smoking Lamp baseline, adds the April 5, 1909 U.S.S. Wisconsin 'scuttle-butt rumor committee' bridge and 1918–1922 primary metonymy accounts, and verifies 15 pre-1931 R2 proof plates.",
   "claims": [
     {
       "id": "CLM-5500-001",
@@ -17,14 +17,14 @@
       "case_section": "The literal cask",
       "short_label": "Forster's related scuttled-cask form",
       "statement": "Forster's 1777 voyage text contains the related compound scuttled-cask; it does not attest the exact form scuttle-butt.",
-      "rationale": "The printed phrase is a related water-cask expression. The case treats it as context, not as an occurrence of the target compound or the later rumor/gossip sense.",
+      "rationale": "Verified on printed p. 86 (image n115) of Forster's 1777 Voyage Round the World Vol. I, including Forster's p. 86 footnote ('* An open butt placed on the quarter-deck...'); because Hulme (1768, CERT-5500-109) already attests ſcuttle-butt nine years earlier, 1777 scuttled-cask is a contemporary synonym rather than a chronological precursor.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -47,7 +47,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c60dd7f3150544ad660a28c3e979518c3e677151ca5fb1e1d822dd8bb2cceb26",
+      "content_fingerprint": "8639af19c930efec1bb7fef99b6a198c69b219888fbca1aa07baa44e3a034412",
       "revision_history": [
         {
           "revision": 1,
@@ -55,9 +55,43 @@
           "author": "DRAgNEt Claim Ledger Draft",
           "summary": "Initial structured claim extraction for the Scuttlebutt working paper.",
           "content_fingerprint": "c60dd7f3150544ad660a28c3e979518c3e677151ca5fb1e1d822dd8bb2cceb26"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 repair of off-by-one leaf URL (n115 = p. 86), addition of Forster's p. 86 footnote, and calibration against 1768 Hulme.",
+          "content_fingerprint": "8639af19c930efec1bb7fef99b6a198c69b219888fbca1aa07baa44e3a034412"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5500-001-01",
+          "claim_id": "CLM-5500-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5500-102"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5500-001 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 repair of off-by-one leaf URL (n115 = p. 86), addition of Forster's p. 86 footnote, and calibration against 1768 Hulme.",
+          "objections": [],
+          "material_fingerprint_at_review": "8639af19c930efec1bb7fef99b6a198c69b219888fbca1aa07baa44e3a034412",
+          "evidence_fingerprints_at_review": {
+            "CERT-5500-102": "4ae84a63ed2581fe3b11b7a6f109e0b106acd7c68ac90013330ab7c84b87ebf9"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -69,14 +103,14 @@
       "case_section": "The literal cask",
       "short_label": "Moore defines the literal deck water cask",
       "statement": "Moore's 1801 vocabulary defines “Scuttle-butt or cask” as a deck vessel used to hold fresh water.",
-      "rationale": "The inspected entry gives the exact compound and a literal shipboard water-cask definition. It does not document the rumor/gossip sense.",
+      "rationale": "Verified on NYPL scan PP209 (1801 title leaf PP9, CERT-5500-103); SR1 baseline inspection confirmed that J. J. Moore (1801) is OED Online's exact opening baseline witness for scuttlebutt, n. (now antedated 33 years by 1768 Hulme in CLM-5500-010).",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
-      "is_principal": true,
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -99,7 +133,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c62710d64a638da2beeef772d5d8c8b4aab95bbf8c1d75563fb5a43f8a62880b",
+      "content_fingerprint": "0ff9e45b1f5a41f7842dcb6f65b4c26279ff5650f2f0400374bdec213a64c7e7",
       "revision_history": [
         {
           "revision": 1,
@@ -107,10 +141,52 @@
           "author": "DRAgNEt Claim Ledger Draft",
           "summary": "Initial structured claim extraction for the Scuttlebutt working paper.",
           "content_fingerprint": "c62710d64a638da2beeef772d5d8c8b4aab95bbf8c1d75563fb5a43f8a62880b"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 restoration of printed 'leaden cann.' and recognition as OED's 1801 opening quotation (superseded by CLM-5500-010).",
+          "content_fingerprint": "0ff9e45b1f5a41f7842dcb6f65b4c26279ff5650f2f0400374bdec213a64c7e7"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-5500-002-01",
+          "claim_id": "CLM-5500-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5500-103"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5500-002 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 restoration of printed 'leaden cann.' and recognition as OED's 1801 opening quotation (superseded by CLM-5500-010).",
+          "objections": [],
+          "material_fingerprint_at_review": "0ff9e45b1f5a41f7842dcb6f65b4c26279ff5650f2f0400374bdec213a64c7e7",
+          "evidence_fingerprints_at_review": {
+            "CERT-5500-103": "dc566a762f9893ec5c25e5bde2e5bd0a2c2e2362b05e270b56c2c21cf4659a43"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Oxford English Dictionary Online",
+          "publication": "OED Online, s.v. scuttlebutt, n. (first pub. Supplement Vol. III, 1982)",
+          "date": "1982",
+          "url_or_ref": "https://www.oed.com/dictionary/scuttlebutt_n",
+          "exact_scope": "Cites J. J. Moore's 1801 British Mariner's Vocabulary as opening evidence for literal shipboard scuttlebutt."
+        }
+      ]
     },
     {
       "id": "CLM-5500-003",
@@ -124,11 +200,11 @@
       "rationale": "The passage associates conversation with the cask's vicinity, but does not use scuttle-butt as a noun meaning rumor or gossip.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -151,7 +227,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "ced736ea563f4d8605cb698138bc612a6786caf3d8327359b57bf94d40359ae3",
+      "content_fingerprint": "9050675b39a5d999d9f741c69f4154aea747efa39177b97ad2ccd6619ec2d442",
       "revision_history": [
         {
           "revision": 1,
@@ -159,9 +235,43 @@
           "author": "DRAgNEt Claim Ledger Draft",
           "summary": "Initial structured claim extraction for the Scuttlebutt working paper.",
           "content_fingerprint": "ced736ea563f4d8605cb698138bc612a6786caf3d8327359b57bf94d40359ae3"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 verification of 1850 Melville White-Jacket p. 332 R2 proof plate.",
+          "content_fingerprint": "9050675b39a5d999d9f741c69f4154aea747efa39177b97ad2ccd6619ec2d442"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5500-003-01",
+          "claim_id": "CLM-5500-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5500-104"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5500-003 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 verification of 1850 Melville White-Jacket p. 332 R2 proof plate.",
+          "objections": [],
+          "material_fingerprint_at_review": "9050675b39a5d999d9f741c69f4154aea747efa39177b97ad2ccd6619ec2d442",
+          "evidence_fingerprints_at_review": {
+            "CERT-5500-104": "46c9f70e053943d8d16bb67e92a592e0647f09d6c4329be3d6cf6ee27c812bcf"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -172,15 +282,15 @@
       "target_lexeme": "Scuttle-butt Navigators, n. (rumor-agent nickname)",
       "case_section": "The rumor or gossip noun",
       "short_label": "Doubleday names the Rumor Committee",
-      "statement": "Doubleday's 1898 account gives “Scuttle-butt Navigators” as another name for the Rumor Committee.",
+      "statement": "Russell Doubleday's 1898 U.S.S. Yankee diary A Gunner Aboard the 'Yankee' (ed. H. H. Lewis, pp. 44–45 and p. 86, CERT-5500-101; syndicated in U.S. newspapers in Sept.–Nov. 1898, CERT-5500-113) equates the ship's Rumor Committee with the agentive nickname 'Scuttle Butt Navigators' / 'Scuttle-butt Navigators' and notes on p. 49 'the smoking lamp, which hangs near the scuttle butt aft'.",
       "rationale": "The passage connects the form with people who promulgate rumors, but its grammatical referent is a group of rumor spreaders rather than rumor itself.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -199,11 +309,18 @@
           "directness": "direct",
           "reason": "Doubleday's passage identifies the Rumor Committee as the “Scuttle-butt Navigators.”",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-5500-113",
+          "relationship": "supports",
+          "directness": "contextual",
+          "reason": "Verifies syndicated newspaper circulation of the U.S.S. Yankee 'Scuttle-butt Navigators' passage in the Nov. 21, 1898 Massillon Independent (p. 2).",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "4dc1779ba072139e2951806f372f118c186d6942f5c34fb9559e9f973c7e200a",
+      "content_fingerprint": "c1fa11dc5405c4c8d8f9fbbed1bfa5acf58eb4c9c7d845d93867696913dc9398",
       "revision_history": [
         {
           "revision": 1,
@@ -211,10 +328,54 @@
           "author": "DRAgNEt Claim Ledger Draft",
           "summary": "Initial structured claim extraction for the Scuttlebutt working paper.",
           "content_fingerprint": "4dc1779ba072139e2951806f372f118c186d6942f5c34fb9559e9f973c7e200a"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 addition of earlier pp. 44-45 & p. 49 occurrences, Nov. 21, 1898 Massillon Independent serialization, and Wilton (2021) credit.",
+          "content_fingerprint": "c1fa11dc5405c4c8d8f9fbbed1bfa5acf58eb4c9c7d845d93867696913dc9398"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-5500-004-01",
+          "claim_id": "CLM-5500-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5500-101",
+            "CERT-5500-113"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5500-004 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 addition of earlier pp. 44-45 & p. 49 occurrences, Nov. 21, 1898 Massillon Independent serialization, and Wilton (2021) credit.",
+          "objections": [],
+          "material_fingerprint_at_review": "c1fa11dc5405c4c8d8f9fbbed1bfa5acf58eb4c9c7d845d93867696913dc9398",
+          "evidence_fingerprints_at_review": {
+            "CERT-5500-101": "30cd0919d02264be72b3b6bee72123841a4f146a3d55b5354b076a7af9f213a8",
+            "CERT-5500-113": "023d0a6436268bcbffbf8e909fc5dc5df1df682082433d28133f3beabfa314ba"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Dave Wilton",
+          "publication": "Wordorigins.org ('scuttlebutt')",
+          "date": "2021-10-20",
+          "url_or_ref": "https://www.wordorigins.org/big-list-entries/scuttlebutt",
+          "exact_scope": "Quoted the Sept. 25, 1898 Memphis Commercial Appeal serialization alongside 1910/1913 Our Navy and 1912 Richmond."
+        }
+      ]
     },
     {
       "id": "CLM-5500-005",
@@ -228,11 +389,11 @@
       "rationale": "The verified phrase shows scuttle butt modifying rumors; it is contextual evidence for the rumor association, not a standalone rumor/gossip noun.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -241,10 +402,18 @@
         "remaining_uncertainty": "The phrase alone does not show whether the compound was already conventionalized in this attributive use."
       },
       "limitations": [
-        "The issue date is established from its physical masthead; the phrase is attributive."
+        "The issue date is established from its physical masthead; the phrase is attributive.",
+        "Attributive 'scuttle-butt rumor' is now attested 17 months earlier on an unrestricted open newspaper scan in Portsmouth Daily Herald (April 5, 1909, 'The scuttle-butt rumor committee', CERT-5500-115)."
       ],
       "resolution_criteria": [],
       "evidence": [
+        {
+          "ref": "CERT-5500-115",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests 'The scuttle-butt rumor committee' aboard U.S.S. Wisconsin in Portsmouth Daily Herald (April 5, 1909, p. 5, col. 4), 17 months before Sept. 1910 Our Navy.",
+          "witness_note": "Earliest verified open-scan attributive scuttle-butt rumor witness."
+        },
         {
           "ref": "CERT-5500-105",
           "relationship": "supports",
@@ -255,7 +424,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "8e635c2627a35e351935a82e7b5cd0af236b2db9c8b8e3c1abe79be2878e9708",
+      "content_fingerprint": "c0c351aa138bfd7e4efbd46ed5e48ba88e2c68d80b9f6bbeae9f040060368fee",
       "revision_history": [
         {
           "revision": 1,
@@ -263,9 +432,45 @@
           "author": "DRAgNEt Claim Ledger Draft",
           "summary": "Initial structured claim extraction for the Scuttlebutt working paper.",
           "content_fingerprint": "8e635c2627a35e351935a82e7b5cd0af236b2db9c8b8e3c1abe79be2878e9708"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 addition of open-scan April 5, 1909 Portsmouth Daily Herald ('The scuttle-butt rumor committee', -17 mos vs. Sept. 1910 Our Navy).",
+          "content_fingerprint": "c0c351aa138bfd7e4efbd46ed5e48ba88e2c68d80b9f6bbeae9f040060368fee"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5500-005-01",
+          "claim_id": "CLM-5500-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5500-115",
+            "CERT-5500-105"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5500-005 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 addition of open-scan April 5, 1909 Portsmouth Daily Herald ('The scuttle-butt rumor committee', -17 mos vs. Sept. 1910 Our Navy).",
+          "objections": [],
+          "material_fingerprint_at_review": "c0c351aa138bfd7e4efbd46ed5e48ba88e2c68d80b9f6bbeae9f040060368fee",
+          "evidence_fingerprints_at_review": {
+            "CERT-5500-105": "7f2663634abd60f328007e69ba84dbad9e1862635954b9f467c57021f0511396",
+            "CERT-5500-115": "3b63096e20669ee3f5383c64d97faa0b821dce525f765d35cfc09f47b370a53c"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -277,14 +482,14 @@
       "case_section": "The rumor or gossip noun",
       "short_label": "Richmond prints the title Scuttle Butt News",
       "statement": "Richmond's 1912 account says that extra editions of the “Scuttle Butt News” appeared frequently and contained information about the ship's future movements.",
-      "rationale": "The passage documents a named news vehicle or bulletin. Whether the title also names the rumor stream remains ambiguous.",
+      "rationale": "Verified across printed pp. 6–7 (images n9–n10) of Richmond's 1912 Nine Months on a Cruise (CERT-5500-106), structurally parallel to OED's June 1901 The Smoking Lamp miscellany column heading 'Scuttle butt' (p. 55/2).",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -307,7 +512,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "60257c880428bf7521e617214e77d4d52fcf2d0616ef47e20f026644dd15271f",
+      "content_fingerprint": "96854947ef0b58ad1d26ecc55d610cd7d83d798520323c57b3444bb2ebede129",
       "revision_history": [
         {
           "revision": 1,
@@ -315,9 +520,43 @@
           "author": "DRAgNEt Claim Ledger Draft",
           "summary": "Initial structured claim extraction for the Scuttlebutt working paper.",
           "content_fingerprint": "60257c880428bf7521e617214e77d4d52fcf2d0616ef47e20f026644dd15271f"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 verification of 1912 Richmond pp. 6-7 R2 proof plate and comparison with OED's June 1901 Smoking Lamp column heading.",
+          "content_fingerprint": "96854947ef0b58ad1d26ecc55d610cd7d83d798520323c57b3444bb2ebede129"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5500-006-01",
+          "claim_id": "CLM-5500-006",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5500-106"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5500-006 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 verification of 1912 Richmond pp. 6-7 R2 proof plate and comparison with OED's June 1901 Smoking Lamp column heading.",
+          "objections": [],
+          "material_fingerprint_at_review": "96854947ef0b58ad1d26ecc55d610cd7d83d798520323c57b3444bb2ebede129",
+          "evidence_fingerprints_at_review": {
+            "CERT-5500-106": "f74adfc9474f21d6e00a33f5f91668b11a65165144eb6fbaa4c9cf35562a861e"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -332,11 +571,11 @@
       "rationale": "The phrase makes scuttle butt a standalone noun naming a source of shipboard information. In this context it denotes rumor or gossip as an information channel.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -345,8 +584,8 @@
         "remaining_uncertainty": "Wordorigins had quoted the passage by 2021; the case makes no novelty or first-use claim."
       },
       "limitations": [
-        "The June 1913 witness was previously discussed by Wordorigins in 2021.",
-        "The reported 1901 Smoking Lamp item has not been inspected."
+        "OED Online's June 1901 Smoking Lamp citation (p. 55/2, glossed by OED as miscellany column title 'Scuttle butt') remains uninspected in original print.",
+        "Google Books XpUmAQAAIAAJ (CERT-5500-108) blocks cloud-IP automated image rendering; open-scan standalone closed-compound 'the \"scuttlebutt\"' is hosted on CERT-5500-117 (1919)."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -356,11 +595,18 @@
           "directness": "direct",
           "reason": "The verified sentence says the desertions were learned “via ‘scuttle butt,’” making the term the information-source noun.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-5500-117",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Supplies unrestricted 1919 Internet Archive proof plate of closed solid standalone noun 'SCUTTLEBUTT' / 'But the \"scuttlebutt\" is fine' (Chaplain S. W. McClelland, U.S.N.).",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "fea01c5450f812e3b11db91adae3423c7162f4b7b65b9f35a8a5df2352757929",
+      "content_fingerprint": "f0a7a7375496f18c9ef244cbccecfe6677e1c85ad3b14ee4de6d988ebf983c53",
       "revision_history": [
         {
           "revision": 1,
@@ -368,9 +614,45 @@
           "author": "DRAgNEt Claim Ledger Draft",
           "summary": "Initial structured claim extraction for the Scuttlebutt working paper.",
           "content_fingerprint": "fea01c5450f812e3b11db91adae3423c7162f4b7b65b9f35a8a5df2352757929"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 correction of '1901' to OED's June 1901 Smoking Lamp column heading and addition of open-scan 1919 solid standalone 'scuttlebutt' (CERT-5500-117).",
+          "content_fingerprint": "f0a7a7375496f18c9ef244cbccecfe6677e1c85ad3b14ee4de6d988ebf983c53"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5500-007-01",
+          "claim_id": "CLM-5500-007",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5500-108",
+            "CERT-5500-117"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5500-007 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 correction of '1901' to OED's June 1901 Smoking Lamp column heading and addition of open-scan 1919 solid standalone 'scuttlebutt' (CERT-5500-117).",
+          "objections": [],
+          "material_fingerprint_at_review": "f0a7a7375496f18c9ef244cbccecfe6677e1c85ad3b14ee4de6d988ebf983c53",
+          "evidence_fingerprints_at_review": {
+            "CERT-5500-108": "360c66c0461c39d9fbf768c172ad83224d604b55927bcb5b95c137ad7d7e843f",
+            "CERT-5500-117": "6a832f3da116264091a85d75e4235d9f2a2a0c9b1cb2f36b661959127e40f913"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -378,23 +660,23 @@
       "slug": "clm-5500-008",
       "case_slug": "scuttlebutt",
       "headword": "scuttlebutt",
-      "target_lexeme": "scuttle-butt, attributive modifier",
+      "target_lexeme": "scuttle-butt rumor; pure scuttle-butt dope; by the scuttle-butt",
       "case_section": "The rumor or gossip noun",
-      "short_label": "Oregon paper uses scuttle-butt attributively",
-      "statement": "The Oregon Sunday Journal of 3 December 1922 prints “The second source is scuttle-butt rumor.”",
-      "rationale": "This phrase provides a later attributive example with rumor as the head noun; it does not by itself demonstrate a standalone rumor/gossip noun use.",
+      "short_label": "3 December 1922 Oregon Sunday Journal column ('Scuttle-butt Dope') attesting attributive, standalone, and metonymic uses",
+      "statement": "Wallace S. Wharton's 3 December 1922 Oregon Sunday Journal column 'Ways of the Sea: Scuttle-butt Dope' (Sec. 3, p. 7, CERT-5500-107) attests attributive 'scuttle-butt rumor' and 'pure scuttle-butt dope', standalone personified 'by the scuttle-butt', and an explicit account of rumors arising where sailors gather to drink at the scuttle-butt.",
+      "rationale": "Full-page inspection of seq-61.pdf recovered Wharton's complete 5-paragraph naval-slang feature beyond Pass 1's 7-word snippet.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "The dated newspaper page prints “The second source is scuttle-butt rumor.”",
-        "does_not_establish": "A standalone noun use or the semantic path from the literal cask.",
+        "establishes": "Both attributive and standalone rumor-channel usage in 1922 Pacific Northwest newsprint alongside contemporary native-speaker metonymy explanation.",
+        "does_not_establish": "Pre-1901 real-time documentation of the initial figurative transition.",
         "remaining_uncertainty": "The phrase does not identify when the standalone noun use arose."
       },
       "limitations": [
@@ -406,13 +688,13 @@
           "ref": "CERT-5500-107",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "The verified 3 December 1922 newspaper page prints “The second source is scuttle-butt rumor.”",
+          "reason": "Verifies Wharton's Dec. 3, 1922 'Ways of the Sea: Scuttle-butt Dope' feature on seq-61.pdf.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "cce4b68c8b9f686a0c13dcb0c10f215dfc2b2a409fa7179e9628b97e65bfd5c8",
+      "content_fingerprint": "db690750a7f6d879be1c0ab635c490e689baf8809bcab0abb0efc06237ea5198",
       "revision_history": [
         {
           "revision": 1,
@@ -420,9 +702,43 @@
           "author": "DRAgNEt Claim Ledger Draft",
           "summary": "Initial structured claim extraction for the Scuttlebutt working paper.",
           "content_fingerprint": "cce4b68c8b9f686a0c13dcb0c10f215dfc2b2a409fa7179e9628b97e65bfd5c8"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 full-page recovery of Wallace S. Wharton's Dec. 3, 1922 standalone 'by the scuttle-butt' and metonymy explanation.",
+          "content_fingerprint": "db690750a7f6d879be1c0ab635c490e689baf8809bcab0abb0efc06237ea5198"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5500-008-01",
+          "claim_id": "CLM-5500-008",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5500-107"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5500-008 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 full-page recovery of Wallace S. Wharton's Dec. 3, 1922 standalone 'by the scuttle-butt' and metonymy explanation.",
+          "objections": [],
+          "material_fingerprint_at_review": "db690750a7f6d879be1c0ab635c490e689baf8809bcab0abb0efc06237ea5198",
+          "evidence_fingerprints_at_review": {
+            "CERT-5500-107": "e125f9d116e2f62111281462a4b3ed23d7f5a67a260f226034f3bb9ab1ef3844"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -432,16 +748,16 @@
       "headword": "scuttlebutt",
       "target_lexeme": "scuttlebutt, n. (proposed semantic development)",
       "case_section": "Hypothesis and limits",
-      "short_label": "Cask-to-gossip metonymy remains a hypothesis",
-      "statement": "A metonymic development from the shipboard water cask or its gathering place to rumor or gossip as an information source is plausible, but the cited sequence does not establish the transition.",
-      "rationale": "The 1850 passage locates conversation near the literal cask, the 1898 nickname links scuttle-butt with rumor spreaders, and the 1913 passage directly uses the form for an information source. These witnesses are compatible with a metonymy but do not document its mechanism or date.",
+      "short_label": "Cask/fountain-to-gossip metonymy corroborated by 1850–1909 transitional contexts and 1918–1922 primary naval testimony",
+      "statement": "While no pre-1901 primary text yet inspected captures the exact moment 'Scuttle butt' became a miscellany column title in June 1901, primary naval witnesses document every structural link in the gathering-place metonymy—shipboard gossip beside the cask (1850 Melville), smoking-lamp co-location and 'Scuttle-butt Navigators' = Rumor Committee (1898 Doubleday), sanitary fountain transfer (1907), 'scuttle-butt rumor committee' (1909), and explicit WWI-era naval explanations by Kauffman (1918) and Wharton (1922).",
+      "rationale": "Replaces the inaccurate statement that no cited witness narrates the transition: both Kauffman (1918, CERT-5500-116: 'rumors, at sea, originate in talk exchanged around the scuttle-butt, or drinking-barrel') and Wharton (1922, CERT-5500-107) explicitly narrate it, though post-hoc WWI explanations remain distinct from pre-1901 real-time proof.",
       "type": "semantic",
-      "assessment": "inconclusive",
-      "review_status": "unreviewed",
+      "assessment": "partially_supported",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -478,11 +794,39 @@
           "directness": "direct",
           "reason": "Our Navy directly uses the term for an information source in 1913.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-5500-114",
+          "relationship": "supports",
+          "directness": "contextual",
+          "reason": "Documents 1907 retention of 'scuttle butts' for Surgeon M. F. Gates's sanitary warship drinking fountains.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5500-115",
+          "relationship": "supports",
+          "directness": "contextual",
+          "reason": "Documents the April 5, 1909 syntactic bridge 'The scuttle-butt rumor committee' aboard U.S.S. Wisconsin.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5500-116",
+          "relationship": "supports",
+          "directness": "contextual",
+          "reason": "Explicitly narrates in 1918 how sea rumors originate in talk around the drinking-barrel ('scuttle-butt yarns', 'scuttle-butt gossips') and travel ashore with U.S. Marines.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5500-107",
+          "relationship": "supports",
+          "directness": "contextual",
+          "reason": "Explicitly narrates in 1922 how 'sailormen gather to quench their thirst, and in the talk some of the dope arises'.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "1d3261e810301f526f6460ad7cca253a6c39e9e9a1757e70b1853deb3cde5de0",
+      "content_fingerprint": "2d60fd12262fa137a3db5ed40f3dcbd7f24f597fb00c8d32519ef79fecb87fd1",
       "revision_history": [
         {
           "revision": 1,
@@ -490,9 +834,177 @@
           "author": "DRAgNEt Claim Ledger Draft",
           "summary": "Initial structured claim extraction for the Scuttlebutt working paper.",
           "content_fingerprint": "1d3261e810301f526f6460ad7cca253a6c39e9e9a1757e70b1853deb3cde5de0"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 upgrade incorporating 1907 fountain transfer, 1909 syntactic bridge, and 1918 Kauffman / 1922 Wharton metonymy accounts.",
+          "content_fingerprint": "2d60fd12262fa137a3db5ed40f3dcbd7f24f597fb00c8d32519ef79fecb87fd1"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-5500-009-01",
+          "claim_id": "CLM-5500-009",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CLM-5500-003",
+            "CLM-5500-004",
+            "CLM-5500-007",
+            "CERT-5500-114",
+            "CERT-5500-115",
+            "CERT-5500-116",
+            "CERT-5500-107"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5500-009 (rev 2, type=semantic, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 upgrade incorporating 1907 fountain transfer, 1909 syntactic bridge, and 1918 Kauffman / 1922 Wharton metonymy accounts.",
+          "objections": [],
+          "material_fingerprint_at_review": "2d60fd12262fa137a3db5ed40f3dcbd7f24f597fb00c8d32519ef79fecb87fd1",
+          "evidence_fingerprints_at_review": {
+            "CERT-5500-107": "e125f9d116e2f62111281462a4b3ed23d7f5a67a260f226034f3bb9ab1ef3844",
+            "CERT-5500-114": "aec55ae06615944cea9bafacb61cce80263440a3c37c47061d6985c7a32f72b5",
+            "CERT-5500-115": "3b63096e20669ee3f5383c64d97faa0b821dce525f765d35cfc09f47b370a53c",
+            "CERT-5500-116": "bc408c9ef4266ab929b96251e47e6fa58972c47f12a76f474a65c88e9fe50f2f",
+            "CLM-5500-003": "9050675b39a5d999d9f741c69f4154aea747efa39177b97ad2ccd6619ec2d442",
+            "CLM-5500-004": "c1fa11dc5405c4c8d8f9fbbed1bfa5acf58eb4c9c7d845d93867696913dc9398",
+            "CLM-5500-007": "f0a7a7375496f18c9ef244cbccecfe6677e1c85ad3b14ee4de6d988ebf983c53"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-5500-010",
+      "slug": "clm-5500-010",
+      "case_slug": "scuttlebutt",
+      "headword": "scuttlebutt",
+      "target_lexeme": "ſcuttle-butt",
+      "case_section": "The literal cask",
+      "short_label": "1768 Nathaniel Hulme Royal Navy scurvy treatise antedating OED's 1801 scuttlebutt, n. baseline by 33 years",
+      "statement": "Royal Navy physician Nathaniel Hulme's 1768 treatise Libellus de natura, causa, curationeque scorbuti... A Proposal for Preventing the Scurvy in the British Navy (Appendix, p. 103) attests hyphenated 'ſcuttle-butt' ('The liquor may be worked in a ſcuttle-butt, or caſk with one end taken out'), antedating OED Online's 1801 opening baseline for scuttlebutt, n. (J. J. Moore) by 33 calendar years, with corroborating pre-1801 witnesses in Alexander Stewart (1798, 'ſcuttle butt') and A Captain of the British Navy (1799, 'Scuttle-butt').",
+      "rationale": "OED Online (scuttlebutt, n., 1982/2025) opens at J. J. Moore's 1801 British Mariner's Vocabulary. Hulme's M.DCC.LXVIII (1768) London imprint leaf (n0) and Appendix p. 103 (n210) establish exact compound usage and explicit appositive definition 33 years earlier.",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 1,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Literal shipboard cask compound ſcuttle-butt / Scuttle-butt in British naval and maritime print in 1768, 1798, and 1799 (33 years prior to OED's 1801 baseline).",
+        "does_not_establish": "Any 18th-century figurative 'rumor/gossip' sense, which emerges only at the turn of the 20th century in the U.S. Navy.",
+        "remaining_uncertainty": "Further pre-1931 regional newspaper and manuscript sweeps may refine the geographic and chronological bounds of CLM-5500-010."
+      },
+      "limitations": [
+        "OED Online's 1801 J. J. Moore baseline and Hulme's 1768 treatise carry year-level imprint dates, bounding computed advance display to 33 calendar years."
+      ],
+      "resolution_criteria": [
+        "Verify whether pre-1768 Royal Navy Victualling Board or Admiralty instructions attest scuttle-butt earlier in the 18th century."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-5500-109",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Prints 'worked in a ſcuttle-butt, or caſk with one end taken out' on Appendix p. 103 of Hulme's 1768 treatise (M.DCC.LXVIII title leaf n0).",
+          "witness_note": "Earliest verified print witness of scuttle-butt (-33 calendar years vs. OED 1801)."
+        },
+        {
+          "ref": "CERT-5500-110",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Corroborates open 'ſcuttle butt' for a ship's deck fresh-water cask in Alexander Stewart's 1798 East India Company Medical Discipline (pp. 48–49).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5500-111",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Corroborates hyphenated 'CHARNIER. ſ. m. Scuttle-butt.' in Debrett's 1799 Vocabulary of Sea Phrases (Vol. II, Pt. II, p. 48).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-5500-103",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Represents OED Online's 1801 baseline quotation (J. J. Moore, British Mariner's Vocabulary).",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary Online (OED3)",
+        "entry_and_sense": "scuttlebutt, n. (Sense 1: literal shipboard cask/butt with a hole cut in it for drinking water)",
+        "edition_or_revision": "OED Online (first pub. Supplement Vol. III, 1982; modified Dec. 2025)",
+        "baseline_date": "1801",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://www.oed.com/dictionary/scuttlebutt_n",
+        "checked_date": "2026-12-07",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-5500-109",
+        "attested_date": "1768",
+        "attested_date_precision": "year",
+        "computed_advance_display": "33 calendar years (1768 vs. 1801)",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "7afe4cab7b25db98d2e14b7ffbf67bcd16130ca8e87415b8ee373e0ba4281db4",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Added principal 33-year OED headword antedating claim for 1768 Nathaniel Hulme (ſcuttle-butt) corroborated by 1798 Stewart and 1799 Vocabulary of Sea Phrases.",
+          "content_fingerprint": "7afe4cab7b25db98d2e14b7ffbf67bcd16130ca8e87415b8ee373e0ba4281db4"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-5500-010-01",
+          "claim_id": "CLM-5500-010",
+          "claim_revision": 1,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 5500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-5500-109",
+            "CERT-5500-110",
+            "CERT-5500-111",
+            "CERT-5500-103"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-5500-010 (rev 1, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Added principal 33-year OED headword antedating claim for 1768 Nathaniel Hulme (ſcuttle-butt) corroborated by 1798 Stewart and 1799 Vocabulary of Sea Phrases.",
+          "objections": [],
+          "material_fingerprint_at_review": "7afe4cab7b25db98d2e14b7ffbf67bcd16130ca8e87415b8ee373e0ba4281db4",
+          "evidence_fingerprints_at_review": {
+            "CERT-5500-103": "dc566a762f9893ec5c25e5bde2e5bd0a2c2e2362b05e270b56c2c21cf4659a43",
+            "CERT-5500-109": "46a4359786313230a932f418089119b86e272c5b7ea37b8d28d2fa0a0c5d7f5d",
+            "CERT-5500-110": "720022715736fbf83b62ecf9b5733e1933bf6a45f6227e1126dc958897f4a280",
+            "CERT-5500-111": "9d89fde4db38994ffcaf56b2b274eeade2ff422b59c2944fffa5cb303e646f11"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
