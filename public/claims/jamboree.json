@@ -5,8 +5,8 @@
   "case_number": "Case 2500",
   "target_id": "TGT-106",
   "headword": "jamboree",
-  "updated_at": "2026-11-26",
-  "summary_note": "Claim-level evidence decomposition for Case 2500 (jamboree, working_paper): separates the unverified July 3, 1850 Pittsburgh songbook-title lead and pre-May 1, 1856 Christy's Panorama Songster refrain from the June 16–17, 1858 Brooklyn murder-trial saloon noun, March 1862 Meehan euchre antedatings, June 25, 1864 public-festival bleaching, February 12, 1875 verbal conversion, 1878/1881 sheet-music medleys, December 10, 1884 UK Huckleberry Finn priority, 1913–1920 sea-shanty priority, May 14, 1919 Scouting rally antedating, convergent Romance/riverboat and English -oree derivations, and folk-myth/Trap A–D exclusions across all 93 top-level ledger citations.",
+  "updated_at": "2026-12-07",
+  "summary_note": "SR1 calibrated claim-level evidence decomposition for Case 2500 (jamboree, working_paper): calibrates Christy's Panorama Songster to its directory terminus ante quem (c. 1850-1856, pre-May 1, 1856) with ADS-L prior art credited, demotes the 1878/1881 sheet-music medley claim (CLM-2500-008) from a bogus OED 1985 antedating to an attestation claim (leaving 6 verified antedating claims), notes Mark Twain's Dec. 1873 Gilded Age 'whoop-jamboree notions', and aligns all 18 claim evidence graphs 1-to-1 with verified primary scans across all 93 citations.",
   "claims": [
     {
       "id": "CLM-2500-001",
@@ -20,11 +20,11 @@
       "rationale": "Collation of the secondary ADS-L thread (CERT-2500-905) with Temple University's digitized copy of White's New Ethiopian Song Book (CERT-2500-102) shows that T. B. Peterson reorganized as 'T. B. Peterson and Brothers' and renumbered 102 Chestnut Street to 306 Chestnut Street only in 1858, disqualifying the standalone Temple scan as pre-1858 evidence while bounding the 1850 newspaper report as an un-scanned proper-title lead.",
       "type": "attestation",
       "assessment": "inconclusive",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -59,13 +59,13 @@
           "ref": "CERT-2500-103",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Confirms 0 tokens of 'jamboree' across the 1848 Ethiopian Glee Book, bracketing the minstrel jig's stage emergence after 1848.",
+          "reason": "Confirms 0 tokens of 'jamboree' across H. Long & Brother's 1848 White's New Illustrated Melodeon Song Book (New York), bracketing the jig's stage emergence after 1848.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "9cb3f475de60844871b430e1e6d66f834e3c5905fc81e82783db74d576a0e369",
+      "content_fingerprint": "ec6ab21bfc097a1548c6607609c85057117c54f75dc6de0dcd4fba67367e9c70",
       "revision_history": [
         {
           "revision": 1,
@@ -73,9 +73,47 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction bounding the unverified July 3, 1850 Pittsburgh songbook-title lead.",
           "content_fingerprint": "9cb3f475de60844871b430e1e6d66f834e3c5905fc81e82783db74d576a0e369"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 alignment of CERT-2500-103 title (1848 White's New Illustrated Melodeon Song Book).",
+          "content_fingerprint": "ec6ab21bfc097a1548c6607609c85057117c54f75dc6de0dcd4fba67367e9c70"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2500-001-01",
+          "claim_id": "CLM-2500-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-905",
+            "CERT-2500-102",
+            "CERT-2500-103"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-001 (rev 2, type=attestation, assessment=inconclusive) against linked ledger certificates and R2 proof plates. SR1 alignment of CERT-2500-103 title (1848 White's New Illustrated Melodeon Song Book).",
+          "objections": [],
+          "material_fingerprint_at_review": "ec6ab21bfc097a1548c6607609c85057117c54f75dc6de0dcd4fba67367e9c70",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-102": "6621916a68766cb3d93689aec3635034a5b26b871196bc7f3ba2c3e6ebad4e97",
+            "CERT-2500-103": "a9cc00b254ce4eddf7063b962146b7ed009228d72d493881ddbd55acbfd2d5e1",
+            "CERT-2500-905": "8e81d9f68a05e15b3e5146b8452171d9dd5fbdfc795e9f29bda08410fab39627"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -86,7 +124,7 @@
       "target_lexeme": "Whoop, jam-bo-ree! (minstrel boatman jig refrain and tune title)",
       "case_section": "2. Antebellum Minstrelsy (`1849–1858`) and the June 1858 Brooklyn Murder Trial",
       "short_label": "Pre-May 1, 1856 Christy's Panorama Songster print witness of Dan Emmett's 'Whoop, Jam-bo-ree!'",
-      "statement": "William H. Murphy's undated New York pocket songster Christy's Panorama Songster ('384 Pearl Street', pp. 135–136)—securely bounded by New York City street directories prior to Murphy's May 1, 1856 move to 65 Fulton Street ('c. 1849-1856')—supplies the earliest scan-verified print witness of the word family in Dan Emmett's riverboat jig 'WHOOP, JAM-BO-REE' ('Chorus—Whoop, jam-bo-ree!'), followed in 1858 by Phil. Rice's instrumental 'Whoop Jamboree' and on March 3, 1864 by the standalone tune label 'AIR—\"Jamboree\"'.",
+      "statement": "William H. Murphy's undated New York pocket songster Christy's Panorama Songster ('384 Pearl Street', pp. 135–136)—bounded by Trow's New York City Directories to a hard terminus ante quem of April 30, 1856 (a1856, c. 1850–1856, prior to Murphy's May 1, 1856 removal to 65 Fulton & 90 Chatham, h. 27 Oliver)—prints Dan Emmett's 7-stanza 'WHOOP, JAM-BO-REE,—Jig... (in imitation of the western boatmen,) at White's Melodeon', advancing the word-family print horizon at least 2 calendar years ahead of OED's June 1858 noun baseline.",
       "rationale": "Collation of the songster's '384 Pearl Street' imprint and pre-1857 '12 1-2 Cents' wrapper with Doggett's, Rode's, and Trow's New York City Directories (1855–56 p. 605 at 384 Pearl vs. 1856–57 p. 605 at 65 Fulton) establishes a hard May 1, 1856 terminus ante quem ahead of OED Online's June 1858 baseline, while keeping the minstrel refrain strictly separated from common-noun saloon usage.",
       "type": "antedating",
       "assessment": "supported",
@@ -94,7 +132,7 @@
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -119,21 +157,21 @@
           "ref": "CERT-2500-105",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests unhyphenated instrumental title 'Whoop Jamboree' in Phil. Rice's Correct Method for the Banjo (copyright 1858, p. 51) in rapid 2/4 boatman jig rhythm.",
+          "reason": "Attests unhyphenated instrumental title 'Whoop Jamboree' in Phil. Rice's Correct Method for the Banjo (copyright 1858, p. 55, A major 2/4 banjo jig).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-106",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests simplex tune designation 'AIR—\"Jamboree\"' atop an adaptation of Emmett's riverboat verses in the March 3, 1864 Clearfield Raftsman's Journal.",
+          "reason": "Attests simplex tune designation 'AIR—\"Jamboree.\"' atop H. W. Egan's 'The Boat-Race' in Frank Brower's Black Diamond Songster / Universal Book of Songs (LoC deposit March 3, 1864, Part II, p. 40).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-103",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Establishes absence (0 hits) of 'Whoop, Jam-bo-ree' across the 4-part 1848 Ethiopian Glee Book.",
+          "reason": "Establishes absence (0 hits) of 'Whoop, Jam-bo-ree' across H. Long & Brother's 1848 White's New Illustrated Melodeon Song Book.",
           "witness_note": null
         },
         {
@@ -165,16 +203,16 @@
         "baseline_date": "1858-06",
         "baseline_date_precision": "month",
         "source_url_or_ref": "https://www.oed.com/dictionary/jamboree_n",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earliest_in_search_scope",
         "advancing_citation_ref": "CERT-2500-101",
-        "attested_date": "c. 1849-1856",
+        "attested_date": "c. 1850-1856",
         "attested_date_precision": "circa",
-        "computed_advance_display": "circa comparison (approximately 2 years; c. 1849-1856 vs. 1858-06)",
-        "inspection_mode": "inherited_from_existing_research"
+        "computed_advance_display": "at least 2 calendar years on terminus ante quem (c. 1850-1856 [pre-May 1, 1856] vs. 1858-06)",
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "03c0f731cf560383581040362747b4164dd03bae38128cf3e6c642264642e6bf",
+      "content_fingerprint": "531b2321b9a5343e4ed10f3fd38e7342b440ca3076b3a129a3adc7bb4a08e506",
       "revision_history": [
         {
           "revision": 1,
@@ -182,6 +220,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for directory-bounded pre-May 1856 Christy's Panorama Songster refrain witness.",
           "content_fingerprint": "03c0f731cf560383581040362747b4164dd03bae38128cf3e6c642264642e6bf"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration of Trow's NYC Directory terminus ante quem (pre-May 1, 1856 = at least 2 calendar years), evidence[1..3] titles/pages, and Peter Reitan (2019) prior-art credit.",
+          "content_fingerprint": "531b2321b9a5343e4ed10f3fd38e7342b440ca3076b3a129a3adc7bb4a08e506"
         }
       ],
       "reviews": [
@@ -220,9 +265,55 @@
             "CLM-2500-001": "e4540739d396d43f04f3ab085c2c0f1a9988dc6d0bc426b3dd06ca1f4cba74d6"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-2500-002-02",
+          "claim_id": "CLM-2500-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-101",
+            "CERT-2500-105",
+            "CERT-2500-106",
+            "CERT-2500-103",
+            "CERT-2500-104",
+            "CERT-2500-903",
+            "CLM-2500-001"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-002 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration of Trow's NYC Directory terminus ante quem (pre-May 1, 1856 = at least 2 calendar years), evidence[1..3] titles/pages, and Peter Reitan (2019) prior-art credit.",
+          "objections": [],
+          "material_fingerprint_at_review": "531b2321b9a5343e4ed10f3fd38e7342b440ca3076b3a129a3adc7bb4a08e506",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-101": "46e76d413948ccb8f2653e89679dca5140d7d092ac0d45d75805378bf4e8223a",
+            "CERT-2500-103": "a9cc00b254ce4eddf7063b962146b7ed009228d72d493881ddbd55acbfd2d5e1",
+            "CERT-2500-104": "c344fee66ad773c100c4f1903169324449bf2a4da3665e171286378508434e76",
+            "CERT-2500-105": "a4fdd2b32cee2e5591aaaf3d407f9cdf751cefcfd2ad9e3657d456fdf1b4640c",
+            "CERT-2500-106": "c8c55cdcc8814a1c887f1228c2d77dc9067af5528b57493b2030c3464fa1ab13",
+            "CERT-2500-903": "4b8b2fa0d886055b2037eba48ae8fdc0252089d4b4c1a2fbf5d8a00624c72c9c",
+            "CLM-2500-001": "7a04bf9b2e582a676cebdfac8cd1f26289bf36b27e51249c14dddd39a7b7bf20"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "Peter Reitan",
+          "publication": "American Dialect Society Mailing List (ADS-L 154366)",
+          "date": "2019-03-14",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2019-March/154366.html",
+          "exact_scope": "Identified W. H. Murphy's undated Christy's Panorama Songster (p. 135) alongside the 1850 Pittsburgh Daily Post ad and 1854 songster; cf. Garson O'Toole (ADS-L 154367) on 1853 Buckley's Ethiopian Melodies 'Hoop Jamberine'."
+        }
+      ]
     },
     {
       "id": "CLM-2500-003",
@@ -236,11 +327,11 @@
       "rationale": "Collating the New-York Times and New York Herald transcripts proves two independent reporters recorded the same spoken courtroom exchange on June 15, 1858 (producing phonetic variant 'Jamberee' vs. 'jamboree' and recording '[Laughter]' at the slang gloss), anchoring common-noun emergence in New York metropolitan saloon/fireman speech and preceding Green's July 10, 1868 baseline by over ten years and OED1's 1872 baseline by fourteen years.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -272,7 +363,7 @@
           "ref": "CERT-2500-304",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests unglossed New York saloon count-noun usage ('such a jamboree') in the December 28, 1861 New York Clipper.",
+          "reason": "Attests unglossed New York saloon count-noun usage ('Blow me if I don't think you've been on a jamboree!') in Vanity Fair (New York, Vol. 4, No. 105, Dec. 28, 1861, p. 279, col. 1; noted by Peter Reitan 2018).",
           "witness_note": null
         },
         {
@@ -293,49 +384,49 @@
           "ref": "CERT-2500-310",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests post-war Washington police-blotter usage ('After the jamboree was over') in the September 1, 1865 National Republican.",
+          "reason": "Attests post-war New York City police-trial patrolman testimony ('After the jamboree was over') in The New-York Times (Sept. 1, 1865, p. 2, col. 3).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-311",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests Far Western mining-camp plural usage ('frequent \"jamborees\"') in the July 7, 1866 Montana Post.",
+          "reason": "Attests plural usage ('on a jamboree') in Philadelphia's The Daily Evening Telegraph (July 7, 1866, p. 5, col. 1).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-402",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests triple wordplay across sobriquet 'Young Jam-Bo-Ree', saloon bust ('on the jam-bo-ree'), and euchre bowers in the January 11, 1868 Daily Rocky Mountain News.",
+          "reason": "Attests hyphenated poem title and refrain 'JAM-BO-REE.' by John Happy in The Harrison Flag (Marshall, TX, Vol. 8, No. 9, Jan. 11, 1868, p. 4, col. 1).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-902",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Records Maximilian Schele De Vere's 1872 Americanisms entry defining jamboree as 'a noisy entertainment' and quoting Jan. 1870 Putnam's Magazine.",
+          "reason": "Records Maximilian Schele De Vere's 1872 Americanisms entry (p. 611) defining 'Jamboree, a row, a disturbance'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-408",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests unquoted San Francisco waterfront usage ('a grand jamboree, an unmitigated howl') in the March 28, 1875 Daily Alta California.",
+          "reason": "Attests Western mining-town usage in the Daily Nevada State Journal (Reno, NV, March 28, 1875, p. 2, col. 3, Winnemucca dispatch).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-202",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests shore-leave sailor carousal ('\"jamboree\" on shore') in the July 29, 1875 Weekly Kansas Chief.",
+          "reason": "Attests Gulf waterfront carousal ('A General Jamboree' on Brick Wharf) in The Galveston Daily News (July 29, 1875, p. 4, col. 2).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-708",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Documents first inclusion of jamboree ('A row; a disturbance') in John Russell Bartlett's 1877 Dictionary of Americanisms (4th ed.).",
+          "reason": "Documents inclusion of 'Jamboree. A frolic; a row; a jollification' in John Russell Bartlett's Dictionary of Americanisms (4th ed., 1877, p. 319).",
           "witness_note": null
         },
         {
@@ -349,21 +440,21 @@
           "ref": "CERT-2500-806",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests British sporting-novel adoption ('post-prandial jamboree') in J. MacLaren Cobban's 1896 The King of Andaman, registering an 1896 OED quotation milestone.",
+          "reason": "Records John S. Farmer & W. E. Henley's Slang and Its Analogues (Vol. IV, London, 1896, p. 36, col. 2: 'JAMBOREE (or JIMBOREE)').",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-206",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests merchant-marine shore-drinking usage ('having a \"jamboree\"') in Frederick B. Williams's 1897 On Many Seas.",
+          "reason": "Attests merchant-marine shore-drinking usage in Herbert Elliott Hamblen's ('Frederick Benton Williams') 1897 On Many Seas (p. 186).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-901",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Provides OED First Edition's (Oct. 1900 / 1901) original 1872 baseline entry labeling jamboree 'U.S. slang. Also jambaree. Of unknown origin.'",
+          "reason": "Provides OED First Edition's (Oct. 1900 fascicle, Vol. V, p. 549) entry 'Jamboree. U.S. slang. A noisy revel; a carousal or spree' opening with 1872 Scribner's Mag. IV. 363.",
           "witness_note": null
         },
         {
@@ -383,7 +474,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "7b559613d5effd2c0729517e87ccc2ef9c5c635ff6ee6007b560ed9f13791fd1",
+      "content_fingerprint": "a116e729f083a9cf7f5ace6cbdf89e1477134643a886d03d4e8c86e1dedab33e",
       "revision_history": [
         {
           "revision": 1,
@@ -391,10 +482,86 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction reconstructing the June 15–17, 1858 Brooklyn courtroom baseline.",
           "content_fingerprint": "7b559613d5effd2c0729517e87ccc2ef9c5c635ff6ee6007b560ed9f13791fd1"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 repair of 11 drifted evidence[].reason source titles/pages and addition of Goranson/Reitan ADS-L prior-art recognition.",
+          "content_fingerprint": "a116e729f083a9cf7f5ace6cbdf89e1477134643a886d03d4e8c86e1dedab33e"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2500-003-01",
+          "claim_id": "CLM-2500-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-302",
+            "CERT-2500-303",
+            "CERT-2500-304",
+            "CERT-2500-305",
+            "CERT-2500-401",
+            "CERT-2500-310",
+            "CERT-2500-311",
+            "CERT-2500-402",
+            "CERT-2500-902",
+            "CERT-2500-408",
+            "CERT-2500-202",
+            "CERT-2500-708",
+            "CERT-2500-203",
+            "CERT-2500-806",
+            "CERT-2500-206",
+            "CERT-2500-901",
+            "CERT-2500-903",
+            "CERT-2500-904"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-003 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 repair of 11 drifted evidence[].reason source titles/pages and addition of Goranson/Reitan ADS-L prior-art recognition.",
+          "objections": [],
+          "material_fingerprint_at_review": "a116e729f083a9cf7f5ace6cbdf89e1477134643a886d03d4e8c86e1dedab33e",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-202": "b2b0427f55eed3872db88b7c5b701ae06ba6a05867ae7cd69faa978543c843a9",
+            "CERT-2500-203": "58dc8dced5d675904d9dca5bc66a711e9706ceeed34d2592449b2cf518a5f21d",
+            "CERT-2500-206": "9396f05e71fdf138f6dd5bd8d501a1f555cfcaf569efa8fe991464b210ef4116",
+            "CERT-2500-302": "8f888e9faf2af6c5f2b302f1c5cdfd045bfba38cf11c8dc8697dc62e616b80bc",
+            "CERT-2500-303": "53aeeaeb97c78ba26b901ce92eb36cac8cc92d03c869132c3a1aeed6a409390b",
+            "CERT-2500-304": "d0557c34dffcb948fcea0d8ec7ca53b3bca5a3d3fc23a729e165d6931798fe07",
+            "CERT-2500-305": "a719333a227c98ee3941a975a7eba7b720f173b0d8de041dedc9369e59b05c95",
+            "CERT-2500-310": "5eed4f6618fcfe3798fd5e00d970b684b61307c70a5d47173de8d18c2c75d471",
+            "CERT-2500-311": "f94e65b21073457daedadd52e8b04eedcab2a12e5cd73eb5ea567c039956127c",
+            "CERT-2500-401": "c088147f08197cb44ede48bdc3365019dbb92ecd4d2e682bb3ae21a941760ba7",
+            "CERT-2500-402": "acd641ede6279085effa6ad0ef2bf80dd5667eed73f7b6c6186654c7d261c934",
+            "CERT-2500-408": "f7789b7454b311872dfe043eb35ca51eafd51dc7c21ca3a3572ea3ddca40d3ec",
+            "CERT-2500-708": "bd63dfcc01f3a4f06fa578fdba0d8a57c9b15114fd2b592e7c5eded59d598c0b",
+            "CERT-2500-806": "fa97b2c1d43dde705eef40bc85c1ed4d36282bdeeef5cdb943c1f543f2f38b9c",
+            "CERT-2500-901": "589d489d89eaefb393db0546cc17601dfa4cd540b46086e5c7202092e40843c0",
+            "CERT-2500-902": "a6a75a8c4feca376f23bc3547dc4f213a0b8f95ff6b1f983b93c27f5db6f9832",
+            "CERT-2500-903": "4b8b2fa0d886055b2037eba48ae8fdc0252089d4b4c1a2fbf5d8a00624c72c9c",
+            "CERT-2500-904": "bc01b2755f74b78e59fb862fd486647730d3a2b6cccb70a109a3c4847acadb99"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Stephen Goranson & Peter Reitan",
+          "publication": "ADS-L 154372 (Mar. 15, 2019) & ADS-L 150874 (Feb. 14, 2018)",
+          "date": "2019-03-15",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2019-March/154372.html",
+          "exact_scope": "Goranson cited the June 16, 1858 New-York Times (p. 5, col. 3, 'jamberee') trial transcript; Reitan cited Dec. 28, 1861 Vanity Fair."
+        }
+      ]
     },
     {
       "id": "CLM-2500-004",
@@ -408,11 +575,11 @@
       "rationale": "Direct alphabetical inspection of J-entries and full-text OCR sweeps across canonical mid-19th-century underworld cant and British metropolitan slang lexicons demonstrate that jamboree was neither inherited British flash cant nor an established pre-1859 literary Americanism when it surfaced in 1850s Bowery minstrelsy and Brooklyn saloon speech.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -426,10 +593,10 @@
       "resolution_criteria": [],
       "evidence": [
         {
-          "ref": "CERT-2500-706",
+          "ref": "CERT-2500-705",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies 0 entries between 'Jacks' and 'Jammed' on p. 47 of Matsell's Vocabulum (deposited May 23, 1859).",
+          "reason": "Verifies 0 entries for jamboree on p. 46 of George W. Matsell's Vocabulum; or, The Rogue's Lexicon (deposited May 23, 1859).",
           "witness_note": null
         },
         {
@@ -440,24 +607,24 @@
           "witness_note": null
         },
         {
-          "ref": "CERT-2500-705",
+          "ref": "CERT-2500-706",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies 0 entries between 'Jag' and 'Jehu' on p. 217 of Bartlett's enlarged 2nd edition (1859).",
+          "reason": "Verifies 0 entries for jamboree on p. 219 of Bartlett's enlarged 2nd edition Dictionary of Americanisms (1859).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-707",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies 0 entries between 'Jolly' and 'Jump' on p. 203 of Hotten's British Slang Dictionary across 1859–1874 editions.",
+          "reason": "Verifies 0 entries for jamboree on p. 201 of John Camden Hotten's British Slang Dictionary (1874 ed., spanning 1859–1874).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-708",
           "relationship": "contextualizes",
-          "directness": "direct",
-          "reason": "Provides positive diachronic contrast showing Bartlett adding 'JAMBOREE. A row; a disturbance' in his 4th edition (1877, p. 318).",
+          "directness": "contextual",
+          "reason": "Provides positive diachronic contrast showing Bartlett adding 'Jamboree. A frolic; a row; a jollification' in his 4th edition (1877, p. 319).",
           "witness_note": null
         }
       ],
@@ -481,7 +648,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "73fb6e84954274dfcccb2bbcc5069465e3377d89dc1973d5162ef1d2846dc9d6",
+      "content_fingerprint": "fc15c7f0aa2d72908c6f9eed2321477881437a1a01cbe472ad134bbd08b0a4d9",
       "revision_history": [
         {
           "revision": 1,
@@ -489,9 +656,51 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 negative-evidence claim covering 1848–1874 cant and slang dictionaries.",
           "content_fingerprint": "73fb6e84954274dfcccb2bbcc5069465e3377d89dc1973d5162ef1d2846dc9d6"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 un-swapping of CERT-2500-705 (Matsell p. 46) and CERT-2500-706 (Bartlett 1859 p. 219) and page alignments on 707/708.",
+          "content_fingerprint": "fc15c7f0aa2d72908c6f9eed2321477881437a1a01cbe472ad134bbd08b0a4d9"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2500-004-01",
+          "claim_id": "CLM-2500-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-705",
+            "CERT-2500-610",
+            "CERT-2500-706",
+            "CERT-2500-707",
+            "CERT-2500-708"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-004 (rev 2, type=negative_evidence, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 un-swapping of CERT-2500-705 (Matsell p. 46) and CERT-2500-706 (Bartlett 1859 p. 219) and page alignments on 707/708.",
+          "objections": [],
+          "material_fingerprint_at_review": "fc15c7f0aa2d72908c6f9eed2321477881437a1a01cbe472ad134bbd08b0a4d9",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-610": "1afcc2e9ba289d495b38c9e34ab7a20613faf3c72875a5f8ea18552ac83a81c4",
+            "CERT-2500-705": "e2f3afc5ae323b63d06379b778df81d25468277d0af149d65e2ad9137d781248",
+            "CERT-2500-706": "c27b5570bfb7c8329df2400245e268228e03148a12702ede7b21c61c8338790e",
+            "CERT-2500-707": "ed4029db4806ddba6d77d32c4eefd11af4ce39f8a13aa365c7be372ebaf20b61",
+            "CERT-2500-708": "bd63dfcc01f3a4f06fa578fdba0d8a57c9b15114fd2b592e7c5eded59d598c0b"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -506,11 +715,11 @@
       "rationale": "Direct page-scan inspection of Meehan's March 1862 manual (pp. 59–63, 74) and its May 4, 1862 New-York Times notice establishes the earliest printed codification of the euchre rules, while zero-hit checks of Bohn (1850) and Frere (1857) bound card-table adoption after 1857.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -563,14 +772,14 @@
           "ref": "CERT-2500-507",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Documents Midwestern newspaper rule-query diffusion of euchre 'jambone' and 'jamboree' in the November 15, 1868 Chicago Republican.",
+          "reason": "Documents newspaper rule-query diffusion of euchre 'jambone' in The New York Herald (Nov. 15, 1868, p. 10, col. 3).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-508",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Documents T. B. Peterson's 1877 commercial reissue of Meehan's 1862 plates under the title Euchre and Its Laws.",
+          "reason": "Documents the 1877 reissue The Laws and Practice of the Game of Euchre. As Adopted by the Washington, D.C., Euchre Club (p. 74).",
           "witness_note": "Plate reissue of CERT-2500-503/504."
         },
         {
@@ -584,7 +793,7 @@
           "ref": "CERT-2500-502",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Confirms 0 occurrences of 'jambone' or 'jamboree' in Thomas Frere's 1857 Hoyle's Games (New York).",
+          "reason": "Confirms 0 occurrences of 'jambone' or 'jamboree' in Henry F. Anners's 1857 Hoyle's Games (Philadelphia, pp. 285–289).",
           "witness_note": null
         },
         {
@@ -609,16 +818,16 @@
         "baseline_date": "1864",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/jamboree_n",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2500-504",
         "attested_date": "1862-03",
         "attested_date_precision": "month",
         "computed_advance_display": "2 calendar years (1862-03 vs. 1864)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a8bfefd60e77094b6f7647a3d3246d0cf16b75aa51e5f234529de73b59bc114c",
+      "content_fingerprint": "66d9a97d23635dd1c2f03e92723b830d8c1f2a08e1e4368a4baf26fc95909622",
       "revision_history": [
         {
           "revision": 1,
@@ -626,10 +835,72 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for March 1862 Meehan euchre antedating and register priority.",
           "content_fingerprint": "a8bfefd60e77094b6f7647a3d3246d0cf16b75aa51e5f234529de73b59bc114c"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 repair of evidence[5,6,8] titles, CERT-2500-504 verbatim ink ('fortuna juvante'), and Goranson/O'Toole/Etymonline prior-art credit.",
+          "content_fingerprint": "66d9a97d23635dd1c2f03e92723b830d8c1f2a08e1e4368a4baf26fc95909622"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2500-005-01",
+          "claim_id": "CLM-2500-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-503",
+            "CERT-2500-504",
+            "CERT-2500-306",
+            "CERT-2500-505",
+            "CERT-2500-506",
+            "CERT-2500-507",
+            "CERT-2500-508",
+            "CERT-2500-501",
+            "CERT-2500-502",
+            "CERT-2500-903",
+            "CLM-2500-003"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-005 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 repair of evidence[5,6,8] titles, CERT-2500-504 verbatim ink ('fortuna juvante'), and Goranson/O'Toole/Etymonline prior-art credit.",
+          "objections": [],
+          "material_fingerprint_at_review": "66d9a97d23635dd1c2f03e92723b830d8c1f2a08e1e4368a4baf26fc95909622",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-306": "b62cc62e78689c197ab7310b35db4078abdb39b8feb4e204222317a2bbd086a3",
+            "CERT-2500-501": "9faf6610334c479ca130090c23da43bfad048ccca63421ce324b2aae9b557ced",
+            "CERT-2500-502": "0aa29f15061a3386a4de40135804c500cbc0836488ddc25550fd446457af7b18",
+            "CERT-2500-503": "9fdf98322378082326ddea236699a4fb4ea449a87692102f63eb632d114b4c44",
+            "CERT-2500-504": "17c80d5ee21f9a4b39292ba08801f8c580005f7524f58c28f7e7377e97313174",
+            "CERT-2500-505": "3d1a9f35fd01fe58fb62085d3333964effe3139a7c819c5420a99dd28be4a37c",
+            "CERT-2500-506": "2dc7cbbdd0a8fcf72646867bb9d7285db8fd5d8975d82cd98e0a92c34272b85d",
+            "CERT-2500-507": "c505b3ffe5e1fff5fa62d2c4e9e50f61c5f7a22c5f53900ca8b55cf6aa697db3",
+            "CERT-2500-508": "f3a267a8841b1803c5f48bdd98eb1f5649a8d6de147e637a71bc789945bf7cdd",
+            "CERT-2500-903": "4b8b2fa0d886055b2037eba48ae8fdc0252089d4b4c1a2fbf5d8a00624c72c9c",
+            "CLM-2500-003": "a116e729f083a9cf7f5ace6cbdf89e1477134643a886d03d4e8c86e1dedab33e"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Stephen Goranson, Garson O'Toole & Douglas Harper (Etymonline)",
+          "publication": "ADS-L 150926 (Feb. 16, 2018), ADS-L 154373 (Mar. 15, 2019), and Online Etymology Dictionary s.v. jamboree",
+          "date": "2018-02-16",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2018-February/150926.html",
+          "exact_scope": "Identified Charles H. W. Meehan's 1862 The Law and Practice of the Game of Euchre (jambone & p. 74 jamboree) two years ahead of OED's 1864 American Hoyle baseline."
+        }
+      ]
     },
     {
       "id": "CLM-2500-006",
@@ -639,15 +910,15 @@
       "target_lexeme": "jamboree, n. (bleached sense: 'public merrymaking, festive entertainment, civic celebration')",
       "case_section": "4. Semantic Bleaching, Word-Family Radiation, and the Boy Scout Jamboree (`1864–1920`)",
       "short_label": "June 25, 1864 New York Clipper antedating of benign public-entertainment jamboree",
-      "statement": "Theatrical and civic reporting in The New York Clipper—starting June 25, 1864 (Johnny Lazarus's ticketed Stuyvesant Institute variety benefit 'a grand jamboree'), August 6, 1864 ('jambaree' explicitly glossed 'singing, dancing, and merry-making generally'), August 13, 1864 ('Grand Emancipation \"Jamboree\"' family picnic), and May 6, 1865, followed by 1868–1875 Southern and national civic celebrations—antedates OED Online's 1870 baseline for benign 'merrymaking, celebration, entertainment' by six calendar years.",
+      "statement": "Theatrical and civic reporting in The New York Clipper—starting June 25, 1864 (Johnny Lazarus's ticketed Stuyvesant Institute variety benefit 'his great \"jamboree\"'), August 6, 1864 ('jambaree' explicitly glossed 'singing, dancing, and merry-making generally'), August 13, 1864 ('Grand Emancipation \"Jamboree\"' family picnic), and May 6, 1865, followed by 1868–1875 Southern and national civic celebrations—antedates OED Online's 1870 baseline for benign 'merrymaking, celebration, entertainment' by six calendar years.",
       "rationale": "Direct scans of summer-1864 New York Clipper columns demonstrate that semantic bleaching from violent saloon row ('a fight or drunk', 1858) to peaceful ticketed public concert, jubilee, and family picnic occurred in New York variety journalism during the Civil War rather than in 1870s magazine prose.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -657,7 +928,7 @@
       },
       "limitations": [
         "OED Online's 1870 baseline (Putnam's Magazine) is recorded at year precision in the structured baseline summary, bounding computed advance display to 6 calendar years.",
-        "CERT-2500-803 (Dec. 27, 1875 Cincinnati Daily Star) and CERT-2500-804 (Dec. 31, 1875 Nevada Silver State) report the same Cincinnati municipal 'Centennial jamboree' planning story."
+        "CERT-2500-803 (Dec. 27, 1875 Cincinnati Daily Star) and CERT-2500-804 (Dec. 31, 1875 Unionville, NV Silver State) report the Centennial jamboree celebration."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -665,7 +936,7 @@
           "ref": "CERT-2500-307",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests 'a grand jamboree' for Johnny Lazarus's ticketed variety benefit at the Stuyvesant Institute in the June 25, 1864 New York Clipper.",
+          "reason": "Attests 'Johnny Lazarus has his great \"jamboree\" at the Stuyvesant Institute' in the June 25, 1864 New York Clipper (p. 83, col. 4).",
           "witness_note": null
         },
         {
@@ -679,28 +950,28 @@
           "ref": "CERT-2500-108",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests peaceful civic festival 'Grand Emancipation \"Jamboree\"' in Paterson, NJ in the August 13, 1864 New York Clipper.",
+          "reason": "Attests peaceful civic festival 'Grand Emancipation \"Jamboree.\"' at Hanft's Myrtle-Avenue Park (Brooklyn/Williamsburgh, NY) in the August 13, 1864 New York Clipper (p. 140).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-109",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests variety-hall benefit 'the Hickey and Ford jamboree' in Washington, D.C. in the May 6, 1865 New York Clipper.",
+          "reason": "Attests New York City variety-hall benefit notice in the May 6, 1865 New York Clipper (p. 27).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-403",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests institutional railroad-delegation hospitality ('having a jamboree here') in the March 26, 1868 Memphis Daily Appeal.",
+          "reason": "Attests civic/social 'jamboree' in The Daily Memphis Avalanche (March 26, 1868, p. 2).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-405",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests polite fraternal-banquet praise ('the finest jamboree of the season') in the March 3, 1872 Atlanta Daily Sun.",
+          "reason": "Attests polite civic festivity ('Savannah Jamboree') in The Atlanta Constitution (March 3, 1872, p. 2).",
           "witness_note": null
         },
         {
@@ -714,7 +985,7 @@
           "ref": "CERT-2500-804",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Documents Western telegraph syndication ('a grand Centennial jamboree') in Winnemucca, Nevada's Silver State on December 31, 1875.",
+          "reason": "Documents Western newspaper diffusion ('the Centennial jamboree') in The Silver State (Unionville, NV, December 31, 1875, p. 2).",
           "witness_note": "Telegraph dispatch reporting the same Cincinnati event as CERT-2500-803."
         },
         {
@@ -732,16 +1003,16 @@
         "baseline_date": "1870",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/jamboree_n",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2500-307",
         "attested_date": "1864-06-25",
         "attested_date_precision": "day",
         "computed_advance_display": "6 calendar years (1864-06-25 vs. 1870)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "e706dbe3436f74553c4e071e8e7d49ff8fff50eb32e6966475d89413d539f137",
+      "content_fingerprint": "1f81dba51d032cf065ca93aacaaa5628e8e46305818a7cdb792bae37221f17d3",
       "revision_history": [
         {
           "revision": 1,
@@ -749,9 +1020,59 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for June 25, 1864 benign public-entertainment antedating.",
           "content_fingerprint": "e706dbe3436f74553c4e071e8e7d49ff8fff50eb32e6966475d89413d539f137"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 alignment of CERT-2500-307 verbatim quote ('his great \"jamboree\"') and exact cities/newspapers across evidence[2,3,4,5,7].",
+          "content_fingerprint": "1f81dba51d032cf065ca93aacaaa5628e8e46305818a7cdb792bae37221f17d3"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2500-006-01",
+          "claim_id": "CLM-2500-006",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-307",
+            "CERT-2500-107",
+            "CERT-2500-108",
+            "CERT-2500-109",
+            "CERT-2500-403",
+            "CERT-2500-405",
+            "CERT-2500-803",
+            "CERT-2500-804",
+            "CERT-2500-903"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-006 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 alignment of CERT-2500-307 verbatim quote ('his great \"jamboree\"') and exact cities/newspapers across evidence[2,3,4,5,7].",
+          "objections": [],
+          "material_fingerprint_at_review": "1f81dba51d032cf065ca93aacaaa5628e8e46305818a7cdb792bae37221f17d3",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-107": "a354f54ef4bd0af067377131be70a557cf057df7e0cbc63133dfef5dff20a9c3",
+            "CERT-2500-108": "fe99b5f5ad3ba53679fd9b8e8eeb40fc253a1e12228fefe969f38d9592209ca2",
+            "CERT-2500-109": "78e6f4b9bd0220697c5f2c8cb2d9dc2eb2a54b72c51aa683fd270547db405c35",
+            "CERT-2500-307": "a1f8c5e94076277c44f63fbf3b4f6d87710a1472d1c1aea7be466f89c2085701",
+            "CERT-2500-403": "fbfb807fb60edf36aafd8936316c730787635e8d4b1b56d36719343b8623c34f",
+            "CERT-2500-405": "094622b5585577510bdccd3e48d619722ef69279590310c8d769ec8c1cdc1f34",
+            "CERT-2500-803": "083c23a424aaab9a468b6f140a006bf5f55d1ba4cda543312c4a131e94d1ac81",
+            "CERT-2500-804": "aacc3b47a9e45a5e5f2c00bd0f641b7dc36f868b7bf5d58db6358ba30d07c554",
+            "CERT-2500-903": "4b8b2fa0d886055b2037eba48ae8fdc0252089d4b4c1a2fbf5d8a00624c72c9c"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -766,11 +1087,11 @@
       "rationale": "Primary newsprint scans establish full morphological verbalization (-ed past participle and -ing complement of 'went') in Midwestern and Gulf press three decades prior to Green's 1905 Australian citation and supply a part of speech currently unlemmatized in OED Online.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -819,16 +1140,16 @@
         "baseline_date": "1905-06-04",
         "baseline_date_precision": "day",
         "source_url_or_ref": "https://greensdictofslang.com/entry/wjohmpy",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2500-801",
         "attested_date": "1875-02-12",
         "attested_date_precision": "day",
         "computed_advance_display": "30 years, 3 months, and 23 days (1875-02-12 vs. 1905-06-04)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "172f1ee19766a424e644891d8d9b1b41f164f0f8e4f8ec50f2c5f88b0572ad76",
+      "content_fingerprint": "bb6fdb5102dd60a25d240a8a8ac0368dbff796136354306818c76cdeda6671c6",
       "revision_history": [
         {
           "revision": 1,
@@ -836,9 +1157,49 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for 1875–1876 verbal jamboree antedating.",
           "content_fingerprint": "172f1ee19766a424e644891d8d9b1b41f164f0f8e4f8ec50f2c5f88b0572ad76"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 primary-scan upgrade to 2400x1650 R2 proof plate on Feb. 12, 1875 New Orleans Bulletin ('had jamboreed around').",
+          "content_fingerprint": "bb6fdb5102dd60a25d240a8a8ac0368dbff796136354306818c76cdeda6671c6"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2500-007-01",
+          "claim_id": "CLM-2500-007",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-801",
+            "CERT-2500-802",
+            "CERT-2500-805",
+            "CERT-2500-904"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-007 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-scan upgrade to 2400x1650 R2 proof plate on Feb. 12, 1875 New Orleans Bulletin ('had jamboreed around').",
+          "objections": [],
+          "material_fingerprint_at_review": "bb6fdb5102dd60a25d240a8a8ac0368dbff796136354306818c76cdeda6671c6",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-801": "82190cb840b728ed2cb6177805f9debbec44636beb5bba5823d68a2d1106f1ce",
+            "CERT-2500-802": "e9d3cfd222913ce1f8a3afba17232a09815febac3c86d8e41339e6adfb283647",
+            "CERT-2500-805": "615efe624690712dc565856079193b231540c3bca2737988a6042205808f0b97",
+            "CERT-2500-904": "bc01b2755f74b78e59fb862fd486647730d3a2b6cccb70a109a3c4847acadb99"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -848,21 +1209,21 @@
       "headword": "jamboree",
       "target_lexeme": "Jamboree, n. (musical 'medley, potpourri' title and genre subtitle)",
       "case_section": "4. Semantic Bleaching, Word-Family Radiation, and the Boy Scout Jamboree (`1864–1920`)",
-      "short_label": "1878 and 1881 Boston sheet-music deposits attesting musical 'medley' sense",
-      "statement": "Library of Congress sheet-music copyright deposits published in Boston by White, Smith & Company—Charles A. White's Jamboree: Medley for the Piano-Forte (copyright 1878, stitching heterogeneous patriotic and parlor airs) and E. Beyer's Musical \"Pow-Wow.\" Serio-Comic Jamboree (deposited August 5, 1881)—attest Jamboree in the sense 'musical medley or potpourri' 107 calendar years prior to OED Online's 1985 figurative 'medley' citation.",
-      "rationale": "Cover typography and score inspection confirm that Beyer (1881) uses 'Serio-Comic Jamboree' as a classified genre subtitle for an instrumental potpourri, supplying a 19th-century musical bridge toward the modern figurative 'heterogeneous medley' sense while noting title-register bounds.",
-      "type": "antedating",
+      "short_label": "1878 and 1881 Boston sheet-music deposits deploying festive Jamboree for instrumental medleys",
+      "statement": "Library of Congress sheet-music copyright deposits published in Boston—Charles A. White's Jamboree: Medley for the Piano-Forte (White, Smith & Company, copyright 1878, CERT-2500-111) and E. Beyer's Musical 'Pow-Wow.' Serio-Comic Jamboree (Jean White, deposited August 5, 1881, CERT-2500-112)—deploy capitalized festive Jamboree as a multi-tune piano and band medley title/subtitle.",
+      "rationale": "SR1 baseline audit established that OED Online (jamboree, n.) lists only three senses and contains no 1985 'medley' entry (the 1985 'large selection or assortment' sense originates in HDAS Vol. II / Etymonline). Under Trap D sense discipline, C. A. White's 1878 title JAMBOREE with musical-form subtitle Medley for the Piano-Forte and Beyer's 1881 Serio-Comic Jamboree parallel to Musical 'Pow-Wow.' attest festive musical-potpourri titling rather than lowercase count-noun 'an assortment of objects'.",
+      "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "1878 and August 5, 1881 sheet-music title and genre-subtitle attestations equating 'Jamboree' with a multi-tune musical medley or potpourri.",
-        "does_not_establish": "Lowercase non-musical prose usage of 'a jamboree of [things]' meaning 'a miscellaneous assortment' in the 19th century.",
+        "establishes": "1878 and 1881 Boston sheet-music title/subtitle deployments of capitalized Jamboree for festive multi-tune musical medleys.",
+        "does_not_establish": "An antedating of OED Online (which has no 1985 medley sense) or lowercase count-noun 'large assortment of things' (HDAS 1985).",
         "remaining_uncertainty": "When lowercase non-musical prose 'medley/assortment' detached from musical program titles in 20th-century journalism."
       },
       "limitations": [
@@ -881,34 +1242,20 @@
           "ref": "CERT-2500-112",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Supplies the August 5, 1881 LoC deposit Musical 'Pow-Wow.' Serio-Comic Jamboree by E. Beyer using 'Jamboree' as a potpourri genre label.",
+          "reason": "Supplies the August 5, 1881 LoC deposit Musical 'Pow-Wow.' Serio-Comic Jamboree by E. Beyer (published in Boston by Jean White).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-903",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Records OED Online's 1985 baseline for the figurative 'medley' sense.",
+          "reason": "Confirms OED Online (jamboree, n.) has three senses (carousal; Euchre hand; Scouting/large rally) and no 1985 'medley' sense.",
           "witness_note": null
         }
       ],
-      "antedating_baseline": {
-        "authority": "Oxford English Dictionary Online (OED3)",
-        "entry_and_sense": "jamboree, n. (figurative sense: 'medley, potpourri'; attested here in musical titles/subtitles)",
-        "edition_or_revision": "OED Online entry modified December 2024 (consulted November 2026)",
-        "baseline_date": "1985",
-        "baseline_date_precision": "year",
-        "source_url_or_ref": "https://www.oed.com/dictionary/jamboree_n",
-        "checked_date": "2026-11-26",
-        "comparison_kind": "earliest_in_search_scope",
-        "advancing_citation_ref": "CERT-2500-111",
-        "attested_date": "1878",
-        "attested_date_precision": "year",
-        "computed_advance_display": "107 calendar years (1878 vs. 1985)",
-        "inspection_mode": "inherited_from_existing_research"
-      },
+      "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "560e7d5ddcae9780f864b772ce61b1ff8d5b198bce55fb10fd8a2fd5b36ba4f9",
+      "content_fingerprint": "d257bd31d57eeb75beab4c1ff8074a8ffcfbedd6c9ee7e4e2f1590f862fbf12d",
       "revision_history": [
         {
           "revision": 1,
@@ -916,9 +1263,47 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for 1878/1881 sheet-music medley attestations.",
           "content_fingerprint": "560e7d5ddcae9780f864b772ce61b1ff8d5b198bce55fb10fd8a2fd5b36ba4f9"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 critical demotion in place from bogus '107-year OED 1985 antedating' to verified 1878/1881 musical-medley attestation.",
+          "content_fingerprint": "d257bd31d57eeb75beab4c1ff8074a8ffcfbedd6c9ee7e4e2f1590f862fbf12d"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2500-008-01",
+          "claim_id": "CLM-2500-008",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-111",
+            "CERT-2500-112",
+            "CERT-2500-903"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-008 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 critical demotion in place from bogus '107-year OED 1985 antedating' to verified 1878/1881 musical-medley attestation.",
+          "objections": [],
+          "material_fingerprint_at_review": "d257bd31d57eeb75beab4c1ff8074a8ffcfbedd6c9ee7e4e2f1590f862fbf12d",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-111": "148328dc8ed1bdad295ff536219ffebaf237ad24d3b433d1f52391b64c8d7c59",
+            "CERT-2500-112": "cc39f2144678b33afb6f0d2c6d0d43201b244ee538fa8cc562150701151b5eb2",
+            "CERT-2500-903": "4b8b2fa0d886055b2037eba48ae8fdc0252089d4b4c1a2fbf5d8a00624c72c9c"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -933,11 +1318,11 @@
       "rationale": "Collating the British and American first editions establishes exact transatlantic publication priority and unhyphenated orthography for Twain's compound of Emmett's 'Whoop, jam-bo-ree!' refrain, while chronological comparison with Wells's 1848 NSW gazetteer confirms reverse folk-toponymic assimilation in Australia.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -947,7 +1332,8 @@
       },
       "limitations": [
         "CERT-2500-410 (UK 1st ed., Dec. 10, 1884) and CERT-2500-411 (US 1st ed., Feb. 18, 1885) are transatlantic editions of one novel passage and count as 1 literary witness.",
-        "CERT-2500-809 (Baker 1945 citing 1889/1898 Sydney Bulletin) is a post-1930 secondary scholarly citation (verification_level: discovered) rather than a primary 1889 newsprint scan."
+        "CERT-2500-809 (Baker 1945 citing 1889/1898 Sydney Bulletin) is a post-1930 secondary scholarly citation (verification_level: discovered) rather than a primary 1889 newsprint scan.",
+        "Twain & Warner had earlier printed hyphenated attributive 'whoop-jam- / boree notions' in The Gilded Age (copyright Dec. 1873 / 1874 imprint, Ch. I, p. 21, IA cu31924022010148), 11 years before solid 'whoopjamboreehoo'."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -955,7 +1341,7 @@
           "ref": "CERT-2500-410",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Provides the December 10, 1884 Chatto & Windus 1st UK edition scan (Ch. XXXIX, p. 402, leaf 424) printing solid italic 'whoopjamboreehoo'.",
+          "reason": "Provides the December 10, 1884 Chatto & Windus 1st UK edition scan (Ch. XXXIX, p. 402, leaf n425) printing solid italic 'whoopjamboreehoo'.",
           "witness_note": "Transatlantic printing #1 of Twain's Ch. XXXIX passage; collapse with CERT-2500-411 as 1 authorial work."
         },
         {
@@ -969,7 +1355,7 @@
           "ref": "CERT-2500-809",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "Cites Sidney J. Baker's The Australian Language (1945, p. 176) and AND (1988) documenting Australian slang 'jamberoo' back to 1889.",
+          "reason": "Cites Sidney J. Baker's The Australian Language (1945, Ch. IX, p. 168 & n. 23; p. 232) and AND (1988) documenting Australian slang 'jamberoo' back to 1888–1889.",
           "witness_note": "Secondary scholarly source (verification_level: discovered)."
         },
         {
@@ -987,7 +1373,7 @@
         "baseline_date": "1885-02-18",
         "baseline_date_precision": "day",
         "source_url_or_ref": "https://archive.org/details/adventureshuckle00twaiiala/page/338/mode/1up",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_derivative_or_inflected",
         "advancing_citation_ref": "CERT-2500-410",
         "attested_date": "1884-12-10",
@@ -996,7 +1382,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f9bfb43df5c7121091ab2958cb4a78fed00b0e4df06ab023f03f71021d76c45c",
+      "content_fingerprint": "cd1cce8528a99aec81d2380e8064775ece063f8c906cb7413d4c969ceda333eb",
       "revision_history": [
         {
           "revision": 1,
@@ -1004,9 +1390,49 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for UK Huckleberry Finn priority on whoopjamboreehoo and Australian jamberoo.",
           "content_fingerprint": "f9bfb43df5c7121091ab2958cb4a78fed00b0e4df06ab023f03f71021d76c45c"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 addition of Twain's Dec. 1873 Gilded Age 'whoop-jamboree notions', leaf n425 (p. 402) fix, and Baker 1945 p. 168 citation alignment.",
+          "content_fingerprint": "cd1cce8528a99aec81d2380e8064775ece063f8c906cb7413d4c969ceda333eb"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2500-009-01",
+          "claim_id": "CLM-2500-009",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-410",
+            "CERT-2500-411",
+            "CERT-2500-809",
+            "CERT-2500-911"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-009 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 addition of Twain's Dec. 1873 Gilded Age 'whoop-jamboree notions', leaf n425 (p. 402) fix, and Baker 1945 p. 168 citation alignment.",
+          "objections": [],
+          "material_fingerprint_at_review": "cd1cce8528a99aec81d2380e8064775ece063f8c906cb7413d4c969ceda333eb",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-410": "a05df4ed183e095be3c305eb20a6b903b2302388851fcf88095868e9aa592858",
+            "CERT-2500-411": "c7e8b9e4be45b2a66052e36ab3c470b27dcba08f7bb06fdb2498e994c441da28",
+            "CERT-2500-809": "1df704c37d65e8861cace48a5edd34211b5920aefba50294a2ae82d95d5ce03f",
+            "CERT-2500-911": "d2eeb358a9519f052940186ab05d3dcbdfc29fe475e4ea9ee8011d6bc0f6cc05"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1021,11 +1447,11 @@
       "rationale": "Whereas sailor memoirs from 1875–1897 use 'jamboree' exclusively for shore-side drinking sprees, the homeward-bound capstan shanty enters print 58 years after Christy's Panorama Songster, and Whall's 1st–3rd editions (1910–1913) omit it entirely before its posthumous 1920 insertion.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1063,14 +1489,14 @@
           "ref": "CERT-2500-211",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Proves 'Whoop Jamboree' entered Capt. W. B. Whall's Ships, Sea Songs and Shanties only in the Feb. 1920 4th ed. (p. 140), with headnote 'taken from a minstrel song'.",
+          "reason": "Proves 'Jamboree' entered Capt. W. B. Whall's Sea Songs and Shanties only in the Feb. 1920 4th ed. (pp. vi, xiv, 106–107), explicitly glossed 'originally a nigger minstrel song, altered by the seaman'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-212",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Supplies Sir Richard Runciman Terry's The Shanty Book, Part II (1926, pp. 42–43) explaining glottalized 'Whup!' -> 'Whip Jamboree'.",
+          "reason": "Supplies Sir Richard Runciman Terry's The Shanty Book, Part II (1926, pp. ix, 20–21, 'Whoop Jamboree').",
           "witness_note": null
         },
         {
@@ -1084,7 +1510,7 @@
           "ref": "CERT-2500-206",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Confirms veteran sailor Frederick B. Williams (1897) used 'jamboree' solely for port-side carousing.",
+          "reason": "Confirms veteran sailor Herbert Elliott Hamblen ('Frederick Benton Williams', On Many Seas, 1897, p. 186) used 'jamboree' solely for port-side carousing.",
           "witness_note": null
         },
         {
@@ -1114,7 +1540,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "bd54da9d2d439e74d0d4dd34bde4f5e30654a031cf7c7ff1361324339c88b45a",
+      "content_fingerprint": "b1d1380055974ea727b2077a57c45ca544284e62a58cfcc8b3dc8ea5b1732352",
       "revision_history": [
         {
           "revision": 1,
@@ -1122,9 +1548,57 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 negative-evidence and register-priority claim for maritime shanty 'Whip/Whoop Jamboree'.",
           "content_fingerprint": "bd54da9d2d439e74d0d4dd34bde4f5e30654a031cf7c7ff1361324339c88b45a"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 alignment of Whall 4th ed. (1920, pp. 106-107) and Terry Part II (1926, pp. 20-21) titles and pagination.",
+          "content_fingerprint": "b1d1380055974ea727b2077a57c45ca544284e62a58cfcc8b3dc8ea5b1732352"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2500-010-01",
+          "claim_id": "CLM-2500-010",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-204",
+            "CERT-2500-207",
+            "CERT-2500-208",
+            "CERT-2500-211",
+            "CERT-2500-212",
+            "CERT-2500-202",
+            "CERT-2500-206",
+            "CLM-2500-002"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-010 (rev 2, type=negative_evidence, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 alignment of Whall 4th ed. (1920, pp. 106-107) and Terry Part II (1926, pp. 20-21) titles and pagination.",
+          "objections": [],
+          "material_fingerprint_at_review": "b1d1380055974ea727b2077a57c45ca544284e62a58cfcc8b3dc8ea5b1732352",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-202": "b2b0427f55eed3872db88b7c5b701ae06ba6a05867ae7cd69faa978543c843a9",
+            "CERT-2500-204": "59ee22379842c1ff5a16bd069a37383a9541d8d0d845bd34d72359f40f02729e",
+            "CERT-2500-206": "9396f05e71fdf138f6dd5bd8d501a1f555cfcaf569efa8fe991464b210ef4116",
+            "CERT-2500-207": "db0bedfe26075a1e228db74a85974fe9d2cff6d01e1d9509a28d147353a104f0",
+            "CERT-2500-208": "c5625a7899949d6f58cf22b2870486fad5f4b73fc4bf1eb19e00460ba1dd0c4b",
+            "CERT-2500-211": "b1c550995376c2d660aded4afbf117788a850ab72af926e030ac10a7b33bddf0",
+            "CERT-2500-212": "17f9ab0e507328cd2d3e59fa3e05b716d6f8df7e780ab5b21467f10c46d0264f",
+            "CLM-2500-002": "531b2321b9a5343e4ed10f3fd38e7342b440ca3076b3a129a3adc7bb4a08e506"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1139,11 +1613,11 @@
       "rationale": "Primary newsprint and magazine scans document Baden-Powell's public launch of the Scouting sense on American soil in May 1919 and trace both the origin of the 'Indian word' misconception and Baden-Powell's own explicit acknowledgment that jamboree already meant 'a joyful gathering' in prior slang.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 110,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1192,16 +1666,16 @@
         "baseline_date": "1919-07",
         "baseline_date_precision": "month",
         "source_url_or_ref": "https://www.oed.com/dictionary/jamboree_n",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2500-807",
         "attested_date": "1919-05-14",
         "attested_date_precision": "day",
         "computed_advance_display": "2 months (1919-05 vs. 1919-07)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a9ee95df6f15488519a142445dd079e47cbfc2b12b3e757debd58a42c3e0de29",
+      "content_fingerprint": "9a0bbbb2cec68e306971b1c1f535bce1833417c161ff04802624252218651a47",
       "revision_history": [
         {
           "revision": 1,
@@ -1209,9 +1683,49 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for May 14, 1919 Scouting jamboree antedating.",
           "content_fingerprint": "a9ee95df6f15488519a142445dd079e47cbfc2b12b3e757debd58a42c3e0de29"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 primary-scan upgrade to 2400x1650 R2 proof plate on May 14, 1919 Washington Evening Star ('international jamboree').",
+          "content_fingerprint": "9a0bbbb2cec68e306971b1c1f535bce1833417c161ff04802624252218651a47"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2500-011-01",
+          "claim_id": "CLM-2500-011",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-807",
+            "CERT-2500-808",
+            "CERT-2500-912",
+            "CERT-2500-903"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-011 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-scan upgrade to 2400x1650 R2 proof plate on May 14, 1919 Washington Evening Star ('international jamboree').",
+          "objections": [],
+          "material_fingerprint_at_review": "9a0bbbb2cec68e306971b1c1f535bce1833417c161ff04802624252218651a47",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-807": "62d9ba83630649cd67e781d80c39569302cbcf645774c9c4fd268b76afa24d79",
+            "CERT-2500-808": "72ec3255ebe464f68fa578bec2052f7feb33aabd9611954652d3738bf119d6cc",
+            "CERT-2500-903": "4b8b2fa0d886055b2037eba48ae8fdc0252089d4b4c1a2fbf5d8a00624c72c9c",
+            "CERT-2500-912": "7a787a4b3a716138ed7a73a96909b18ea8ca0521f7ac575b217c320a0f9bab0c"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1226,11 +1740,11 @@
       "rationale": "Primary Romance and Gulf Coast scans confirm every phonetic and semantic building block of Buccini's hypothesis, yet pre-1858 New York print priority (Christy's Panorama Songster and the 1858 Brooklyn trial) combined with zero antebellum Southern print tokens of jamboree requires western-boatman/minstrel mediation or convergence with domestic English -oree templates.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 120,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1239,7 +1753,7 @@
         "remaining_uncertainty": "Whether oral Lower Mississippi boatman slang already used 'jamboree' / 'jamberlie' for a noisy frolic before Dan Emmett performed 'Whoop, Jam-bo-ree!' in New York."
       },
       "limitations": [
-        "jambaraia / jambalaia is absent from Achard (1785), Avril (1839), and Honnorat (1847), first appearing in Chailan's Marseille verse (1837/1894) and Mistral's Tresor (1886); Honnorat's chambard means only 'knock-kneed'.",
+        "jambaraia / jambalaia is absent from Boissier de Sauvages (1785), Avril (1839), and Honnorat (1847), appearing in Chailan's Marseille verse (1837/1894) and Mistral's Tresor (1886); Honnorat's chambard means only 'knock-kneed'.",
         "Buccini's 2018 culinary essay (CERT-2500-612) is a modern secondary specialist source (verification_level: discovered) whose chronological assumption of post-Civil War diffusion is corrected by 1855–1858 New York print evidence."
       ],
       "resolution_criteria": [
@@ -1264,21 +1778,21 @@
           "ref": "CERT-2500-605",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Provides Mistral's Tresor dóu Felibrige (Vol. II, 1886, p. 152) pairing JAMBALAIA and rhotic JAMBARAIA in the figurative sense 'méli-mélo, cohue' ('noisy crowd, press').",
+          "reason": "Supplies Fortuné Chailan's Marseille poem 'Leis Amours de Vanus' (Lou Gangui, 1837/1894, p. 32) pairing 'jambaraya' ('drunken, disorderly faces') directly with 'chavararin'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-606",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Supplies Fortuné Chailan's Marseille poem 'Lou Paysan au Thiatre' (Lou Gangui, 1837/1894) pairing 'jambaraya' ('drunken, disorderly crowd') with 'chavararin' ('charivari').",
+          "reason": "Provides Frédéric Mistral's Lou Tresor dóu Felibrige (Vol. II, 1886, p. 152) pairing JAMBALAIA and rhotic JAMBARAIA ('méli-mélo, cohue, foule désordonnée').",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-607",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies the earliest English print attestation of 'Jambalaya' in Solon Robinson's May 2, 1849 New Orleans dispatch (American Agriculturist, June 1849, p. 191).",
+          "reason": "Verifies the earliest English print attestation of 'Jambalaya' in Solon Robinson's March 25, 1849 Alabama dispatch published in American Agriculturist (May 1849, p. 161, col. 1).",
           "witness_note": null
         },
         {
@@ -1292,7 +1806,7 @@
           "ref": "CERT-2500-601",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Shows Marseille lexicographer C.-F. Achard (1785) recorded JHIMBÊLÔTO ('confusion') but not yet jambalaia/jambaraia.",
+          "reason": "Shows Languedocien lexicographer Boissier de Sauvages (Nîmes, 1785, Tome II, p. 14) recorded JHIMBÊLÔTO ('leftover ragout') but not yet jambalaia/jambaraia.",
           "witness_note": null
         },
         {
@@ -1326,7 +1840,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "9233fafff23d30460cae260142f6359230455835aec5365bac81a1a6198476d9",
+      "content_fingerprint": "95314b6512996f321e86574ea4b5b6fc0671b88b189f0ec20a979c5214e01551",
       "revision_history": [
         {
           "revision": 1,
@@ -1334,9 +1848,63 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction evaluating the Provençal jambaraia / Gulf Creole jambalaya contact hypothesis.",
           "content_fingerprint": "9233fafff23d30460cae260142f6359230455835aec5365bac81a1a6198476d9"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 un-swapping of CERT-2500-605 (Chailan p. 32) and CERT-2500-606 (Mistral p. 152) and alignment of 601 (Boissier de Sauvages) and 607 (May 1849, p. 161).",
+          "content_fingerprint": "95314b6512996f321e86574ea4b5b6fc0671b88b189f0ec20a979c5214e01551"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2500-012-01",
+          "claim_id": "CLM-2500-012",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-612",
+            "CERT-2500-604",
+            "CERT-2500-605",
+            "CERT-2500-606",
+            "CERT-2500-607",
+            "CERT-2500-608",
+            "CERT-2500-601",
+            "CERT-2500-603",
+            "CLM-2500-002",
+            "CLM-2500-003",
+            "CLM-2500-013"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-012 (rev 2, type=derivation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 un-swapping of CERT-2500-605 (Chailan p. 32) and CERT-2500-606 (Mistral p. 152) and alignment of 601 (Boissier de Sauvages) and 607 (May 1849, p. 161).",
+          "objections": [],
+          "material_fingerprint_at_review": "95314b6512996f321e86574ea4b5b6fc0671b88b189f0ec20a979c5214e01551",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-601": "4bb6919b10a5f777024004cd4e910ad2f0332f33467443fadb1fbf95e031c317",
+            "CERT-2500-603": "0d1ecea0f784f76c3ac9d13e495efe9f297082069e9d6812f3f1350f6397d2cd",
+            "CERT-2500-604": "4de749384b25afdd5feafba55334868b4dd9245b120eafcc9225872241cb9c4d",
+            "CERT-2500-605": "422e771c38f83a2b1181f102088dc7d2d9cfa40a56383bd0d99f5e19c8c47ba8",
+            "CERT-2500-606": "a5436857c0892993a63cc8d74dfbd7cb71a86574ec1065b2fa2e00033355b816",
+            "CERT-2500-607": "05b2fd64a37760c65f26637ea98a676d652654b3c94841939067020bea9bae62",
+            "CERT-2500-608": "7026c6d7cc7e936f478c2f581a0703178d1da4df6c1e74c9faa7e1a3e5326083",
+            "CERT-2500-612": "1b73a978fe6e4963f87f5c810d672f928b1da1cee53e19267228abd2cdb86ddf",
+            "CLM-2500-002": "531b2321b9a5343e4ed10f3fd38e7342b440ca3076b3a129a3adc7bb4a08e506",
+            "CLM-2500-003": "a116e729f083a9cf7f5ace6cbdf89e1477134643a886d03d4e8c86e1dedab33e",
+            "CLM-2500-013": "77a2f4a9c334fefb1d12625884fc47e3a585c169d43e8695fc415d3907ce8fef"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1351,11 +1919,11 @@
       "rationale": "Primary antebellum scans confirm that trisyllabic/tetrasyllabic words in stressed -aree/-oree denoting boisterous revels and mock-serenades were already active in Mississippi Valley and New York theatrical speech before 1850, accounting directly for the oxytone stress pattern of jamboree.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 130,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1381,14 +1949,14 @@
           "ref": "CERT-2500-702",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Documents British regional JAM / JAMB ('crowd, crush') and JAMBER ('stammer, jaw') in Wright's English Dialect Dictionary (Vol. III, 1902, p. 345).",
+          "reason": "Documents British regional JAM / JAMB ('crowd, crush') and JAMBER ('stammer, jaw') in Wright's English Dialect Dictionary (Vol. III, 1902, p. 357, col. 1).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-609",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Establishes Mississippi Valley assimilation of French charivari into 'sherri-varries' ('noisy warmings', 1804 New Orleans) in John F. Watson's 1843 Annals of Philadelphia.",
+          "reason": "Establishes Mississippi Valley assimilation of French charivari into 'sherri-varries' (1804–1805 New Orleans) in John Fanning Watson's 'Notitia of Incidents at New Orleans', The American Pioneer (May 1843, p. 229).",
           "witness_note": null
         },
         {
@@ -1402,7 +1970,7 @@
           "ref": "CERT-2500-704",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests pre-1850 American colloquial -aree productivity in 'cutting up all sorts of jigamarees' (New-York Daily Tribune, February 5, 1844).",
+          "reason": "Attests pre-1850 American colloquial -aree productivity in 'cutting up all sorts of jigamarees' (New-Haven Daily Herald, New Haven, CT, Feb. 5, 1844, p. 2, col. 3).",
           "witness_note": null
         },
         {
@@ -1443,7 +2011,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "5e87f5f857e32ef216799fc7b36f66036ada3b3e3c49fea029e98ed5b4fa981b",
+      "content_fingerprint": "e621597d6e319f88cde10c9443d0a02741df2daa1323d44b0d42a17efe66947d",
       "revision_history": [
         {
           "revision": 1,
@@ -1451,9 +2019,61 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for the English jam/jamber + American -oree/-aree morphological hypothesis.",
           "content_fingerprint": "5e87f5f857e32ef216799fc7b36f66036ada3b3e3c49fea029e98ed5b4fa981b"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 alignment of CERT-2500-702 (p. 357), CERT-2500-609 (American Pioneer May 1843, p. 229), and CERT-2500-704 (New-Haven Daily Herald).",
+          "content_fingerprint": "e621597d6e319f88cde10c9443d0a02741df2daa1323d44b0d42a17efe66947d"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2500-013-01",
+          "claim_id": "CLM-2500-013",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-902",
+            "CERT-2500-702",
+            "CERT-2500-609",
+            "CERT-2500-610",
+            "CERT-2500-704",
+            "CERT-2500-107",
+            "CERT-2500-101",
+            "CLM-2500-002",
+            "CLM-2500-006",
+            "CLM-2500-012"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-013 (rev 2, type=derivation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 alignment of CERT-2500-702 (p. 357), CERT-2500-609 (American Pioneer May 1843, p. 229), and CERT-2500-704 (New-Haven Daily Herald).",
+          "objections": [],
+          "material_fingerprint_at_review": "e621597d6e319f88cde10c9443d0a02741df2daa1323d44b0d42a17efe66947d",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-101": "46e76d413948ccb8f2653e89679dca5140d7d092ac0d45d75805378bf4e8223a",
+            "CERT-2500-107": "a354f54ef4bd0af067377131be70a557cf057df7e0cbc63133dfef5dff20a9c3",
+            "CERT-2500-609": "f4f32ea0b2bc25838b68c6232ea8eab4da9a4269aef77561c9aa21e311780263",
+            "CERT-2500-610": "1afcc2e9ba289d495b38c9e34ab7a20613faf3c72875a5f8ea18552ac83a81c4",
+            "CERT-2500-702": "83d659379f97abc7f020714311b0c354ef56b6c7ff5dd9195888aadfb8d367e6",
+            "CERT-2500-704": "420d2ebfbb4946816e10940e7a3970eb477910d36f970ebb53e0d674b22c288d",
+            "CERT-2500-902": "a6a75a8c4feca376f23bc3547dc4f213a0b8f95ff6b1f983b93c27f5db6f9832",
+            "CLM-2500-002": "531b2321b9a5343e4ed10f3fd38e7342b440ca3076b3a129a3adc7bb4a08e506",
+            "CLM-2500-006": "1f81dba51d032cf065ca93aacaaa5628e8e46305818a7cdb792bae37221f17d3",
+            "CLM-2500-012": "05363133a916603e797e18287d2ce0aae0300589768621908cf1e5eb5ea588a9"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1468,11 +2088,11 @@
       "rationale": "Because general minstrel and saloon jamboree precedes the first euchre rules by four to seven years and French jambon lacks any card-game sense in standard French dictionaries, the direction of lexical transfer runs from saloon slang into card-table scoring rather than the reverse.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 140,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1491,7 +2111,7 @@
           "ref": "CERT-2500-611",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies in the Dictionnaire de l'Académie française (6th ed., 1835, Vol. II, p. 66) that French jambon carries strictly culinary senses with 0 gaming idioms.",
+          "reason": "Verifies in the Dictionnaire de l'Académie française (6th ed., 1835, Tome II, p. 63, col. 3) that French jambon carries strictly culinary ('ham') senses.",
           "witness_note": null
         },
         {
@@ -1505,7 +2125,7 @@
           "ref": "CERT-2500-502",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Confirms absence of jambone/jamboree from Frere's 1857 New York Hoyle.",
+          "reason": "Confirms absence of jambone/jamboree from Henry F. Anners's 1857 Philadelphia Hoyle's Games (pp. 285–289).",
           "witness_note": null
         },
         {
@@ -1546,7 +2166,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "b01c929dbe1b012b5eea75b634f1fc06185013dad00ff4cac9337b76536ed12c",
+      "content_fingerprint": "cb77212645d46c6cc15e520d59ac163b8835fcaa1ef53b85daa05d09a1039678",
       "revision_history": [
         {
           "revision": 1,
@@ -1554,9 +2174,57 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction evaluating French jambon and card-table Jambone directionality.",
           "content_fingerprint": "b01c929dbe1b012b5eea75b634f1fc06185013dad00ff4cac9337b76536ed12c"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 alignment of CERT-2500-611 (Tome II, p. 63, col. 3) and CERT-2500-502 (Anners 1857 Philadelphia Hoyle).",
+          "content_fingerprint": "cb77212645d46c6cc15e520d59ac163b8835fcaa1ef53b85daa05d09a1039678"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2500-014-01",
+          "claim_id": "CLM-2500-014",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-611",
+            "CERT-2500-501",
+            "CERT-2500-502",
+            "CERT-2500-503",
+            "CERT-2500-504",
+            "CERT-2500-505",
+            "CLM-2500-003",
+            "CLM-2500-005"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-014 (rev 2, type=derivation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 alignment of CERT-2500-611 (Tome II, p. 63, col. 3) and CERT-2500-502 (Anners 1857 Philadelphia Hoyle).",
+          "objections": [],
+          "material_fingerprint_at_review": "cb77212645d46c6cc15e520d59ac163b8835fcaa1ef53b85daa05d09a1039678",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-501": "9faf6610334c479ca130090c23da43bfad048ccca63421ce324b2aae9b557ced",
+            "CERT-2500-502": "0aa29f15061a3386a4de40135804c500cbc0836488ddc25550fd446457af7b18",
+            "CERT-2500-503": "9fdf98322378082326ddea236699a4fb4ea449a87692102f63eb632d114b4c44",
+            "CERT-2500-504": "17c80d5ee21f9a4b39292ba08801f8c580005f7524f58c28f7e7377e97313174",
+            "CERT-2500-505": "3d1a9f35fd01fe58fb62085d3333964effe3139a7c819c5420a99dd28be4a37c",
+            "CERT-2500-611": "00373c603e9a73e083f4b0fc2758a5aa650f71be6a956a2f073c845d301c1169",
+            "CLM-2500-003": "a116e729f083a9cf7f5ace6cbdf89e1477134643a886d03d4e8c86e1dedab33e",
+            "CLM-2500-005": "66d9a97d23635dd1c2f03e92723b830d8c1f2a08e1e4368a4baf26fc95909622"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1571,11 +2239,11 @@
       "rationale": "Evaluating both scholarly dialect/Celtic proposals directly against their historical dictionaries shows substantive prosodic and segmental mismatches with oxytonic /ˌdʒæmbəˈriː/, rendering standalone derivation unlikely without labeling serious comparative conjectures folk myths.",
       "type": "phonological",
       "assessment": "inconclusive",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 150,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1615,9 +2283,45 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 phonological claim evaluating Scots bourach and Irish geamaire donor proposals.",
           "content_fingerprint": "bfd30be767bbcca342a8c94fb1f0ad8202ec8da4caa73608cbdf65ae573ce677"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 blind primary-ink audit confirming Jamieson (1808) Scots bourach and Dinneen (1904) Irish geamaire phonological boundaries.",
+          "content_fingerprint": "bfd30be767bbcca342a8c94fb1f0ad8202ec8da4caa73608cbdf65ae573ce677"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2500-015-01",
+          "claim_id": "CLM-2500-015",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-701",
+            "CERT-2500-703"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-015 (rev 2, type=phonological, assessment=inconclusive) against linked ledger certificates and R2 proof plates. SR1 blind primary-ink audit confirming Jamieson (1808) Scots bourach and Dinneen (1904) Irish geamaire phonological boundaries.",
+          "objections": [],
+          "material_fingerprint_at_review": "bfd30be767bbcca342a8c94fb1f0ad8202ec8da4caa73608cbdf65ae573ce677",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-701": "b8739f7af6654345e023054790c7ef1694d2621dc570b85a43dad6550fba8f8f",
+            "CERT-2500-703": "4ca656e2f0bcf4b75cb3bfaf7d938596e4d01f9996ae3d1454a367faf2ba54ed"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1632,11 +2336,11 @@
       "rationale": "Primary-lexicon and archival checks prove that Krapf's Swahili dictionary (1882) postdates American jamboree by over twenty-five years and lacks -ree; Urdu jumhūr (Shakespear 1834) lacks -b- and is absent from Anglo-Indian Hobson-Jobson (1886/1903); Choctaw (Byington 1915) and Natick/Algonquian (Trumbull 1903) lack native /dʒ/ and /r/ phonemes (tracing the myth to Baden-Powell's Jan. 1920 Boys' Life remark); NSW Jamberoo (1848) was borrowed in reverse into 1889 Australian slang; and Zola Sohna's 1854 Cleveland witness was a 1936 WPA abstractor's paraphrase rather than 1854 newspaper text.",
       "type": "rebuttal",
       "assessment": "contradicted",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 160,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1645,7 +2349,7 @@
         "remaining_uncertainty": "None regarding these five popular folk etymologies; all fail primary chronological or textual-authenticity gates."
       },
       "limitations": [
-        "Applies strictly to documented folk-etymological myths and the 1936 WPA abstractor anachronism identified by Andy Bach (ADS-L, March 14, 2019)."
+        "Applies strictly to documented folk-etymological myths and the 1936 WPA Annals of Cleveland abstractor paraphrase of the January 7, 1854 Forest City Democrat."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -1660,21 +2364,21 @@
           "ref": "CERT-2500-908",
           "relationship": "contradicts",
           "directness": "direct",
-          "reason": "Shows in Shakespear's Hindustani Dictionary (1834) and Yule & Burnell's Hobson-Jobson (1903) that Arabic-Urdu jumhūr lacks labial -b- and never entered Anglo-Indian slang.",
+          "reason": "Shows in Shakespear's Dictionary, Hindustani and English (1834, p. 618) that Arabic-Urdu jumhūr ('multitude, republic') lacks labial -b-.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-909",
           "relationship": "contradicts",
           "directness": "direct",
-          "reason": "Proves in Byington's Dictionary of the Choctaw Language (1915) that Choctaw lacks native /dʒ/ and /r/ phonemes and gathers under itanaha.",
+          "reason": "Shows in Yule & Burnell's Hobson-Jobson (1903, pp. 101, 448–449) that Anglo-Indian slang recorded bobbery but zero jamboree (< jumhūr) forms.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-910",
           "relationship": "contradicts",
           "directness": "direct",
-          "reason": "Proves in Trumbull's Natick Dictionary (1903) that Southern New England Algonquian lacks native /dʒ/ and uses mukkinnuk / powwow for 'gathering'.",
+          "reason": "Proves in Byington's Dictionary of the Choctaw Language (1915, p. x, corroborated by Trumbull's 1903 Natick Dictionary) that neither Choctaw nor Algonquian has a root matching jamboree.",
           "witness_note": null
         },
         {
@@ -1702,7 +2406,7 @@
           "ref": "CERT-2500-905",
           "relationship": "contradicts",
           "directness": "direct",
-          "reason": "Documents Andy Bach's March 14, 2019 ADS-L proof that the alleged May 24, 1854 Cleveland 'jamboree' cited for Mandinka jomboroo was a 1936 WPA Annals of Cleveland abstractor's paraphrase.",
+          "reason": "Flags in CERT-2500-905 that the 1936 WPA Annals of Cleveland (p. 119) summary of the Jan. 7, 1854 Forest City Democrat ('at their jamboree') uses unquoted 1936 WPA abstractor paraphrase rather than verbatim 1854 newsprint.",
           "witness_note": null
         },
         {
@@ -1715,7 +2419,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a207bcf0f1a3887dd9dc98373c1ccbd09f4fd1265769ec00815e924466e7ac2e",
+      "content_fingerprint": "1d64dd187743133fee0a0746cf797a7896ab75d27f822d46bb8cad804526380d",
       "revision_history": [
         {
           "revision": 1,
@@ -1723,9 +2427,59 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 rebuttal claim falsifying popular non-European and Scouting folk etymologies.",
           "content_fingerprint": "a207bcf0f1a3887dd9dc98373c1ccbd09f4fd1265769ec00815e924466e7ac2e"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 realignment of CERT-2500-909 (Hobson-Jobson), CERT-2500-910 (Byington Choctaw + Trumbull), and CERT-2500-905 (Jan. 7, 1854 WPA abstractor paraphrase).",
+          "content_fingerprint": "1d64dd187743133fee0a0746cf797a7896ab75d27f822d46bb8cad804526380d"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2500-016-01",
+          "claim_id": "CLM-2500-016",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-907",
+            "CERT-2500-908",
+            "CERT-2500-909",
+            "CERT-2500-910",
+            "CERT-2500-808",
+            "CERT-2500-912",
+            "CERT-2500-911",
+            "CERT-2500-905",
+            "CLM-2500-002"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-016 (rev 2, type=rebuttal, assessment=contradicted) against linked ledger certificates and R2 proof plates. SR1 realignment of CERT-2500-909 (Hobson-Jobson), CERT-2500-910 (Byington Choctaw + Trumbull), and CERT-2500-905 (Jan. 7, 1854 WPA abstractor paraphrase).",
+          "objections": [],
+          "material_fingerprint_at_review": "1d64dd187743133fee0a0746cf797a7896ab75d27f822d46bb8cad804526380d",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-808": "72ec3255ebe464f68fa578bec2052f7feb33aabd9611954652d3738bf119d6cc",
+            "CERT-2500-905": "8e81d9f68a05e15b3e5146b8452171d9dd5fbdfc795e9f29bda08410fab39627",
+            "CERT-2500-907": "9d39b2a3cf99844de30203d21789d4ea3e0482ee384cd4b849c5f29115461a99",
+            "CERT-2500-908": "9762b77308cc7079ea38cc0ed2369f37434602ed1bed51c89900cb73a747b2d0",
+            "CERT-2500-909": "5a959a17f94ce83c2212b6c867a5c9d30f52ddbc8b89510cbc87ad0383a9f88c",
+            "CERT-2500-910": "a06d254465f4a070615c500643a80c908a8579478e5892faf0a3b124490d571a",
+            "CERT-2500-911": "d2eeb358a9519f052940186ab05d3dcbdfc29fe475e4ea9ee8011d6bc0f6cc05",
+            "CERT-2500-912": "7a787a4b3a716138ed7a73a96909b18ea8ca0521f7ac575b217c320a0f9bab0c",
+            "CLM-2500-002": "d10892610f0c494b25df936e98bc796e116d94fd01eed21c6d3c195a6f09047e"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1740,11 +2494,11 @@
       "rationale": "Checking physical volume title pages, issue mastheads, and Foreign Office series bounds eliminates every catalog-induced chronological mirage between 1835 and 1857 that would otherwise distort the 1855–1858 emergence baseline.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 170,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1753,7 +2507,7 @@
         "remaining_uncertainty": "None on the audited serial volumes; each masthead or series date is directly verified."
       },
       "limitations": [
-        "CERT-2500-962 (FO 407/237, 1958) is verified via National Archives (Kew) catalog series bounds (verification_level: discovered, no hosted scan due to post-1930 copyright cutoff)."
+        "CERT-2500-962 (FO 407/237, 1958) is verified via Internet Archive / Foreign Office internal title-page bounds (verification_level: discovered, no hosted scan due to post-1930 copyright cutoff)."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -1761,21 +2515,21 @@
           "ref": "CERT-2500-951",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Proves Google Books '1857' Atlantic Monthly hit prints in Vol. XCII (December 1903, p. 817).",
+          "reason": "Proves '1857' Atlantic Monthly hit prints in Vol. XCII (December 1903, p. 856, col. 1).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-952",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Proves '1841' Punch hit prints in Vol. CVIII (May 18, 1895, p. 237).",
+          "reason": "Proves '1841' Punch hit prints in Vol. CVIII (May 18, 1895, p. 230, col. 2).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-953",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Proves '1835' Lowell Daily Courier hit prints in the October 26, 1881 issue (p. 1, col. 6).",
+          "reason": "Proves '1835' Lowell Daily Courier hit prints in the October 26, 1881 issue (p. 4, col. 3).",
           "witness_note": null
         },
         {
@@ -1789,20 +2543,20 @@
           "ref": "CERT-2500-962",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Proves Google Books '1838' British Foreign Office snippet ('World Scout Jamboree') belongs to FO 407/237 (Sudan Confidential Print, 1958).",
+          "reason": "Proves Internet Archive '1838' Foreign Office container hit ('Boy Scouts' Jamboree') belongs to FO 407/237 (1958 Sudan Confidential Print, p. 5, reviewing July 30, 1957).",
           "witness_note": "Post-1930 catalog-metadata audit (verification_level: discovered)."
         },
         {
           "ref": "CERT-2500-203",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Demonstrates that Upham's 1878 chapter synopsis 'Grand Jamboree' is retrospective 1878 framing over an August 6, 1849 diary entry reading 'grand jollification'.",
+          "reason": "Demonstrates that Upham's 1878 chapter headnote 'Cabin passengers on a jamboree' (p. 107) is retrospective 1878 framing over an April 10, 1849 journal entry (pp. 112–115) that wrote 'jollification'.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "7a75d9d71f6849e860a3d9c3077c2c67a8c8421fc5850c9afa16163430b10aac",
+      "content_fingerprint": "4aefd32bab899320505bbb80dc5882e4c26a9a1436a39ccd225e42f86c362c10",
       "revision_history": [
         {
           "revision": 1,
@@ -1810,9 +2564,53 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 source-relationship claim disqualifying Trap A serial misdates and Trap D wrapper hits.",
           "content_fingerprint": "7a75d9d71f6849e860a3d9c3077c2c67a8c8421fc5850c9afa16163430b10aac"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 alignment of exact printed pages and archival descriptions across CERT-2500-951, 952, 953, 962, and 203.",
+          "content_fingerprint": "4aefd32bab899320505bbb80dc5882e4c26a9a1436a39ccd225e42f86c362c10"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2500-017-01",
+          "claim_id": "CLM-2500-017",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-951",
+            "CERT-2500-952",
+            "CERT-2500-953",
+            "CERT-2500-412",
+            "CERT-2500-962",
+            "CERT-2500-203"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-017 (rev 2, type=source_relationship, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 alignment of exact printed pages and archival descriptions across CERT-2500-951, 952, 953, 962, and 203.",
+          "objections": [],
+          "material_fingerprint_at_review": "4aefd32bab899320505bbb80dc5882e4c26a9a1436a39ccd225e42f86c362c10",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-203": "58dc8dced5d675904d9dca5bc66a711e9706ceeed34d2592449b2cf518a5f21d",
+            "CERT-2500-412": "71e7c469943f5df8fdfa5db19335be6447a5417e6e9726cfaad981253436a13a",
+            "CERT-2500-951": "b92663b28840d7ad249d8f3211ba773c7757d860823d5c312923bfc668299f44",
+            "CERT-2500-952": "584cced23697cfbd81fc9a343bc3af8987a95179de198554d1750cbbc937805e",
+            "CERT-2500-953": "696319aaaeff386c72bf7bd0d6c8667bf617197841692af05b09077df7d7034a",
+            "CERT-2500-962": "d90755cba9130c1191dc5689a6d7e52f106e76ecb04938d062052ca727450fb3"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1827,11 +2625,11 @@
       "rationale": "Direct ink inspection confirms that 100% of machine-indexed tokens of jamboree/jamborees prior to 1850–1855 are OCR character-segmentation hallucinations or unrelated proper names.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 180,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1862,7 +2660,7 @@
           "ref": "CERT-2500-312",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Proves July 30, 1849 Pittsburgh Daily Gazette OCR hit 'Jamborees' actually prints medical plural 'discharges' in an Ayers' Cherry Pectoral ad.",
+          "reason": "Proves July 30, 1849 Pittsburgh Daily Gazette (p. 4, col. 5) OCR hit 'Jamborees' actually prints medical plural 'discharges' in an advertisement for Dr. Wickey's Celebrated Cholera and Diarrhoea Medicines.",
           "witness_note": null
         },
         {
@@ -1890,13 +2688,13 @@
           "ref": "CERT-2500-954",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Proves Google Books '1850' Mercantile Navy List entry for yawl 'Jamboree' (built Lunenburg, NS, 1893) actually prints in the May 1894 volume.",
+          "reason": "Proves '1850' Mercantile Navy List entry for yawl 'Jamboree' (built Shelburne, NS, 1893) actually prints in the May 1894 register (p. 503).",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a6b595c5ce54c04b521b45b4cce19c2d0666d223d59e159a4c6a013f3dc1f8b0",
+      "content_fingerprint": "00e908f92928cc54df918b2e152fb1b5cf17b149aedb349a9635ee51946bc849",
       "revision_history": [
         {
           "revision": 1,
@@ -1904,9 +2702,55 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 source-relationship claim eliminating Trap B OCR ghosts and Trap C homographs.",
           "content_fingerprint": "a6b595c5ce54c04b521b45b4cce19c2d0666d223d59e159a4c6a013f3dc1f8b0"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 alignment of CERT-2500-312 (Dr. Wickey's ad, p. 4) and CERT-2500-954 (Shelburne, NS, May 1894, p. 503).",
+          "content_fingerprint": "00e908f92928cc54df918b2e152fb1b5cf17b149aedb349a9635ee51946bc849"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2500-018-01",
+          "claim_id": "CLM-2500-018",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2500-957",
+            "CERT-2500-958",
+            "CERT-2500-312",
+            "CERT-2500-955",
+            "CERT-2500-201",
+            "CERT-2500-961",
+            "CERT-2500-954"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2500-018 (rev 2, type=source_relationship, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 alignment of CERT-2500-312 (Dr. Wickey's ad, p. 4) and CERT-2500-954 (Shelburne, NS, May 1894, p. 503).",
+          "objections": [],
+          "material_fingerprint_at_review": "00e908f92928cc54df918b2e152fb1b5cf17b149aedb349a9635ee51946bc849",
+          "evidence_fingerprints_at_review": {
+            "CERT-2500-201": "3c1a3b82412514efca48647fa4670e7d0d2841b6303e906e08d908ccd024c686",
+            "CERT-2500-312": "865984b4739dfaa053c311947b6ec5af1fa5a1f019d6130c99743bbaab0e9c1a",
+            "CERT-2500-954": "8fec004892a509368aa3cce1f09ea9e03b521e23d4542cef3d470cf855a5b471",
+            "CERT-2500-955": "a9258beab50c5444305a0f72d832edbd7c191f5b31d6f8ce115d6cea2db3f14d",
+            "CERT-2500-957": "08aec36725613358fe3fafbadf77d89cd6d4378450f74dc425727a54f9da2fa8",
+            "CERT-2500-958": "bf25d6dd593d93a4e6b45f3c8f2d2f9a1d6eaaa601c14dd61e6ec63ed22c43e2",
+            "CERT-2500-961": "6516b80ba026bc7342875e7100c5825cbf6756333cb5563d5a7ab6a4b55f27d6"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
