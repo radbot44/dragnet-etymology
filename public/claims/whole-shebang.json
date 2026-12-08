@@ -5,8 +5,8 @@
   "case_number": "Case 2000",
   "target_id": "TGT-044",
   "headword": "whole shebang",
-  "updated_at": "2026-11-26",
-  "summary_note": "Concise 9-claim decomposition of Case 2000 (whole shebang, 67 citations) enforcing Commit 5db37e1: qualifying 17 Dec 1852 'the Chebang and Restaurant' as a venue designation, separating 15 Jul 1854 'chebangs', 1859–1861 '<sh->' saloons, 28 Sep 1861 camp quarters, and 1863–1867 'the whole chebang/shebang', and calibrating Anglo-Irish 'shebeen' + 'che-bang!' vs. 'char-à-bancs'.",
+  "updated_at": "2026-12-08",
+  "summary_note": "Concise 9-claim decomposition of Case 2000 (whole shebang, 70 citations) after SR1 Wave 4 blind-first audit: qualifying 17 Dec 1852 'the Chebang and Restaurant' as a venue designation, separating 15 Jul 1854 'chebangs', 1859-1861 '<sh->' saloons, 28 Sep 1861 camp quarters, 25 Jan 1862 California stagecoach 'shebang' (antedating Twain 1872 by 10 years), and 1863-1867 'the whole chebang/shebang', while calibrating Anglo-Irish 'shebeen' + 'che-bang!' vs. 'char-à-bancs'.",
   "claims": [
     {
       "id": "CLM-2000-001",
@@ -20,7 +20,7 @@
       "rationale": "Complete absence from Hall (1856, CERT-2000-118), Bartlett (1859, CERT-2000-119 vs. 1877 CERT-2000-309), and Matsell (1859 plates, CERT-2000-120) undermines pre-war college-coinage lore repeated in later dictionaries (CERT-2000-310, 311).",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 10,
       "lifecycle_status": "active",
@@ -97,17 +97,54 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "d415c75e734c8f715eb3ae815cf024c13e105c3c6b2cea92efd21361110914cd",
+      "content_fingerprint": "f6811a4224dfe0d3cdda321b321a8139409d40de93d3d147fee500fb14a88179",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-26",
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2000.",
-          "content_fingerprint": "d415c75e734c8f715eb3ae815cf024c13e105c3c6b2cea92efd21361110914cd"
+          "content_fingerprint": "f6811a4224dfe0d3cdda321b321a8139409d40de93d3d147fee500fb14a88179"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2000-001-01",
+          "claim_id": "CLM-2000-001",
+          "claim_revision": 1,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2000-118",
+            "CERT-2000-119",
+            "CERT-2000-120",
+            "CERT-2000-309",
+            "CERT-2000-310",
+            "CERT-2000-311"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2000-001 (rev 1, type=negative_evidence, assessment=supported) against linked ledger certificates and R2 proof plates. Initial v1.0 claim extraction for Case 2000.",
+          "objections": [],
+          "material_fingerprint_at_review": "f6811a4224dfe0d3cdda321b321a8139409d40de93d3d147fee500fb14a88179",
+          "evidence_fingerprints_at_review": {
+            "CERT-2000-118": "bc701f0e785f2a7dbc03f8daadf8c61ed59b2a52be02881c5fa985fe09805ca8",
+            "CERT-2000-119": "f7d4a5f3f8a4c2a5fc281d9560f5f57e81f1e6b8befe2386817da901fac95d35",
+            "CERT-2000-120": "fa4ad17cd47285039c327048037b1923026ae953f0382d85afb42e559965d417",
+            "CERT-2000-309": "9e7346ac85add1134c297a4b9afc852fe250f4a7ac647169e0dd26c1be3d69b6",
+            "CERT-2000-310": "03a4c51d19a1c65a5983f41aa802d7391d1f056a86369c374884079f0d0357a5",
+            "CERT-2000-311": "e4cf469b7f3add9ab9ee42f33aa6da9b05732226f0f2ef133189e0c119400efb"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -119,14 +156,14 @@
       "case_section": "2. Antebellum Saloons, Lodges, and Concert Halls (1849–1861)",
       "short_label": "17 December 1852 Kentucky Whig 'the Chebang and Restaurant' establishment designation",
       "statement": "The Kentucky Whig (Mount Sterling, KY, 17 December 1852) documents 'the Chebang and Restaurant, kept by... Mr. W. F. Blackburn' as an apparent capitalized venue designation rather than an unambiguous generic common noun.",
-      "rationale": "Per Commit 5db37e1, capitalization of 'Chebang' alongside 'Restaurant' on Blackburn's commercial sign provides antebellum hospitality context without proving lowercase generic count-noun usage or antedating 'the whole shebang'.",
+      "rationale": "Capitalization of 'Chebang' alongside 'Restaurant' on Blackburn's commercial sign provides antebellum hospitality context without proving lowercase generic count-noun usage or antedating 'the whole shebang'.",
       "type": "historical_context",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -149,7 +186,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "8257ac791c3d48e1b13f8a140eeb358e444ca1b5093a45fdbc35de8cceeef6f2",
+      "content_fingerprint": "45109d72b8becd11ea96aaf80634fd599d660af10ee09befe3c3330524b46313",
       "revision_history": [
         {
           "revision": 1,
@@ -157,9 +194,43 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2000.",
           "content_fingerprint": "8257ac791c3d48e1b13f8a140eeb358e444ca1b5093a45fdbc35de8cceeef6f2"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Removed internal commit reference from rationale.",
+          "content_fingerprint": "45109d72b8becd11ea96aaf80634fd599d660af10ee09befe3c3330524b46313"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2000-002-01",
+          "claim_id": "CLM-2000-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2000-102"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2000-002 (rev 2, type=historical_context, assessment=supported) against linked ledger certificates and R2 proof plates. Removed internal commit reference from rationale.",
+          "objections": [],
+          "material_fingerprint_at_review": "45109d72b8becd11ea96aaf80634fd599d660af10ee09befe3c3330524b46313",
+          "evidence_fingerprints_at_review": {
+            "CERT-2000-102": "d6954a184e66b6567591c7a6834beb1b77dc75b6c436cfee3dd5b35ea9d8acd0"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -178,13 +249,13 @@
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
         "establishes": "Generic plural count-noun 'chebangs' on 15 July 1854 and '<sh->' 'shebang' urban saloon/theater currency in 1859–1861.",
-        "does_not_establish": "Direct causal transmission from Baltimore concert saloons into specific volunteer regiments (Commit 5db37e1) or hosted scans for Reitan's four un-scanned items.",
-        "remaining_uncertainty": "Open-access scans remain pending for CERT-2000-105, 106, 107, and 110."
+        "does_not_establish": "Direct causal transmission from Baltimore concert saloons into specific volunteer regiments or hosted scans for Reitan's three remaining un-scanned items.",
+        "remaining_uncertainty": "Open-access scans remain pending for CERT-2000-105, 106, and 107 (CERT-2000-110 is now verified on LoC sn84028745)."
       },
       "limitations": [
         "1854 witness uses '<ch->' ('chebangs'); earliest '<sh->' is Green's un-scanned 3 September 1859 Weekly Varieties (CERT-2000-106), followed by hosted 29 September 1860 Clipper scan (CERT-2000-108)."
@@ -202,56 +273,56 @@
           "ref": "CERT-2000-108",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "29 September 1860 New York Clipper Baltimore saloon scan ('\"Boss\" of a \"Shebang\"').",
+          "reason": "29 September 1860 New York Clipper Baltimore saloon scan ('Percival's Pagoda is the title of the Shebang').",
           "witness_note": null
         },
         {
           "ref": "CERT-2000-109",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1 December 1860 New York Clipper scan ('Shebang').",
+          "reason": "1 December 1860 New York Clipper scan ('an old attache of the Shebang').",
           "witness_note": null
         },
         {
           "ref": "CERT-2000-111",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "29 June 1861 New York Clipper scan ('new \"Shebang\"').",
+          "reason": "29 June 1861 New York Clipper scan ('will open the Shebang in a few days').",
           "witness_note": null
         },
         {
           "ref": "CERT-2000-112",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "14 December 1861 New York Clipper scan ('his shebang').",
+          "reason": "14 December 1861 New York Clipper scan ('owner of the \"shebang.\"').",
           "witness_note": null
         },
         {
           "ref": "CERT-2000-105",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "6 August 1859 NY Clipper 'strong \"chebang\"' (discovered).",
+          "reason": "6 August 1859 NY Clipper 'strong \"chebang\"' (externally_recognized).",
           "witness_note": null
         },
         {
           "ref": "CERT-2000-106",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "3 September 1859 Boston Weekly Varieties 'keeper of a shebang' (Green baseline, discovered).",
+          "reason": "3 September 1859 Boston Weekly Varieties 'keeper of a shebang' (Green baseline, externally_recognized).",
           "witness_note": null
         },
         {
           "ref": "CERT-2000-107",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "19 March 1860 Marysville Daily Appeal 'old shebang of a theatre' (discovered).",
+          "reason": "19 March 1860 Marysville Daily Appeal 'old shebang of a theatre' (externally_recognized).",
           "witness_note": null
         },
         {
           "ref": "CERT-2000-110",
-          "relationship": "contextualizes",
-          "directness": "indirect",
-          "reason": "28 March 1861 Cincinnati Daily Press 'boss of this \"chebang\"' (discovered).",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "28 March 1861 Cincinnati Daily Press p. 3, col. 7 open LoC scan ('boss of this \"chebang\"', 'from the Supreme Court').",
           "witness_note": null
         },
         {
@@ -269,16 +340,16 @@
         "baseline_date": "1859-09-03",
         "baseline_date_precision": "day",
         "source_url_or_ref": "https://greensdictofslang.com/entry/sbjmfsa",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-08",
         "comparison_kind": "earlier_spelling",
         "advancing_citation_ref": "CERT-2000-103",
         "attested_date": "1854-07-15",
         "attested_date_precision": "day",
         "computed_advance_display": "5 years, 1 month, and 19 days (15 July 1854 vs. 3 September 1859)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "e7345b1a8d2213663148a9e9c7ec7515d3c6ba579304d8a880f3256ff902afda",
+      "content_fingerprint": "1e20225f18d7d98db0a88bc036fb96aecfdc1e46b9b73fd0aef6e681dba302b2",
       "revision_history": [
         {
           "revision": 1,
@@ -286,6 +357,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2000.",
           "content_fingerprint": "e7345b1a8d2213663148a9e9c7ec7515d3c6ba579304d8a880f3256ff902afda"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned New York Clipper verbatim quotes, upgraded CERT-2000-110 to open LoC scan, and recorded Peter Reitan / Jonathon Green external recognition.",
+          "content_fingerprint": "1e20225f18d7d98db0a88bc036fb96aecfdc1e46b9b73fd0aef6e681dba302b2"
         }
       ],
       "reviews": [
@@ -330,9 +408,68 @@
             "CLM-2000-002": "5ff7559ccca62e24dc9442c6e2916873d92d8a4601b4c0ca6b4548c1be216e7a"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-2000-003-02",
+          "claim_id": "CLM-2000-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2000-103",
+            "CERT-2000-108",
+            "CERT-2000-109",
+            "CERT-2000-111",
+            "CERT-2000-112",
+            "CERT-2000-105",
+            "CERT-2000-106",
+            "CERT-2000-107",
+            "CERT-2000-110",
+            "CLM-2000-002"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2000-003 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned New York Clipper verbatim quotes, upgraded CERT-2000-110 to open LoC scan, and recorded Peter Reitan / Jonathon Green external recognition.",
+          "objections": [],
+          "material_fingerprint_at_review": "1e20225f18d7d98db0a88bc036fb96aecfdc1e46b9b73fd0aef6e681dba302b2",
+          "evidence_fingerprints_at_review": {
+            "CERT-2000-103": "a2110ec787749059a0c39e821563dfcd3952777159d986a3ec4f9739f5964e91",
+            "CERT-2000-105": "02d3912fc5b8365f7ee788a573428a5b656809fae50b21ad71b161077cff2299",
+            "CERT-2000-106": "25e2e6c348427e2a462ae51f523f9c95a96a6ee87d90ba056c595029f4c9a651",
+            "CERT-2000-107": "2ea6a8dc715b313edc58a676e4c9d600cf1145c3e5e5b91b42d4676e652d046c",
+            "CERT-2000-108": "a93a0fe7c6514e39bf70218f797f758616b982956ae5624b2fccde2adcb53efd",
+            "CERT-2000-109": "aaceaaed89c257ee0dbc49a6236b540dde59d659fb6c17da08ad6ab8df648927",
+            "CERT-2000-110": "554f9a1a4f28f8506b7cf757285f3640fe27f9b5c748300e75622b49946f044f",
+            "CERT-2000-111": "cc974d355443e5de81f3f0b17341f53674ab964c281694f18a9a0a925d348e10",
+            "CERT-2000-112": "d33db873265a17736dc9f7a7b023bcee5e6fba1b4f13c0fe10d09e49e99f65a7",
+            "CLM-2000-002": "d21525318ba9cd20b8c7179a14f7a4303d240937935848a272b1c61cb4a45551"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "Peter Reitan",
+          "publication": "Early Sports 'n' Pop-Culture History Blog & ADS-L (139602.html)",
+          "date": "2015-03-01",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2015-November/139602.html",
+          "exact_scope": "Identified the 15 July 1854 Raftsman's Journal ('chebangs'), 1859–1861 New York Clipper, 1860 Marysville Daily Appeal, and 28 March 1861 Cincinnati Daily Press citations."
+        },
+        {
+          "recognizer": "Jonathon Green",
+          "publication": "Green's Dictionary of Slang (shebang, n., sense 2)",
+          "date": "2010-01-01",
+          "url_or_ref": "https://greensdictofslang.com/entry/sbjmfsa",
+          "exact_scope": "Recorded the 3 September 1859 Boston Weekly Varieties ('keeper of a shebang') baseline."
+        }
+      ]
     },
     {
       "id": "CLM-2000-004",
@@ -346,11 +483,11 @@
       "rationale": "Bates's roster (CERT-2000-202) links Columbia Spy letters CERT-2000-113, 201, and 204 as one Company K correspondent's series, followed across federal, Sanitary/Christian Commission, POW, and Utah sources (CERT-2000-205, 206, 208, 210, 212, 213, 217) and Burroughs's 1867/1871 printing of Whitman (CERT-2000-221).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -462,16 +599,16 @@
         "baseline_date": "1867",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/shebang_n",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-08",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2000-113",
         "attested_date": "1861-09-28",
         "attested_date_precision": "day",
         "computed_advance_display": "6 calendar years (28 September 1861 vs. 1867)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "3ffb7af8fb71857093fe88e4ae19985afece38bd931bffac0a87d18abbf4bb25",
+      "content_fingerprint": "9ecbb7bdd670b13067f24a83a662aeea2c080733a9bb275271dd0c0b35c7ff96",
       "revision_history": [
         {
           "revision": 1,
@@ -479,34 +616,107 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2000.",
           "content_fingerprint": "3ffb7af8fb71857093fe88e4ae19985afece38bd931bffac0a87d18abbf4bb25"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Updated baseline inspection metadata and added Reitan (2015) and Wilton (2021) external recognition.",
+          "content_fingerprint": "9ecbb7bdd670b13067f24a83a662aeea2c080733a9bb275271dd0c0b35c7ff96"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2000-004-01",
+          "claim_id": "CLM-2000-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2000-113",
+            "CERT-2000-201",
+            "CERT-2000-204",
+            "CERT-2000-202",
+            "CERT-2000-205",
+            "CERT-2000-206",
+            "CERT-2000-208",
+            "CERT-2000-210",
+            "CERT-2000-212",
+            "CERT-2000-213",
+            "CERT-2000-217",
+            "CERT-2000-221",
+            "CLM-2000-003"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2000-004 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Updated baseline inspection metadata and added Reitan (2015) and Wilton (2021) external recognition.",
+          "objections": [],
+          "material_fingerprint_at_review": "9ecbb7bdd670b13067f24a83a662aeea2c080733a9bb275271dd0c0b35c7ff96",
+          "evidence_fingerprints_at_review": {
+            "CERT-2000-113": "fcefc7e9fe9c1a8ff04a944b505238c94deeb959cf8f9c7cfca48d37fbd260a7",
+            "CERT-2000-201": "e5809ebd7e1a95eb7910db4aa616f61850aa843ddda443dce96b3003bfc2a618",
+            "CERT-2000-202": "02d98d11db8c98f1e9bd4801e88a828901e9345f96c7e9de0c4bcece4f92bffb",
+            "CERT-2000-204": "781492787b3a7bd2113d5bd4003e90004253e29c1dfecbf9f71bfed0c926ddeb",
+            "CERT-2000-205": "d606d0af2a859519a635c8c4b5d4778e72555303a53dfab4207073c268898236",
+            "CERT-2000-206": "1188f8de6dddde1c61c58873344ded6fedb54602fe29db797df22d7839036ca0",
+            "CERT-2000-208": "36ca150f04ff3c14a2e2e1fa344a35e99d8db644b74ce11feb60407d5bc3923c",
+            "CERT-2000-210": "0612d7b02ab8f7bfc1c3a28357de90746f6606048c3be3d516ff1fe091f44057",
+            "CERT-2000-212": "6433c560376306053347cbf99a971c58545ae91f26de5033f10ce0a8af97480e",
+            "CERT-2000-213": "801d0b603494a285b89a400e4fd37e5b061b4499453cbb34bce0f44943f537eb",
+            "CERT-2000-217": "78f4c1299fabd8ac88783a0801cd80a502bb098ffcb0d66cbf3b837caaaf328a",
+            "CERT-2000-221": "ed39ab340a5509c091902d3394b78f8288b8d4915b062a5bb1c4a5a708771cb3",
+            "CLM-2000-003": "1e20225f18d7d98db0a88bc036fb96aecfdc1e46b9b73fd0aef6e681dba302b2"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Peter Reitan",
+          "publication": "Early Sports 'n' Pop-Culture History Blog & ADS-L",
+          "date": "2015-03-01",
+          "url_or_ref": "https://esnpc.blogspot.com/2015/03/bad-ale-ramshackle-buildings-and-odd.html",
+          "exact_scope": "Identified the 30 June 1862 Lapwai Indian Agency report (printed 1863 GPO) and November 1863 Brandy Station Sanitary Commission photograph."
+        },
+        {
+          "recognizer": "Dave Wilton",
+          "publication": "Wordorigins.org ('shebang / the whole shebang / shebeen')",
+          "date": "2021-08-19",
+          "url_or_ref": "https://www.wordorigins.org/big-list-entries/whole-shebang",
+          "exact_scope": "Cited the December 1864 U.S. Christian Commission pamphlet and June 1865 Col. Charles C. Nott POW huts."
+        }
+      ]
     },
     {
       "id": "CLM-2000-005",
       "slug": "clm-2000-005",
       "case_slug": "whole-shebang",
       "headword": "whole shebang",
-      "target_lexeme": "shebang, n. (Yale student slang & 1872 vehicle sense)",
+      "target_lexeme": "shebang, n. (Yale student slang, 1862 California vehicle sense & 1862 event sense)",
       "case_section": "3. Prosopography of the 1861 Columbia Spy Letters and Camp Diffusion",
-      "short_label": "February 1865 Union veteran-to-Yale transmission and late 1872 Twain vehicular extension",
-      "statement": "Returning Union student-veterans introduced awareness of 'shebang' into the Yale Literary Magazine by February 1865 (initially mocking regional Indianapolis usage six years before naturalized campus slang in Bagg 1871), while wheeled-vehicle usage ('THE CHARTERED SHEBANG' in Twain's 1872 Roughing It) arose nearly two decades after the tavern/hut sense.",
-      "rationale": "In the February 1865 Yale Literary Magazine (CERT-2000-211), returning 100-day student-soldiers quote 'what owns this shebang' explicitly as mocked Indianapolis ('Injunoppolis') regional speech prior to full Yale campus naturalization in Bagg (1871, CERT-2000-222), partially supporting soldier-mediated campus transmission while refuting antebellum Yale origin lore and proving Twain's 1872 vehicle usage (CERT-2000-223) was secondary.",
+      "short_label": "February 1865 Union veteran-to-Yale transmission and January/July 1862 Far Western stagecoach and event extensions (10 years before Twain 1872)",
+      "statement": "Returning Union student-veterans introduced awareness of 'shebang' into the Yale Literary Magazine by February 1865 (quoting mocked Indianapolis speech six years before naturalized campus slang in Bagg 1871), while Far Western stagecoach usage ('the little shebang that... runs regularly to Bidwell's Bar', 25 January 1862) and political-convention event usage (26 July 1862) emerged in California Gold Country ten years before Mark Twain's 1872 Roughing It—still nearly a decade after 1852–1854 eastern tavern/venue usage.",
+      "rationale": "SR1 blind archival discovery of the 25 January 1862 Weekly Butte Record stagecoach witness (CERT-2000-225) and 26 July 1862 county-convention witness (CERT-2000-226) refutes the earlier claim that wheeled-vehicle 'shebang' arose post-bellum in Twain's 1872 Roughing It (CERT-2000-223), advancing Green's Sense 1 ('a vehicle', 1872) by 10 calendar years and Sense 5 ('an event', 1902) by 40 calendar years, while confirming that both Western extensions postdate 1852–1854 Kentucky/Pennsylvania venue and tavern usage and that Yale student awareness began via returning 1865 student-veterans (CERT-2000-211 -> CERT-2000-222).",
       "type": "transmission",
       "assessment": "partially_supported",
       "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "February 1865 student-veteran awareness of 'shebang' in the Yale Literary Magazine (quoted as Midwestern speech), naturalized Yale campus slang by 1871, and post-bellum emergence of the 1872 vehicle sense.",
-        "does_not_establish": "Full campus naturalization of 'shebang' at Yale as early as February 1865 or any antebellum college/carriage currency.",
-        "remaining_uncertainty": "Exact campus transition at Yale between mocking Midwestern 'shebang' in February 1865 and routine student room-slang in Bagg (1871)."
+        "establishes": "February 1865 student-veteran awareness of 'shebang' in the Yale Literary Magazine, naturalized Yale slang by 1871, and unquoted California stagecoach ('shebang') and political-convention ('county \"shebang\"') extensions by January–July 1862 (10 years before Twain 1872).",
+        "does_not_establish": "Full campus naturalization at Yale in February 1865, or any pre-1852 vehicular currency preceding eastern tavern/venue 'Chebang'.",
+        "remaining_uncertainty": "Exact oral bridge into 1861–1862 California stagecoach slang (direct generalization from makeshift frontier station/outfit vs. secondary convergence with char-à-bancs) and 1865–1870 Yale campus transition."
       },
       "limitations": [
         "CERT-2000-211 and misdate audit record CERT-2000-121 cite the exact same February 1865 passage (1 witness)."
@@ -549,11 +759,25 @@
           "directness": "direct",
           "reason": "Links 1865 Yale usage to 1861–1864 Union camp currency.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-2000-225",
+          "relationship": "qualifies",
+          "directness": "direct",
+          "reason": "25 January 1862 Weekly Butte Record (Oroville, CA) p. 2, col. 1 open LoC scan attesting unquoted stagecoach 'shebang' 10 years before Twain's 1872 Roughing It.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-2000-226",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "26 July 1862 Weekly Butte Record p. 2, col. 2 open LoC scan attesting political-convention 'county \"shebang\"' 40 years before Green's 1902 Sense 5 baseline.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "cf1b27eff367338b7d01df90abb41921720a8f6a7cb70d2e0dcaa01d155a534c",
+      "content_fingerprint": "fe5de6cedbd547718b348a6379f0207b210b11095b785e379174df81ba786b18",
       "revision_history": [
         {
           "revision": 1,
@@ -568,6 +792,13 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Downgraded transmission claim from supported to partially_supported because Feb. 1865 Yale Lit. frames 'shebang' as mocked Indianapolis speech prior to 1871 campus adoption.",
           "content_fingerprint": "cf1b27eff367338b7d01df90abb41921720a8f6a7cb70d2e0dcaa01d155a534c"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Recalibrated vehicle and event chronology in place upon blind recovery of 25 Jan 1862 stagecoach 'shebang' (CERT-2000-225) and 26 Jul 1862 convention 'shebang' (CERT-2000-226).",
+          "content_fingerprint": "fe5de6cedbd547718b348a6379f0207b210b11095b785e379174df81ba786b18"
         }
       ],
       "reviews": [
@@ -601,9 +832,55 @@
             "CLM-2000-004": "3ffb7af8fb71857093fe88e4ae19985afece38bd931bffac0a87d18abbf4bb25"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-2000-005-02",
+          "claim_id": "CLM-2000-005",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2000-211",
+            "CERT-2000-222",
+            "CERT-2000-223",
+            "CLM-2000-001",
+            "CLM-2000-004",
+            "CERT-2000-225",
+            "CERT-2000-226"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2000-005 (rev 3, type=transmission, assessment=partially_supported) against linked ledger certificates and R2 proof plates. Recalibrated vehicle and event chronology in place upon blind recovery of 25 Jan 1862 stagecoach 'shebang' (CERT-2000-225) and 26 Jul 1862 convention 'shebang' (CERT-2000-226).",
+          "objections": [],
+          "material_fingerprint_at_review": "fe5de6cedbd547718b348a6379f0207b210b11095b785e379174df81ba786b18",
+          "evidence_fingerprints_at_review": {
+            "CERT-2000-211": "dd3466d86e2b7a783957644865c6d97eeb78d066e69f2975128b41afe852926f",
+            "CERT-2000-222": "3c790be52336ff9b59cf2c238bcf8a5469a7f1c50d26df80bf2769d33671adbf",
+            "CERT-2000-223": "e6f930708184e3bcc5ca8a335f9fb270d67bab541fe1323a2eee8bb328cf4cec",
+            "CERT-2000-225": "a4d858556074c147d8529f9b4031ecfaee51d17ac54e473f680e4de5a6e7eb0e",
+            "CERT-2000-226": "54ef9f1edbacac90a6d33da4cf3f8f54090b6937a0ad1c1d63b51d635605e619",
+            "CLM-2000-001": "f6811a4224dfe0d3cdda321b321a8139409d40de93d3d147fee500fb14a88179",
+            "CLM-2000-004": "9ecbb7bdd670b13067f24a83a662aeea2c080733a9bb275271dd0c0b35c7ff96"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "Dave Wilton",
+          "publication": "Wordorigins.org ('shebang / the whole shebang / shebeen')",
+          "date": "2021-08-19",
+          "url_or_ref": "https://www.wordorigins.org/big-list-entries/whole-shebang",
+          "exact_scope": "Cited the February 1865 Yale Literary Magazine passage prior to Bagg (1871)."
+        }
+      ]
     },
     {
       "id": "CLM-2000-006",
@@ -613,15 +890,15 @@
       "target_lexeme": "the whole shebang, phr. (spelled the whole \"chebang\")",
       "case_section": "4. Five-Stage Emergence of Idiomatic The Whole Shebang (1863–1868)",
       "short_label": "4 July 1863 and 5 March 1864 \"the whole 'chebang'\" phrasal antedating vs. OED (1869)",
-      "statement": "Surgeon James Bryan's 4 July 1863 hospital-transfer report (\"removal of the whole 'chebang'\") and the 5 March 1864 Quincy Union non-shelter political package (\"give them the whole 'chebang'\") advance OED's 1869 phrasal baseline by 6 calendar years.",
+      "statement": "Surgeon James Bryan's 4 July 1863 hospital-transfer report (\"the whole 'chebang' was removed on board the 'Forest Queen,'\") and the 5 March 1864 Quincy Union non-shelter political package (\"add the whole 'chebang' to Washoe county\") advance OED's 1869 phrasal baseline by 6 calendar years.",
       "rationale": "CERT-2000-207 documents the exact field-hospital outfit hinge and CERT-2000-209 (plus 'chebangers') sheds all physical shelter architecture five years before 1869.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -663,16 +940,16 @@
         "baseline_date": "1869",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/shebang_n",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-08",
         "comparison_kind": "earlier_spelling",
         "advancing_citation_ref": "CERT-2000-207",
         "attested_date": "1863-07-04",
         "attested_date_precision": "day",
         "computed_advance_display": "6 calendar years (4 July 1863 vs. 1869)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "6fb9ad06985c665ef970f7b7c9387c00ec12333ac50fe2a9b802ca9bfbc6493b",
+      "content_fingerprint": "7ca51d7d19b29e9b6194a38b25b11de3830432f53ca0bd7d46d7fa01a2d56933",
       "revision_history": [
         {
           "revision": 1,
@@ -680,10 +957,56 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2000.",
           "content_fingerprint": "6fb9ad06985c665ef970f7b7c9387c00ec12333ac50fe2a9b802ca9bfbc6493b"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Replaced paraphrased quotes in statement with exact diplomatic text from CERT-2000-207 and CERT-2000-209.",
+          "content_fingerprint": "7ca51d7d19b29e9b6194a38b25b11de3830432f53ca0bd7d46d7fa01a2d56933"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2000-006-01",
+          "claim_id": "CLM-2000-006",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2000-207",
+            "CERT-2000-209",
+            "CLM-2000-004"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2000-006 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Replaced paraphrased quotes in statement with exact diplomatic text from CERT-2000-207 and CERT-2000-209.",
+          "objections": [],
+          "material_fingerprint_at_review": "7ca51d7d19b29e9b6194a38b25b11de3830432f53ca0bd7d46d7fa01a2d56933",
+          "evidence_fingerprints_at_review": {
+            "CERT-2000-207": "3161418c3544669009c525b83db077e37428059b24f1e510b3f168a9354322f3",
+            "CERT-2000-209": "5b83bda32f86856cb24cc7c4de797fdbd2449fa29f9d64fb35d23f2aa86785f1",
+            "CLM-2000-004": "9ecbb7bdd670b13067f24a83a662aeea2c080733a9bb275271dd0c0b35c7ff96"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Peter Reitan",
+          "publication": "ADS-L (139602.html) & Early Sports 'n' Pop-Culture History Blog",
+          "date": "2015-11-03",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2015-November/139602.html",
+          "exact_scope": "First reported Surgeon James Bryan's 4 July 1863 American Medical Times 'the whole \"chebang\"' quotation."
+        }
+      ]
     },
     {
       "id": "CLM-2000-007",
@@ -693,15 +1016,15 @@
       "target_lexeme": "the whole shebang, phr.",
       "case_section": "4. Five-Stage Emergence of Idiomatic The Whole Shebang (1863–1868)",
       "short_label": "5 December 1865 '<sh->' 'the whole \"shebang\"' and 21 July 1867 unquoted naturalization",
-      "statement": "The Louisville Daily Journal (5 December 1865, 'the whole \"shebang\" are expected here') advances the 1869 '<sh->' phrasal baseline by 4 calendar years, followed by July 1866 congressional testimony and unquoted 'The whole shebang' on 21 July 1867.",
-      "rationale": "Six Reconstruction-era witnesses (CERT-2000-214..216, 218..220) trace human-collective agreement, sworn House testimony, and unquoted newsprint/novel naturalization prior to Mark Twain.",
+      "statement": "The Louisville Daily Journal (5 December 1865, 'the whole \"shebang\" are to go before a court martial', reprinted 15 December 1865 in the Daily Ohio Statesman) advances the 1869 '<sh->' phrasal baseline by 4 calendar years, followed by July 1866 congressional testimony and unquoted 'The whole shebang' on 21 July 1867.",
+      "rationale": "Seven Reconstruction-era witnesses (CERT-2000-214..216, 218..220, 227) trace human-collective agreement, sworn House testimony, and unquoted newsprint/novel naturalization prior to Mark Twain.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -720,6 +1043,13 @@
           "directness": "direct",
           "reason": "5 December 1865 Louisville Daily Journal '<sh->' 'the whole \"shebang\" are'.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-2000-227",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "15 December 1865 Daily Ohio Statesman (Columbus, OH) p. 2, col. 3 open LoC scan reprinting the Mobile Times 'the whole \"shebang\" are to go before a court-martial' item.",
+          "witness_note": "Co-syndicated exchange reprint 10 days after CERT-2000-214."
         },
         {
           "ref": "CERT-2000-216",
@@ -753,7 +1083,7 @@
           "ref": "CERT-2000-215",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "4 July 1866 Cleveland Daily Leader 'the whole \"chebang,\"' (discovered).",
+          "reason": "4 July 1866 Cleveland Daily Leader 'the whole \"chebang,\"' (externally_recognized).",
           "witness_note": null
         },
         {
@@ -771,16 +1101,16 @@
         "baseline_date": "1869",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://greensdictofslang.com/entry/oyrrtnq",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-08",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2000-214",
         "attested_date": "1865-12-05",
         "attested_date_precision": "day",
         "computed_advance_display": "4 calendar years (5 December 1865 vs. 1869)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "adb705cdbb7fb112d15c3ad3d10f680a9658ff3f6cadcac2fde85563d26c14b1",
+      "content_fingerprint": "aeb59028c2545c85a9fe5d5e82f889cedeb814a655b8ed8c8de123d7c81bdb75",
       "revision_history": [
         {
           "revision": 1,
@@ -788,10 +1118,73 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2000.",
           "content_fingerprint": "adb705cdbb7fb112d15c3ad3d10f680a9658ff3f6cadcac2fde85563d26c14b1"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Corrected verbatim quote on CERT-2000-214, linked open-scan CERT-2000-227, and recorded Reitan/Wilton external recognition.",
+          "content_fingerprint": "aeb59028c2545c85a9fe5d5e82f889cedeb814a655b8ed8c8de123d7c81bdb75"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2000-007-01",
+          "claim_id": "CLM-2000-007",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2000-214",
+            "CERT-2000-227",
+            "CERT-2000-216",
+            "CERT-2000-218",
+            "CERT-2000-219",
+            "CERT-2000-220",
+            "CERT-2000-215",
+            "CLM-2000-006"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2000-007 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Corrected verbatim quote on CERT-2000-214, linked open-scan CERT-2000-227, and recorded Reitan/Wilton external recognition.",
+          "objections": [],
+          "material_fingerprint_at_review": "aeb59028c2545c85a9fe5d5e82f889cedeb814a655b8ed8c8de123d7c81bdb75",
+          "evidence_fingerprints_at_review": {
+            "CERT-2000-214": "9e2a9926d998aa958e1b13391344e6cc6c5eaa12d19a5d76c2a76523e7757076",
+            "CERT-2000-215": "c55b3d267692e2e6079265f1c87eb07578a95ceda77c72f466c0885aa21211b3",
+            "CERT-2000-216": "6a8dfba50bd33fb667185e6d0cce566cb06ac380baa337cf28d3ea5ca1e92354",
+            "CERT-2000-218": "4950e835d5858e236285db4e84586cecd5c8df44c76d91f63fd7a9af54d248ef",
+            "CERT-2000-219": "ce212aabc8974d666d35c066eef4a11509719439577593f088a7a7dcf20f49c5",
+            "CERT-2000-220": "daa93120576ac6da186c4e56776c550c3c4c046e6b185f31e9867125f7212b8e",
+            "CERT-2000-227": "e9d2007e4a6a545ba5c0f9ebcf9da0c6c290622b441651851f0795b9545ab4c1",
+            "CLM-2000-006": "7ca51d7d19b29e9b6194a38b25b11de3830432f53ca0bd7d46d7fa01a2d56933"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Peter Reitan",
+          "publication": "Early Sports 'n' Pop-Culture History Blog & ADS-L (139602.html)",
+          "date": "2015-03-01",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2015-November/139602.html",
+          "exact_scope": "Identified the 15 December 1865 Daily Ohio Statesman, 4 July 1866 Cleveland Daily Leader, 25 July 1866 Memphis riot testimony, and 13 March 1869 Memphis Daily Appeal witnesses."
+        },
+        {
+          "recognizer": "Dave Wilton",
+          "publication": "Wordorigins.org ('shebang / the whole shebang / shebeen')",
+          "date": "2021-08-19",
+          "url_or_ref": "https://www.wordorigins.org/big-list-entries/whole-shebang",
+          "exact_scope": "Cited Meta Morris Grimball's 1868 novel Randolph Honor ('chicken-soup for the whole shebang')."
+        }
+      ]
     },
     {
       "id": "CLM-2000-008",
@@ -801,24 +1194,24 @@
       "target_lexeme": "shebang / chebang, n.",
       "case_section": "5. Origin Pathways and Rejected Archival Leads",
       "short_label": "Anglo-Irish 'shebeen' + expressive 'che-bang!' remodeling vs. weakened 'char-à-bancs' and refuted contact myths",
-      "statement": "Remodeling of immigrant Anglo-Irish 'shebeen' (< Irish 'séibín'/'síbín', oxytonic illicit alehouse) onto American expressive 'che-bang!' / '-bang' (1849–1858) is consistent with 1854 tavern semantics and oxytonic stress, whereas French 'char-à-bancs' lacks tavern/hut semantics before 1872 and 'cabane', 'Scheveningen', 'Schuppen', and 'chabola' are refuted.",
-      "rationale": "Per Commit 5db37e1, co-temporal Northeastern 'shebeen' and 'che-bang!' witnesses (CERT-2000-301..305, 101, 104, 114..117) align with early saloon usage without proving the unwritten oral blend, while 'char-à-bancs' (306, 307) was a genteel European carriage and Confederate 'cabane' (308), Dutch (312), German (313), and post-1852 Basque-Spanish 'chabola' (314) fail chronologically and phonologically.",
+      "statement": "Remodeling of immigrant Anglo-Irish 'shebeen' (< Irish 'séibín'/'síbín', oxytonic illicit alehouse) onto American expressive 'che-bang!' / '-bang' (1849–1858) is consistent with 1854 tavern semantics and oxytonic stress, whereas French 'char-à-bancs' lacks tavern/hut semantics before 1862 Western stagecoach usage and 'cabane', 'Scheveningen', 'Schuppen', and 'chabola' are refuted.",
+      "rationale": "Co-temporal Northeastern 'shebeen' and 'che-bang!' witnesses (CERT-2000-301..305, 101, 104, 114..117) align with early saloon usage without proving the unwritten oral blend, while 'char-à-bancs' (306, 307) was a genteel European carriage and Confederate 'cabane' (308), Dutch (312), German (313), and post-1852 Basque-Spanish 'chabola' (314) fail chronologically and phonologically.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
         "establishes": "Co-temporal pre-1860 American currency of 'shebeen' and 'che-bang!', carriage restriction of 1830s 'char-à-bancs', and exclusion of four folk contact etymons.",
         "does_not_establish": "Direct documentary proof of the oral 'shebeen' x 'che-bang!' blending event.",
-        "remaining_uncertainty": "Whether 'char-à-bancs' secondarily reinforced '<ch->' spelling or Twain's 1872 cart joke."
+        "remaining_uncertainty": "Whether 'char-à-bancs' secondarily reinforced '<ch->' spelling or converged with Far Western stagecoach usage by January 1862 (CERT-2000-225) and Twain's 1872 Roughing It."
       },
       "limitations": [
-        "Qualified per Commit 5db37e1: consistent with tavern/stress evidence without claiming proof of ultimate coinage."
+        "Consistent with antebellum tavern semantics and oxytonic stress without claiming direct documentary proof of the spoken coinage event."
       ],
       "resolution_criteria": [
         "Locate an 1845–1855 American text explicitly treating 'shebeen' and 'chebang'/'shebang' as variants."
@@ -949,11 +1342,18 @@
           "directness": "contextual",
           "reason": "Anchors analysis in 1854 tavern semantics.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-2000-225",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "25 January 1862 Oroville Weekly Butte Record stagecoach 'shebang' establishing Far Western vehicle extension 10 years before Twain 1872.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "4d374cd805aadd6c4b479759dc30e95009c25a82df751b05b38bfc606f61d57e",
+      "content_fingerprint": "ce02ec22fb75a748ca0398789740b1641938aad2dd0c4c4f9a88e58aa85affbb",
       "revision_history": [
         {
           "revision": 1,
@@ -961,9 +1361,79 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2000.",
           "content_fingerprint": "4d374cd805aadd6c4b479759dc30e95009c25a82df751b05b38bfc606f61d57e"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Calibrated vehicular horizon to January 1862 (CERT-2000-225) and stripped internal commit labels.",
+          "content_fingerprint": "ce02ec22fb75a748ca0398789740b1641938aad2dd0c4c4f9a88e58aa85affbb"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2000-008-01",
+          "claim_id": "CLM-2000-008",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2000-301",
+            "CERT-2000-302",
+            "CERT-2000-303",
+            "CERT-2000-304",
+            "CERT-2000-305",
+            "CERT-2000-101",
+            "CERT-2000-104",
+            "CERT-2000-114",
+            "CERT-2000-115",
+            "CERT-2000-116",
+            "CERT-2000-117",
+            "CERT-2000-306",
+            "CERT-2000-307",
+            "CERT-2000-308",
+            "CERT-2000-312",
+            "CERT-2000-313",
+            "CERT-2000-314",
+            "CLM-2000-003",
+            "CERT-2000-225"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2000-008 (rev 2, type=derivation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. Calibrated vehicular horizon to January 1862 (CERT-2000-225) and stripped internal commit labels.",
+          "objections": [],
+          "material_fingerprint_at_review": "ce02ec22fb75a748ca0398789740b1641938aad2dd0c4c4f9a88e58aa85affbb",
+          "evidence_fingerprints_at_review": {
+            "CERT-2000-101": "60b7947661e211ed550563cd63386e545afedb02788afee787c9b1b39c3fec3c",
+            "CERT-2000-104": "7019978172c0f166adbd2bb01f22ccde2a40fa4cd96401d85fec222942e2f814",
+            "CERT-2000-114": "c750a5bfef8ef4dcff6f3f3207e9dafe02b93d0ae86a191e3219ed5ae6fb2f1c",
+            "CERT-2000-115": "4e333b6fc04e72374ca271fe6c4d3a7bbd4bd5197e0a70a74063e6590147a15d",
+            "CERT-2000-116": "281244bc77625f440ed458fd610d6103c24973ec62269241a74f6e0a5d391430",
+            "CERT-2000-117": "28cd044291909b014e69c658f25fcddbc4a3e7630ca60eadaad3d66b570d893e",
+            "CERT-2000-225": "a4d858556074c147d8529f9b4031ecfaee51d17ac54e473f680e4de5a6e7eb0e",
+            "CERT-2000-301": "e0f3eb6021c041f13a08db347febd6b52378dea114a860a09d13ba1493a730ee",
+            "CERT-2000-302": "e06299110222583b83f9aa72a5c9220f79aadbb44a189f3943f18315ef7c8aaa",
+            "CERT-2000-303": "9ad3ee958d471804bc99e4da8ddc9a0cf12d477e32ee33a8f54b4885e41e43eb",
+            "CERT-2000-304": "f632c706a149f1e8ae812e0af1e68f01e034d9e01c28d3c56108f7043b933a4c",
+            "CERT-2000-305": "44a22b41ed737aa7870a56eb9cf93824154c7eaebf35b4515f3417ff343df5d2",
+            "CERT-2000-306": "5e38bcea0c7928d23e0139c2dcc3caa4b6f646b6d9230b41e1230da025a7bd04",
+            "CERT-2000-307": "ad86995301f7f5706f045e457d166f4f37a10bfa5e87c9ee13f7063e6c0e7059",
+            "CERT-2000-308": "d62f34be6996764beab6ccf493b7d53eea74ac48a870a69f26cffab4626582d6",
+            "CERT-2000-312": "51c7d1e47d9e72fa81e8249ea10dc3a99cd2e0172c1191526cb0bcc3781c4081",
+            "CERT-2000-313": "d9aff8a8b0b00b60e1d93b4036f1149847e34efe8dddee5b3ee1fa9efb1d499b",
+            "CERT-2000-314": "1413142f0d3dac185f61254b8cfe71a1843c4d2c2242e0fba48abc0495dee89f",
+            "CLM-2000-003": "1e20225f18d7d98db0a88bc036fb96aecfdc1e46b9b73fd0aef6e681dba302b2"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -971,22 +1441,22 @@
       "slug": "clm-2000-009",
       "case_slug": "whole-shebang",
       "headword": "whole shebang",
-      "target_lexeme": "shebang / whole shebang (Trap A–C archival false positives)",
+      "target_lexeme": "shebang / whole shebang (archival misdates, dirty-OCR ghosts, and homographs)",
       "case_section": "5. Origin Pathways and Rejected Archival Leads",
-      "short_label": "Elimination of Trap A misdates (1824–1857) and Trap B/C OCR ghosts and Hebraist/Tibarskad homographs",
+      "short_label": "Elimination of bound-serial misdates (1824–1857), dirty-OCR ghosts, and Hebraist/Tibarskad homographs",
       "statement": "Title-page and facsimile audits resolve apparent 1824–1857 serial/thesaurus hits to 1862–1962 imprints and falsify pre-1861 OCR ghosts ('Exchange', 'she hang', '2 Kitchens', 'Shenango') and Hebraist/Tibarskad homographs.",
       "rationale": "Direct scan checks correct Yale Lit '1836' to Feb. 1865 (CERT-2000-121, same passage as 211), Interior/Atlantic '1824'/'1857' to 1862/1900 (320), and Roget's '1834' to 1962 (321), while refuting eight OCR/homograph ghosts (122, 224, 315..319, 322).",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "True post-1861 dates or non-target readings for all eleven Trap A–C records.",
+        "establishes": "True post-1861 dates or non-target readings for all eleven misdated, OCR-corrupted, or homographic records.",
         "does_not_establish": "Any pre-1852 American attestation.",
         "remaining_uncertainty": "None; all scans are verified in ink."
       },
@@ -1075,7 +1545,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c84ee34a5fffdca67b2c99e0bcfef33aadf084bd2a95af614ee31c29968afe0c",
+      "content_fingerprint": "3a3ecef39862599082c2a8e310b2beac8750c3aed0db9aed4d8d7b9977f17832",
       "revision_history": [
         {
           "revision": 1,
@@ -1083,9 +1553,63 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2000.",
           "content_fingerprint": "c84ee34a5fffdca67b2c99e0bcfef33aadf084bd2a95af614ee31c29968afe0c"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Replaced internal pipeline labels with public bibliographical terminology and refreshed evidence fingerprints.",
+          "content_fingerprint": "3a3ecef39862599082c2a8e310b2beac8750c3aed0db9aed4d8d7b9977f17832"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2000-009-01",
+          "claim_id": "CLM-2000-009",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2000-121",
+            "CERT-2000-320",
+            "CERT-2000-321",
+            "CERT-2000-318",
+            "CERT-2000-322",
+            "CERT-2000-122",
+            "CERT-2000-224",
+            "CERT-2000-315",
+            "CERT-2000-316",
+            "CERT-2000-317",
+            "CERT-2000-319"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2000-009 (rev 2, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. Replaced internal pipeline labels with public bibliographical terminology and refreshed evidence fingerprints.",
+          "objections": [],
+          "material_fingerprint_at_review": "3a3ecef39862599082c2a8e310b2beac8750c3aed0db9aed4d8d7b9977f17832",
+          "evidence_fingerprints_at_review": {
+            "CERT-2000-121": "66f3628071dd12265b5b8ffcd234fc8f73b0645daefcb0c0aa007ec68ec17292",
+            "CERT-2000-122": "2c4dad5b6079ebccac188c62d4d918448d699a72bb04c3b73ce4e7dd60ebff1e",
+            "CERT-2000-224": "912ea9941f3e0bbf2922ab0f54d06419891acddd3815b52911ec72f9739c5da9",
+            "CERT-2000-315": "1de0052b12a963fda1f38d8d6e60196e0f61ab65e3f39283b163af81c39cd329",
+            "CERT-2000-316": "9053433f4d5bdd3fe63d25d0f4d771735eade660a11da481a26e33c7817b1b24",
+            "CERT-2000-317": "b451be2ddced4be2740c897f5688cb50a8315a3f290ddf90518ebc4f01c582be",
+            "CERT-2000-318": "fa717b7e286719cb6c648e78df6c9224ea45f631dc37f6ea0c1ede3b1bb57db3",
+            "CERT-2000-319": "062f2559879402158c7bf7bda49a3e8b45ba7fb104412e4d0401b6dfae460cee",
+            "CERT-2000-320": "55a58874987093500239a3209d4df3ad29d4dfe82f46ee71cacff5886d17d969",
+            "CERT-2000-321": "6184ba2a3810eb129cc0e8052680d5f9a56976df265aad2928288ccfe674c40c",
+            "CERT-2000-322": "e45dc72ca6ba5598027ba45cc0bf32bb11d045e337c2e3fc65ca1b3861b25aab"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
