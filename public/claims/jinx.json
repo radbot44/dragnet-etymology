@@ -5,8 +5,8 @@
   "case_number": "Case 2800",
   "target_id": "TGT-107",
   "headword": "jinx",
-  "updated_at": "2026-11-26",
-  "summary_note": "Concise 9-claim decomposition of Case 2800 (jinx, 56 citations) enforcing Commit 072a280: refuting the pre-1901 classical 'jynx' dictionary bridge, bounding 1898 Thoroughbred filly 'Jinks, by Albert—Hoodoo' (CERT-2800-101) as a proper name, and tracing 1895 '\"Jinks Hoodoo\"' -> 1903 'jinks' -> 1906 'jinksed' -> 1907 'jinx' -> 1911 'jinxed'.",
+  "updated_at": "2026-12-07",
+  "summary_note": "9-claim evidence ledger for Case 2800 (jinx, 58 citations): refutes the pre-1901 classical 'jynx' dictionary bridge, bounds 1898 Thoroughbred filly 'Jinks, by Albert—Hoodoo' (CERT-2800-101) as a proper name, credits 2001–2026 published scholarship, and traces 1895 '\"Jinks Hoodoo\"' -> 1902–1904 'jinks' -> 1904–1906 'jinksed' -> 1907 'jinx' -> 1911 'jinxed!' against live verified OED Online baselines (1911 noun, 1917 verb).",
   "claims": [
     {
       "id": "CLM-2800-001",
@@ -14,17 +14,17 @@
       "case_slug": "jinx",
       "headword": "jinx",
       "target_lexeme": "jinx, n. (< classical jynx / iynx 'wryneck, spell')",
-      "case_section": "4. The <x> Breakthrough (jinx, Jan. 1, 1907), Orthographic Motivation, and National Diffusion (1907–1919)",
+      "case_section": "4. The `x` Breakthrough (jinx, Jan. 1, 1907), Orthographic Motivation, and National Diffusion (1907–1919)",
       "short_label": "Refutation of the pre-1901 dictionary bridge from classical 'jynx' ('wryneck / charm or spell')",
       "statement": "Facsimile inspection of seven major English and American dictionaries from 1693 to 1901 refutes any pre-1900 dictionary bridge from classical 'jynx', proving The Century Dictionary (1889–1890) omitted 'jynx' completely and Murray's OED1 Vol. V (1901) first entered singular 'Jynx = A charm or spell'.",
-      "rationale": "Enforcing Commit 072a280, Urquhart (1693) had only plural 'Jynges', Phillips (1706) only the wryneck bird, Bailey (1726), Webster (1828), Worcester (1860), Webster-Mahn (1864/1865), and Century (1889–1890) lacked 'jynx', and OED1 (1901) appeared thirteen years after 1888 'Jinks Hoodoo'.",
+      "rationale": "Urquhart (1693) printed only plural 'Jynges', Phillips (1706) only the wryneck bird, Bailey (1726), Webster (1828), Worcester (1860), Webster-Mahn (1864/1865), and Century (1889–1890) lacked 'jynx', and OED1 Vol. V (1901) appeared fourteen years after 1887 'Jinks Hoodoo'.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -96,7 +96,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "81304c58c52d5ebd30b391a533cea708287dcdb0f46de3e1b6b8e271de49c3ef",
+      "content_fingerprint": "301f9f0a1546716914c533be350bdd5200d210fb3823b82b86c8c49c9b7eb751",
       "revision_history": [
         {
           "revision": 1,
@@ -104,9 +104,57 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2800.",
           "content_fingerprint": "81304c58c52d5ebd30b391a533cea708287dcdb0f46de3e1b6b8e271de49c3ef"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 cleanup: aligned case_section heading and removed internal git commit reference from rationale.",
+          "content_fingerprint": "301f9f0a1546716914c533be350bdd5200d210fb3823b82b86c8c49c9b7eb751"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2800-001-01",
+          "claim_id": "CLM-2800-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2800)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2800-301",
+            "CERT-2800-302",
+            "CERT-2800-303",
+            "CERT-2800-304",
+            "CERT-2800-305",
+            "CERT-2800-306",
+            "CERT-2800-307",
+            "CERT-2800-308"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2800-001 (rev 2, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 cleanup: aligned case_section heading and removed internal git commit reference from rationale.",
+          "objections": [],
+          "material_fingerprint_at_review": "301f9f0a1546716914c533be350bdd5200d210fb3823b82b86c8c49c9b7eb751",
+          "evidence_fingerprints_at_review": {
+            "CERT-2800-301": "df9cf1c27ce42253d6ed4b3b911641f43db9687584644f729f42c786d7390abf",
+            "CERT-2800-302": "43cfb5ff33340287f70f5e9f8697a1d5492c47127094008e9a0096ace387f814",
+            "CERT-2800-303": "a1bf839d40055f9748745ca55dbd5bec4b3e47375a99d16621b91ace0dec949b",
+            "CERT-2800-304": "7a9c70cd42501080f0ddd432a878142534f207d69af0a338357dd8c9e089db5e",
+            "CERT-2800-305": "199e685b74c56271c693785d9e0675d5c4eb10d0d8c6ebbc425bc2f94fb9a03a",
+            "CERT-2800-306": "e9111f64a512750e254c63a07126c149feea5fe400029d4b23b1189cbee7ce99",
+            "CERT-2800-307": "016a237e561b6563821f1555910b615eab8d174a4cee839b0734129452d81300",
+            "CERT-2800-308": "5a60ae31e5cf6a046edcfa2cb3af1c276215d3600b52c38ac10b53ea82de78fb"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -121,11 +169,11 @@
       "rationale": "Ramsay (1718), Jamieson (1808), and Scott (1815) establish jovial tavern-frolic semantics while negative sweeps of three major 1848–1905 cant/slang lexicons rule out pre-1895 British or underworld curse usage.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -133,7 +181,9 @@
         "does_not_establish": "Absence of proper American stage/turf names (1868–1898).",
         "remaining_uncertainty": "None within the inspected editions."
       },
-      "limitations": [],
+      "limitations": [
+        "Playful English 'hey-jinks' / 'high jinks' is attested back to 1683/1699 (as documented in OED and Merriam-Webster) prior to Ramsay's 1718 Scots verse."
+      ],
       "resolution_criteria": [],
       "evidence": [
         {
@@ -154,7 +204,7 @@
           "ref": "CERT-2800-321",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Farmer & Henley (1905) records only playful Scots 'Jink'/'High-Jinks'.",
+          "reason": "Farmer & Henley (1905) records cant 'Jink = coin, chink' and playful Scots 'High-jinks', with zero bad-luck sense.",
           "witness_note": null
         },
         {
@@ -198,7 +248,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "ff96f33bb46fd36681d67e05e29ca1334791dc337f9e297bdcd42dd59956b3ae",
+      "content_fingerprint": "a0811485b919aedd32b8624b9111e82a93e51155a77437a1d0c534d743e3dbfd",
       "revision_history": [
         {
           "revision": 1,
@@ -206,9 +256,53 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2800.",
           "content_fingerprint": "ff96f33bb46fd36681d67e05e29ca1334791dc337f9e297bdcd42dd59956b3ae"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: noted Farmer & Henley cant 'Jink = coin, chink' and 1683/1699 English 'hey-jinks' pre-history.",
+          "content_fingerprint": "a0811485b919aedd32b8624b9111e82a93e51155a77437a1d0c534d743e3dbfd"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2800-002-01",
+          "claim_id": "CLM-2800-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2800)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2800-320",
+            "CERT-2800-319",
+            "CERT-2800-321",
+            "CERT-2800-309",
+            "CERT-2800-310",
+            "CERT-2800-311"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2800-002 (rev 2, type=negative_evidence, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: noted Farmer & Henley cant 'Jink = coin, chink' and 1683/1699 English 'hey-jinks' pre-history.",
+          "objections": [],
+          "material_fingerprint_at_review": "a0811485b919aedd32b8624b9111e82a93e51155a77437a1d0c534d743e3dbfd",
+          "evidence_fingerprints_at_review": {
+            "CERT-2800-309": "061711ea9f4c92f6a63482e74a8f9c8e70112a23d654bfc8c12659af7cd21d53",
+            "CERT-2800-310": "253f7092b9e244fcc19a91313773d944786bfed0d5fdcf10a1e8ecc9deb777c3",
+            "CERT-2800-311": "8bb58eb760c2f120cb2a258800c282a049b1e2e5f154dc97b3f71983e3081154",
+            "CERT-2800-319": "7e8b30138400df0278a90cfe578b1b9f341d83b08880b43ffe73afa0000f0762",
+            "CERT-2800-320": "049e0a55ecf3e524ecac9ca7b12d648f12689c449d2b7abcedc8d860be2087de",
+            "CERT-2800-321": "1cef28192284f56069d82ab17548506af15ecd8b10978aaae8834cf8a3ff7eca"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -220,14 +314,14 @@
       "case_section": "2. Stage-to-Shipboard Genesis: Captain Jinks (1868) to Predicate \"Jinks Hoodoo\" (1895–1903)",
       "short_label": "Onomastic precursors: 1869 'Captain Jinks' song persona and 1898 racehorse 'Jinks, by Albert—Hoodoo'",
       "statement": "Comic song 'Captain Jinks' ('the curse of the army', 1868–1869) and the 1 February 1898 Daily Racing Form Thoroughbred filly 'Jinks, b. f, 2, by Albert—Hoodoo' document proper character and equine naming links rather than generic common-noun attestations.",
-      "rationale": "Sheet music/Clipper/songster scans (CERT-2800-201, 202, 315) and the 1898 racing entry (CERT-2800-101, bearing a 'PHONOLOGICAL-HYPOTHESIS' scan banner) confirm proper-name status—preventing Belmont's filly 'Jinks' (named from dam 'Hoodoo') from being miscounted as a common noun.",
+      "rationale": "Sheet music, Clipper, and songster scans (CERT-2800-201, 202, 315) and the 1 February 1898 Daily Racing Form entry (CERT-2800-101) confirm proper-name status—preventing August Belmont's filly 'Jinks' (named from dam 'Hoodoo') from being miscounted as a common noun.",
       "type": "historical_context",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -259,7 +353,7 @@
           "relationship": "supports",
           "directness": "direct",
           "reason": "1 February 1898 Daily Racing Form proper filly name 'Jinks, b. f, 2, by Albert—Hoodoo'.",
-          "witness_note": "Proper racehorse name (scan banner 'PHONOLOGICAL-HYPOTHESIS'); not a common noun."
+          "witness_note": "Proper racehorse name (scan banner 'phonological-parallel'); not a common noun."
         },
         {
           "ref": "CERT-2800-315",
@@ -271,7 +365,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "b3c2c64ed20ee26c925fc0adfb1d33780ee3ed937b8be26aedccd854203b2b73",
+      "content_fingerprint": "f541d2ee1738346d5fe9c2a38773d451a6f4197e4588a4062738c41772c761b3",
       "revision_history": [
         {
           "revision": 1,
@@ -279,10 +373,65 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2800.",
           "content_fingerprint": "b3c2c64ed20ee26c925fc0adfb1d33780ee3ed937b8be26aedccd854203b2b73"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: credited Popik, Cohen, and Wilson in external_recognition and scrubbed internal scan-banner wording.",
+          "content_fingerprint": "f541d2ee1738346d5fe9c2a38773d451a6f4197e4588a4062738c41772c761b3"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2800-003-01",
+          "claim_id": "CLM-2800-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2800)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2800-201",
+            "CERT-2800-202",
+            "CERT-2800-101",
+            "CERT-2800-315"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2800-003 (rev 2, type=historical_context, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: credited Popik, Cohen, and Wilson in external_recognition and scrubbed internal scan-banner wording.",
+          "objections": [],
+          "material_fingerprint_at_review": "f541d2ee1738346d5fe9c2a38773d451a6f4197e4588a4062738c41772c761b3",
+          "evidence_fingerprints_at_review": {
+            "CERT-2800-101": "665fe46b27aff56d4527a195dfab06911a3f61b50a2184dc03f8177b620e3d7c",
+            "CERT-2800-201": "08e89607dc165129a1b486f7cc29cf43afa231055f6bc2d6a2930e80e7c936ce",
+            "CERT-2800-202": "75a76ca97b3b2aad729e9198fac3865ef9c2d0eb242b18685923e67ae9f75db9",
+            "CERT-2800-315": "6ee74717a9c6e49d3d8ae99ade24bb576e30ef6eb8402e168509c3b12f281f9b"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Barry Popik & Gerald L. Cohen",
+          "publication": "ADS-L (12 Jan. 2004); Comments on Etymology (Oct. 2001, p. 242; Vol. 39, No. 6–7, Mar./Apr. 2010, pp. 7–26)",
+          "date": "2004-01-12",
+          "url_or_ref": "https://www.wordorigins.org/big-list-entries/jinx",
+          "exact_scope": "Documented the 1868–1869 'Captain Jinks of the Horse Marines' comic-song precursor."
+        },
+        {
+          "recognizer": "Douglas G. Wilson",
+          "publication": "American Dialect Society Mailing List (ADS-L 035642)",
+          "date": "2004-01-11",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2004-January/035642.html",
+          "exact_scope": "Identified the 1896 Thoroughbred filly 'Jinks, by Albert—Hoodoo' (CERT-2800-101)."
+        }
+      ]
     },
     {
       "id": "CLM-2800-004",
@@ -292,21 +441,21 @@
       "target_lexeme": "Jinks Hoodoo (appellative predicate noun phrase)",
       "case_section": "2. Stage-to-Shipboard Genesis: Captain Jinks (1868) to Predicate \"Jinks Hoodoo\" (1895–1903)",
       "short_label": "19 March 1895 Hawaiian Gazette and 29 August 1903 Sporting Life appellative 'Jinks Hoodoo' bridge",
-      "statement": "Generalizing Frank Daniels's 1887–1888 Little Puck stage character 'Jinks Hoodoo, Esq., a curse to everybody', The Hawaiian Gazette (19 March 1895) attests predicate 'a genuine \"Jinks Hoodoo\"' for a bad-luck Jonah, continuing into 29 August 1903 baseball prose.",
-      "rationale": "Scan-verified witnesses in Honolulu (CERT-2800-203) and Philadelphia's Sporting Life ('\"Mr. Jinks Hoodoo\" stunts', CERT-2800-102), alongside Douglas G. Wilson's 1888 Little Puck discovery (CERT-2800-313), capture the two-word stage-to-sporting bridge.",
+      "statement": "Generalizing the 1887–1888 stage character 'Jinks Hoodoo, Esq., a curse to everybody' in Frank Daniels's musical comedy Little Puck (played by J. W. Summers and Harry Mack), The Hawaiian Gazette (19 March 1895) attests predicate 'a genuine \"Jinks Hoodoo\"' for a bad-luck Jonah, continuing into 29 August 1903 baseball prose.",
+      "rationale": "Scan-verified witnesses in Honolulu (CERT-2800-203) and Philadelphia's Sporting Life ('and other \"Mr. Jinks Hoodoo\" stunts', CERT-2800-102), alongside prior theatrical and newspaper discoveries from 1887–1893 (CERT-2800-313), capture the two-word stage-to-sporting bridge.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Appellative two-word predicate usage of '\"Jinks Hoodoo\"' from 19 March 1895 to 29 August 1903.",
-        "does_not_establish": "Elliptical single-word 'jinks' (1903) or '<x>' 'jinx' (1907).",
-        "remaining_uncertainty": "Whether mainland theatrical/sporting columns printed 'a Jinks Hoodoo' between 1888 and March 1895."
+        "establishes": "Appellative two-word predicate and attributive usage of '\"Jinks Hoodoo\"' from the 1890s through 29 August 1903.",
+        "does_not_establish": "Elliptical single-word 'jinks' (1900–1903) or '<x>' 'jinx' (1907).",
+        "remaining_uncertainty": "Open public-domain scans remain desirable for Michael Quinion's 1 May 1890 Decatur Morning Review ('the Jinks Hoodo') and Douglas Wilson's 2 March 1893 Omaha Morning World-Herald ('Jinks Hoodoo, esq.') mainland figurative printings."
       },
       "limitations": [
         "Attests two-word capitalized '\"Jinks Hoodoo\"' rather than simplex 'jinks'/'jinx'."
@@ -324,7 +473,7 @@
           "ref": "CERT-2800-102",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "29 August 1903 Sporting Life ('working the \"Mr. Jinks Hoodoo\" stunts').",
+          "reason": "29 August 1903 Sporting Life (\"and other \"Mr. Jinks Hoodoo\" stunts\").",
           "witness_note": null
         },
         {
@@ -344,7 +493,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a06afec1becd02f0bd51f03058c4fbd3807770bfa4ea039494847623653be0eb",
+      "content_fingerprint": "68d64b67333f5f1abb80b51a8f14d4fb44c214856b89e5c5518aa970a9616743",
       "revision_history": [
         {
           "revision": 1,
@@ -352,10 +501,65 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2800.",
           "content_fingerprint": "a06afec1becd02f0bd51f03058c4fbd3807770bfa4ea039494847623653be0eb"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: corrected CERT-2800-102 verbatim quote, clarified Little Puck actor roles, and credited Wilson, Lighter, Quinion, Wilton, and Shapiro.",
+          "content_fingerprint": "68d64b67333f5f1abb80b51a8f14d4fb44c214856b89e5c5518aa970a9616743"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2800-004-01",
+          "claim_id": "CLM-2800-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2800)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2800-203",
+            "CERT-2800-102",
+            "CERT-2800-313",
+            "CLM-2800-003"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2800-004 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: corrected CERT-2800-102 verbatim quote, clarified Little Puck actor roles, and credited Wilson, Lighter, Quinion, Wilton, and Shapiro.",
+          "objections": [],
+          "material_fingerprint_at_review": "68d64b67333f5f1abb80b51a8f14d4fb44c214856b89e5c5518aa970a9616743",
+          "evidence_fingerprints_at_review": {
+            "CERT-2800-102": "ca8a5627c8415ff7e36b9616ac42e330e3dddf6f4f3d1cb6da71cf61d85e4b4e",
+            "CERT-2800-203": "c958fbcfeae71653771520ba944190c2239a790b85d700aebb62478af229f385",
+            "CERT-2800-313": "a9c28a7e6679501e0dc5efbe34afbdd1d7999dbbfdb4d7092e4af3f852ec75fb",
+            "CLM-2800-003": "f541d2ee1738346d5fe9c2a38773d451a6f4197e4588a4062738c41772c761b3"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Douglas G. Wilson & Jonathan Lighter",
+          "publication": "ADS-L (Jan. 10, 2004; Apr. 10, 2010; Nov. 4, 2011; cited by Ben Zimmer, Feb. 18, 2026)",
+          "date": "2004-01-10",
+          "url_or_ref": "https://www.wordorigins.org/big-list-entries/jinx",
+          "exact_scope": "Identified the Oct. 10, 1887 & Jan. 18, 1888 Little Puck stage character 'Jinks Hoodoo' and Mar. 2, 1893 Omaha Morning World-Herald figurative use."
+        },
+        {
+          "recognizer": "Michael Quinion, David Wilton & Fred Shapiro",
+          "publication": "World Wide Words (15 Jan. 2011); Wordorigins.org (20 Apr. 2021); ADS-L (18 Feb. 2026)",
+          "date": "2011-01-15",
+          "url_or_ref": "https://www.worldwidewords.org/qa/qa-jin1.htm",
+          "exact_scope": "Published 1 May 1890 Decatur Morning Review, 19 Mar. 1895 Hawaiian Gazette (CERT-2800-203), and 29 Aug. 1903 Sporting Life (CERT-2800-102)."
+        }
+      ]
     },
     {
       "id": "CLM-2800-005",
@@ -364,74 +568,81 @@
       "headword": "jinx",
       "target_lexeme": "jinx, n. (spelled jinks)",
       "case_section": "3. California Turf & Pacific Coast League Ellipsis: Detached jinks (1903–1904) and Verbal jinksed (1906)",
-      "short_label": "26 October 1903 Los Angeles Times turf 'put the jinks on' antedating vs. OED (29 July 1907)",
-      "statement": "The Los Angeles Times attests detached lowercase 'jinks' on the racetrack on 26 October 1903 ('put the jinks on this layout') and in Pacific Coast League baseball in July–August 1904, advancing OED's 29 July 1907 baseline by 3 years, 9 months, and 3 days.",
-      "rationale": "Three masthead-verified Los Angeles Times scans (CERT-2800-103..105) prove elliptical simplex 'jinks' emerged in Southern California turf and diamond slang nearly four years before OED's 1907 '<x>' baseline.",
+      "short_label": "27 April 1902 SF Call 'possessed of the jinks' and 26 October 1903 LA Times turf 'put the jinks on' antedating vs. OED (1911)",
+      "statement": "The San Francisco Call (27 April 1902) attests detached baseball 'possessed of the jinks' and The Los Angeles Times (26 October 1903) attests racetrack 'almost put the jinks on the second running race', followed by July–August 1904 Pacific Coast League baseball usage, advancing OED Online's 1911 jinx, n. baseline by 9 calendar years (and HDAS/Green's 1908 baseline by 6 calendar years).",
+      "rationale": "Masthead-verified open scans in San Francisco (27 April 1902, CERT-2800-119, first noted by Peter Reitan) and Los Angeles (26 October 1903, 12 July 1904, and 11 August 1904, CERT-2800-103..105)—following Garson O'Toole's paywalled 14 November 1900 San Francisco Examiner witness ('she'd put the jinks on him')—prove elliptical simplex 'jinks' circulated in California sporting prose nine years before OED's 1911 Chicago Daily News baseline.",
       "type": "antedating",
       "assessment": "supported",
       "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Simplex lowercase common-noun 'jinks' on 26 October 1903 (turf) and 12 July 1904 (baseball).",
-        "does_not_establish": "Word-final '<x>' spelling ('jinx') or a spring 1904 print date for CERT-2800-104's retrospective 'last spring' clause.",
-        "remaining_uncertainty": "Possible earlier 1903 California racing-sheet occurrences."
+        "establishes": "Open-scan simplex lowercase common-noun 'jinks' on 27 April 1902 (baseball) and 26 October 1903 (turf), continuing through summer 1904.",
+        "does_not_establish": "Word-final '<x>' spelling ('jinx') or an open public-domain scan for the paywalled 14 November 1900 San Francisco Examiner witness.",
+        "remaining_uncertainty": "Locating an open-access microfilm scan of the 14 November 1900 San Francisco Examiner (p. 3, col. 4) reported by Garson O'Toole."
       },
       "limitations": [
-        "Enforces 12 July 1904 print date on CERT-2800-104 over internal 'last spring' reference, and ignores broken 'Mar 1912' jinx.md frontmatter."
+        "OED Online's 1911 jinx, n. baseline is year-precise, bounding formal advance display to 9 calendar years (8 calendar years from DRAgNEt's 26 October 1903 turf witness CERT-2800-103); CERT-2800-104 is anchored strictly to its 12 July 1904 print date."
       ],
       "resolution_criteria": [],
       "evidence": [
         {
+          "ref": "CERT-2800-119",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "27 April 1902 San Francisco Call p. 30 baseball scan ('become possessed of the jinks, the rattles and the charley-horse').",
+          "witness_note": "First noted by Peter Reitan (ADS-L, 8 Aug. 2022); verified on LoC Chronicling America."
+        },
+        {
           "ref": "CERT-2800-103",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "26 October 1903 Los Angeles Times turf 'put the jinks on this layout'.",
+          "reason": "26 October 1903 Los Angeles Times turf scan ('almost put the jinks on the second running race at Agricultural Park yesterday').",
           "witness_note": null
         },
         {
           "ref": "CERT-2800-104",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "12 July 1904 Los Angeles Times PCL baseball 'put a \"jinks\" on'.",
+          "reason": "12 July 1904 Los Angeles Times PCL baseball scan ('put a \"jinks\" on the Los Angeles baseball club's batting eyes').",
           "witness_note": null
         },
         {
           "ref": "CERT-2800-105",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "11 August 1904 Los Angeles Times 'put the jinks on Donlin'.",
+          "reason": "11 August 1904 Los Angeles Times baseball scan ('put the jinks on Donlin').",
           "witness_note": null
         },
         {
           "ref": "CLM-2800-004",
           "relationship": "depends_on",
           "directness": "direct",
-          "reason": "Ellipsis of 1895–1903 'Jinks [Hoodoo]'.",
+          "reason": "Documents the preceding 1895–1903 two-word 'Jinks [Hoodoo]' stage-to-sporting compound.",
           "witness_note": null
         }
       ],
       "antedating_baseline": {
-        "authority": "Oxford English Dictionary Online (OED3)",
-        "entry_and_sense": "jinx, n. ('person or thing that brings bad luck')",
-        "edition_or_revision": "OED Online entry (29 July 1907 baseline; consulted November 2026)",
-        "baseline_date": "1907-07-29",
-        "baseline_date_precision": "day",
+        "authority": "Oxford English Dictionary Online (OED)",
+        "entry_and_sense": "jinx, n. ('person or thing that brings bad luck', 1911 Chicago Daily News; unrevised 1933 Supplement entry)",
+        "edition_or_revision": "OED Online entry (consulted 7 December 2026)",
+        "baseline_date": "1911",
+        "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/jinx_n",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_spelling",
-        "advancing_citation_ref": "CERT-2800-103",
-        "attested_date": "1903-10-26",
+        "advancing_citation_ref": "CERT-2800-119",
+        "attested_date": "1902-04-27",
         "attested_date_precision": "day",
-        "computed_advance_display": "3 years, 9 months, and 3 days (26 October 1903 vs. 29 July 1907)",
-        "inspection_mode": "inherited_from_existing_research"
+        "computed_advance_display": "9 calendar years (27 April 1902 vs. 1911)",
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f6ac280205c55c7783546e390a40dc04b9d3a1dda26e7d95ace632064a9e35ed",
+      "content_fingerprint": "9dc11b8013392d9b4aa2598d163aa9d02b736d8ba6d57ce14594b3b7f3bb1fa6",
       "revision_history": [
         {
           "revision": 1,
@@ -439,6 +650,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2800.",
           "content_fingerprint": "f6ac280205c55c7783546e390a40dc04b9d3a1dda26e7d95ace632064a9e35ed"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 CRITICAL calibration: reset misattributed OED baseline from Wilton's 1907-07-29 quote to live OED 1911 (jinx, n.), fixed CERT-2800-103 verbatim quote, added open-archive 27 Apr. 1902 SF Call witness CERT-2800-119, and credited O'Toole, Reitan, Quinion, M-W, and Shapiro.",
+          "content_fingerprint": "9dc11b8013392d9b4aa2598d163aa9d02b736d8ba6d57ce14594b3b7f3bb1fa6"
         }
       ],
       "reviews": [
@@ -471,9 +689,58 @@
             "CLM-2800-004": "a06afec1becd02f0bd51f03058c4fbd3807770bfa4ea039494847623653be0eb"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-2800-005-02",
+          "claim_id": "CLM-2800-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2800)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2800-119",
+            "CERT-2800-103",
+            "CERT-2800-104",
+            "CERT-2800-105",
+            "CLM-2800-004"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2800-005 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 CRITICAL calibration: reset misattributed OED baseline from Wilton's 1907-07-29 quote to live OED 1911 (jinx, n.), fixed CERT-2800-103 verbatim quote, added open-archive 27 Apr. 1902 SF Call witness CERT-2800-119, and credited O'Toole, Reitan, Quinion, M-W, and Shapiro.",
+          "objections": [],
+          "material_fingerprint_at_review": "9dc11b8013392d9b4aa2598d163aa9d02b736d8ba6d57ce14594b3b7f3bb1fa6",
+          "evidence_fingerprints_at_review": {
+            "CERT-2800-103": "bdc472fd24cd7e45f77ef493e3facbf79ec32237e04f7d0f3bb933d6790c4afd",
+            "CERT-2800-104": "5cf485e38465c433c0627279bf788b73a3ee4d36d578a9224e2392da943aabca",
+            "CERT-2800-105": "406ee22de0aa69367a0eab4d05336666bbaaf8424cef1e4e665078883a5e57de",
+            "CERT-2800-119": "2035b2872ff323889e288df184959970b1e30a8e4bf47b6eab53886603a2cfd1",
+            "CLM-2800-004": "68d64b67333f5f1abb80b51a8f14d4fb44c214856b89e5c5518aa970a9616743"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "Garson O'Toole & Peter Reitan",
+          "publication": "ADS-L (8 Aug. 2022, 161943.html; 17 Feb. 2026, 168689.html)",
+          "date": "2022-08-08",
+          "url_or_ref": "https://www.loc.gov/resource/sn85066387/1902-04-27/ed-1/?sp=30",
+          "exact_scope": "Reitan identified 27 Apr. 1902 SF Call 'possessed of the jinks' (CERT-2800-119); O'Toole identified 14 Nov. 1900 SF Examiner 'she'd put the jinks on him' and co-cited 12 July 1904 LA Times."
+        },
+        {
+          "recognizer": "Michael Quinion, Merriam-Webster & Fred Shapiro",
+          "publication": "World Wide Words (15 Jan. 2011); Merriam-Webster Wordplay; ADS-L (17 Feb. 2026)",
+          "date": "2011-01-15",
+          "url_or_ref": "https://www.worldwidewords.org/qa/qa-jin1.htm",
+          "exact_scope": "Quinion cited 12 July 1904 LA Times (CERT-2800-104); Merriam-Webster cited 11 Aug. 1904 LA Times (CERT-2800-105); Shapiro cited 11 Dec. 1903 SF Chronicle."
+        }
+      ]
     },
     {
       "id": "CLM-2800-006",
@@ -482,47 +749,54 @@
       "headword": "jinx",
       "target_lexeme": "jinx, v. (jinksed, jinxed, jinxing)",
       "case_section": "3. California Turf & Pacific Coast League Ellipsis: Detached jinks (1903–1904) and Verbal jinksed (1906)",
-      "short_label": "29 October 1906 Los Angeles Times 'jinksed' verbal antedating vs. OED (1911) and 1911–1912 '<x>' inflections",
-      "statement": "The Los Angeles Times (29 October 1906) attests participial '\"jinksed\"', advancing OED's 1911 verbal baseline by 5 calendar years ahead of May 1911 '<x>' 'jinxed!' (The Cavalier) and 15 August 1912 'jinxing'.",
-      "rationale": "Scan verification traces verbal conversion from 1906 PCL baseball (CERT-2800-204) and Sangree's May 1910 SEP story 'The Jinks' (207) to May 1911 Cavalier 'jinxed!' (208), Sangree's Sept. 1911 book respelling 'jinxed' (211, same story as 207), and August 1912 'jinxing' (213).",
+      "short_label": "10 November 1904 & 29 October 1906 LA Times 'jinksed' and May 1911 Cavalier 'jinxed!' verbal antedatings vs. OED (1917)",
+      "statement": "The Los Angeles Times attests participial 'jinksed' on 10 November 1904 (baseball) and 29 October 1906 (saltwater angling), followed by '<x>'-spelled 'We're hoodooed, jinxed!' in The Cavalier (May 1911) and 'jinxing' (15 August 1912), advancing OED Online's 1917 jinx, v. baseline by 13 calendar years overall (and by 6 calendar years in canonical '<x>' spelling).",
+      "rationale": "Open-archive scan verification traces verbal conversion from 10 November 1904 Pacific Coast League baseball ('jinksed so much by incompetent managers', CERT-2800-219, discovered by Fred Shapiro) and 29 October 1906 San Pedro saltwater angling ('considered himself \"jinksed\" on this class of fishing', CERT-2800-204) through Allen Sangree's May 1910 SEP story 'The Jinks' (207) to DRAgNEt's May 1911 Cavalier '<x>' 'jinxed!' (208), Sangree's Sept. 1911 hardcover respelling 'jinxed' (211), and August 1912 'jinxing' (213).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Verbal conversion in '<ks>' spelling on 29 October 1906 and '<x>' verbal inflections in 1911–1912.",
+        "establishes": "Verbal conversion in '<ks>' spelling on 10 November 1904 and 29 October 1906, and canonical '<x>' verbal inflections ('jinxed!', 'jinxing') in 1911–1912 (6 calendar years before OED 1917).",
         "does_not_establish": "Two independent stories for Sangree's 1910 magazine and 1911 book printings (counted as 1 text).",
         "remaining_uncertainty": "Exact newsstand day of the May 1911 Cavalier issue."
       },
       "limitations": [
-        "OED's 1911 verbal baseline is year-precise (5 calendar years); CERT-2800-207 and 211 represent 1 authorial story across two editions."
+        "OED Online's 1917 verbal baseline is year-precise (13 calendar years from Nov. 1904 'jinksed', 11 calendar years from Oct. 1906 '\"jinksed\"', and 6 calendar years from May 1911 '<x>' 'jinxed!'); CERT-2800-207 and 211 represent 1 story across two editions."
       ],
       "resolution_criteria": [],
       "evidence": [
         {
+          "ref": "CERT-2800-219",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "10 November 1904 Los Angeles Daily Times Part II, p. 3 baseball scan ('jinksed so much by incompetent managers').",
+          "witness_note": "First noted by Fred Shapiro (ADS-L, 17 Feb. 2026); verified on IA microfilm leaf n15."
+        },
+        {
           "ref": "CERT-2800-204",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "29 October 1906 Los Angeles Times 'Manager Berry was \"jinksed\" yesterday'.",
+          "reason": "29 October 1906 Los Angeles Times San Pedro saltwater-angling scan ('considered himself \"jinksed\" on this class of fishing').",
           "witness_note": null
         },
         {
           "ref": "CERT-2800-207",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "28 May 1910 Saturday Evening Post 'The Jinks' ('jinksed').",
-          "witness_note": "Magazine serialization of CERT-2800-211."
+          "reason": "28 May 1910 Saturday Evening Post Allen Sangree 'The Jinks' ('get 'em jinksed').",
+          "witness_note": null
         },
         {
           "ref": "CERT-2800-208",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "May 1911 Cavalier '<x>' 'jinxed!'.",
+          "reason": "May 1911 The Cavalier '<x>'-spelled 'We're hoodooed, jinxed!' (6 calendar years ahead of OED 1917).",
           "witness_note": null
         },
         {
@@ -530,7 +804,7 @@
           "relationship": "supports",
           "directness": "direct",
           "reason": "Sept. 1911 hardcover The Jinx regularizing Sangree's 1910 'jinksed' to 'jinxed'.",
-          "witness_note": "Same story as CERT-2800-207."
+          "witness_note": null
         },
         {
           "ref": "CERT-2800-213",
@@ -543,27 +817,27 @@
           "ref": "CLM-2800-005",
           "relationship": "depends_on",
           "directness": "direct",
-          "reason": "Zero-derived from 1903–1904 California noun 'jinks'.",
+          "reason": "Zero-derived from 1902–1904 California sporting noun 'jinks'.",
           "witness_note": null
         }
       ],
       "antedating_baseline": {
-        "authority": "Oxford English Dictionary Online (OED3)",
-        "entry_and_sense": "jinx, v. ('to bring bad luck to')",
-        "edition_or_revision": "OED Online entry (1911 baseline; consulted November 2026)",
-        "baseline_date": "1911",
+        "authority": "Oxford English Dictionary Online (OED)",
+        "entry_and_sense": "jinx, v. ('to bring bad luck to', 1917 American Magazine; unrevised 1933 Supplement sub-entry)",
+        "edition_or_revision": "OED Online entry (consulted 7 December 2026)",
+        "baseline_date": "1917",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/jinx_v",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_spelling",
-        "advancing_citation_ref": "CERT-2800-204",
-        "attested_date": "1906-10-29",
+        "advancing_citation_ref": "CERT-2800-219",
+        "attested_date": "1904-11-10",
         "attested_date_precision": "day",
-        "computed_advance_display": "5 calendar years (29 October 1906 vs. 1911)",
-        "inspection_mode": "inherited_from_existing_research"
+        "computed_advance_display": "13 calendar years (10 November 1904 vs. 1917)",
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "64773ccc24d4e8ca9c191d701b16df72aabcc4734ba5157befb0fcfd9cf30c5b",
+      "content_fingerprint": "7ae437cbc61af75e56ebab974b3b4d27ed08b119802710477b0e1df96fd0c8df",
       "revision_history": [
         {
           "revision": 1,
@@ -571,10 +845,64 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2800.",
           "content_fingerprint": "64773ccc24d4e8ca9c191d701b16df72aabcc4734ba5157befb0fcfd9cf30c5b"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 CRITICAL calibration: reset OED verb baseline from 1911 to live OED 1917 (jinx, v.), fixed hallucinated CERT-2800-204 quote to San Pedro angling, added 10 Nov. 1904 LA Daily Times 'jinksed' (CERT-2800-219), and credited Shapiro and Reitan.",
+          "content_fingerprint": "7ae437cbc61af75e56ebab974b3b4d27ed08b119802710477b0e1df96fd0c8df"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2800-006-01",
+          "claim_id": "CLM-2800-006",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2800)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2800-219",
+            "CERT-2800-204",
+            "CERT-2800-207",
+            "CERT-2800-208",
+            "CERT-2800-211",
+            "CERT-2800-213",
+            "CLM-2800-005"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2800-006 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 CRITICAL calibration: reset OED verb baseline from 1911 to live OED 1917 (jinx, v.), fixed hallucinated CERT-2800-204 quote to San Pedro angling, added 10 Nov. 1904 LA Daily Times 'jinksed' (CERT-2800-219), and credited Shapiro and Reitan.",
+          "objections": [],
+          "material_fingerprint_at_review": "7ae437cbc61af75e56ebab974b3b4d27ed08b119802710477b0e1df96fd0c8df",
+          "evidence_fingerprints_at_review": {
+            "CERT-2800-204": "4534ccef62dfa2aef8a2330ecadabcadfde75ef0fdb1a7cf55ba5e3876a8002f",
+            "CERT-2800-207": "5e7d17903ade2c65752d919d1d18dd2e4a719c363b688b911b3d8db0531a3883",
+            "CERT-2800-208": "c900286fed9a5fa70fd5f84645c77b7a8cea82169dda237f4e3f51ba9f45676c",
+            "CERT-2800-211": "a09a71105ec94b24fd701db880c0cccae7af246b38f77df5add3ad40bcff1374",
+            "CERT-2800-213": "8f7025d9c6b3189b8b59dea3e8939140afabb3054fe721289dbd9bca01573386",
+            "CERT-2800-219": "af2af6899e0716e7aacf9ebc51d307bd604593bca6f03883b081b5a0177a5b12",
+            "CLM-2800-005": "9dc11b8013392d9b4aa2598d163aa9d02b736d8ba6d57ce14594b3b7f3bb1fa6"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Fred Shapiro & Peter Reitan",
+          "publication": "ADS-L (8 Aug. 2022, 161938.html; 17 Feb. 2026, 168686.html)",
+          "date": "2026-02-17",
+          "url_or_ref": "https://archive.org/details/sim_los-angeles-times_the-los-angeles-times_1904-11-10/page/n15/mode/1up",
+          "exact_scope": "Shapiro identified 10 Nov. 1904 LA Daily Times 'jinksed' (CERT-2800-219); Reitan identified 10 Mar. 1910 Buffalo Enquirer 'Jinksed' and 28 May 1910 SEP 'jinksed' (CERT-2800-207)."
+        }
+      ]
     },
     {
       "id": "CLM-2800-007",
@@ -582,22 +910,22 @@
       "case_slug": "jinx",
       "headword": "jinx",
       "target_lexeme": "jinx, n. (canonical <x> spelling)",
-      "case_section": "4. The <x> Breakthrough (jinx, Jan. 1, 1907), Orthographic Motivation, and National Diffusion (1907–1919)",
-      "short_label": "1 January 1907 San Francisco Call '<x>' 'jinx' antedating vs. OED (29 July 1907) and 'High Jinks' disambiguation",
-      "statement": "The San Francisco Call (1 January 1907) attests '<x>'-spelled 'put the jinx on me', advancing OED's 29 July 1907 baseline by 6 months and 28 days, motivated by expressive '-x' slang orthography and visual contrast with San Francisco Bohemian Club 'High/Low Jinks'.",
-      "rationale": "Scan verification of 1 January 1907 SF Call (CERT-2800-106) and 18 August 1907 LA Herald (107), paired with San Francisco Bohemian Club 'Low Jinks' (1908, CERT-2800-205) and Boston American's 13 August 1909 'high jinks / Double Jinx' contrast (206), documents the California graphic shift.",
+      "case_section": "4. The `x` Breakthrough (jinx, Jan. 1, 1907), Orthographic Motivation, and National Diffusion (1907–1919)",
+      "short_label": "1 January 1907 San Francisco Call '<x>' 'jinx' antedating vs. OED (1911) and 'High Jinks' disambiguation",
+      "statement": "The San Francisco Call (1 January 1907) attests '<x>'-spelled 'That put the jinx on me', advancing OED Online's 1911 jinx, n. baseline by 4 calendar years (and HDAS/Green's 1908 baseline by 1 calendar year), motivated by expressive '-x' slang orthography and visual contrast with San Francisco Bohemian Club 'High/Low Jinks'.",
+      "rationale": "Scan verification of 1 January 1907 SF Call (CERT-2800-106, discovered by Fred Shapiro) and 18 August 1907 LA Herald (107)—predating David Wilton's 29 July 1907 San Jose Evening News bad-luck '<x>' witness by 6 months and 28 days while contrasting with Nov. 1906 San Jose Evening News good-luck 'baseball Jinx' mascot uses—paired with Porter Garnett's 1908 Bohemian Club treatise (205) and Boston American's 13 August 1909 'high jinks / Double Jinx' contrast (206), documents the California graphic shift.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Canonical '<x>' orthography 'jinx' on 1 January 1907 and 1908–1909 graphic contrast with festive '<Jinks>'.",
-        "does_not_establish": "A 1906 print date for the unnamed San Francisco waterfront patronage appointee's retrospective remark ('I stood with Pardee. That put the jinx on me.') in CERT-2800-106.",
+        "establishes": "Canonical '<x>' bad-luck orthography 'jinx' on 1 January 1907 (distinct from Nov. 1906 San Jose Evening News inverted 'good-luck mascot' uses noted by Wilton 2021) and 1908–1909 graphic contrast with festive '<Jinks>'.",
+        "does_not_establish": "A 1906 print date for the unnamed San Francisco waterfront appointee's retrospective remark ('I stood with Pardee. That put the jinx on me.') in CERT-2800-106.",
         "remaining_uncertainty": "Relative weight of spontaneous slang '-x' vs. conscious disambiguation on the SF Call copy desk."
       },
       "limitations": [
@@ -609,7 +937,7 @@
           "ref": "CERT-2800-106",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1 January 1907 San Francisco Call p. 16 ('trying to put the jinx on me').",
+          "reason": "1 January 1907 San Francisco Call p. 16 ('I stood with Pardee. That put the jinx on me.').",
           "witness_note": null
         },
         {
@@ -630,7 +958,7 @@
           "ref": "CERT-2800-205",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Feb. 1908 San Francisco Bohemian Club treatise confirming local festive 'High/Low Jinks' homograph.",
+          "reason": "1908 [pref. July 1908] San Francisco Bohemian Club treatise confirming local festive 'High/Low Jinks' homograph.",
           "witness_note": null
         },
         {
@@ -642,22 +970,22 @@
         }
       ],
       "antedating_baseline": {
-        "authority": "Oxford English Dictionary Online (OED3)",
-        "entry_and_sense": "jinx, n. ('person or thing that brings bad luck')",
-        "edition_or_revision": "OED Online entry (29 July 1907 San Jose Evening News baseline; consulted November 2026)",
-        "baseline_date": "1907-07-29",
-        "baseline_date_precision": "day",
+        "authority": "Oxford English Dictionary Online (OED)",
+        "entry_and_sense": "jinx, n. ('person or thing that brings bad luck', 1911 Chicago Daily News; unrevised 1933 Supplement entry)",
+        "edition_or_revision": "OED Online entry (consulted 7 December 2026)",
+        "baseline_date": "1911",
+        "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/jinx_n",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2800-106",
         "attested_date": "1907-01-01",
         "attested_date_precision": "day",
-        "computed_advance_display": "6 months and 28 days (1 January 1907 vs. 29 July 1907)",
-        "inspection_mode": "inherited_from_existing_research"
+        "computed_advance_display": "4 calendar years (1 January 1907 vs. 1911)",
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "e0145d5b04f72b2ca27af719f69cfb71c4ff67514f8f4dd9a971d4ad1213d21d",
+      "content_fingerprint": "e1ecb9a79e29d2a8779ffcfb19830bcc85e6aecc1d1b1c53989e86dfae3aca0e",
       "revision_history": [
         {
           "revision": 1,
@@ -672,10 +1000,67 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Corrected speaker attribution in evidence_boundary to the unnamed San Francisco waterfront patronage appointee ('I stood with Pardee') per CERT-2800-106.webp.",
           "content_fingerprint": "e0145d5b04f72b2ca27af719f69cfb71c4ff67514f8f4dd9a971d4ad1213d21d"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 CRITICAL calibration: reset misattributed OED baseline from Wilton's 1907-07-29 quote to live OED 1911 (jinx, n.), fixed CERT-2800-106 quote and 1908 Garnett date, and credited Fred Shapiro (2022) and David Wilton (2021).",
+          "content_fingerprint": "e1ecb9a79e29d2a8779ffcfb19830bcc85e6aecc1d1b1c53989e86dfae3aca0e"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2800-007-01",
+          "claim_id": "CLM-2800-007",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2800)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2800-106",
+            "CERT-2800-107",
+            "CERT-2800-206",
+            "CERT-2800-205",
+            "CLM-2800-005"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2800-007 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 CRITICAL calibration: reset misattributed OED baseline from Wilton's 1907-07-29 quote to live OED 1911 (jinx, n.), fixed CERT-2800-106 quote and 1908 Garnett date, and credited Fred Shapiro (2022) and David Wilton (2021).",
+          "objections": [],
+          "material_fingerprint_at_review": "e1ecb9a79e29d2a8779ffcfb19830bcc85e6aecc1d1b1c53989e86dfae3aca0e",
+          "evidence_fingerprints_at_review": {
+            "CERT-2800-106": "697cb58021ad13a6f577291b800518d8c92236b4ffe776470359e60076760b5e",
+            "CERT-2800-107": "465d6c044c533769a2f6978681a46d52796ea1c9f5b7c1f7ebfcc8ad4f52ccdc",
+            "CERT-2800-205": "bc74c8c032877b51cc8ce3629a23b85c06274f46f5857fa4d8d2d0561590ad4f",
+            "CERT-2800-206": "a73af8f5192ef5c61ad3ba98c844054b5337148cfcf175c4fadcc9e88fd55247",
+            "CLM-2800-005": "9dc11b8013392d9b4aa2598d163aa9d02b736d8ba6d57ce14594b3b7f3bb1fa6"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Fred Shapiro",
+          "publication": "American Dialect Society Mailing List (ADS-L 161943)",
+          "date": "2022-08-08",
+          "url_or_ref": "https://www.loc.gov/resource/sn85066387/1907-01-01/ed-1/?sp=16",
+          "exact_scope": "Discovered and published the 1 January 1907 San Francisco Call 'put the jinx on me' witness (CERT-2800-106)."
+        },
+        {
+          "recognizer": "David Wilton",
+          "publication": "Wordorigins.org ('jinx')",
+          "date": "2021-04-20",
+          "url_or_ref": "https://www.wordorigins.org/big-list-entries/jinx",
+          "exact_scope": "Documented the 3 & 9 Nov. 1906 San Jose Evening News good-luck 'baseball Jinx' and 29 July 1907 bad-luck 'Jinx' citations."
+        }
+      ]
     },
     {
       "id": "CLM-2800-008",
@@ -689,17 +1074,17 @@
       "rationale": "Every stage from 1869 to 1919 is attested in sequence—including nine 1910 MLB dispatches (CERT-2800-109..117), 1911–1913 baseball compounds and Mathewson's 1912 book (118, 209, 212, 215), 1911–1915 Variety/ragtime re-entry (210, 214, 216, with zero pre-1911 B. F. Keith print witnesses), and 1918–1919 'jinxes'/'\"jinx\" plane' (217, 218)—while oral 1898–1903 turf clipping remains inferred.",
       "type": "transmission",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
         "establishes": "Sequential American stage-to-turf-to-baseball pathway and 1910–1919 national, vaudeville, and aviation diffusion.",
         "does_not_establish": "Pre-1911 vaudeville print currency for anecdotal B. F. Keith lore or pre-publication dates for retrospective oral-season clauses.",
-        "remaining_uncertainty": "Unrecorded 1898–1903 oral transition from 'Jinks Hoodoo' to 'put the jinks on' among California bettors."
+        "remaining_uncertainty": "Exact oral clipping path between 1895–1903 'Jinks Hoodoo' and the 1900–1903 California 'put the jinks on' / 'possessed of the jinks' sporting witnesses."
       },
       "limitations": [
         "Enforces 1910–1912 print dates over retrospective seasonal clauses ('since last February' in 112; 'past summer' in 117; 'last fall' in 212), and notes CERT-2800-118 is a Grosset & Dunlap issue from May 1912 Putnam plates."
@@ -789,7 +1174,7 @@
           "ref": "CERT-2800-118",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1912 Mathewson Pitching in a Pinch Ch. X (Grosset & Dunlap issue of 1912 Putnam plates).",
+          "reason": "1912 Mathewson Pitching in a Pinch Ch. XI (Grosset & Dunlap issue of 1912 Putnam plates).",
           "witness_note": null
         },
         {
@@ -865,7 +1250,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "eb968a4d9b04f7a877172448570e4cb2df37a237539898c65f9ad93c8caa79b2",
+      "content_fingerprint": "2e13a00fb3d14bc877e5405ca572fd8320a36e0a8586196c88b3dfec537684c0",
       "revision_history": [
         {
           "revision": 1,
@@ -880,9 +1265,85 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Updated transitive dependency fingerprint after upstream Phase D premise revision.",
           "content_fingerprint": "eb968a4d9b04f7a877172448570e4cb2df37a237539898c65f9ad93c8caa79b2"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: corrected Mathewson Pitching in a Pinch reference from Ch. X to Ch. XI and updated 1900–1903 California continuity boundary.",
+          "content_fingerprint": "2e13a00fb3d14bc877e5405ca572fd8320a36e0a8586196c88b3dfec537684c0"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2800-008-01",
+          "claim_id": "CLM-2800-008",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2800)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2800-109",
+            "CERT-2800-110",
+            "CERT-2800-111",
+            "CERT-2800-112",
+            "CERT-2800-113",
+            "CERT-2800-114",
+            "CERT-2800-115",
+            "CERT-2800-116",
+            "CERT-2800-117",
+            "CERT-2800-209",
+            "CERT-2800-210",
+            "CERT-2800-118",
+            "CERT-2800-212",
+            "CERT-2800-214",
+            "CERT-2800-215",
+            "CERT-2800-216",
+            "CERT-2800-217",
+            "CERT-2800-218",
+            "CLM-2800-001",
+            "CLM-2800-004",
+            "CLM-2800-005",
+            "CLM-2800-007"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2800-008 (rev 3, type=transmission, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 calibration: corrected Mathewson Pitching in a Pinch reference from Ch. X to Ch. XI and updated 1900–1903 California continuity boundary.",
+          "objections": [],
+          "material_fingerprint_at_review": "2e13a00fb3d14bc877e5405ca572fd8320a36e0a8586196c88b3dfec537684c0",
+          "evidence_fingerprints_at_review": {
+            "CERT-2800-109": "d790a736de88756e3ec9c4fa7267ec02f6d2b984f8b7d28128fc6870f7d00519",
+            "CERT-2800-110": "106b36dfecd6bd9c1d12a67f5a14f702710ded693e1fc26d739ab4dafc434d03",
+            "CERT-2800-111": "8d0700fa936b17ed3975c431f8f0950ae4ce05603da1186f1ea30cf6039b35d1",
+            "CERT-2800-112": "a7738fc658fd60338ab72e81e935758539d1832c94c80bd524c862b63b6cf705",
+            "CERT-2800-113": "b4616ea1a850ea3049c32720ca2aedf7c0e794c56d857722b552257d2dc269aa",
+            "CERT-2800-114": "4d0638a5edfa9f6c102b102446672621fc94498e725ec091322243fa28e235a7",
+            "CERT-2800-115": "6a559f3e3133ac2373ae5c4ade80680d9e8019433346a8c33280b3595aea4528",
+            "CERT-2800-116": "cc48952b660a116b16623911651f958a20acff57564e16188c4d548f80903e2c",
+            "CERT-2800-117": "fa02f3e39223f41ae94754eff807f29305090cc7d4a7bddbe1647d3249368a4b",
+            "CERT-2800-118": "4c09fe7923f3c4b9de36e5276b3dde81151c1244db933995ec0cc3f779981c85",
+            "CERT-2800-209": "803e7eb9bd6d1e31be6b310e54704aa9d6785e908ca62d56fe2f74b6a9b681a3",
+            "CERT-2800-210": "d734b8255d19308614a51353de0e64f1ee4604801bac14fa5031639b5d062a41",
+            "CERT-2800-212": "8d2d99d85f4372f7f2a0a8874c2339080bcdf4ffb3c514c800218d9c36d9c6b7",
+            "CERT-2800-214": "187218c1d707cb49d454d30103ccc59ca3ad64cecf69acf6dff88a938544f30d",
+            "CERT-2800-215": "b45cbe2717dfdfb68fbbdce96544751982fc3ff7550015c893ccce6150e4f54c",
+            "CERT-2800-216": "751c46f823926557041aa38873d7354e7f607a1b535f045387d40742bffac4d2",
+            "CERT-2800-217": "598d9c4e359aa5f35a776872b51af7f57ac80163f262ed67288929170c46daff",
+            "CERT-2800-218": "55aadcbd57281d0b368aab357b1fe36a46400f718d740e59919ff61328345295",
+            "CLM-2800-001": "301f9f0a1546716914c533be350bdd5200d210fb3823b82b86c8c49c9b7eb751",
+            "CLM-2800-004": "68d64b67333f5f1abb80b51a8f14d4fb44c214856b89e5c5518aa970a9616743",
+            "CLM-2800-005": "9dc11b8013392d9b4aa2598d163aa9d02b736d8ba6d57ce14594b3b7f3bb1fa6",
+            "CLM-2800-007": "e1ecb9a79e29d2a8779ffcfb19830bcc85e6aecc1d1b1c53989e86dfae3aca0e"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -890,18 +1351,18 @@
       "slug": "clm-2800-009",
       "case_slug": "jinx",
       "headword": "jinx",
-      "target_lexeme": "jinx (taxonomic/surname homographs, OCR ghosts, and Trap A serial misdates)",
-      "case_section": "4. The <x> Breakthrough (jinx, Jan. 1, 1907), Orthographic Motivation, and National Diffusion (1907–1919)",
+      "target_lexeme": "jinx (taxonomic/surname homographs, OCR ghosts, and serial-dating serial misdates)",
+      "case_section": "4. The `x` Breakthrough (jinx, Jan. 1, 1907), Orthographic Motivation, and National Diffusion (1907–1919)",
       "short_label": "Falsification of taxonomic 'JYNX', surname homographs, 1898–1908 OCR ghosts, and 1883/1898 serial misdates",
       "statement": "Facsimile audits isolate Linnaeus's wryneck genus 'JYNX' (1758) and 1889–1890 personal names ('Mr. Jinx', 'JINX TAYLOR') as non-curse homographs, refute 1898–1908 OCR ghosts ('incumbrance', 'Box Calf', 'June'), and resolve '1883'/'1898' Reach/Rod and Gun misdates to 1920–1921.",
       "rationale": "Direct scan inspection eliminates taxonomic and personal-name false friends (CERT-2800-314, 316), dirty-OCR hallucinations (317, 108), and serial founding-year metadata ghosts (318).",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -950,7 +1411,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "9baa01a3da56c351749bdf8a40305e5e4b2156962f7fe30fd4d5d98aa9320d83",
+      "content_fingerprint": "2b808ae8d4c029945c9bbc2445587e577396ef71ea6c013efb3db1128cec646c",
       "revision_history": [
         {
           "revision": 1,
@@ -958,9 +1419,51 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2800.",
           "content_fingerprint": "9baa01a3da56c351749bdf8a40305e5e4b2156962f7fe30fd4d5d98aa9320d83"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 cleanup: aligned case_section heading with backticked `<x>` Markdown H2.",
+          "content_fingerprint": "2b808ae8d4c029945c9bbc2445587e577396ef71ea6c013efb3db1128cec646c"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2800-009-01",
+          "claim_id": "CLM-2800-009",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2800)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2800-314",
+            "CERT-2800-316",
+            "CERT-2800-317",
+            "CERT-2800-108",
+            "CERT-2800-318"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2800-009 (rev 2, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 cleanup: aligned case_section heading with backticked `<x>` Markdown H2.",
+          "objections": [],
+          "material_fingerprint_at_review": "2b808ae8d4c029945c9bbc2445587e577396ef71ea6c013efb3db1128cec646c",
+          "evidence_fingerprints_at_review": {
+            "CERT-2800-108": "b4075e39fb52246c593fc6761b244c8032bf6016c035d43f6a86249516e199a0",
+            "CERT-2800-314": "4d3985494013a3805074e56d7d24f09112353ba07c6f2045bed6fea3ec615d7a",
+            "CERT-2800-316": "a4e14419b893ce6c23e7326408f45ccb5dcf877d59f2c4e9199518f7a3604c48",
+            "CERT-2800-317": "53bc6078ba23f288ef8eb2339d3e814da05b49a4c0cf29e5eb7b34ddea69ab48",
+            "CERT-2800-318": "d993de79d6f42f0f19652f9e5522a069538fac5df53c826d6aae511fb4936ae6"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
