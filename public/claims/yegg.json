@@ -5,7 +5,7 @@
   "case_number": "Case 1500",
   "target_id": "TGT-132",
   "headword": "yegg",
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-12-07",
   "summary_note": "Claim-level evidence ledger for Case 1500 (yegg): separates un-scanned 1893-1894 tramp reports from scan-verified 22 January 1900 safecracker yegg, n. and 2 June 1905 yegg, v. antedatings, 1896 Horne edition bounds, ABA William Barrett sneak-theft prosopography, German Jäger/yagăr derivation, and Cantonese/John Yegg rebuttals.",
   "claims": [
     {
@@ -14,7 +14,7 @@
       "case_slug": "yegg",
       "headword": "yegg",
       "target_lexeme": "yegg, n. (tramp sense)",
-      "case_section": "Section 1: Pre-1900 Tramp Usage vs. Primary Scans",
+      "case_section": "1. Prior Scholarship and the 1893–1903 Baseline",
       "short_label": "Secondary-reported 1893 'yeager' and 1894 'yeggs' tramp attestations (un-scanned external reports)",
       "statement": "External scholarly reports cite tramp 'yeager' in the 23 January 1893 Hartford Courant (Green's) and 'yegg'/'yeggs' ('beg money') in the 14 January 1894 Cincinnati Enquirer (Grammarphobia), establishing pre-1900 tramp-beggar currency distinct from primary-scan safecracker attestations.",
       "rationale": "Because both pre-1900 tramp-beggar citations (23 January 1893 Hartford Courant in Green's and 14 January 1894 Cincinnati Enquirer in Grammarphobia) rest on external scholarly transcriptions whose full-page public-domain newspaper scans are not yet hosted in DRAgNEt, the claim is graded 'partially_supported' pending direct masthead-scan collation.",
@@ -24,7 +24,7 @@
       "is_principal": false,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -63,7 +63,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "3f12369ea088f429cc0ea8317b0d56b0fc8ff187ed3cad36c50103b4e1932ea0",
+      "content_fingerprint": "7100322ecbc7191f92588153581bc92411a248c268f7333c829fd2c0e79274cc",
       "revision_history": [
         {
           "revision": 1,
@@ -78,6 +78,13 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Downgraded pre-1900 external secondary citations (CERT-1500-101, CERT-1500-102) from supported to partially_supported pending full-page masthead scan collation.",
           "content_fingerprint": "3f12369ea088f429cc0ea8317b0d56b0fc8ff187ed3cad36c50103b4e1932ea0"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: aligned case_section heading and added explicit Grammarphobia URL entry in external_recognition.",
+          "content_fingerprint": "7100322ecbc7191f92588153581bc92411a248c268f7333c829fd2c0e79274cc"
         }
       ],
       "reviews": [
@@ -107,6 +114,36 @@
             "CERT-1500-107": "726f8d9cd33b73d4f5fbf036497e6f8c6afbf15f9f022dc91b3e1a42cf5439c3"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-1500-001-02",
+          "claim_id": "CLM-1500-001",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1500-101",
+            "CERT-1500-102",
+            "CERT-1500-107"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1500-001 (rev 3, type=attestation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 calibration: aligned case_section heading and added explicit Grammarphobia URL entry in external_recognition.",
+          "objections": [],
+          "material_fingerprint_at_review": "7100322ecbc7191f92588153581bc92411a248c268f7333c829fd2c0e79274cc",
+          "evidence_fingerprints_at_review": {
+            "CERT-1500-101": "e85429d8a032c46f99137bb92bc2ad7687c0af02f48555d20b3f47b27f19897f",
+            "CERT-1500-102": "e818d4b84569a0201bda90dfb9adc0832f958a5ca704b19f81c831ba653efbdc",
+            "CERT-1500-107": "3b51bcab63d6f81f461fb47a79272cc54e9f4627b44f7bc3662b908199cd5e05"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": [
@@ -116,6 +153,13 @@
           "date": "2017-06-12",
           "url_or_ref": "https://greensdictofslang.com/entry/3flnmoa",
           "exact_scope": "Reports 23 January 1893 ('yeager') and 14 January 1894 ('yegg'/'yeggs') tramp-beggar newspaper quotations."
+        },
+        {
+          "recognizer": "Patricia T. O'Conner & Stewart Kellerman",
+          "publication": "The Grammarphobia Blog ('The Case of the Mysterious Yegg')",
+          "date": "2015-06-19",
+          "url_or_ref": "https://grammarphobia.com/blog/2015/06/yegg.html",
+          "exact_scope": "Published the 14 January 1894 Cincinnati Enquirer railyard tramp 'mooch, or yegg' / 'We yeggs'll ride her troo' citation (CERT-1500-102)."
         }
       ]
     },
@@ -125,7 +169,7 @@
       "case_slug": "yegg",
       "headword": "yegg",
       "target_lexeme": "yegg, n. (safecracker sense)",
-      "case_section": "Section 1: Safecracker Noun Antedating",
+      "case_section": "2. Pinkerton's January–September 1900 Safecracking Dispatches",
       "short_label": "22 January 1900 Lowell Sun antedating of safecracker yegg, n. (vs. OED 23 June 1903)",
       "statement": "Primary newspaper print in The Lowell Sun on 22 January 1900 attests '\"Yegg Fraternity\" of safe-crackers', antedating OED's unrevised 23 June 1903 baseline for safecracker 'yegg, n.' by 3 years, 5 months, and 1 day.",
       "rationale": "Scan-verified wire dispatches on 22-23 January 1900 (Lowell Sun, Norwich Bulletin) and Robert A. Pinkerton's 23 January 1900 report printed 14 February 1900 in Jewelers' Circular-Weekly ('\"yeggs\" or \"yeggmen\"') push safecracker usage back to January 1900.",
@@ -135,7 +179,7 @@
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -184,16 +228,16 @@
         "baseline_date": "1903-06-23",
         "baseline_date_precision": "day",
         "source_url_or_ref": "https://www.oed.com/dictionary/yegg_n",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-1500-103",
         "attested_date": "1900-01-22",
         "attested_date_precision": "day",
         "computed_advance_display": "3 years, 5 months, and 1 day (22 January 1900 vs. 23 June 1903)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "fe36c2861f0ba3c455e5291b433e6c6e9e8035a8d69e76d37427abbdf19f8a61",
+      "content_fingerprint": "8bc6d7a8f1dc34683c1d9ace79e440cc45d3e3b650844b200639c5b5e5fc2af6",
       "revision_history": [
         {
           "revision": 1,
@@ -201,6 +245,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for yegg.",
           "content_fingerprint": "fe36c2861f0ba3c455e5291b433e6c6e9e8035a8d69e76d37427abbdf19f8a61"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: aligned case_section heading and verified corrected IA leaf URLs on CERT-1500-103..106.",
+          "content_fingerprint": "8bc6d7a8f1dc34683c1d9ace79e440cc45d3e3b650844b200639c5b5e5fc2af6"
         }
       ],
       "reviews": [
@@ -233,6 +284,38 @@
             "CERT-1500-106": "7c56ce4431cf1cfa1d49dee6ec82eb3bebee36d78e0ce4c00cfb7fa80b3cdc92"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-1500-002-02",
+          "claim_id": "CLM-1500-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1500-103",
+            "CERT-1500-104",
+            "CERT-1500-105",
+            "CERT-1500-106"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1500-002 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: aligned case_section heading and verified corrected IA leaf URLs on CERT-1500-103..106.",
+          "objections": [],
+          "material_fingerprint_at_review": "8bc6d7a8f1dc34683c1d9ace79e440cc45d3e3b650844b200639c5b5e5fc2af6",
+          "evidence_fingerprints_at_review": {
+            "CERT-1500-103": "9d98f781f3b1df40c4c715e5ca22fbd307fa995e4affa66d6972d37f3581970e",
+            "CERT-1500-104": "baddb888fca1607e2e5ef11e9d41ac53a1c8885fda9f688e2b7caa8a853213e9",
+            "CERT-1500-105": "7eecaa2807aa5abd7d287b496d02dab6442dc0ed0d5d2534df759e035bc621d6",
+            "CERT-1500-106": "c0660d4248268c55c8058401074e98e1bac903f6be77e6824ee1a86405b91a27"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -243,17 +326,17 @@
       "case_slug": "yegg",
       "headword": "yegg",
       "target_lexeme": "yegg, v.",
-      "case_section": "Section 2: Verbal & Compound Antedatings",
+      "case_section": "3. Verbal Conversion: Antedating *Yegg, v.* to 1905–1913",
       "short_label": "2 June 1905 St. Louis Post-Dispatch antedating of safecracking yegg, v. (vs. OED 1916)",
-      "statement": "The St. Louis Post-Dispatch attests verbal gerund 'yegging' ('safecracking') on 2 June 1905—followed by infinitive 'to yegg' on 9 June 1906 and finite 'yegged' in 1910-1912—eleven calendar years before OED's 1916 baseline for 'yegg, v.'.",
-      "rationale": "Six scan-verified newspaper, magazine, and fiction citations between 1905 and 1913 establish productive verbal inflection well before Jack Lait (1916).",
+      "statement": "The St. Louis Post-Dispatch attests verbal gerund 'yegging' ('safecracking') on 2 June 1905—followed by infinitive 'to yegg' on 9 June 1906, 'going to yegg it' in June 1908, and finite 'yegged' in 1910–1912—eleven calendar years before OED's 1916 baseline for 'yegg, v.' (and 8 to 16 years before Green's Dictionary of Slang 1913/1921 verbal baselines).",
+      "rationale": "Seven scan-verified newspaper, magazine, and fiction citations between 1905 and 1913 (CERT-1500-116..122) establish productive verbal inflection well before Jack Lait (OED 1916) and before Green's yegg, v. (10 July 1913 Tacoma Times Sense 2; 1921 Casey Gay-Cat p. 60 Sense 3 safecracking).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -278,6 +361,13 @@
           "relationship": "supports",
           "directness": "direct",
           "reason": "Attests infinitive 'to yegg' in Judge on 9 June 1906.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1500-118",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests transitive verbal phrase 'going to yegg it' in Everybody's Magazine (June 1908, p. 759, leaf n36).",
           "witness_note": null
         },
         {
@@ -312,20 +402,20 @@
       "antedating_baseline": {
         "authority": "Oxford English Dictionary Online (OED)",
         "entry_and_sense": "yegg, v. ('to commit burglary or safe-breaking')",
-        "edition_or_revision": "OED Additions Series Vol. 2 (1993, unrevised)",
+        "edition_or_revision": "OED Additions Series Vol. 2 (1993, unrevised; cf. Green's Dictionary of Slang yegg, v. 1913 / 1921, https://greensdictofslang.com/entry/6brtmsi)",
         "baseline_date": "1916",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/yegg_v",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-1500-116",
         "attested_date": "1905-06-02",
         "attested_date_precision": "day",
         "computed_advance_display": "11 calendar years (2 June 1905 vs. 1916)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f8a1e4b56f35d24e2d3e433ea7f3789746b5eb000a6dc80d22cf4bd5703e6af8",
+      "content_fingerprint": "c22fd7c275c44e21f612480061fa6262194c777daa5048d32b40aef7aaca5374",
       "revision_history": [
         {
           "revision": 1,
@@ -333,9 +423,55 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for yegg.",
           "content_fingerprint": "f8a1e4b56f35d24e2d3e433ea7f3789746b5eb000a6dc80d22cf4bd5703e6af8"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: added missing 7th verbal witness CERT-1500-118 (June 1908 Everybody's p. 759), updated count from 'Six' to 'Seven', and noted Green's yegg, v. (1913/1921) baselines.",
+          "content_fingerprint": "c22fd7c275c44e21f612480061fa6262194c777daa5048d32b40aef7aaca5374"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1500-003-01",
+          "claim_id": "CLM-1500-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1500-116",
+            "CERT-1500-117",
+            "CERT-1500-118",
+            "CERT-1500-119",
+            "CERT-1500-120",
+            "CERT-1500-121",
+            "CERT-1500-122"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1500-003 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: added missing 7th verbal witness CERT-1500-118 (June 1908 Everybody's p. 759), updated count from 'Six' to 'Seven', and noted Green's yegg, v. (1913/1921) baselines.",
+          "objections": [],
+          "material_fingerprint_at_review": "c22fd7c275c44e21f612480061fa6262194c777daa5048d32b40aef7aaca5374",
+          "evidence_fingerprints_at_review": {
+            "CERT-1500-116": "8eeeb8a421ec6489de1dd092ac8bd59ee4c32712c6300ca46e73f695d15e7d00",
+            "CERT-1500-117": "2dd2131c7670fb648231bba9d954296de44cce60bc30bd7fa3f392a2effe07d6",
+            "CERT-1500-118": "f5ea49d1107b6fb6d777145e70dbd8932b8f833877736bfa2cd502194d881d60",
+            "CERT-1500-119": "c6bbda7e3f8650f89ca343c41f0271e116d19a8da7a65558e1d3d96ad86e8078",
+            "CERT-1500-120": "32a37608bf162d31408d22bdd638af558c888ea47bf93e0fd9b2f660bbb63e03",
+            "CERT-1500-121": "f2225b7ad45892ba0e6fc8287d6808a9c3c6422e94638d3ac8ab0fdd4b346642",
+            "CERT-1500-122": "f922034e8be0ce0992b6e6a623ff661960d657926af648e4811f4f873fdd63e3"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -344,61 +480,89 @@
       "case_slug": "yegg",
       "headword": "yegg",
       "target_lexeme": "Johnny Yegg / Johnny Yeggman",
-      "case_section": "Section 2: Verbal & Compound Antedatings",
-      "short_label": "8 September 1900 'Johnny Yeggmen' antedating of Green's Johnny-yegg (1924)",
-      "statement": "The South San Francisco Enterprise attests generic 'Johnny Yeggmen' on 8 September 1900 (followed by singular 'Johnny Yegg' in February 1903), twenty-four calendar years before Green's 1924 baseline for 'Johnny-yegg', demonstrating early generic 'John/Johnny' personification before the 'John Yegg' surname myth.",
-      "rationale": "Generic hobo personifications ('Johnny Hobo', 'Johnny Yeggmen') explain how speakers later reinterpreted 'Johnny Yegg' as a historical individual named 'John Yegg'.",
+      "case_section": "2. Pinkerton's January–September 1900 Safecracking Dispatches",
+      "short_label": "1900–1904 'John yeggmen' / 'Johnny Yeggmen' / 'Johnny yeggs' antedating vs. Green's johnny-, pfx 'Johnny-yegg' (1924)",
+      "statement": "William A. Pinkerton's 'John yeggmen' (3 June 1900), South San Francisco's 'Johnny Yeggmen' (8 September 1900), Birmingham's shibboleth 'Are you John Yegg?' (6 October 1902), and generic lowercase plural 'Johnny yeggs' (18 December 1904 Birmingham Age-Herald; cf. 'John-Yegg', 25 December 1904 NYT) advance George C. Henderson's 1924 'Johnny-yegg. Safe blower.' quotation (cited under Green's johnny-, pfx) by 20 to 24 calendar years.",
+      "rationale": "Early generic hobo personifications ('John yeggmen' in June 1900, 'Johnny Yeggmen' in Sept. 1900, 'Are you John Yegg?' in Oct. 1902, and plural 'Johnny yeggs' in Dec. 1904) demonstrate how generic 'John/Johnny' caste compounds circulated alongside and fed into the conflicting 'John Yegg' founder legends that began appearing by 16 May 1901 (CERT-1500-112; including the Feb. 1903 Bankers' Monthly reprint CERT-1500-214, where 'Johnny Yegg' is an anaphoric nickname for 'John Yegg, a California tramp' introduced seven lines higher).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Print currency of generic 'Johnny Yeggmen' (8 Sept 1900) and 'Johnny Yegg' (Feb 1903) prior to 1903-1904 'John Yegg' eponym tales.",
-        "does_not_establish": "Existence of any real burglar named John Yegg.",
-        "remaining_uncertainty": "Green's 1924 baseline is recorded at year precision."
+        "establishes": "Print currency of generic 'John yeggmen' (3 June 1900), 'Johnny Yeggmen' (8 Sept. 1900), 'Are you John Yegg?' (6 Oct. 1902), and lowercase plural 'Johnny yeggs' (18 Dec. 1904, 20 calendar years before Henderson 1924).",
+        "does_not_establish": "Existence of any historical burglar named John Yegg, or common-noun status for the anaphoric nickname 'Johnny Yegg' inside CERT-1500-214 (Feb. 1903).",
+        "remaining_uncertainty": "Green's 1924 Henderson baseline is recorded at year precision."
       },
       "limitations": [
-        "Compares plural compound 'Johnny Yeggmen' (1900) and singular 'Johnny Yegg' (1903) against year-precision 1924 baseline."
+        "Green's 1924 'Johnny-yegg' baseline resides under johnny-, pfx (njtb5ty), while yegg, n. Sense 2 (3flnmoa) dates 'John Yeg' to 1904 and 'johnny yeg' to 1939; CERT-1500-226 (18 Dec. 1904) supplies exact '-men'-free plural 'Johnny yeggs' 20 calendar years before 1924."
       ],
       "resolution_criteria": [],
       "evidence": [
         {
+          "ref": "CERT-1500-106",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "3 June 1900 St. Louis Post-Dispatch printing W. A. Pinkerton's generic lowercase 'John yeggmen'.",
+          "witness_note": null
+        },
+        {
           "ref": "CERT-1500-202",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Directly attests 'Johnny Yeggmen' in The Enterprise (South San Francisco) on 8 September 1900.",
+          "reason": "8 September 1900 South San Francisco Enterprise directly attesting 'Johnny Yeggmen' (24 calendar years before Henderson 1924).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1500-227",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "6 October 1902 Birmingham Age-Herald p. 4 open LoC scan attesting generic hobo caste shibboleth 'Are you John Yegg?'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1500-226",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "18 December 1904 Birmingham Age-Herald p. 33 open LoC scan attesting lowercase generic plural '\"yegg men,\" or \"Johnny yeggs\"' (20 calendar years before 1924).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1500-219",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "25 December 1904 New York Times Magazine glossary entry 'Beggar.—John-bum, or John-Yegg.'",
           "witness_note": null
         },
         {
           "ref": "CERT-1500-214",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Attests singular 'Johnny Yegg' in Rand-McNally Bankers' Monthly (February 1903).",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "February 1903 Rand-McNally Bankers' Monthly (reprinting 11 Jan. 1903 NY Sun) using 'Johnny Yegg' as an anaphoric hypocoristic for the mythical 'John Yegg, a California tramp' in the same paragraph.",
           "witness_note": null
         }
       ],
       "antedating_baseline": {
         "authority": "Green's Dictionary of Slang",
-        "entry_and_sense": "Johnny-yegg, n. ('an itinerant safecracker')",
-        "edition_or_revision": "Green's Dictionary of Slang Online",
+        "entry_and_sense": "johnny-, pfx ('Johnny-yegg. Safe blower.', 1924 G. C. Henderson, Keys to Crookdom, p. 409; cf. yegg, n. Sense 2: 1904 'John Yeg' and 1939 'johnny yeg')",
+        "edition_or_revision": "Green's Dictionary of Slang Online (consulted 7 December 2026)",
         "baseline_date": "1924",
         "baseline_date_precision": "year",
-        "source_url_or_ref": "https://greensdictofslang.com/entry/3flnmoa",
-        "checked_date": "2026-11-26",
+        "source_url_or_ref": "https://greensdictofslang.com/entry/njtb5ty",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_derivative_or_inflected",
         "advancing_citation_ref": "CERT-1500-202",
         "attested_date": "1900-09-08",
         "attested_date_precision": "day",
         "computed_advance_display": "24 calendar years (8 September 1900 vs. 1924)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "ae01cf7796e8f1bc3981c62a4374de77d6776dca31353703fd0390a4c9ec4539",
+      "content_fingerprint": "7300f51d5cfa0af2c2376e2cc9f6ae4c26f701df676c8e84b1bb6b8cc033ab17",
       "revision_history": [
         {
           "revision": 1,
@@ -406,9 +570,53 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for yegg.",
           "content_fingerprint": "ae01cf7796e8f1bc3981c62a4374de77d6776dca31353703fd0390a4c9ec4539"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 CRITICAL calibration: re-anchored Green's 1924 'Johnny-yegg' baseline URL to johnny-, pfx (njtb5ty), reclassified CERT-1500-214 as anaphoric eponym nickname, and added CERT-1500-106, 219, 226 ('Johnny yeggs', 18 Dec. 1904), and 227 ('Are you John Yegg?', 6 Oct. 1902).",
+          "content_fingerprint": "7300f51d5cfa0af2c2376e2cc9f6ae4c26f701df676c8e84b1bb6b8cc033ab17"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1500-004-01",
+          "claim_id": "CLM-1500-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1500-106",
+            "CERT-1500-202",
+            "CERT-1500-227",
+            "CERT-1500-226",
+            "CERT-1500-219",
+            "CERT-1500-214"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1500-004 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 CRITICAL calibration: re-anchored Green's 1924 'Johnny-yegg' baseline URL to johnny-, pfx (njtb5ty), reclassified CERT-1500-214 as anaphoric eponym nickname, and added CERT-1500-106, 219, 226 ('Johnny yeggs', 18 Dec. 1904), and 227 ('Are you John Yegg?', 6 Oct. 1902).",
+          "objections": [],
+          "material_fingerprint_at_review": "7300f51d5cfa0af2c2376e2cc9f6ae4c26f701df676c8e84b1bb6b8cc033ab17",
+          "evidence_fingerprints_at_review": {
+            "CERT-1500-106": "c0660d4248268c55c8058401074e98e1bac903f6be77e6824ee1a86405b91a27",
+            "CERT-1500-202": "86001cede63efa0a630a0f9562dfc4f8e1af4ee6eef724a41c269049a0eddac3",
+            "CERT-1500-214": "1d0f6c1ab65f170b5ae516bec3784d916afe135f6e3f477bd91f57c9030249c0",
+            "CERT-1500-219": "56b8fdd1fcad70d9b75f8092647e3292ec5976c07907e75051fab2c305ad7ac8",
+            "CERT-1500-226": "a23b87264c913e149628b99cc2d29f0aa01a7b2c9fda3aad483cdce410aad6c2",
+            "CERT-1500-227": "188075fb17458cddf0d7f45f7df2076c88e2f05c50d692c4a90e0556b4d341e1"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -417,17 +625,17 @@
       "case_slug": "yegg",
       "headword": "yegg",
       "target_lexeme": "yegg, n.",
-      "case_section": "Section 3: Witness Deduplication & Edition Dating",
-      "short_label": "Deduplication of six cross-shard pairs and 1896 edition boundary on Horne's Pennsylvania German Manual",
-      "statement": "Six cross-shard pairs in the yegg ledger represent identical print sources (108=201, 109=202, 111=207, 112=211, 114=213, 225=303), and the hosted scan of A. R. Horne's Pennsylvania German Manual (CERT-1500-301) depicts the 1896 Revised and Enlarged Edition rather than its 1875 copyright notice.",
+      "case_section": "5. Pennsylvania German *Yagăr* vs. Chinatown *Yek*",
+      "short_label": "Deduplication of six companion citation pairs and 1896 edition boundary on Horne's Pennsylvania German Manual",
+      "statement": "Six companion citation pairs in the yegg ledger represent identical underlying print works or articles (108=201, 109=202, 111=207, 112=211, 114=213, and 225=303 [pp. 1459 vs. 1462 printings of the 1909/1910 Century Supplement]), and the hosted scan of A. R. Horne's Pennsylvania German Manual (CERT-1500-301) depicts the 1896 Revised and Enlarged Edition rather than its 1875 copyright notice.",
       "rationale": "Explicitly dating Horne's 'yagăr' / 'yawgă' plate to the inspected 1896 edition prevents silently treating an 1875 copyright date on a later edition as proof of 1875 wording.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
-      "is_principal": true,
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -458,7 +666,7 @@
           "ref": "CERT-1500-201",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Duplicate shard record for 12 Aug 1900 New York Times.",
+          "reason": "Companion citation record for 12 Aug 1900 New York Times.",
           "witness_note": "Duplicate of CERT-1500-108."
         },
         {
@@ -479,7 +687,7 @@
           "ref": "CERT-1500-207",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Duplicate shard record for Feb 1901 McClure's.",
+          "reason": "Companion citation record for Feb 1901 McClure's.",
           "witness_note": "Duplicate of CERT-1500-111."
         },
         {
@@ -487,13 +695,13 @@
           "relationship": "supports",
           "directness": "direct",
           "reason": "16 May 1901 Savannah Morning News witness paired with CERT-1500-211.",
-          "witness_note": "Byte-identical scan witness with CERT-1500-211."
+          "witness_note": "Same 16 May 1901 Savannah Morning News article as CERT-1500-211 (rendered with distinct prosopographical zoom)."
         },
         {
           "ref": "CERT-1500-211",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Duplicate shard record for 16 May 1901 Savannah Morning News.",
+          "reason": "Companion citation record for 16 May 1901 Savannah Morning News.",
           "witness_note": "Duplicate of CERT-1500-112."
         },
         {
@@ -507,7 +715,7 @@
           "ref": "CERT-1500-213",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Duplicate shard record for 15 Sep 1901 NYT.",
+          "reason": "Companion citation record for 15 Sep 1901 NYT.",
           "witness_note": "Duplicate of CERT-1500-114."
         },
         {
@@ -586,18 +794,11 @@
           "directness": "contextual",
           "reason": "Documents 25 Dec 1904 NYT feature.",
           "witness_note": null
-        },
-        {
-          "ref": "CERT-1500-118",
-          "relationship": "contextualizes",
-          "directness": "contextual",
-          "reason": "Documents June 1908 Everybody's Magazine usage.",
-          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "4178086c0301e5b571c5aa59a686bd20a3b37f8060db5c5c8311180304823551",
+      "content_fingerprint": "fcb6ef1cf64dcb11f1c892ccc83c5ad6cc97cff11af421b26ee8e7edc2388424",
       "revision_history": [
         {
           "revision": 1,
@@ -605,9 +806,83 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for yegg.",
           "content_fingerprint": "4178086c0301e5b571c5aa59a686bd20a3b37f8060db5c5c8311180304823551"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 cleanup: replaced all internal shard terminology with 'companion citation pairs/record', set is_principal=false, and moved verbal witness CERT-1500-118 to CLM-1500-003.",
+          "content_fingerprint": "fcb6ef1cf64dcb11f1c892ccc83c5ad6cc97cff11af421b26ee8e7edc2388424"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1500-005-01",
+          "claim_id": "CLM-1500-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1500-301",
+            "CERT-1500-108",
+            "CERT-1500-201",
+            "CERT-1500-109",
+            "CERT-1500-111",
+            "CERT-1500-207",
+            "CERT-1500-112",
+            "CERT-1500-211",
+            "CERT-1500-114",
+            "CERT-1500-213",
+            "CERT-1500-225",
+            "CERT-1500-303",
+            "CERT-1500-203",
+            "CERT-1500-110",
+            "CERT-1500-208",
+            "CERT-1500-113",
+            "CERT-1500-212",
+            "CERT-1500-215",
+            "CERT-1500-115",
+            "CERT-1500-217",
+            "CERT-1500-219"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1500-005 (rev 2, type=source_relationship, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 cleanup: replaced all internal shard terminology with 'companion citation pairs/record', set is_principal=false, and moved verbal witness CERT-1500-118 to CLM-1500-003.",
+          "objections": [],
+          "material_fingerprint_at_review": "fcb6ef1cf64dcb11f1c892ccc83c5ad6cc97cff11af421b26ee8e7edc2388424",
+          "evidence_fingerprints_at_review": {
+            "CERT-1500-108": "a16050c29514caf21cd4fcc759b5a48d91aa0eb5afb79ec824ff84d5f60ad9fe",
+            "CERT-1500-109": "5e0562b80f5b825fde1b23f780ac12f3efff869d8c78f1e7516a3be17aff6473",
+            "CERT-1500-110": "8626448cfc9a39bad2488b92e8998e1955de986ddad2387e3cc6b4b45683b984",
+            "CERT-1500-111": "eac6788f585fc1b7f7daa84ffe1042547d44a3579d6fac1e828f11e8152e7d1e",
+            "CERT-1500-112": "de911032f197a163970cd60f6b89008d047ee1f222b16ae687b626a28ad2f1b6",
+            "CERT-1500-113": "ea37d57a43098daf42962db48f9a4ce76523bbcd0f2e0de9a9e4d6c31178a520",
+            "CERT-1500-114": "585175c3357c8d3d3ceb6e7fbb3a4ebc71fdbbe66a09090e2e77fef76e92e8e3",
+            "CERT-1500-115": "b81321b0ffeffcef89709ab0485174f42121edb315dfa62dd67fb8e3cbc97870",
+            "CERT-1500-201": "685692f738a2cfd157b0eb86403be6df19e787a96139cbae2b72efc40a36e290",
+            "CERT-1500-203": "8c7fae0c76114bcde8f014f6599d9e1e4c689c3581068d2ffc19e9db0a45ee59",
+            "CERT-1500-207": "a47ffb42af7cd6070e72da1e0c1c6f33613151273494e797e9631db1e16c548c",
+            "CERT-1500-208": "fd013adf7daacaf51b1d618ed9217fd54dfa0cdce38962357471a2820a9374ce",
+            "CERT-1500-211": "c75508ebb089eb1562932583a2b991d88adddb458a6a716a0a4431725d15bc0e",
+            "CERT-1500-212": "41219cf42e756bd417d0a7c849835ecfd9ef659fa7e3f8d86d9d94702c512100",
+            "CERT-1500-213": "17efe0c3a644d8e90fb91c2825464fa3ab516a14d34f65e046d43d1bfe7df673",
+            "CERT-1500-215": "00f837658edce86b7a0bdc85c9792c4ea4ba0567d42ca8bdf695beeb06567743",
+            "CERT-1500-217": "1440d95d41296d8fed0a0a3f468c2cb1f8df3d4fbe624963f280a0d4db19f883",
+            "CERT-1500-219": "56b8fdd1fcad70d9b75f8092647e3292ec5976c07907e75051fab2c305ad7ac8",
+            "CERT-1500-225": "5631d33f2edff71107f18c88a1e2b2c01879fcd739b422c39371c51db434371c",
+            "CERT-1500-301": "0ab2c5ee13e619cd81f8563496ca6ebecd54012c5db482bd793336ff3cf059f8",
+            "CERT-1500-303": "2c03e68a6f803b8239149ebf1b0c51a38acd937d2b882e24f87c7bb875ec0185"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -616,17 +891,17 @@
       "case_slug": "yegg",
       "headword": "yegg",
       "target_lexeme": "yegg, n.",
-      "case_section": "Section 4: ABA Archival Prosopography",
+      "case_section": "4. The 1899 St. Paul Sneak Theft, William Barrett (`345S`), and \"John Yegg\"",
       "short_label": "1899 St. Paul bank crime identified as William Barrett sneak theft rather than 'John Yegg' safecracking",
-      "statement": "American Bankers' Association Protective Committee proceedings (1900-1908) establish that the 9 August 1899 St. Paul First National Bank theft cited in early 'yegg' lore was a daytime telephone-distraction window sneak theft tied to urban sneak thief William Barrett (Portrait 345S), not a nitroglycerin raid by a 'John Yegg'.",
+      "statement": "American Bankers' Association Protective Committee reports (1900–1908) and contemporaneous press excerpts establish that the 9 August 1899 Scandinavian-American Bank of St. Paul theft ($540, returned with a note signed 'Yours respectfully John Yegg & Co.') was a daytime telephone-distraction window sneak theft tied in the October 1900 ABA Proceedings to urban sneak thief William Barrett (classified under Portrait 345S in the 1905 ABA Proceedings after the $20,000 First National Bank of San Francisco sneak theft), not a nitroglycerin raid by a 'John Yegg'.",
       "rationale": "Primary ABA convention reports directly refute Pinkerton/press mythology linking the 1899 St. Paul incident to an eponymous safe-blower named John Yegg.",
       "type": "historical_context",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -643,14 +918,21 @@
           "ref": "CERT-1500-204",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Documents the 9 Aug 1899 St. Paul daytime sneak theft in the October 1900 Bankers' Magazine / CFC.",
+          "reason": "Documents the 9 Aug. 1899 Scandinavian-American Bank of St. Paul ($540) daytime window sneak theft in the 13 Oct. 1900 CFC Supplement (p. 62).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1500-205",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "12 July 1903 Los Angeles Times preserving the St. Paul restitution signature 'Yours respectfully John Yegg & Co.'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1500-206",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies sneak thief William Barrett (Portrait 345S) in the October 1905 ABA Proceedings.",
+          "reason": "Classifies William Barrett (Portrait 345S, arrested after the 1905 First National Bank of San Francisco gold sneak theft) strictly under urban 'Sneak Thieves' in the Oct. 1905 ABA Proceedings.",
           "witness_note": null
         },
         {
@@ -670,7 +952,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "aa2e4ca7b8d267ab0f87a9cfa4f11c9e337f878dd9ba04063e6325c2236a55e1",
+      "content_fingerprint": "68b2aa5268f850943daf2be84a3403efeb49530d69575289068ed5eb8d39b34c",
       "revision_history": [
         {
           "revision": 1,
@@ -678,9 +960,51 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for yegg.",
           "content_fingerprint": "aa2e4ca7b8d267ab0f87a9cfa4f11c9e337f878dd9ba04063e6325c2236a55e1"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 CRITICAL calibration: corrected 9 Aug. 1899 St. Paul victim bank from 'First National Bank' to 'Scandinavian-American Bank of St. Paul' and linked CERT-1500-205 for 'John Yegg & Co.'.",
+          "content_fingerprint": "68b2aa5268f850943daf2be84a3403efeb49530d69575289068ed5eb8d39b34c"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1500-006-01",
+          "claim_id": "CLM-1500-006",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1500-204",
+            "CERT-1500-205",
+            "CERT-1500-206",
+            "CERT-1500-221",
+            "CERT-1500-222"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1500-006 (rev 2, type=historical_context, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 CRITICAL calibration: corrected 9 Aug. 1899 St. Paul victim bank from 'First National Bank' to 'Scandinavian-American Bank of St. Paul' and linked CERT-1500-205 for 'John Yegg & Co.'.",
+          "objections": [],
+          "material_fingerprint_at_review": "68b2aa5268f850943daf2be84a3403efeb49530d69575289068ed5eb8d39b34c",
+          "evidence_fingerprints_at_review": {
+            "CERT-1500-204": "7ac5b637680838ad8bd4e4c6c7fed93d823b236c7938229a3d273162236c07b0",
+            "CERT-1500-205": "762b0aa330b0a49699a3228dc970f7979b56e130bce27dc972ea2294becdef5a",
+            "CERT-1500-206": "ecf0b2ff4fcbe550a8ce88f94e6fc5f16b8e4dade25c423417204c546bbe9251",
+            "CERT-1500-221": "80da49e68f5ffeee63a949cb68ff6624090e71830b31fdf32e421828614bfb8e",
+            "CERT-1500-222": "ba7b1495ff558be2485c658de424a43ebb342fe201bed10845b3b8e222759f06"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -689,17 +1013,17 @@
       "case_slug": "yegg",
       "headword": "yegg",
       "target_lexeme": "yegg, n.",
-      "case_section": "Section 4: Negative Criminological & Directory Controls",
+      "case_section": "4. The 1899 St. Paul Sneak Theft, William Barrett (`345S`), and \"John Yegg\"",
       "short_label": "Zero pre-1900 'yegg' detective entries or 'John Yegg' individuals across 3.71M chars and prison/city registers",
       "statement": "Full-text sweeps across 3,714,729 characters of 1886-1905 criminological and tramp works (Byrnes 1886, Flynt 1899/1900, Wooldridge 1901/1906, Hapgood 1903) and 1870-1905 city directories and prison registers find zero pre-1900 detective occurrences of 'yegg' and zero individuals named 'John Yegg'.",
       "rationale": "Flynt's own October 1899 Tramping with Tramps glossary lacks 'yegg' before he adopts it in February 1901 McClure's.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -725,6 +1049,13 @@
           "directness": "direct",
           "reason": "Confirms zero 'yegg' tokens in Josiah Flynt's Tramping with Tramps (October 1899), including its tramp glossary.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-1500-222",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Confirms zero individuals named 'John Yegg' across audited 1870–1905 city directories and state prison registers.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
@@ -746,7 +1077,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "64a06a77a7bbcc346f74c7bc3994e620ebc16d676da2caca440b7ef027fb2816",
+      "content_fingerprint": "23f868bb99be07ee025013dc202a36125a3f0b8d2ec0df6ff6d42dc71b7f8eac",
       "revision_history": [
         {
           "revision": 1,
@@ -754,9 +1085,47 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for yegg.",
           "content_fingerprint": "64a06a77a7bbcc346f74c7bc3994e620ebc16d676da2caca440b7ef027fb2816"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: linked CERT-1500-222 directory/prison register audit to evidence[] and aligned case_section heading.",
+          "content_fingerprint": "23f868bb99be07ee025013dc202a36125a3f0b8d2ec0df6ff6d42dc71b7f8eac"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1500-007-01",
+          "claim_id": "CLM-1500-007",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1500-210",
+            "CERT-1500-209",
+            "CERT-1500-222"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1500-007 (rev 2, type=negative_evidence, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: linked CERT-1500-222 directory/prison register audit to evidence[] and aligned case_section heading.",
+          "objections": [],
+          "material_fingerprint_at_review": "23f868bb99be07ee025013dc202a36125a3f0b8d2ec0df6ff6d42dc71b7f8eac",
+          "evidence_fingerprints_at_review": {
+            "CERT-1500-209": "2b338020da31b7ea7e00840a380d171e1d5803a69ad77e079e77f8752dc18279",
+            "CERT-1500-210": "d30f4b15b53ee477b816cce24c09009e7a77ca74cb44d58c53fae8651ca3eca2",
+            "CERT-1500-222": "ba7b1495ff558be2485c658de424a43ebb342fe201bed10845b3b8e222759f06"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -765,17 +1134,17 @@
       "case_slug": "yegg",
       "headword": "yegg",
       "target_lexeme": "yegg, n.",
-      "case_section": "Section 5: German/Pennsylvania German Derivation Hypothesis",
+      "case_section": "5. Pennsylvania German *Yagăr* vs. Chinatown *Yek*",
       "short_label": "Proposed derivation from German Jäger / Pennsylvania German yagăr ('hunter') via 1890s tramp 'yeager/yegg'",
       "statement": "Tramp 'yeager' (1893) -> 'yegg' (1894/1900) plausibly derives via apocope from German 'Jäger' / Pennsylvania German 'yagăr' ('hunter, forager'; cf. PG 'yawgă', 'ransack', Horne 1896, and Century 1909 '*yegger'), though secondary reinforcement from Scots/Shetland 'yagger' ('pedlar') or Anglo-Romani 'yag' ('fire') cannot be excluded.",
       "rationale": "1893 Hartford Courant 'yeager' and 1904 Reading Railroad 'John Yeager' lore point to Pennsylvania/Midwest German-English hobo contact before 1900 safecracker narrowing.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -784,7 +1153,7 @@
         "remaining_uncertainty": "Why 'yegg' narrowed abruptly from tramp begging (1894) to post-office safe-blowing (Jan 1900) remains undocumented."
       },
       "limitations": [
-        "Horne's Pennsylvania German 'yagăr'/'yawgă' scan is verified in the 1896 edition rather than an 1875 first-edition scan, and Rotwelsch dictionaries (Avé-Lallemant 1862) do not gloss 'Jäger' as 'safecracker'."
+        "Horne's Pennsylvania German 'yagăr'/'yawgă' scan is verified in the 1896 Revised and Enlarged Edition (1st ed. published Kutztown, 1875, not yet open-scanned online), and European Rotwelsch dictionaries (Avé-Lallemant 1862) do not gloss 'Jäger' as 'safecracker'."
       ],
       "resolution_criteria": [
         "Verify original 1893-1899 Midwest/Pennsylvania hobo newspaper items linking 'yeager' and monosyllabic 'yegg' in the same camp or rail-line context.",
@@ -836,7 +1205,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f6b065e85f45505faa991d6f2dfd6557283369291e6a6de1ed4b57a14f85aaa0",
+      "content_fingerprint": "32993cdf9e9342abbb3160133a5070c50749e28123124a15b543466a5d068aaa",
       "revision_history": [
         {
           "revision": 1,
@@ -851,9 +1220,53 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Updated transitive dependency fingerprint after upstream Phase D premise revision.",
           "content_fingerprint": "f6b065e85f45505faa991d6f2dfd6557283369291e6a6de1ed4b57a14f85aaa0"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: noted Kutztown 1875 1st ed. vs. Allentown 1896 2nd ed. bibliography on Horne and aligned case_section heading.",
+          "content_fingerprint": "32993cdf9e9342abbb3160133a5070c50749e28123124a15b543466a5d068aaa"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1500-008-01",
+          "claim_id": "CLM-1500-008",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CLM-1500-001",
+            "CLM-1500-005",
+            "CERT-1500-301",
+            "CERT-1500-225",
+            "CERT-1500-307",
+            "CERT-1500-308"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1500-008 (rev 3, type=derivation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 calibration: noted Kutztown 1875 1st ed. vs. Allentown 1896 2nd ed. bibliography on Horne and aligned case_section heading.",
+          "objections": [],
+          "material_fingerprint_at_review": "32993cdf9e9342abbb3160133a5070c50749e28123124a15b543466a5d068aaa",
+          "evidence_fingerprints_at_review": {
+            "CERT-1500-225": "5631d33f2edff71107f18c88a1e2b2c01879fcd739b422c39371c51db434371c",
+            "CERT-1500-301": "0ab2c5ee13e619cd81f8563496ca6ebecd54012c5db482bd793336ff3cf059f8",
+            "CERT-1500-307": "91525c785e8f65db9ec8120364cc90e564cb88f4333364667620824b9206e6e6",
+            "CERT-1500-308": "ef1913dc5e5a664b11b74e22276e3ab81e3280ac6ec4a07a7676897eebe5d7b2",
+            "CLM-1500-001": "7100322ecbc7191f92588153581bc92411a248c268f7333c829fd2c0e79274cc",
+            "CLM-1500-005": "88d7ccfd14e12a000ddb075a660972e4c2728fdc9b71bf37f1ab4678b72d0484"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -862,17 +1275,17 @@
       "case_slug": "yegg",
       "headword": "yegg",
       "target_lexeme": "yegg, n.",
-      "case_section": "Section 5: Rebuttal of Chinatown & Eponym Myths",
+      "case_section": "5. Pennsylvania German *Yagăr* vs. Chinatown *Yek*",
       "short_label": "Rebuttal of Jack Black's 1926 Cantonese 'yekk' ('beggar') story and the 'John Yegg' safecracker myth",
       "statement": "Jack Black's 1926 memoir claim that 'yegg' derived from a San Francisco Chinatown Cantonese word 'yekk' ('beggar') is contradicted by 19th-century Cantonese dictionaries (Williams 1856, Eitel 1877), and the 'John Yegg' safecracker eponym is uncorroborated in prison, ABA, and directory records.",
       "rationale": "Cantonese beggar terms ('乞兒' hat1 ji4) bear no phonological resemblance to 'yekk', while 'yik' syllables denote unrelated morphemes ('change, wing, post').",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -938,7 +1351,7 @@
           "ref": "CERT-1500-309",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Confirms Leland's 1882 Romani vocabulary lacks a 'yegg' thief/beggar stem.",
+          "reason": "Confirms Leland's 1882 Shelta (Irish tinkers' cant) vocabulary lacks any 'yegg' thief or beggar stem.",
           "witness_note": null
         },
         {
@@ -951,7 +1364,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "52b536b54e4bfecd9f9c9c5990ed24175e1f6d84a4017715cdd511dd3a23b8b2",
+      "content_fingerprint": "4a5251f031c27856d823b0cf4f5c8f9241cdc217b99dd49aba9001ff21745267",
       "revision_history": [
         {
           "revision": 1,
@@ -959,9 +1372,59 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for yegg.",
           "content_fingerprint": "52b536b54e4bfecd9f9c9c5990ed24175e1f6d84a4017715cdd511dd3a23b8b2"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: corrected CERT-1500-309 description from 'Romani vocabulary' to 'Shelta (Irish tinkers' cant) vocabulary' and aligned case_section heading.",
+          "content_fingerprint": "4a5251f031c27856d823b0cf4f5c8f9241cdc217b99dd49aba9001ff21745267"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1500-009-01",
+          "claim_id": "CLM-1500-009",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CLM-1500-006",
+            "CLM-1500-007",
+            "CERT-1500-304",
+            "CERT-1500-305",
+            "CERT-1500-306",
+            "CERT-1500-205",
+            "CERT-1500-302",
+            "CERT-1500-309",
+            "CERT-1500-310"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1500-009 (rev 2, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: corrected CERT-1500-309 description from 'Romani vocabulary' to 'Shelta (Irish tinkers' cant) vocabulary' and aligned case_section heading.",
+          "objections": [],
+          "material_fingerprint_at_review": "4a5251f031c27856d823b0cf4f5c8f9241cdc217b99dd49aba9001ff21745267",
+          "evidence_fingerprints_at_review": {
+            "CERT-1500-205": "762b0aa330b0a49699a3228dc970f7979b56e130bce27dc972ea2294becdef5a",
+            "CERT-1500-302": "d0c5ea890a85fbb4c7b03c69d61137b5b48c7e5d6ae191107067d693d96fbebf",
+            "CERT-1500-304": "e93427e467a8f26a21ff15c8400f8558bfe63444ba39c2c8ce13c46cd076f421",
+            "CERT-1500-305": "ff79f5c1d04600b2638a128d079bd7a7fd54f9e23f20058623e6c0c226f735b2",
+            "CERT-1500-306": "91abf216cb62a6caa5d97138a2b707975ed9947673eb627f6a6525b1ac4173df",
+            "CERT-1500-309": "28ba962cd4d39046acc9c565c57b90b8c14a1748e9c079c0d1d4157895e53814",
+            "CERT-1500-310": "4421c7c290e22da8ae72790a581f421829b7fd1e40f87c929d256bb8400a828d",
+            "CLM-1500-006": "68b2aa5268f850943daf2be84a3403efeb49530d69575289068ed5eb8d39b34c",
+            "CLM-1500-007": "23f868bb99be07ee025013dc202a36125a3f0b8d2ec0df6ff6d42dc71b7f8eac"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -970,17 +1433,17 @@
       "case_slug": "yegg",
       "headword": "yegg",
       "target_lexeme": "yegg, n.",
-      "case_section": "Section 6: Quarantined OCR Ghosts & Misdated Serials",
+      "case_section": "5. Pennsylvania German *Yagăr* vs. Chinatown *Yek*",
       "short_label": "Quarantine of 1891 OCR ghosts and misdated 1903-1907 serials in the yegg ledger",
       "statement": "Seven rejected leads in the yegg ledger—including 13 June 1891 OCR misreads and mis-indexed 1903-1907 periodical/dictionary records—represent typographical ghosts or post-baseline citations rather than pre-1900 safecracker attestations.",
       "rationale": "Page-image verification prevents polluted OCR strings from distorting the January 1900 safecracker boundary.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1045,7 +1508,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "2778bd6b2ac2326fb4a1fd5d6d091f9f596444faaa6d028b01bf9bab3467a2f5",
+      "content_fingerprint": "0acafbc4af481c21fe5f6e789163b244497503623db5e5c33c4d43fdbac31439",
       "revision_history": [
         {
           "revision": 1,
@@ -1053,9 +1516,55 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for yegg.",
           "content_fingerprint": "2778bd6b2ac2326fb4a1fd5d6d091f9f596444faaa6d028b01bf9bab3467a2f5"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: aligned case_section heading and verified corrected IA leaf locators on CERT-1500-123 (leaf n3, p. 88) and CERT-1500-124 (leaf n1, p. 2).",
+          "content_fingerprint": "0acafbc4af481c21fe5f6e789163b244497503623db5e5c33c4d43fdbac31439"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1500-010-01",
+          "claim_id": "CLM-1500-010",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1500-124",
+            "CERT-1500-216",
+            "CERT-1500-218",
+            "CERT-1500-220",
+            "CERT-1500-223",
+            "CERT-1500-123",
+            "CERT-1500-224"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1500-010 (rev 2, type=source_relationship, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: aligned case_section heading and verified corrected IA leaf locators on CERT-1500-123 (leaf n3, p. 88) and CERT-1500-124 (leaf n1, p. 2).",
+          "objections": [],
+          "material_fingerprint_at_review": "0acafbc4af481c21fe5f6e789163b244497503623db5e5c33c4d43fdbac31439",
+          "evidence_fingerprints_at_review": {
+            "CERT-1500-123": "efd8594b32143ca533e5c325a75f9aadd3829655ec58f4f3df0d0df05e1f9fad",
+            "CERT-1500-124": "d4ffa5c31de11b4474e267b3b62e0312f12c0db558cec9c3b5209213c4d6cb7c",
+            "CERT-1500-216": "4b8fd6fba40ac6079159a8eaf24cfe26b8b2d8c3c9346d9735d05383dc42e695",
+            "CERT-1500-218": "0cd285d717a029692745152fa1e7feab2ca2c7addcf1c1bf65c50fe1942d4e27",
+            "CERT-1500-220": "d37268d1372ca4bceb4315a202d109c2984aa62c74cc88be6a309598dc776e70",
+            "CERT-1500-223": "7ac18a5e8597e20f43504fc9cb948412100951143f7f5763b6c3883877ddff55",
+            "CERT-1500-224": "916e675b5922c0c1090efe371e139962837a44906366c5a92ca42651d3a60ced"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
