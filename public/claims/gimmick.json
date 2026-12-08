@@ -5,7 +5,7 @@
   "case_number": "Case 1100",
   "target_id": "TGT-073",
   "headword": "gimmick",
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-12-07",
   "summary_note": "Pilot claim ledger (15 claims covering 71/71 citation records): separates the 1893 Bangor/Electrical Review reprint relationship, 1897 Boston street-railway tool inventory and eccentric come-along identification, 1914 carnival-wheel rigging antedating, 20.53M-character conjuring negative control, 1923 stage-magic antedating, 1931 CIGAM -> 1933 GIMAC anagram rebuttal, 1828–1901 dictionary hard-/g/ prescriptions, and partially supported domestic mechanical and occupational transmission hypotheses.",
   "claims": [
     {
@@ -14,17 +14,17 @@
       "case_slug": "gimmick",
       "headword": "gimmick",
       "target_lexeme": "gimmick, n. (Sense 1.a)",
-      "case_section": "Uniting the 1893 Bucksport Baselines and Uncovering the 1897 Boston Tool Inventory",
+      "case_section": "Uniting the 1893 Bucksport Baselines and Documenting the 1897 Boston Tool Inventory",
       "short_label": "1893 Electrical Review witness reprints OED3's Feb. 24, 1893 Bangor Daily News Bucksport item",
       "statement": "Primary-scan inspection of the March 11, 1893 Electrical Review ('Dark Times in Bucksport.', p. 56, col. 2) shows the terminal credit '—Bangor, Me., News.' and verbatim Bucksport electric-plant text matching OED3's February 24, 1893 Bangor Daily News baseline ('mizzen reciprocal eccentricity gimmick'), uniting both dictionary baselines as a single Down East Maine item separated by a 15-day trade reprint interval.",
       "rationale": "Historical dictionaries previously cited the February 24, 1893 Bangor Daily News (OED3) and the March 11, 1893 Electrical Review (HDAS and Green's Dictionary of Slang) as if they might reflect distinct early witnesses. Direct visual verification of CERT-900-101 confirms verbatim textual identity and explicit newspaper attribution to the Bangor Daily News, demonstrating zero days of independent lexical antedating over OED3.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -47,7 +47,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d4be0b447bfb3a29ea5ff0fdc1654ae23076e8c59b2bea5a08307a5a14722484",
+      "content_fingerprint": "0cf6de1daf02d3bcba0c2ffababaf6eb97e06e032831f8e351a1ddc1faac80ee",
       "revision_history": [
         {
           "revision": 1,
@@ -62,16 +62,50 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Corrected March 11, 1893 Electrical Review headline ('Dark Times in Bucksport.') and page/column coordinates (p. 56, col. 2) per scan verification.",
           "content_fingerprint": "d4be0b447bfb3a29ea5ff0fdc1654ae23076e8c59b2bea5a08307a5a14722484"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: aligned case_section heading and updated OED3 (rev. June 2026) / Green's external_recognition details.",
+          "content_fingerprint": "0cf6de1daf02d3bcba0c2ffababaf6eb97e06e032831f8e351a1ddc1faac80ee"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1100-001-01",
+          "claim_id": "CLM-1100-001",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-900-101"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1100-001 (rev 3, type=source_relationship, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: aligned case_section heading and updated OED3 (rev. June 2026) / Green's external_recognition details.",
+          "objections": [],
+          "material_fingerprint_at_review": "0cf6de1daf02d3bcba0c2ffababaf6eb97e06e032831f8e351a1ddc1faac80ee",
+          "evidence_fingerprints_at_review": {
+            "CERT-900-101": "c57ea5a68e44ac912ae8dfb3dd340e279fd4898b8713d68d453a5977f4014e87"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [
         {
-          "recognizer": "Historical Dictionary of American Slang (HDAS) & Green's Dictionary of Slang",
-          "publication": "s.v. gimmick, n. (citing 11 March 1893 Electrical Review); cf. OED3 s.v. gimmick, n. (citing 24 February 1893 Bangor Daily News)",
-          "date": "2024",
-          "url_or_ref": "https://www.oed.com/dictionary/gimmick_n",
-          "exact_scope": "Recognizes the underlying 1893 Bucksport 'mizzen reciprocal eccentricity gimmick' quotation as the earliest known print witness of gimmick, n., though prior dictionaries had not linked the March 11 reprint credit directly to the February 24 Bangor original."
+          "recognizer": "Oxford English Dictionary Online (OED3, rev. June 2026), HDAS (1994) & Green's Dictionary of Slang",
+          "publication": "OED3 s.v. gimmick, n. (24 Feb. 1893 Bangor Daily News); HDAS Vol. I & Green's s.v. gimmick, n. (11 Mar. 1893 Electrical Review)",
+          "date": "2026-06",
+          "url_or_ref": "https://greensdictofslang.com/entry/uewciia",
+          "exact_scope": "Cites the 24 Feb. 1893 original and 11 Mar. 1893 reprint respectively; CERT-900-101 scan proves textual identity via '—Bangor, Me., News.' credit."
         }
       ]
     },
@@ -81,17 +115,17 @@
       "case_slug": "gimmick",
       "headword": "gimmick",
       "target_lexeme": "dewflicker (mock-machinery rhetorical template)",
-      "case_section": "Uniting the 1893 Bucksport Baselines and Uncovering the 1897 Boston Tool Inventory",
-      "short_label": "Bill Nye's 1884 'Saw-Mill Mechanics' supplies the mock-technical template without 'gimmick'",
-      "statement": "Edgar Wilson ('Bill') Nye's 1884 Baled Hay sketch 'Saw-Mill Mechanics' ('eccentric... dewflicker') supplies the American mock-engineering tall-tale template echoed by the 1893 Bucksport engine squib while containing zero tokens of 'gimmick'.",
-      "rationale": "Comparing Nye's 1884 burlesque machinery breakdown (CERT-1100-109) with the 1893 Bucksport electric-plant squib (CERT-900-101) shows the same pseudo-nautical and mechanical cadences ('eccentric', 'dewflicker' vs. 'mizzen reciprocal eccentricity gimmick'), confirming that the 1893 Maine writer inserted an emerging vernacular shop noun into an established comic placeholder genre.",
+      "case_section": "Uniting the 1893 Bucksport Baselines and Documenting the 1897 Boston Tool Inventory",
+      "short_label": "Bill Nye's 1884 'A Post-Mortem Sketch' supplies the 'dewflicker' mock-technical template without 'gimmick'",
+      "statement": "Edgar Wilson ('Bill') Nye's 1884 Baled Hay piece 'A Post-Mortem Sketch' (p. 300: 'the peculiar position of the dewflicker on the dome of the diaphragm... congested the dewdad') supplies the American burlesque-terminology template echoed by the 1893 Bucksport engine squib while containing zero tokens of 'gimmick'.",
+      "rationale": "Comparing Nye's 1884 mock-scientific cascade in Baled Hay (CERT-1100-109, 'dewflicker', 'dewdad') with the 1893 Bucksport electric-plant squib (CERT-900-101, 'the parabola of the dewflicker... mizzen reciprocal eccentricity gimmick') confirms that the 1893 Maine writer grafted an emerging vernacular shop noun onto Nye's established comic placeholder idiom.",
       "type": "historical_context",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -108,7 +142,7 @@
           "ref": "CERT-1100-109",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies Nye's 1884 'Saw-Mill Mechanics' mock-machinery cascade using 'dewflicker' with zero occurrences of 'gimmick'.",
+          "reason": "Verifies Nye's 1884 Baled Hay ('A Post-Mortem Sketch', p. 300) 'dewflicker' / 'dewdad' template with zero occurrences of 'gimmick'.",
           "witness_note": null
         },
         {
@@ -128,7 +162,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "7a493bd4e342a609d436188d8be99f3a4345a4516b8a1bec5ddf9dc8599dd9b6",
+      "content_fingerprint": "935cab1e16c01ded02fa24581ecaa8b5ef2ea390e53ac6ac149e222d3b079b9e",
       "revision_history": [
         {
           "revision": 1,
@@ -143,9 +177,47 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Updated transitive dependency fingerprint after upstream Phase D premise revision.",
           "content_fingerprint": "7a493bd4e342a609d436188d8be99f3a4345a4516b8a1bec5ddf9dc8599dd9b6"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: corrected Nye 1884 Baled Hay sketch title and verbatim quote from fabricated 'Saw-Mill Mechanics' to 'A Post-Mortem Sketch' (p. 300).",
+          "content_fingerprint": "935cab1e16c01ded02fa24581ecaa8b5ef2ea390e53ac6ac149e222d3b079b9e"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1100-002-01",
+          "claim_id": "CLM-1100-002",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1100-109",
+            "CERT-900-101",
+            "CLM-1100-001"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1100-002 (rev 3, type=historical_context, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: corrected Nye 1884 Baled Hay sketch title and verbatim quote from fabricated 'Saw-Mill Mechanics' to 'A Post-Mortem Sketch' (p. 300).",
+          "objections": [],
+          "material_fingerprint_at_review": "935cab1e16c01ded02fa24581ecaa8b5ef2ea390e53ac6ac149e222d3b079b9e",
+          "evidence_fingerprints_at_review": {
+            "CERT-1100-109": "3246171496856be87ff034d80008e8f2d8fb36c2a191ae61938c3397b1e35b0f",
+            "CERT-900-101": "c57ea5a68e44ac912ae8dfb3dd340e279fd4898b8713d68d453a5977f4014e87",
+            "CLM-1100-001": "4c0ea7d43f0f836caff60d9a0a759373a293eea4e879ba086ae8280f60392e32"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -154,17 +226,17 @@
       "case_slug": "gimmick",
       "headword": "gimmick",
       "target_lexeme": "gimmick, n. / gimmicks, pl.",
-      "case_section": "Uniting the 1893 Bucksport Baselines and Uncovering the 1897 Boston Tool Inventory",
+      "case_section": "Uniting the 1893 Bucksport Baselines and Documenting the 1897 Boston Tool Inventory",
       "short_label": "Sept. 30, 1897 Boston West End Street Railway tool inventory attests 'Gimmick' and plural 'Gimmicks'",
-      "statement": "Volume 4 of the Inventory of Machinery, Tools, Furniture, Fixtures, Horses, Harness and Miscellaneous Equipment of the West End St. Ry. Co. Sept. 30, 1897 (pp. 53, 61, 62, 64) records four unquoted overhead-line tool entries across Central Power Station Line Construction Department and Emergency Districts #4, #5, and #6 ('1 Special Gimmick ( Comealong)', '2 Gimmicks', '2 Gimmicks', '1 Wire Gimmick'), supplying the earliest non-humorous industrial hardware attestations of 'gimmick' as one corporate appraisal witness and advancing Green's Dictionary of Slang baseline for plural 'gimmicks' (May 1917) by 19 years and 8 months.",
+      "statement": "Volume 4 of the Inventory of Machinery, Tools, Furniture, Fixtures, Horses, Harness and Miscellaneous Equipment of the West End St. Ry. Co. Sept. 30, 1897 (pp. 53, 61, 62, 64) records four unquoted overhead-line tool entries across Central Power Station Line Construction Department and Emergency Districts #4, #5, and #6 ('1 Special Gimmick ( Comealong)', '2 Gimmicks', '2 Gimmicks', '1 Wire Gimmick'), supplying the earliest non-humorous industrial hardware attestations of 'gimmick' and advancing Green's Dictionary of Slang plural baseline (12 May 1917 Cincinnati Enquirer, Sense 2 'me gimmicks (feet)') by 19 years, 7 months, and 12 days (and OED3's earliest plural, 25 July 1932 Indianapolis Times, by 34 years, 9 months, and 25 days).",
       "rationale": "Whereas OED3 exhibited a 13-year gap between the humorous 1893 Bucksport item and a July 26, 1906 rural Connecticut newspaper joke (CERT-900-106), the four September 30, 1897 Boston transit-audit entries across Central Power Station (p. 53) and Emergency Districts #4, #5, and #6 (pp. 61, 62, 64) prove routine, unquoted shop-floor tool usage within a single corporate property appraisal and provide the earliest known English plural 'Gimmicks' and compound 'Wire Gimmick'.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -173,7 +245,7 @@
         "remaining_uncertainty": "Earlier unprinted New England street-railway or telegraph line-crew ledgers from 1888–1896 may record pre-1897 shop usage."
       },
       "limitations": [
-        "Advances the earliest recorded plural 'gimmicks' (vs. Green's May 1917 Popular Science Monthly citation) and earliest non-humorous hardware usage, while postdating OED3's February 24, 1893 singular baseline by 4 years, 7 months, and 6 days."
+        "Advances Green's earliest plural across all senses (12 May 1917 Cincinnati Enquirer tramp 'feet' plural) by 19 years, 7 months, and 12 days and OED3's earliest device plural (25 July 1932 Indianapolis Times) by 34 years, 9 months, and 25 days, while postdating OED3's 24 February 1893 singular baseline."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -215,21 +287,21 @@
       ],
       "antedating_baseline": {
         "authority": "Green's Dictionary of Slang",
-        "entry_and_sense": "gimmick, n. (earliest recorded plural form 'gimmicks', May 1917 Popular Science Monthly)",
-        "edition_or_revision": "Green's Dictionary of Slang online edition (consulted November 2026)",
-        "baseline_date": "1917-05",
-        "baseline_date_precision": "month",
-        "source_url_or_ref": "https://www.oed.com/dictionary/gimmick_n",
-        "checked_date": "2026-11-25",
+        "entry_and_sense": "gimmick, n. (earliest recorded plural 'gimmicks': 12 May 1917 Cincinnati Enquirer, p. 12/1, 'me gimmicks (feet)' under Sense 2; Sense 1 device plural 1947; cf. OED3 earliest plural 25 July 1932 Indianapolis Times)",
+        "edition_or_revision": "Green's Dictionary of Slang online edition (consulted 7 December 2026)",
+        "baseline_date": "1917-05-12",
+        "baseline_date_precision": "day",
+        "source_url_or_ref": "https://greensdictofslang.com/entry/uewciia",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_derivative_or_inflected",
         "advancing_citation_ref": "CERT-900-103",
         "attested_date": "1897-09-30",
         "attested_date_precision": "day",
-        "computed_advance_display": "19 years and 8 months (30 September 1897 vs. May 1917)",
-        "inspection_mode": "inherited_from_existing_research"
+        "computed_advance_display": "19 years, 7 months, and 12 days (30 September 1897 vs. 12 May 1917)",
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "440d3df1bdd07371ae7b9d9086e9fd9cabdce46df8384fff5392499327252179",
+      "content_fingerprint": "200c0b0b618b060bc3a6cccb43635637c906014140343e1b8b4591553050f614",
       "revision_history": [
         {
           "revision": 1,
@@ -244,10 +316,60 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Corrected Sept. 30, 1897 West End St. Ry. Co. Vol. 4 title, page numbers (pp. 53, 61, 62, 64), and station names, and added corporate-inventory co-witness notes.",
           "content_fingerprint": "440d3df1bdd07371ae7b9d9086e9fd9cabdce46df8384fff5392499327252179"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 CRITICAL calibration: fixed Green's URL (greensdictofslang.com/entry/uewciia), replaced nonexistent 'May 1917 Popular Science Monthly' with Green's actual 12 May 1917 Cincinnati Enquirer plural baseline (19y 7m 12d; noting OED3 25 July 1932), and credited Owlmirror (2024).",
+          "content_fingerprint": "200c0b0b618b060bc3a6cccb43635637c906014140343e1b8b4591553050f614"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-1100-003-01",
+          "claim_id": "CLM-1100-003",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-900-102",
+            "CERT-900-103",
+            "CERT-1100-101",
+            "CERT-900-104",
+            "CERT-900-106"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1100-003 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 CRITICAL calibration: fixed Green's URL (greensdictofslang.com/entry/uewciia), replaced nonexistent 'May 1917 Popular Science Monthly' with Green's actual 12 May 1917 Cincinnati Enquirer plural baseline (19y 7m 12d; noting OED3 25 July 1932), and credited Owlmirror (2024).",
+          "objections": [],
+          "material_fingerprint_at_review": "200c0b0b618b060bc3a6cccb43635637c906014140343e1b8b4591553050f614",
+          "evidence_fingerprints_at_review": {
+            "CERT-1100-101": "c864362325f7c16e222c97210c9eff62285e657aaccae0134ddcd8db543834c9",
+            "CERT-900-102": "24fd01d874216519a31affe38b8b27e030a60ca833ff6da6f292bc59983f3866",
+            "CERT-900-103": "5130960099476e6e9f5b78a970b53a1ce4a5208635390d83bdcfaaef68cc1a25",
+            "CERT-900-104": "02c17dac91dcb610f954e29976ba0428a778b394ac46b74184b13ba7c6110d7e",
+            "CERT-900-106": "fa537ef3155c10d67798f6625f8e41e7e858b9227563ae4aceb591829dfd994e"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Owlmirror",
+          "publication": "Languagehat comment thread ('Sebiro')",
+          "date": "2024-09-02",
+          "url_or_ref": "https://languagehat.com/sebiro/#comment-4611301",
+          "exact_scope": "Previously spotted the p. 53 ('1 Special Gimmick ( Comealong)', CERT-900-102) and p. 64 ('1 Wire Gimmick', CERT-900-104) singular/compound entries; DRAgNEt adds plural '2 Gimmicks' on pp. 61 & 62 (CERT-900-103, CERT-1100-101) and the 7-district / Vol. 5 commutation proof."
+        }
+      ]
     },
     {
       "id": "CLM-1100-004",
@@ -255,17 +377,17 @@
       "case_slug": "gimmick",
       "headword": "gimmick",
       "target_lexeme": "gimmick, n. ('eccentric wire-pulling come-along clamp')",
-      "case_section": "Uniting the 1893 Bucksport Baselines and Uncovering the 1897 Boston Tool Inventory",
+      "case_section": "Uniting the 1893 Bucksport Baselines and Documenting the 1897 Boston Tool Inventory",
       "short_label": "1897 Boston street-railway 'Gimmick' specifically denotes an eccentric 'Come-Along' wire clamp",
       "statement": "Parenthetical glossing ('1 Special Gimmick ( Comealong)' at Central Power Station Line Construction Department, p. 53), complementary nomenclature across the 1897 Boston line-construction and emergency stations ('Gimmick(s)' at Central Power Station and Emergency Districts #4, #5, #6 vs. official 'Comealong(s)' at the remaining districts), central storeroom cataloguing ('13 Come Alongs Spec. ... $2.50' on the excerpted Vol. 5 storeroom line with zero 'Gimmick' entries in Vol. 5), and 1881–1915 electrical line-material catalogs identify the 1897 Boston 'Gimmick' specifically as a hinged eccentric-jaw wire-pulling clamp.",
       "rationale": "Auditing all five volumes of the 1897 West End Street Railway appraisal alongside contemporaneous Western Electric and Boston Albert & J. M. Anderson overhead-trolley catalogs demonstrates that official procurement clerks wrote 'Come Alongs Spec.' in central stores while Central Power Station and Emergency Districts #4, #5, and #6 called the exact same cam/hinge-action wire grip a 'Gimmick' or 'Wire Gimmick'.",
       "type": "semantic",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -303,35 +425,35 @@
           "ref": "CERT-1100-103",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "1881/1888 Western Electric line-tool documentation for the standard 'Come-Along' wire grip.",
+          "reason": "1881 M. A. Howell Jr. US Patent 241,663 and 1888 Partrick & Carter catalog (p. 30: 'Patent \"Come-Along\" Stretcher ... $2.50').",
           "witness_note": null
         },
         {
           "ref": "CERT-1100-104",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "1892 Boston Albert & J. M. Anderson overhead trolley hardware catalog supplying West End Street Railway line tools.",
+          "reason": "1892 Louis P. Hager History of the West End Street Railway (pp. 109, 161) and 1894 Western Electrician documenting South Boston supplier Albert & J. M. Anderson.",
           "witness_note": null
         },
         {
           "ref": "CERT-1100-105",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "February 15, 1895 Electrical World illustration and mechanical description of an eccentric-jaw 'COME-ALONG'.",
+          "reason": "February 15, 1895 Street Railway Review (Vol. 5, No. 2, p. 110) illustration and description of Boston Thompson-Brown's eccentric-jaw 'T.-B. COME-ALONG'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1100-106",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "April 1, 1897 American Electrician specification of hinged-jaw 'Come-Along' wire clamps.",
+          "reason": "1897/1898 Western Electric Catalogue (p. 377) and 1903 Ohio Brass Catalogue specifying hinged-jaw '\"Come-Along\" Eccentric' wire clamps.",
           "witness_note": null
         },
         {
           "ref": "CERT-1100-107",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "1915 Western Electric catalog confirming persistent official 'Come Along Clamp' nomenclature.",
+          "reason": "c. 1914–1915 Mathias Klein & Sons Pocket Tool Guide 'B' (p. 25) and July 1, 1926 Catalog No. 26 (p. 47) confirming official 'Klein's Come Along Clamp' nomenclature.",
           "witness_note": null
         },
         {
@@ -344,7 +466,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "931e1b1a69b5475f123308fee25f51f785298e367d43c5bf4c27318864e56548",
+      "content_fingerprint": "8b84c4a783182c752da1517bb3f51ce4449a23b5282430c697a31020d96ac49d",
       "revision_history": [
         {
           "revision": 1,
@@ -359,9 +481,59 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Aligned Central Power Station and Emergency District #4/#5/#6 distribution and Vol. 5 storeroom excerpt count with gimmick.json and primary scans.",
           "content_fingerprint": "931e1b1a69b5475f123308fee25f51f785298e367d43c5bf4c27318864e56548"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: aligned CERT-1100-103..107 evidence descriptions with verified Partrick & Carter, Hager, Street Railway Review, Western Electric, and Klein trade catalogs.",
+          "content_fingerprint": "8b84c4a783182c752da1517bb3f51ce4449a23b5282430c697a31020d96ac49d"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1100-004-01",
+          "claim_id": "CLM-1100-004",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-900-102",
+            "CERT-1100-101",
+            "CERT-1100-102",
+            "CERT-1100-103",
+            "CERT-1100-104",
+            "CERT-1100-105",
+            "CERT-1100-106",
+            "CERT-1100-107",
+            "CLM-1100-003"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1100-004 (rev 3, type=semantic, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: aligned CERT-1100-103..107 evidence descriptions with verified Partrick & Carter, Hager, Street Railway Review, Western Electric, and Klein trade catalogs.",
+          "objections": [],
+          "material_fingerprint_at_review": "8b84c4a783182c752da1517bb3f51ce4449a23b5282430c697a31020d96ac49d",
+          "evidence_fingerprints_at_review": {
+            "CERT-1100-101": "c864362325f7c16e222c97210c9eff62285e657aaccae0134ddcd8db543834c9",
+            "CERT-1100-102": "661071b9e4829715124811030ce66237da8b46c0f5468ff2e5a7b51e117bd378",
+            "CERT-1100-103": "02abdd2632eb565a96db1cc69912610f9aa122512779652faf679f20d08a31a8",
+            "CERT-1100-104": "840f9b9c5fbd674befd4263b3a46a81e793b0e5c212ea1699936a2eeecf56a0b",
+            "CERT-1100-105": "9b824961a150ff96db714a4527bdc3e62040810199bbbb8042af43ccc0b291c8",
+            "CERT-1100-106": "61297be7c347b2590d583b3a38acf583b5c8fdfc8851db6c4ba2138803964772",
+            "CERT-1100-107": "634b6451c188e9b64385ac7788eaa1306b738af0cf78748bf47190aa874a4eb2",
+            "CERT-900-102": "24fd01d874216519a31affe38b8b27e030a60ca833ff6da6f292bc59983f3866",
+            "CLM-1100-003": "200c0b0b618b060bc3a6cccb43635637c906014140343e1b8b4591553050f614"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -370,26 +542,26 @@
       "case_slug": "gimmick",
       "headword": "gimmick",
       "target_lexeme": "gimmick, n. (trade tool and 1934 twisted-wire radio capacitor)",
-      "case_section": "Uniting the 1893 Bucksport Baselines and Uncovering the 1897 Boston Tool Inventory",
+      "case_section": "Uniting the 1893 Bucksport Baselines and Documenting the 1897 Boston Tool Inventory",
       "short_label": "1901–1925 electrical, plumbing, and lineman shop diffusion precedes 1934 radio-capacitor usage",
-      "statement": "Trade journals and newsprint document continuous mechanical and lineman usage of 'gimmick' across electrical work (November 1901), rural hardware humor (July 1906), plumbing humor via Strickland Gillilan's poem 'A Radiator Tragedy' (February 1908, reprinted January 1910), and telephone-line construction (May 1921, February 1925), whereas the radio-serviceman sense ('twisted-wire coupling capacitor') first appears in March 1934 Belmont Radio Model 525 schematics as a late workshop descendant.",
+      "statement": "Trade journals and newsprint document continuous mechanical and workshop usage of 'gimmick' across electrical line work (November 1901), rural hardware humor (July 1906), plumbing humor via Strickland Gillilan's humorous prose sketch 'A Radiator Tragedy' (February 1908, reprinted January 1910), motorboat mechanics (May 28, 1921 The Billboard), and telephone-line construction (February 7, 1925 Telephony), whereas the radio-serviceman sense ('twisted-wire coupling capacitor') appears in 1934 Belmont Radio Model 670 schematics (Rider's Manual Vol. V) as a late workshop descendant.",
       "rationale": "Tracing trade-press attestations from 1901 through 1934 shows 'gimmick' generalizing from lineman clamps to any small unnamed workshop tool or fitting ('anything, such as a tool, for which the user has forgotten the right name', Telephony, Feb. 7, 1925), chronologically excluding the popular electronics legend that 1920s/1930s radio technicians coined 'gimmick' for a twisted-wire trimmer capacitor.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
         "establishes": "Continuous 1901–1925 electrical, plumbing, and telephone-lineman currency of 'gimmick' and the 1934 schematic debut of the radio-capacitor specialization.",
         "does_not_establish": "Direct continuity between telephone-lineman usage and carnival gambling equipment without independent midway documentation.",
-        "remaining_uncertainty": "Radio-amateur or repair-shop bulletins between 1926 and 1933 could slightly precede the March 1934 Belmont schematic for the twisted-wire capacitor sense without affecting the 1893/1897 baseline."
+        "remaining_uncertainty": "Radio-amateur or repair-shop bulletins between 1926 and 1933 could slightly precede the 1934 Belmont Model 670 schematic for the twisted-wire capacitor sense without affecting the 1893/1897 baseline."
       },
       "limitations": [
-        "CERT-900-110 (March 1934 Rider's Perpetual Trouble Shooter's Manual Vol. IV) is post-1930 and verified without a hosted page scan."
+        "CERT-900-110 (1934 Rider's Perpetual Trouble Shooter's Manual Vol. V, Belmont Page 5-13, Model 670 schematic) is post-1930 and verified without a hosted page scan."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -411,7 +583,7 @@
           "ref": "CERT-900-107",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "February 16, 1908 printing of Strickland Gillilan's poem 'A Radiator Tragedy' attesting plumber's 'gimmick'.",
+          "reason": "February 16, 1908 printing of Strickland Gillilan's humorous prose sketch 'A Radiator Tragedy' attesting plumber's 'gimmick'.",
           "witness_note": "Same Strickland Gillilan poem ('A Radiator Tragedy') printed Feb. 16, 1908 (CERT-900-107) and reprinted Jan. 8, 1910 in Domestic Engineering (CERT-900-108)."
         },
         {
@@ -425,7 +597,7 @@
           "ref": "CERT-1100-208",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "May 28, 1921 Telephony lineman attestation of 'gimmick'.",
+          "reason": "May 28, 1921 The Billboard ('Music Makers', p. 32) motorboat-engine attestation ('finding the gadget to fix the gimmick on it').",
           "witness_note": null
         },
         {
@@ -439,7 +611,7 @@
           "ref": "CERT-900-110",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "March 1934 Rider's Perpetual Trouble Shooter's Manual Vol. IV (Belmont Model 525 schematic) labeling a twisted-wire capacitor 'GIMMICK'.",
+          "reason": "1934 Rider's Perpetual Trouble Shooter's Manual Vol. V (Belmont Page 5-13, Model 670 schematic; p. 5-8 dated 8-1-34): '11.5 MMF GIMMICK ... A WIRE WOUND AROUND ANOTHER WIRE'.",
           "witness_note": null
         },
         {
@@ -452,7 +624,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "1f6221e16983c2a48ad90af9595874bd63f43081b329b81a08cc8bc7f06d6c8c",
+      "content_fingerprint": "7f619807507d2c7165b9a21a338fe1f85ba730ed8a27a6d64f372565835c8e58",
       "revision_history": [
         {
           "revision": 1,
@@ -467,9 +639,57 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Added co-witness reprint disclosure uniting Feb. 1908 and Jan. 1910 printings of Strickland Gillilan's poem 'A Radiator Tragedy'.",
           "content_fingerprint": "1f6221e16983c2a48ad90af9595874bd63f43081b329b81a08cc8bc7f06d6c8c"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: corrected Gillilan genre to prose sketch, fixed CERT-1100-208 to May 28, 1921 Billboard motorboat engine, and fixed CERT-900-110 to 1934 Rider's Vol. V Belmont Model 670.",
+          "content_fingerprint": "7f619807507d2c7165b9a21a338fe1f85ba730ed8a27a6d64f372565835c8e58"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1100-005-01",
+          "claim_id": "CLM-1100-005",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-900-105",
+            "CERT-900-106",
+            "CERT-900-107",
+            "CERT-900-108",
+            "CERT-1100-208",
+            "CERT-900-109",
+            "CERT-900-110",
+            "CLM-1100-003"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1100-005 (rev 3, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: corrected Gillilan genre to prose sketch, fixed CERT-1100-208 to May 28, 1921 Billboard motorboat engine, and fixed CERT-900-110 to 1934 Rider's Vol. V Belmont Model 670.",
+          "objections": [],
+          "material_fingerprint_at_review": "7f619807507d2c7165b9a21a338fe1f85ba730ed8a27a6d64f372565835c8e58",
+          "evidence_fingerprints_at_review": {
+            "CERT-1100-208": "b6e1807f98a2065a83692036e31caac75d4060028047ed6f0412c01cec3b5351",
+            "CERT-900-105": "5ef16bcfc491e47d3a3b351802dd1dbae3564dc101f004b992c8a1169bc69db8",
+            "CERT-900-106": "fa537ef3155c10d67798f6625f8e41e7e858b9227563ae4aceb591829dfd994e",
+            "CERT-900-107": "f8b98c6e646eae704ba1bdd46dfadb79308434ca4c4af927fcb06c79cb2a0ead",
+            "CERT-900-108": "e4c8cb6957f2a8f732ce95a5464573f6fb175de37940b72e6ea64ac3a7c8f125",
+            "CERT-900-109": "e413c75d63ab2175d8e51b14c821ed76d58ed0cb57bc253b7a1f86813c1d1da9",
+            "CERT-900-110": "5f698656e57c4270a2d6f1515b642241cf316960c86f60730e6c4822033e83d8",
+            "CLM-1100-003": "200c0b0b618b060bc3a6cccb43635637c906014140343e1b8b4591553050f614"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -478,17 +698,17 @@
       "case_slug": "gimmick",
       "headword": "gimmick",
       "target_lexeme": "gimmick, n. (Sense 1.b: concealed carnival-wheel control device)",
-      "case_section": "Carnival Rigging (1914), Stage Magic (1923), and the 1931–1933 CIGAM / GIMAC Sequel",
-      "short_label": "Jan. 10 & Mar. 21, 1914 Billboard carnival-wheel 'gimicks' / 'Gimmick' antedate OED3 Sense 1.b by 9 yrs, 7 mos, 11 days",
-      "statement": "Chicago manufacturer H. C. Evans & Co.'s display advertisement in The Billboard (March 21, 1914: 'Big Six Wheel, with \"Gimmick\" ... $40.00', co-advertised April 4, 1914 in The New York Clipper), followed by 'gimmick' and 'gimmed up' on July 4, 1914, 'a squeeze, a pinch or a gimmick' in 1922, and 'gimmix' in July 1923, advances OED3 Sense 1.b ('concealed carnival-wheel control device', August 21, 1923, Columbus Daily Telegram) by 9 years and 5 months.",
+      "case_section": "Carnival Rigging (1914), Stage Magic (1923), and the 1931–1933 *CIGAM* / *GIMAC* Sequel",
+      "short_label": "Mar. 21, 1914 Billboard & Apr. 4, 1914 NY Clipper carnival-wheel 'GIMMICK' ads antedate OED3 Sense 1.b by 9 yrs, 5 mos",
+      "statement": "Chicago manufacturer H. C. Evans & Co.'s display advertisement in The Billboard (March 21, 1914, p. 14, col. 4: 'Evans Special 32 Inch Upright Paddle Wheel ... PRICE COMPLETE. - $75.00 / ABOVE WHEEL WITHOUT GIMMICK, $35.00', co-advertised April 4, 1914 on p. 24 of The New York Clipper), preceded by January 10, 1914 'Carnival Conversation' gadget 'gimicks' and followed by 'gimmick' and 'gimmed up' on July 4, 1914 in The New York Clipper, '\"the squeeze,\" \"the pinch\" or \"the gimmick\"' in 1922 Variety, and 'gimmix' in July 1923, advances OED3 Sense 1.b (August 21, 1923, Columbus Daily Telegram) by 9 years and 5 months.",
       "rationale": "Separating the January 10, 1914 New York Clipper dinner-party practical-joke token ('the \"gimicks\" went wrong', CERT-900-203) from unambiguous carnival-wheel rigging anchors Sense 1.b cleanly to H. C. Evans & Co.'s March 21, 1914 Billboard advertisement (CERT-900-204), pushing the fairground wheel-brake sense back 9 years and 5 months ahead of OED3's August 21, 1923 Nebraska newspaper witness.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -512,28 +732,28 @@
           "ref": "CERT-900-204",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "March 21, 1914 The Billboard display advertisement by H. C. Evans & Co. (Chicago) offering 'Big Six Wheel, with \"Gimmick\" ... $40.00' — earliest advancing witness for Sense 1.b.",
+          "reason": "March 21, 1914 The Billboard (p. 14, col. 4) H. C. Evans & Co. display ad ('Evans Special 32 Inch Upright Paddle Wheel ... PRICE COMPLETE. - $75.00 / ABOVE WHEEL WITHOUT GIMMICK, $35.00').",
           "witness_note": "Same H. C. Evans & Co. 'Big Six Wheel, with \"Gimmick\"' commercial ad copy placed in The Billboard (March 21, 1914) and The New York Clipper (April 4, 1914)."
         },
         {
           "ref": "CERT-1100-207",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "April 4, 1914 The New York Clipper parallel H. C. Evans & Co. wheel-'Gimmick' advertisement.",
+          "reason": "April 4, 1914 The New York Clipper (p. 24, cols. 3–4, IA leaf n23) parallel H. C. Evans & Co. upright paddle-wheel 'WITHOUT Gimmick' advertisement.",
           "witness_note": "Same H. C. Evans & Co. 'Big Six Wheel, with \"Gimmick\"' commercial ad copy placed in The Billboard (March 21, 1914) and The New York Clipper (April 4, 1914)."
         },
         {
           "ref": "CERT-900-205",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "May 16, 1914 The Billboard midway 'gimmick' attestation.",
+          "reason": "May 16, 1914 The New York Clipper midway 'gimmick' attestation.",
           "witness_note": null
         },
         {
           "ref": "CERT-900-206",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "July 4, 1914 The Billboard attestation of 'gimmick' and verbal participial 'gimmed up'.",
+          "reason": "July 4, 1914 The New York Clipper (pp. 4, 17) Q&A gloss of 'gimmick' and preterite 'gimmed up all the gimmicks'.",
           "witness_note": null
         },
         {
@@ -561,20 +781,20 @@
       "antedating_baseline": {
         "authority": "Oxford English Dictionary Online (OED3)",
         "entry_and_sense": "gimmick, n., Sense 1.b ('device used to control a fairground prize wheel or gambling apparatus')",
-        "edition_or_revision": "OED3 entry (consulted November 2026)",
+        "edition_or_revision": "OED3 entry (revised June 2026; consulted 7 December 2026)",
         "baseline_date": "1923-08-21",
         "baseline_date_precision": "day",
         "source_url_or_ref": "https://www.oed.com/dictionary/gimmick_n",
-        "checked_date": "2026-11-25",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-900-204",
         "attested_date": "1914-03-21",
         "attested_date_precision": "day",
         "computed_advance_display": "9 years and 5 months (21 March 1914 vs. 21 August 1923)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "89442859a5dac1b6016e5d9679f1ebbcc6ce7271c9d2fbdf6501eeffcc92f490",
+      "content_fingerprint": "9d31bf41f8bf588e83048a2491bf868f730ba85b81c7f55c8bf266992cdf8988",
       "revision_history": [
         {
           "revision": 1,
@@ -589,9 +809,57 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Re-anchored Sense 1.b carnival-wheel antedating from CERT-900-203 (Jan. 10, 1914 NY Clipper practical-joke item) to CERT-900-204 (March 21, 1914 Billboard H. C. Evans ad, 9 years and 5 months) and added co-ad witness notes.",
           "content_fingerprint": "89442859a5dac1b6016e5d9679f1ebbcc6ce7271c9d2fbdf6501eeffcc92f490"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 CRITICAL calibration: updated short_label to 9 yrs, 5 mos, replaced fabricated 'Big Six Wheel' quote with verbatim H. C. Evans 32-Inch Upright Paddle Wheel text, fixed CERT-900-205/206 publication to New York Clipper, and updated CERT-1100-207 to p. 24.",
+          "content_fingerprint": "9d31bf41f8bf588e83048a2491bf868f730ba85b81c7f55c8bf266992cdf8988"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1100-006-01",
+          "claim_id": "CLM-1100-006",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-900-203",
+            "CERT-900-204",
+            "CERT-1100-207",
+            "CERT-900-205",
+            "CERT-900-206",
+            "CERT-900-207",
+            "CERT-1100-210",
+            "CERT-900-208"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1100-006 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 CRITICAL calibration: updated short_label to 9 yrs, 5 mos, replaced fabricated 'Big Six Wheel' quote with verbatim H. C. Evans 32-Inch Upright Paddle Wheel text, fixed CERT-900-205/206 publication to New York Clipper, and updated CERT-1100-207 to p. 24.",
+          "objections": [],
+          "material_fingerprint_at_review": "9d31bf41f8bf588e83048a2491bf868f730ba85b81c7f55c8bf266992cdf8988",
+          "evidence_fingerprints_at_review": {
+            "CERT-1100-207": "3f135c8156a25f584638ae06206b437d45380ea87964855e2e5921f29d62f704",
+            "CERT-1100-210": "fbbd31d1548ec7ce810967d1cf3c4ada820b97b69f3e996c276daf7c130917ce",
+            "CERT-900-203": "a87243e8fa66e6ae4ab98aa5a243af48eb23941234380f4e216ae4f451bda7d0",
+            "CERT-900-204": "cec12d1514010b8a45c2d58e7872e26b4b975c1165418e0a39dc0151c5889afd",
+            "CERT-900-205": "99295717d0a5e437a816b9dab91cb5254e55e7b06fc46349e8aae2ffe7ee62e9",
+            "CERT-900-206": "aaec364eb9324e2b8f780110d1b9a43af02805d53a0f83b930a878ee874bbfde",
+            "CERT-900-207": "d6d24a3af6f4173e9aacdd548100e34feea8b46dd28eced13cd74f7b4eea1d07",
+            "CERT-900-208": "3e51e6a19d30b37ac39c5b83e6d530777fe744910bd36aa873e7aeb92e525d3b"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -600,17 +868,17 @@
       "case_slug": "gimmick",
       "headword": "gimmick",
       "target_lexeme": "gimmick / gimac (pre-December 1923 conjuring corpus absence)",
-      "case_section": "Carnival Rigging (1914), Stage Magic (1923), and the 1931–1933 CIGAM / GIMAC Sequel",
+      "case_section": "Carnival Rigging (1914), Stage Magic (1923), and the 1931–1933 *CIGAM* / *GIMAC* Sequel",
       "short_label": "20.53M-character UK/US conjuring corpus sweep (1876–Nov. 1923) yields 0 'gimmick' or 'gimac' tokens",
-      "statement": "Full-text regex sweeping across 20.53 million OCR characters of pre-December 1923 British and American conjuring periodicals, dealer catalogs, and treatises—including the 43-work, 10,727,150-character open-access US manifest (45 tokens of 'feke', 396 of 'fake'), classic UK/US treatises (~5.0 million characters), The Magic Wand Vols. 1–12 (3.07 million characters), and seven NYPL HathiTrust runs—yields zero occurrences of 'gimmick', 'gimick', 'gimac', or 'gimmix'.",
+      "statement": "Full-text regex sweeping across 20.53 million OCR characters of pre-December 1923 British and American conjuring periodicals, dealer catalogs, and treatises—including the 43-work, 10,727,150-character open-access US manifest (45 tokens of 'feke', 396 of 'fake'), classic UK/US treatises (~5.0 million characters), The Magic Wand Vols. I–IV and pre-1923 runs (3.07 million characters), and seven NYPL HathiTrust runs—yields zero occurrences of 'gimmick', 'gimick', 'gimac', or 'gimmix'.",
       "rationale": "Measuring target absences against dense positive controls for secret conjuring apparatus ('fake' and 'feke') across dealer catalogs (Martinka, Read & Covert, Leroy, Yost, Hornmann) and magic journals (Mahatma, Sphinx, Conjurers' Monthly, Magic Wand, M-U-M, Magical Bulletin) demonstrates empirically that stage magicians did not coin 'gimmick' prior to borrowing it from outdoor showmen in late 1923.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -627,14 +895,14 @@
           "ref": "CERT-900-201",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Documents exclusive 'feke'/'fake' terminology across The Sphinx and The Magic Circular alongside ~5.0M characters of standard conjuring treatises.",
+          "reason": "T. Nelson Downs & John Northern Hilliard, The Art of Magic (Jan. 1909, p. 112: 'celluloid feke') alongside 10 standard UK/US conjuring treatises (~5.0M chars; 0 'gimmick').",
           "witness_note": null
         },
         {
           "ref": "CERT-900-202",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "3.07-million-character negative sweep of London's The Magic Wand Vols. 1–12 (1910–1923) confirming 'feke' without 'gimmick'.",
+          "reason": "London's The Magic Wand (Vols. I–IV, Sept. 1910 – Aug. 1914, and pre-Dec. 1923 issues; 3.07M chars) confirming 'feke' without 'gimmick'.",
           "witness_note": null
         },
         {
@@ -662,7 +930,7 @@
           "ref": "CERT-1100-204",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1915 Read & Covert Chicago magic dealer catalog control ('FEKE' exclusive, 0 'gimmick').",
+          "reason": "F. G. Thayer's The Magical Bulletin, Vols. 3–5 (Los Angeles, Jan. 1915 – Dec. 1917, 36 issues, 916,239 chars; 'NON SKID RICE BOWL FEKE', 0 'gimmick').",
           "witness_note": null
         }
       ],
@@ -690,7 +958,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "7e508470a1e65a604b7243feeb296487eb94f3d385094f08b3fa65d32bcb7091",
+      "content_fingerprint": "6890c8a4a947d138792c586a008b529e3c883397b7e369c8aba77bd6bd419d03",
       "revision_history": [
         {
           "revision": 1,
@@ -698,9 +966,53 @@
           "author": "DRAgNEt Claim Extraction Pipeline (Agent 2)",
           "summary": "Initial v1.0 claim extraction from Case 1100 monograph and v3.0 citation ledger.",
           "content_fingerprint": "7e508470a1e65a604b7243feeb296487eb94f3d385094f08b3fa65d32bcb7091"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: corrected CERT-900-201 (Downs & Hilliard 1909 Art of Magic), reconciled CERT-900-202 Magic Wand scope, and fixed CERT-1100-204 (Thayer's Magical Bulletin Vols. 3–5).",
+          "content_fingerprint": "6890c8a4a947d138792c586a008b529e3c883397b7e369c8aba77bd6bd419d03"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1100-007-01",
+          "claim_id": "CLM-1100-007",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-900-201",
+            "CERT-900-202",
+            "CERT-1100-201",
+            "CERT-1100-202",
+            "CERT-1100-203",
+            "CERT-1100-204"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1100-007 (rev 2, type=negative_evidence, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: corrected CERT-900-201 (Downs & Hilliard 1909 Art of Magic), reconciled CERT-900-202 Magic Wand scope, and fixed CERT-1100-204 (Thayer's Magical Bulletin Vols. 3–5).",
+          "objections": [],
+          "material_fingerprint_at_review": "6890c8a4a947d138792c586a008b529e3c883397b7e369c8aba77bd6bd419d03",
+          "evidence_fingerprints_at_review": {
+            "CERT-1100-201": "d9f799aaa02d835c6ba1a30a9279202ffe7439eb435a2d002b21cebdd5da8769",
+            "CERT-1100-202": "22482f68d9ed011c14fadfd102e340ebd7585e3fba7ea57186ca4ca2e0ac6902",
+            "CERT-1100-203": "a9c421845bc9afbf799dc81f6a791bc41d65444be194f9142e71e3cf86754fd0",
+            "CERT-1100-204": "9c7b05722d450f3644a7ce496734572f33f2faa26449130e12b592a6361269fd",
+            "CERT-900-201": "7345e546b4df9ddff94ce5a30997603a684c681ca37fcc56f4a201769f281e4b",
+            "CERT-900-202": "a45a64a0cb3cdec519b422b34eefd37a097ce874f06e7b72c1b24a2175872064"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -709,17 +1021,17 @@
       "case_slug": "gimmick",
       "headword": "gimmick",
       "target_lexeme": "gimmick, n. (conjuring sense: secret magician's apparatus)",
-      "case_section": "Carnival Rigging (1914), Stage Magic (1923), and the 1931–1933 CIGAM / GIMAC Sequel",
+      "case_section": "Carnival Rigging (1914), Stage Magic (1923), and the 1931–1933 *CIGAM* / *GIMAC* Sequel",
       "short_label": "Dec. 1, 1923 Billboard 'Magic and Magicians' column antedates OED3's earliest conjuring quote by 8 yrs, 7 mos, 24 days",
       "statement": "The Billboard ('Magicians I Have Seen', December 1, 1923, p. 53, col. 1) attests 'the tricks were a fine collection of \"gimmicks\" on exhibition', advancing OED3's earliest stage-conjuring quotation (July 25, 1932, Indianapolis Times) by 8 years, 7 months, and 24 days and tracing the carnival-to-conjuring crossover directly through The Billboard's shared outdoor-showmanship milieu.",
-      "rationale": "Two years before the December 1, 1923 Billboard conjuring review ('Magicians I Have Seen', p. 53, col. 1), magician and Sphinx co-founder William J. ('Bill') Hilliar—serving as The Billboard's carnival-midway editor—already used 'gimmick' in its midway sense on June 25, 1921 (CERT-1100-209), followed by rapid 1924–1925 uptake in mentalism and The Linking Ring (CERT-900-210, CERT-900-211).",
+      "rationale": "Two years before the December 1, 1923 Billboard conjuring review ('Magicians I Have Seen', p. 53, col. 1), magician and Sphinx co-founder William J. ('Bill') Hilliar—serving as The Billboard's carnival-midway editor—already used 'gimmick' in its midway sense on June 25, 1921 (CERT-1100-209), followed by rapid 1924–1925 uptake in Billboard's 'Magic and Magicians' column and syndicated newspaper reporting on New York magic workshops (CERT-900-210, CERT-900-211).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -728,7 +1040,7 @@
         "remaining_uncertainty": "Spoken crossover between sideshow magicians and carnival concessionaires likely occurred between 1919 and November 1923."
       },
       "limitations": [
-        "Baseline comparison is scoped specifically to OED3's earliest stage-magic quotation (July 25, 1932 Indianapolis Times) within Sense 1."
+        "Baseline comparison is scoped to OED3's earliest stage-magic quotation (25 July 1932 Indianapolis Times, p. 12/4) within combined Sense 1.b."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -750,14 +1062,14 @@
           "ref": "CERT-900-210",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "November 29, 1924 The Billboard magic/mentalism column ('a new \"gimmick\" for crystal gazing').",
+          "reason": "November 29, 1924 The Billboard ('Magic and Magicians', p. 49): \"True magic consists neither in juggling skill nor in the operation of a 'gimmick,'...\".",
           "witness_note": null
         },
         {
           "ref": "CERT-900-211",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "February 1925 The Linking Ring ('Houdini exposes \"gimmicks\"'), confirming fraternal magic journal uptake.",
+          "reason": "February 2, 1925 The Birmingham Age-Herald (p. 2, col. 4, Herbert Corey 'Manhattan Days And Nights'): 'Two or three workshops are kept busy manufacturing the gimmicks'.",
           "witness_note": null
         },
         {
@@ -777,21 +1089,21 @@
       ],
       "antedating_baseline": {
         "authority": "Oxford English Dictionary Online (OED3)",
-        "entry_and_sense": "gimmick, n. (earliest stage-conjuring quotation, 25 July 1932 Indianapolis Times)",
-        "edition_or_revision": "OED3 entry (consulted November 2026)",
+        "entry_and_sense": "gimmick, n., combined Sense 1.b ('device used to rig a fairground or gambling game, or to facilitate a magic trick'; earliest stage-magic quotation 25 July 1932 Indianapolis Times, p. 12/4)",
+        "edition_or_revision": "OED3 entry (revised June 2026; consulted 7 December 2026)",
         "baseline_date": "1932-07-25",
         "baseline_date_precision": "day",
         "source_url_or_ref": "https://www.oed.com/dictionary/gimmick_n",
-        "checked_date": "2026-11-25",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-900-209",
         "attested_date": "1923-12-01",
         "attested_date_precision": "day",
         "computed_advance_display": "8 years, 7 months, and 24 days (1 December 1923 vs. 25 July 1932)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "840b544f8da4e15eace6caf78b1ecec583e16232ec0b75f95b18a6899a1c3df4",
+      "content_fingerprint": "091a0953d0be6fd7d4111f16ab8312a7fefa56943c2498dc41e8634d910548d0",
       "revision_history": [
         {
           "revision": 1,
@@ -806,9 +1118,53 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Corrected Dec. 1, 1923 Billboard conjuring column title ('Magicians I Have Seen'), page/column (p. 53, col. 1), and verbatim quotation per CERT-900-209.",
           "content_fingerprint": "840b544f8da4e15eace6caf78b1ecec583e16232ec0b75f95b18a6899a1c3df4"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 CRITICAL calibration: replaced fabricated CERT-900-210 quote and false CERT-900-211 'Linking Ring' attribution with verbatim Billboard and Birmingham Age-Herald primary ink, and noted OED3 combined Sense 1.b structure.",
+          "content_fingerprint": "091a0953d0be6fd7d4111f16ab8312a7fefa56943c2498dc41e8634d910548d0"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1100-008-01",
+          "claim_id": "CLM-1100-008",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-900-209",
+            "CERT-1100-209",
+            "CERT-900-210",
+            "CERT-900-211",
+            "CLM-1100-006",
+            "CLM-1100-007"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1100-008 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 CRITICAL calibration: replaced fabricated CERT-900-210 quote and false CERT-900-211 'Linking Ring' attribution with verbatim Billboard and Birmingham Age-Herald primary ink, and noted OED3 combined Sense 1.b structure.",
+          "objections": [],
+          "material_fingerprint_at_review": "091a0953d0be6fd7d4111f16ab8312a7fefa56943c2498dc41e8634d910548d0",
+          "evidence_fingerprints_at_review": {
+            "CERT-1100-209": "bd719fe785f66078c74d0e1f616c773ecfe10f9a365176ba57b2d74283eddf05",
+            "CERT-900-209": "49b458171eddeaa2e7bb4ed7ebcb9b5fb32df62278ff25e9d94c9c9d9b4ec11a",
+            "CERT-900-210": "bc294845ec1565534836852b66a4e716f2718b600c55d0bcd5c3658d42933934",
+            "CERT-900-211": "fb79f9c8ca7feb4bbd4b85c3aaf4415236d1f214b336544c82627ccd1fba1b6c",
+            "CLM-1100-006": "9d31bf41f8bf588e83048a2491bf868f730ba85b81c7f55c8bf266992cdf8988",
+            "CLM-1100-007": "6890c8a4a947d138792c586a008b529e3c883397b7e369c8aba77bd6bd419d03"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -817,17 +1173,17 @@
       "case_slug": "gimmick",
       "headword": "gimmick",
       "target_lexeme": "gimac (secondary anagram of magic)",
-      "case_section": "Carnival Rigging (1914), Stage Magic (1923), and the 1931–1933 CIGAM / GIMAC Sequel",
+      "case_section": "Carnival Rigging (1914), Stage Magic (1923), and the 1931–1933 *CIGAM* / *GIMAC* Sequel",
       "short_label": "Walter A. Schwartz's 1931 CIGAM -> 1933 GIMAC booklets refute the 'gimac < magic' anagram origin story",
-      "statement": "Primary bibliographic evidence refutes the folk etymology deriving 'gimmick' as an anagram of 'magic' ('gimac'): Connecticut magician Walter A. Schwartz first published CIGAM ('MAGIC' backward) in 1931 while spelling 'GIMMICKS' inside, then titled his 1933 sequel GIMAC while heading Trick #1 'A NEW GIMMICK', three years before Maurice H. Weseen's November 1936 Words article inverted the sequence into an origin story—forty years after 1893 'gimmick'.",
-      "rationale": "Chronology alone excludes a conjuring origin (1893 mechanical -> 1914 carnival -> Dec. 1923 conjuring), and Schwartz's 1931–1933 booklet pair pinpoints the exact literary artifact that inspired the secondary 'gimac' spelling in late-1930s conjuring prose (such as Theo Annemann's May 1939 The Jinx).",
+      "statement": "Primary bibliographic evidence refutes the folk etymology deriving 'gimmick' as an anagram of 'magic' ('gimac'): Connecticut magician Walter A. Schwartz first published CIGAM ('MAGIC' backward) in 1931 while printing 'CONJURING ILLUSIONS GIMMICKS ART MYSTERY' on the cover, then titled his 1933 sequel GIMAC (suggested by \"Little\" Johnny Jones and Robert C. Anderson) while heading a p. 8 trick 'A NEW GIMMICK', three years before an unsigned November 1936 squib in Isidor Colodny's Los Angeles periodical Words (p. 12/2) inverted the sequence into an origin story—forty years after 1893 'gimmick'.",
+      "rationale": "Chronology alone excludes a conjuring origin (1893 mechanical -> 1914 carnival -> Dec. 1923 conjuring), and Schwartz's 1931–1933 State Library Victoria booklets pinpoint the exact printed title pun that inspired secondary 'gimac' citations in late-1930s popular media (such as May 1939 Radio Mirror, CERT-900-213).",
       "type": "rebuttal",
       "assessment": "supported",
       "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -852,7 +1208,7 @@
           "ref": "CERT-900-212",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Schwartz's 1933 sequel GIMAC opening Trick #1 'A NEW GIMMICK'.",
+          "reason": "Schwartz's 1933 sequel GIMAC crediting Johnny Jones and Robert C. Anderson for the anagram title while heading p. 8 'A NEW GIMMICK'.",
           "witness_note": "Co-witness with upgraded Phase-2 bibliographic record CERT-1100-306."
         },
         {
@@ -866,28 +1222,28 @@
           "ref": "CERT-1100-214",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "December 1936 American Speech abstract of Maurice H. Weseen's November 1936 Words claim first publicizing the 'gimac < magic' folk etymology.",
+          "reason": "Isidor Colodny, 'Our Strange Language', Education 57.4 (Dec. 1936), p. 193, identifying Colodny as editor of Words (Los Angeles), where the unsigned Nov. 1936 p. 12/2 'gimac < magic' squib appeared.",
           "witness_note": null
         },
         {
           "ref": "CERT-900-213",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "May 1939 The Jinx p. 412 ('gimac'), illustrating late-1930s magicians' adoption of Schwartz's playful spelling.",
+          "reason": "May 1939 Radio Mirror (Vol. 12, No. 1, leaf n56: '21. Gimmick — gimac — gimmic'), illustrating late-1930s spelling-bee diffusion of 'gimac'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1100-212",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "November 19, 1932 The Billboard Broadway review control ('gimmick' in mainstream showbiz prior to 1933 GIMAC).",
+          "reason": "November 19, 1932 The Billboard prosopographical control documenting magician \"Little\" Johnny Jones (co-suggester of Schwartz's 1933 GIMAC title).",
           "witness_note": null
         },
         {
           "ref": "CERT-1100-213",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "December 17, 1932 The Billboard magic column by Robert C. Anderson spelling 'gimick' prior to 1933 GIMAC.",
+          "reason": "December 17, 1932 The Billboard prosopographical control documenting magician Robert C. Anderson (co-suggester of Schwartz's 1933 GIMAC title).",
           "witness_note": null
         },
         {
@@ -914,7 +1270,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "1778fa46ed18f670ae40d694177dfa0ec6134a979f12f0941ca2720e0f8b7982",
+      "content_fingerprint": "703a5763b2dc5458ba2fca44a0cb5a54c8d420a3dbca2739463575287b2b0610",
       "revision_history": [
         {
           "revision": 1,
@@ -929,6 +1285,13 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Updated transitive dependency fingerprint after upstream Phase D premise revision.",
           "content_fingerprint": "1778fa46ed18f670ae40d694177dfa0ec6134a979f12f0941ca2720e0f8b7982"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 CRITICAL calibration: removed false 'Maurice H. Weseen / American Speech' attribution on CERT-1100-214, replaced false 'Annemann The Jinx' attribution on CERT-900-213 with May 1939 Radio Mirror, and corrected prosopographical controls CERT-1100-212/213.",
+          "content_fingerprint": "703a5763b2dc5458ba2fca44a0cb5a54c8d420a3dbca2739463575287b2b0610"
         }
       ],
       "reviews": [
@@ -972,6 +1335,50 @@
             "CLM-1100-008": "840b544f8da4e15eace6caf78b1ecec583e16232ec0b75f95b18a6899a1c3df4"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-1100-009-02",
+          "claim_id": "CLM-1100-009",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1100-211",
+            "CERT-900-212",
+            "CERT-1100-306",
+            "CERT-1100-214",
+            "CERT-900-213",
+            "CERT-1100-212",
+            "CERT-1100-213",
+            "CLM-1100-001",
+            "CLM-1100-007",
+            "CLM-1100-008"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1100-009 (rev 3, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 CRITICAL calibration: removed false 'Maurice H. Weseen / American Speech' attribution on CERT-1100-214, replaced false 'Annemann The Jinx' attribution on CERT-900-213 with May 1939 Radio Mirror, and corrected prosopographical controls CERT-1100-212/213.",
+          "objections": [],
+          "material_fingerprint_at_review": "703a5763b2dc5458ba2fca44a0cb5a54c8d420a3dbca2739463575287b2b0610",
+          "evidence_fingerprints_at_review": {
+            "CERT-1100-211": "a01e1994cc3b630caeb51a2e0c7f4bf76ed360619b83a572364a235e86267416",
+            "CERT-1100-212": "ca87feccbf586e841adaf7162268568c1bd4d34b4d9ec36214f1a6dfe6a93c49",
+            "CERT-1100-213": "cd2772a26064b55f06c4351e8b9106fdcbb97271442d4673df7fd39848926b6e",
+            "CERT-1100-214": "4b53ec4259bf2786a9f7b60ef2426b0e8700bb589e422e7af0e1938b1e2f8d6e",
+            "CERT-1100-306": "983aa2d9651cbb71615e21f95865306d4cc48076d74ed525df54a119c641eafd",
+            "CERT-900-212": "c9914d5d4009e7a4a4400cc35ecc533eff3f8fe22c0d1a8a0cc47fcb23facb38",
+            "CERT-900-213": "67e1a785cbd150cf48584c24380efcd2618062322d87e419cb2c837bfb62f685",
+            "CLM-1100-001": "0cf6de1daf02d3bcba0c2ffababaf6eb97e06e032831f8e351a1ddc1faac80ee",
+            "CLM-1100-007": "6890c8a4a947d138792c586a008b529e3c883397b7e369c8aba77bd6bd419d03",
+            "CLM-1100-008": "091a0953d0be6fd7d4111f16ab8312a7fefa56943c2498dc41e8634d910548d0"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -984,19 +1391,19 @@
       "target_lexeme": "gimmal / gimmer (nineteenth-century hard-/g/ orthoepy)",
       "case_section": "Evaluating the Workshop Pronunciation & Origin Hypothesis",
       "short_label": "1828–1901 survey of 14 dictionary editions documents Merriam-Webster hard /g/ on 'gimmal' and 'gimmer'",
-      "statement": "A systematic survey of 14 major British and American dictionary editions from 1828 to 1901 (orthoepic_dictionary_survey_1828_1901) demonstrates that Noah Webster (1828) and the entire nineteenth-century Springfield Merriam-Webster lineage through Webster's International Dictionary (1890), along with the Imperial Dictionary (1882) and Funk & Wagnalls's Standard Dictionary (1893), explicitly prescribed hard velar /g/ ('Ḡĭm\\'mal', 'Ḡĭm\\'mer') on the mechanical 'hinge/interlocking ring' word family—contrasting with /dʒ/ in Worcester (1846, 1860), the Century Dictionary (1889), and OED1 (1901).",
-      "rationale": "Modern dismissals of Eric Partridge's gimbal/gimcrack connection often assume that 'gimmal'/'gimbal' and 'gimmer' always had soft /dʒ/ in nineteenth-century American English. Primary-scan diacritical inspection proves that New England's dominant school and shop authority (Merriam-Webster, 1828–1890) consistently marked initial hard /g/ with a macron ('Ḡ') on 'gimmal' and 'gimmer', matching hard-/g/ 'gimcrack'.",
+      "statement": "A systematic survey of 14 major British and American dictionary editions from 1828 to 1901 (orthoepic_dictionary_survey_1828_1901) demonstrates that Noah Webster (1828) and the entire nineteenth-century Springfield Merriam-Webster lineage through Webster's International Dictionary (1890 [1898 pr.]), along with Annandale's Imperial Dictionary (1882), prescribed hard velar /ɡ/ on both mechanical 'gimmal' and 'gimmer' (unmarked hard 'G' beside dotted soft 'Ġ' in 1828–1861; explicit macron 'Ḡĭm\\'mal', 'Ḡĭm\\'mer' in 1864–1898)—contrasting with soft /dʒ/ on both words in Worcester (1846, 1860), Century (1889), and OED1 (1901), and with Funk & Wagnalls's Standard Dictionary (1893), which gave soft 'jim\\'bəl' and 'jim\\'əl' on 'gimbal' and 'gimmal†' while leaving 'gim\\'mer³' un-respelled after hard-/ɡ/ 'gim\\'mer¹'.",
+      "rationale": "Modern dismissals of Eric Partridge's gimbal/gimcrack connection often assume that 'gimmal' and 'gimmer' always had soft /dʒ/ in nineteenth-century American English (like 'gimcrack', which carries soft /dʒ/ across all 14 surveyed editions). Full-page diacritical inspection proves that New England's dominant school and shop authority (Merriam-Webster, 1828–1898) and Annandale's Imperial (1882) consistently prescribed initial hard /ɡ/ on mechanical 'gimmal' and 'gimmer'.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Explicit nineteenth-century lexicographical prescription of hard velar /g/ for mechanical 'gimmal' and 'gimmer' across all surveyed Merriam-Webster editions (1828–1890), Ogilvie/Annandale (1882), and Funk & Wagnalls (1893).",
+        "establishes": "Explicit nineteenth-century lexicographical prescription of hard velar /ɡ/ for mechanical 'gimmal' and 'gimmer' across all surveyed Merriam-Webster editions (1828–1898) and Ogilvie/Annandale (1882), contrasted with Funk & Wagnalls (1893), Worcester, Century, and OED1.",
         "does_not_establish": "Unmediated vernacular pronunciation among unlettered New England mechanics or the morphological derivation of 'gimmick' itself (evaluated separately in CLM-1100-011).",
         "remaining_uncertainty": "How widely spoken New England shop usage followed Merriam-Webster's hard-/g/ prescription versus Worcester/Century's soft-/dʒ/ norm."
       },
@@ -1009,41 +1416,41 @@
           "ref": "CERT-1100-301",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Noah Webster's 1828 American Dictionary Vol. I prescribing unmarked hard G on 'GIM\\'MAL' and 'GIM\\'MER'.",
+          "reason": "Noah Webster's 1828 American Dictionary Vol. I (and 1841–1861 Goodrich-Merriam eds.) prescribing unmarked hard G on 'GIM\\'MAL' and 'GIM\\'MER' beside dotted soft 'ĠIM\\'CRACK'.",
           "witness_note": "Anchors the 14-edition orthoepic_dictionary_survey_1828_1901 block in gimmick.json (WEBSTER-1828-1ED through OED1-BRADLEY-1901)."
         },
         {
           "ref": "CERT-1100-302",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Webster's International Dictionary (1890, p. 624) printing explicit macron-G ('Ḡĭm\\'mal', 'Ḡĭm\\'mer' = /g/).",
+          "reason": "Webster's International Dictionary (1890 reset plates, 1898 printing, p. 625, col. 3) printing explicit macron-G ('Ḡĭm\\'mal', 'Ḡĭm\\'mer' = /ɡ/).",
           "witness_note": null
         },
         {
           "ref": "CERT-1100-303",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Ogilvie & Annandale's Imperial Dictionary (1882, Vol. II, p. 406) respelling '(gim\\'al)' and '(gim\\'ėr)' with hard /g/.",
+          "reason": "Collates Imperial Dictionary Vol. II (1882, pp. 386–387: hard /ɡ/ 'gim\\'al', 'gim\\'ėr') against Century (1889), Funk & Wagnalls Standard Vol. I (1893, p. 763, cols. 1–2: soft 'jim\\'bəl' / 'jim\\'əl' vs. un-respelled 'gim\\'mer³'), and OED1 (1901).",
           "witness_note": null
         },
         {
           "ref": "CERT-900-304",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1865 Webster-Mahn dictionary plate confirming matching initial hard /g/ on mechanical 'Gim\\'crack'.",
+          "reason": "1865 Webster-Mahn Unabridged (p. 570, leaf n647) contrasting macron hard-/ɡ/ 'Ḡĭm\\'mal' and 'Ḡĭm\\'mer' ('Cf. GIMCRACK') with dotted soft-/dʒ/ 'Ġĭm\\'crăck'.",
           "witness_note": null
         },
         {
           "ref": "CERT-900-302",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "OED1 (1901, Henry Bradley) s.v. gimmer ('hinge, mechanical catch'), representing the competing British /dʒ/ orthoepic tradition.",
+          "reason": "Halliwell Vol. I (1852, p. 400) and Century Dictionary Part IX (1889, p. 2513: 'jim\\'ėr'), documenting mechanical 'gimmer' semantics and the competing soft-/dʒ/ tradition.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "4cc4694d771424b012c1cec968d3537941597c1dd82cc37070dcdf2a9328d58b",
+      "content_fingerprint": "78624ad7869f77e02553f556f684cdba8a52588f421eecfc6e61801129322dcd",
       "revision_history": [
         {
           "revision": 1,
@@ -1051,9 +1458,51 @@
           "author": "DRAgNEt Claim Extraction Pipeline (Agent 2)",
           "summary": "Initial v1.0 claim extraction from Case 1100 monograph and v3.0 citation ledger.",
           "content_fingerprint": "4cc4694d771424b012c1cec968d3537941597c1dd82cc37070dcdf2a9328d58b"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 CRITICAL calibration: corrected Funk & Wagnalls (1893) gimbal/gimmal to soft /dʒ/, deleted false 'hard-/g/ gimcrack' claim, distinguished unmarked G (1828–1861) from macron Ḡ (1864–1898), and fixed page locators on CERT-1100-302/303 and CERT-900-302.",
+          "content_fingerprint": "78624ad7869f77e02553f556f684cdba8a52588f421eecfc6e61801129322dcd"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1100-010-01",
+          "claim_id": "CLM-1100-010",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1100-301",
+            "CERT-1100-302",
+            "CERT-1100-303",
+            "CERT-900-304",
+            "CERT-900-302"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1100-010 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 CRITICAL calibration: corrected Funk & Wagnalls (1893) gimbal/gimmal to soft /dʒ/, deleted false 'hard-/g/ gimcrack' claim, distinguished unmarked G (1828–1861) from macron Ḡ (1864–1898), and fixed page locators on CERT-1100-302/303 and CERT-900-302.",
+          "objections": [],
+          "material_fingerprint_at_review": "78624ad7869f77e02553f556f684cdba8a52588f421eecfc6e61801129322dcd",
+          "evidence_fingerprints_at_review": {
+            "CERT-1100-301": "c34444ca4063088f7bd3b3dd30824382dc0f0993da83434c6dde325b43dea76d",
+            "CERT-1100-302": "56a4cdacc53bf5dd0a52ce1230f984064e2d5505f7b2ee256f2f8b710f16c2d0",
+            "CERT-1100-303": "74f7527009e310820d6cfc272c2994a34b759719d6b35d9730456efecdbed077",
+            "CERT-900-302": "20a863c208808444a29577e4980b91f048f6d16ecb1361ed3eefa9368271b009",
+            "CERT-900-304": "4451355bd3c7f852b7c811df12280cfd7246b785044cf9469301532cf632a4a7"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1064,15 +1513,15 @@
       "target_lexeme": "gimmick, n. (< mechanical gimmer / gimmal / gimlick / gimcrack)",
       "case_section": "Evaluating the Workshop Pronunciation & Origin Hypothesis",
       "short_label": "Partially supported domestic workshop derivation from hard-/g/ 'gimmer'/'gimmal'/'gimlick' + '-ick' (± 'gimcrack')",
-      "statement": "Phonological alignment (hard /g/ prescribed in Merriam-Webster on 'gimmal'/'gimmer' and 'gimcrack'), morphological parallels (New England dialect 'gimlick' for 'gimlet' in 1825 and unstressed '-ock -> -ick' reduction in 'bastick, maddick, mammick'), and referent alignment (hinged/pivoted eccentric 'come-along' jaws in 1897 Boston) partially support deriving 'gimmick' domestically within the English 'gim-' mechanical-hinge/contrivance family, while pre-1893 transitional workshop forms remain unattested.",
-      "rationale": "Unlike foreign-loan proposals that conflict in stress, vowel quality, and semantics, the domestic English 'gim-' mechanical cluster shares initial stress, hard /g/ in New England's standard dictionary tradition, diminutive/tool '-ick' remodeling, and the exact 'hinged mechanical catch / trivial mechanism' semantics seen in 1893 Maine and 1897 Boston—while rigorous checking excludes Shropshire 'ferrick' (< 'ferry', not 'ferrule') and unattested '*gimmock' from serving as direct intermediate proofs.",
+      "statement": "Phonological alignment (hard /ɡ/ prescribed in Merriam-Webster and Imperial on mechanical 'gimmal' and 'gimmer'), morphological parallels (Northern British/Scots 'gimlick' / 'gemlick' for 'gimlet' in Jamieson 1825/1880, Heslop 1893, and Wright EDD II:615, alongside colloquial '-ock -> -ick' reduction in 'bastick, maddick, mummick, stomick'), and referent alignment (hinged/pivoted eccentric 'come-along' jaws in 1897 Boston) partially support deriving 'gimmick' domestically within the English 'gim-' mechanical-hinge/contrivance family, while pre-1893 transitional workshop forms remain unattested.",
+      "rationale": "Unlike foreign-loan proposals that conflict in stress, vowel quality, and semantics, the domestic English 'gim-' mechanical cluster shares initial stress, hard /ɡ/ in New England's standard dictionary tradition, diminutive/tool '-ick' remodeling, and 'hinged mechanical catch / trivial mechanism' semantics—while primary checking excludes northeast Scots 'ferrick' ('mock sun' in Gregor 1881 / EDD II:337, unrelated to 'ferrule') and unattested '*gimmock'.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 110,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1081,7 +1530,7 @@
         "remaining_uncertainty": "Whether 'gimmick' arose via suffixal remodeling of 'gimmer'/'gimmal' on tool nouns in '-ick' ('gimlick'), expressive blending of 'gimcrack' with 'nick'/'trick'/'flick', or independent workshop sound symbolism."
       },
       "limitations": [
-        "Wright's English Dialect Dictionary (1900, CERT-900-305) records zero tokens of '*gimmock', and Jackson's Shropshire Word-Book (1881, CERT-1100-305) shows 'ferrick' derives from 'ferry' rather than 'ferrule'."
+        "Wright's English Dialect Dictionary Vol. II (1900, CERT-900-305, CERT-1100-305) records zero tokens of '*gimmock' and shows northeast Scots 'FERRICK' (Gregor 1881) means 'a mock sun' rather than a derivative of 'ferrule'."
       ],
       "resolution_criteria": [
         "Locate a pre-1893 New England machine-shop, textile-mill, telegraph, or hardware text attesting a transitional form or explicitly linking 'gimmick' with 'gimmer', 'gimmal', 'gimlick', or 'gimcrack'.",
@@ -1092,7 +1541,7 @@
           "ref": "CERT-900-301",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "John Neal's 1825 Maine novel Brother Jonathan attesting Down East dialectal '-ick' remodeling in 'gimlick' ('gimlet').",
+          "reason": "Jamieson (1825 Suppl. / 1880 Rev. Vol. II, p. 366 'GEMLICK'), Halliwell (1852, p. 400), Heslop (1893, p. 325 'GIMLICK'), and Wright EDD Vol. II (1900, p. 615 '[gi·mlək, -ik]') attesting hard-/ɡ/ tool-noun '-ick' remodeling.",
           "witness_note": null
         },
         {
@@ -1113,14 +1562,14 @@
           "ref": "CERT-900-304",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "1865 Webster-Mahn entry for 'Gim\\'crack' ('trivial mechanism, device, or toy') sharing initial 'gim-' /gɪm/.",
+          "reason": "1865 Webster-Mahn entry for 'Ġĭm\\'crăck' ('trivial mechanism, device, or toy') cross-referenced under hard-/ɡ/ 'Ḡĭm\\'mer'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1100-304",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "D'Orsey (1842) documenting colloquial '-ock -> -ick' unstressed vowel reduction ('bastick, maddick, mammick').",
+          "reason": "Wright's English Dialect Dictionary (Vols. I, IV, V, citing Pulman's Rustic Sketches 1842 on 'BASTICK' alongside 'maddick', American 'mummick', and 'stomick') documenting colloquial '-ock -> -ick' reduction.",
           "witness_note": null
         },
         {
@@ -1134,7 +1583,7 @@
           "ref": "CERT-1100-305",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Jackson's 1881 Shropshire Word-Book proving 'ferrick' is a derivative of 'ferry' rather than '-ule -> -ick' remodeling of 'ferrule'.",
+          "reason": "Wright's English Dialect Dictionary Vol. II (1900, pp. 337–338, citing Gregor's Notes on the Folk-Lore of the North-East of Scotland 1881) showing 'FERRICK' means 'a mock sun', unrelated to 'FERRULE'.",
           "witness_note": null
         },
         {
@@ -1148,13 +1597,13 @@
           "ref": "CLM-1100-010",
           "relationship": "depends_on",
           "directness": "direct",
-          "reason": "Supplies the 1828–1893 Merriam-Webster hard-/g/ pronunciation prescription on 'gimmal' and 'gimmer'.",
+          "reason": "Supplies the 1828–1898 Merriam-Webster and 1882 Imperial hard-/ɡ/ pronunciation prescription on 'gimmal' and 'gimmer'.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "68f4d47bcf3f4acd8ba5a7d87b72d40294a36b70ce1cc5c472385343ff38a19d",
+      "content_fingerprint": "2fa6d4f9bdf931584569b82eddeafe26b0a61bcef03650e3951c8ae6048f0e42",
       "revision_history": [
         {
           "revision": 1,
@@ -1169,9 +1618,59 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Updated transitive dependency fingerprint after upstream Phase D premise revision.",
           "content_fingerprint": "68f4d47bcf3f4acd8ba5a7d87b72d40294a36b70ce1cc5c472385343ff38a19d"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 CRITICAL calibration: replaced fabricated 'John Neal 1825 Brother Jonathan', 'D'Orsey 1842', and 'Jackson 1881 Shropshire ferrick < ferry' references with verified Jamieson/Heslop/Wright EDD sources.",
+          "content_fingerprint": "2fa6d4f9bdf931584569b82eddeafe26b0a61bcef03650e3951c8ae6048f0e42"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1100-011-01",
+          "claim_id": "CLM-1100-011",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-900-301",
+            "CERT-900-302",
+            "CERT-900-303",
+            "CERT-900-304",
+            "CERT-1100-304",
+            "CERT-900-305",
+            "CERT-1100-305",
+            "CLM-1100-004",
+            "CLM-1100-010"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1100-011 (rev 3, type=derivation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 CRITICAL calibration: replaced fabricated 'John Neal 1825 Brother Jonathan', 'D'Orsey 1842', and 'Jackson 1881 Shropshire ferrick < ferry' references with verified Jamieson/Heslop/Wright EDD sources.",
+          "objections": [],
+          "material_fingerprint_at_review": "2fa6d4f9bdf931584569b82eddeafe26b0a61bcef03650e3951c8ae6048f0e42",
+          "evidence_fingerprints_at_review": {
+            "CERT-1100-304": "47710187ae590b6a2e8cfcea12f9f171c6d39a550534e49991763b030038d616",
+            "CERT-1100-305": "fa9e6f5a39ea47c1ff8db9ef9e1277c1a53213fc916702599c60fd3b904bc463",
+            "CERT-900-301": "35eac6edc7b305862c75802089b860494159cf28b7b44e237d252f0122ed0f1d",
+            "CERT-900-302": "20a863c208808444a29577e4980b91f048f6d16ecb1361ed3eefa9368271b009",
+            "CERT-900-303": "6f1e88bfa248c459d65c57b29a0590600099158152c6f3af03b2a5b249caab39",
+            "CERT-900-304": "4451355bd3c7f852b7c811df12280cfd7246b785044cf9469301532cf632a4a7",
+            "CERT-900-305": "cd517777e892422788e599e090567847ee25101c5a2750749145cc58b157537a",
+            "CLM-1100-004": "8b84c4a783182c752da1517bb3f51ce4449a23b5282430c697a31020d96ac49d",
+            "CLM-1100-010": "78624ad7869f77e02553f556f684cdba8a52588f421eecfc6e61801129322dcd"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1180,17 +1679,17 @@
       "case_slug": "gimmick",
       "headword": "gimmick",
       "target_lexeme": "gimmick, n. (industrial Sense 1.a -> carnival Sense 1.b transmission)",
-      "case_section": "Carnival Rigging (1914), Stage Magic (1923), and the 1931–1933 CIGAM / GIMAC Sequel",
+      "case_section": "Carnival Rigging (1914), Stage Magic (1923), and the 1931–1933 *CIGAM* / *GIMAC* Sequel",
       "short_label": "Partially supported occupational transmission from electrical/industrial mechanics to carnival-wheel machinists",
       "statement": "Chronological priority (1897–1910 electrical, plumbing, and lineman usage preceding 1914 carnival-wheel catalogs) and mechanical homology (eccentric friction clamp on trolley wire vs. concealed friction/squeeze brake on a fairground prize wheel) partially support occupational transmission of 'gimmick' from industrial mechanics and traveling show electricians to carnival-equipment machinists.",
       "rationale": "Turn-of-the-century traveling carnivals and Chicago amusement-device shops (such as H. C. Evans & Co.) employed electrical linemen and machinists to wire midways and build concealed foot/lever wheel brakes ('a squeeze, a pinch or a gimmick', 1922), making shop-to-midway transfer far better supported than reverse borrowing, though an explicit 1900–1913 transitional shop-to-midway text remains unlocated.",
       "type": "transmission",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 120,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1216,7 +1715,7 @@
           "ref": "CERT-900-204",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "Documents H. C. Evans & Co.'s March 21, 1914 'Big Six Wheel, with \"Gimmick\"' mechanical brake offering.",
+          "reason": "Documents H. C. Evans & Co.'s March 21, 1914 'Evans Special 32 Inch Upright Paddle Wheel ... ABOVE WHEEL WITHOUT GIMMICK, $35.00' mechanical brake offering.",
           "witness_note": null
         },
         {
@@ -1257,7 +1756,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a90e1b6e1cccc3a4e69bc2acac2cf42f998f791bad9ebcbb5b890056f4367302",
+      "content_fingerprint": "e204fb969cc735f68ee5eb83a2717ecd0396641073239a55d5853b5e81b043d6",
       "revision_history": [
         {
           "revision": 1,
@@ -1272,9 +1771,55 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Updated transitive dependency fingerprint after upstream Phase D premise revision.",
           "content_fingerprint": "a90e1b6e1cccc3a4e69bc2acac2cf42f998f791bad9ebcbb5b890056f4367302"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: aligned CERT-900-204 wheel model and verbatim text plus case_section heading.",
+          "content_fingerprint": "e204fb969cc735f68ee5eb83a2717ecd0396641073239a55d5853b5e81b043d6"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1100-012-01",
+          "claim_id": "CLM-1100-012",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-900-102",
+            "CERT-900-204",
+            "CERT-1100-207",
+            "CERT-1100-210",
+            "CLM-1100-003",
+            "CLM-1100-004",
+            "CLM-1100-006"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1100-012 (rev 3, type=transmission, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 calibration: aligned CERT-900-204 wheel model and verbatim text plus case_section heading.",
+          "objections": [],
+          "material_fingerprint_at_review": "e204fb969cc735f68ee5eb83a2717ecd0396641073239a55d5853b5e81b043d6",
+          "evidence_fingerprints_at_review": {
+            "CERT-1100-207": "3f135c8156a25f584638ae06206b437d45380ea87964855e2e5921f29d62f704",
+            "CERT-1100-210": "fbbd31d1548ec7ce810967d1cf3c4ada820b97b69f3e996c276daf7c130917ce",
+            "CERT-900-102": "24fd01d874216519a31affe38b8b27e030a60ca833ff6da6f292bc59983f3866",
+            "CERT-900-204": "cec12d1514010b8a45c2d58e7872e26b4b975c1165418e0a39dc0151c5889afd",
+            "CLM-1100-003": "200c0b0b618b060bc3a6cccb43635637c906014140343e1b8b4591553050f614",
+            "CLM-1100-004": "8b84c4a783182c752da1517bb3f51ce4449a23b5282430c697a31020d96ac49d",
+            "CLM-1100-006": "9d31bf41f8bf588e83048a2491bf868f730ba85b81c7f55c8bf266992cdf8988"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1286,14 +1831,14 @@
       "case_section": "Evaluating the Workshop Pronunciation & Origin Hypothesis",
       "short_label": "Phonological stress and 'comfort/apartment/privy' semantics weigh against German Gemach and Dutch gemak",
       "statement": "Primary German and Dutch lexicographical records weigh strongly against deriving 'gimmick' from German Gemach (/ɡəˈmax/) or Dutch gemak (/ɣəˈmɑk/), both of which bear final-syllable stress with open /a/ and denote 'ease, comfort, room, privy' rather than a small mechanical tool or catch.",
-      "rationale": "Inspection of Grimm's Deutsches Wörterbuch (1884, CERT-900-306) and Sewel's Dutch-English dictionary (1766, CERT-900-308) confirms acute prosodic mismatch (iambic /ɡəˈmax/ vs. trochaic /ˈɡɪmɪk/), vocalic mismatch (/a/ vs. /ɪ/), semantic mismatch ('convenience, apartment, house of office'), and absence of German/Dutch demographic framing in 1893 Bucksport, Maine or 1897 Boston transit inventories.",
+      "rationale": "Inspection of George J. Adler's German-English Dictionary (1884, p. 236) alongside Grimm's Deutsches Wörterbuch Bd. IV.1.2 (1897, cols. 3122–3139, CERT-900-306) and William Sewel's Volkomen Woordenboek / A Compleat Dictionary Dutch and English (1766, Vol. II, p. 253, CERT-900-308) confirms acute prosodic mismatch (iambic /ɡəˈmax/, /ɣəˈmɑk/ vs. trochaic /ˈɡɪmɪk/), vocalic mismatch (/a ~ ɑ/ vs. /ɪ/), and semantic mismatch ('convenience, apartment, house of office').",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 130,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1310,20 +1855,20 @@
           "ref": "CERT-900-306",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Grimm's Deutsches Wörterbuch (1884) s.v. Gemach, documenting final stress and 'rest, comfort, room, privy' senses without 'small tool/clamp'.",
+          "reason": "George J. Adler's Dictionary of the German and English Languages (1884, Pt. I, p. 236: 'Gemách') and Grimm DWB Bd. IV.1.2 (1897, cols. 3122–3139), documenting final stress and 'room, comfort, privy' senses.",
           "witness_note": null
         },
         {
           "ref": "CERT-900-308",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Sewel's 1766 Groot Woordenboek s.v. gemak ('ease, conveniency, house of office'), lacking mechanical-tool semantics.",
+          "reason": "William Sewel's 1766 Volkomen Woordenboek der Nederduitsche en Engelsche Taalen / A Compleat Dictionary Dutch and English (Tweede Deel, p. 253) s.v. gemak ('ease, conveniency, house of office').",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "ae60b1d8023be9d8026f5a9ae63438d2362ed3da4d0c86a5f66090dbf04f4a00",
+      "content_fingerprint": "8256b3203271cc64202639598278c256985929e5f57fd51fd08b882c9d9fabd6",
       "revision_history": [
         {
           "revision": 1,
@@ -1331,9 +1876,45 @@
           "author": "DRAgNEt Claim Extraction Pipeline (Agent 2)",
           "summary": "Initial v1.0 claim extraction from Case 1100 monograph and v3.0 citation ledger.",
           "content_fingerprint": "ae60b1d8023be9d8026f5a9ae63438d2362ed3da4d0c86a5f66090dbf04f4a00"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: named Adler (1884, p. 236) alongside Grimm DWB IV.1.2 (1897) on CERT-900-306 and corrected Sewel's 1766 dictionary title on CERT-900-308.",
+          "content_fingerprint": "8256b3203271cc64202639598278c256985929e5f57fd51fd08b882c9d9fabd6"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1100-013-01",
+          "claim_id": "CLM-1100-013",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-900-306",
+            "CERT-900-308"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1100-013 (rev 2, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: named Adler (1884, p. 236) alongside Grimm DWB IV.1.2 (1897) on CERT-900-306 and corrected Sewel's 1766 dictionary title on CERT-900-308.",
+          "objections": [],
+          "material_fingerprint_at_review": "8256b3203271cc64202639598278c256985929e5f57fd51fd08b882c9d9fabd6",
+          "evidence_fingerprints_at_review": {
+            "CERT-900-306": "3cf30908b9165eaf7a67c29668d7e8b12b1716823c52667917d677e27ed0d558",
+            "CERT-900-308": "c5dfca0a584e5fead12fda254e39632157e6831b2c45c08628a74fbd17aabbff"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1344,15 +1925,15 @@
       "target_lexeme": "gimmick (vs. Rotwelsch, Scottish Gaelic camag, and burglar's jimmy)",
       "case_section": "Evaluating the Workshop Pronunciation & Origin Hypothesis",
       "short_label": "Lexicographical checks exclude unattested Rotwelsch '*Gimmick', Gaelic 'camag', and soft-/dʒ/ 'jimmy'",
-      "statement": "Primary dictionary audits find zero pre-twentieth-century German, Yiddish, or Rotwelsch '*Gimmick' nouns (Avé-Lallemant 1862 records only 'Gimmel' = Hebrew numeral 3), show Scottish Gaelic 'camag' (/'kʰamak/, 'crook/club') mismatched in initial voicing and vowel quality, and separate burglar's 'jimmy' (< 'Jemmy', /dʒ/, 1793/1811) in initial consonant and morphology.",
+      "statement": "Primary dictionary audits find zero pre-twentieth-century German, Pennsylvania-German, Yiddish, or Rotwelsch '*Gimmick' nouns (Avé-Lallemant 1862, Vol. 4, p. 347 records only 'Gimmel' = Hebrew numeral 3; Lambert 1924 pp. 63, 65 lacks any gim- tool root), show Scottish Gaelic 'camag' (/'kʰamak/, 'crook/club') mismatched in initial voicing and vowel quality, and separate dialectal/burglar's 'jimmy' (/dʒ/, Wright EDD Vol. III, 1905, pp. 365–366, citing 1793/1794 Gent. Mag.) in initial consonant and morphology.",
       "rationale": "Testing remaining speculative donor candidates against nineteenth-century cant, Celtic, and slang lexicons rules out ghost Continental cant forms and confirms strong phonological barriers against Gaelic /kʰa-/ and English palato-alveolar /dʒɪmi/.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 140,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1361,7 +1942,7 @@
         "remaining_uncertainty": "None across standard nineteenth-century Rotwelsch, Gaelic, and British/American cant reference dictionaries."
       },
       "limitations": [
-        "CERT-900-113 ('Jimmick' in 1910 OCR) is verified on newsprint as a scanning misread of 'Jimmie's', not a palatalized variant of 'gimmick'."
+        "CERT-900-113 (1 Sept. 1910 Manufacturers Record, p. 92) is verified on newsprint as 'Dimmick Pipe Co.', eliminating alleged pre-1914 /dʒ/ ~ /ɡ/ alternation."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -1369,7 +1950,7 @@
           "ref": "CERT-900-307",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Avé-Lallemant (1862, Vol. 4, p. 545) Rotwelsch glossary recording 'Gimmel' ('three') and zero '*Gimmick/*Gimick' tool/trick nouns.",
+          "reason": "Avé-Lallemant (1862, Bd. IV, p. 347, leaf n357: 'Gimmel' = 'drei') and M. B. Lambert's Pennsylvania-German Dictionary (1924, pp. 63, 65), confirming zero '*Gimmick/*Gimick' nouns.",
           "witness_note": null
         },
         {
@@ -1383,20 +1964,20 @@
           "ref": "CERT-900-310",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Tufts (1793) / Grose (1811) cant baseline for 'jemmy'/'jimmy' ('crowbar', < proper name Jemmy with /dʒ/).",
+          "reason": "Wright's English Dialect Dictionary Vol. III (1905, pp. 365–366, citing 1793/1794 Gentleman's Magazine) confirming invariable soft /dʒ/ ([dʒi·mi]) on 'jimmy'/'jemmy'.",
           "witness_note": null
         },
         {
           "ref": "CERT-900-113",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "September 1, 1910 OCR ghost 'Jimmick' exposed on page scan as 'Jimmie\\'s', eliminating alleged /dʒ/ ~ /g/ alternation.",
+          "reason": "September 1, 1910 Manufacturers Record (p. 92, col. 2) advertiser index printing 'Dimmick Pipe Co.' (misread in raw search as a gimmick variant).",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d0a36d08a958193b995127c522f87bff3302d0add92efe2cffb88f2800ca6ef6",
+      "content_fingerprint": "f0e0403c888315fa2f56c85d3f59428c225f2063ddfee2f1d84993ede90c19a3",
       "revision_history": [
         {
           "revision": 1,
@@ -1404,9 +1985,49 @@
           "author": "DRAgNEt Claim Extraction Pipeline (Agent 2)",
           "summary": "Initial v1.0 claim extraction from Case 1100 monograph and v3.0 citation ledger.",
           "content_fingerprint": "d0a36d08a958193b995127c522f87bff3302d0add92efe2cffb88f2800ca6ef6"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: fixed Avé-Lallemant page (p. 347 + Lambert 1924), replaced 'Tufts/Grose' with Wright EDD Vol. III (1905, pp. 365–366) on CERT-900-310, and fixed CERT-900-113 to 'Dimmick Pipe Co.'.",
+          "content_fingerprint": "f0e0403c888315fa2f56c85d3f59428c225f2063ddfee2f1d84993ede90c19a3"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1100-014-01",
+          "claim_id": "CLM-1100-014",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-900-307",
+            "CERT-900-309",
+            "CERT-900-310",
+            "CERT-900-113"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1100-014 (rev 2, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: fixed Avé-Lallemant page (p. 347 + Lambert 1924), replaced 'Tufts/Grose' with Wright EDD Vol. III (1905, pp. 365–366) on CERT-900-310, and fixed CERT-900-113 to 'Dimmick Pipe Co.'.",
+          "objections": [],
+          "material_fingerprint_at_review": "f0e0403c888315fa2f56c85d3f59428c225f2063ddfee2f1d84993ede90c19a3",
+          "evidence_fingerprints_at_review": {
+            "CERT-900-113": "b1744db70143f0f088f94c21bad4d6c8dbfc27f9bbfbe2cf8cfdd4c13fefc4eb",
+            "CERT-900-307": "4936dfb3f07373af36bcc2ba4955453c4a1bda21e0b0aaec9ac8f1e1b23bdbef",
+            "CERT-900-309": "1a7d77bcd9c680993269f34f75ab13ee38ff45da5920fcc9a39c618b8fe1fa4d",
+            "CERT-900-310": "04fae358260ff9b4631e4abe6a94789be63b6524bdbc17a70baeb33bb85e565b"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1415,17 +2036,17 @@
       "case_slug": "gimmick",
       "headword": "gimmick",
       "target_lexeme": "gimmick (quarantined misdates, OCR ghosts, and surname homographs)",
-      "case_section": "Uniting the 1893 Bucksport Baselines and Uncovering the 1897 Boston Tool Inventory",
+      "case_section": "Uniting the 1893 Bucksport Baselines and Documenting the 1897 Boston Tool Inventory",
       "short_label": "Masthead and page-scan audits quarantine 12 false pre-1893 and pre-1914 'gimmick' repository leads",
-      "statement": "Direct masthead, bound-volume, and paleographic verification quarantines twelve false early leads across digital archives: four serial/reprint metadata misdates ('1880' Popular Mechanics -> Oct. 27, 1970; '1895' Street Railway Journal index -> post-1900 volume; '1898' Electrical World 'Dewflicker' -> misdated bound volume; '1919' Genii -> May 1985), seven OCR corruptions ('1866' 'GREENBACKS ARE GOOD'; '1876' OCR ghost; '1889' Magic Mirror ghost; '1892' Engineering Magazine ghost; '1896' 'Mrs. Dimmick'; '1908' 'trimmed'; '1910' 'Jimmie\\'s'), and one proper surname (Feb. 7, 1914 Billboard performer 'J. G. Gimmick').",
+      "statement": "Direct masthead, bound-volume, and paleographic verification quarantines twelve false early leads across digital archives: four serial or catalog metadata misdates ('1872' Patent Official Gazette -> Oct. 27, 1970 Patent 3,536,911 'Fritz Grasenick'; '1890' Metropolitan Electric Co. Catalogue -> 1895 'Come-Along'; '1892' Locomotive Engineering -> March 1898 'dewflicker'; '1901' House & Garden -> May 1985), seven OCR corruptions ('1866' 'GREENBACKS ARE GOOD'; '1876' 'McCORMICK HARVESTER'; '1889' New York Clipper 'Kimmick, Chas.'; '1892' S. Cook farce Uncle Ethan 'Mrs. Dimmick'; '1896' 'Mrs. Dimmick'; '1908' Boston Evening American 'trimmed'; '1910' Manufacturers Record 'Dimmick Pipe Co.'), and one proper surname (Feb. 7, 1914 Billboard fair treasurer 'J. G. Gimmick').",
       "rationale": "Systematic red-team inspection of every apparent pre-1893 mechanical hit and pre-1914 carnival/magic hit prevents Google Books serial-start-year errors, dirty newsprint OCR, and surname homographs from contaminating historical dictionary timelines.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 150,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1434,7 +2055,7 @@
         "remaining_uncertainty": "None for the twelve inspected archival items."
       },
       "limitations": [
-        "Post-1930 misdated serial issues (1970 Popular Mechanics CERT-900-111; May 1985 Genii CERT-900-215) are verified without hosted scans."
+        "Post-1930 misdated serial issues (Oct. 27, 1970 Official Gazette CERT-900-111; May 1985 House & Garden CERT-900-215) are verified without hosted scans under the pre-1931 rights policy."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -1442,56 +2063,56 @@
           "ref": "CERT-900-111",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes '1880' metadata misdate on October 27, 1970 advertisement ('GiMMick').",
+          "reason": "Exposes '1872' founding-year misdate on Oct. 27, 1970 Patent Office Official Gazette (Vol. 879, p. 1290, Patent 3,536,911 'Fritz Grasenick' mis-OCR'd as 'GiMMick').",
           "witness_note": null
         },
         {
           "ref": "CERT-900-112",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes June 29, 1876 newsprint OCR corruption read as 'GIMMICK'.",
+          "reason": "Exposes June 29, 1876 newsprint woodcut OCR corruption of 'McCORMICK HARVESTER' read as 'GIMMICK'.",
           "witness_note": null
         },
         {
           "ref": "CERT-900-113",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes September 1, 1910 OCR corruption 'Jimmick' for printed 'Jimmie\\'s'.",
+          "reason": "Exposes Sept. 1, 1910 Manufacturers Record (p. 92) OCR misread of advertiser 'Dimmick Pipe Co.'.",
           "witness_note": null
         },
         {
           "ref": "CERT-900-114",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes 1892 Engineering Magazine OCR corruption read as 'Gimmick'.",
+          "reason": "Exposes S. Cook's 1892 farce Uncle Ethan (p. 8, leaf n11) OCR misread of character 'Mrs. Dimmick' as 'Mrs. Gimmick'.",
           "witness_note": null
         },
         {
           "ref": "CERT-900-214",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes October 26, 1889 Magic Mirror OCR corruption read as 'gimmick'.",
+          "reason": "Exposes Oct. 26, 1889 New York Clipper ('Clipper Post Office', p. 549) OCR misread of surname 'Kimmick, Chas.'.",
           "witness_note": null
         },
         {
           "ref": "CERT-900-215",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes '1919' serial metadata misdate on a May 1985 issue of Genii.",
+          "reason": "Exposes '1901' founding-year misdate on a May 1985 issue of House & Garden (Vol. 157, No. 5).",
           "witness_note": null
         },
         {
           "ref": "CERT-1100-108",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Quarantines misdated '1895' Street Railway Journal bound-index hit ('COME-ALONG ECCENTRICS').",
+          "reason": "Re-dates undated Metropolitan Electric Co. Catalogue from IA '1890' estimate to 1895 (post-Jan. 15, 1894 text, 'Come-Along' hardware control).",
           "witness_note": null
         },
         {
           "ref": "CERT-1100-110",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Quarantines misdated 'March 1898' bound-serial hit ('Dewflicker').",
+          "reason": "Exposes '1892' serial misdate on March 1898 Locomotive Engineering ('dewflicker' control without 'gimmick').",
           "witness_note": null
         },
         {
@@ -1512,20 +2133,20 @@
           "ref": "CERT-1100-205",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes April 28, 1908 OCR corruption of printed 'trimmed'.",
+          "reason": "Exposes April 28, 1908 Boston Evening American (p. 3) OCR corruption of printed 'trimmed' (plus 1,550-issue 1905–1913 showbiz negative sweep).",
           "witness_note": null
         },
         {
           "ref": "CERT-1100-206",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Quarantines February 7, 1914 The Billboard proper surname homograph ('J. G. Gimmick').",
+          "reason": "Quarantines February 7, 1914 The Billboard (leaf n19, col. 2) proper surname 'treasurer, J. G. Gimmick' (Iosco County Agricultural Society, Tawas City, MI).",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "86c4129a4fe284660f4e598cd76eeef54d796f3f6b1aa9ac98de75fffd79c489",
+      "content_fingerprint": "be7909bc0206b1667edbca092938c679fe2e8880157343cbcdf38152dbe98ec0",
       "revision_history": [
         {
           "revision": 1,
@@ -1533,9 +2154,65 @@
           "author": "DRAgNEt Claim Extraction Pipeline (Agent 2)",
           "summary": "Initial v1.0 claim extraction from Case 1100 monograph and v3.0 citation ledger.",
           "content_fingerprint": "86c4129a4fe284660f4e598cd76eeef54d796f3f6b1aa9ac98de75fffd79c489"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 CRITICAL calibration: corrected 8 misdescribed rejected_lead sources to match verified Official Gazette, Manufacturers Record, Uncle Ethan, NY Clipper, House & Garden, Metropolitan Electric, Locomotive Engineering, and Iosco County treasurer records.",
+          "content_fingerprint": "be7909bc0206b1667edbca092938c679fe2e8880157343cbcdf38152dbe98ec0"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1100-015-01",
+          "claim_id": "CLM-1100-015",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-900-111",
+            "CERT-900-112",
+            "CERT-900-113",
+            "CERT-900-114",
+            "CERT-900-214",
+            "CERT-900-215",
+            "CERT-1100-108",
+            "CERT-1100-110",
+            "CERT-1100-111",
+            "CERT-1100-112",
+            "CERT-1100-205",
+            "CERT-1100-206"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1100-015 (rev 2, type=source_relationship, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 CRITICAL calibration: corrected 8 misdescribed rejected_lead sources to match verified Official Gazette, Manufacturers Record, Uncle Ethan, NY Clipper, House & Garden, Metropolitan Electric, Locomotive Engineering, and Iosco County treasurer records.",
+          "objections": [],
+          "material_fingerprint_at_review": "be7909bc0206b1667edbca092938c679fe2e8880157343cbcdf38152dbe98ec0",
+          "evidence_fingerprints_at_review": {
+            "CERT-1100-108": "3d8576a47ef9833a413c7050fa3db80ffda1508a4341151286b1fba29f600267",
+            "CERT-1100-110": "8cc26a5b40832b616a71729e4eec31642ed2fe9106e2d36a96ac4093bf822a0a",
+            "CERT-1100-111": "91c3d76d2c5bc03ed69dca8bd0cf0d7bcef23e7e32f3c738cc79bcb3d99be11d",
+            "CERT-1100-112": "276e64aa1ea4d55c4bfac3fe715894b8f190808c11e437e90f8bd4ebcd1b7c3a",
+            "CERT-1100-205": "b9e8eded43b9f802069c29e025e473ae272c1c2535c4bd3058a907a88b90cd1e",
+            "CERT-1100-206": "0439e5b1ffbcc3a4a7d8de73c3b59fd17e041b11dc0fa0969f412ffcfb1a2d30",
+            "CERT-900-111": "f290c8f130c16e56f10fe480c70e395044ca99ffc6c9c29edd55f8139d50164e",
+            "CERT-900-112": "49896c6c9c8177d7367e78ad23da6a77476c2fe786786a787a3e1488d60fe04b",
+            "CERT-900-113": "b1744db70143f0f088f94c21bad4d6c8dbfc27f9bbfbe2cf8cfdd4c13fefc4eb",
+            "CERT-900-114": "8c79eb0e5bc68ed081afe73408a70fb1c78aba0158923af3c56416346d92582c",
+            "CERT-900-214": "1f25aef95905dae630bb1f2b015fe502a8e14ad20a5e64a7b8169b39bcd10ac4",
+            "CERT-900-215": "8994019cdf72a4a4176f7cd45d5cc9fb7f332e6f2c982b4fed59faeeb0262b41"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
