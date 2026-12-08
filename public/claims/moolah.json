@@ -5,7 +5,7 @@
   "case_number": "Case 1300",
   "target_id": "TGT-038",
   "headword": "moolah",
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-12-08",
   "summary_note": "Claim-level evidence ledger for Case 1300 (moolah): separates 1936-1941 monetary diffusion, 1943 'Moo' and 12 October 1943 'mazoola' antedating, and Fiddler & Shelton stage-Pidgin prosopography from oral stage-patter transmission and competing mazoola/donor hypotheses.",
   "claims": [
     {
@@ -14,17 +14,17 @@
       "case_slug": "moolah",
       "headword": "moolah",
       "target_lexeme": "moolah, n.",
-      "case_section": "Section 1: Chronological Emergence (1936-1941)",
+      "case_section": "5. Diffusion From Broadway to Swing (1939–1943) and Clipping to Moo",
       "short_label": "1936 New York Daily News baseline and 1939-1941 journalistic breakout of moolah",
-      "statement": "Following the 21 February 1936 New York Daily News report of 'Mulah — Money', newspaper and entertainment trade print documents 'moo-lah', 'moolah', and 'moola' continuously from 19 February 1939 through December 1941.",
-      "rationale": "Scan-verified columns in the St. Louis Post-Dispatch (1939, 1940), Motion Picture Daily (May 1940), Variety (Apr-May 1941), Down Beat (May-Dec 1941), Screenland, Newsweek, and Atlanta Constitution trace rapid national diffusion.",
+      "statement": "Following the 21 February 1936 New York Daily News report of 'Mulah — Money', newspaper, magazine, and entertainment-trade print documents 'moo - lah' / 'moo-lah' (from 15 February 1939), unhyphenated 'moola' (from John O'Hara's 23 December 1939 New Yorker story), and 'moolah' (from 23 May 1940) continuously through December 1941.",
+      "rationale": "Verified witnesses in the Burlington Daily Times-News (15 Feb 1939), St. Louis Post-Dispatch (19 Feb 1939, 22 Feb 1940), The New Yorker (23 Dec 1939), Motion Picture Daily (23 May 1940), Cumberland News, Screenland, Variety (Apr–May 1941), Down Beat (May–Dec 1941), Newsweek, and Atlanta Constitution trace rapid Broadway-to-national diffusion.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -45,10 +45,24 @@
           "witness_note": null
         },
         {
+          "ref": "CERT-1300-078",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests Walter Winchell's 'mint load of moo - lah' on open newspaper scan in the Burlington Daily Times-News on 15 February 1939 (p. 4, col. 4).",
+          "witness_note": null
+        },
+        {
           "ref": "CERT-1300-033",
           "relationship": "supports",
           "directness": "direct",
           "reason": "Attests 'moo-lah' in the St. Louis Post-Dispatch Everyday Magazine on 19 February 1939.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1300-080",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests John O'Hara's unhyphenated 'moola' in The New Yorker ('Joey on the Cake Line') on 23 December 1939, ten months before the Pal Joey book.",
           "witness_note": null
         },
         {
@@ -127,11 +141,18 @@
           "directness": "direct",
           "reason": "Attests 'moo-lah' in The Atlanta Constitution on 28 December 1941.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-1300-038",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests 'coining moola' in Down Beat on 15 December 1941 (p. 4, Jack Teagarden notice).",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "e8d5e878fd8e67bdb80e848a6e7235992494c54665218f37e7597e8ee1a1049b",
+      "content_fingerprint": "99d5b6b2201cd2a90abb8712555f9a1640ca596746ac96312fa525f3e7d38877",
       "revision_history": [
         {
           "revision": 1,
@@ -139,9 +160,73 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for moolah.",
           "content_fingerprint": "e8d5e878fd8e67bdb80e848a6e7235992494c54665218f37e7597e8ee1a1049b"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with Section 5 and added 15 Feb. 1939 Winchell Daily Times-News scan (CERT-1300-078), 23 Dec. 1939 O'Hara New Yorker 'moola' debut (CERT-1300-080), and differentiated 15 Dec. 1941 Down Beat p. 4 witness (CERT-1300-038).",
+          "content_fingerprint": "99d5b6b2201cd2a90abb8712555f9a1640ca596746ac96312fa525f3e7d38877"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1300-001-01",
+          "claim_id": "CLM-1300-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1300-025",
+            "CERT-1300-078",
+            "CERT-1300-033",
+            "CERT-1300-080",
+            "CERT-1300-034",
+            "CERT-1300-017",
+            "CERT-1300-018",
+            "CERT-1300-036",
+            "CERT-1300-019",
+            "CERT-1300-020",
+            "CERT-1300-021",
+            "CERT-1300-022",
+            "CERT-1300-023",
+            "CERT-1300-040",
+            "CERT-1300-024",
+            "CERT-1300-038"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1300-001 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section with Section 5 and added 15 Feb. 1939 Winchell Daily Times-News scan (CERT-1300-078), 23 Dec. 1939 O'Hara New Yorker 'moola' debut (CERT-1300-080), and differentiated 15 Dec. 1941 Down Beat p. 4 witness (CERT-1300-038).",
+          "objections": [],
+          "material_fingerprint_at_review": "99d5b6b2201cd2a90abb8712555f9a1640ca596746ac96312fa525f3e7d38877",
+          "evidence_fingerprints_at_review": {
+            "CERT-1300-017": "341c4e5d22a0d957d5b74debb2cdabfe2e9f848116c99bda063b7663b13f3132",
+            "CERT-1300-018": "9710004edbbdefa0edb381d5ae87f5e4a30bac7d62a43e49184e9f388755bf82",
+            "CERT-1300-019": "f56d7b819291bc08f5a39fb863c38f8387ab50bd08aca3706ece408ca06c1712",
+            "CERT-1300-020": "b9111ace32899b3d63b82d1003015e9f7423e722a5a03c57279ef09b50103a70",
+            "CERT-1300-021": "a7da38d1b6d76fcb6ac6e30b4787e5bb15c122edcd67e09aa0d7789d2b2c04cd",
+            "CERT-1300-022": "67e16f0e6bb8f35c7b91227925ebafac1be1d88bbef3dcbed09fa9b1cc5b5b7c",
+            "CERT-1300-023": "2017b85cfec9802b2036c5326e2f54791d82d1cd4aa2cea6f5d1d26dd9428ccd",
+            "CERT-1300-024": "df417d3e5bdcfe85e628cffc2c3fb3bfe9681dcfd151c7e68590ef7a1939d886",
+            "CERT-1300-025": "1ca4c511fa4360dc89e4772faa9069c436f95d24a47e7445748bfc1f5b918a84",
+            "CERT-1300-033": "35712fe6b8bf8300aaf06c221b1cdbb2b575127a619881405f2c683f844be400",
+            "CERT-1300-034": "18578df94d4947b6dd23d59cefb53bfc66fc5076eced9d0aa97342cdf2b81b6f",
+            "CERT-1300-036": "96de567f71813d465c4e7fcef8daab8b872b6c2a5cc0af831561ea107a9e9f94",
+            "CERT-1300-038": "d511a677f109b875e694227f474904944539c49d1a44856f64bf3575a13407ad",
+            "CERT-1300-040": "bd00e6b02df10579cfaa16af0d4447fe57508d47fb0c5f0d2de2ba5595e3ec21",
+            "CERT-1300-078": "a18cccfb549bb5484ffb469f380274bf93f82ab97f5de984e634afc8cda611c8",
+            "CERT-1300-080": "3af4413dc848bfc49410779072f9d66ec9fc0f4b07edd52fa82e0d85c6c55199"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [
         {
           "recognizer": "Oxford English Dictionary (OED3) & Green's Dictionary of Slang",
@@ -158,17 +243,17 @@
       "case_slug": "moolah",
       "headword": "moolah",
       "target_lexeme": "moolah, n.",
-      "case_section": "Section 1: Witness Deduplication & Leaf Collation",
-      "short_label": "Deduplication of eight paired ledger citations and 23 December 1911 Variety leaf collation",
-      "statement": "Seven cross-shard citation pairs in the moolah ledger document identical historical print occurrences, CERT-1300-069 and CERT-1300-076 analyze and attest the same 12 October 1943 column, and bound-volume leaf collation places Variety leaf n193 (CERT-1300-027) in Vol. 25, No. 3 (23 December 1911).",
-      "rationale": "Explicit source-relationship mapping prevents double-counting merged subagent shards as independent witnesses.",
+      "case_section": "1. Prior Scholarship and the Competing Accounts of Moolah and Mazoola",
+      "short_label": "Deduplication of paired ledger citations, leaf differentiation, and 23 December 1911 Variety collation",
+      "statement": "Paired citation records in the moolah ledger (001/067 on Mencken 1936, 008/047 on Thomas 1935, 015/045 on 7 Feb 1935 Boston Evening American, 017/035 on 23 May 1940 Motion Picture Daily, 019/037 on 23 Apr 1941 Variety, 021/039 on 7 May 1941 Variety, and 069/076/081 across 1943–1944 mazoola printings) are explicitly mapped to prevent double-counting, while CERT-1300-038 is differentiated to 15 December 1941 Down Beat p. 4 and Variety leaf n193 (CERT-1300-027) is collated to Vol. 25, No. 3 (23 December 1911).",
+      "rationale": "Explicit source-relationship mapping prevents double-counting paired microfilm and index records as independent historical witnesses.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -177,7 +262,7 @@
         "remaining_uncertainty": "None; issue covers and page coordinates are verified in the bound scans."
       },
       "limitations": [
-        "Applies to internal ledger witness counting across merged shards."
+        "Applies to internal ledger witness counting across paired records."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -192,7 +277,7 @@
           "ref": "CERT-1300-067",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Duplicate shard entry for Mencken (1936), collapsed with CERT-1300-001.",
+          "reason": "Paired record for Mencken (1936), collapsed with CERT-1300-001.",
           "witness_note": "Duplicate of CERT-1300-001."
         },
         {
@@ -206,7 +291,7 @@
           "ref": "CERT-1300-047",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Duplicate shard entry for Thomas (1935), collapsed with CERT-1300-008.",
+          "reason": "Paired record for Thomas (1935), collapsed with CERT-1300-008.",
           "witness_note": "Duplicate of CERT-1300-008."
         },
         {
@@ -220,7 +305,7 @@
           "ref": "CERT-1300-045",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Duplicate shard entry for 7 Feb 1935 Boston Evening American, collapsed with CERT-1300-015.",
+          "reason": "Paired record for 7 Feb 1935 Boston Evening American, collapsed with CERT-1300-015.",
           "witness_note": "Duplicate of CERT-1300-015."
         },
         {
@@ -234,7 +319,7 @@
           "ref": "CERT-1300-035",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Duplicate shard entry for 23 May 1940 Motion Picture Daily, collapsed with CERT-1300-017.",
+          "reason": "Paired record for 23 May 1940 Motion Picture Daily, collapsed with CERT-1300-017.",
           "witness_note": "Duplicate of CERT-1300-017."
         },
         {
@@ -248,22 +333,8 @@
           "ref": "CERT-1300-037",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Duplicate shard entry for 23 Apr 1941 Variety, collapsed with CERT-1300-019.",
+          "reason": "Paired record for 23 Apr 1941 Variety, collapsed with CERT-1300-019.",
           "witness_note": "Duplicate of CERT-1300-019."
-        },
-        {
-          "ref": "CERT-1300-020",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Primary record for 1 May 1941 Down Beat p. 9, duplicated by CERT-1300-038.",
-          "witness_note": "Same 1 May 1941 Down Beat witness as CERT-1300-038."
-        },
-        {
-          "ref": "CERT-1300-038",
-          "relationship": "qualifies",
-          "directness": "direct",
-          "reason": "Duplicate shard entry for 1 May 1941 Down Beat, collapsed with CERT-1300-020.",
-          "witness_note": "Duplicate of CERT-1300-020."
         },
         {
           "ref": "CERT-1300-021",
@@ -276,7 +347,7 @@
           "ref": "CERT-1300-039",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Duplicate shard entry for 7 May 1941 Variety, collapsed with CERT-1300-021.",
+          "reason": "Paired record for 7 May 1941 Variety, collapsed with CERT-1300-021.",
           "witness_note": "Duplicate of CERT-1300-021."
         },
         {
@@ -289,7 +360,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a1ab0d2db241ce66e0a806526d271c784504202310ccc31080207af3aa6d5471",
+      "content_fingerprint": "54139e1a702456247296d7ddf412ac24c77de3b56bb61a95ed34fae9f4936ba8",
       "revision_history": [
         {
           "revision": 1,
@@ -297,9 +368,67 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for moolah.",
           "content_fingerprint": "a1ab0d2db241ce66e0a806526d271c784504202310ccc31080207af3aa6d5471"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with Section 1, scrubbed internal jargon, and reflected leaf differentiation on CERT-1300-067 (leaf n812), CERT-1300-047 (leaf n164), and CERT-1300-038 (15 Dec. 1941 Down Beat p. 4).",
+          "content_fingerprint": "54139e1a702456247296d7ddf412ac24c77de3b56bb61a95ed34fae9f4936ba8"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1300-002-01",
+          "claim_id": "CLM-1300-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1300-001",
+            "CERT-1300-067",
+            "CERT-1300-008",
+            "CERT-1300-047",
+            "CERT-1300-015",
+            "CERT-1300-045",
+            "CERT-1300-017",
+            "CERT-1300-035",
+            "CERT-1300-019",
+            "CERT-1300-037",
+            "CERT-1300-021",
+            "CERT-1300-039",
+            "CERT-1300-027"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1300-002 (rev 2, type=source_relationship, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section with Section 1, scrubbed internal jargon, and reflected leaf differentiation on CERT-1300-067 (leaf n812), CERT-1300-047 (leaf n164), and CERT-1300-038 (15 Dec. 1941 Down Beat p. 4).",
+          "objections": [],
+          "material_fingerprint_at_review": "54139e1a702456247296d7ddf412ac24c77de3b56bb61a95ed34fae9f4936ba8",
+          "evidence_fingerprints_at_review": {
+            "CERT-1300-001": "3aa8cf82cd062a588afd2233c40e441d08cd8c9c3cd1672d334f6baa47b5f570",
+            "CERT-1300-008": "e217159b363882f5b978bea340186f01c9a1cf0db92e5ca4b9d3557d7fe9f482",
+            "CERT-1300-015": "0a3e7ee404e867bce082d641f9545bf14a5ce5f5b847b1234a218e93aea2f770",
+            "CERT-1300-017": "341c4e5d22a0d957d5b74debb2cdabfe2e9f848116c99bda063b7663b13f3132",
+            "CERT-1300-019": "f56d7b819291bc08f5a39fb863c38f8387ab50bd08aca3706ece408ca06c1712",
+            "CERT-1300-021": "a7da38d1b6d76fcb6ac6e30b4787e5bb15c122edcd67e09aa0d7789d2b2c04cd",
+            "CERT-1300-027": "b3123363dcb3b9f62dda85e86af549d7877ee7a8467e0c649c89c10bd36c0a2a",
+            "CERT-1300-035": "f4d89fe1ef9795881b009546156de37d2e7b3ab2b4a5086ba1a18b64f990f4f5",
+            "CERT-1300-037": "d96ad04d0dece16602f234f0298cf480b8090f54724b35b7c3663e4b31a242b7",
+            "CERT-1300-039": "a69f524b3bf77cb3e150b6ea6a3c16c02a9cf4ea8f8e01994511ec91262684ff",
+            "CERT-1300-045": "bfd8f2c4b8c2bfd23cce104ef33be3fbf408c88e68b7af88b7b46521b1abdab4",
+            "CERT-1300-047": "36feee9062734af14468f38a8ec2980b7b33ec88283e93689157e792257da93a",
+            "CERT-1300-067": "ae80e9ce6258199392d8b2c8cba2e286e36225f162119befae3eb0777ef64fca"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -308,17 +437,17 @@
       "case_slug": "moolah",
       "headword": "moolah",
       "target_lexeme": "moo, n.2",
-      "case_section": "Section 2: Clipped Moo & Mazoola",
+      "case_section": "5. Diffusion From Broadway to Swing (1939–1943) and Clipping to Moo",
       "short_label": "1943 Down Beat attestations of clipped monetary 'Moo' (postdating OED3 1941, predating OED2 1945)",
       "statement": "Down Beat attests clipped monetary 'Moo' / 'moo' on 15 March and 15 September 1943, predating OED2's 1945 baseline by two calendar years while postdating OED3's revised 1941 Pittsburgh Courier baseline.",
       "rationale": "Calibrating against OED3's July 2023 update prevents claiming an OED3 antedating on 'moo, n.2' while preserving the verified jazz-press witnesses.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -348,7 +477,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "713f4c1f57663c3127416ec205f578e154a73b5688cf2fa4b4cc5a13b61260db",
+      "content_fingerprint": "8dcd9af7ca95b35af74f8070d3fb0a577229af7fcd7ceed6f493f4222abea833",
       "revision_history": [
         {
           "revision": 1,
@@ -356,9 +485,45 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for moolah.",
           "content_fingerprint": "713f4c1f57663c3127416ec205f578e154a73b5688cf2fa4b4cc5a13b61260db"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with moolah.md Section 5 heading.",
+          "content_fingerprint": "8dcd9af7ca95b35af74f8070d3fb0a577229af7fcd7ceed6f493f4222abea833"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1300-003-01",
+          "claim_id": "CLM-1300-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1300-041",
+            "CERT-1300-042"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1300-003 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section with moolah.md Section 5 heading.",
+          "objections": [],
+          "material_fingerprint_at_review": "8dcd9af7ca95b35af74f8070d3fb0a577229af7fcd7ceed6f493f4222abea833",
+          "evidence_fingerprints_at_review": {
+            "CERT-1300-041": "cccd3f5ae9bf700a5fc5d2bc5e6c47656c2ae134389b974883482da542adeb9d",
+            "CERT-1300-042": "54bfcd2d24bd8909a9d3f18d09fd1ffea4dc5265b72a93f0cbc41c0a5562b8fd"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -367,7 +532,7 @@
       "case_slug": "moolah",
       "headword": "moolah",
       "target_lexeme": "mazoola, n.",
-      "case_section": "Section 2: Mazoola Antedating",
+      "case_section": "4. Convergent Phonology, Mazoola Chronology, and Evaluated Donors",
       "short_label": "12 October 1943 Evening Star antedating of OED3 mazoola, n. (1944)",
       "statement": "Ned Nordness's Associated Press World Series column in the Washington Evening Star attests 'mazoola' on 12 October 1943, one calendar year before OED3's 1944 Winnipeg Free Press baseline.",
       "rationale": "Library of Congress IIIF inspection verifies 'mazoola' in print on 12 October 1943 (CERT-1300-076), followed by 14 May 1946 Lethbridge Herald usage (CERT-1300-077).",
@@ -377,7 +542,7 @@
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -398,17 +563,24 @@
           "witness_note": null
         },
         {
+          "ref": "CERT-1300-081",
+          "relationship": "supports",
+          "directness": "indirect",
+          "reason": "Attests Canadian Press sports usage of 'mazoola' in the Victoria Daily Times on 7 November 1944 (p. 8).",
+          "witness_note": null
+        },
+        {
           "ref": "CERT-1300-069",
           "relationship": "qualifies",
           "directness": "contextual",
-          "reason": "Companion analytical record on the same 12 October 1943 Evening Star occurrence.",
-          "witness_note": "Same 12 Oct 1943 Evening Star occurrence as CERT-1300-076."
+          "reason": "Analytical reverse-clipping chronology record pairing 12 October 1943 Evening Star and 7 November 1944 Victoria Daily Times.",
+          "witness_note": "Analytical record cross-linked with CERT-1300-076 and CERT-1300-081."
         },
         {
           "ref": "CERT-1300-077",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "Documents subsequent Canadian newspaper currency of 'mazoola' in The Lethbridge Herald on 14 May 1946.",
+          "reason": "Documents postwar Canadian newspaper currency of 'mazoola' in The Lethbridge Herald on 14 May 1946.",
           "witness_note": null
         }
       ],
@@ -428,7 +600,7 @@
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d32e63d2529415f3131f25f8bee26071f1c4c28a9af8c426f7565257db69c945",
+      "content_fingerprint": "7b16a766d6abf3810a5213550a7a21e6dad25fc9f2b760076af951ecc3a5bdcd",
       "revision_history": [
         {
           "revision": 1,
@@ -436,6 +608,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for moolah.",
           "content_fingerprint": "d32e63d2529415f3131f25f8bee26071f1c4c28a9af8c426f7565257db69c945"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with Section 4 and added standalone 7 Nov. 1944 Victoria Daily Times certificate CERT-1300-081.",
+          "content_fingerprint": "7b16a766d6abf3810a5213550a7a21e6dad25fc9f2b760076af951ecc3a5bdcd"
         }
       ],
       "reviews": [
@@ -466,6 +645,38 @@
             "CERT-1300-077": "0a1685b7aaa0e7311369769ba90292ddc2e94548632df0a22bfc331686451191"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-1300-004-02",
+          "claim_id": "CLM-1300-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1300-076",
+            "CERT-1300-081",
+            "CERT-1300-069",
+            "CERT-1300-077"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1300-004 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section with Section 4 and added standalone 7 Nov. 1944 Victoria Daily Times certificate CERT-1300-081.",
+          "objections": [],
+          "material_fingerprint_at_review": "7b16a766d6abf3810a5213550a7a21e6dad25fc9f2b760076af951ecc3a5bdcd",
+          "evidence_fingerprints_at_review": {
+            "CERT-1300-069": "a8928ad77b265745efcb9967236e8e2e3abad9b9234e436b14a9b88a248adc68",
+            "CERT-1300-076": "52a1d778bf23e62e24805bf5a7e60eae9ac2a1bfd9d6362ec21309f059544d1a",
+            "CERT-1300-077": "0a1685b7aaa0e7311369769ba90292ddc2e94548632df0a22bfc331686451191",
+            "CERT-1300-081": "86f3989ce6020b13c6d24d9238beb8f49661a17b74adf80d6e9f920d32f2095e"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -476,7 +687,7 @@
       "case_slug": "moolah",
       "headword": "moolah",
       "target_lexeme": "moolah, n.",
-      "case_section": "Section 3: Vaudeville Stage-Pidgin Prosopography",
+      "case_section": "3. Cracking the 1936 Vaudeville Stage-Pidgin Trail: Fiddler & Shelton (1908–1936)",
       "short_label": "Fiddler & Shelton (1908-1936) prosopographical match to the 1936 vaudeville origin report",
       "statement": "Theatrical trade-paper billing from 1908 to October 1936 documents African American vaudeville duo Harry Fiddler and Ruby Byron Shelton performing a comic 'Chinese' Pidgin-English act that circumstantially matches the unnamed team described in the February 21, 1936 New York Daily News origin rumor.",
       "rationale": "Variety and Billboard notices (1908–1936) verify the active career of 'Chinese Harry Fiddler' (Fiddler & Shelton), matching the demographic and act profile ('a colored vaudeville team, one of whom played \"Chinese\"') in CERT-1300-025; however, because CERT-1300-025 names no performers and Variety's 1905–1940 corpus records zero 'mulah'/'moolah' tokens in their act reviews (CLM-1300-008), the prosopographical identification remains 'partially_supported'.",
@@ -486,7 +697,7 @@
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -554,20 +765,20 @@
           "ref": "CERT-1300-025",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "February 21, 1936 New York Daily News item describing an unnamed Black vaudeville 'Chinese' team.",
+          "reason": "Confirms 'CHINESE HARRY FIDDLER' was still performing in nightclubs in The Billboard on 3 October 1936 (p. 12, col. 3).",
           "witness_note": null
         },
         {
           "ref": "CLM-1300-008",
           "relationship": "qualifies",
           "directness": "indirect",
-          "reason": "Variety's 1905–1940 negative control finds zero 'mulah'/'moolah' tokens across vaudeville act reviews prior to July 1937.",
+          "reason": "Variety's 1905–1941 negative control finds zero monetary 'mulah'/'moolah' tokens across vaudeville reviews prior to 23 April 1941.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "253b283b3d10dd7bbdef399f9bb07335dc5446dd7da8ba2a19be01171d4cfd2d",
+      "content_fingerprint": "98d9eabeea275c1d1b6a680f17b98dd4bdefe3b401b5808eb6949e29543110e4",
       "revision_history": [
         {
           "revision": 1,
@@ -582,6 +793,13 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Downgraded circumstantial prosopographical match to partially_supported and linked CLM-1300-008 negative control via qualifies.",
           "content_fingerprint": "253b283b3d10dd7bbdef399f9bb07335dc5446dd7da8ba2a19be01171d4cfd2d"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with Section 3, corrected CERT-1300-032 column (p. 12, col. 3), and corrected Variety negative-control boundary from 'prior to July 1937' to 'prior to 23 April 1941'.",
+          "content_fingerprint": "98d9eabeea275c1d1b6a680f17b98dd4bdefe3b401b5808eb6949e29543110e4"
         }
       ],
       "reviews": [
@@ -618,6 +836,48 @@
             "CLM-1300-008": "c5722a3c626bb6ea6ddfeee3316526c3fb501eeca8a60d433042a84ccc86cca1"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-1300-005-02",
+          "claim_id": "CLM-1300-005",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1300-026",
+            "CERT-1300-027",
+            "CERT-1300-028",
+            "CERT-1300-029",
+            "CERT-1300-030",
+            "CERT-1300-031",
+            "CERT-1300-032",
+            "CERT-1300-025",
+            "CLM-1300-008"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1300-005 (rev 3, type=historical_context, assessment=partially_supported) against linked ledger certificates and R2 proof plates. Aligned case_section with Section 3, corrected CERT-1300-032 column (p. 12, col. 3), and corrected Variety negative-control boundary from 'prior to July 1937' to 'prior to 23 April 1941'.",
+          "objections": [],
+          "material_fingerprint_at_review": "98d9eabeea275c1d1b6a680f17b98dd4bdefe3b401b5808eb6949e29543110e4",
+          "evidence_fingerprints_at_review": {
+            "CERT-1300-025": "1ca4c511fa4360dc89e4772faa9069c436f95d24a47e7445748bfc1f5b918a84",
+            "CERT-1300-026": "1e6da5dc32b633f81972b799c7e281ed543aa1bc94cae6f26f804575974497ea",
+            "CERT-1300-027": "b3123363dcb3b9f62dda85e86af549d7877ee7a8467e0c649c89c10bd36c0a2a",
+            "CERT-1300-028": "aaccf37e6be21fb948cce0e33e87eb85df07324a42ba413422f3af91f3e1bc3b",
+            "CERT-1300-029": "15469282b44c38c00ad15b44d146c51c0140666b260e978c6297d8e29380a550",
+            "CERT-1300-030": "d7ad4c1607dd92cec671cd54593de365076c40fc188fafc8456430c6d8b4791c",
+            "CERT-1300-031": "67e101b1f3481811e8d1866e8c442fe537931714a450193bf15552399158c899",
+            "CERT-1300-032": "6e9b19b1c4fcde0361fb3402426f7925a976b297fb559a5dd2829ae85e15a2c5",
+            "CLM-1300-008": "2188e2a70b3a52067ae350af55fe6f87c13ca64c67528a571b09b0ef0aee3426"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -628,17 +888,17 @@
       "case_slug": "moolah",
       "headword": "moolah",
       "target_lexeme": "moolah, n.",
-      "case_section": "Section 3: Stage-Patter Transmission Hypothesis",
+      "case_section": "3. Cracking the 1936 Vaudeville Stage-Pidgin Trail: Fiddler & Shelton (1908–1936)",
       "short_label": "1920s-1930s vaudeville stage-Pidgin patter origin hypothesis for moolah",
-      "statement": "Monetary 'moolah' ('mulah') plausibly originated in 1920s-1930s American vaudeville stage-Pidgin comedy patter before entering New York nightclub and turf journalism in 1936, though verbatim pre-1936 performance scripts remain unrecovered.",
+      "statement": "Monetary 'moolah' ('mulah') plausibly originated in 1920s–1930s American vaudeville stage-Pidgin comedy patter before entering New York nightclub and turf journalism in 1936, though no surviving script or recording directly attests Fiddler & Shelton uttering the word and competing anecdotal Broadway attributions (such as Mario Pei's Chuck Green claim) remain unverified.",
       "rationale": "The contemporary February 1936 attribution is prosopographically corroborated by Fiddler & Shelton's touring career and fits the word's Broadway/Winchell/Variety diffusion trajectory.",
       "type": "transmission",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -678,13 +938,20 @@
           "ref": "CLM-1300-008",
           "relationship": "qualifies",
           "directness": "indirect",
-          "reason": "Bounds the vaudeville transmission hypothesis with zero pre-July 1937 'mulah'/'moolah' hits across Variety (1905–1940).",
+          "reason": "Bounds the vaudeville transmission hypothesis with zero pre-23 April 1941 monetary 'mulah'/'moolah' hits across Variety (1905–1940).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1300-079",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "Records Mario Pei's competing anecdotal attribution (via William Safire, 2003) to Broadway jeweler Chuck Green.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c0a8a09f8cdfa2d2ccc3553b4fead9a5cf783e5866749164d6a5fb9e4f015ca7",
+      "content_fingerprint": "a1337267c31e536cf52a6865ea1da5a555050c05d7d37be3df49abd10878ecc9",
       "revision_history": [
         {
           "revision": 1,
@@ -699,9 +966,51 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Linked CLM-1300-008 (Variety 1905–1940 negative control) via qualifies on the vaudeville transmission hypothesis.",
           "content_fingerprint": "c0a8a09f8cdfa2d2ccc3553b4fead9a5cf783e5866749164d6a5fb9e4f015ca7"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with Section 3, corrected Variety negative-control boundary from 'pre-July 1937' to 'pre-23 April 1941', and linked Mario Pei / William Safire 'Chuck Green' competing attribution (CERT-1300-079).",
+          "content_fingerprint": "a1337267c31e536cf52a6865ea1da5a555050c05d7d37be3df49abd10878ecc9"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1300-006-01",
+          "claim_id": "CLM-1300-006",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CLM-1300-001",
+            "CLM-1300-005",
+            "CERT-1300-025",
+            "CLM-1300-008",
+            "CERT-1300-079"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1300-006 (rev 3, type=transmission, assessment=partially_supported) against linked ledger certificates and R2 proof plates. Aligned case_section with Section 3, corrected Variety negative-control boundary from 'pre-July 1937' to 'pre-23 April 1941', and linked Mario Pei / William Safire 'Chuck Green' competing attribution (CERT-1300-079).",
+          "objections": [],
+          "material_fingerprint_at_review": "a1337267c31e536cf52a6865ea1da5a555050c05d7d37be3df49abd10878ecc9",
+          "evidence_fingerprints_at_review": {
+            "CERT-1300-025": "1ca4c511fa4360dc89e4772faa9069c436f95d24a47e7445748bfc1f5b918a84",
+            "CERT-1300-079": "0f458e0eb287ba575ef2b3071eff564639b1b2afb6da8fab5408c7d80ab406c7",
+            "CLM-1300-001": "99d5b6b2201cd2a90abb8712555f9a1640ca596746ac96312fa525f3e7d38877",
+            "CLM-1300-005": "98d9eabeea275c1d1b6a680f17b98dd4bdefe3b401b5808eb6949e29543110e4",
+            "CLM-1300-008": "2188e2a70b3a52067ae350af55fe6f87c13ca64c67528a571b09b0ef0aee3426"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -710,17 +1019,17 @@
       "case_slug": "moolah",
       "headword": "moolah",
       "target_lexeme": "mazoola, n.",
-      "case_section": "Section 4: Mazoola Blending vs. Suffixation",
+      "case_section": "4. Convergent Phonology, Mazoola Chronology, and Evaluated Donors",
       "short_label": "Competing mazuma × moola blend (Feinsilver 1970) vs. mazuma suffixal variant (Quinion 2007)",
       "statement": "While 'moolah' (1936) precedes 'mazoola' (1943) chronologically—consistent with Feinsilver's (1970/1980) and OED3's 'mazuma' × 'moola' blend analysis—Quinion's (2007) derivation of 'mazoola' as a direct playful suffixation on 'mazuma' remains equally plausible.",
       "rationale": "Chronological order removes any barrier to 'mazuma' × 'moolah' blending (and rules out deriving 1936 'moolah' from 1943 'mazoola'), but expressive '-oola' suffixation on 1900s 'mazuma' requires no second donor.",
       "type": "derivation",
       "assessment": "inconclusive",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -753,13 +1062,13 @@
           "ref": "CERT-1300-068",
           "relationship": "supports",
           "directness": "contextual",
-          "reason": "Documents pre-existing American slang 'mazuma' in O. Henry (1910).",
+          "reason": "Documents pre-existing American slang 'mazuma' in O. Henry's Whirligigs (1917 printing of 1910 1st ed.; story 1904).",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "5b97f8920f015d125286d2fd07ee60c2086a0877aa0ceb2543dd32297a4e0972",
+      "content_fingerprint": "4b166143333c0ca622f3aa15b5e5ef9e101020838a38389568b22f04e3802194",
       "revision_history": [
         {
           "revision": 1,
@@ -767,9 +1076,47 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for moolah.",
           "content_fingerprint": "5b97f8920f015d125286d2fd07ee60c2086a0877aa0ceb2543dd32297a4e0972"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with Section 4 and calibrated O. Henry Whirligigs print date (1917 Garden City impression of 1910 edition).",
+          "content_fingerprint": "4b166143333c0ca622f3aa15b5e5ef9e101020838a38389568b22f04e3802194"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1300-007-01",
+          "claim_id": "CLM-1300-007",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CLM-1300-001",
+            "CLM-1300-004",
+            "CERT-1300-068"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1300-007 (rev 2, type=derivation, assessment=inconclusive) against linked ledger certificates and R2 proof plates. Aligned case_section with Section 4 and calibrated O. Henry Whirligigs print date (1917 Garden City impression of 1910 edition).",
+          "objections": [],
+          "material_fingerprint_at_review": "4b166143333c0ca622f3aa15b5e5ef9e101020838a38389568b22f04e3802194",
+          "evidence_fingerprints_at_review": {
+            "CERT-1300-068": "35840d8d9e5710106da21e3eb3def696dcc9e96a401420955ab2a5c01e71d7c0",
+            "CLM-1300-001": "99d5b6b2201cd2a90abb8712555f9a1640ca596746ac96312fa525f3e7d38877",
+            "CLM-1300-004": "7b16a766d6abf3810a5213550a7a21e6dad25fc9f2b760076af951ecc3a5bdcd"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -778,17 +1125,17 @@
       "case_slug": "moolah",
       "headword": "moolah",
       "target_lexeme": "moolah, n.",
-      "case_section": "Section 5: Bounded Negative Corpus Controls",
+      "case_section": "2. Testing the \"c. 1920\" Claim Across 14,000+ Periodical Issues and Eight Slang Lexicons",
       "short_label": "Zero pre-1936 monetary tokens across Daily Racing Form, Variety (1905-1940), and 1931-1942 slang lexicons",
       "statement": "Systematic searches across 10,956 Daily Racing Form issues (1920s-1930s), 3,114+ Variety issues prior to 23 April 1941, and eight 1931-1942 underworld/slang dictionaries find zero pre-1936 monetary occurrences of 'moolah', 'moola', or 'mulah'.",
       "rationale": "Absence across turf papers, Broadway trade weeklies, and underworld glossaries (Matsell, Hotten, Farmer & Henley, Irwin, Ersine, Rose, Weseen, Mencken 1936, Maurer 1940) bounds 'moolah' as a mid-1930s innovation.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -805,7 +1152,7 @@
           "ref": "CERT-1300-060",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Confirms absence in Matsell's Vocabulum (1859).",
+          "reason": "Confirms absence in Matsell's Vocabulum (1859, verified on c. 1877 R. Worthington stereotype reissue).",
           "witness_note": null
         },
         {
@@ -826,7 +1173,7 @@
           "ref": "CERT-1300-075",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Confirms Spanish 'mula' lacks a 'money' sense in RAE (1930).",
+          "reason": "Confirms Spanish 'mula' ('she-mule') lacks a 'money' sense in Velázquez's New Pronouncing Dictionary (copyright 1900, p. 456).",
           "witness_note": null
         },
         {
@@ -898,7 +1245,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "0ef6f11c99a1b27707abe59a7cb6ca006ca47a1cb87082169938e86cb83ce240",
+      "content_fingerprint": "8a0777f10dd607d0cd5b7c7857906657efb282c292320df82475bed287a7c6eb",
       "revision_history": [
         {
           "revision": 1,
@@ -906,9 +1253,63 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for moolah.",
           "content_fingerprint": "0ef6f11c99a1b27707abe59a7cb6ca006ca47a1cb87082169938e86cb83ce240"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with Section 2 and updated imprint descriptions on CERT-1300-060 (c. 1877 Worthington stereotype reissue) and CERT-1300-075 (Velázquez copyright 1900, p. 456).",
+          "content_fingerprint": "8a0777f10dd607d0cd5b7c7857906657efb282c292320df82475bed287a7c6eb"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1300-008-01",
+          "claim_id": "CLM-1300-008",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1300-060",
+            "CERT-1300-061",
+            "CERT-1300-062",
+            "CERT-1300-075",
+            "CERT-1300-063",
+            "CERT-1300-064",
+            "CERT-1300-065",
+            "CERT-1300-066",
+            "CERT-1300-001",
+            "CERT-1300-003",
+            "CERT-1300-002"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1300-008 (rev 2, type=negative_evidence, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section with Section 2 and updated imprint descriptions on CERT-1300-060 (c. 1877 Worthington stereotype reissue) and CERT-1300-075 (Velázquez copyright 1900, p. 456).",
+          "objections": [],
+          "material_fingerprint_at_review": "8a0777f10dd607d0cd5b7c7857906657efb282c292320df82475bed287a7c6eb",
+          "evidence_fingerprints_at_review": {
+            "CERT-1300-001": "3aa8cf82cd062a588afd2233c40e441d08cd8c9c3cd1672d334f6baa47b5f570",
+            "CERT-1300-002": "81a16494d899b7114cfb6473591073b3582ef694d458646ce5b78234e4286001",
+            "CERT-1300-003": "a4595f6db61c728abc3d1bba7a58a053b266e3d386c0f0398eed38b094bd3b4e",
+            "CERT-1300-060": "43a495554a74a57fef43ed1abf726c4dc34811485f3daf5d4dec9c3d60bf9a60",
+            "CERT-1300-061": "f0491ab6b99d180fc9a179e28602039ca4eda21e7b143c7d8d842d7445e41c93",
+            "CERT-1300-062": "0099b4efa4974f4c86ec83e03b33be46e58c20dcabbff6a8a74fb136c0921433",
+            "CERT-1300-063": "fa0ba1138a2592b0dfc6319531ce59913bec11d2327141916fc6b10d022822d4",
+            "CERT-1300-064": "7643db56c0051284f92ed734d969601426df526d8ed7dc80948e95710c098ac4",
+            "CERT-1300-065": "8701d6d535ec95cd67c0a02083fe69fd92dc279adb62b10b447405507f2385a6",
+            "CERT-1300-066": "72138bead491f31a574d15359a622a3267c147eba3a24b5c9a3183fe6e88931c",
+            "CERT-1300-075": "c97de7d9d7931228fea5671231960d77691cf891b183af9c875e98dc671cabe0"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -917,17 +1318,17 @@
       "case_slug": "moolah",
       "headword": "moolah",
       "target_lexeme": "moolah, n.",
-      "case_section": "Section 5: Evaluation of Competing Donor Proposals",
+      "case_section": "4. Convergent Phonology, Mazoola Chronology, and Evaluated Donors",
       "short_label": "Weakness or refutation of Irish, Chinook Jargon, Fijian, Romani, Shelta, Sanskrit, and Islamic mullah etymologies",
       "statement": "Primary dictionary inspections contradict or severely weaken proposals deriving monetary 'moolah' from Irish 'moll'/'moll-achd' (Cassidy), Chinook Jargon 'moola' ('sawmill'), Fijian 'lavo', Romani, Shelta, Sanskrit 'mūlya', British dialect 'mool', or Islamic 'moolah' ('religious scholar').",
       "rationale": "Audited donor lexicons either lack the alleged form entirely (Cassidy's pseudo-Irish '*moll-achd') or carry unrelated meanings ('sawmill', 'soil', 'scholar') with zero semantic or social bridge to 1930s New York slang.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1007,7 +1408,7 @@
           "ref": "CERT-1300-057",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Confirms Welsh Romani lexicons (Sampson 1908) lack a 'moolah' money noun.",
+          "reason": "Confirms Welsh Romani folk-tales in Sampson (JGLS July 1908, p. 54) use 'sunakái' ('gold'), lacking any 'moolah' money noun.",
           "witness_note": null
         },
         {
@@ -1021,7 +1422,7 @@
           "ref": "CERT-1300-059",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Confirms Shelta vocabularies in MacRitchie (1889) lack 'moolah'.",
+          "reason": "Confirms Shelta discussions in MacRitchie (JGLS Oct. 1889, p. 357) lack 'moolah' or '*moll óir'.",
           "witness_note": null
         },
         {
@@ -1035,7 +1436,7 @@
           "ref": "CERT-1300-074",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows Sanskrit 'mūlya' in Monier-Williams (1899) had no American slang bridge.",
+          "reason": "Shows Sanskrit 'mūlya' in Monier-Williams (1899 Oxford Clarendon Press ed., p. 827, col. 2) had no American slang bridge.",
           "witness_note": null
         },
         {
@@ -1063,13 +1464,27 @@
           "ref": "CERT-1300-046",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows 1935 Bombay crossword glossary 'Moola' denotes 'Moslem priest'.",
+          "reason": "Shows 1935 Bombay competition glossary (printed p. 141) lists 'Molla, Moola' adjacent to unrelated 'Money, Mopus'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1300-082",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Confirms Kuno Meyer's 1909 Shelta and Béarlagar na Saor analysis (JGLS N.S. II, p. 242) yields no 'moolah' donor.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1300-079",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "Notes Mario Pei's unsubstantiated anecdotal attribution to Broadway jeweler Chuck Green (Safire 2003).",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "038d761f60314d417ed59ab1ac394da57d8ff80d8c8a241ea4a7a439dc38819f",
+      "content_fingerprint": "8b1cdb3d9439218f31c55e7d241e99d121c433945e217501d45f8bc329b613dd",
       "revision_history": [
         {
           "revision": 1,
@@ -1077,9 +1492,81 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for moolah.",
           "content_fingerprint": "038d761f60314d417ed59ab1ac394da57d8ff80d8c8a241ea4a7a439dc38819f"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with Section 4, updated CERT-1300-057 (p. 54 'sunakái'), 059 (MacRitchie p. 357), 074 (1899 Oxford p. 827), and 046 (p. 141), and added CERT-1300-082 (Meyer 1909) and CERT-1300-079 (Pei/Safire 2003).",
+          "content_fingerprint": "8b1cdb3d9439218f31c55e7d241e99d121c433945e217501d45f8bc329b613dd"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1300-009-01",
+          "claim_id": "CLM-1300-009",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1300-050",
+            "CERT-1300-051",
+            "CERT-1300-052",
+            "CERT-1300-054",
+            "CERT-1300-073",
+            "CERT-1300-008",
+            "CERT-1300-072",
+            "CERT-1300-055",
+            "CERT-1300-056",
+            "CERT-1300-057",
+            "CERT-1300-058",
+            "CERT-1300-059",
+            "CERT-1300-071",
+            "CERT-1300-074",
+            "CERT-1300-053",
+            "CERT-1300-004",
+            "CERT-1300-070",
+            "CERT-1300-046",
+            "CERT-1300-082",
+            "CERT-1300-079"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1300-009 (rev 2, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section with Section 4, updated CERT-1300-057 (p. 54 'sunakái'), 059 (MacRitchie p. 357), 074 (1899 Oxford p. 827), and 046 (p. 141), and added CERT-1300-082 (Meyer 1909) and CERT-1300-079 (Pei/Safire 2003).",
+          "objections": [],
+          "material_fingerprint_at_review": "8b1cdb3d9439218f31c55e7d241e99d121c433945e217501d45f8bc329b613dd",
+          "evidence_fingerprints_at_review": {
+            "CERT-1300-004": "e8036efd47fe07821193daa90b8b9e5d039aafa27a4351dcd6859738217de98a",
+            "CERT-1300-008": "e217159b363882f5b978bea340186f01c9a1cf0db92e5ca4b9d3557d7fe9f482",
+            "CERT-1300-046": "8b1089260073b8b6a18701862cef36be81c800bf16063225106fc1726ca7a718",
+            "CERT-1300-050": "bcdedf53ab93ed7cfb819faa82ef641be5af92af58fd9927ce124ef3335bbaef",
+            "CERT-1300-051": "19d2e7e81fd20f2faa98375bc0806af04fce08a356a6b8bddaa0ef30e89d71ea",
+            "CERT-1300-052": "8eeedc7f22db6ec14cae2df531630fccdbf880ef69d37007c9dd830187959221",
+            "CERT-1300-053": "81983c2d4243350a9b69d3fb6ece8c44a2e0a9a1296796031943fb515c92fd8f",
+            "CERT-1300-054": "7c6f83c4f702f7a64161373d3bf6d1e9b76dee22bea9b1d8dd4da7834bb9c4d9",
+            "CERT-1300-055": "59898845c7b8e29c9c4e0c61fe5ba5945c4db8ece1b7f65db5198ecefacc88a1",
+            "CERT-1300-056": "01c3fc1f138e923446c309834ec4b0a368b901d1ec995d9d0cd145fff8b97604",
+            "CERT-1300-057": "1f9be2def424d167b4e74bad9303bfb99c66f59397c71540468f319db47db5cc",
+            "CERT-1300-058": "22322b53b4e1aa314884dbbe53e028bef706783512713e75fb0ca707db0f206b",
+            "CERT-1300-059": "13f098d31aeeeaa5558b2ed18d4c4d15763abe55ca5a0b58a3bc2cc7a054aaed",
+            "CERT-1300-070": "ccad4afc609927ba9ba1e29f4ce5768b6b7d38c87fb013e3509d08c5199ada88",
+            "CERT-1300-071": "216b3aa1275f6fbe844cb6e98d62740f44367adfc972a674dde742d48ffe553f",
+            "CERT-1300-072": "ecb275937e49cb73769b9ecd3157044194fed7e875aaa012b5205082106fb2a0",
+            "CERT-1300-073": "948cd28859d2116786bcf85c063b5b4b3cce9edddc9599e177fb0c8a0acc5f84",
+            "CERT-1300-074": "2922dc29b4b2ccde59ff71cc8e39b4a6c4aef179bd3eab673f3e293d12069c4b",
+            "CERT-1300-079": "0f458e0eb287ba575ef2b3071eff564639b1b2afb6da8fab5408c7d80ab406c7",
+            "CERT-1300-082": "8d7cbeedcd4ed8ef3ab454549bfc4da31acb782d21893d0502116cf5d4b70548"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1088,17 +1575,17 @@
       "case_slug": "moolah",
       "headword": "moolah",
       "target_lexeme": "moolah, n.",
-      "case_section": "Section 6: Quarantined Homographs, OCR Ghosts & Misdated Volumes",
+      "case_section": "2. Testing the \"c. 1920\" Claim Across 14,000+ Periodical Issues and Eight Slang Lexicons",
       "short_label": "Quarantine of Shriner Moolah Temple proper names, OCR ghosts, and misdated bound serials",
       "statement": "Apparent pre-1936 and misdated hits in Oakland (1915, 1920), Billboard/Variety (1921, 1922, 1926, 1940), Daily Racing Form (1922), Boston/Chicago (1935), Cumberland (1940), and IA bound serials (Collier's, Rotunda, Post-Gazette) represent St. Louis Moolah Temple proper names, OCR misreads, or mis-cataloged post-1941 issues.",
       "rationale": "Page-scan verification isolates proper nouns ('Moolah Temple'), racehorse/surname typos ('MISS BEULAH', 'Mulah'), and bound-volume catalog date errors.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1115,111 +1602,111 @@
           "ref": "CERT-1300-043",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 27 Dec 1915 Oakland Tribune 'MUlah' as an OCR/typographical non-monetary token.",
+          "reason": "Identifies 27 Dec 1915 Oakland Tribune OCR 'Mr. MUlah' as a broken-type misread of printed dialect surname 'Mr. Millah'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-014",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 13 Jan 1920 Oakland Tribune 'moola' as non-monetary proper/foreign usage.",
+          "reason": "Identifies 13 Jan 1920 Oakland Tribune OCR 'moola' (p. 3, col. 2) as a broken-type misread of printed 'Just smooth, comfortable relief'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-005",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 17 Sep 1921 Billboard 'Moolah' as St. Louis Shriner Moolah Temple.",
+          "reason": "Identifies 17 Sep 1921 Billboard 'Moolah Temple' (p. 109, col. 3) as St. Louis's Shriner fraternal venue.",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-007",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 6 Jul 1922 Daily Racing Form '4 mULAH' as broken-type OCR for filly 'MISS BEULAH'.",
+          "reason": "Identifies 6 Jul 1922 Daily Racing Form OCR '4 mULAH' as broken-type ink for two-year-old filly 'MISS BEULAH'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-006",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 8 Dec 1922 Variety 'Moolah' as Shriner Moolah Temple.",
+          "reason": "Identifies 8 Dec 1922 Variety 'Moolah Temple (Shriners)' (p. 8, col. 2) as the St. Louis Shriner venue.",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-044",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 22 May 1926 Billboard 'Moola' as proper stage/temple name.",
+          "reason": "Identifies 22 May 1926 Billboard 'Potentate Moola' (p. 60) as a Shriner band march title.",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-015",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 7 Feb 1935 Boston Evening American 'Mulah' as non-monetary proper/foreign title.",
+          "reason": "Identifies 7 Feb 1935 Boston Evening American OCR 'to Mulah' as a broken-type misread of 'to see Tallulah' [Bankhead].",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-016",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 25 May 1935 Chicago Daily Tribune 'Moola' as non-monetary proper name.",
+          "reason": "Identifies 25 May 1935 Chicago Daily Tribune (p. 13, col. 1) OCR 'Moola' as a broken-type misread of 'social' in the Clark bonus rider dispatch.",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-048",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 15 Apr 1939 'mulah' in Kaufman & Ferber as Islamic 'mullah'.",
+          "reason": "Identifies 15 Apr 1939 Scholastic (p. 26-E) 'Pondero mulah giva' in Kaufman & Ferber's The Royal Family as mock-Hindustani stage gibberish.",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-009",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 12 Jan 1940 Cumberland News 'Moola' as non-monetary proper name.",
+          "reason": "Identifies 12 Jan 1940 Cumberland News OCR 'Lighter Moola' as a broken-type misread of thoroughbred racehorse 'Lighter Moods'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-049",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 22 Feb 1940 St. Louis Post-Dispatch capitalized 'Moolah' as Shriner Moolah Temple.",
+          "reason": "Identifies 22 Feb 1940 St. Louis Post-Dispatch (p. 11B) capitalized 'Moolah Temple' as the Shriner lodge in the same issue as Winchell's 'moo-lah'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-010",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 12 Jun 1940 Variety 'moo-moo' as reduplicated non-monetary slang.",
+          "reason": "Identifies 12 Jun 1940 Variety (p. 44, col. 4) 'moo-moo circuit' as rural 'cow-barn' summer-stock theater slang.",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-011",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Documents catalog-year misdating check on Collier's Vol. 109 (24 Jan 1942).",
+          "reason": "Exposes '1905' founding-year catalog misdate on Collier's Vol. 109 (printed header January 24, 1942).",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-012",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes IA mis-cataloged post-war Longwood College Rotunda (8 Dec 1948).",
+          "reason": "Exposes '1920' IA catalog misdate on Longwood College's The Rotunda (printed header December 8, 1948).",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-013",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes IA mis-cataloged 16 Jul 1959 Pittsburgh Post-Gazette.",
+          "reason": "Exposes '1939' IA catalog misdate on the 16 July 1959 Pittsburgh Post-Gazette.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f1dbaaaa9d9f54d0e2501f23e27997d39ce23599eef4a8004c49108ce2d18bfe",
+      "content_fingerprint": "2a7b7b0bcc970581e45be301d13d81b3b27195eeff5c7729d3edfea04422b7ee",
       "revision_history": [
         {
           "revision": 1,
@@ -1227,9 +1714,71 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for moolah.",
           "content_fingerprint": "f1dbaaaa9d9f54d0e2501f23e27997d39ce23599eef4a8004c49108ce2d18bfe"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with Section 2, corrected coordinates on CERT-1300-016 (col. 1), 048 (p. 26-E), and 010 (col. 4), and replaced misclassified 'proper name' descriptions on OCR ghosts CERT-1300-043, 014, 015, 016, 048, and 009.",
+          "content_fingerprint": "2a7b7b0bcc970581e45be301d13d81b3b27195eeff5c7729d3edfea04422b7ee"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1300-010-01",
+          "claim_id": "CLM-1300-010",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1300-043",
+            "CERT-1300-014",
+            "CERT-1300-005",
+            "CERT-1300-007",
+            "CERT-1300-006",
+            "CERT-1300-044",
+            "CERT-1300-015",
+            "CERT-1300-016",
+            "CERT-1300-048",
+            "CERT-1300-009",
+            "CERT-1300-049",
+            "CERT-1300-010",
+            "CERT-1300-011",
+            "CERT-1300-012",
+            "CERT-1300-013"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1300-010 (rev 2, type=source_relationship, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section with Section 2, corrected coordinates on CERT-1300-016 (col. 1), 048 (p. 26-E), and 010 (col. 4), and replaced misclassified 'proper name' descriptions on OCR ghosts CERT-1300-043, 014, 015, 016, 048, and 009.",
+          "objections": [],
+          "material_fingerprint_at_review": "2a7b7b0bcc970581e45be301d13d81b3b27195eeff5c7729d3edfea04422b7ee",
+          "evidence_fingerprints_at_review": {
+            "CERT-1300-005": "f40fc838c3f2118024b989e2bea5ef1949a1f58703305d838edef84b244be1a1",
+            "CERT-1300-006": "efcc033a6d0f528b590b2176f4b7805ac3edccdeade057b9f1501e3b22f9e7c0",
+            "CERT-1300-007": "882f7613b32135ae6c2e072282215790270ada1d6a55fb8bc28e77f12d272bca",
+            "CERT-1300-009": "04aabf9d393d1285ec509e4927f795cf4af63e54dd93f0d5a63bcf1f129ee420",
+            "CERT-1300-010": "5e7286f64b3ac53f7f35a7a1dcb3a69518cd8eff39a38ab0921192fe484a2d04",
+            "CERT-1300-011": "0500246e32a5dc73ceb1b38261657193e4c13b9fb07c240dc4f33fa27ab06778",
+            "CERT-1300-012": "2f222f1d78999d69bbf8dee407acdeadc39e328c7aef6395f255186c53a29dda",
+            "CERT-1300-013": "382866cdb456682e6b3980d6091e60e1da6d10b493404f3899a451a5367c0d82",
+            "CERT-1300-014": "76b7350539ff6e78759dcfbd3c2e7531b9c03716b11eb9ad075b7f9a5f0b2b6b",
+            "CERT-1300-015": "0a3e7ee404e867bce082d641f9545bf14a5ce5f5b847b1234a218e93aea2f770",
+            "CERT-1300-016": "c339c44961aa5dc5f40e012699163665ec23f793026d3e65bebbb51c8e887cf4",
+            "CERT-1300-043": "fcf8ced783d970742e6588eb69f570b743064f7fe1082cbc50b763359e13a157",
+            "CERT-1300-044": "64edf92168bda6bd61de955714647d13ec721ea14ffe32097efef7bb3d655fa2",
+            "CERT-1300-048": "87e2471f7cb9294c434c83bf9374a9b4b6daeb7c4f001ac5702f98324004b834",
+            "CERT-1300-049": "b2a980701779708c771037028ebe2ce90fba061152647c3a8202335f3dd01bb5"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
