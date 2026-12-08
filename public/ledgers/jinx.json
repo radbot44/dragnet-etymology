@@ -5,9 +5,46 @@
   "target_id": "TGT-107",
   "headword": "jinx",
   "publication_status": "dictionary_submitted",
-  "publication_status_note": "Open archival dossier; primary antedating and citation evidence submitted to historical dictionary editors.",
-  "updated_at": "2026-11-26",
-  "prior_art_baselines": {},
+  "publication_status_note": "SR1 calibrated dictionary_submitted dossier (2026-12-07): OED Online baselines reset to live 1911 (jinx, n.) and 1917 (jinx, v.); prior scholarly discoveries (Wilson, Popik, Cohen, Lighter, Quinion, Wilton, Shapiro, Reitan, O'Toole, Merriam-Webster) explicitly credited; open-archive 27 Apr. 1902 SF Call 'the jinks' (CERT-2800-119) and 10 Nov. 1904 LA Daily Times 'jinksed' (CERT-2800-219) added; 57 canonical 2400x1650 pre-1931 R2 proof plates verified.",
+  "updated_at": "2026-12-07",
+  "prior_art_baselines": {
+    "oed_noun": {
+      "authority": "Oxford English Dictionary Online",
+      "entry": "jinx, n.",
+      "baseline_date": "1911",
+      "witness": "Chicago Daily News (1911: 'Dave Shean and \"Peaches\" Graham ... have not escaped the jinx that has been following the champions'); unrevised 1933 Supplement entry (interim metadata mod. Dec. 2025)",
+      "url": "https://www.oed.com/dictionary/jinx_n",
+      "checked_date": "2026-12-07"
+    },
+    "oed_verb": {
+      "authority": "Oxford English Dictionary Online",
+      "entry": "jinx, v.",
+      "baseline_date": "1917",
+      "witness": "American Magazine (1917); unrevised 1933 Supplement sub-entry",
+      "url": "https://www.oed.com/dictionary/jinx_v",
+      "checked_date": "2026-12-07"
+    },
+    "oed_interjection": {
+      "authority": "Oxford English Dictionary Online",
+      "entry": "jinx, int.",
+      "baseline_date": "1973",
+      "witness": "Psychoanalytic Study of the Child (1973; entry published Sept. 2020, simultaneous-speech game sense)",
+      "url": "https://www.oed.com/dictionary/jinx_int",
+      "checked_date": "2026-12-07"
+    },
+    "hdas_greens_noun": {
+      "authority": "Historical Dictionary of American Slang (Vol. II, 1997) & Green's Dictionary of Slang",
+      "entry": "jinx, n.",
+      "baseline_date": "1908",
+      "witness": "Bud Fisher, A. Mutt (San Francisco Chronicle, 1908: 'That hedge was always a jinx to me'), plus John B. Foster in Collier's New Dictionary (1908), p. 1008"
+    },
+    "etymonline": {
+      "authority": "Online Etymology Dictionary",
+      "entry": "jinx (n. & v.)",
+      "baseline_date": "1911 (n.) / 1912 (v.)",
+      "url": "https://www.etymonline.com/word/jinx"
+    }
+  },
   "citations": [
     {
       "id": "CERT-2800-301",
@@ -35,11 +72,11 @@
       "catalog_year": null,
       "masthead_year": 1693,
       "linguistic_note": "Classical Greek iynx (ἴυγξ, pl. ἴυγγες 'wryneck bird bound to a magic four-spoked wheel in erotic/hex rites', Pindar Pythian IV.214; Theocritus Idyll II.17) -> Latin iynx / Neo-Latin jynx (pl. jynges) -> Middle French iynges (Rabelais Tiers Livre, 1546) -> 1693 English hapax plural 'Jynges' ('enticements/charms of love', Urquhart & Motteux). Clarifies Etymonline's conflated 'jyng \"a charm, a spell\" (17c.)' note: 17th-c. English actually splits across George Daniel's 1649 Trinarchodia 'Silver Iyng' (wryneck bird), Thomas Stanley's 1655/1701 History of Philosophy 'Intelligible Jynx' (Chaldean daemon/spirit), and Urquhart's 1693 plural 'Jynges' (/dʒɪndʒɪz/, love-charms) — none carrying the 'bad-luck / hoodoo' sense or surviving in 18th/19th-c. vernacular speech.",
-      "analysis_notes": "Primary scan inspected via view_file (CERT-2800-301.png): Panel A confirms 1693 London Richard Baldwin imprint ('Never before Printed'); Panel B confirms crisp ink 'Jynges' translating Rabelais's French 'les philtres, iynges, et attraictz'. While canonical singular lemma 'jynx' scores skeleton SWNK vs. SNK (edit distance 1, similarity 0.75, candidate_viable=True), Urquhart's attested plural 'Jynges' was pronounced /dʒɪndʒɪz/ (OED1 'dʒi'ndʒėz', skeleton SWNS, similarity 0.50; cf. 1649 singular 'jyng' SWN and remained a solitary literary hapax unattested again in English in the 'charm/spell' sense for over two centuries.",
+      "analysis_notes": "Primary scan verification: 1693 London Richard Baldwin imprint ('Never before Printed') and crisp ink 'Jynges' translating Rabelais's French 'les philtres, iynges, et attraictz'. Urquhart's attested plural 'Jynges' was pronounced with a palato-alveolar affricate /dʒɪndʒɪz/ (OED1 'dʒi'ndʒėz'; cf. 1649 singular 'jyng') and remained an isolated literary hapax unattested again in English in the 'charm/spell' sense for two centuries.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-301.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-301.ab4023cb30d0e01fe4b44d35270295624271898e4cddecaebb294cd050a395ed.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1693 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1693 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -68,11 +105,11 @@
       "catalog_year": null,
       "masthead_year": 1706,
       "linguistic_note": "Tests the early-modern English hard-word dictionary pathway (Phillips/Kersey 1706 'Jynx'): establishes that when 'Jynx' entered 18th-century English lexicography, it was defined exclusively as an ornithological name ('the Wry-neck, or Emmet-hunter... a Bird') with zero mention of witchcraft, magic wheels, charms, spells, or ill luck.",
-      "analysis_notes": "Primary scan inspected via view_file (CERT-2800-302.png): Panel A verifies 1706 ('MDCCVI') 6th edition title page revised by John Kersey; Panel B verifies leaf n377 col. 1 headword 'Jynx' between 'Jymold' and 'K A'. Crucially severs the assumed 'dictionary spell-gloss' transmission chain at its 1706 root: Kersey strips out any classical witchcraft or love-spell sense, leaving a purely avian gloss.",
+      "analysis_notes": "Primary scan verification: Title/masthead scan verifies 1706 ('MDCCVI') 6th edition title page revised by John Kersey; Page scan verifies leaf n377 col. 1 headword 'Jynx' between 'Jymold' and 'K A'. Crucially severs the assumed 'dictionary spell-gloss' transmission chain at its 1706 root: Kersey strips out any classical witchcraft or love-spell sense, leaving a purely avian gloss.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-302.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-302.12541069169499d25095cbdeabed17222543a006a405eaeb9f1d4d8359c5f824.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1706 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1706 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -101,11 +138,11 @@
       "catalog_year": null,
       "masthead_year": 1718,
       "linguistic_note": "Scots vernacular compound 'Hy-jinks' (simplex stem 'jinks', rhyming with 'Clinks / Links / Drinks', /dʒɪŋks/), originally a tavern dice-throwing forfeit game in which the unlucky/designated thrower had to drink off a bumper or suffer a penalty (Ramsay's gloss: 'A drunken Game, or new Project to drink and be rich; thus, the Quaff or Cup is filled to the Brim, then one of the Company takes a Pair of Dice...'). Supplies the genuine vernacular Anglo-Scots phonological stem /dʒɪŋks/ ('jinks' / 'jink', to dodge, trick, prank) that later fed comic names ('Captain Jinks', 'Jinks Hoodoo') and colloquial 'jinks' puns.",
-      "analysis_notes": "Primary scan inspected via view_file (CERT-2800-309.png): Panel A verifies 1718 Edinburgh author's imprint; Panel B verifies leaf n3 (p. 4) italic ink 'Hy-jinks' in triple rhyme with 'Clinks', 'Links', and 'Drinks'. Simplex base 'jinks' scores SNKS vs. SNK (edit distance 1, similarity 0.75, candidate_viable=True; compound 'high jinks' scores KSNKS, similarity 0.60, candidate_viable=True; Scots 'hy-' spelling yields KWSNKS, 0.50). Semantically distinct ('boisterous dice drinking game', not 'bad-luck curse'), hence PHONOLOGICAL-HYPOTHESIS.",
+      "analysis_notes": "Primary scan verification: 1718 Edinburgh author's imprint and leaf n3 (p. 4) italic ink 'Hy-jinks' in triple rhyme with 'Clinks', 'Links', and 'Drinks'. Semantically restricted to a boisterous dice drinking game with zero bad-luck or curse meaning.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-309.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-309.1cc00597680306f5fdeba3bbd6b9dcb8b44191c63148938307f9e002d4c9d5c4.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1718 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1718 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -134,11 +171,11 @@
       "catalog_year": null,
       "masthead_year": 1726,
       "linguistic_note": "Negative household-dictionary control on Nathan Bailey's Universal Etymological English Dictionary (1721/1726), the most widely read 18th-century English desktop dictionary in Britain and Colonial America: neither 'JYNX' nor 'IYNX' nor 'JYNG' is entered anywhere at the interfiled I/J boundary.",
-      "analysis_notes": "Primary scan inspected via view_file (CERT-2800-303.png): Panel A confirms 1726 ('MDCCXXVI') 3rd edition title page; Panel B confirms leaf n470 col. 2 where interfiled I/J terminates at 'JUVENTUTE -> JUXTA Position -> IVY -> IWIMPLED -> ... -> IYEVE' and advances immediately to letter K ('KA'). Demonstrates that Kersey's 1706 ornithological 'Jynx' dropped out of standard 18th-century popular lexicography (likewise absent in Samuel Johnson's 1755 Folio Dictionary).",
+      "analysis_notes": "Primary scan verification: Title/masthead scan confirms 1726 ('MDCCXXVI') 3rd edition title page; Page scan confirms leaf n470 col. 2 where interfiled I/J terminates at 'JUVENTUTE -> JUXTA Position -> IVY -> IWIMPLED -> ... -> IYEVE' and advances immediately to letter K ('KA'). Demonstrates that Kersey's 1706 ornithological 'Jynx' dropped out of standard 18th-century popular lexicography (likewise absent in Samuel Johnson's 1755 Folio Dictionary).",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-303.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-303.74f402c615656a35f2cce9c12b1a63ab0c08186cf4dd5e484659bbec2a3ce2ca.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1726 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1726 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -167,11 +204,11 @@
       "catalog_year": null,
       "masthead_year": 1758,
       "linguistic_note": "",
-      "analysis_notes": "Trap C Falsification (Scientific Taxon Homograph): Primary scan inspected via view_file (CERT-2800-314.png). Hundreds of 18th- and 19th-century archival hits for 'Jynx' or 'Yunx' in natural-history serials, encyclopedias, and British/European bird guides derive from Linnaeus's 1758 zoological genus '53. JYNX' (Jynx torquilla, often emended 'Yunx torquilla' in 19th-c. British ornithology as in Yarrell 1843). Every such attestation describes bill/tongue/foot anatomy, ant-eating habits, or neck-twisting hiss defense — never 'bad luck', 'hoodoo', or 'curse' (and note the wryneck is strictly an Old World Eurasian/African bird, entirely absent from North America!).",
+      "analysis_notes": "Scientific taxon homograph audit: Primary scan verification: Hundreds of 18th- and 19th-century archival hits for 'Jynx' or 'Yunx' in natural-history serials, encyclopedias, and British/European bird guides derive from Linnaeus's 1758 zoological genus '53. JYNX' (Jynx torquilla, often emended 'Yunx torquilla' in 19th-c. British ornithology as in Yarrell 1843). Every such attestation describes bill/tongue/foot anatomy, ant-eating habits, or neck-twisting hiss defense — never 'bad luck', 'hoodoo', or 'curse' (and note the wryneck is strictly an Old World Eurasian/African bird, entirely absent from North America!).",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-314.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-314.2f363fddc836cb8c79c39e971fd42e82422ebdad66a4d4e6e0d82f4a651334c0.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1758 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1758 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -199,12 +236,12 @@
       "masthead_date_verified": true,
       "catalog_year": null,
       "masthead_year": 1808,
-      "linguistic_note": "Codifies Scots 'HY-JINKS' alongside simplex Scots verb/noun 'jink' ('to elude, dodge, cheat, play a trick; a quick turn or prank', skeleton SNK = 1.00 match with 'jinx') in Jamieson's 1808 Scottish Dictionary: explicitly documents the chance/dice-lot mechanism ('throwing the dice, in order to determine who shall empty the cup'), bridging playful tavern pranks/forfeits with gambler's luck vocabulary, though still lacking the American 'hoodoo/hex' sense.",
-      "analysis_notes": "Primary scan inspected via view_file (CERT-2800-310.png): Panel A verifies 1808 Edinburgh University Press Vol. I title page; Panel B verifies leaf n664 col. 2 'HY-JINKS, s.' citing Ramsay and cross-referencing 'Whigmaleerie'. Simplex Scots stem 'jink' yields exact consonant skeleton SNK (edit distance 0, candidate_viable=True; plural 'jinks' = 0.75).",
+      "linguistic_note": "Codifies Scots 'HY-JINKS' alongside simplex Scots verb/noun 'jink' ('to elude, dodge, cheat, play a trick; a quick turn or prank') in Jamieson's 1808 Scottish Dictionary, documenting dice-lot tavern forfeits ('throwing the dice, in order to determine who shall empty the cup') without any American 'hoodoo/curse' sense.",
+      "analysis_notes": "Primary scan verification: 1808 Edinburgh University Press Vol. I title page and leaf n664 col. 2 'HY-JINKS, s.' citing Ramsay and cross-referencing 'Whigmaleerie'.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-310.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-310.7bfc9cacb2b81a947f19e250191163f922c3c2acfb154d69f880f0b138699b8f.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1808 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1808 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -233,11 +270,11 @@
       "catalog_year": null,
       "masthead_year": 1815,
       "linguistic_note": "Literary anglicization and transatlantic popularization of Scots 'hy-jinks' as 'High Jinks' in Walter Scott's Guy Mannering (1815), making 'high jinks' (and playful back-formed contrasts like 'low jinks' / San Francisco Bohemian Club 'Low Jinks' from the 1870s-1900s, and the Aug. 13, 1909 Boston American pun 'high jinks / low-down jinks / Double Jinx') universally familiar in 19th-century American English.",
-      "analysis_notes": "Primary scan inspected via view_file (CERT-2800-311.png): Panel A confirms 1815 Edinburgh first-edition Vol. II imprint; Panel B confirms unclipped p. 264 text describing 'High Jinks' dice lots and tavern forfeits. Scores KSNKS vs. SNK (edit distance 2, similarity 0.60, candidate_viable=True; head noun 'Jinks' scores SNKS, similarity 0.75, candidate_viable=True). Establishes how 'jinks' entered general Anglo-American colloquial awareness without itself meaning 'evil spell/bad-luck bringer' prior to the 1887-1888 'Jinks Hoodoo' fusion.",
+      "analysis_notes": "Primary scan verification: 1815 Edinburgh first-edition Vol. II imprint and unclipped p. 264 text describing 'High Jinks' dice lots and tavern forfeits. Establishes how festive 'jinks' entered Anglo-American colloquial awareness without meaning 'bad-luck bringer' prior to the 1887–1888 'Jinks Hoodoo' fusion.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-311.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-311.6ef503b2674ef4c382fb2006ac40625ca343f79ea1159c6f3d277de1ffb74172.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1815 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1815 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -266,11 +303,11 @@
       "catalog_year": null,
       "masthead_year": 1828,
       "linguistic_note": "Tests 19th-century American household dictionary transmission in Noah Webster's foundational 1828 American Dictionary: 'JYNX' (and 'IYNX') is completely absent; the wryneck appears only under 'WRYNECK' as Linnaean variant 'Yunx torquilla' with zero mention of spells, witchcraft, or bad luck.",
-      "analysis_notes": "Primary scan inspected via view_file (CERT-2800-304.png): Panel A verifies 1828 S. Converse Vol. II title page; Panel B verifies leaf n20 where letter J concludes at 'JUXTAPOSITION' in column 3 and transitions directly to centered header 'K.' ('K, the eleventh letter of the English Alphabet'). Eliminates Webster 1828 as a possible American print vector for 'jynx'.",
+      "analysis_notes": "Primary scan verification: Title/masthead scan verifies 1828 S. Converse Vol. II title page; Page scan verifies leaf n20 where letter J concludes at 'JUXTAPOSITION' in column 3 and transitions directly to centered header 'K.' ('K, the eleventh letter of the English Alphabet'). Eliminates Webster 1828 as a possible American print vector for 'jynx'.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-304.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-304.2cea50efae46021722b9b402b8bc5cb282048796cf39916feaf0618c520bacea.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1828 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1828 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -301,9 +338,9 @@
       "linguistic_note": "",
       "analysis_notes": "Negative Americanism lexicon control: zero jinx or bad-luck jinks in Bartlett's J section, confirming post-1887 emergence.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-320.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-320.1d74f3ab39e507ec04768b752099235020091b09c1a71d01333c4dbccdbc37f4.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1848 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1848 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -332,11 +369,11 @@
       "catalog_year": null,
       "masthead_year": 1855,
       "linguistic_note": "",
-      "analysis_notes": "Trap C & Folk-Song Myth Falsification: Primary scan inspected via view_file (CERT-2800-315.png). First, kills 1850s fiction hits for 'Jinx' (including Dec. 8, 1855 Ballou's Pictorial 'Aristides Jinx' and Wikipedia's oft-noted Sept. 1857 Ballou's Dollar Monthly Vol. 6, No. 3, p. 276 'Selling a Broker' 'Mr. Jinx', https://archive.org/details/sim_ballous-monthly-magazine_1857-09_6_3/page/n70/mode/1up): these are purely comic phonetic respellings of the stock surname 'Jinks' with zero supernatural or bad-luck meaning. Second, audits De Witt's 1868 Captain Jinks Songster directly: Captain Jinks is a bankrupt, cowardly military dandy ('live beyond my means', runs when the enemy comes), NOT a supernatural bad-luck bringer — refuting naive claims that the 1868 song alone meant 'jinx = bad luck' without the subsequent 1887-1888 'Jinks Hoodoo' fusion.",
+      "analysis_notes": "Onomastic and comic-song context audit: Primary scan verification: First, kills 1850s fiction hits for 'Jinx' (including Dec. 8, 1855 Ballou's Pictorial 'Aristides Jinx' and Wikipedia's oft-noted Sept. 1857 Ballou's Dollar Monthly Vol. 6, No. 3, p. 276 'Selling a Broker' 'Mr. Jinx', https://archive.org/details/sim_ballous-monthly-magazine_1857-09_6_3/page/n70/mode/1up): these are purely comic phonetic respellings of the stock surname 'Jinks' with zero supernatural or bad-luck meaning. Second, audits De Witt's 1868 Captain Jinks Songster directly: Captain Jinks is a bankrupt, cowardly military dandy ('live beyond my means', runs when the enemy comes), NOT a supernatural bad-luck bringer — refuting naive claims that the 1868 song alone meant 'jinx = bad luck' without the subsequent 1887-1888 'Jinks Hoodoo' fusion.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-315.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-315.fb6b5aabbaccd7ca185fb8ee8547cd9c63df745901aebd3623d00601766384b3.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1855 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1855 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -367,9 +404,9 @@
       "linguistic_note": "",
       "analysis_notes": "Negative criminal-cant sweep of the genuine May 23, 1859 first edition of Matsell's Vocabulum (pp. 46-47, JACOBITE through JURK): zero entries for jinx, jinks, or jynx.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-319.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-319.67df28326029eb13b10f06320edbc28b957f1ca1751f368d7e68a48700d50d54.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1859 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1859 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -398,11 +435,11 @@
       "catalog_year": null,
       "masthead_year": 1860,
       "linguistic_note": "Tests mid-19th-century American unabridged lexicography in Worcester's 1860 Dictionary of the English Language (Webster's chief rival in the 'Dictionary Wars'): letter J ends at 'JUXTAPOSITION -> JUZAIL -> JYMOLD' with zero 'JYNX' entry (and p. 1680 'YUNX' glosses only the wryneck bird).",
-      "analysis_notes": "Primary scan inspected via view_file (CERT-2800-305.png): Panel A confirms 1860 Boston imprint; Panel B confirms p. 796 col. 3 bottom ('JU-ZAIL' -> 'JY'MOLD, a. See GIMMAL. Shak.') at the close of letter J. Confirms neither side of the 1860 American Dictionary Wars transmitted a 'jynx = spell/charm' entry to 19th-century American readers or journalists.",
+      "analysis_notes": "Primary scan verification: Title/masthead scan confirms 1860 Boston imprint; Page scan confirms p. 796 col. 3 bottom ('JU-ZAIL' -> 'JY'MOLD, a. See GIMMAL. Shak.') at the close of letter J. Confirms neither side of the 1860 American Dictionary Wars transmitted a 'jynx = spell/charm' entry to 19th-century American readers or journalists.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-305.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-305.f4a8311af87834d4c56c4a72e19d491edde46e5836ce6e67fb898dbe7d92494e.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1860 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1860 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -431,11 +468,11 @@
       "catalog_year": null,
       "masthead_year": 1865,
       "linguistic_note": "Tests the landmark 1864 'Webster-Mahn' Unabridged (standard newsroom desk dictionary across post-bellum American newspapers through 1890): letter J ends on p. 735 col. 3 at 'Juxtaposition -> Juzail' -> Jy'mold' with zero 'Jynx' or 'Iynx' headword (only p. 1538 'Yunx, n. [NL., Gr. ἴυγξ.] (Ornith.) A genus of birds comprising the wryneck').",
-      "analysis_notes": "Primary scan inspected via view_file (CERT-2800-306.png): Panel A verifies 1865 G. & C. Merriam Springfield title leaf and 1864 copyright notice; Panel B verifies p. 735 col. 3 bottom terminating at 'Juzail'' and 'Jy'mold' directly above the running orthoepic key before letter K opens on p. 736 (leaf n811). Proves post-Civil War American newsrooms could not have looked up 'jynx' = 'charm/spell' in Webster's Unabridged.",
+      "analysis_notes": "Primary scan verification: Title/masthead scan verifies 1865 G. & C. Merriam Springfield title leaf and 1864 copyright notice; Page scan verifies p. 735 col. 3 bottom terminating at 'Juzail'' and 'Jy'mold' directly above the running orthoepic key before letter K opens on p. 736 (leaf n811). Proves post-Civil War American newsrooms could not have looked up 'jynx' = 'charm/spell' in Webster's Unabridged.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-306.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-306.f4b9af47e4be2eb74ad27240abebf574b5cd651c3b79556262daca244eb3dec4.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1865 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1865 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -450,7 +487,7 @@
       "verified_by_agent": "DRAgNEt Archival Pipeline",
       "human_verified_by": null,
       "human_verified_date": null,
-      "external_recognition": null,
+      "external_recognition": "Cited by Barry Popik on ADS-L (12 Jan. 2004) and Gerald L. Cohen, Comments on Etymology (Oct. 2001, p. 242; Vol. 39, No. 6–7, Mar./Apr. 2010, pp. 7–26).",
       "publication_year": 1869,
       "date_display": "1869",
       "sort_date": "1869-01-01",
@@ -466,9 +503,9 @@
       "linguistic_note": "Popular comic music-hall character name 'Captain Jinks of the Horse Marines' (words popularized in America in 1868 by William Horace Lingard; music by T. Maclagan), whose Verse 3 refrain ('Oh that's the curse of the army') associated 'Jinks' with comic military incompetence, debt, and 'the curse'.",
       "analysis_notes": "Scan-verified engraved sheet-music score of T. Maclagan's 'Captain Jinks' (St. Louis: Balmer & Weber, 206 N. Fifth St., c. 1869), printing in full Verse 3 ('Oh that's the curse of the army') invoked by Barry Popik as an onomastic seed for 'jinx'. Cross-collated against Robert M. De Witt's 1868 songbook The Captain Jinks, of the Horse Marines, Songster: Containing The Great Lingard's Most Popular Songs (New York, deposited 1868; https://archive.org/details/IA.TheCaptainJinksOfTheHorseMarinesSongster.405027, pp. 3-4, printing the song 'By permission of Wm. Hall & Son, No. 543 Broadway'). Also exposes a Trap-A catalog misdate on Connecticut College Digital Commons's Lee & Walker sheet-music copy (https://archive.org/details/sm_captainjinks, cataloged '1856'), whose back-cover song list advertises Meyerbeer's L'Africaine (premiered April 1865) and Eastburn's 'Oil on the Brain' (1865), proving publication c. 1868-1869.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-201.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-201.20d3fa4d0b48c1dfacb8071b9c697b633d6627fa1298a40afe67b968d4c27206.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1869 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1869 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -499,9 +536,9 @@
       "linguistic_note": "Late-19th-century American sporting/theatrical catchphrase use of 'Captain Jinks [of the Horse Marines]' as a stock slang persona for a brazen sponge, deadbeat, or luckless dandy ('Jeremy Diddler').",
       "analysis_notes": "Demonstrates how rapidly Lingard's 1868 music-hall hit entered American vernacular banter in the nation's premier sporting and theatrical weekly. Here 'Jinks' / 'Captain Jinks of the Horse Marines' functions as an insolent catchphrase of an impecunious sponge ('Jeremy Diddler'), not yet denoting an occult bad-luck charm or curse—showing that an additional semantic hinge (supplied by 'Jinks Hoodoo' in the 1880s-1890s) was required to shift 'Jinks' from deadbeat dandy to 'bad-luck Jonah'.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-202.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-202.d836e185e4e7d4cb4a76e637cc02a9ee825f6f72f643c3ffd319e8e03cb3bee0.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1869 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1869 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -530,11 +567,11 @@
       "catalog_year": null,
       "masthead_year": 1889,
       "linguistic_note": "Decisive negative test of the flagship late-19th-century encyclopedic American lexicon (The Century Dictionary, Vol. III, 1889) right on the eve of 1890s-1900s sportswriting: (1) there is NO headword 'jynx' anywhere at the end of letter J (p. 3260 jumps from 'Jyngidae, Jynginae' to East Indian 'jyntee' and 'Jysse† / jyst†'); (2) under 'Iynx' (p. 3206), the pronunciation is diphthongal '(i'ingks)' (/aɪɪŋks/, not /dʒɪŋks/), and the definition is strictly ornithological ('A genus of Picidae, the wrynecks'), with zero 'charm or spell' gloss.",
-      "analysis_notes": "Primary scan inspected via view_file (CERT-2800-307.png): Panel A confirms 1889 Century Co. Part XI imprint; Top Panel B confirms p. 3206 'Iynx (i'ingks)' with purely taxonomic woodpecker definition and Greek cry-etymology (< ἰύζειν); Bottom Panel B confirms Part XII p. 3260 end of letter J lacking 'jynx'. Refutes the hypothesis that Century Dictionary (1889) supplied 'jynx = charm or spell' to 1890s American sportswriters.",
+      "analysis_notes": "Primary scan verification: Title/masthead scan confirms 1889 Century Co. Part XI imprint; Upper page scan confirms p. 3206 'Iynx (i'ingks)' with purely taxonomic woodpecker definition and Greek cry-etymology (< ἰύζειν); Lower page scan confirms Part XII p. 3260 end of letter J lacking 'jynx'. Refutes the hypothesis that Century Dictionary (1889) supplied 'jynx = charm or spell' to 1890s American sportswriters.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-307.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-307.8ce0938d800cdeb0598bc2cc8a0c815d3629cac73d1c677b85a245d6802725d1.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1889 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1889 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -563,11 +600,11 @@
       "catalog_year": null,
       "masthead_year": 1889,
       "linguistic_note": "",
-      "analysis_notes": "Trap C Falsification (Newspaper Joke-Column Surname & Sporting Club Personal Nickname): Primary scan inspected via view_file (CERT-2800-316.png). Pre-1906 sporting-book and newspaper searches for exact 'Jinx' return two deceptive proper-noun classes: (1) syndicated newspaper humor dialogues featuring stock domestic couples 'Mr. Jinx / Mrs. Jinx' (variant of 'Mr. & Mrs. Jinks', e.g., May 9, 1889 Oakland Tribune p. 1); and (2) real-person personal nicknames such as Boston journalist/clubman Charles H. 'Jinx' Taylor Jr. listed as 'JINX TAYLOR.' in the 1890 Boston Athletic Association Year Book. Both are strictly proper names with zero lexical 'bad-luck' sense.",
+      "analysis_notes": "Personal-surname and nickname homograph audit: Primary scan verification: Pre-1906 sporting-book and newspaper searches for exact 'Jinx' return two deceptive proper-noun classes: (1) syndicated newspaper humor dialogues featuring stock domestic couples 'Mr. Jinx / Mrs. Jinx' (variant of 'Mr. & Mrs. Jinks', e.g., May 9, 1889 Oakland Tribune p. 1); and (2) real-person personal nicknames such as Boston journalist/clubman Charles H. 'Jinx' Taylor Jr. listed as 'JINX TAYLOR.' in the 1890 Boston Athletic Association Year Book. Both are strictly proper names with zero lexical 'bad-luck' sense.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-316.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-316.bd940103a5c9df8d64b1a8d3d0e54748526d584626d71322f5b6ff8709d953c8.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1889 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1889 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -582,7 +619,7 @@
       "verified_by_agent": "DRAgNEt Archival Pipeline",
       "human_verified_by": null,
       "human_verified_date": null,
-      "external_recognition": null,
+      "external_recognition": "Published by David Wilton at Wordorigins.org (9 Mar. / 20 Apr. 2021) and independently noted on ADS-L by Fred Shapiro (18 Feb. 2026, 168693.html).",
       "publication_year": 1895,
       "date_display": "19 Mar 1895",
       "sort_date": "1895-03-19",
@@ -598,9 +635,9 @@
       "linguistic_note": "Appellative common-noun generalization ('a genuine \"Jinks Hoodoo\"' = 'bad-luck Jonah at cards and aboard ship') of the stage character 'Jinks Hoodoo, Esq., ... a curse to everybody, including himself' from Archibald Clavering Gunter and Frank Daniels's 1887 musical comedy Little Puck.",
       "analysis_notes": "Crucial stage-to-slang missing link (-16 years vs. 1911 baseline): in Gunter's 1887 farce-comedy Little Puck (toured nationwide through the early 1890s; cf. playbill in Decatur Daily Republican, Jan. 20, 1890: 'Jinks Hoodoo, Esq., brother-in-law to Giltedge, a curse to [everybody]'), the comic character's given name 'Jinks' was fused directly with 'Hoodoo'. By March 19, 1895, card-playing steamship passengers apply 'a genuine \"Jinks Hoodoo\"' with an indefinite article and adjective as a predicate appellative for a person bringing bad luck at cards ('cinch') and at sea—explaining how 'Jinks' absorbed the exact semantic payload of 'hoodoo' before clipping to standalone 'jinks / jinx'.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-203.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-203.cf24aec928819110c8682197cd84f6f49f9c38f4ca3726a190b4b43dbef378a0.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1895 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1895 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -615,7 +652,7 @@
       "verified_by_agent": "DRAgNEt Archival Pipeline",
       "human_verified_by": null,
       "human_verified_date": null,
-      "external_recognition": null,
+      "external_recognition": "Discovered by Douglas G. Wilson on ADS-L (11 Jan. 2004, 035642.html).",
       "publication_year": 1898,
       "date_display": "1 Feb 1898",
       "sort_date": "1898-02-01",
@@ -631,9 +668,9 @@
       "linguistic_note": "American turf pedigree naming convention pairing Frank Daniels's 1887 stage farce character 'Jinks Hoodoo' (Little Puck) with thoroughbred dam Hoodoo (foaled 1891; also dam of Mesmerist and Spellbound).",
       "analysis_notes": "Scan-verifies in Daily Racing Form the thoroughbred pedigree nexus hypothesized by Douglas G. Wilson (ADS-L, Jan. 11, 2004, https://listserv.linguistlist.org/pipermail/ads-l/2004-January/035642.html): the 1896 bay filly Jinks ('by Albert—Hoodoo') campaigned across 1898 turf cards (winning as a 2-to-5 favorite on Aug. 16, 1898, https://archive.org/details/drf1898081601/page/n0/mode/1up: 'Jinks, a 2 to 5 shot, had a tight race of it with Boney Boy, but was cleverly landed a winner'). While proper-noun equonymic here, the recurring racetrack pairing 'Jinks ... out of Hoodoo' reinforced 'Jinks Hoodoo' in the exact turf milieu where detached 'put the jinks on' first surfaced in October 1903 (CERT-2800-103).",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-101.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-101.0c588ea65f75f20ef61552c349a32c840f768748b5ba34d7d6433713a952e4c0.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1898 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1898 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -662,11 +699,11 @@
       "catalog_year": null,
       "masthead_year": 1898,
       "linguistic_note": "",
-      "analysis_notes": "Trap B Falsification (19th-Century Newsprint Dirty-OCR Ghosts): Primary scan inspected via view_file (CERT-2800-317.png). Direct physical-ink verification refutes uninspected pre-1900 full-text newspaper hits for 'jinx': (1) Dec. 4, 1898 St. Louis Post-Dispatch p. 22 prints 'clear of incumbrance;' (broken lead 'inc-' missegmented by IA OCR as 'jinx umbrance:'); (2) Apr. 24, 1899 Lowell Sun p. 9 shoe ad prints 'Box Calf' (broken capital 'B' + 'ox' misread by IA OCR as 'Jinx Calf'); likewise Moore's Rural New-Yorker Vol. 31 (1875, leaf n616, https://archive.org/details/ruralnewyorker31/page/n616/mode/1up) prints 'P. O. Box 5648' (OCR: 'P. O. Jinx 5648') and Lowell Sun Feb. 14, 1895 (leaf n1, https://archive.org/details/lowell-sun-1895-02-14/page/n1/mode/1up) prints 'anxiety' (OCR: 'jinxi^tv'), alongside frequent OCR confusions of 'lynx', 'minx', 'links', and 'jinrikisha'.",
+      "analysis_notes": "Nineteenth-century newsprint OCR audit: Primary scan verification: Direct physical-ink verification refutes uninspected pre-1900 full-text newspaper hits for 'jinx': (1) Dec. 4, 1898 St. Louis Post-Dispatch p. 22 prints 'clear of incumbrance;' (broken lead 'inc-' missegmented by IA OCR as 'jinx umbrance:'); (2) Apr. 24, 1899 Lowell Sun p. 9 shoe ad prints 'Box Calf' (broken capital 'B' + 'ox' misread by IA OCR as 'Jinx Calf'); likewise Moore's Rural New-Yorker Vol. 31 (1875, leaf n616, https://archive.org/details/ruralnewyorker31/page/n616/mode/1up) prints 'P. O. Box 5648' (OCR: 'P. O. Jinx 5648') and Lowell Sun Feb. 14, 1895 (leaf n1, https://archive.org/details/lowell-sun-1895-02-14/page/n1/mode/1up) prints 'anxiety' (OCR: 'jinxi^tv'), alongside frequent OCR confusions of 'lynx', 'minx', 'links', and 'jinrikisha'.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-317.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-317.d65c360c7de1a2fa2a27f8f63de53bebcad3ab1c1ce19a962b81edaff7601e64.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1898 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1898 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -695,11 +732,11 @@
       "catalog_year": null,
       "masthead_year": 1901,
       "linguistic_note": "Pinpoints the exact lexicographical moment when 'Jynx (dʒiŋks) ... 2. transf. A charm or spell' first appeared in an English dictionary: Murray's OED1 Vol. V (1901), reconstructing a singular headword 'Jynx' (/dʒɪŋks/) for Sense 2 solely from Urquhart's 1693 plural 'Jynges'. Because 'Jinks Hoodoo, a curse to everybody' was already circulating in American stage/press usage by January 1888 (13 years BEFORE 1901) and early sporting usage in 1903-1906 spelled the word 'jinks' / 'jinksed' before shifting to '-x', OED1's 1901 'Jynx' could not have originated the American slang idiom, though learned awareness or orthographic attraction (-ks -> -x alongside sphinx/minx/lynx) could at most reinforce the post-1906 '-x' respelling.",
-      "analysis_notes": "Primary scan inspected via view_file (CERT-2800-308.png): Panel A verifies 1901 Oxford Clarendon Press Vol. V imprint; Panel B verifies p. 646 col. 3 'Jynx (dʒiŋks)' with Sense 2 supported by a single quotation in the entire English language (1693 Urquhart 'Jynges' = erotic love-philtres). Explains why 20th-century etymologists later connected 'jinx' to 'jynx = a charm, a spell': they were reading OED1's 1901 entry backward onto an American slang word that had actually grown out of 1888-1904 'Jinks [Hoodoo]'!",
+      "analysis_notes": "Primary scan verification: Title/masthead scan verifies 1901 Oxford Clarendon Press Vol. V imprint; Page scan verifies p. 646 col. 3 'Jynx (dʒiŋks)' with Sense 2 supported by a single quotation in the entire English language (1693 Urquhart 'Jynges' = erotic love-philtres). Explains why 20th-century etymologists later connected 'jinx' to 'jynx = a charm, a spell': they were reading OED1's 1901 entry backward onto an American slang word that had actually grown out of 1888-1904 'Jinks [Hoodoo]'!",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-308.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-308.06457654cd70cfdcc7018868cb1569dcb2c90b72afaba53723010f0a24c5f173.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1901 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1901 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -714,7 +751,7 @@
       "verified_by_agent": "DRAgNEt Archival Pipeline",
       "human_verified_by": null,
       "human_verified_date": null,
-      "external_recognition": null,
+      "external_recognition": "Published by Michael Quinion at World Wide Words (15 Jan. 2011, s.v. jinx).",
       "publication_year": 1903,
       "date_display": "29 Aug 1903",
       "sort_date": "1903-08-29",
@@ -730,9 +767,9 @@
       "linguistic_note": "Attributive baseball-slang transfer of stage-derived 'Jinks Hoodoo' ('a personification of athletic hard luck and one-run pitching losses') inside America's national baseball weekly.",
       "analysis_notes": "Antedates the 1911 curated baseball baseline by 8 years and captures the exact transitional link inside major-league baseball journalism before 'Hoodoo' was clipped away. Washington correspondent Paul W. Eaton applies '\"Mr. Jinks Hoodoo\" stunts' directly to American League pitcher Case Patten's run of one-run hard-luck losses and line-drive injury—proving that 'Jinks Hoodoo' was already established in major-league dugout and press-box parlance two months before detached 'put the jinks on' appeared in Los Angeles turf reporting (CERT-2800-103).",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-102.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-102.0f9168c46f45544dffe6726a290477884f85d958bfb5b0b692ab51b9d8193dd8.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1903 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1903 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -761,11 +798,11 @@
       "catalog_year": 1903,
       "masthead_year": 1903,
       "linguistic_note": "Elliptical clipping of 'Jinks Hoodoo' into bare lowercase 'jinks' within the fixed California racetrack idiom 'put the jinks on' ('to ruin, spoil, or cast bad luck upon a race/betting coup', modeled on 'put the hoodoo / kibosh / Indian sign on').",
-      "analysis_notes": "Earliest scan-verified attestation of detached lowercase 'jinks' in the canonical sporting idiom 'put the jinks on' (-8 years vs. 1911 curated baseline, and 260 days earlier than the July 12, 1904 Los Angeles Times baseball attestation previously treated as earliest). Unquoted lowercase 'put the jinks on' in an Agricultural Park horse-doping report confirms that bare 'jinks' crystallized on Southern California racetracks before crossing onto Pacific Coast League baseball diamonds on the exact same sports desk in July 1904 (CERT-2800-104). Exhaustive 1900–early 1903 Los Angeles Times sweeps confirm earlier 'jinks' tokens are 100% Bohemian/Jonathan Club revels, OCR misreads of golf 'links', or 'Jinks family' jokes.",
+      "analysis_notes": "Genuine DRAgNEt Southern California turf discovery ('almost put the jinks on the second running race at Agricultural Park yesterday'), advancing OED Online's 1911 jinx, n. baseline by 8 calendar years and predating Fred Shapiro's Dec. 11, 1903 SF Chronicle racing citation by 46 days (following Garson O'Toole's Nov. 14, 1900 SF Examiner and Peter Reitan's Apr. 27, 1902 SF Call witnesses).",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-103.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-103.57ff59660ada76e631537fa7b8fdb56d7ad6aca2b6c251d595f23ae25b5183c8.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1903 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1903 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -780,7 +817,7 @@
       "verified_by_agent": "DRAgNEt Archival Pipeline",
       "human_verified_by": null,
       "human_verified_date": null,
-      "external_recognition": null,
+      "external_recognition": "Published by Michael Quinion at World Wide Words (15 Jan. 2011) and cited on ADS-L by Garson O'Toole (8 Aug. 2022).",
       "publication_year": 1904,
       "date_display": "12 Jul 1904",
       "sort_date": "1904-07-12",
@@ -796,9 +833,9 @@
       "linguistic_note": "Transfer of Southern California turf idiom 'put the/a jinks on' onto Pacific Coast League batting slumps ('put a \"jinks\" on the Los Angeles baseball club's batting eyes').",
       "analysis_notes": "Antedates the 1911 curated baseball baseline by 7 years and marks the earliest scan-verified detached 'jinks' ('bad-luck spell / batting slump') in baseball print. Placed in quotation marks ('a \"jinks\"') in connection with Los Angeles Angels (PCL) manager Jim Morley, showing conscious adoption of fresh local sporting slang for a team-wide hitting slump.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-104.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-104.9654b2dfebde21e88a6fb5682430c5fdf6e196e41fde41881329c89f7021553d.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1904 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1904 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -813,7 +850,7 @@
       "verified_by_agent": "DRAgNEt Archival Pipeline",
       "human_verified_by": null,
       "human_verified_date": null,
-      "external_recognition": null,
+      "external_recognition": "Cited with attribution in Merriam-Webster Wordplay ('9 Words from the Magical Realm').",
       "publication_year": 1904,
       "date_display": "11 Aug 1904",
       "sort_date": "1904-08-11",
@@ -827,11 +864,11 @@
       "catalog_year": 1904,
       "masthead_year": 1904,
       "linguistic_note": "Unquoted Pacific Coast baseball-column idiom 'put the jinks on [a player]' ('ruined his fortune/career; brought persistent bad luck upon').",
-      "analysis_notes": "Antedates the 1911 baseline by 7 years and resolves the exact date, newspaper, page, and column of the unattributed 1904 Mike Donlin quotation cited in secondary word-histories (e.g., Merriam-Webster Wordplay, https://www.merriam-webster.com/wordplay/words-were-watching-b-side). One month after quoting '\"jinks\"' (CERT-2800-104), the Los Angeles Times drops quotation marks entirely when commenting on National League outfielder 'Turkey' Mike Donlin's suspension and trade from Cincinnati. Compare the August 3, 1905 Jones County News reprint of the San Francisco Chronicle ('he certainly has put the jinks on me', https://gahistoricnewspapers.galileo.usg.edu/lccn/sn89053071/1905-08-03/ed-1/seq-4/), proving California-to-national newspaper syndication by mid-1905.",
+      "analysis_notes": "Corroborates July 12, 1904 PCL baseball usage on the Los Angeles Times sports desk ('put the jinks on Donlin'), previously cited with attribution in Merriam-Webster Wordplay ('9 Words from the Magical Realm').",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-105.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-105.bd5563769befb2bad99ed61c1f8d97d89616e43bc58605416228c1186f2bb57b.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1904 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1904 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -862,9 +899,9 @@
       "linguistic_note": "",
       "analysis_notes": "1905 British slang negative control: Farmer & Henley record only 'High-jinks' and cant 'Jink' ('coin, chink'), proving bad-luck 'jinks'/'jinx' originated exclusively in the United States.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-321.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-321.e57e315acaf3726673952a423778058cfa20533225380a498c703228c8e64767.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1905 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1905 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -893,11 +930,11 @@
       "catalog_year": 1906,
       "masthead_year": 1906,
       "linguistic_note": "Zero-derived / participial verbalization 'jinksed' (< sporting slang 'jinks' = 'hoodoo, bad-luck spell'), enclosed in quotation marks as emergent California sporting vernacular.",
-      "analysis_notes": "Major pre-1911 verbal breakthrough: antedates the curated 1911 noun baseline by 5 years and antedates the 1912 OED/Etymonline verb baseline ('jinx, v.') by 6 full years. Physical ink inspection of the October 29, 1906 Los Angeles Times sporting page confirms sharp, unmistakable lowercase '\"jinksed\"' in quotation marks ('considered himself \"jinksed\" on this class of fishing for some time'), completely free of broken type or OCR corruption (contrast pre-1911 grain-market OCR ghosts of 'No. 2 mixed' misread as 'jinxed').",
+      "analysis_notes": "Southern California saltwater-angling report ('considered himself \"jinksed\" on this class of fishing for some time'), advancing OED Online's 1917 jinx, v. baseline by 11 calendar years (following Fred Shapiro's Nov. 10, 1904 LA Daily Times baseball 'jinksed', CERT-2800-219).",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-204.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-204.53afcd0111b8f461cf0bebcbf6c50551d1bbd13501d293a990284f0e6710b346.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1906 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1906 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -912,7 +949,7 @@
       "verified_by_agent": "DRAgNEt Archival Pipeline",
       "human_verified_by": null,
       "human_verified_date": null,
-      "external_recognition": null,
+      "external_recognition": "Discovered and posted to ADS-L by Fred Shapiro (8 Aug. 2022, 161943.html).",
       "publication_year": 1907,
       "date_display": "1 Jan 1907",
       "sort_date": "1907-01-01",
@@ -926,11 +963,11 @@
       "catalog_year": 1907,
       "masthead_year": 1907,
       "linguistic_note": "American orthographic respelling of singular/mass 'jinks' /dʒɪŋks/ as monomorphemic 'jinx' to block reanalysis as plural '-s' and visually differentiate bad-luck 'jinx' from San Francisco Bohemian 'High Jinks'.",
-      "analysis_notes": "Earliest scan-verified attestation of <x>-spelled 'jinx' in the bad-luck / hoodoo sense ('put the jinx on me'), antedating the 1911 curated baseline by 4 years and predating the July 29, 1907 San Jose Evening News baseball note by nearly 7 months. Physical ink inspection confirms clear lowercase 'the jinx' (correcting LoC ALTO OCR '*he Jinx') paired explicitly with synonymous 'The Indian sign is upon me.' Note also Oct. 6, 1906 Sporting Life 'Umpire Jinx Bates' (https://digital.la84.org/digital/collection/p17103coll17/id/35893), showing nickname '<Jinx>' already emerging in late-1906 sporting typography.",
+      "analysis_notes": "Earliest verified bad-luck <x>-spelled noun witness ('I stood with Pardee. That put the jinx on me.'), discovered by Fred Shapiro (ADS-L, Aug. 8, 2022), advancing OED Online's 1911 jinx, n. baseline by 4 calendar years, HDAS/Green's 1908 baseline by 1 calendar year, and David Wilton's July 29, 1907 San Jose Evening News bad-luck <x> witness by 6 months and 28 days.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-106.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-106.01ace3c6dddd4b0fe1381755a2128128527868ca927915bfc8a7a266a96bb2fe.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1907 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1907 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -961,9 +998,9 @@
       "linguistic_note": "Count-noun grammaticalization ('a Jinx' = 'a hoodoo / bad-luck omen') facilitated by non-plural '-x' orthography in Southern California sporting reportage.",
       "analysis_notes": "Antedates the 1911 baseline by 4 years and provides a textbook semantic gloss inside a Southern California yacht-racing column: subhead '\"Lemonade\" a Jinx' is immediately defined in the opening sentence as 'proved to be a hoodoo, for the wind played out.' Demonstrates full count-noun syntax ('a Jinx') outside the fixed 'put the jinks/jinx on' frame by August 1907.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-107.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-107.6558c38903bc3956dafe1fee325100c15bbb98acd0c74ec38934e87cdc98e227.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1907 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1907 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -994,9 +1031,9 @@
       "linguistic_note": "",
       "analysis_notes": "Homograph-control audit of the San Francisco Bohemian Club's 'High Jinks' and 'Low Jinks' tradition (1872-1908), drawing on official club historiographer Capt. Robert Howe Fletcher's The Annals of the Bohemian Club (cited at pp. xi, 115). Confirms that Bohemian Club 'High Jinks' (forest drama) and 'Low Jinks' (comic midnight frolic after the Cremation of Care) continue 18th-century Scots 'high jinks' ('boisterous convivial revelry') and never signify 'bad-luck curse'. However, by detaching 'jinks' from 'high' to coin 'low jinks', 'house-jinks', and standalone 'Jinks', California club journalism popularized simplex 'jinks'—setting up the August 13, 1909 Boston American pun ('high jinks, or rather the low-down jinks which the Double Jinx did to-day', CERT-2800-206).",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-205.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-205.07a5e23475c869fa4ec3a061495f96971c75ef414144cd127f009d67599f3278.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1908 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1908 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1024,12 +1061,12 @@
       "masthead_date_verified": true,
       "catalog_year": 1908,
       "masthead_year": 1908,
-      "linguistic_note": "Not applicable (Trap B broken-lead-type OCR hallucination of calendar month 'June' as 'Jinx*').",
-      "analysis_notes": "Adversarial Trap B & Trap A sweep across turf and trade serials: Internet Archive full-text search returns an apparent pre-1911 Daily Racing Form hit ('after running one race Jinx* 10 last') in drf1908082501, alongside drf1911051801 (https://archive.org/details/drf1911051801/page/n0/mode/1up, 'Jinx- 20' = physical ink 'Tuesday, June 20') and drf1912102901 (https://archive.org/details/drf1912102901/page/n1/mode/1up, '(Jinx-ii Topp.x' = physical ink 'Queen Toppy'). High-resolution JP2 inspection of p. 2, col. 2 proves the physical ink reads 'June 10 last'. Parallel Trap A bound-serial checks also falsified Collier's Vol. 54 (https://archive.org/details/colliersnational54unse, cataloged '1888', actual issue Oct. 17, 1914) and Plumbers' Trade Journal Vol. 57 (https://archive.org/details/plumberstradejou5719unse, cataloged '1881', actual volume 1912).",
+      "linguistic_note": "Not applicable (broken-lead-type OCR misread of calendar month 'June' as 'Jinx*').",
+      "analysis_notes": "Archival OCR and bound-serial audit across turf and trade serials: Internet Archive full-text search returns an apparent pre-1911 Daily Racing Form hit ('after running one race Jinx* 10 last') in drf1908082501, alongside drf1911051801 (https://archive.org/details/drf1911051801/page/n0/mode/1up, 'Jinx- 20' = physical ink 'Tuesday, June 20') and drf1912102901 (https://archive.org/details/drf1912102901/page/n1/mode/1up, '(Jinx-ii Topp.x' = physical ink 'Queen Toppy'). High-resolution JP2 inspection of p. 2, col. 2 proves the physical ink reads 'June 10 last'. Parallel bound-serial checks also falsified Collier's Vol. 54 (https://archive.org/details/colliersnational54unse, cataloged '1888', actual issue Oct. 17, 1914) and Plumbers' Trade Journal Vol. 57 (https://archive.org/details/plumberstradejou5719unse, cataloged '1881', actual volume 1912).",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-108.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-108.243e43edca61629c7206a6cbaa483e64b5850210004b28bde18398997572bcad.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1908 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1908 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1060,9 +1097,9 @@
       "linguistic_note": "Compound 'Double Jinx' ('Friday + 13th dual bad-luck spirit'), explicitly contrasted by wordplay with 'high jinks, or rather the low-down jinks' and framed as the evil-spirit foil to the 1908 good-luck charm 'Billiken'.",
       "analysis_notes": "Landmark pre-1911 breakthrough (-2 years vs. 1911 baseline): simultaneously antedates the canonical '-x' orthography 'Jinx' to August 13, 1909, establishes the earliest attested 'double jinx' compound (later echoed in Maysville Daily Public Ledger, July 9, 1912, and Forest Republican, Feb. 18, 1914: '\"double jinx day,\" Friday, the thirteenth'), provides a full metalinguistic gloss ('If you don't know the Double Jinx, allow us to introduce him. He's an evil spirit...'), and overtly puns on 'high jinks' / 'low-down jinks'.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-206.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-206.4df3547a61c9964297e1b80e760753cc4dcf826cda116f9c97ce6b404863d580.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1909 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1909 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1093,9 +1130,9 @@
       "linguistic_note": "Direct Pacific Coast League-to-American League spring-training transmission via Portland Beavers recruit Otis Johnson joining the New York Highlanders/Yankees camp.",
       "analysis_notes": "Antedates the 1911 baseline by 1 year and catches the sociolinguistic vector of West-to-East baseball transmission red-handed: Otis Johnson arrives at the New York Yankees' spring camp straight from the Pacific Coast League's Portland club and is reported as arriving 'in time to put the \"jinks\" on the Yankee Yannigans.' Quotation marks show that New York Times copy editors still treated Pacific Coast baseball 'jinks' as novel slang in March 1910.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-109.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-109.39f5d9309caad47e869bc2e79a5119f1196295697504b910467cfc7ed4ef0a44.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1910 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1910 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1124,11 +1161,11 @@
       "catalog_year": 1910,
       "masthead_year": 1910,
       "linguistic_note": "Midwestern American League adoption of unquoted <x>-spelled 'have a jinx on [hitters]' ('possess a hoodoo/mastery over opposing batters') during March 1910 spring training.",
-      "analysis_notes": "Antedates the 1911 baseline by 1 year and documents unquoted lowercase 'have a jinx on' in Midwestern American League coverage (Detroit Tigers vs. San Antonio in Texas spring training) by March 24, 1910. Masthead verification check: p. 1 front masthead (seq. 1, Panel A) explicitly prints 'THURSDAY, MARCH 24, 1910', whereas p. 6's interior running slug left 'WEDNESDAY, MARCH 23, 1910' un-updated from the previous day's form.",
+      "analysis_notes": "Antedates the 1911 baseline by 1 year and documents unquoted lowercase 'have a jinx on' in Midwestern American League coverage (Detroit Tigers vs. San Antonio in Texas spring training) by March 24, 1910. Masthead verification check: p. 1 front masthead (seq. 1, Title/masthead scan) explicitly prints 'THURSDAY, MARCH 24, 1910', whereas p. 6's interior running slug left 'WEDNESDAY, MARCH 23, 1910' un-updated from the previous day's form.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-110.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-110.176ff81827379b10c3af21365e91ef2a1495b6980ba8f600bf87011c138ca03f.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1910 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1910 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1159,9 +1196,9 @@
       "linguistic_note": "Banner-headline personification ('OLD JINX' = 'hard luck') in California championship prizefight journalism ahead of the July 4, 1910 Jeffries–Johnson bout.",
       "analysis_notes": "Antedates the 1911 baseline by 1 year and demonstrates banner-headline personification of 'OLD JINX' in boxing coverage (equated in-text with 'hard luck ... camping on the trail of Jim Jeffries'). Collates with the March 29, 1910 San Francisco Call p. 11 report on Chicago Cubs second baseman Johnny Evers ('ever careful of the \"jinx\"', https://www.loc.gov/resource/sn85066387/1910-03-29/ed-1/?sp=11) and the May 25, 1910 Spokane Press p. 3 boxing report on promoter 'Sunny Jim' Coffroth ('brand new \"jinx\"', https://www.loc.gov/resource/sn88085947/1910-05-25/ed-2/?sp=3).",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-111.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-111.15561add0345eeebc8eb2665752fef3ecb750ce9cbddf6b353c7396dd099b976.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1910 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1910 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1176,7 +1213,7 @@
       "verified_by_agent": "DRAgNEt Archival Pipeline",
       "human_verified_by": null,
       "human_verified_date": null,
-      "external_recognition": null,
+      "external_recognition": "Posted to ADS-L by Peter Reitan (8 Aug. 2022, 161938.html).",
       "publication_year": 1910,
       "date_display": "28 May 1910",
       "sort_date": "1910-05-28",
@@ -1192,9 +1229,9 @@
       "linguistic_note": "Baseball clubhouse slang 'jinks' (n.) and causative participial verb 'get 'em jinksed' ('afflict a ball club with a bad-luck hoodoo to make them lose games').",
       "analysis_notes": "Scan-verified original May 28, 1910 Saturday Evening Post serial publication of Allen Sangree's famous baseball story (antedating the 1911 noun baseline by 1 year and the 1912 verb baseline by 2 years). Crucially, the 1910 magazine text spells both the title/noun ('The Jinks', 'put a jinks on this club') and the causative verb ('get 'em jinksed') with '-ks-', whereas Sangree's 1911 hardcover collection (CERT-2800-211) systematically respells both to 'jinx' and 'jinxed' (and renames manager 'McGuigan' to 'McNabb').",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-207.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-207.911048727142fc855701a97c50bb7d8873fbfe9686485b1fc0c082e3775cf626.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1910 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1910 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1225,9 +1262,9 @@
       "linguistic_note": "Direct California spring-training borrowing into Chicago baseball journalism: the White Sox trained in California starting in February 1910 and brought 'the same old jinx that has followed the White Sox since February' back to Chicago.",
       "analysis_notes": "Antedates the 1911 baseline by 1 year and pinpoints the exact historical mechanism by which '<jinx>' entered Chicago Daily Tribune baseball prose (just 4 days after I. E. Sanborn's June 2, 1910 Tribune appearance, https://archive.org/details/per_chicago-daily-tribune_1910-06-02_69_131/page/n11/mode/1up, and syndicated the same day in the June 6, 1910 New York Times, https://archive.org/details/sim_new-york-times_1910-06-06_59_19126/page/n8/mode/1up). Sanborn explicitly dates the White Sox's 'jinx' to 'February'—when Comiskey's club departed for its famous 1910 California spring-training tour.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-112.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-112.0fdf70396d491a7eaea81ce8709599c5a4758e5da5bb8b06ed4719cacc107fc4.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1910 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1910 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1258,9 +1295,9 @@
       "linguistic_note": "National League specialization of personal 'jinx' ('an opposing pitcher who habitually hexes or beats a particular club', e.g., Cardinals left-hander Slim Sallee as 'the Chicago \"jinx\"').",
       "analysis_notes": "Antedates the 1911 baseline by 1 year and illustrates both senses of baseball 'jinx' in a single National League game lead (Cardinals vs. Cubs): subhead 'Finds a Jinx to Do Up Roger [Bresnahan]' (an unlucky charm/hex) alongside body text 'Harry Sallee, who is regarded as the Chicago \"jinx\"' (a nemesis pitcher who consistently beats one club). Collates with the May 31, 1910 St. Louis Post-Dispatch leaf 16 attestation ('Guess I must have the jinx on me', https://archive.org/details/per_st-louis-post-dispatch_1910-05-31_62_284/page/n16/mode/1up).",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-113.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-113.111fb0ae6a99c8a74c5ac7842cf4119450fdb17dafb4d906d82c3687ffaf83de.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1910 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1910 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1291,9 +1328,9 @@
       "linguistic_note": "Ring Lardner's vernacular Chicago baseball prose naturalizing unquoted '<jinx>' ('Doc [White] had the old jinx on his fellow townsmen') across syndicated Midwestern sporting columns.",
       "analysis_notes": "Antedates the 1911 baseline by 1 year and provides a bylined Ring Lardner ('BY R. W. LARDNER') attestation in the Chicago Daily Tribune deploying unquoted 'had the old jinx on' for White Sox left-hander Guy 'Doc' White dominating his hometown Washington Senators. Lardner's adoption of unquoted '<jinx>' in mid-1910 helped propel the <x> spelling from beat-writer slang into mainstream American literary humor.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-114.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-114.6e95a14bb62c8480322b4d6d16256909ab4fbfc426b0f86e97c169bb2bbbc990.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1910 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1910 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1324,9 +1361,9 @@
       "linguistic_note": "Phonological confirmation of monosyllabic /dʒɪŋks/ via triple rhyme 'drinks : jinx : links' at the exact moment The Sporting Life switched from '<jinks>' to '<jinx>'.",
       "analysis_notes": "Antedates the 1911 baseline by 1 year and marks the earliest scan-verified <x>-spelled 'jinx' in The Sporting Life (succeeding July 16, 1910 'holds a jinks', https://digital.la84.org/digital/collection/p17103coll17/id/29599, and followed rapidly by Dec. 24, 1910 'with a jinx's awful whims', https://digital.la84.org/digital/collection/p17103coll17/id/28770, Apr. 22, 1911 John B. Foster 'Is there a jinx loose?', https://digital.la84.org/digital/collection/p17103coll17/id/27855, and Nov. 4, 1911 'Charley Faust, the jinx destroyer', https://digital.la84.org/digital/collection/p17103coll17/id/27122). St. Louis sportswriter H. W. Lanigan's verse ('drinks / jinx / links') locks in the pronunciation /dʒɪŋks/ on the eve of the 1910 World Series (alluding to the Chalmers 'benzine cart' batting-title race between Ty Cobb and Nap Lajoie).",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-115.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-115.a83ad800521370b9b8a89975fe1583b9153f4909791447fea7277d6eea3052b9.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1910 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1910 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1357,9 +1394,9 @@
       "linguistic_note": "Real-time editorial-page orthographic conversion from plural-looking '<jinks>' (Oct. 18, 1910) to '<JINX>' / '<jinx>' (Oct. 19, 1910, still retaining plural verb agreement 'THE JINX GET') during the 1910 Cubs–Athletics World Series.",
       "analysis_notes": "Antedates the 1911 baseline by 1 year and captures a remarkable 24-hour orthographic micro-transition on the Chicago Daily Tribune's main editorial page during the 1910 World Series: on Oct. 18, 1910 (p. 8, https://archive.org/details/per_chicago-daily-tribune_1910-10-18_69_249/page/n7/mode/1up), the editorial page explained sporting-department '<jinks>' to general readers ('a jinks, as we understand our neighbors in the sporting department, is the little half sister of Clotho, Lachesis, and Atropos assigned to ball players'); the very next morning (Oct. 19, 1910), reporting Mordecai 'Three Finger' Brown's Game 2 loss to Jack Coombs, the editorial page switched spelling to 'THE JINX GET MR. BROWN ... succumbed to the jinx', preserving plural verb agreement ('GET') as morphosyntactic residue of earlier 'jinks'.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-116.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-116.218c15f6d6c81a6c8e251a866eca4bfd2d102730cf5894e92c17287e4ffc59fa.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1910 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1910 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1390,9 +1427,9 @@
       "linguistic_note": "Syndicated American League umpire folklore ('putting the \"jinx\" on himself' by violating a pitcher's pre-game warm-up superstition).",
       "analysis_notes": "Antedates the 1911 baseline by 1 year in the Washington Evening Star via American League umpire Billy Evans's nationally syndicated off-season feature on Philadelphia Athletics ace Chief Bender and catcher Ira Thomas. Physical ink inspection confirms lowercase '\"jinx\"' (correcting LoC ALTO OCR '\"Jinx\"'), demonstrating how post-1910 World Series syndication broadcast ballpark superstition terminology into family Sunday newspapers nationwide.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-117.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-117.eb6b708a214345a1f7921c40ba55ad5cd6e89514a7c4c06bad4df0c4fffba3c9.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1910 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1910 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1421,11 +1458,11 @@
       "catalog_year": 1911,
       "masthead_year": 1911,
       "linguistic_note": "Editorial standardization of May 1910 'jinks / jinksed' (CERT-2800-207) to 'jinx / jinxed' in G. W. Dillingham's autumn 1911 hardcover edition.",
-      "analysis_notes": "Side-by-side textual collation with CERT-2800-207 (May 28, 1910 Saturday Evening Post, explicitly acknowledged at top of leaf 11 copyright verso: 'THE JINX.—Copyright, 1910 ... by the Curtis Publishing Company') proves that between May 1910 and September 1911 ('Important New Books', Publishers' Weekly, Sept. 30, 1911), publisher G. W. Dillingham and Sangree systematically converted 'jinks' -> 'jinx' and 'jinksed' -> 'jinxed'—supplying a second pre-1912 book attestation of transitive causative 'get 'em jinxed'. Cross-shard copyright calibration (2800-C): G. W. Dillingham 1911 volume reprints Curtis Publishing Co. 1910 story 'The Jinks' retitled 'The Jinx'.",
+      "analysis_notes": "Side-by-side textual collation with CERT-2800-207 (May 28, 1910 Saturday Evening Post, explicitly acknowledged at top of leaf 11 copyright verso: 'THE JINX.—Copyright, 1910 ... by the Curtis Publishing Company') proves that between May 1910 and September 1911 ('Important New Books', Publishers' Weekly, Sept. 30, 1911), publisher G. W. Dillingham and Sangree systematically converted 'jinks' -> 'jinx' and 'jinksed' -> 'jinxed'—supplying a second pre-1912 book attestation of transitive causative 'get 'em jinxed'. Edition copyright collation: G. W. Dillingham 1911 volume reprints Curtis Publishing Co. 1910 story 'The Jinks' retitled 'The Jinx'.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-211.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-211.686df7708a2eda4fd59a77e3f1569fc291083afcbea08bd5320eca6f1d55332f.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1911 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1911 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1454,11 +1491,11 @@
       "catalog_year": 1911,
       "masthead_year": 1911,
       "linguistic_note": "Standardized '-x-' verbal participle 'jinxed' paired in synonymous apposition with 'hoodooed' in Munsey pulp fiction.",
-      "analysis_notes": "Antedates the 1912 OED/Etymonline verb baseline ('jinx, v.') by at least 7 months, and supplies the earliest scan-verified '-x-' spelling of verbal 'jinxed' (May 1911, four months prior to G. W. Dillingham's September 1911 book edition of Sangree's The Jinx; also followed in baseball journalism by The Atlanta Constitution, Aug. 20, 1911: 'four straight \"jinxed affairs\"'). The appositional pairing 'We're hoodooed, jinxed!' explicitly glosses the newer verb via established 'hoodooed'.",
+      "analysis_notes": "Earliest verified <x>-spelled verbal inflection ('We're hoodooed, jinxed!') in pulp baseball fiction (The Cavalier, May 1911, p. 593), advancing OED Online's 1917 jinx, v. baseline by 6 calendar years.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-208.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-208.04c7ba40efecc7e8eb41ff5dd59d5387e1528db4b051dfd4551b75f421fa56da.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1911 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1911 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1489,9 +1526,9 @@
       "linguistic_note": "Tautological synonym compound 'hoodoo jinx' (reversing the 1887-1895 'Jinks Hoodoo' order once 'jinx' became the head noun).",
       "analysis_notes": "Earliest scan-verified attestation of the compound 'hoodoo jinx' (August 27, 1911; later attested in Atlanta Georgian, Oct. 25, 1914, Salem News, Sept. 8, 1915, and Musical America, Apr. 25, 1925). Multimodal scan inspection corrected an OCR misread in the digitized layer ('number 33' -> physical ink 'number 13'). Notice the structural inversion from 1895 'Jinks Hoodoo' (head noun 'Hoodoo', modifier 'Jinks'; CERT-2800-203) to 1911 'hoodoo jinx' (head noun 'jinx', modifier 'hoodoo').",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-209.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-209.d89dd8bda20f3170066a521654814e81a1c04bfeb501f64e1cd13c9941a7328e.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1911 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1911 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1522,9 +1559,9 @@
       "linguistic_note": "1911 New York vaudeville/burlesque song-and-ragtime diffusion pairing stage number '\"Jinx\"' with Irving Berlin and Ted Snyder's hit '\"That Mysterious Rag\"' (1911).",
       "analysis_notes": "Documents the late-summer 1911 theatrical crossover of 'jinx' in Variety: one week after Variety's August 26, 1911 St. Louis report ('\"JINX\" DOWN AND OUT ... ever since the \"jinx\" was put down and out early this summer', Vol. 23, No. 12, p. 17), this September 2, 1911 burlesque review documents a dedicated musical number titled '\"Jinx\"' (sung by Luella Temple) in the exact same review column as Irving Berlin & Ted Snyder's 'That Mysterious Rag' (1911; https://archive.org/details/sm_thatmysteriousrag)—a pairing echoed in Franklin P. Adams's 1912 verse collection In Other Words (https://archive.org/details/inotherwords00adamrich, leaf 31: 'You're his Jonah, you're his Jinx! On the court or on the links', alongside '\"That Mysterious Rag\"').",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-210.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-210.0a621461765445a793645a45f140e976216cd3249a36e61ec9f26a7b15d06ece.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1911 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1911 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1543,7 +1580,7 @@
       "publication_year": 1912,
       "date_display": "Mar 1912",
       "sort_date": "1912-03-01",
-      "short_gloss": "jinx in Christy Mathewson (with Introduction by John N. Wheeler, dated March 1912), Pitching in a Pinch; or, Baseball from the Inside (New Y",
+      "short_gloss": "jinx in Christy Mathewson, Pitching in a Pinch; or, Baseball from the Inside (New York: Putnam's / Grosset & Dunlap, 1912), Ch. XI",
       "source_publication": "Christy Mathewson (with Introduction by John N. Wheeler, dated March 1912), Pitching in a Pinch; or, Baseball from the Inside (New York: Copyright 1912 by Christopher Mathewson, G. P. Putnam's Sons / Knickerbocker Press plates; Grosset & Dunlap issue)",
       "source_archive": "Internet Archive (pitchinginpincho00mathiala)",
       "source_url": "https://archive.org/details/pitchinginpincho00mathiala/page/232/mode/1up",
@@ -1553,11 +1590,11 @@
       "catalog_year": 1912,
       "masthead_year": 1912,
       "linguistic_note": "Canonical 1912 Major League Baseball folk-lexicographical codification explicitly contrasting general dictionary absence (Webster's) with universal clubhouse currency.",
-      "analysis_notes": "Canonizes the post-1911 national breakthrough of '<jinx>' via New York Giants pitcher Christy Mathewson and ghostwriter John N. Wheeler's celebrated Chapter XI ('Jinxes and What They Mean to a Ball-Player', pp. 231–254, showcasing 1911 Giants mascot Charlie Faust). Bibliographic edition audit (Panel A): while the IA scan's title leaf bears the Grosset & Dunlap reprint imprint, the copyright verso (leaf 10) explicitly prints 'COPYRIGHT, 1912 BY CHRISTOPHER MATHEWSON / This edition is issued under arrangement with the publishers G. P. PUTNAM'S SONS, NEW YORK AND LONDON / The Knickerbocker Press', corroborated contemporaneously by Baseball Magazine's 1912 'Baseball Books' notice (https://digital.la84.org/digital/collection/p17103coll2/id/3151).",
+      "analysis_notes": "Canonizes the post-1911 national breakthrough of '<jinx>' via New York Giants pitcher Christy Mathewson and ghostwriter John N. Wheeler's celebrated Chapter XI ('Jinxes and What They Mean to a Ball-Player', pp. 231–254, showcasing 1911 Giants mascot Charlie Faust). Bibliographic edition audit (Title/masthead scan): while the IA scan's title leaf bears the Grosset & Dunlap reprint imprint, the copyright verso (leaf 10) explicitly prints 'COPYRIGHT, 1912 BY CHRISTOPHER MATHEWSON / This edition is issued under arrangement with the publishers G. P. PUTNAM'S SONS, NEW YORK AND LONDON / The Knickerbocker Press', corroborated contemporaneously by Baseball Magazine's 1912 'Baseball Books' notice (https://digital.la84.org/digital/collection/p17103coll2/id/3151).",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-118.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-118.e1b620b5ccf53a5bab28440256f7a6a22155ab67389cd5d3fb1a357d9e740c42.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1912 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1912 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1588,9 +1625,9 @@
       "linguistic_note": "Agentive baseball compound 'jinx killer' (also hyphenated 'jinx-killer') coined around Kansas mascot Charles 'Victory' Faust during John McGraw's 1911-1912 New York Giants pennant campaign.",
       "analysis_notes": "Earliest scan-verified attestation of the compound 'jinx killer' (March 5, 1912, in Christy Mathewson's syndicated feature recounting the autumn 1911 pennant race; collected in Pitching in a Pinch, 1912). Rapidly diffused into pulp fiction (Top-Notch Magazine, Sept. 15, 1913: 'He was a jinx killer for fair') and hyphenated in 1914 World Series coverage of Boston Braves mascot Willie Connor (Newport News Daily Press, Oct. 11, 1914, https://archive.org/details/ppl-dailyp_1914-10/page/n95/mode/1up: 'Willie Connor, Jinx-Killer-in-Chief').",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-212.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-212.d748f0de28d43bb6d236f8efb4af9f785c06362ab5bb9f53a03b5059aaed57ee.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1912 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1912 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1621,9 +1658,9 @@
       "linguistic_note": "Active transitive progressive verb 'is \"jinxing\" [direct object: the Nationals]' derived from baseball 'jinx'.",
       "analysis_notes": "Cleanest early finite active transitive progressive attestation ('Frank Laporte still is \"jinxing\" the Nationals'; preceded in headline syntax by St. Louis Post-Dispatch, Apr. 28, 1912: 'JINXING PENNANTS', and matched in the perfect tense during the 1912 World Series by Fort Wayne Sentinel, Oct. 14, 1912, https://archive.org/details/fort-wayne-sentinel-1912-10-14/page/n7/mode/1up: 'alluding to the song of the Hub rooters [\"Tessie\"], which they claim has \"jinxed\" the Giants in the series'). Note also the adjacent col. 6 noun usage on the same scan ('so he sent the St. Louis jinx, Joe Wood, after the contest').",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-213.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-213.6118b95d25f3936892c36c9b7c14d5a0e67f42fb795191189a7c3e5660f8a205.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1912 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1912 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1654,9 +1691,9 @@
       "linguistic_note": "Unquoted transitive active preterite verb 'jinxed the company' fully naturalized in New York theatrical/vaudeville trade prose.",
       "analysis_notes": "Demonstrates full unquoted naturalization of active transitive 'jinxed + [theatrical troupe]' in Variety (followed Aug. 22, 1913, Vol. 31, No. 12: 'three numbers from one house jinxed their offering', and Feb. 20, 1914, Vol. 33, No. 12, p. 10: '\"There's a jinx on the Gaiety,\" is all one hears in theatrical circles here these days'). Masthead audit caught a 1-day IA slug discrepancy (slug '1913-07-04' vs. printed masthead 'SATURDAY, JULY 5, 1913' due to Independence Day). Also records our full-score negative audit of Otto Hauerbach & Rudolf Friml's Dec. 1912 comedy-opera The Firefly / 'Sympathy' (G. Schirmer vocal score, https://archive.org/details/fireflycomedyopefrim, 175,133 chars: 0 tokens of jinx/jinks, whereas Hauerbach & Friml's Dec. 1913 musical farce High Jinks, https://archive.org/details/highjinksmusicalf00friml, uses 'High Jinks' strictly for a mirth-inducing perfume).",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-214.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-214.cff08287758d2ab1142b7b886f175a9e88fb148fa8baab2ad0f7297d5cae689d.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1913 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1913 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1687,9 +1724,9 @@
       "linguistic_note": "Agentive/instrumental baseball compound 'jinx breaker(s)' ('ritual act or person that breaks a losing streak or hoodoo').",
       "analysis_notes": "Earliest scan-verified open-archive attestation of the compound 'jinx breaker(s)' (September 9, 1913), describing Portland Beavers manager Walter 'Judge' McCredie's dugout rituals (kicking the bat pile, turning bat trademarks upward, enjoining bench silence) 'for driving the jinx into the tall and uncut'. Note that IA hits dated '1912' (ucladailybruin33losa, Coach Red Sanders) and '1916' (starlingofwhiteh0000edmu, pub. 1946) are Trap-A catalog misdates.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-215.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-215.c991a488883729e70013d7aa9525e2a78c51ef45c1b8ecb88dd9b5ea32af051c.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1913 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1913 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1720,9 +1757,9 @@
       "linguistic_note": "Classic St. Louis piano ragtime composition celebrating cartoonist Jean Knott's bad-luck/poker comic-strip figure 'Jinx' (introduced in the St. Louis Post-Dispatch in 1911).",
       "analysis_notes": "Scan-verified Stark Music Co. piano ragtime score arranged by ragtime master Artie Matthews and dedicated on its illustrated cover (depicting anthropomorphized top-hatted 'JINX' letters) to St. Louis Post-Dispatch cartoonist Jean Knott, whose comic figure 'Jinx' became a St. Louis desk/parlor novelty by August 1911 (cf. St. Louis Post-Dispatch, Aug. 29, 1911: 'any St. Louisan can now have Jinx on his desk or his parlor mantle').",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-216.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-216.904fe74aa69858a43dfa4fb170408ed914131c84cd86cd91fbeecca5518f8159.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1915 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1915 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1753,9 +1790,9 @@
       "linguistic_note": "World War I American Expeditionary Forces (A.E.F.) doughboy/trench vernacular exporting American 'jinx / jinxes' to the Western Front alongside British trench 'Whizz-Bang' and 'Boche airmen'.",
       "analysis_notes": "Primary WWI Western Front soldier-press witness from The Stars and Stripes (Paris, August 9, 1918, p. 8), uniting headline singular 'SHOW KILLS JINX' with plural 'counteract the jinxes' (specifically Hospital No. 13 superstition and German 'Boche airmen' raids) and an early European jazz-band reference ('Whizz-Bang Concert Party, 18 strong, with a Jazz band of five').",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-217.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-217.611b43f5307d4dc8b93b67c946c45921ffe959415367fe559a9e69963011d233.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1918 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1918 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1786,9 +1823,9 @@
       "linguistic_note": "Post-WWI naval and barnstorming aviation compound '\"jinx\" plane / jinx plane' ('aircraft dogged by mechanical breakdowns or crashes').",
       "analysis_notes": "Earliest scan-verified attestation of the aviation compound '\"jinx\" plane' (June 16, 1919), arising from U.S. Navy flying boat NC-4's engine mishaps at Chatham before Lt.-Cmdr. Albert C. Read completed the first transatlantic flight in May 1919 (cf. also C. Alphonso Smith, New Words Self-Defined, Oct. 1919, p. 89, https://archive.org/details/newwordsselfdefi00smituoft/page/88/mode/2up, quoting the May 15, 1919 Trepassey dispatch on 'The \"jinx\" which visited the NC-4'). Unquoted and headline barnstorming diffusion follows in Los Angeles Times, Aug. 31, 1925 ('huge PB-1 No. 1, jinx plane of the expedition', https://archive.org/details/sim_los-angeles-times_the-los-angeles-times_1925-08-31) and Appleton Post-Crescent, Aug. 12, 1930 ('Work Badly Hurt As \"Jinx\" Plane Is Wrecked Again', https://archive.org/details/appleton-post-crescent-1930-08-12).",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-218.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-218.bd00f4f574553d38ed324cffc9fd937394513d9c46a648c1b03179992722f425.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1919 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1919 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1813,15 +1850,15 @@
       "source_url": "https://archive.org/details/reachofficialame1920phil/page/n30/mode/1up",
       "page_and_column": "Reach Guide title leaf n10 ('for 1920', IA date: 1883) & p. 23 (leaf n30); Rod and Gun cover leaf n2 ('MARCH 1921', IA date: 1898) & p. 1146 (leaf n37, https://archive.org/details/p10rodguncan22cana/page/n37/mode/1up)",
       "verbatim_quote": "The Brooklyn team, too, will be quite formidable, if it can overcome the jinx that followed its first-class pitching... [Rod and Gun in Canada, March 1921, p. 1146: That afternoon Tom Thompson was on the trail of the jinx. ... Tom Thompson had fully intended to kill the jinx...]",
-      "masthead_date_verified": false,
-      "catalog_year": null,
+      "masthead_date_verified": true,
+      "catalog_year": 1883,
       "masthead_year": 1920,
       "linguistic_note": "",
-      "analysis_notes": "Trap A Falsification (Bound-Serial Founding-Year Metadata Poisoning): Primary scan inspected via view_file (CERT-2800-318.png). Pre-1910 date-bounded full-text queries on Internet Archive surface seemingly sensational '1883' baseball and '1898' outdoor-sporting hits for 'overcome the jinx' and 'trail of the jinx'. Inspection of Panel A printed title pages/covers immediately exposes serial-inception catalog misdating: Reach's American League Base Ball Guide carries serial founding year '1883' in IA metadata but is printed 'for 1920' (copyright 1919/1920) on leaf n10, and Rod and Gun in Canada carries founding year '1898' in IA metadata but is printed 'MARCH 1921' (Vol. 22, No. 10) on its front cover (leaf n2). Both postdate the 1911 baseline by 9-10 years.",
+      "analysis_notes": "Bound-serial founding-year metadata audit: Primary scan verification: Pre-1910 date-bounded full-text queries on Internet Archive surface seemingly sensational '1883' baseball and '1898' outdoor-sporting hits for 'overcome the jinx' and 'trail of the jinx'. Inspection of Title/masthead scan printed title pages/covers immediately exposes serial-inception catalog misdating: Reach's American League Base Ball Guide carries serial founding year '1883' in IA metadata but is printed 'for 1920' (copyright 1919/1920) on leaf n10, and Rod and Gun in Canada carries founding year '1898' in IA metadata but is printed 'MARCH 1921' (Vol. 22, No. 10) on its front cover (leaf n2). Both postdate the 1911 baseline by 9-10 years.",
       "scan": {
-        "hosted_path": "/scans/jinx/CERT-2800-318.webp",
+        "hosted_path": "/scans/jinx/CERT-2800-318.00029560ed379a8d7ac875770929816ee07b5c2667c1c30b38095a21ea7d5c3b.webp",
         "rights_status": "us_public_domain_pre_1931",
-        "rights_note": "Published 1920 (<= 1930): public domain in the United States; WebP proof scan hosted directly."
+        "rights_note": "Published 1920 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     },
     {
@@ -1832,29 +1869,95 @@
       "attested_form": "jinx",
       "record_type": "attestation",
       "record_subtype": "prior_art_baseline",
-      "verification_level": "discovered",
-      "verified_by_agent": null,
+      "verification_level": "agent_verified",
+      "verified_by_agent": "DRAgNEt Secondary Review (SR1)",
       "human_verified_by": null,
       "human_verified_date": null,
       "external_recognition": null,
       "publication_year": 2021,
       "date_display": "20 Apr 2021",
       "sort_date": "2021-04-20",
-      "short_gloss": "jinx in David Wilton, 'jinx', Wordorigins.org (April 20, 2021), synthesizing J. E. Lighter, Historical Dictionary of American Slang (HDAS, V",
+      "short_gloss": "Scholarly synthesis: David Wilton, 'jinx', Wordorigins.org (20 Apr. 2021), with HDAS (1997) and 2004–2026 ADS-L prior art",
       "source_publication": "David Wilton, 'jinx', Wordorigins.org (April 20, 2021), synthesizing J. E. Lighter, Historical Dictionary of American Slang (HDAS, Vol. II, 1997, s.v. 'jinx'), Jonathon Green, Green's Dictionary of Slang (1908 Bud Fisher A. Mutt), Douglas G. Wilson & John Baker on American Dialect Society List (ADS-L, Jan. 2004 & Nov. 2011), Barry Popik & Gerald L. Cohen (Comments on Etymology, Oct. 2001, p. 242), Michael Quinion (World Wide Words), Merriam-Webster Wordplay, and Anatoly Liberman (Oxford Etymologist, Aug. 10, 2022)",
       "source_archive": "Wordorigins.org / ADS-L Archives / Green's Dictionary of Slang / OUPblog",
       "source_url": "https://www.wordorigins.org/big-list-entries/jinx",
-      "page_and_column": "Web monograph entry s.v. 'jinx' (with linked ADS-L threads 035626, 035635, 035638, 035642, 035659, 035676, 035842 & 114060)",
-      "verbatim_quote": "How jinx came into existence is something of an etymological mystery. The word appeared in early twentieth-century baseball slang, variously spelled jinx and jinks. There are two plausible explanations for its origin... [citing Jan. 18, 1888 New-York Daily Tribune Little Puck 'Jinks Hoodoo, esq., a curse to everybody', July 12 & Aug. 11, 1904 Los Angeles Times 'put a \"jinks\" on', Nov. 3, 1906 & July 29, 1907 San Jose Evening News 'jinx', and 1908 Bud Fisher A. Mutt]",
+      "page_and_column": "Web monograph entry s.v. 'jinx' (collated with ADS-L threads Jan. 10–24, 2004, Apr. 10, 2010, Nov. 4, 2011, Aug. 8, 2022, & Feb. 17–18, 2026)",
+      "verbatim_quote": "A jinx is a person or thing that carries bad luck with it. The origin of the Americanism is not quite certain, but it most likely comes from the name of a character in a very popular play at the turn of the twentieth century. ... [T]here is a clear trail of lexical evidence leading from the play to the word jinx that has been uncovered by researcher Douglas Wilson.",
       "masthead_date_verified": false,
       "catalog_year": null,
       "masthead_year": 2021,
       "linguistic_note": "",
-      "analysis_notes": "Post-1930 modern scholarly synthesis (publication_year 2021 > 1930 -> scan_evidence_filename: null per protocol). Comprehensively calibrates non-OED prior art so credit is properly assigned: (1) HDAS Vol. II (1997) & Green's Dictionary of Slang (https://greensdictofslang.com/entry/djbkqki & https://greensdictofslang.com/entry/73juhky) antedated OED's 1911 noun baseline to 1908 via Bud Fisher's San Francisco Chronicle comic strip A. Mutt ('That hedge was always a jinx to me'; 'that pooch is a jinx to me'); (2) Barry Popik & Gerald L. Cohen (Comments on Etymology, Oct. 2001, p. 242; ADS-L Jan. 22, 2004, https://listserv.linguistlist.org/pipermail/ads-l/2004-January/035659.html) documented early 1910-1911 sporting citations and evaluated 'Captain Jinks'; (3) Douglas G. Wilson on ADS-L (Jan. 21-26, 2004, https://listserv.linguistlist.org/pipermail/ads-l/2004-January/035626.html, https://listserv.linguistlist.org/pipermail/ads-l/2004-January/035635.html, https://listserv.linguistlist.org/pipermail/ads-l/2004-January/035842.html; Nov. 23, 2011, https://listserv.linguistlist.org/pipermail/ads-l/2011-November/114060.html) discovered the breakthrough stage precursor 'Jinks Hoodoo, esq., a curse to everybody' in Frank Daniels's farce Little Puck (Jan. 18, 1888 New-York Daily Tribune, p. 4), genericized 1890-1906 'Jinks Hoodoo', Nov. 3 & 9, 1906 San Jose Evening News good-luck 'baseball Jinx', and July 29, 1907 San Jose Evening News / Aug. 7, 1907 Reno Evening Gazette bad-luck 'put the jinx on'; (4) Michael Quinion (World Wide Words, https://www.worldwidewords.org/qa-jin1.html) & Merriam-Webster Wordplay (https://www.merriam-webster.com/wordplay/word-histories-of-magic-words) highlight July 12 & Aug. 11, 1904 Los Angeles Times 'put a \"jinks\" on' / 'put the jinks on Donlin'; (5) Anatoly Liberman (OUPblog, Aug. 10, 2022, https://blog.oup.com/2022/08/the-human-aspect-of-etymology/) treats 'jinx' among slang coinages driven by expressive phonetic play rather than classical Greek scholarship.",
+      "analysis_notes": "Synthesizes published prior art across historical dictionaries and ADS-L: OED Online (jinx, n., 1911 Chicago Daily News; jinx, v., 1917 American Magazine); J. E. Lighter, HDAS Vol. II (1997) & Green's Dictionary of Slang (1908 Bud Fisher A. Mutt); Douglas G. Wilson (ADS-L, Jan. 10–24, 2004 & Nov. 4, 2011: Jan. 18, 1888 NY Tribune Little Puck review, Mar. 2, 1893 Omaha Morning World-Herald 'Jinks Hoodoo, esq.', Feb. 1, 1898 Daily Racing Form filly 'Jinks, by Albert—Hoodoo', and Aug. 7, 1907 Reno Evening Gazette); Jonathan Lighter (ADS-L, Apr. 10, 2010, cited by Ben Zimmer, Feb. 18, 2026: Oct. 10, 1887 St. Louis Globe-Democrat Little Puck review); Michael Quinion (World Wide Words, Jan. 15, 2011: May 1, 1890 Decatur Morning Review 'the Jinks Hoodo', Aug. 29, 1903 Sporting Life, July 12, 1904 LA Times); David Wilton (Wordorigins.org, Mar. 9 / Apr. 20, 2021: Mar. 19, 1895 Hawaiian Gazette 'Jinks Hoodoo', Nov. 3 & 9, 1906 San Jose Evening News good-luck 'baseball Jinx', and July 29, 1907 bad-luck 'Jinx'); Fred Shapiro (ADS-L, Aug. 8, 2022 & Feb. 17–18, 2026: Jan. 1, 1907 SF Call 'put the jinx on me', Nov. 10, 1904 LA Daily Times 'jinksed', Dec. 11, 1903 SF Chronicle); Peter Reitan (ADS-L, Aug. 8, 2022: Apr. 27, 1902 SF Call 'possessed of the jinks', Mar. 10, 1910 Buffalo Enquirer, May 28, 1910 SEP); and Garson O'Toole (ADS-L, Aug. 8, 2022 & Feb. 17, 2026: Nov. 14, 1900 SF Examiner 'she'd put the jinks on him').",
       "scan": {
         "hosted_path": null,
         "rights_status": "post_1930_external_archive_link",
         "rights_note": "Published 2021 (> 1930): full-page image not redistributed; bibliographic metadata, short quotation, and external archive link provided."
+      }
+    },
+    {
+      "id": "CERT-2800-119",
+      "slug": "cert-2800-119",
+      "case_slug": "jinx",
+      "headword": "jinx",
+      "attested_form": "jinks",
+      "record_type": "attestation",
+      "record_subtype": "primary_attestation",
+      "verification_level": "agent_verified",
+      "verified_by_agent": "DRAgNEt Secondary Review (SR1)",
+      "human_verified_by": null,
+      "human_verified_date": null,
+      "external_recognition": "Noted on ADS-L by Peter Reitan (8 Aug. 2022, 161943.html).",
+      "publication_year": 1902,
+      "date_display": "27 Apr 1902",
+      "sort_date": "1902-04-27",
+      "short_gloss": "jinks ('possessed of the jinks') in The San Francisco Call (Apr. 27, 1902), p. 30, col. 2",
+      "source_publication": "The San Francisco Call, Vol. 91, No. 148 (San Francisco, Sunday, April 27, 1902)",
+      "source_archive": "Library of Congress, Chronicling America (sn85066387)",
+      "source_url": "https://www.loc.gov/resource/sn85066387/1902-04-27/ed-1/?sp=30",
+      "page_and_column": "p. 30 (seq. 30), col. 2 ('Hickey Loses His Own Game'; front masthead seq. 1)",
+      "verbatim_quote": "Hickey twirled masterly ball for seven innings. In the eighth he seemed to suddenly become possessed of the jinks, the rattles and the charley-horse, or all three combined. He made two wild pitches and an inexcusable error, which put two Oakland tossers safe over the plate.",
+      "masthead_date_verified": true,
+      "catalog_year": 1902,
+      "masthead_year": 1902,
+      "linguistic_note": "Earliest open-archive scan-verified detached common-noun attestation of sporting 'the jinks' ('bad-luck spell/rattles'), coordinated with 'the rattles' and 'the charley-horse' on the California baseball diamond.",
+      "analysis_notes": "First noted by Peter Reitan on ADS-L (Aug. 8, 2022) and verified in physical newsprint ink on LoC Chronicling America (sn85066387, seq. 30), 18 months ahead of CERT-2800-103 (26 Oct. 1903 LA Times) and 9 calendar years ahead of OED Online's 1911 jinx, n. baseline. Remarkably, Sausalito Yacht Club 'HIGH JINKS ... The jinks ... a low jinks' appears on the very same page (p. 30), illustrating the California homographic pressure that later favored <x>-spelled 'jinx'.",
+      "scan": {
+        "hosted_path": "/scans/jinx/CERT-2800-119.e33673660817d759e8c259132ba92714abaf9ae5d9d63b1f167fbd1ebaa3aa1f.webp",
+        "rights_status": "us_public_domain_pre_1931",
+        "rights_note": "Published 1902 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
+      }
+    },
+    {
+      "id": "CERT-2800-219",
+      "slug": "cert-2800-219",
+      "case_slug": "jinx",
+      "headword": "jinx",
+      "attested_form": "jinksed",
+      "record_type": "attestation",
+      "record_subtype": "primary_attestation",
+      "verification_level": "agent_verified",
+      "verified_by_agent": "DRAgNEt Secondary Review (SR1)",
+      "human_verified_by": null,
+      "human_verified_date": null,
+      "external_recognition": "Discovered and posted to ADS-L by Fred Shapiro (17 Feb. 2026, 168686.html).",
+      "publication_year": 1904,
+      "date_display": "10 Nov 1904",
+      "sort_date": "1904-11-10",
+      "short_gloss": "jinksed ('jinksed so much by incompetent managers') in Los Angeles Daily Times (Nov. 10, 1904), Part II, p. 3",
+      "source_publication": "The Los Angeles Times [running masthead: Los Angeles Daily Times] (Thursday Morning, November 10, 1904)",
+      "source_archive": "Internet Archive (sim_los-angeles-times_the-los-angeles-times_1904-11-10)",
+      "source_url": "https://archive.org/details/sim_los-angeles-times_the-los-angeles-times_1904-11-10/page/n15/mode/1up",
+      "page_and_column": "Part II, p. 3 (IA leaf n15), col. 1 ('Looloos Have Easy Contest'; front masthead leaf n0)",
+      "verbatim_quote": "The team has had so many misfortunes this season and the players have been fined so much by Dugdale and jinksed so much by incompetent managers that started out to win the penant [sic] without knowing how to manage ball players, that there is small wonder the men don't play their heads off to snatch a game when they can.",
+      "masthead_date_verified": true,
+      "catalog_year": 1904,
+      "masthead_year": 1904,
+      "linguistic_note": "Earliest verified passive participial verbal inflection ('jinksed'), zero-derived from Pacific Coast League baseball noun 'jinks' within seven months of the 1904 Los Angeles Times noun cluster.",
+      "analysis_notes": "First noted by Fred Shapiro on ADS-L (Feb. 17, 2026) and verified directly on Internet Archive microfilm leaf n15 (missed by automated full-text search because IA's djvu.txt indexed only leaf n0 of the 24-page issue). Advances OED Online's 1917 jinx, v. baseline by 13 calendar years and precedes CERT-2800-204 (29 Oct. 1906 LA Times angling '\"jinksed\"') by nearly two years.",
+      "scan": {
+        "hosted_path": "/scans/jinx/CERT-2800-219.5585393d904c431b494f4c36c94a8eeb1ff1bcaf4fafbf4e0416673165225c35.webp",
+        "rights_status": "us_public_domain_pre_1931",
+        "rights_note": "Published 1904 (<= 1930): public domain in the United States; 2400x1650 3-panel WebP proof plate hosted directly on R2."
       }
     }
   ]
