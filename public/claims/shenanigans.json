@@ -5,8 +5,8 @@
   "case_number": "Case 1700",
   "target_id": "TGT-001",
   "headword": "shenanigans",
-  "updated_at": "2026-11-26",
-  "summary_note": "Concise 9-claim decomposition of Case 1700 (shenanigans, 61 citations) separating 14 April 1854 'chenanigan', 1854–1855 prior-art baselines, 27 August 1864 'shenaniganed', 3 February 1869 plural 'shenanigans', competing donor pathways, and archival traps.",
+  "updated_at": "2026-12-07",
+  "summary_note": "9-claim evidence ledger for Case 1700 (shenanigans, 64 citations): separates 14 April 1854 'chenanigan', 1854–1855 '<sh->' stabilization (including the 14 April 1855 Shasta Courier original behind OED's 25 April 1855 Town Talk quote), 1 October 1859 'shenaneganned' (-13y 18d vs. OED 1872), 3 February 1869 plural 'shenanigans' (-57y vs. OED 1926; -60y vs. GDoS 1929), competing donor pathways, and archival traps.",
   "claims": [
     {
       "id": "CLM-1700-001",
@@ -17,14 +17,14 @@
       "case_section": "1. Prior Scholarship and the 1854–1855 Baseline",
       "short_label": "Pre-April 1854 Gold Rush, sporting-press, and Bartlett (1859) negative-corpus bound",
       "statement": "Multi-archive sweeps of pre-April 1854 California Gold Rush periodicals, Spirit of the Times, and Bartlett's 1859 Dictionary of Americanisms yield zero verified English tokens of 'chenanigan' or 'shenanigan(s)'.",
-      "rationale": "Nineteen spelling variants were swept across 33.8M OCR characters of the SF Picayune, 285 California Revealed manuscripts, 736 Spirit of the Times issues, and Bartlett's 2nd edition (1859, contrasted with its 1877 entry).",
+      "rationale": "Eleven core stems (19 spelling/inflected variants) were swept across 33.8M OCR characters of the SF Picayune, 285 California Revealed manuscripts, 736 Spirit of the Times issues, Chronicling America american_stories, and Bartlett's 2nd edition (1859, contrasted with its 1877 entry).",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -72,7 +72,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "2ae50a27bc69434e334316921bfb3bb7e5d1304152ddf51c1d6d7748fabd5030",
+      "content_fingerprint": "29c76f997c2d3770df1734825968fae87f9abc675ece670aabcb7edb5c74dde0",
       "revision_history": [
         {
           "revision": 1,
@@ -80,9 +80,45 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 1700.",
           "content_fingerprint": "2ae50a27bc69434e334316921bfb3bb7e5d1304152ddf51c1d6d7748fabd5030"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: aligned queried stem/variant counts with CERT-1700-124.",
+          "content_fingerprint": "29c76f997c2d3770df1734825968fae87f9abc675ece670aabcb7edb5c74dde0"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1700-001-01",
+          "claim_id": "CLM-1700-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1700)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1700-124",
+            "CERT-1700-318"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1700-001 (rev 2, type=negative_evidence, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: aligned queried stem/variant counts with CERT-1700-124.",
+          "objections": [],
+          "material_fingerprint_at_review": "29c76f997c2d3770df1734825968fae87f9abc675ece670aabcb7edb5c74dde0",
+          "evidence_fingerprints_at_review": {
+            "CERT-1700-124": "be1dfa94bc2da2b8145217948239675dbb6991dc68293fdea5c2e831123adcc8",
+            "CERT-1700-318": "f106fde3b7c370550d0d6b78591185b676806a44683b9fb711f060825a1aadb1"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -91,17 +127,17 @@
       "case_slug": "shenanigans",
       "headword": "shenanigans",
       "target_lexeme": "shenanigan, n. (spelled chenanigan)",
-      "case_section": "2. The April 1854 Mariposa Chronicle Discovery and Early Gold Rush Chronology",
+      "case_section": "2. The April 1854 *Mariposa Chronicle* Discovery and Early Gold Rush Chronology",
       "short_label": "14 April 1854 Mariposa Chronicle 'chenanigan' antedating of shenanigan, n.",
       "statement": "The Mariposa Chronicle (14 April 1854, printing San Francisco correspondence datelined 10 April 1854) attests singular mass-noun 'chenanigan' alongside thimblerig slang, advancing OED's 25 April 1855 baseline by 1 year and 11 days.",
-      "rationale": "Masthead-verified scan inspection of Vol. 1, No. 13, p. 2, col. 2 confirms italicized 'after some chenanigan' ahead of both OED (25 April 1855) and Green's 18 August 1854 Nevada Journal baseline (4 months and 4 days).",
+      "rationale": "Masthead-verified scan inspection of Vol. 1, No. 13, p. 2, col. 2 confirms italicized 'after some chenanigan' ahead of both OED / Green's (25 April 1855 Town Talk) and Etymonline / Wiktionary's 18 August 1854 Nevada Journal baseline (4 months and 4 days).",
       "type": "antedating",
       "assessment": "supported",
       "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -130,22 +166,22 @@
         }
       ],
       "antedating_baseline": {
-        "authority": "Oxford English Dictionary Online (OED3)",
+        "authority": "Oxford English Dictionary Online (unrevised 1933/1986 entry)",
         "entry_and_sense": "shenanigan, n. ('trickery, skulduggery, subterfuge')",
         "edition_or_revision": "OED Online entry (consulted November 2026)",
         "baseline_date": "1855-04-25",
         "baseline_date_precision": "day",
         "source_url_or_ref": "https://www.oed.com/dictionary/shenanigan_n",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_spelling",
         "advancing_citation_ref": "CERT-1700-102",
         "attested_date": "1854-04-14",
         "attested_date_precision": "day",
         "computed_advance_display": "1 year and 11 days (14 April 1854 vs. 25 April 1855)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d1292b623e42fc6a52c62ba98ae55b1d38a0c035096f4ecb810a6c7be7a76711",
+      "content_fingerprint": "244284c3a2d0d21761a4792ed9e50d04641db3a9bacd420d128bb2e2cfab44e8",
       "revision_history": [
         {
           "revision": 1,
@@ -153,6 +189,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 1700.",
           "content_fingerprint": "d1292b623e42fc6a52c62ba98ae55b1d38a0c035096f4ecb810a6c7be7a76711"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: distinguished Etymonline/Wiktionary's 18 Aug. 1854 Nevada Journal baseline from Green's 25 Apr. 1855 opening date and noted unrevised 1933/1986 OED status.",
+          "content_fingerprint": "244284c3a2d0d21761a4792ed9e50d04641db3a9bacd420d128bb2e2cfab44e8"
         }
       ],
       "reviews": [
@@ -181,6 +224,34 @@
             "CLM-1700-001": "d05f1deb551ad4cb76ae4b56a54305004d751e9a8e1803c464196a33f0d25330"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-1700-002-02",
+          "claim_id": "CLM-1700-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1700)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1700-102",
+            "CLM-1700-001"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1700-002 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: distinguished Etymonline/Wiktionary's 18 Aug. 1854 Nevada Journal baseline from Green's 25 Apr. 1855 opening date and noted unrevised 1933/1986 OED status.",
+          "objections": [],
+          "material_fingerprint_at_review": "244284c3a2d0d21761a4792ed9e50d04641db3a9bacd420d128bb2e2cfab44e8",
+          "evidence_fingerprints_at_review": {
+            "CERT-1700-102": "0d09888f956d550803fb385bc3bbeba7b5b2343a01775afb1379b836100e4fb7",
+            "CLM-1700-001": "4c34b7cd88d9261dfa030ab15cab33ecf534aede27a344becdf6d62062ffc1eb"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -193,15 +264,15 @@
       "target_lexeme": "shenanigan, n. & v.",
       "case_section": "1. Prior Scholarship and the 1854–1855 Baseline",
       "short_label": "1854–1855 '<sh->' stabilization, 'humbug'/'Pike' glosses, and unhosted 1855 court verb",
-      "statement": "Six externally recognized 1854–1855 California/Ohio citations and two scan-verified San Francisco periodicals document '<sh->' 'shenanigan' from 10 July 1854, gloss it as 'humbug' / 'Pike County' slang, and record transitive verbal 'shenanigan' in 19 June 1855 court testimony.",
+      "statement": "Six externally recognized 1854–1855 California/Ohio citations and four open-scan California periodicals document '<sh->' 'shenanigan' from 10 July 1854, gloss it as 'humbug' / 'Pike County' slang, uncover the 14 April 1855 Shasta Courier source of OED's 25 April 1855 Town Talk dialogue, and record transitive verbal 'shenanigan' in 19 June 1855 court testimony.",
       "rationale": "Separating unhosted prior-art newspaper baselines (CERT-1700-103..105, 107, 108, 110) from hosted 1854–1855 Wide West and Pioneer scans (CERT-1700-106, 109) credits prior scholars while verifying early metalinguistic commentary.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -239,7 +310,7 @@
           "ref": "CERT-1700-104",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "18 August 1854 Nevada Journal ('come the shenanigan') Green/ADS-L baseline.",
+          "reason": "18 August 1854 Nevada Journal ('come the \"shenanigan\"') Etymonline / Wiktionary baseline.",
           "witness_note": "Unhosted external baseline."
         },
         {
@@ -269,11 +340,25 @@
           "directness": "indirect",
           "reason": "19 June 1855 Daily Alta California court-testimony verb ('trying to \"shenanigan\" him').",
           "witness_note": "Unhosted external baseline."
+        },
+        {
+          "ref": "CERT-1700-127",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "3 February 1855 Downieville Sierra Citizen open LoC scan ('NO SHENANIGAN!'), 81 days before OED's 25 April 1855 baseline.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1700-126",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "14 April 1855 Shasta Courier open LoC scan ('are you quite sure? No shenannigan?'), original printing reprinted 11 days later in SF Daily Town Talk.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "ec40af9f77d65555cd217ccc318f18e07d4f51ff10f020459b3cf001e3684b43",
+      "content_fingerprint": "2c47d17f27bb9731ab72459dbefd5d21cc63afc8df709f0b27bbb66bc7aafda7",
       "revision_history": [
         {
           "revision": 1,
@@ -281,9 +366,61 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 1700.",
           "content_fingerprint": "ec40af9f77d65555cd217ccc318f18e07d4f51ff10f020459b3cf001e3684b43"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 upgrade: added open LoC primary scans CERT-1700-127 (3 Feb. 1855 Sierra Citizen) and CERT-1700-126 (14 Apr. 1855 Shasta Courier), fixed 18 Aug. 1854 baseline attribution, and credited Sven Yargs (2016) and Wiktionary.",
+          "content_fingerprint": "2c47d17f27bb9731ab72459dbefd5d21cc63afc8df709f0b27bbb66bc7aafda7"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1700-003-01",
+          "claim_id": "CLM-1700-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1700)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1700-106",
+            "CERT-1700-109",
+            "CERT-1700-103",
+            "CERT-1700-104",
+            "CERT-1700-105",
+            "CERT-1700-107",
+            "CERT-1700-108",
+            "CERT-1700-110",
+            "CERT-1700-127",
+            "CERT-1700-126"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1700-003 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 upgrade: added open LoC primary scans CERT-1700-127 (3 Feb. 1855 Sierra Citizen) and CERT-1700-126 (14 Apr. 1855 Shasta Courier), fixed 18 Aug. 1854 baseline attribution, and credited Sven Yargs (2016) and Wiktionary.",
+          "objections": [],
+          "material_fingerprint_at_review": "2c47d17f27bb9731ab72459dbefd5d21cc63afc8df709f0b27bbb66bc7aafda7",
+          "evidence_fingerprints_at_review": {
+            "CERT-1700-103": "2443c4c66561c8b686c4f38e327ec7a68dcb2730d0ddc24807500744d21632bb",
+            "CERT-1700-104": "a6d62670d80712c802095bfd1e77cc5644d9b07648103b67cc1bcd59ba2cb7ab",
+            "CERT-1700-105": "10dda9cf11c609e8cb2f49f7167b7d5f49b43a3e12505e750c61e2265e8518b6",
+            "CERT-1700-106": "ced7c00551a8957bf916955ba56f94853714ca90d777fb2a31c9d03aec69ab7a",
+            "CERT-1700-107": "38cf193784bd4b803cf5a52b5b8deb35c06127eab56e1bb0b43cd86556e79c35",
+            "CERT-1700-108": "1bcbde7d1047737c1760f1c8f25a3850e573e8dc5c00f926fd74920a05233d67",
+            "CERT-1700-109": "2c41abd6acd45e5a64f7689c612fc835d2e00b8ecdcd4eba1359c642fc98847c",
+            "CERT-1700-110": "0e19f7dff817d626463e90a4a486f5c6adbe851bb1b4d6cdbb837658c73b660b",
+            "CERT-1700-126": "92c34069558edac5b084b3b36655064552f4df6182b9cc7a9a6ba94e91bb2c67",
+            "CERT-1700-127": "60ae5de6e76a5758b7bed0348d7c6db06000b6d7b2c432e300766f1f184e2a82"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [
         {
           "recognizer": "Oxford English Dictionary",
@@ -291,6 +428,20 @@
           "date": "1986",
           "url_or_ref": "https://www.oed.com/dictionary/shenanigan_n",
           "exact_scope": "Cites 25 April 1855 San Francisco Daily Town Talk (CERT-1700-108) as opening quotation."
+        },
+        {
+          "recognizer": "Sven Yargs",
+          "publication": "English Language & Usage StackExchange (answer 142498, update 30 July 2016)",
+          "date": "2016-07-30",
+          "url_or_ref": "https://english.stackexchange.com/questions/142498/where-do-shenanigans-come-from",
+          "exact_scope": "Discovered and transcribed 10 July & 16 Nov. 1854 Sacramento Daily Union (CERT-1700-103, 105) and 19 June 1855 Daily Alta California (CERT-1700-110)."
+        },
+        {
+          "recognizer": "Wiktionary & Online Etymology Dictionary",
+          "publication": "Wiktionary s.v. shenanigan; Etymonline s.v. shenanigan",
+          "date": "2025",
+          "url_or_ref": "https://www.etymonline.com/word/shenanigan",
+          "exact_scope": "Cites 18 Aug. 1854 Nevada Journal (CERT-1700-104) and 31 Dec. 1854 Wide West (CERT-1700-106)."
         }
       ]
     },
@@ -306,11 +457,11 @@
       "rationale": "Fifteen literary/newspaper witnesses (CERT-1700-111..118, 214..218, 220, 317) and five county/city press directories (CERT-1700-204..208) confirm exclusively singular usage before 1869 and document the Yankee–Midwestern editorial exchange network.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -466,7 +617,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f67d37746b3a81064bf1d86d8085846580bf907deb91eac3d550b91707e40c1b",
+      "content_fingerprint": "f372c8911f2e2d4f1aaf3725e0dbfc99c1956fd5a8a9ff16480238b8b7267c00",
       "revision_history": [
         {
           "revision": 1,
@@ -474,10 +625,90 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 1700.",
           "content_fingerprint": "f67d37746b3a81064bf1d86d8085846580bf907deb91eac3d550b91707e40c1b"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: credited Jonathan Lighter (ADS-L, 6 July 2015) for CERT-1700-112.",
+          "content_fingerprint": "f372c8911f2e2d4f1aaf3725e0dbfc99c1956fd5a8a9ff16480238b8b7267c00"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-1700-004-01",
+          "claim_id": "CLM-1700-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1700)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1700-111",
+            "CERT-1700-112",
+            "CERT-1700-113",
+            "CERT-1700-114",
+            "CERT-1700-115",
+            "CERT-1700-116",
+            "CERT-1700-117",
+            "CERT-1700-118",
+            "CERT-1700-214",
+            "CERT-1700-215",
+            "CERT-1700-216",
+            "CERT-1700-217",
+            "CERT-1700-218",
+            "CERT-1700-220",
+            "CERT-1700-317",
+            "CERT-1700-204",
+            "CERT-1700-205",
+            "CERT-1700-206",
+            "CERT-1700-207",
+            "CERT-1700-208"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1700-004 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: credited Jonathan Lighter (ADS-L, 6 July 2015) for CERT-1700-112.",
+          "objections": [],
+          "material_fingerprint_at_review": "f372c8911f2e2d4f1aaf3725e0dbfc99c1956fd5a8a9ff16480238b8b7267c00",
+          "evidence_fingerprints_at_review": {
+            "CERT-1700-111": "c7977b16de119e5b284581565ad1877042a0ea8c35abbfa1d901fc6c1576d477",
+            "CERT-1700-112": "72c2c4f49d3e54c444a110de8c4bbc016cdf3290a2ba903ca4cc874d7680e2f2",
+            "CERT-1700-113": "82370f3afda66daf1b8a7a9c25ae30fb1d62871c6936cf0c7343da83ab574f70",
+            "CERT-1700-114": "2259e3f035d82f2ad20336febe0c0a170c6176c2168f0b0fd04d96a6d255a14b",
+            "CERT-1700-115": "2f7ec9f2189350b9df300ea1dc9eeb677ca99df5682ef17364c68e680eff0634",
+            "CERT-1700-116": "05733b1312da0feb23dee93a0c467bdc573c5e8c4d1e2d763cdc55f4c489f1da",
+            "CERT-1700-117": "d0929f0e9a9fd00fbfab1c34a5c161a2660050f0373934675f7a1eec39604918",
+            "CERT-1700-118": "290c7f036ae16fedf534bdeff88a4f6cedcd577709f9c96ac3c789390c764a3e",
+            "CERT-1700-204": "05d76dfb05b44f2250de980961631b1c08b854a2c28ec5aae371c755f2a6ac80",
+            "CERT-1700-205": "cd56f934bf97dab8743f3656711479d4a3b625ac40614596a1f1f96ff9ae8afe",
+            "CERT-1700-206": "c3a9915b7724657442a5ae607829257841505bd59529d20dccb000ee63940aa6",
+            "CERT-1700-207": "3054118aa082d04bca0242c55373f267b32d4b99dc8ff58793e936f5b5ad1080",
+            "CERT-1700-208": "906e00568cfb6c38e0f639a2f21f7d5cbceceb6b1c80e5a68555c5e2b9744d7c",
+            "CERT-1700-214": "8dd9439aa937831f46f7e2060cbc5d8da128a087991891a1bcd61c04d2a9519e",
+            "CERT-1700-215": "cbd23dd5d9ca127c54265180a2272f1c7227d0a383a648087e69d72f5e8bf14d",
+            "CERT-1700-216": "d8a61a3a46fa83c4f96f5c57a31a94e56c4af41f34061864ed0862e05ab74b79",
+            "CERT-1700-217": "76989ab18bffdace7b10836796d719184b04b441cfb33205da3a9461ec9fcf58",
+            "CERT-1700-218": "0fc2e2872ccfc13a797f3a044dcaf80de31b5f635bb6a9f241db57c72b98d59c",
+            "CERT-1700-220": "1fdafde12a246fd24ab9333f2973182e5d39703fe7781bea3a1d3bf78c2ed7a6",
+            "CERT-1700-317": "996cd2d7aed9a595ee3f72803ea4eb913000cfe2e2b9b856916f07bfe6d5c4cb"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Jonathan Lighter",
+          "publication": "American Dialect Society Mailing List (ADS-L 138007, unpublished HDAS slips)",
+          "date": "2015-07-06",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2015-July/138007.html",
+          "exact_scope": "Published the 14 June 1856 Charles E. De Long diary 'chinanigan' citation (CERT-1700-112)."
+        }
+      ]
     },
     {
       "id": "CLM-1700-005",
@@ -485,29 +716,36 @@
       "case_slug": "shenanigans",
       "headword": "shenanigans",
       "target_lexeme": "shenanigan, v. (past participle shenaniganed)",
-      "case_section": "4. Verbal Conversion (1864) and the Count Plural Shenanigans (1869)",
-      "short_label": "27 August 1864 New York Clipper 'shenaniganed' verbal antedating vs. OED (1872 / 1932)",
-      "statement": "The New York Clipper (27 August 1864) attests passive participial 'patronised and shenaniganed', advancing OED's 19 October 1872 verbal entry by 8 years, 1 month, and 22 days (and OED's 1932 '-ed' participle by 68 calendar years).",
-      "rationale": "Page-158 scan verification confirms unquoted 'shenaniganed' thirty years before OED's 1894 transitive quotation (CERT-1700-223), while acknowledging Peter Shor's unhosted 19 June 1855 Alta transitive infinitive (CERT-1700-110).",
+      "case_section": "4. Verbal Conversion (1859–1864) and the Count Plural *Shenanigans* (1869)",
+      "short_label": "1 October 1859 Shasta Courier 'shenaneganned' and 27 August 1864 New York Clipper 'shenaniganed' verbal antedating vs. OED (1872 / 1894 / 1932)",
+      "statement": "The Shasta Courier (1 October 1859) attests passive participial 'shenaneganned' (reinforced in New York on 27 August 1864 by 'patronised and shenaniganed' in The New York Clipper), advancing OED's 19 October 1872 verbal entry by 13 years and 18 days, OED's 1894 transitive quotation by 35 calendar years, and OED's 1932 '-ed' participle by 73 calendar years.",
+      "rationale": "Open Chronicling America scan verification of 1 October 1859 Shasta Courier p. 2, col. 1 ('we would not wish to see him shenaneganned', CERT-1700-125) and 27 August 1864 New York Clipper p. 158 (CERT-1700-219) pushes scan-verified verbal inflection nearly five years earlier than previously hosted, while acknowledging Sven Yargs's unhosted 19 June 1855 Daily Alta California transitive infinitive (CERT-1700-110) and Jonathan Lighter's secondary 1859 Colorado gerund 'shenanaging' (ADS-L, 6 July 2015; Hafen & Hafen 1961, p. 195).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Earliest scan-verified verbal inflection and earliest '-ed' past participle on 27 August 1864.",
-        "does_not_establish": "Priority over the un-scanned 19 June 1855 Daily Alta California infinitive ('trying to \"shenanigan\" him').",
+        "establishes": "Earliest open-scan verbal inflection and '-ed' past participle on 1 October 1859 ('shenaneganned'), followed by Eastern sporting-press 'shenaniganed' on 27 August 1864.",
+        "does_not_establish": "Priority over Sven Yargs's un-scanned 19 June 1855 Daily Alta California infinitive ('trying to \"shenanigan\" him') or exact month priority relative to Lighter's 1859 Colorado 'shenanaging' letter.",
         "remaining_uncertainty": "Hosted facsimile verification of the 1855 Alta court item remains pending."
       },
       "limitations": [
-        "Qualified by the unhosted 19 June 1855 Alta infinitive reported in prior scholarship."
+        "Qualified by Sven Yargs's unhosted 19 June 1855 Daily Alta California infinitive (CERT-1700-110) and Jonathan Lighter's secondary 1859 Colorado 'shenanaging' citation (ADS-L, 6 July 2015)."
       ],
       "resolution_criteria": [],
       "evidence": [
+        {
+          "ref": "CERT-1700-125",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1 October 1859 The Shasta Courier p. 2, col. 1 open LoC scan ('we would not wish to see him shenaneganned').",
+          "witness_note": "Earliest open-scan verbal inflection (-13y 18d vs. OED 1872)."
+        },
         {
           "ref": "CERT-1700-219",
           "relationship": "supports",
@@ -531,22 +769,22 @@
         }
       ],
       "antedating_baseline": {
-        "authority": "Oxford English Dictionary Online (OED3)",
-        "entry_and_sense": "shenanigan, v. (opening quotation 19 October 1872; -ed participle 1932)",
-        "edition_or_revision": "OED Online entry (consulted November 2026)",
+        "authority": "Oxford English Dictionary Online (unrevised 1933/1986 entry)",
+        "entry_and_sense": "shenanigan, v. (opening quotation 19 October 1872 Univ. of Michigan Chronicle; transitive 1894; -ed participle 1932)",
+        "edition_or_revision": "OED Online entry (consulted 7 December 2026)",
         "baseline_date": "1872-10-19",
         "baseline_date_precision": "day",
         "source_url_or_ref": "https://www.oed.com/dictionary/shenanigan_v",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_derivative_or_inflected",
-        "advancing_citation_ref": "CERT-1700-219",
-        "attested_date": "1864-08-27",
+        "advancing_citation_ref": "CERT-1700-125",
+        "attested_date": "1859-10-01",
         "attested_date_precision": "day",
-        "computed_advance_display": "8 years, 1 month, and 22 days (27 August 1864 vs. 19 October 1872)",
-        "inspection_mode": "inherited_from_existing_research"
+        "computed_advance_display": "13 years and 18 days (1 October 1859 vs. 19 October 1872)",
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "45cc1b8acb0ea14c46e1ca947f8fd72de595e7d2ab34c9eeb40b5bb826d19961",
+      "content_fingerprint": "d8ce6b472eb88fcd4fc8e53728ee8338600838357f3a912fff6d1526c00caea1",
       "revision_history": [
         {
           "revision": 1,
@@ -554,9 +792,49 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 1700.",
           "content_fingerprint": "45cc1b8acb0ea14c46e1ca947f8fd72de595e7d2ab34c9eeb40b5bb826d19961"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 breakthrough upgrade: incorporated 1 Oct. 1859 Shasta Courier 'shenaneganned' (CERT-1700-125, 13y 18d before OED 1872) and credited Sven Yargs (2016) and Jonathan Lighter (2015).",
+          "content_fingerprint": "d8ce6b472eb88fcd4fc8e53728ee8338600838357f3a912fff6d1526c00caea1"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1700-005-01",
+          "claim_id": "CLM-1700-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1700)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1700-125",
+            "CERT-1700-219",
+            "CERT-1700-223",
+            "CLM-1700-003"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1700-005 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 breakthrough upgrade: incorporated 1 Oct. 1859 Shasta Courier 'shenaneganned' (CERT-1700-125, 13y 18d before OED 1872) and credited Sven Yargs (2016) and Jonathan Lighter (2015).",
+          "objections": [],
+          "material_fingerprint_at_review": "d8ce6b472eb88fcd4fc8e53728ee8338600838357f3a912fff6d1526c00caea1",
+          "evidence_fingerprints_at_review": {
+            "CERT-1700-125": "ad0226b63768f60ca2e9be4a763f1b855e284b8f6ce90d9b8eb50f998ef5ff90",
+            "CERT-1700-219": "f0e9f7b46aa7e979033be1d2c874a0fa45f5d3f78c06e19f61e6882476efa917",
+            "CERT-1700-223": "4aa0af242f07ed3de017a9d47e7937fb8a6e94d2dddf27a5db6c0e1c772125a5",
+            "CLM-1700-003": "8099e8b9a5de66eed01ae74b391e8961b6149e91455c04b86ffdf0f261bc2e16"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -565,26 +843,26 @@
       "case_slug": "shenanigans",
       "headword": "shenanigans",
       "target_lexeme": "shenanigans, n. pl.",
-      "case_section": "4. Verbal Conversion (1864) and the Count Plural Shenanigans (1869)",
+      "case_section": "4. Verbal Conversion (1859–1864) and the Count Plural *Shenanigans* (1869)",
       "short_label": "3 February 1869 Reading Daily Eagle antedating of count-plural 'shenanigans'",
-      "statement": "The Reading Daily Eagle (3 February 1869) attests unquoted count-plural 'none of your shenanigans', advancing Green's 1929 plural baseline by 60 calendar years and OED's 1938 plural baseline by 69 calendar years.",
+      "statement": "The Reading Daily Eagle (3 February 1869) attests unquoted count-plural 'none of your shenanigans', advancing OED's 1926 plural quotation (Edna Ferber, Show Boat) by 57 calendar years, Green's 1929 plural baseline by 60 calendar years, and Wiktionary's 1890 plural quotation (Kate Chopin, At Fault) by 21 calendar years.",
       "rationale": "Masthead-verified eastern Pennsylvania scans in Reading (3 February 1869, CERT-1700-221) and Lehighton (8 September 1877, CERT-1700-222) prove '-s' pluralization emerged sixty years before standard dictionary citations.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
         "establishes": "Countable '-s' plural 'shenanigans' in colloquial Pennsylvania newsprint on 3 February 1869.",
         "does_not_establish": "Immediate nationwide displacement of singular 'shenanigan' before 1900.",
-        "remaining_uncertainty": "None beyond year-only precision on the 1929 and 1938 dictionary baselines."
+        "remaining_uncertainty": "None beyond year-only precision on the 1929 Green's and 1926 OED dictionary baselines."
       },
       "limitations": [
-        "Green's (1929) and OED's (1938) plural baselines are year-precise, bounding formal advance display to calendar years."
+        "Green's (1929), OED's (1926), and Wiktionary's (1890) plural baselines are year-precise, bounding formal advance display to calendar years."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -613,20 +891,20 @@
       "antedating_baseline": {
         "authority": "Green's Dictionary of Slang",
         "entry_and_sense": "shenanigan, n. (plural form shenanigans)",
-        "edition_or_revision": "Green's Dictionary of Slang online (consulted November 2026; cf. OED 1938)",
+        "edition_or_revision": "Green's Dictionary of Slang online (consulted 7 December 2026; cf. OED 1926 Show Boat [57 calendar years] & Wiktionary 1890 At Fault [21 calendar years])",
         "baseline_date": "1929",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://greensdictofslang.com/entry/uuhphhq",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-07",
         "comparison_kind": "earlier_derivative_or_inflected",
         "advancing_citation_ref": "CERT-1700-221",
         "attested_date": "1869-02-03",
         "attested_date_precision": "day",
         "computed_advance_display": "60 calendar years (3 February 1869 vs. 1929)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c1f8d83e38b3b82e83703c7c9fe44661f93d642fe9bb8629ea95b33d2dc0efe0",
+      "content_fingerprint": "784a75bef51f650d447a1cc9d121b181b56b3396a1475ae426a8cd4f170dac99",
       "revision_history": [
         {
           "revision": 1,
@@ -634,9 +912,47 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 1700.",
           "content_fingerprint": "c1f8d83e38b3b82e83703c7c9fe44661f93d642fe9bb8629ea95b33d2dc0efe0"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: corrected OED plural baseline from 1938 Rodale (69 yrs) to 1926 Edna Ferber Show Boat (57 calendar yrs) and noted Wiktionary's 1890 Kate Chopin plural (21 calendar yrs).",
+          "content_fingerprint": "784a75bef51f650d447a1cc9d121b181b56b3396a1475ae426a8cd4f170dac99"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1700-006-01",
+          "claim_id": "CLM-1700-006",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1700)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1700-221",
+            "CERT-1700-222",
+            "CLM-1700-004"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1700-006 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: corrected OED plural baseline from 1938 Rodale (69 yrs) to 1926 Edna Ferber Show Boat (57 calendar yrs) and noted Wiktionary's 1890 Kate Chopin plural (21 calendar yrs).",
+          "objections": [],
+          "material_fingerprint_at_review": "784a75bef51f650d447a1cc9d121b181b56b3396a1475ae426a8cd4f170dac99",
+          "evidence_fingerprints_at_review": {
+            "CERT-1700-221": "d7452d66da6ef75d5a3413488266ebf5a80f30c41d929e0f82d223074b34a9d1",
+            "CERT-1700-222": "023eff8aa4b795ee254ae828ea0a4f5a34dcf6bafbe642432c1a53fef6852d4e",
+            "CLM-1700-004": "f372c8911f2e2d4f1aaf3725e0dbfc99c1956fd5a8a9ff16480238b8b7267c00"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -647,15 +963,15 @@
       "target_lexeme": "shenanigan, n.",
       "case_section": "5. Evaluating Competing Donor Hypotheses Against Primary Lexicons",
       "short_label": "East Anglian nannicking / nonnaks + expressive ch-/sh- and Gold Rush -igan donor hypothesis",
-      "statement": "East Anglian dialect 'nannicking' ('full of tricks', 1815) and 'nannaken' / 'nonnaks' ('none 'a yar nonnaks', 1823–1866), augmented by expressive 'ch-'/'sh-' prefixation and mock-Irish '-igan' remodeling (cf. 1903 'shenannikin'), provides the closest attested phonological and semantic donor base, though bare American '*nannick' remains unattested.",
+      "statement": "East Anglian dialect 'nannicking' ('trifling', 1815; cf. '*Nonnecking, full of apish monkey tricks', Goddard Johnson MS / Rye 1895) and 'nannaken' / 'nonnaks' ('none 'a yar nonnaks', 1823–1866), augmented by expressive 'ch-'/'sh-' prefixation and mock-Irish '-igan' remodeling (cf. 1903 'shenannikin'), provides the closest attested phonological and semantic donor base, though bare American '*nannick' remains unattested.",
       "rationale": "Essex/Suffolk/Norfolk glossaries (CERT-1700-301..304) match both stem phonology and idiomatic syntax, while Farmer & Henley's 'SHENANNIKIN' (CERT-1700-305) preserves /-kɪn/, but Dialect Notes (1893, CERT-1700-305) confirms zero pre-1854 American print tokens of unprefixed '*nannick'.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -674,7 +990,7 @@
           "ref": "CERT-1700-301",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1 March 1815 Monthly Magazine Essex dialect 'Nannicking' ('full of tricks and antics').",
+          "reason": "1 March 1815 Monthly Magazine Essex dialect 'Nannicking, Trifling.'",
           "witness_note": null
         },
         {
@@ -715,7 +1031,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "146d485649626760eaf1b0fb8ee02c9c9cc87cffa0bd94dee1b64700055982f5",
+      "content_fingerprint": "fde9a0b82d55ba60af766544b14e561651ddf23bdbe209715aa4ba33b958ec94",
       "revision_history": [
         {
           "revision": 1,
@@ -723,9 +1039,53 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 1700.",
           "content_fingerprint": "146d485649626760eaf1b0fb8ee02c9c9cc87cffa0bd94dee1b64700055982f5"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: distinguished 1815 Narbal single-word gloss ('Trifling.') from Goddard Johnson / Rye 1895 ('full of apish monkey tricks').",
+          "content_fingerprint": "fde9a0b82d55ba60af766544b14e561651ddf23bdbe209715aa4ba33b958ec94"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1700-007-01",
+          "claim_id": "CLM-1700-007",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1700)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1700-301",
+            "CERT-1700-302",
+            "CERT-1700-303",
+            "CERT-1700-304",
+            "CERT-1700-305",
+            "CLM-1700-002"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1700-007 (rev 2, type=derivation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 calibration: distinguished 1815 Narbal single-word gloss ('Trifling.') from Goddard Johnson / Rye 1895 ('full of apish monkey tricks').",
+          "objections": [],
+          "material_fingerprint_at_review": "fde9a0b82d55ba60af766544b14e561651ddf23bdbe209715aa4ba33b958ec94",
+          "evidence_fingerprints_at_review": {
+            "CERT-1700-301": "3c5d84719d8587022d53557cf12f5da96fd55b8859b24327138c80abd1fd7c8e",
+            "CERT-1700-302": "04f795533da9a0faf8f1324bb6c6c21214cb33633d831bd759a89ac967489e2d",
+            "CERT-1700-303": "e58263c5d67f36c152ad5f848ce4675da2a2919b36f94a69d0cf2be6f9da3d03",
+            "CERT-1700-304": "5aad263ff6fc296d43f04e983bae1cf3b1ed18a2924a74ddfd03fe8b3abaabc0",
+            "CERT-1700-305": "90dd7e6d94bc91728e7db46dc2d48cd7ba18338c9df0e32547b3f331f61dcbb0",
+            "CLM-1700-002": "244284c3a2d0d21761a4792ed9e50d04641db3a9bacd420d128bb2e2cfab44e8"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -735,16 +1095,16 @@
       "headword": "shenanigans",
       "target_lexeme": "shenanigan, n. (competing foreign donor hypotheses)",
       "case_section": "5. Evaluating Competing Donor Hypotheses Against Primary Lexicons",
-      "short_label": "Critique of Irish 'sionnachuighim', German 'schinageln', Spanish 'chanada', French 'manigance', and Algonquian lore",
+      "short_label": "Critique of Irish 'sionnachuighim', German 'Schinagole'/'schinaggeln', Spanish 'chanada', French 'manigance', and Algonquian lore",
       "statement": "Primary foreign lexicons expose Webster's Second's 'sionnachuighim' as a 1904 Dinneen 1sg headword absent in Hiberno-English, show German Rotwelsch 'Schinagel-'/'Schenigelei' meant 'hard labor/work' rather than 'trick', find zero Mexican Spanish currency for Peninsular 'chanada', confirm no French '*chicanigance' bridge, and refute Algonquian 'fox' lore.",
       "rationale": "Inspection of O'Brien/O'Reilly/Dinneen/Joyce (CERT-1700-306..309), Pfister/Avé-Lallemant/Kluge (310..312), Salvá/RAE/Ramos i Duarte (313, 314), Académie française (315), and Trumbull's Natick Dictionary (316) isolates specific lexical, semantic, or geographic defects in each competing proposal while leaving mock-Irish '-igan' cadence open as secondary reinforcement.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -775,7 +1135,7 @@
           "ref": "CERT-1700-306",
           "relationship": "qualifies",
           "directness": "contextual",
-          "reason": "Verifies 1768 O'Brien 'SEANNACHAIGHIM' ('play the fox').",
+          "reason": "Verifies 1768 O'Brien 'SEANNACHAÍGHIM' ('to play the fox').",
           "witness_note": null
         },
         {
@@ -796,7 +1156,7 @@
           "ref": "CERT-1700-311",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows 1862 Avé-Lallemant 'schinageln' meant post-1854 wheelbarrow labor.",
+          "reason": "Shows 1862 Avé-Lallemant 'Schinagole' / 'schinaggeln' meant post-1854 convict wheelbarrow labor.",
           "witness_note": null
         },
         {
@@ -837,7 +1197,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a3676a1c5729be9fca9714ff1312a286ea5e7538063d228fa4ff694dcb5c4fcf",
+      "content_fingerprint": "10506940cdd7f2176e37e83db93747adcba6faab78afacebc518a14776dc6171",
       "revision_history": [
         {
           "revision": 1,
@@ -845,9 +1205,63 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 1700.",
           "content_fingerprint": "a3676a1c5729be9fca9714ff1312a286ea5e7538063d228fa4ff694dcb5c4fcf"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 CRITICAL calibration: replaced phantom 1862 lemma 'schinageln' with verified Fraktur 'Schinagole' / 'schinaggeln' and restored acute accent on O'Brien 1768 'SEANNACHAÍGHIM'.",
+          "content_fingerprint": "10506940cdd7f2176e37e83db93747adcba6faab78afacebc518a14776dc6171"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1700-008-01",
+          "claim_id": "CLM-1700-008",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1700)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1700-308",
+            "CERT-1700-309",
+            "CERT-1700-306",
+            "CERT-1700-307",
+            "CERT-1700-310",
+            "CERT-1700-311",
+            "CERT-1700-312",
+            "CERT-1700-313",
+            "CERT-1700-314",
+            "CERT-1700-315",
+            "CERT-1700-316"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1700-008 (rev 2, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 CRITICAL calibration: replaced phantom 1862 lemma 'schinageln' with verified Fraktur 'Schinagole' / 'schinaggeln' and restored acute accent on O'Brien 1768 'SEANNACHAÍGHIM'.",
+          "objections": [],
+          "material_fingerprint_at_review": "10506940cdd7f2176e37e83db93747adcba6faab78afacebc518a14776dc6171",
+          "evidence_fingerprints_at_review": {
+            "CERT-1700-306": "e40d1f7f659e523388da918e7eb6d4cdd1ad36ae165a51482321be410628e5ac",
+            "CERT-1700-307": "54d1064c9285680126138ad9ab47053fa7cff6913bfe71203bf3e27bb7b5685f",
+            "CERT-1700-308": "84b2224642d96d93d7dba12873d589120f667df5a21441e0beb18e0a3b2bf97c",
+            "CERT-1700-309": "e9f7572b7ff1927279a21756550f310522a644152fe7672638ccc17afc9bf73b",
+            "CERT-1700-310": "1ca2a63fad9467890a9d468a721bf87be3c98a697771effb25f5e54d90bcaa44",
+            "CERT-1700-311": "ddb6b8edde2d57da2ec65c8c48b6247695d656db9a95df12ee21a73f55334812",
+            "CERT-1700-312": "1deb01743425e1d4f3e9726fab6b408dce62565b3ac472b5d7ed22984351011e",
+            "CERT-1700-313": "5dfbfeb0ebe377cd4475dc9e22c3aad5b3ffb5066d95e0095f6c9b7788ac53c9",
+            "CERT-1700-314": "d1851007be376763e65ccd81055578b7979f068df9a7a10c8601e5b158041fad",
+            "CERT-1700-315": "626e10d5e2bcd3863687567629fe5a52beb78b211020f457665cd216b6e0ec6a",
+            "CERT-1700-316": "5c91f73a330ee871e10e15063b9ebf5042876d3caf9b548cde8e5fd88e8a6875"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -857,16 +1271,16 @@
       "headword": "shenanigans",
       "target_lexeme": "shenanigan / shenanigans (archival false positives)",
       "case_section": "1. Prior Scholarship and the 1854–1855 Baseline",
-      "short_label": "Elimination of Trap A misdated serials/1956 intro, Trap B OCR ghosts, and Trap C surname homographs",
+      "short_label": "Elimination of bound-serial misdates/1956 intro, dirty-OCR ghosts, and surname homographs",
       "statement": "Title-page and ink verification resolves apparent 1839–1855 catalog hits to 1866–1956 imprints and falsifies pre-1869 OCR ghosts and surname homographs ('Shanahan', 'Flanagan', 'Nimick').",
       "rationale": "Direct scan checks correct Westminster Review to 1866 (CERT-1700-119), CA Senate Journal to 1883 (120), Punch/SEP to 1890–1916 (319), and Chamberlain to Butterfield's 1956 introduction (322), while eliminating 1776–1860 OCR noise (320, 121, 122, 224) and personal surnames (321, 123).",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -946,13 +1360,13 @@
           "ref": "CERT-1700-123",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Proves 15 February 1856 'Nanick' OCR hit is juror surname 'Wm K Nimick'.",
+          "reason": "Proves 15 February 1856 'Nanick' OCR hit is Eureka Insurance Company director surname 'W. K. Nimick'.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "af89d64bbea3c578e6f56f9787740a8a9b797007778b2856e7a754d23665c6ce",
+      "content_fingerprint": "6700faf53f383850d13f16a3a05a1bd7ff03dd3955032a6540c07c77cdac0f5a",
       "revision_history": [
         {
           "revision": 1,
@@ -960,9 +1374,61 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 1700.",
           "content_fingerprint": "af89d64bbea3c578e6f56f9787740a8a9b797007778b2856e7a754d23665c6ce"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-07",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "SR1 calibration: corrected CERT-1700-123 role from 'juror' to Eureka Insurance Company director 'W. K. Nimick'.",
+          "content_fingerprint": "6700faf53f383850d13f16a3a05a1bd7ff03dd3955032a6540c07c77cdac0f5a"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1700-009-01",
+          "claim_id": "CLM-1700-009",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1700)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-07",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1700-119",
+            "CERT-1700-120",
+            "CERT-1700-319",
+            "CERT-1700-322",
+            "CERT-1700-320",
+            "CERT-1700-121",
+            "CERT-1700-122",
+            "CERT-1700-224",
+            "CERT-1700-321",
+            "CERT-1700-123"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1700-009 (rev 2, type=source_relationship, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 calibration: corrected CERT-1700-123 role from 'juror' to Eureka Insurance Company director 'W. K. Nimick'.",
+          "objections": [],
+          "material_fingerprint_at_review": "6700faf53f383850d13f16a3a05a1bd7ff03dd3955032a6540c07c77cdac0f5a",
+          "evidence_fingerprints_at_review": {
+            "CERT-1700-119": "71b88ad79e166cb71e004274fac76aef1927fd4c9f0bb088f1ddd178ef48e68d",
+            "CERT-1700-120": "8189078994daf48e10f287eb43761dfa3939e09c63030026e6cf2eb80be447c5",
+            "CERT-1700-121": "c7eccde6bce50ae45c05c537b964ffa2c0f55c41e9f2ad52bb5efd4a63294050",
+            "CERT-1700-122": "539baee20aa1f1347541ca783c86649f068a86038ccfdccdb70dd63fdd054479",
+            "CERT-1700-123": "546e8572caa383330898f1c638f4e237795c70e680996ac53dfa8477f094c813",
+            "CERT-1700-224": "180056cd6737de5e0f232f9a0c353b4dd92db1a77a9e02d2698c864d2270ec1a",
+            "CERT-1700-319": "ce6326bd2a2906272d1b92171ebd690ed10b916bc2e79244f697c366fe024f8b",
+            "CERT-1700-320": "e0393f89e26d4fb8ddd3a2d02c082331003f7fc5b5da16c66759f28c386b1e81",
+            "CERT-1700-321": "aa2ff4a81daea07f70145e178eb886780d75cb6388c55e57d3fb235b56b3890c",
+            "CERT-1700-322": "8061588d33d633d2b7951fd8369d7d9e6f8d93ba6ad2248322875955bed99924"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
