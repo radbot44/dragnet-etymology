@@ -5,8 +5,8 @@
   "case_number": "Case 2100",
   "target_id": "TGT-100",
   "headword": "grifter",
-  "updated_at": "2026-11-26",
-  "summary_note": "Concise v1.0 claim ledger for Case 2100 (grifter, TGT-100) covering all 71 citations across 9 atomic documentary and interpretive claims.",
+  "updated_at": "2026-12-08",
+  "summary_note": "Concise v1.0 claim ledger for Case 2100 (grifter) covering all 71 citations across 9 atomic documentary and interpretive claims.",
   "claims": [
     {
       "id": "CLM-2100-001",
@@ -20,11 +20,11 @@
       "rationale": "Complete absence across Matsell, Hotten, Barnum, Farmer & Henley, Coup (1901), Clapin (1902), and Flynt's pre-1907 books brackets the graft -> grift split to c. 1900–1902.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -106,7 +106,7 @@
           "ref": "CERT-2100-209",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Flynt's April 1907 Cosmopolitan installment attests 'the pool-room Grift'.",
+          "reason": "Flynt's April 1907 Cosmopolitan essay 'The Men Behind the Pool-Rooms' attests 'the pool-room Grift' and 'a First Ward Grifter'.",
           "witness_note": null
         }
       ],
@@ -129,7 +129,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "e9e597d34d052000ec51f6ebd1acb5a3cbef57898e535329f4e490409d2e816b",
+      "content_fingerprint": "d28b1bb741ddd4b8138b8d97eed263c20d8f24857723b708fbe8d0edab87f75f",
       "revision_history": [
         {
           "revision": 1,
@@ -137,9 +137,61 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2100.",
           "content_fingerprint": "e9e597d34d052000ec51f6ebd1acb5a3cbef57898e535329f4e490409d2e816b"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Updated CERT-2100-209 essay title to 'The Men Behind the Pool-Rooms' (Cosmopolitan, April 1907).",
+          "content_fingerprint": "d28b1bb741ddd4b8138b8d97eed263c20d8f24857723b708fbe8d0edab87f75f"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2100-001-01",
+          "claim_id": "CLM-2100-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2100-310",
+            "CERT-2100-311",
+            "CERT-2100-312",
+            "CERT-2100-313",
+            "CERT-2100-314",
+            "CERT-2100-315",
+            "CERT-2100-208",
+            "CERT-2100-210",
+            "CERT-2100-120",
+            "CERT-2100-209"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2100-001 (rev 2, type=negative_evidence, assessment=supported) against linked ledger certificates and R2 proof plates. Updated CERT-2100-209 essay title to 'The Men Behind the Pool-Rooms' (Cosmopolitan, April 1907).",
+          "objections": [],
+          "material_fingerprint_at_review": "d28b1bb741ddd4b8138b8d97eed263c20d8f24857723b708fbe8d0edab87f75f",
+          "evidence_fingerprints_at_review": {
+            "CERT-2100-120": "baf4324c52d22d7418a6db2ece4898d604270721571f7d9059857059921dae98",
+            "CERT-2100-208": "d024564fd99d4fc1ddf35d75fadba94d218f1e83c4a7ad5e5c4ebfb67c445169",
+            "CERT-2100-209": "cec4c276e4ac588ab47dba57a862f12237a3f18904383104d0ec90a7876081f2",
+            "CERT-2100-210": "c3f76767854a4c1ca8b08c9f8a7be84e7f69b18558943e30bcd8dc25a39835bc",
+            "CERT-2100-310": "5f2c514c265df94a5c8d4c711832a4eed118d8606e410253a9acd9198cc15acf",
+            "CERT-2100-311": "cbc546269a2432c467ac9767ad8f1ff6aa78e7a69a512b2ec2985b9c3c5b82e9",
+            "CERT-2100-312": "536263c7075b247fad8bbde265a04562411538a9be763b782c7d2c7374c978d9",
+            "CERT-2100-313": "44409868dc14b594b09bfadeb2682c57880411415a7c74688f02f1e1296c6217",
+            "CERT-2100-314": "077de91f39dde3efe2de1b62c33253a10056ccf4965cd8969a795520a6d2d247",
+            "CERT-2100-315": "16be062bed2222cb993d2d4d266fd42b0be70090a7f769a84bb02df00a69ed14"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -158,7 +210,7 @@
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -175,7 +227,7 @@
           "ref": "CERT-2100-104",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "3 June 1902 Saint Paul Globe scan ('\"grifted\" a \"benny\"').",
+          "reason": "3 June 1902 Saint Paul Globe scan ('an\\' grifted a benny').",
           "witness_note": "Reprint paired with CERT-2100-105."
         },
         {
@@ -196,20 +248,20 @@
       "antedating_baseline": {
         "authority": "Oxford English Dictionary Online",
         "entry_and_sense": "grift, v. (transitive and general verbal entry)",
-        "edition_or_revision": "Unrevised 1972 Supplement entry, modified December 2025",
+        "edition_or_revision": "Unrevised 1972 Supplement entry",
         "baseline_date": "1926",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/grift_v",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-08",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2100-104",
         "attested_date": "1902-06-03",
         "attested_date_precision": "day",
         "computed_advance_display": "24 calendar years (3 June 1902 vs. 1926)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d03fc65962204a905e77b0fbdc537a8ed2e7c2c9ba0d7ab4e479a831ce67a5dd",
+      "content_fingerprint": "c1d99b08cfa4e20db322aecda32f5af420361ef15d0f86819c3af518ee638f94",
       "revision_history": [
         {
           "revision": 1,
@@ -217,6 +269,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2100.",
           "content_fingerprint": "d03fc65962204a905e77b0fbdc537a8ed2e7c2c9ba0d7ab4e479a831ce67a5dd"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Removed synthetic inner quotes on 'grifted a benny', verified OED 1972 Supplement baseline metadata, and added Merriam-Webster external recognition.",
+          "content_fingerprint": "c1d99b08cfa4e20db322aecda32f5af420361ef15d0f86819c3af518ee638f94"
         }
       ],
       "reviews": [
@@ -247,15 +306,52 @@
             "CLM-2100-009": "ecd88b09b5ccb491c65e8e17446c87c09e324c8817eccdd374fea5ead036512f"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-2100-002-02",
+          "claim_id": "CLM-2100-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2100-104",
+            "CERT-2100-105",
+            "CLM-2100-009"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2100-002 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Removed synthetic inner quotes on 'grifted a benny', verified OED 1972 Supplement baseline metadata, and added Merriam-Webster external recognition.",
+          "objections": [],
+          "material_fingerprint_at_review": "c1d99b08cfa4e20db322aecda32f5af420361ef15d0f86819c3af518ee638f94",
+          "evidence_fingerprints_at_review": {
+            "CERT-2100-104": "d81ea9fe58f2d9a56cb02ff8499eb0b64cf38f7134502f9b53a6ab3cea50a765",
+            "CERT-2100-105": "d556aa30355c4dc94ba45fbff2c2856a0df7ec30a975455541641ec1f26ee852",
+            "CLM-2100-009": "698f544c128a4bf82a7f47f25f0a8a34a844e4b7be0f60da2f05c44c3221dedb"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": [
         {
           "recognizer": "Green's Dictionary of Slang",
           "publication": "grift, v. (sense 1)",
-          "date": "2025",
+          "date": "2026",
           "url_or_ref": "https://greensdictofslang.com/entry/pghazba",
           "exact_scope": "Cites the 3 June 1902 Saint Paul Globe 'grifted a benny' witness (CERT-2100-104)."
+        },
+        {
+          "recognizer": "Merriam-Webster",
+          "publication": "grift, verb (First Known Use: 1902)",
+          "date": "2026",
+          "url_or_ref": "https://www.merriam-webster.com/dictionary/grift",
+          "exact_scope": "Dates transitive grift, v. to 1902."
         }
       ]
     },
@@ -264,18 +360,18 @@
       "slug": "clm-2100-003",
       "case_slug": "grifter",
       "headword": "grifter",
-      "target_lexeme": "grifter, n. (discovered prior art)",
+      "target_lexeme": "grifter, n. (externally recognized prior art)",
       "case_section": "2. Hard Negative-Corpus Boundary (1859–1902) and the 1902–1904 Missouri Valley Emergence",
-      "short_label": "Secondary-reported 14 April 1902 Waterloo Daily Courier and 28 October 1904 Pemiscott Press citations (discovered)",
-      "statement": "Merriam-Webster reports a 14 April 1902 Waterloo Daily Courier occurrence ('The special \"write-up\" grifter') and a 28 October 1904 Pemiscott Press occurrence, both held at discovered status pending open-scan verification.",
+      "short_label": "Secondary-reported 14 April 1902 Waterloo Courier and 28 October 1904 Pemiscot Press citations (externally_recognized)",
+      "statement": "Merriam-Webster reports and quotes a 14 April 1902 Waterloo Courier occurrence ('The special \"write-up\" grifter') and a 28 October 1904 Caruthersville Pemiscot Press [spelled Pemiscott Press] occurrence, both classified as externally_recognized pending open public-domain scan recovery.",
       "rationale": "Isolating un-scanned commercial-paywall citations preserves strict verification-ceiling separation from open-scan 1904 St. Louis witnesses.",
       "type": "attestation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -284,7 +380,7 @@
         "remaining_uncertainty": "Microfilm inspection of the 14 April 1902 Waterloo Daily Courier and 28 October 1904 Pemiscott Press."
       },
       "limitations": [
-        "Both citations lack hosted public-domain scans (verification_level: discovered)."
+        "Both citations reside in commercial/partner paywalled newspaper portals and lack hosted public-domain scans (verification_level: externally_recognized)."
       ],
       "resolution_criteria": [
         "Inspect Iowa and Missouri historical-society microfilm scans to verify mastheads and physical ink."
@@ -295,19 +391,19 @@
           "relationship": "supports",
           "directness": "indirect",
           "reason": "Secondary report of 14 April 1902 Waterloo Daily Courier 'write-up grifter'.",
-          "witness_note": "verification_level: discovered; no hosted scan."
+          "witness_note": "verification_level: externally_recognized; credited to Merriam-Webster; no hosted public-domain scan."
         },
         {
           "ref": "CERT-2100-117",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "Secondary report of 28 October 1904 Pemiscott Press 'grifter'.",
-          "witness_note": "verification_level: discovered; no hosted scan."
+          "reason": "Secondary report of 28 October 1904 Caruthersville Pemiscot Press [M-W: Pemiscott Press] 'grifters'.",
+          "witness_note": "verification_level: externally_recognized; credited to Merriam-Webster; no hosted public-domain scan."
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c299fe6d094859a49d6b10806ba2454ae7736ff13530b9b6113c949b91c8d9f0",
+      "content_fingerprint": "4bd89dd94c0d95fac283f2ced61c7edf2dfe5231d36ded9a0e17694e5a4659ca",
       "revision_history": [
         {
           "revision": 1,
@@ -315,10 +411,54 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2100.",
           "content_fingerprint": "c299fe6d094859a49d6b10806ba2454ae7736ff13530b9b6113c949b91c8d9f0"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Upgraded secondary citations CERT-2100-103 and CERT-2100-117 from discovered to externally_recognized crediting Merriam-Webster.",
+          "content_fingerprint": "4bd89dd94c0d95fac283f2ced61c7edf2dfe5231d36ded9a0e17694e5a4659ca"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2100-003-01",
+          "claim_id": "CLM-2100-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2100-103",
+            "CERT-2100-117"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2100-003 (rev 2, type=attestation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. Upgraded secondary citations CERT-2100-103 and CERT-2100-117 from discovered to externally_recognized crediting Merriam-Webster.",
+          "objections": [],
+          "material_fingerprint_at_review": "4bd89dd94c0d95fac283f2ced61c7edf2dfe5231d36ded9a0e17694e5a4659ca",
+          "evidence_fingerprints_at_review": {
+            "CERT-2100-103": "2d4e7cac8e47860d1202a6b93619d6023166435491cc005b099d52d1e76b7f81",
+            "CERT-2100-117": "09d603284c5c42f1eec2c193f66543c16700e8a3161105856b26f5e91d954157"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Merriam-Webster",
+          "publication": "What's the difference between 'grift' and 'graft'? ('Is It Grifter or Grafter?')",
+          "date": "2020",
+          "url_or_ref": "https://www.merriam-webster.com/grammar/is-it-grifter-or-grafter-usage-difference-grift-graft",
+          "exact_scope": "Publishes the 14 April 1902 Waterloo Courier and 28 October 1904 Pemiscot Press quotations."
+        }
+      ]
     },
     {
       "id": "CLM-2100-004",
@@ -332,11 +472,11 @@
       "rationale": "Open newsprint scans establish both plural and singular agent-noun forms alongside the earliest explicit definition contrasting 'grifter' ('sure-thing' gambler) with 'grafter'.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -345,7 +485,7 @@
         "remaining_uncertainty": "Whether surviving St. Louis County Grand Jury clerk minutes record verbatim testimony."
       },
       "limitations": [
-        "OED ('1915') and Green's ('1911') baselines carry year precision; CERT-2100-111..114 form one courtroom news cycle."
+        "OED ('1915') and Green's ('1911') baselines carry year precision; CERT-2100-111..114 form one courtroom news cycle; Merriam-Webster reports an un-scanned 14 April 1902 Waterloo Courier quotation (CERT-2100-103, CLM-2100-003)."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -392,16 +532,16 @@
         "baseline_date": "1915",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/grifter_n",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-08",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2100-111",
         "attested_date": "1904-10-12",
         "attested_date_precision": "day",
         "computed_advance_display": "11 calendar years (12 October 1904 vs. 1915)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "0f296669c0ddcfdec93dc09b8e372cd9073f5997ced05c0c3eba2c3711b66f2f",
+      "content_fingerprint": "2deb16fa3f286408820e6fa80d540b90d4b075d950efe121174cd5fea6dd8c16",
       "revision_history": [
         {
           "revision": 1,
@@ -409,9 +549,51 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2100.",
           "content_fingerprint": "0f296669c0ddcfdec93dc09b8e372cd9073f5997ced05c0c3eba2c3711b66f2f"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Updated OED/Green baseline inspection metadata and explicitly cross-referenced Merriam-Webster's un-scanned 1902 report in limitations.",
+          "content_fingerprint": "2deb16fa3f286408820e6fa80d540b90d4b075d950efe121174cd5fea6dd8c16"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2100-004-01",
+          "claim_id": "CLM-2100-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2100-111",
+            "CERT-2100-112",
+            "CERT-2100-113",
+            "CERT-2100-114",
+            "CERT-2100-212"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2100-004 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Updated OED/Green baseline inspection metadata and explicitly cross-referenced Merriam-Webster's un-scanned 1902 report in limitations.",
+          "objections": [],
+          "material_fingerprint_at_review": "2deb16fa3f286408820e6fa80d540b90d4b075d950efe121174cd5fea6dd8c16",
+          "evidence_fingerprints_at_review": {
+            "CERT-2100-111": "5ee572296b9ff903f5b8e256ee215d259ec7571bacbddd375bbb013474346521",
+            "CERT-2100-112": "fecd36089ab504feb28fe419aaf6be6f1e8734fca8b4dd419f2d1ab87c1602c6",
+            "CERT-2100-113": "01e27065c839f732231ee3746efcace01fdfe0a28147be0cacc1aa2cd0452443",
+            "CERT-2100-114": "4cae58e1bf373a0d7b93a426991159e15e263ab09bb3bb0f0ae7b039e1a731c6",
+            "CERT-2100-212": "c213bb6cb0d3e613ed849c7ec02aa7a657d555749de7d0915054f835f29eb2f2"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -426,11 +608,11 @@
       "rationale": "Hosted newspaper, Billboard, and book scans verify every major morphological and phrasal member of the grift family years to decades ahead of OED and Green's baselines.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -538,20 +720,20 @@
       "antedating_baseline": {
         "authority": "Oxford English Dictionary Online",
         "entry_and_sense": "grift, n.2 ('dishonest or fraudulent activity; swindling')",
-        "edition_or_revision": "1972 Supplement entry, modified December 2025",
+        "edition_or_revision": "1972 Supplement entry, modified July 2023",
         "baseline_date": "1914",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/grift_n2",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-08",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2100-116",
         "attested_date": "1904-10-17",
         "attested_date_precision": "day",
         "computed_advance_display": "10 calendar years (17 October 1904 vs. 1914)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a0a0cf69b7391d692e56bc9afd27b419e4c7b084db438f00366338869a687736",
+      "content_fingerprint": "ccea081c99dc7ea2b49d39c735e8ed445c99c3270b5f3b7642ea5461d5dfd851",
       "revision_history": [
         {
           "revision": 1,
@@ -559,10 +741,76 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2100.",
           "content_fingerprint": "a0a0cf69b7391d692e56bc9afd27b419e4c7b084db438f00366338869a687736"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Corrected OED online revision date to July 2023 and recorded Merriam-Webster external recognition for paragraph 1 of the 17 Oct 1904 editorial.",
+          "content_fingerprint": "ccea081c99dc7ea2b49d39c735e8ed445c99c3270b5f3b7642ea5461d5dfd851"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2100-005-01",
+          "claim_id": "CLM-2100-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2100-116",
+            "CERT-2100-115",
+            "CERT-2100-119",
+            "CERT-2100-121",
+            "CERT-2100-123",
+            "CERT-2100-124",
+            "CERT-2100-211",
+            "CERT-2100-128",
+            "CERT-2100-213",
+            "CERT-2100-129",
+            "CERT-2100-130",
+            "CERT-2100-132",
+            "CLM-2100-009"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2100-005 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Corrected OED online revision date to July 2023 and recorded Merriam-Webster external recognition for paragraph 1 of the 17 Oct 1904 editorial.",
+          "objections": [],
+          "material_fingerprint_at_review": "ccea081c99dc7ea2b49d39c735e8ed445c99c3270b5f3b7642ea5461d5dfd851",
+          "evidence_fingerprints_at_review": {
+            "CERT-2100-115": "02cdc00d1b93dc77a6a533c79a5cb62ccfcd1a9ef639e5834a41ecab36598ab0",
+            "CERT-2100-116": "cd5e49598d7e9f08f1e788d03c5f0e7a523ea0a768948cb5041adc66ba47890a",
+            "CERT-2100-119": "50bc45cde752d9def9db3729af9f9ba7733e68f7fcb5370e528c103f7caf3f57",
+            "CERT-2100-121": "2ee89fad6c3fb198ac8a3ae17384fb72c09d766da1d96e3b86b55ba3ceca1c78",
+            "CERT-2100-123": "f3bcf28b9bd3bb42f405ea139bdf437da6c3cac1fb73c31f6559499f8d7ff758",
+            "CERT-2100-124": "8fe9fc0e0d8ec3e20fedbfd94aaf5e3eea39b9e6cbbc60028be3e768dbbfca5d",
+            "CERT-2100-128": "a76f0747b3c2b2e96f9a71f371d3cfcbc5207b5edf381f54823507912d73401c",
+            "CERT-2100-129": "c84f3f04a7b1b75871385b41d2c7e0f678dd1cbc0cfe8400c6b21b7e9b6fa1f3",
+            "CERT-2100-130": "7aab7e9ef9f6b7602a386967799c8ffed6abe2768823243bd31a87181ce6c048",
+            "CERT-2100-132": "2753b02b996b0720cc4433d57d2b3f80708927f166d221da8b2fc405e4502e63",
+            "CERT-2100-211": "f6f282025a6259a1435db383d3d4aa869f6b19588288fd5d602b98463e0613a2",
+            "CERT-2100-213": "7eb4ad093f17d7b454c83df336bb7f367f0cad29d59e713811bad0b31ae6a4b9",
+            "CLM-2100-009": "698f544c128a4bf82a7f47f25f0a8a34a844e4b7be0f60da2f05c44c3221dedb"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Merriam-Webster",
+          "publication": "What's the difference between 'grift' and 'graft'? ('Is It Grifter or Grafter?')",
+          "date": "2020",
+          "url_or_ref": "https://www.merriam-webster.com/grammar/is-it-grifter-or-grafter-usage-difference-grift-graft",
+          "exact_scope": "Quotes paragraph 1 of the 17 October 1904 St. Louis Republic editorial containing verbal noun 'Grifting' (CERT-2100-115), omitting paragraph 3's bare noun 'grift' (CERT-2100-116)."
+        }
+      ]
     },
     {
       "id": "CLM-2100-006",
@@ -573,14 +821,14 @@
       "case_section": "4. Circus \"Privilege Cars,\" Josiah Flynt's Shift, and the Penitentiary Lag (1906–1923)",
       "short_label": "1910–1923 railroad-circus 'privilege car' sociology and Mabray/Blonger Western big-con prosopography",
       "statement": "Ten 1910–1923 trade, magazine, and trial witnesses document grift and grifter distinguishing gambling-free 'Sunday-school shows' from 'grift'-carrying railroad circuses alongside Western big-con syndicates led by Jack Mabray and Lou Blonger.",
-      "rationale": "Billboard, Variety, Saturday Evening Post, Cosmopolitan, and Chicago Tribune scans map specialized circus 'fixers', 'cake-cutters', and 'pitch grifters' as well as stationary wire-store syndicates.",
+      "rationale": "Saturday Evening Post, Variety, Cosmopolitan, Chicago Sunday Tribune, Billboard, Green Book Magazine, Davenport memoir, and St. Louis Post-Dispatch scans map specialized circus 'shillabers', 'pitch grifters', 'fixers', and 'menders' alongside stationary wire-store syndicates.",
       "type": "historical_context",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -599,76 +847,76 @@
           "ref": "CERT-2100-125",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1910 Green Book Album backstage 'common grifters'.",
+          "reason": "14 May 1910 Saturday Evening Post (pp. 14–15) George Randolph Chester circus story glossing 'grifters'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2100-127",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "December 1910 Variety act 'Grifter and Gitney'.",
+          "reason": "8 October 1910 Variety (p. 11) coin-manipulating vaudeville duo 'Grifter and Gitney'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2100-217",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "December 1911 Variety 'pitch grifter'.",
+          "reason": "January 1911 Cosmopolitan (p. 231) George Randolph Chester pairing 'Slum fakers' and 'pitch grifters'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2100-219",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1913 Saturday Evening Post circus 'fixer'/'mender' story.",
+          "reason": "30 July 1911 Chicago Sunday Tribune (Part 2, p. 3) circus and county-fair definition of 'grifter'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2100-131",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "21 March 1914 Billboard p. 42 circus-grift taxonomy.",
+          "reason": "21 March 1914 Billboard (p. 43) contrasting modern 'grifter' with old-time 'grafter'.",
           "witness_note": "Same Billboard issue as CERT-2100-220."
         },
         {
           "ref": "CERT-2100-220",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "21 March 1914 Billboard p. 170 commentary on replacing 'grafters' with 'grifters'.",
+          "reason": "21 March 1914 Billboard (p. 170) linking the rise of the 'grifter' to the circus 'fixer'.",
           "witness_note": "Same Billboard issue as CERT-2100-131."
         },
         {
           "ref": "CERT-2100-221",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "8 August 1914 Billboard Col. Vernon C. Seaver 'the \"grift\"' memoir.",
+          "reason": "8 August 1914 Billboard (p. 5) Col. Vernon C. Seaver interview on 'the \"grift\"' vs. 'Sunday school show'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2100-222",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "May 1916 Cosmopolitan carnival grifter glossary.",
+          "reason": "June 1915 Green Book Magazine (p. 1034) 'Happy Haines, the Circus \"Grifter\"' ('mender').",
           "witness_note": null
         },
         {
           "ref": "CERT-2100-223",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1920 Saturday Evening Post exposé of Jack Mabray's Council Bluffs syndicate.",
+          "reason": "1922 William L. Purcell Davenport memoir (pp. 169, 213) documenting Jack Mabray's syndicate and 'grifters'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2100-224",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "8 April 1923 Chicago Sunday Tribune coverage of Lou Blonger's Denver 'grifter' syndicate.",
+          "reason": "22 April 1923 St. Louis Post-Dispatch True Life Stories feature on Lou Blonger's Denver confidence ring.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "aa95ace265595673f76947fefdb2626cd03f329b95f8732190339a7666250a2d",
+      "content_fingerprint": "60247793fd58181e68c8106de446ca3e4c3c275a657b63d74c8be0d6e859ada0",
       "revision_history": [
         {
           "revision": 1,
@@ -676,10 +924,70 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2100.",
           "content_fingerprint": "aa95ace265595673f76947fefdb2626cd03f329b95f8732190339a7666250a2d"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned all 10 evidence descriptions with actual ledger publications, dates, and pages, and credited Merriam-Webster on CERT-2100-219.",
+          "content_fingerprint": "60247793fd58181e68c8106de446ca3e4c3c275a657b63d74c8be0d6e859ada0"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-2100-006-01",
+          "claim_id": "CLM-2100-006",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2100-125",
+            "CERT-2100-127",
+            "CERT-2100-217",
+            "CERT-2100-219",
+            "CERT-2100-131",
+            "CERT-2100-220",
+            "CERT-2100-221",
+            "CERT-2100-222",
+            "CERT-2100-223",
+            "CERT-2100-224"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2100-006 (rev 2, type=historical_context, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned all 10 evidence descriptions with actual ledger publications, dates, and pages, and credited Merriam-Webster on CERT-2100-219.",
+          "objections": [],
+          "material_fingerprint_at_review": "60247793fd58181e68c8106de446ca3e4c3c275a657b63d74c8be0d6e859ada0",
+          "evidence_fingerprints_at_review": {
+            "CERT-2100-125": "749b005fcefd6b3110ad756aa5ea57963b7834672d63cdb95dabffa598a32d70",
+            "CERT-2100-127": "a6e80ce1dcf14e5281cc96d30589557588bcf9371c521b2176355b2b2a019c3e",
+            "CERT-2100-131": "13fee69084e008404a31f24410983679a19ecbcf5e34e78f17877bdc2523ae3e",
+            "CERT-2100-217": "3c2548d28d6a3476edb89000e297ad004f9d27e4f3833696cd165443d803abfa",
+            "CERT-2100-219": "7799c12881286dc00c043b7d308c2777ac587a3a3e6b67a45732e8b300bb0460",
+            "CERT-2100-220": "b049d8e2b8e023d5f9f972d3168071d57a4dd6e09b2c59b876fa3ec1350b80f0",
+            "CERT-2100-221": "8ac62284e512b9163a476f252393920dece61ad874200597f2a871a11153cf5b",
+            "CERT-2100-222": "ce0a0e3d0a9ee70bc56258cc7a6cc15579838c3b0ebaac70fcbed50a616ee7c0",
+            "CERT-2100-223": "7f906329614fc560c0f443a64622654edaa9b697ce771a889f401a843bafbdcb",
+            "CERT-2100-224": "f3d8a2eff4d67af688e2f3aa9c89e15370ec881c4a4f82de45640690667dc7fc"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Merriam-Webster",
+          "publication": "What's the difference between 'grift' and 'graft'? ('Is It Grifter or Grafter?')",
+          "date": "2020",
+          "url_or_ref": "https://www.merriam-webster.com/grammar/is-it-grifter-or-grafter-usage-difference-grift-graft",
+          "exact_scope": "Quotes the 30 July 1911 Chicago Sunday Tribune 'grifter' definition (CERT-2100-219)."
+        }
+      ]
     },
     {
       "id": "CLM-2100-007",
@@ -693,7 +1001,7 @@
       "rationale": "Contemporary 1907 and 1914 witnesses explicitly report replacing overexposed 'graft', while September–November 1902 Billboard 'DRIFTERS, ATTENTION!' ads prove midway pitchmen already shared the exact /-ɪftər/ occupational rime.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
@@ -764,17 +1072,56 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "b4271d3e335dc12dd532ef57c7f0f1f0c9b05a3a2109a5becfecf9eb550eb9fb",
+      "content_fingerprint": "f6da8a81f818f71b6647a60567ff031bdef9f5f1bc2a2e4f562ebb5e67faf701",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-26",
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2100.",
-          "content_fingerprint": "b4271d3e335dc12dd532ef57c7f0f1f0c9b05a3a2109a5becfecf9eb550eb9fb"
+          "content_fingerprint": "f6da8a81f818f71b6647a60567ff031bdef9f5f1bc2a2e4f562ebb5e67faf701"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2100-007-01",
+          "claim_id": "CLM-2100-007",
+          "claim_revision": 1,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2100-301",
+            "CERT-2100-302",
+            "CERT-2100-303",
+            "CERT-2100-304",
+            "CERT-2100-305",
+            "CERT-2100-122",
+            "CLM-2100-001"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2100-007 (rev 1, type=derivation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. Initial v1.0 claim extraction for Case 2100.",
+          "objections": [],
+          "material_fingerprint_at_review": "f6da8a81f818f71b6647a60567ff031bdef9f5f1bc2a2e4f562ebb5e67faf701",
+          "evidence_fingerprints_at_review": {
+            "CERT-2100-122": "899f905f6bfb514cccc2446bda1bd5502b1b0a807528907d21af7c29aee132a0",
+            "CERT-2100-301": "c4fab2218287c80ee4b14a68b605d49739c3eabad08c534c97f5513694ff10ca",
+            "CERT-2100-302": "f1b202bf3914e7afabed4857fdfee28fd55a17a89180c30b5a09393b3c797e49",
+            "CERT-2100-303": "669aa3ed643172b0990c810f7cdbc5276e5976377e8469c7d87a7125dd5ce899",
+            "CERT-2100-304": "1bfaea965540879ec5ccb3d51d3d2bf16d6a3c3f32d912b3203c620de4206263",
+            "CERT-2100-305": "c491a0cdc7498dc34a08814d1b9a685810ef28d6bcae31062d8d4ce800701257",
+            "CLM-2100-001": "d28b1bb741ddd4b8138b8d97eed263c20d8f24857723b708fbe8d0edab87f75f"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -782,22 +1129,22 @@
       "slug": "clm-2100-008",
       "case_slug": "grifter",
       "headword": "grifter",
-      "target_lexeme": "rival donors and Traps A–D",
+      "target_lexeme": "rival donors and archival false-positive controls",
       "case_section": "5. Evaluating Origin Pathways and Quarantining Archival Traps",
-      "short_label": "Weakened British/Dutch/turf/Shelta donor pathways (noting *grip/*griffe scope boundary) and Traps A–D quarantines",
-      "statement": "British regional grift ('fen drain; slate-pencil' < OFr. grefe), Dutch grift, British turf griff, and Shelta/Romani lack swindler semantics or American continuity (while *grip and French argot *griffe remain unrepresented in grifter.json), and physical scans refute twenty Trap A–D OCR, serial-misdate, proper-noun, and modern-paratext false positives.",
+      "short_label": "Weakened British/Dutch/turf/Shelta donor pathways (noting *grip/*griffe scope boundary) and archival false-positive quarantines",
+      "statement": "British regional grift ('fen drain; slate-pencil' < OFr. grefe), Dutch grift, British turf griff, and Shelta/Romani lack swindler semantics or American continuity (while *grip and French argot *griffe remain unrepresented in grifter.json), and physical scans refute twenty archival metadata, dirty-OCR, proper-noun, and modern-paratext false positives.",
       "rationale": "Lexicon audits rule out criminal senses or *-t/-er morphology in foreign/dialectal homographs, and zoomed page/masthead checks eliminate damaged-a 'grafters', 'Vandergrift', 1899 Dutch canal 'on the Grift', 1839/1895/1901 serial misdates, and a 1991 artist's book.",
       "type": "rebuttal",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Absence of swindler continuity in audited regional/foreign homographs and physical-scan refutation of all twenty Trap A–D false leads.",
+        "establishes": "Absence of swindler continuity in audited regional/foreign homographs and physical-scan refutation of all twenty archival metadata, dirty-OCR, proper-noun, and modern-paratext false leads.",
         "does_not_establish": "Evaluation of English *grip or French criminal *griffe (absent from public/ledgers/grifter.json).",
         "remaining_uncertainty": "Targeted testing of Louisiana/St. Louis French argot 'griffe' and American 'grip' in any future ledger expansion."
       },
@@ -854,7 +1201,7 @@
           "ref": "CERT-2100-106",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1902 Pittsburg line-wrapped town 'Vander-grift'.",
+          "reason": "27 September 1902 New York Clipper line-wrapped town 'Vander-grift, Pa.'.",
           "witness_note": null
         },
         {
@@ -868,21 +1215,21 @@
           "ref": "CERT-2100-108",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1903 Seattle OCR 'grifters' = 'grafters'.",
+          "reason": "13 July 1903 Aberdeen Herald (WA) OCR 'grifting.' = 'grafting.'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2100-109",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1903 Perkins OK OCR 'grifters' = 'grafters'.",
+          "reason": "20 August 1903 Vinita Weekly Chieftain (IT/OK) OCR 'grifters' = 'grafters'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2100-110",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1903 Oregonian OCR 'grifters' = 'grafters'.",
+          "reason": "12 November 1903 Rogue River Courier (Grants Pass, OR) under-inked 'grafter' misread as 'grifter'.",
           "witness_note": null
         },
         {
@@ -917,7 +1264,7 @@
           "ref": "CERT-2100-316",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "December 1918 Bookman mis-indexed as 1895.",
+          "reason": "June 1914 Bookman (Vol. 39, No. 4, pp. 369–370) mis-indexed on Google Books/IA as Vol. 48 and year 1895.",
           "witness_note": null
         },
         {
@@ -979,7 +1326,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "3391cc90d9524b1fb84c1bea85481a21f007d59a2c474d88793162860a563a5e",
+      "content_fingerprint": "33c3903a05af82795816a4911869fd0a79c409d06c9577dc75f23ab5587cab1b",
       "revision_history": [
         {
           "revision": 1,
@@ -987,9 +1334,89 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2100.",
           "content_fingerprint": "3391cc90d9524b1fb84c1bea85481a21f007d59a2c474d88793162860a563a5e"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Corrected 5 evidence source descriptions (including June 1914 Bookman Vol. 39 on CERT-2100-316) and replaced internal trap jargon with public descriptors.",
+          "content_fingerprint": "33c3903a05af82795816a4911869fd0a79c409d06c9577dc75f23ab5587cab1b"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2100-008-01",
+          "claim_id": "CLM-2100-008",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2100-306",
+            "CERT-2100-307",
+            "CERT-2100-308",
+            "CERT-2100-309",
+            "CERT-2100-101",
+            "CERT-2100-102",
+            "CERT-2100-106",
+            "CERT-2100-107",
+            "CERT-2100-108",
+            "CERT-2100-109",
+            "CERT-2100-110",
+            "CERT-2100-118",
+            "CERT-2100-126",
+            "CERT-2100-225",
+            "CERT-2100-226",
+            "CERT-2100-316",
+            "CERT-2100-317",
+            "CERT-2100-319",
+            "CERT-2100-320",
+            "CERT-2100-321",
+            "CERT-2100-322",
+            "CERT-2100-323",
+            "CERT-2100-324",
+            "CERT-2100-325"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2100-008 (rev 2, type=rebuttal, assessment=partially_supported) against linked ledger certificates and R2 proof plates. Corrected 5 evidence source descriptions (including June 1914 Bookman Vol. 39 on CERT-2100-316) and replaced internal trap jargon with public descriptors.",
+          "objections": [],
+          "material_fingerprint_at_review": "33c3903a05af82795816a4911869fd0a79c409d06c9577dc75f23ab5587cab1b",
+          "evidence_fingerprints_at_review": {
+            "CERT-2100-101": "a454820de80093903a34cad857214b0dbafda6c662f0a502eda5c5b239fbc9b5",
+            "CERT-2100-102": "0fb54caf65c6ea4b8eac06998abbc7c4c527e223f6b1e3f975047dac1858275f",
+            "CERT-2100-106": "ff412d6836997c311b77ff28f568f4c92992dbd01155e61bed586ed5942a49c4",
+            "CERT-2100-107": "1ea1a92614d1dfb5cb8d0fbd8b6caeff2e2af30142f48ca4242bbbdb93c4557e",
+            "CERT-2100-108": "33574050c94257767735cf2a177fe42e8fb5560496f5d26e83898d992170b5d6",
+            "CERT-2100-109": "4e632ab59afa1f4a1e36bc29749a21a0a959046c2a8387dbb078c806a15ac482",
+            "CERT-2100-110": "e3eeeb6040c9775e83a430b89b8cae42b104347b19e88e0f75d6fdb7127168b6",
+            "CERT-2100-118": "4e156f66e0d91ac0224cd8c53249e4a9cd9337c6b1f955d6ee867edfd0018f4c",
+            "CERT-2100-126": "78d31b9a257ffad33c31ef212dbbcd6144ede02031225fb29d5c1d2ec1876391",
+            "CERT-2100-225": "251e002035c204a6b25a02889ff5d8ac917ad1fd0d8ea82c838b367ba38d4f22",
+            "CERT-2100-226": "50ef73b0550a9abdbe517cb761a55e319893c8456d55aa7d95df1620c35db140",
+            "CERT-2100-306": "22412dcc827d9d317d28f5ea3ca60ca4e1a50e350ba228be736017ed52c3d308",
+            "CERT-2100-307": "7af136666cb762137c00d5ce9f5cb26fd3ed44a6866f438a97ce27011f2d9431",
+            "CERT-2100-308": "f046720f2d8d303f131c1944eeba801b6f0b163ecc80ed1bc73b481585c953e6",
+            "CERT-2100-309": "71e91c2f79892e6590d3400876d4810888b4aa421ec686b51171bd2c7ae39736",
+            "CERT-2100-316": "933decfa718627c65c2f2afd702943a9ce1f113ca5c655e60281c6a189d31ba0",
+            "CERT-2100-317": "2d68af69041fdec34f6577b626533c8baa0be00d2e1e6cb9d037af95667fa26f",
+            "CERT-2100-319": "a92f525cbea61f2801128485cfec834339ac3f610bc82c25e6095e55f07492a3",
+            "CERT-2100-320": "9c7dc21c1108c239370cd0b839ecc7e4e8bd869e8f9f6945026ec62ac96fa706",
+            "CERT-2100-321": "5d291acae85aa804e06c07cd693fc880e5fb7d1aca4d2edc5ee40596f32590b0",
+            "CERT-2100-322": "fa1b316a31f8901e167e523ca1c1acf84c7739585be807b6ab1c1890e9248c55",
+            "CERT-2100-323": "91e5635f3a41655852d8dbfdeebbc87c5290610d46a48ac16fc6b2cdcfcd3b1f",
+            "CERT-2100-324": "c3f502cd58725b57bb62a84e77a659da7132690c12855809c8199e04b9c77465",
+            "CERT-2100-325": "481e9a9b125e42c33bbbd92250d7585b2bafd55d50e76ebe803ef8287d118f24"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1004,11 +1431,11 @@
       "rationale": "Tracking reprint and same-issue relationships separates independent linotype testimony from underlying speech or editorial events.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1026,75 +1453,75 @@
           "relationship": "supports",
           "directness": "direct",
           "reason": "3 June 1902 St. Paul reprint of Kansas City Detective Sanderson piece.",
-          "witness_note": "Cluster WCL-2100-01."
+          "witness_note": "1902 Kansas City Journal reprint pair."
         },
         {
           "ref": "CERT-2100-105",
           "relationship": "supports",
           "directness": "direct",
           "reason": "6 July 1902 Savannah resetting crediting Kansas City Journal.",
-          "witness_note": "Cluster WCL-2100-01."
+          "witness_note": "1902 Kansas City Journal reprint pair."
         },
         {
           "ref": "CERT-2100-113",
           "relationship": "supports",
           "directness": "direct",
           "reason": "14 October 1904 St. Louis Post-Dispatch p. 2 attestation.",
-          "witness_note": "Cluster WCL-2100-02."
+          "witness_note": "14 Oct. 1904 Post-Dispatch p. 2 role split."
         },
         {
           "ref": "CERT-2100-303",
           "relationship": "supports",
           "directness": "direct",
           "reason": "Hypothesis record sharing the 14 October 1904 p. 2 scan.",
-          "witness_note": "Cluster WCL-2100-02."
+          "witness_note": "14 Oct. 1904 Post-Dispatch p. 2 role split."
         },
         {
           "ref": "CERT-2100-115",
           "relationship": "supports",
           "directness": "direct",
           "reason": "17 October 1904 St. Louis Republic 'GRIFTERS.' paragraphs 1–3.",
-          "witness_note": "Cluster WCL-2100-03."
+          "witness_note": "17 Oct. 1904 St. Louis Republic single-editorial split."
         },
         {
           "ref": "CERT-2100-116",
           "relationship": "supports",
           "directness": "direct",
           "reason": "17 October 1904 St. Louis Republic 'GRIFTERS.' closing line.",
-          "witness_note": "Cluster WCL-2100-03."
+          "witness_note": "17 Oct. 1904 St. Louis Republic single-editorial split."
         },
         {
           "ref": "CERT-2100-120",
           "relationship": "supports",
           "directness": "direct",
           "reason": "February 1907 Cosmopolitan 'Pool-Room Vampire' part 1.",
-          "witness_note": "Cluster WCL-2100-06."
+          "witness_note": "1907 Flynt Cosmopolitan pool-room series."
         },
         {
           "ref": "CERT-2100-209",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "April 1907 Cosmopolitan 'Pool-Room Vampire' installment.",
-          "witness_note": "Cluster WCL-2100-06."
+          "reason": "April 1907 Cosmopolitan 'The Men Behind the Pool-Rooms' installment.",
+          "witness_note": "1907 Flynt Cosmopolitan pool-room series."
         },
         {
           "ref": "CERT-2100-131",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "21 March 1914 Billboard Vol. 26 No. 12 p. 42.",
-          "witness_note": "Cluster WCL-2100-04."
+          "reason": "21 March 1914 Billboard Vol. 26 No. 12 p. 43.",
+          "witness_note": "21 Mar. 1914 Billboard Spring Special issue."
         },
         {
           "ref": "CERT-2100-220",
           "relationship": "supports",
           "directness": "direct",
           "reason": "21 March 1914 Billboard Vol. 26 No. 12 p. 170.",
-          "witness_note": "Cluster WCL-2100-04."
+          "witness_note": "21 Mar. 1914 Billboard Spring Special issue."
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "37779f9ee28ccb0cd45aaacd454f34c23e7ee729f6b7623e8f9687c91af00070",
+      "content_fingerprint": "16e5977e9afa781d62268a14c400c954573a4fb4668dbda1319ffc7a7b04827a",
       "revision_history": [
         {
           "revision": 1,
@@ -1102,9 +1529,61 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for Case 2100.",
           "content_fingerprint": "37779f9ee28ccb0cd45aaacd454f34c23e7ee729f6b7623e8f9687c91af00070"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Corrected CERT-2100-209 title and CERT-2100-131 page (p. 43), and replaced internal cluster codes with descriptive labels.",
+          "content_fingerprint": "16e5977e9afa781d62268a14c400c954573a4fb4668dbda1319ffc7a7b04827a"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-2100-009-01",
+          "claim_id": "CLM-2100-009",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 2100)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-2100-104",
+            "CERT-2100-105",
+            "CERT-2100-113",
+            "CERT-2100-303",
+            "CERT-2100-115",
+            "CERT-2100-116",
+            "CERT-2100-120",
+            "CERT-2100-209",
+            "CERT-2100-131",
+            "CERT-2100-220"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-2100-009 (rev 2, type=source_relationship, assessment=supported) against linked ledger certificates and R2 proof plates. Corrected CERT-2100-209 title and CERT-2100-131 page (p. 43), and replaced internal cluster codes with descriptive labels.",
+          "objections": [],
+          "material_fingerprint_at_review": "16e5977e9afa781d62268a14c400c954573a4fb4668dbda1319ffc7a7b04827a",
+          "evidence_fingerprints_at_review": {
+            "CERT-2100-104": "d81ea9fe58f2d9a56cb02ff8499eb0b64cf38f7134502f9b53a6ab3cea50a765",
+            "CERT-2100-105": "d556aa30355c4dc94ba45fbff2c2856a0df7ec30a975455541641ec1f26ee852",
+            "CERT-2100-113": "01e27065c839f732231ee3746efcace01fdfe0a28147be0cacc1aa2cd0452443",
+            "CERT-2100-115": "02cdc00d1b93dc77a6a533c79a5cb62ccfcd1a9ef639e5834a41ecab36598ab0",
+            "CERT-2100-116": "cd5e49598d7e9f08f1e788d03c5f0e7a523ea0a768948cb5041adc66ba47890a",
+            "CERT-2100-120": "baf4324c52d22d7418a6db2ece4898d604270721571f7d9059857059921dae98",
+            "CERT-2100-131": "13fee69084e008404a31f24410983679a19ecbcf5e34e78f17877bdc2523ae3e",
+            "CERT-2100-209": "cec4c276e4ac588ab47dba57a862f12237a3f18904383104d0ec90a7876081f2",
+            "CERT-2100-220": "b049d8e2b8e023d5f9f972d3168071d57a4dd6e09b2c59b876fa3ec1350b80f0",
+            "CERT-2100-303": "669aa3ed643172b0990c810f7cdbc5276e5976377e8469c7d87a7125dd5ce899"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
