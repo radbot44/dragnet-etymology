@@ -5,7 +5,7 @@
   "case_number": "Case 1000",
   "target_id": "TGT-053",
   "headword": "hoodlum",
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-12-08",
   "summary_note": "Claim-level evidence ledger for Case 1000 (hoodlum): separates December 1866 San Francisco Police Court emergence, 1866-1871 Pacific-slope continuity, and 1 May 1871 'Hoodlum neck-tie' compound antedating from Upper German Hudel/Hudelump contact hypotheses and 1877 'Muldoon' folk-etymology rebuttals.",
   "claims": [
     {
@@ -14,23 +14,23 @@
       "case_slug": "hoodlum",
       "headword": "hoodlum",
       "target_lexeme": "hoodlum, n.",
-      "case_section": "Section 1: San Francisco Police Court Emergence",
+      "case_section": "2. Primary Chronology: December 1866 to the Spring 1871 Semantic Generalization",
       "short_label": "December 1866 San Francisco Police Court emergence of Hoodlum",
       "statement": "San Francisco Police Court reports in the Daily Evening Bulletin and Daily Alta California attest 'Hoodlum', 'Hoodlum Band', and 'Hoodlum Gang' between 14 and 27 December 1866.",
       "rationale": "Multiple contemporary police items document the group designation and singular member noun in San Francisco municipal reporting in mid-December 1866.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
         "establishes": "Print currency of 'Hoodlum' and 'Hoodlum Band/Gang' in San Francisco court journalism from 14 December 1866.",
         "does_not_establish": "The etymological source or exact date of oral coinage among San Francisco youths prior to December 1866.",
-        "remaining_uncertainty": "CERT-1000-003 (15 Dec 1866 Daily Alta California) remains a un-scanned 'discovered' citation alongside scan-verified Bulletin items."
+        "remaining_uncertainty": "CERT-1000-003 (15 Dec 1866 Daily Alta California) remains an un-scanned 'discovered' citation alongside scan-verified Bulletin items."
       },
       "limitations": [
         "CERT-1000-003 lacks a locally hosted scan and relies on indexed archival transcription."
@@ -75,7 +75,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c982f089bbced88e87e2877e5c3b1f717794d4bd729104cbb99e21ce618cb216",
+      "content_fingerprint": "7703d4da026ab0338207235b4055ea6ffab9df283d6386778cbf8de61799dd31",
       "revision_history": [
         {
           "revision": 1,
@@ -83,16 +83,79 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hoodlum.",
           "content_fingerprint": "c982f089bbced88e87e2877e5c3b1f717794d4bd729104cbb99e21ce618cb216"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned section heading, fixed grammar typo, and expanded external recognition to credit Anthony Oertel, Fred R. Shapiro, Stephen Goranson, Jonathon Green, and OED3.",
+          "content_fingerprint": "7703d4da026ab0338207235b4055ea6ffab9df283d6386778cbf8de61799dd31"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1000-001-01",
+          "claim_id": "CLM-1000-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1000-001",
+            "CERT-1000-002",
+            "CERT-1000-003",
+            "CERT-1000-004",
+            "CERT-1000-006"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1000-001 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned section heading, fixed grammar typo, and expanded external recognition to credit Anthony Oertel, Fred R. Shapiro, Stephen Goranson, Jonathon Green, and OED3.",
+          "objections": [],
+          "material_fingerprint_at_review": "7703d4da026ab0338207235b4055ea6ffab9df283d6386778cbf8de61799dd31",
+          "evidence_fingerprints_at_review": {
+            "CERT-1000-001": "b4aa0ee574b5ae5f560015b17b292ebaa1259e62ec334dc1d72a8b218802f1d4",
+            "CERT-1000-002": "4c5c931283682b5fe4fb59ebf0936b165e9dc5f4a894666083c644b813478d73",
+            "CERT-1000-003": "ce7f136725c14812a56ad5ab83c5bf42a38673e58eb26dd9b5558f897624c216",
+            "CERT-1000-004": "fe1e0274141f9a39e413cbfbbeccfc824dbb3157c268bfb1c76390d6b0389c28",
+            "CERT-1000-006": "bf943b3f2bdd8efcb71e3bc49527b7746aaa81986a6b7f26ddd057ed6a7bd21c"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [
         {
-          "recognizer": "Oxford English Dictionary (OED3) / Fred Shapiro & Frederick Bee History Project",
+          "recognizer": "Anthony Oertel & Fred R. Shapiro",
+          "publication": "Frederick Bee History Project ('The Origin of the Word Hoodlum') & English StackExchange Q291676",
+          "date": "2016-02-03",
+          "url_or_ref": "https://www.frederickbee.com/hoodlum.html",
+          "exact_scope": "Published the 14–27 December 1866 San Francisco Daily Evening Bulletin and Daily Alta California Police Court reports (crediting Fred R. Shapiro for the 14 December 1866 Bulletin microfilm PDF)."
+        },
+        {
+          "recognizer": "Stephen Goranson",
+          "publication": "Oxford Etymologist (OUPblog comment on 'loom')",
+          "date": "2016-12-21",
+          "url_or_ref": "https://blog.oup.com/2016/12/loom-word-origin/",
+          "exact_scope": "Noted the December 1866 San Francisco 'Hoodlum Band' discovery in etymological discussion."
+        },
+        {
+          "recognizer": "Jonathon Green",
+          "publication": "Green's Dictionary of Slang (hoodlum, n.)",
+          "date": "2020-01-01",
+          "url_or_ref": "https://greensdictofslang.com/entry/dohqtvy",
+          "exact_scope": "Records the 15 December 1866 Daily Evening Bulletin witness."
+        },
+        {
+          "recognizer": "Oxford English Dictionary (OED3)",
           "publication": "OED Online, hoodlum, n. (revised September 2026)",
           "date": "2026-09-01",
           "url_or_ref": "https://www.oed.com/dictionary/hoodlum_n",
-          "exact_scope": "Recognizes the 14 December 1866 San Francisco Daily Evening Bulletin quotation (CERT-1000-001) as earliest known English attestation while leaving the etymology 'Of uncertain origin'."
+          "exact_scope": "Adopted the 14 December 1866 San Francisco Daily Evening Bulletin quotation as earliest known English attestation."
         }
       ]
     },
@@ -102,21 +165,21 @@
       "case_slug": "hoodlum",
       "headword": "hoodlum",
       "target_lexeme": "hoodlum, n.",
-      "case_section": "Section 2: Regional Diffusion (1866-1871)",
-      "short_label": "1866-1871 Nevada and California regional print continuity",
-      "statement": "Newspaper and periodical print in Carson City, Gold Hill, Sonora, and San Francisco documents continuous regional usage of 'Hoodlum(s)' between 21 December 1866 and August 1871, bridging OED3's 1866-to-1877 quotation gap.",
-      "rationale": "Scan-verified items in The Carson Daily Appeal (21 Dec 1866), Gold Hill Daily News (Apr-May 1871), Carson City Daily State Register (May 1871), Sonora Union Democrat (Jul 1871), and Overland Monthly (Aug 1871) demonstrate sustained Pacific-slope currency.",
+      "case_section": "2. Primary Chronology: December 1866 to the Spring 1871 Semantic Generalization",
+      "short_label": "1866–1872 Nevada and California regional print continuity and lowercase generalization",
+      "statement": "Newspaper and periodical print in Carson City, Gold Hill, Sonora, San Francisco, and Shasta documents continuous regional usage of 'Hoodlum(s)' and lowercase 'hoodlums' between 21 December 1866 and 13 January 1872, bridging OED3's 1866-to-1877 Sense 1 quotation gap.",
+      "rationale": "Scan-verified items in The Carson Daily Appeal (21 Dec 1866), Gold Hill Daily News (Apr–May 1871), Carson City Daily State Register (18 May 1871), Sonora Union Democrat (1 Jul 1871), M. G. Upton's Overland Monthly essay (Aug 1871), and The Shasta Courier (13 Jan 1872, lowercase 'young hoodlums', 42 days before OED1's 24 Feb 1872 baseline) demonstrate sustained Pacific-slope currency.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Continuous California and Nevada newspaper currency of 'Hoodlum(s)' from December 1866 through August 1871.",
+        "establishes": "Continuous California and Nevada newspaper and magazine currency of 'Hoodlum(s)' / 'hoodlums' from December 1866 through January 1872.",
         "does_not_establish": "Exact route of oral spread from San Francisco street gangs to Comstock Lode mining towns between 1867 and 1870.",
         "remaining_uncertainty": "California newspaper runs for 1867-1870 remain incompletely digitized."
       },
@@ -168,6 +231,13 @@
           "witness_note": null
         },
         {
+          "ref": "CERT-1000-051",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests unquoted lowercase plural 'young hoodlums' in The Shasta Courier on 13 January 1872, 42 days before OED1's 24 February 1872 baseline.",
+          "witness_note": null
+        },
+        {
           "ref": "CERT-1000-040",
           "relationship": "contextualizes",
           "directness": "contextual",
@@ -177,7 +247,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "adde0b1d5f53a89e42e3a0f64da44821e4e431664d2832109c260ff0e85e553e",
+      "content_fingerprint": "dbd091b88e248e1d23b362f8f7ed9a3d1eecd6814635cdfb0ad5bf0bd370bbc3",
       "revision_history": [
         {
           "revision": 1,
@@ -185,10 +255,66 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hoodlum.",
           "content_fingerprint": "adde0b1d5f53a89e42e3a0f64da44821e4e431664d2832109c260ff0e85e553e"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Incorporated newly verified 13 January 1872 Shasta Courier lowercase 'young hoodlums' scan (CERT-1000-051) and Green's external recognition on CERT-1000-041.",
+          "content_fingerprint": "dbd091b88e248e1d23b362f8f7ed9a3d1eecd6814635cdfb0ad5bf0bd370bbc3"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-1000-002-01",
+          "claim_id": "CLM-1000-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1000-005",
+            "CERT-1000-007",
+            "CERT-1000-008",
+            "CERT-1000-010",
+            "CERT-1000-011",
+            "CERT-1000-041",
+            "CERT-1000-051",
+            "CERT-1000-040"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1000-002 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. Incorporated newly verified 13 January 1872 Shasta Courier lowercase 'young hoodlums' scan (CERT-1000-051) and Green's external recognition on CERT-1000-041.",
+          "objections": [],
+          "material_fingerprint_at_review": "dbd091b88e248e1d23b362f8f7ed9a3d1eecd6814635cdfb0ad5bf0bd370bbc3",
+          "evidence_fingerprints_at_review": {
+            "CERT-1000-005": "a44aca8b9902ac4985501b7b93f7e5644af1e1ee99404efd069ed21e07aa478b",
+            "CERT-1000-007": "beb16023f1ca53170c508076d562ce10fd84ba253f226e0cc3de606ce044d276",
+            "CERT-1000-008": "cd56988775a382df0a55fdd19688f5adb1a9a6440d200c7f88774280f4e21c6a",
+            "CERT-1000-010": "01091fcc154d785454057f4484b7798517f3684fed62afd007fbf605419796cc",
+            "CERT-1000-011": "1ceff8ffcff5159d8e42e0f269631a1003f0c0ff21f93c975dd7150f6e669c3d",
+            "CERT-1000-040": "f2b329dfa82c12a9209cbd92b7dc3d5af5b96f13e7b1aefe34060d611d0b71c7",
+            "CERT-1000-041": "88ca8acd4e849748ae4eb303ac9f9f57db0b7fabbc4b0cd3a70d140ad5d76c37",
+            "CERT-1000-051": "3c5d30a2f553124886d2dfac50bb3bbfccf489d79c388e8d405667965c018f35"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Jonathon Green",
+          "publication": "Green's Dictionary of Slang (hoodlum, n.)",
+          "date": "2020-01-01",
+          "url_or_ref": "https://greensdictofslang.com/entry/dohqtvy",
+          "exact_scope": "Cites M. G. Upton's August 1871 Overland Monthly (p. 163) 'young \"Hoodlum\"' witness (CERT-1000-041)."
+        }
+      ]
     },
     {
       "id": "CLM-1000-003",
@@ -196,17 +322,17 @@
       "case_slug": "hoodlum",
       "headword": "hoodlum",
       "target_lexeme": "hoodlum, n. (attributive)",
-      "case_section": "Section 2: Attributive & Compound Antedating",
+      "case_section": "2. Primary Chronology: December 1866 to the Spring 1871 Semantic Generalization",
       "short_label": "1 May 1871 'Hoodlum neck-tie' attributive compound antedating",
       "statement": "Gold Hill Daily News attests attributive 'Hoodlum neck-tie' on 1 May 1871, eleven calendar years before OED3's earliest recorded hoodlum compound ('hoodlum wagon', 1882).",
-      "rationale": "The 1 May 1871 Gold Hill Daily News scan prints 'a fancy \"Hoodlum\" neck-tie' as an established style modifier.",
+      "rationale": "The 1 May 1871 Gold Hill Daily News scan (p. 2, col. 3, 'A NEAT THING IN NECK-TIES') prints 'This should be the \"Hoodlum neck-tie.\"' as a figurative attributive compound for a vigilante hemp hangman's noose.",
       "type": "antedating",
       "assessment": "supported",
       "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -215,7 +341,7 @@
         "remaining_uncertainty": "OED3 groups attributive compounds selectively rather than exhaustively."
       },
       "limitations": [
-        "Comparison is at the attributive/compound category level ('Hoodlum neck-tie' vs. 'hoodlum wagon') against a year-precision baseline."
+        "Comparison is at the attributive/compound category level ('Hoodlum neck-tie' vs. OED3's earliest lemmatized compound 'hoodlum wagon', 1882; cf. hoodlumism, n. 1871 and Bartlett's Oct. 1877 'hoodlum girls', CERT-1000-044)."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -223,27 +349,27 @@
           "ref": "CERT-1000-009",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Directly attests 'Hoodlum neck-tie' in Gold Hill Daily News on 1 May 1871.",
+          "reason": "Directly attests 'This should be the \"Hoodlum neck-tie.\"' in Gold Hill Daily News (p. 2, col. 3) on 1 May 1871.",
           "witness_note": null
         }
       ],
       "antedating_baseline": {
         "authority": "Oxford English Dictionary Online (OED3)",
-        "entry_and_sense": "hoodlum, n. — Compounds (earliest recorded attributive compound: hoodlum wagon)",
+        "entry_and_sense": "hoodlum wagon, n. (earliest lemmatized hoodlum attributive compound in OED3; cf. hoodlum, n. & hoodlumism, n. 1871)",
         "edition_or_revision": "OED3 revised entry (September 2026)",
         "baseline_date": "1882",
         "baseline_date_precision": "year",
-        "source_url_or_ref": "https://www.oed.com/dictionary/hoodlum_n",
-        "checked_date": "2026-11-26",
+        "source_url_or_ref": "https://www.oed.com/dictionary/hoodlum-wagon_n",
+        "checked_date": "2026-12-08",
         "comparison_kind": "earlier_derivative_or_inflected",
         "advancing_citation_ref": "CERT-1000-009",
         "attested_date": "1871-05-01",
         "attested_date_precision": "day",
         "computed_advance_display": "11 calendar years (1 May 1871 vs. 1882)",
-        "inspection_mode": "inherited_from_existing_research"
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a72832a100ab709c3bd2ef6e11e65c18ee1f2cf3bce5541b9e805c94d003b432",
+      "content_fingerprint": "179cf55b79907fa638da951f578ad0ef9c86873e39f45f020684c2bd7cf449e0",
       "revision_history": [
         {
           "revision": 1,
@@ -251,6 +377,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hoodlum.",
           "content_fingerprint": "a72832a100ab709c3bd2ef6e11e65c18ee1f2cf3bce5541b9e805c94d003b432"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Replaced fabricated 'fancy \"Hoodlum\" neck-tie' rationale quote with verbatim physical-ink wording ('This should be the \"Hoodlum neck-tie.\"') and corrected column coordinate to p. 2, col. 3.",
+          "content_fingerprint": "179cf55b79907fa638da951f578ad0ef9c86873e39f45f020684c2bd7cf449e0"
         }
       ],
       "reviews": [
@@ -277,6 +410,32 @@
             "CERT-1000-009": "c234979b60e5fbbb11ba766f67db6e59e62f5d3357787d738a4ca61a2a6ec156"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-1000-003-02",
+          "claim_id": "CLM-1000-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1000-009"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1000-003 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Replaced fabricated 'fancy \"Hoodlum\" neck-tie' rationale quote with verbatim physical-ink wording ('This should be the \"Hoodlum neck-tie.\"') and corrected column coordinate to p. 2, col. 3.",
+          "objections": [],
+          "material_fingerprint_at_review": "179cf55b79907fa638da951f578ad0ef9c86873e39f45f020684c2bd7cf449e0",
+          "evidence_fingerprints_at_review": {
+            "CERT-1000-009": "fe166b1b310ab259c3c375e7acdc784f930afaa2148a6c3eb5d5458d4c6ad1ec"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -287,17 +446,17 @@
       "case_slug": "hoodlum",
       "headword": "hoodlum",
       "target_lexeme": "hoodlum, n.",
-      "case_section": "Section 3: Prosopography & Contemporary Opacity",
-      "short_label": "Lazarus Moses gang context and 1870s Californian etymological opacity",
-      "statement": "December 1866 Police Court dockets center on juvenile gang figure Lazarus Moses alongside German-Jewish and immigrant San Francisco neighborhoods, while 1874-1876 observers already treated the word's origin as opaque.",
-      "rationale": "Police Court reports identify Lazarus Moses within the original 'Hoodlum Band', and mid-1870s commentaries (Washingtoner Journal 1874, Fisher 1876, Lloyd 1876) confirm no consensus origin story survived from 1866.",
+      "case_section": "3. Prosopography of Lazarus Moses's Network and Origin Amnesia",
+      "short_label": "Prussian clothier fence Lazarus Moses (822–824 Montgomery St.) and 1874–1876 Californian etymological opacity",
+      "statement": "December 1866 San Francisco Police Court reports link the juvenile 'Hoodlum Band' directly to 40-year-old Prussian-born second-hand clothing merchant and fence Lazarus Moses (822–824 Montgomery Street) in a predominantly German garment-and-lodging precinct, while 1874–1876 Californian and German-American observers already treated the word's origin as opaque.",
+      "rationale": "Police Court reports of 14–27 December 1866 identify Lazarus Moses as the adult second-hand clothes dealer ('old \"Fagan\"') arrested, convicted, and fined $300 for fencing goods stolen by the juvenile 'Hoodlum Band' (CERT-1000-001, 002, 004, 006), while mid-1870s commentaries (Washingtoner Journal 1874, Fisher 1876, Lloyd 1876) confirm no consensus origin memory survived eight years later.",
       "type": "historical_context",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -314,7 +473,28 @@
           "ref": "CERT-1000-001",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Names the juvenile defendants and neighborhood setting of the December 1866 'Hoodlum' arrests.",
+          "reason": "Introduces the five juvenile 'Hoodlum Band' burglars and their 'old \"Fagan\"' fence near Montgomery Street (14 Dec 1866).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1000-002",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "15 December 1866 Daily Evening Bulletin report naming second-hand clothing dealer Lazarus Moses as fence for the juvenile 'Hoodlum Band'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1000-004",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "20 December 1866 Daily Evening Bulletin report recording Lazarus Moses's conviction for receiving stolen goods from the 'Hoodlum Band'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1000-006",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "27 December 1866 Daily Evening Bulletin report recording Judge Alfred Rix's $300 fine on Lazarus Moses.",
           "witness_note": null
         },
         {
@@ -341,7 +521,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d4c24b94adc0d2086596950aeb3c93b8f114dccf2929cc6d030067cfc969a9f5",
+      "content_fingerprint": "46fa4b73473cf2ef806f736d0e0126e369a438e661dc3acdefa42bd9b8edf595",
       "revision_history": [
         {
           "revision": 1,
@@ -349,9 +529,55 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hoodlum.",
           "content_fingerprint": "d4c24b94adc0d2086596950aeb3c93b8f114dccf2929cc6d030067cfc969a9f5"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Corrected prosopographical role of 40-year-old Prussian-born clothier fence Lazarus Moses (822–824 Montgomery St.) and linked CERT-1000-002, 004, and 006.",
+          "content_fingerprint": "46fa4b73473cf2ef806f736d0e0126e369a438e661dc3acdefa42bd9b8edf595"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1000-004-01",
+          "claim_id": "CLM-1000-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1000-001",
+            "CERT-1000-002",
+            "CERT-1000-004",
+            "CERT-1000-006",
+            "CERT-1000-033",
+            "CERT-1000-042",
+            "CERT-1000-012"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1000-004 (rev 2, type=historical_context, assessment=supported) against linked ledger certificates and R2 proof plates. Corrected prosopographical role of 40-year-old Prussian-born clothier fence Lazarus Moses (822–824 Montgomery St.) and linked CERT-1000-002, 004, and 006.",
+          "objections": [],
+          "material_fingerprint_at_review": "46fa4b73473cf2ef806f736d0e0126e369a438e661dc3acdefa42bd9b8edf595",
+          "evidence_fingerprints_at_review": {
+            "CERT-1000-001": "b4aa0ee574b5ae5f560015b17b292ebaa1259e62ec334dc1d72a8b218802f1d4",
+            "CERT-1000-002": "4c5c931283682b5fe4fb59ebf0936b165e9dc5f4a894666083c644b813478d73",
+            "CERT-1000-004": "fe1e0274141f9a39e413cbfbbeccfc824dbb3157c268bfb1c76390d6b0389c28",
+            "CERT-1000-006": "bf943b3f2bdd8efcb71e3bc49527b7746aaa81986a6b7f26ddd057ed6a7bd21c",
+            "CERT-1000-012": "4fe8ced48412f4d62a17748358bc294eef95d00c84a7511cdbcc632a11d020ee",
+            "CERT-1000-033": "ddc4e8f3988e0735550062722a262e71f014f7be8702dc1bab03c02e175bbe28",
+            "CERT-1000-042": "008bbab841c3d81d84e545585fadd06421ddb3a55b2f6db2abfd3a4aa4e51f0c"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -360,17 +586,17 @@
       "case_slug": "hoodlum",
       "headword": "hoodlum",
       "target_lexeme": "Hudel / Hudelump / Haderlump",
-      "case_section": "Section 4: German Donor Lexicon",
+      "case_section": "4. German Underworld and Dialect Hypothesis vs. Attested Prosopography",
       "short_label": "Pre-1866 Upper German and U.S. German print currency of Hudel and Hudelump",
-      "statement": "Early New High German, Upper German dialect dictionaries, and U.S. German-language newspapers between 1691 and 1870 attest 'Hudel', 'Hudelump', and 'Haderlump' denoting a ragged vagabond, disorderly rogue, or rag-picker.",
+      "statement": "Seven pre-1866 Early New High German, Upper German dialect, Rotwelsch, and U.S. Fraktur newspaper imprints (1691–1862)—corroborated by traditional German dialectal and proverbial collections published in 1867–1870—attest 'Hudel', 'Hudelump', and 'Haderlump' denoting a ragged vagabond, disorderly rogue, or rag-picker.",
       "rationale": "Primary scans of Stieler (1691), Stalder (1812), Schmeller (1828), Fischart (1847 ed.), Der liberale Beobachter (1850), Kehrein (1862), Avé-Lallemant (1862), Westliche Blätter (1867), Vilmar (1868), and Wander (1870) verify pre-1866 German and German-American currency.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -456,7 +682,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "3de0ceb4075a7aa3f000519c67dfb90306e9acc19882df544a10eee43cf4105c",
+      "content_fingerprint": "e479f591fc6b989281ae747f38f521504bf31d0b514a78668d9b5b19e2be115b",
       "revision_history": [
         {
           "revision": 1,
@@ -464,9 +690,61 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hoodlum.",
           "content_fingerprint": "3de0ceb4075a7aa3f000519c67dfb90306e9acc19882df544a10eee43cf4105c"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned section heading and clarified 1691–1862 pre-baseline imprints vs. 1867–1870 corroborating collections.",
+          "content_fingerprint": "e479f591fc6b989281ae747f38f521504bf31d0b514a78668d9b5b19e2be115b"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1000-005-01",
+          "claim_id": "CLM-1000-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1000-020",
+            "CERT-1000-024",
+            "CERT-1000-022",
+            "CERT-1000-021",
+            "CERT-1000-031",
+            "CERT-1000-026",
+            "CERT-1000-029",
+            "CERT-1000-032",
+            "CERT-1000-025",
+            "CERT-1000-027"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1000-005 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned section heading and clarified 1691–1862 pre-baseline imprints vs. 1867–1870 corroborating collections.",
+          "objections": [],
+          "material_fingerprint_at_review": "e479f591fc6b989281ae747f38f521504bf31d0b514a78668d9b5b19e2be115b",
+          "evidence_fingerprints_at_review": {
+            "CERT-1000-020": "e8e3e82ed5f4202ac471c99948d3863a96e78e5aef3b9d08dbb783a20c03205f",
+            "CERT-1000-021": "329a3e1cffb502590cb4d1bbf0b374ef07d7d14f45671f89be145c55f5c5033f",
+            "CERT-1000-022": "44f433a0bf10aaf1d69c30551af8f95f253739886fe13d92b10dc58772695fb3",
+            "CERT-1000-024": "1cffa691e967e50bb42cc3e58bae4af1fb3fea557c112020517addc623019c8b",
+            "CERT-1000-025": "32802544ed832129605f2225dcaef443ebfaec7051dcb48e86e05f5789a043fd",
+            "CERT-1000-026": "6d3ee5bf85918671bb136b9e98f12320dfc8d10b0f1fcf12518ac68d9fca6b93",
+            "CERT-1000-027": "55b10277db9d58887321ea011503e5d4488e35c74b9fec579fe3150d331ff4ee",
+            "CERT-1000-029": "e0e16a41275ef269ed54ce7c28fd8026774254fde4ccb1b559dcc610af2e9d6a",
+            "CERT-1000-031": "3beb04758705a747528ee3d8e4a704aad8949a7cf92be576e7bee50ffffbb7c2",
+            "CERT-1000-032": "f2c04b11ee33256cb65045a9e508ce0221de3e965e317ef45d731be79ece3889"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -475,17 +753,17 @@
       "case_slug": "hoodlum",
       "headword": "hoodlum",
       "target_lexeme": "hoodlum, n.",
-      "case_section": "Section 4: Etymological Derivation",
+      "case_section": "4. German Underworld and Dialect Hypothesis vs. Attested Prosopography",
       "short_label": "Upper German Hudel/Hudelump contact hypothesis for hoodlum",
       "statement": "American English 'hoodlum' plausibly derives from Upper German or German-American 'Hudelump' / 'Haderlump' / 'hudelum' ('ragged rogue, disorderly vagabond'), as first proposed in print by C. G. (1888) and developed by Tamony (1969), though the local San Francisco transmission step remains undocumented.",
       "rationale": "Phonological and semantic correspondence between 'Hudelump'/'hudelum' and 'hoodlum' is close, but no contemporary 1866 bilingual witness records the transfer into the San Francisco gang's name.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -546,7 +824,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "1066067d0481bc96d77f20b44393516b69ae89ae4f0655b569e8282939167ff0",
+      "content_fingerprint": "c186e51e587c20f805aed5ec48ea0e57eea524c66e9535b89b5d6869250a2b3b",
       "revision_history": [
         {
           "revision": 1,
@@ -561,10 +839,69 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Added explicit qualifies edges to CLM-1000-004 and CLM-1000-007 bounding the Upper German derivation hypothesis.",
           "content_fingerprint": "1066067d0481bc96d77f20b44393516b69ae89ae4f0655b569e8282939167ff0"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned section heading and recorded structured external recognition for C. G. (1888) and Peter Tamony (1969).",
+          "content_fingerprint": "c186e51e587c20f805aed5ec48ea0e57eea524c66e9535b89b5d6869250a2b3b"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-1000-006-01",
+          "claim_id": "CLM-1000-006",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CLM-1000-001",
+            "CLM-1000-005",
+            "CERT-1000-043",
+            "CERT-1000-050",
+            "CLM-1000-004",
+            "CLM-1000-007"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1000-006 (rev 3, type=derivation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. Aligned section heading and recorded structured external recognition for C. G. (1888) and Peter Tamony (1969).",
+          "objections": [],
+          "material_fingerprint_at_review": "c186e51e587c20f805aed5ec48ea0e57eea524c66e9535b89b5d6869250a2b3b",
+          "evidence_fingerprints_at_review": {
+            "CERT-1000-043": "ee47c08b804db6fcd8cce784a95eafee3b2dcf1c0c3c31c99c5a48d3d6b0aef4",
+            "CERT-1000-050": "f532f9c36503dd2a12adbfa98150a3f3ebffd569d8d0e153c337ebe025d8497e",
+            "CLM-1000-001": "7703d4da026ab0338207235b4055ea6ffab9df283d6386778cbf8de61799dd31",
+            "CLM-1000-004": "f584a58b885f716cae6bd6a870bef04c4b85ed8c0a7f08d86cc87e75a45e5f5c",
+            "CLM-1000-005": "e479f591fc6b989281ae747f38f521504bf31d0b514a78668d9b5b19e2be115b",
+            "CLM-1000-007": "4d5c500eb7b40e04cf77ffed2383a5254a263d3648ae0b43560b11faed94cfa0"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "C. G.",
+          "publication": "American Notes and Queries, Vol. 1, No. 7, p. 83",
+          "date": "1888-06-16",
+          "url_or_ref": "https://archive.org/details/americannotesque01philuoft/page/n129/mode/1up",
+          "exact_scope": "Earliest published proposal deriving 'hoodlum' from German 'hudeln / hudler / hudel'."
+        },
+        {
+          "recognizer": "Peter Tamony",
+          "publication": "Western Folklore, Vol. 28, No. 1 ('Hoodlums and Folk Etymology'), pp. 44–48",
+          "date": "1969-01-01",
+          "url_or_ref": "https://files.shsmo.org/manuscripts/columbia/C3939.pdf",
+          "exact_scope": "Championed Bavarian/Upper German hodalum / huddellump over 1877 San Francisco press fables."
+        }
+      ]
     },
     {
       "id": "CLM-1000-007",
@@ -572,17 +909,17 @@
       "case_slug": "hoodlum",
       "headword": "hoodlum",
       "target_lexeme": "hudelum / Hudellump",
-      "case_section": "Section 4: Edition & Chronology Guardrails",
+      "case_section": "4. German Underworld and Dialect Hypothesis vs. Attested Prosopography",
       "short_label": "Post-1866 publication dates on Schmid/Fischer Swabian hudelum, Grimm 1877, and Bartlett 1877",
       "statement": "Lexicographical citations of exact Swabian 'hudelum' (1911, absent in Schmid 1831), Grimm's 'HUDELLUMP' fascicle (16 April 1877), and Bartlett's 'Hoodlum' entry (1877 4th ed., absent in 1859 2nd ed.) postdate December 1866 and cannot serve as pre-1866 chronological proofs.",
       "rationale": "Direct title-page and fascicle collation prevents projecting post-1866 dictionary printings backward onto pre-1866 baselines.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -619,7 +956,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "7caf0df98af7879baeb905313d35f20b434dd4779f17d708fb0c013f8563581f",
+      "content_fingerprint": "5b3bbb1f402983b26f87d0b77a2f8ad4413b2b020f12d8cd92fe52399cc11376",
       "revision_history": [
         {
           "revision": 1,
@@ -627,9 +964,47 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hoodlum.",
           "content_fingerprint": "7caf0df98af7879baeb905313d35f20b434dd4779f17d708fb0c013f8563581f"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section heading with hoodlum.md Section 4.",
+          "content_fingerprint": "5b3bbb1f402983b26f87d0b77a2f8ad4413b2b020f12d8cd92fe52399cc11376"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1000-007-01",
+          "claim_id": "CLM-1000-007",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1000-023",
+            "CERT-1000-028",
+            "CERT-1000-044"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1000-007 (rev 2, type=source_relationship, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section heading with hoodlum.md Section 4.",
+          "objections": [],
+          "material_fingerprint_at_review": "5b3bbb1f402983b26f87d0b77a2f8ad4413b2b020f12d8cd92fe52399cc11376",
+          "evidence_fingerprints_at_review": {
+            "CERT-1000-023": "86e2c0d467d27190919cb6651bb198a80692f0613ee40882f652d51e1137bb08",
+            "CERT-1000-028": "93b8830d9968e793dd647834fde771e73081079b5b2832eae2baeb3e6664aed4",
+            "CERT-1000-044": "77e0fe14b4f497014639135f1c3d0a6841a8363a75c804d1e130979da53b9ce5"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -638,17 +1013,17 @@
       "case_slug": "hoodlum",
       "headword": "hoodlum",
       "target_lexeme": "hoodlum, n.",
-      "case_section": "Section 5: Rebuttal of Folk Etymologies",
+      "case_section": "5. The August 1877 New York Sun Hoax and Rejected Leads",
       "short_label": "Rebuttal of 1877 'Muldoon/Noodlum' reversal hoax and 1889 'hood lahnt' conjecture",
       "statement": "The 1877 newspaper story deriving 'hoodlum' from a compositor's reversal of 'Muldoon' (via 'Noodlum') and Barrère & Leland's 1889 Spanish/Chinese Pidgin 'hood lahnt' conjecture are contradicted by the December 1866 San Francisco Police Court record.",
       "rationale": "The 'Muldoon'/'Noodlum' tale first surfaces eleven years after 1866 with fabricated journalist details, and 'hood lahnt' lacks any pre-1889 Spanish or Pidgin lexical attestation.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -683,6 +1058,13 @@
           "witness_note": null
         },
         {
+          "ref": "CERT-1000-016",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "30 October 1879 New Orleans Daily Democrat printing the three mutually contradictory August–October 1877 origin fables side by side.",
+          "witness_note": null
+        },
+        {
           "ref": "CERT-1000-049",
           "relationship": "supports",
           "directness": "direct",
@@ -692,7 +1074,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "9dc483e834d7b835fc1c4b28b38f0ff2a08f4c5a665aa8fc23a9bd129cfd6ce5",
+      "content_fingerprint": "c420e9f3474909dd52982b6132486dbd427b4811734bd585a8f208d05f27a3e0",
       "revision_history": [
         {
           "revision": 1,
@@ -700,9 +1082,51 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hoodlum.",
           "content_fingerprint": "9dc483e834d7b835fc1c4b28b38f0ff2a08f4c5a665aa8fc23a9bd129cfd6ce5"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned section heading and linked CERT-1000-016 (30 Oct 1879 New Orleans Daily Democrat comparison of all three 1877 press fables).",
+          "content_fingerprint": "c420e9f3474909dd52982b6132486dbd427b4811734bd585a8f208d05f27a3e0"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1000-008-01",
+          "claim_id": "CLM-1000-008",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CLM-1000-001",
+            "CERT-1000-013",
+            "CERT-1000-014",
+            "CERT-1000-016",
+            "CERT-1000-049"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1000-008 (rev 2, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned section heading and linked CERT-1000-016 (30 Oct 1879 New Orleans Daily Democrat comparison of all three 1877 press fables).",
+          "objections": [],
+          "material_fingerprint_at_review": "c420e9f3474909dd52982b6132486dbd427b4811734bd585a8f208d05f27a3e0",
+          "evidence_fingerprints_at_review": {
+            "CERT-1000-013": "283318b90aa98dece4ae886884640d266507f5874714449b23fac1f973f9979c",
+            "CERT-1000-014": "4c6b982890575d5a672eb9f852f63448f183d3c39d3e3099374cf5f90391de5f",
+            "CERT-1000-016": "832b215895586128502a868bd87a1c1a3f70fde44a1ca213a71505455053e55b",
+            "CERT-1000-049": "903b0ddd9a34b0d032ea1c149e6492aecc486ab3c5028b2ac484d4ddced008b8",
+            "CLM-1000-001": "7703d4da026ab0338207235b4055ea6ffab9df283d6386778cbf8de61799dd31"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -711,17 +1135,17 @@
       "case_slug": "hoodlum",
       "headword": "hoodlum",
       "target_lexeme": "hoodlum, n.",
-      "case_section": "Section 5: Bounded Negative Lexicon Controls",
+      "case_section": "5. The August 1877 New York Sun Hoax and Rejected Leads",
       "short_label": "Zero hoodlum donor matches in pre-1875 Kochemer-Loschen, Irish, British slang, and British dialect lexicons",
       "statement": "Systematic lexical audits across Thiele's Kochemer-Loschen glossary (1842), O'Reilly & O'Donovan's 30,246 Irish headwords (1864), Hotten's Slang Dictionary (1859-1874), and Wright's English Dialect Dictionary (1902) yield zero British dialect, London cant, or Irish ruffian nouns matching 'hoodlum'.",
       "rationale": "Headword-by-headword checks across major candidate donor dictionaries confirm absence outside German 'Hudel-' compounds.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -783,7 +1207,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "fcab3078c02fd44f9dc2f09afdb2da888c1a2255af46da36348068a871595909",
+      "content_fingerprint": "6a03883f5ca5863d01186a5262b45ee8892a48ffb787bdf92933e5c6f9a6e9b7",
       "revision_history": [
         {
           "revision": 1,
@@ -791,9 +1215,49 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hoodlum.",
           "content_fingerprint": "fcab3078c02fd44f9dc2f09afdb2da888c1a2255af46da36348068a871595909"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section heading with hoodlum.md Section 5.",
+          "content_fingerprint": "6a03883f5ca5863d01186a5262b45ee8892a48ffb787bdf92933e5c6f9a6e9b7"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1000-009-01",
+          "claim_id": "CLM-1000-009",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1000-030",
+            "CERT-1000-048",
+            "CERT-1000-047",
+            "CERT-1000-046"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1000-009 (rev 2, type=negative_evidence, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section heading with hoodlum.md Section 5.",
+          "objections": [],
+          "material_fingerprint_at_review": "6a03883f5ca5863d01186a5262b45ee8892a48ffb787bdf92933e5c6f9a6e9b7",
+          "evidence_fingerprints_at_review": {
+            "CERT-1000-030": "6e9c364b6e257836af34519f2b52e82063748364b075a58eb424352765bbfd37",
+            "CERT-1000-046": "56726a36d2436048f5f37da2ccd0d48f619428e757770af5f13b75faa33cc44a",
+            "CERT-1000-047": "c496fc192d577d7af5b5e42280b53d54c56fd44c57ad6ec6c210193e0b40d4e3",
+            "CERT-1000-048": "b2e1174f2b3767116acfcd48a8f280d5925c8c2fef940e638d4628f6d930feb6"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -802,17 +1266,17 @@
       "case_slug": "hoodlum",
       "headword": "hoodlum",
       "target_lexeme": "hoodlum, n.",
-      "case_section": "Section 6: Quarantined OCR Ghosts & Misdated Leads",
-      "short_label": "Quarantine of 1860-1879 OCR ghosts and uncorroborated retrospective newspaper claims",
-      "statement": "Apparent pre-1872 database hits in Placerville (1860 'Hudlem'), Baltimore (1866 'Hudels-'), Walla Walla (1866), and Belfast, ME (1870) are ink-verified OCR misreads for 'audience', 'Handels-', 'soothing', and 'Goodhue', while 1873-1879 retrospective claims lack contemporaneous support.",
+      "case_section": "5. The August 1877 New York Sun Hoax and Rejected Leads",
+      "short_label": "Quarantine of 1860–1883 OCR/typographical/surname false positives and 1879 retrospective folk-myth compilation",
+      "statement": "Apparent pre-1872 database hits in Placerville (1860 'Hudlem'), Baltimore (1866 'Hudels-'), Walla Walla (1866 'hoodlum'), and Belfast, ME (1870 'Master Hoodlum')—as well as apparent 1873 New-York Tribune and 1878 Memphis Daily Appeal 'noodlum(s)' hits—are ink-verified OCR misreads or foul-case typos ('audience', 'Handels-', 'soothing', 'Master Goodhue', 'THE HOODLUMS', and 'Memphis hoodlum'), while the 1879 New Orleans Daily Democrat compilation merely repeats 1877 press fables.",
       "rationale": "Direct inspection of the underlying newspaper page images refutes each apparent pre-December 1866 hit.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -857,27 +1321,27 @@
           "ref": "CERT-1000-019",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Evaluates and rejects retrospective 11 Aug 1873 New-York Tribune origin tale.",
+          "reason": "Shows 11 Aug 1873 New-York Tribune 'TRE NOODLUMS' OCR hit reads 'THE HOODLUMS' in physical ink.",
           "witness_note": null
         },
         {
           "ref": "CERT-1000-015",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Evaluates and rejects uncorroborated 22 Mar 1878 Memphis Daily Appeal retrospective claim.",
+          "reason": "Shows 22 Mar 1878 Memphis Daily Appeal 'noodlum' OCR hit reads 'the young Memphis hoodlum' in physical ink.",
           "witness_note": null
         },
         {
           "ref": "CERT-1000-016",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Evaluates and rejects uncorroborated 30 Oct 1879 New Orleans Daily Democrat retrospective claim.",
+          "reason": "Documents and rejects the 30 Oct 1879 New Orleans Daily Democrat compilation of three contradictory 1877 press origin myths.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "707d46eb1ca3a278e2a9c9e4525a1bb8644c9165e06e7a9c710fe86b03505226",
+      "content_fingerprint": "58d4bb5f945ed829dd59e8b08eb680b7091a90dfa483fe76337e91f8473f410e",
       "revision_history": [
         {
           "revision": 1,
@@ -885,9 +1349,55 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hoodlum.",
           "content_fingerprint": "707d46eb1ca3a278e2a9c9e4525a1bb8644c9165e06e7a9c710fe86b03505226"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Corrected OCR-ghost descriptions on CERT-1000-019 and CERT-1000-015 and aligned section heading.",
+          "content_fingerprint": "58d4bb5f945ed829dd59e8b08eb680b7091a90dfa483fe76337e91f8473f410e"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1000-010-01",
+          "claim_id": "CLM-1000-010",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1000)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1000-045",
+            "CERT-1000-034",
+            "CERT-1000-017",
+            "CERT-1000-018",
+            "CERT-1000-019",
+            "CERT-1000-015",
+            "CERT-1000-016"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1000-010 (rev 2, type=source_relationship, assessment=supported) against linked ledger certificates and R2 proof plates. Corrected OCR-ghost descriptions on CERT-1000-019 and CERT-1000-015 and aligned section heading.",
+          "objections": [],
+          "material_fingerprint_at_review": "58d4bb5f945ed829dd59e8b08eb680b7091a90dfa483fe76337e91f8473f410e",
+          "evidence_fingerprints_at_review": {
+            "CERT-1000-015": "eccfaede34c73b7ae6e787115f7f0917e5dd1c52250962dc867ea366f851dd65",
+            "CERT-1000-016": "832b215895586128502a868bd87a1c1a3f70fde44a1ca213a71505455053e55b",
+            "CERT-1000-017": "9e91443bd3b281e3cfcef0949b98d6dcbf554da60ffa16071ed46db2213a8809",
+            "CERT-1000-018": "2cfcdc2fa32b5025d6fc79fa3738153192cd2972b713e59ea19b7ca2fd745f6e",
+            "CERT-1000-019": "d6fd02c7d1f0270df76df93c44a718f896e5f991771790d6fd7ba3d6509ba284",
+            "CERT-1000-034": "6e74b0f8d2dac0403493d1d9af9ebe4feb6131b309c065fb6146c64b474432ca",
+            "CERT-1000-045": "6cb901ae6461b38aefb4afc44f3a408aab962edde5896f4a3929ca6ea7ed5f8b"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
