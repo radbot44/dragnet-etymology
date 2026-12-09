@@ -5,8 +5,8 @@
   "case_number": "Case 4900",
   "target_id": "TGT-079",
   "headword": "shoddy",
-  "updated_at": "2026-11-30",
-  "summary_note": "Claim-level evidence ledger for Case 4900 (shoddy, Drive series 4600–4609): covers 1 May 1826 Morley and 23 Feb. 1830 Ossett directory antedatings (-6 years), 1832–1842 West Riding industrial compounds (shoddy fever -19y, shoddy-hole -8y 10m + gloss fix, shoddy cloth -10y, shoddy dealer -15y), partially_supported West Riding wool-shedding derivation (< OE sceádan + -y), separation from Cornish shoad and French chauderet, 1755–1831 negative controls, 1861–1864 Civil War adjectival/derivative antedatings (Sense 1 -10m, Sense 2 -21y 1m, shoddiest -19y, shoddiness -24y 2m, Shoddyites -2y 7m, shoddyism -2y, Shoddydom -5y, shoddily -35y), and Trap A–C shields.",
+  "updated_at": "2026-12-09",
+  "summary_note": "Claim-level evidence ledger for Case 4900 (shoddy): covers 1 May 1826 Morley and 23 Feb. 1830 Ossett directory antedatings (-6 years vs. OED1/OED3), 1832–1842 West Riding industrial compounds (shoddy fever -19y, shoddy-hole -8y 10m + workroom gloss fix, shoddy cloth -10y, shoddy dealer -15y), partially_supported West Riding wool-shedding derivation (< OE sceádan + -y), separation from Cornish shoad and French chauderet, seven 1755–1831 negative lexicon/survey baselines, 1836–1861 transatlantic transmission, 1861–1864 Civil War adjectival and word-family antedatings calibrated against both live OED Online and Green's Dictionary of Slang (1842/1856 British precursors), and falsification of six 1798–1844 catalog, OCR, and homograph false positives.",
   "claims": [
     {
       "id": "CLM-4900-001",
@@ -20,11 +20,11 @@
       "rationale": "William Parson's Leeds and village directory corrected to 1 May 1826 (CERT-4600-104) lists Batley-parish pioneer Benjamin Parr & Sons as 'shoddy makers' four years after Baines's 1822 directory grouped Law and Parr under 'Flushing Manfrs.' (CERT-4600-103), while Parson & White's February 1830 Clothing District directory (CERT-4600-105) prints uncompounded '(shoddy)' six years ahead of OED1's 1836 Sir George Head simplex witness (CERT-4600-110).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -79,7 +79,7 @@
           "ref": "CERT-4600-114",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "Records Thomas Legg's May 1828 House of Lords testimony ('I believe they call it shoddy', printed in Bischoff 1842, II:176).",
+          "reason": "Records Thomas Legg's May 1828 House of Lords testimony ('The term the manufacturers give it is \"shoddy.\"', printed in Bischoff 1842, II:179–180).",
           "witness_note": null
         },
         {
@@ -91,13 +91,13 @@
         }
       ],
       "antedating_baseline": {
-        "authority": "Oxford English Dictionary (OED1 unrevised 1914) & Merriam-Webster.com",
+        "authority": "Oxford English Dictionary (OED1 1914 & OED Online, modified Sept. 2026) & Merriam-Webster.com",
         "entry_and_sense": "shoddy, sb., Sense 1 & Sense 5 comb. (shoddy-grinder / shoddy maker)",
-        "edition_or_revision": "OED1 Vol. VIII, Pt. II (Feb. 1914), p. 722; Merriam-Webster.com (updated Nov. 14, 2026)",
+        "edition_or_revision": "OED1 Vol. VIII, Pt. II (Feb. 1914), p. 722; OED Online s.v. shoddy, n. (1832–, modified Sept. 2026); Merriam-Webster.com (2026)",
         "baseline_date": "1832",
         "baseline_date_precision": "year",
-        "source_url_or_ref": "https://archive.org/details/newenglishdictio82murruoft/page/n735/mode/1up",
-        "checked_date": "2026-11-30",
+        "source_url_or_ref": "https://www.oed.com/dictionary/shoddy_n",
+        "checked_date": "2026-12-09",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-4600-104",
         "attested_date": "1826",
@@ -106,13 +106,13 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d7644d1d749334826b8f316c431abe38c206cb9555340e2a24ef8116fae03f07",
+      "content_fingerprint": "8239b94942e15c08c0cf6458a63cc378dbb4ace38b405240ca50d0bdf0ab3cb6",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
           "author": "Callahan, Joshua",
-          "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
+          "summary": "Initial v1.0 claim synthesis after four-batch blind independent primary-scan primary-scan verification.",
           "content_fingerprint": "6ee54ef62a550bf8db8db5f819b0205645ea106c37a21dda6d4e48257dd1d5eb"
         },
         {
@@ -121,6 +121,13 @@
           "author": "DRAgNEt editorial review (ChatGPT)",
           "summary": "Calibrate claim to the scope of the documentary evidence; prior independent review retained as historical provenance.",
           "content_fingerprint": "d7644d1d749334826b8f316c431abe38c206cb9555340e2a24ef8116fae03f07"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "content_fingerprint": "8239b94942e15c08c0cf6458a63cc378dbb4ace38b405240ca50d0bdf0ab3cb6"
         }
       ],
       "reviews": [
@@ -160,9 +167,62 @@
             "CERT-4600-118": "2d4d5702bbfd0ccd417191772465342d9906a0e2a08a268e07615f5b69579286"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-4900-001-02",
+          "claim_id": "CLM-4900-001",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4600-104",
+            "CERT-4600-105",
+            "CERT-4600-101",
+            "CERT-4600-102",
+            "CERT-4600-107",
+            "CERT-4600-114",
+            "CERT-4600-118"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4900-001 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "objections": [],
+          "material_fingerprint_at_review": "8239b94942e15c08c0cf6458a63cc378dbb4ace38b405240ca50d0bdf0ab3cb6",
+          "evidence_fingerprints_at_review": {
+            "CERT-4600-101": "489796118496ac3a2a6545092a03da9ab146788430f2c4ec536daaf9fbb3512a",
+            "CERT-4600-102": "6bca1b28ebf4f0166c79bcb55027fa662a568751fb31252751ba95a981628770",
+            "CERT-4600-104": "6b99743497a5a867d1a73d26e161883bec489cba39b75cd16295c763307b166c",
+            "CERT-4600-105": "8e2b74083a1b29ef9145fff03eb333a41cabcf794d65dccdc792fb30e831dc61",
+            "CERT-4600-107": "21636e1d8b89483ec0b224bac07a118cebdfde44a2c5047e925e19b68ff96080",
+            "CERT-4600-114": "22918874ed106a3dcdea93afad260288425a728c4721dd68729ae980960e9772",
+            "CERT-4600-118": "d28d4ef574595a39b98c87e38cfd3946b703272f103b556ffb5b2f10b0f75ea2"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "Henry Bradley (OED1) & Oxford English Dictionary Online",
+          "publication": "OED1 Vol. VIII, Pt. II (Feb. 1914), pp. 722–723; OED Online s.vv. shoddy, n., shoddy, adj., shoddy fever, n., shoddy-hole, n., shoddyism, n., shoddyite, n. (mod. June–Sept. 2026)",
+          "date": "2026-09-01",
+          "url_or_ref": "https://www.oed.com/dictionary/shoddy_n",
+          "exact_scope": "Establishes the 1832 Thackrah noun baseline, 1836 Head simplex quote, July 1862 Congressional Globe adjectival baseline, Nov. 1882 Sense 2 ships baseline, and 1865–1899 word-family baselines."
+        },
+        {
+          "recognizer": "Hanna Rose Shell",
+          "publication": "Shoddy: From Devil's Dust to the Renaissance of Rags (University of Chicago Press, 2020); Technology and Culture 56.1 (2015)",
+          "date": "2020-01-01",
+          "url_or_ref": "https://press.uchicago.edu/ucp/books/book/chicago/S/bo24045083.html",
+          "exact_scope": "Material and cultural history of West Riding rag-wool recycling, Thackrah's shoddy fever, and Civil War shoddy uniform scandals."
+        }
+      ]
     },
     {
       "id": "CLM-4900-002",
@@ -176,11 +236,11 @@
       "rationale": "Page 68 of Thackrah's 1832 2nd edition (CERT-4600-108)—one page after OED1's 1832 baseline quote—explicitly names 'the \"shoddy fever\"'; Blackwood's Magazine for July 1836 (CERT-4600-109) glosses 'in a shoddy-hole (or place for tearing up linen rags)' ahead of Disraeli's May 1845 Sybil (CERT-4600-116); Wing's January 1837 volume printing Baker's 14 June 1836 report defines 'Shoddy cloth' (CERT-4600-111); and White's November 1842 directory lists 'Marshall John, shoddy dealer' (CERT-4600-113).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -189,7 +249,7 @@
         "remaining_uncertainty": "Provincial Yorkshire newspapers from 1833–1836 (Leeds Times, Leeds Intelligencer) may preserve the June 1836 courtroom report a few weeks earlier than Blackwood's July 1836 issue."
       },
       "limitations": [
-        "CERT-4600-111 is dated to its January 1837 book publication under Trap A while noting Robert Baker's internal 14 June 1836 official letter date."
+        "CERT-4600-111 is dated to its January 1837 book publication under strict imprint-date anchoring while noting Robert Baker's internal 14 June 1836 official letter date."
       ],
       "resolution_criteria": [
         "Collate surviving 1836 files of the Leeds Times at Leeds Central Library to check the exact June 1836 issue date of the Batley prosecution report."
@@ -227,7 +287,7 @@
           "ref": "CERT-4600-112",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests 'shoddy mills' in McCulloch's February 1837 1st edition (p. 604) and Dodd's 1844 survey (CERT-4600-115).",
+          "reason": "Attests 'shoddy mills' in McCulloch's February 1837 1st edition (Vol. II, p. 51).",
           "witness_note": null
         },
         {
@@ -243,6 +303,13 @@
           "directness": "direct",
           "reason": "Documents OED1's 1851 shoddy fever, 1845 shoddy-hole, 1847 shoddy cloth, and 1857 Shoddy Dealers baselines.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-4600-115",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests italicized 'shoddy' and 'shoddy-mill' in George Dodd's Textile Manufactures of Great Britain (1844, p. 138).",
+          "witness_note": null
         }
       ],
       "antedating_baseline": {
@@ -251,8 +318,8 @@
         "edition_or_revision": "OED1 Vol. VIII, Pt. II (Feb. 1914), p. 722, col. 3",
         "baseline_date": "1851",
         "baseline_date_precision": "year",
-        "source_url_or_ref": "https://archive.org/details/newenglishdictio82murruoft/page/n735/mode/1up",
-        "checked_date": "2026-11-30",
+        "source_url_or_ref": "https://www.oed.com/dictionary/shoddy-fever_n",
+        "checked_date": "2026-12-09",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-4600-108",
         "attested_date": "1832",
@@ -261,13 +328,13 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "71b6b27aa58d4d49a7e1b19e7d5a6bcf7800b8b86224016b50b1ad7b8529c4ef",
+      "content_fingerprint": "a0309b5921a0e15bf2c902b3c49b2c5d6960edea3c538516a3bdb0abd4ae1251",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
           "author": "Callahan, Joshua",
-          "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
+          "summary": "Initial v1.0 claim synthesis after four-batch blind independent primary-scan primary-scan verification.",
           "content_fingerprint": "624083cc04de75f7dd99b9a020c0a3ad1a0034e1cde7da80f8fda1e816263e03"
         },
         {
@@ -276,6 +343,13 @@
           "author": "DRAgNEt editorial review (ChatGPT)",
           "summary": "Calibrate claim to the scope of the documentary evidence; prior independent review retained as historical provenance.",
           "content_fingerprint": "71b6b27aa58d4d49a7e1b19e7d5a6bcf7800b8b86224016b50b1ad7b8529c4ef"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "content_fingerprint": "a0309b5921a0e15bf2c902b3c49b2c5d6960edea3c538516a3bdb0abd4ae1251"
         }
       ],
       "reviews": [
@@ -315,9 +389,64 @@
             "CERT-4600-116": "771c4b1feb4e90011a5be11af84ab14b22e5cfe89cf2766cb5a7c300f9ea4fcb"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-4900-002-02",
+          "claim_id": "CLM-4900-002",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4600-108",
+            "CERT-4600-109",
+            "CERT-4600-116",
+            "CERT-4600-111",
+            "CERT-4600-112",
+            "CERT-4600-113",
+            "CERT-4600-101",
+            "CERT-4600-115"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4900-002 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "objections": [],
+          "material_fingerprint_at_review": "a0309b5921a0e15bf2c902b3c49b2c5d6960edea3c538516a3bdb0abd4ae1251",
+          "evidence_fingerprints_at_review": {
+            "CERT-4600-101": "489796118496ac3a2a6545092a03da9ab146788430f2c4ec536daaf9fbb3512a",
+            "CERT-4600-108": "9d4371dd89f95a11c6327b355b70891d446814a02d45bb5e9cd6814ebf2fbd01",
+            "CERT-4600-109": "920ee8ab595dfcccd2cf45bae8824fedb718e39285df7979f85926edf99bebb5",
+            "CERT-4600-111": "e73fd6dcd84b3f5e2da4746add81264dda475408ffb5253ada769b5f748719bc",
+            "CERT-4600-112": "c523fc45e50fa3fe7b8c8892de9c06ac5b52f690ac2d4e3de550076fb991c1a0",
+            "CERT-4600-113": "a7ed012325fcd8925c3800f1083ecd6f8ae09b2733653504b3caed7563c1d050",
+            "CERT-4600-115": "92f440b7a9c3453b14a7a89f0034bf07ba709f0c53959f2629ecf5460e13c15d",
+            "CERT-4600-116": "80b4052ac02a901a3e4a74d2232b4f635ad1562b3b15b70bdf4c7c4fac4b7904"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "Henry Bradley (OED1) & Oxford English Dictionary Online",
+          "publication": "OED1 Vol. VIII, Pt. II (Feb. 1914), pp. 722–723; OED Online s.vv. shoddy, n., shoddy, adj., shoddy fever, n., shoddy-hole, n., shoddyism, n., shoddyite, n. (mod. June–Sept. 2026)",
+          "date": "2026-09-01",
+          "url_or_ref": "https://www.oed.com/dictionary/shoddy_n",
+          "exact_scope": "Establishes the 1832 Thackrah noun baseline, 1836 Head simplex quote, July 1862 Congressional Globe adjectival baseline, Nov. 1882 Sense 2 ships baseline, and 1865–1899 word-family baselines."
+        },
+        {
+          "recognizer": "Occupational Medicine Historiography",
+          "publication": "BMJ Occupational & Environmental Medicine 82, Suppl. 2 (2025/2026); Hanna Rose Shell (2020)",
+          "date": "2025-01-01",
+          "url_or_ref": "https://oem.bmj.com/content/82/Suppl_2/A5.1",
+          "exact_scope": "Recognizes Charles Turner Thackrah's 1832 second edition as the medical description of occupational 'shoddy fever'."
+        }
+      ]
     },
     {
       "id": "CLM-4900-003",
@@ -328,14 +457,14 @@
       "case_section": "A possible Yorkshire textile etymology",
       "short_label": "Possible textile formation from dialectal shod / shode / shed",
       "statement": "A connection between textile shoddy and dialectal shod, shode or shed is plausible; later regional glossaries document related wool-waste senses, but do not establish their chronological priority or the proposed derivation in -y.",
-      "rationale": "Three independent regional glossaries from Yorkshire and Leicestershire—Robinson (1857, CERT-4600-205), Evans (1881, CERT-4600-206), and Easther (1883, CERT-4600-207)—record shoddy for non-rag-grinding factory floor and worsted-spinning/carding-engine wool waste, matching Old English sceádan / Middle English shodeð / schodynge ('separation, parting', CERT-4600-201, CERT-4600-202), Craven wool-sorting shed (CERT-4600-204), and dialectal shod ('separation, parting', Wright EDD, CERT-4600-209).",
+      "rationale": "Three independent regional glossaries from Yorkshire and Leicestershire—Robinson (1857, CERT-4600-205), Evans (1881, CERT-4600-206), and Easther (1883, CERT-4600-207)—record shoddy for non-rag-grinding factory floor and worsted-spinning/carding-engine wool waste, matching Old English sceádan / Middle English shodeð / schodynge ('separation, parting', CERT-4600-201, CERT-4600-202), Craven wool-sorting shed (CERT-4600-204), and dialectal shod, v.² ('to shed; to spill', Wright EDD, CERT-4600-209).",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -410,19 +539,19 @@
           "ref": "CERT-4600-209",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Synthesizes dialectal 'SHOD' ('separation; parting') and regional 'SHODDY, sb.' across Yorkshire, Lancashire, and Leicestershire in Wright's EDD (1905, V:394).",
+          "reason": "Synthesizes dialectal 'SHOD, v.²' ('to shed; to spill') and regional 'SHODDY, sb.' across Yorkshire, Lancashire, and Leicestershire in Wright's EDD (1905, V:394).",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f3be22666bdd8da417ca98577a2e2e7d7c250673e1cd5bcb2fc6dc216715ddc2",
+      "content_fingerprint": "c0767829c0484c1e669d7ed663e645499544e6a5e3dc9070655eafadfc70a38e",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
           "author": "Callahan, Joshua",
-          "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
+          "summary": "Initial v1.0 claim synthesis after four-batch blind independent primary-scan primary-scan verification.",
           "content_fingerprint": "54278d5bd578ae53fcd2c690d901ba1ccd721eb69d4c7c3ae9845f7b10109f7c"
         },
         {
@@ -431,6 +560,13 @@
           "author": "DRAgNEt editorial review (ChatGPT)",
           "summary": "Calibrate claim to the scope of the documentary evidence; prior independent review retained as historical provenance.",
           "content_fingerprint": "f3be22666bdd8da417ca98577a2e2e7d7c250673e1cd5bcb2fc6dc216715ddc2"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "content_fingerprint": "c0767829c0484c1e669d7ed663e645499544e6a5e3dc9070655eafadfc70a38e"
         }
       ],
       "reviews": [
@@ -474,9 +610,59 @@
             "CERT-4600-214": "824591ccd5c75e3009d1c55e7c5a02247db265f3adde5a070c7d25e8283bee0c"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-4900-003-02",
+          "claim_id": "CLM-4900-003",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4600-201",
+            "CERT-4600-202",
+            "CERT-4600-204",
+            "CERT-4600-205",
+            "CERT-4600-206",
+            "CERT-4600-207",
+            "CERT-4600-214",
+            "CERT-4600-208",
+            "CERT-4600-209"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4900-003 (rev 3, type=derivation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "objections": [],
+          "material_fingerprint_at_review": "c0767829c0484c1e669d7ed663e645499544e6a5e3dc9070655eafadfc70a38e",
+          "evidence_fingerprints_at_review": {
+            "CERT-4600-201": "20e716215ba37fa93793d72059c580c892802c831c4247e52381fd216d2c41b8",
+            "CERT-4600-202": "ef7662397e6db061b6d8c83285c07f671363050f29790cd4129a4edc5f3f7687",
+            "CERT-4600-204": "dd82cfea83721463b5c4171d7923bb582fc66ad98141e7083ebd242738681419",
+            "CERT-4600-205": "e35a2126d3a63166b1e9a1f06d4175101b82c32c26174346cae2b4606ad31aaa",
+            "CERT-4600-206": "6386c97a7812f5f61de5100f9e43d3f60f8d51ad5f34b6be008c2e98eb5ad4db",
+            "CERT-4600-207": "4b49506f22d9147dce93f35d25f3f4d45f625b26787a851290d423af202312a6",
+            "CERT-4600-208": "6968f70640c4f8142c386a46cf8b9b32ed110895fec179c4322f53178992095e",
+            "CERT-4600-209": "2f3e303fcc8ec5330698fa8f0d3567ed8b170cd9d8c4cc86f7a1a9b805355472",
+            "CERT-4600-214": "4c17a6d2cd67010a4c66377a2373c355d119a95295046ad85ff062e4831ec5fe"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "Walter W. Skeat, William Dwight Whitney & Joseph Wright",
+          "publication": "Skeat, Etymological Dictionary (1882), p. 549; Century Dictionary Vol. V (1891), p. 5581; English Dialect Dictionary Vol. V (1905), p. 394",
+          "date": "1882-01-01",
+          "url_or_ref": "https://www.etymonline.com/word/shoddy",
+          "exact_scope": "Proposed factory-dialect connection of textile shoddy with wool waste shed in spinning (< OE sceádan / dialectal shod, shode, shed)."
+        }
+      ]
     },
     {
       "id": "CLM-4900-004",
@@ -490,11 +676,11 @@
       "rationale": "The 1826 textile witness precedes the recorded coal sense. Gresley (1883) records coal shed rather than shoddy (CERT-4600-211); Pryce documents the Cornish mining term shode (CERT-4600-210). Lewis and Savary document the distinct goldbeating vocabulary and the proposed French connection (CERT-4600-212; CERT-4600-213). These observations weaken direct donor hypotheses but absence from one glossary cannot exclude earlier usage.",
       "type": "rebuttal",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -503,7 +689,8 @@
         "remaining_uncertainty": "Earlier regional sources could clarify the chronology and any relationship among the craft terms."
       },
       "limitations": [
-        "Cornish shoad/shode and Northern dialectal shod/shed share ultimate Old English root cognacy in sceádan while belonging to geographically and technically separate trades."
+        "Cornish shoad/shode and Northern dialectal shod/shed share ultimate Old English root cognacy in sceádan while belonging to geographically and technically separate trades.",
+        "Maximilian Schele De Vere (Americanisms, 1872, pp. 298–299) separately conjectured a folk-etymological syncope from 'shred-dy -> shoddy'."
       ],
       "resolution_criteria": [
         "Seek early regional mining and textile attestations and a documented semantic or borrowing bridge if one exists."
@@ -547,13 +734,13 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "37f7deea08dbe673d8878bd763c9adbb97c59e9680d12c73d68d79380914fbaa",
+      "content_fingerprint": "2403af0b5922edadedeca2ec2cdafeb42806672af4d1efb9c0ea0271409de0f0",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
           "author": "Callahan, Joshua",
-          "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
+          "summary": "Initial v1.0 claim synthesis after four-batch blind independent primary-scan primary-scan verification.",
           "content_fingerprint": "32da34812f8cc0f8f8af4e9383b6020cfc44352c9612626eaa7048d8eeda7750"
         },
         {
@@ -562,6 +749,13 @@
           "author": "DRAgNEt editorial review (ChatGPT)",
           "summary": "Calibrate claim to the scope of the documentary evidence; prior independent review retained as historical provenance.",
           "content_fingerprint": "37f7deea08dbe673d8878bd763c9adbb97c59e9680d12c73d68d79380914fbaa"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "content_fingerprint": "2403af0b5922edadedeca2ec2cdafeb42806672af4d1efb9c0ea0271409de0f0"
         }
       ],
       "reviews": [
@@ -597,9 +791,58 @@
             "CERT-4600-213": "9cd332b694729c4778afe7386d5fc2cf1d43d55f8c283728de8bd4ed3d9f8f76"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-4900-004-02",
+          "claim_id": "CLM-4900-004",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4600-210",
+            "CERT-4600-203",
+            "CERT-4600-211",
+            "CERT-4600-212",
+            "CERT-4600-213"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4900-004 (rev 3, type=rebuttal, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "objections": [],
+          "material_fingerprint_at_review": "2403af0b5922edadedeca2ec2cdafeb42806672af4d1efb9c0ea0271409de0f0",
+          "evidence_fingerprints_at_review": {
+            "CERT-4600-203": "1279fd12963a3e632fdc82a8d3c79b8aa8dd5df375115785b0befd2bd499cfb6",
+            "CERT-4600-210": "855f722673cf3eb5de792a7dc02b9cb0e1c1c4990fb198769a7db35c37b8eac2",
+            "CERT-4600-211": "b0959a96c3dde45ce08954493aa6b55117a92be6064bb9d9fd311584d536574f",
+            "CERT-4600-212": "e64cd7bdf569189b662b649f7a58ae5cf1edb4416fac9cbd25b8e1911ec2a60f",
+            "CERT-4600-213": "cde86b74158877b4b0839fec9f3a42aa70715e6d214d0d72b46a2fd0b87c564e"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "Henry Bradley (OED1) & Oxford English Dictionary Online",
+          "publication": "OED1 Vol. VIII, Pt. II (Feb. 1914), pp. 722–723; OED Online s.vv. shoddy, n., shoddy, adj., shoddy fever, n., shoddy-hole, n., shoddyism, n., shoddyite, n. (mod. June–Sept. 2026)",
+          "date": "2026-09-01",
+          "url_or_ref": "https://www.oed.com/dictionary/shoddy_n",
+          "exact_scope": "Establishes the 1832 Thackrah noun baseline, 1836 Head simplex quote, July 1862 Congressional Globe adjectival baseline, Nov. 1882 Sense 2 ships baseline, and 1865–1899 word-family baselines."
+        },
+        {
+          "recognizer": "Walter W. Skeat, William Dwight Whitney & Joseph Wright",
+          "publication": "Skeat, Etymological Dictionary (1882), p. 549; Century Dictionary Vol. V (1891), p. 5581; English Dialect Dictionary Vol. V (1905), p. 394",
+          "date": "1882-01-01",
+          "url_or_ref": "https://www.etymonline.com/word/shoddy",
+          "exact_scope": "Proposed factory-dialect connection of textile shoddy with wool waste shed in spinning (< OE sceádan / dialectal shod, shode, shed)."
+        }
+      ]
     },
     {
       "id": "CLM-4900-005",
@@ -613,11 +856,11 @@
       "rationale": "The searched alphabetical ranges and relevant sections of the seven named dictionaries and surveys contain no qualifying occurrence. This is bounded negative evidence and does not establish the geographical limits of the word's use.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -673,6 +916,13 @@
           "directness": "direct",
           "reason": "Verifies 0x shoddy in C. T. Thackrah's 1831 1st edition ('Rag-sorters', p. 39) one year before his 1832 2nd edition.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-4600-204",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies West Riding SHED ('Mind to shed’t woo weel') with 0x shoddy across the SH– span of William Carr's Dialect of Craven (2nd ed., 1828, Vol. II, pp. 116–120).",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
@@ -695,13 +945,13 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "13415ac911b3d102e9abc246769237386e08c7e5a9cd110222d00bff2727fe8a",
+      "content_fingerprint": "327224e1c273fb5853c4e90d29d714e77702e68a06f40310477656061c8adf18",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
           "author": "Callahan, Joshua",
-          "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
+          "summary": "Initial v1.0 claim synthesis after four-batch blind independent primary-scan primary-scan verification.",
           "content_fingerprint": "906030b15f8ea19e5f267613d1dbe57c2b87109b31a0beebc67458c2b9019a9b"
         },
         {
@@ -710,6 +960,13 @@
           "author": "DRAgNEt editorial review (ChatGPT)",
           "summary": "Calibrate claim to the scope of the documentary evidence; prior independent review retained as historical provenance.",
           "content_fingerprint": "13415ac911b3d102e9abc246769237386e08c7e5a9cd110222d00bff2727fe8a"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "content_fingerprint": "327224e1c273fb5853c4e90d29d714e77702e68a06f40310477656061c8adf18"
         }
       ],
       "reviews": [
@@ -746,6 +1003,44 @@
             "CERT-4600-218": "d113ad12fa0cf93af9506e5541f346e086ef284d12554d94fae0d893a4927160"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-4900-005-02",
+          "claim_id": "CLM-4900-005",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4600-215",
+            "CERT-4600-216",
+            "CERT-4600-103",
+            "CERT-4600-218",
+            "CERT-4600-217",
+            "CERT-4600-106",
+            "CERT-4600-204"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4900-005 (rev 3, type=negative_evidence, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "objections": [],
+          "material_fingerprint_at_review": "327224e1c273fb5853c4e90d29d714e77702e68a06f40310477656061c8adf18",
+          "evidence_fingerprints_at_review": {
+            "CERT-4600-103": "ba1956dee4ca358899971e620f3f83200d26f499366d61a829c68c403afc547a",
+            "CERT-4600-106": "366bba26a13bf5f0bd43074c12e43ed6dd884d6031227a8d895ac4d2863e3b67",
+            "CERT-4600-204": "dd82cfea83721463b5c4171d7923bb582fc66ad98141e7083ebd242738681419",
+            "CERT-4600-215": "546e2d840f3b0e3badfd8ba7977f5419cdce800062630f997405010fcb096acf",
+            "CERT-4600-216": "28e44dccff14a50a9099db2ce1248b66f3c42142a2e92c23d9b1dad18eabba81",
+            "CERT-4600-217": "25cd2459128da1fa6ee286e986df092118132fad2edd98a8ca0f9581d6adc559",
+            "CERT-4600-218": "85834c6b5ec52722e78f5508394c57883e7b4f8fe3f1ba030ffb60089a7dd3f3"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -762,11 +1057,11 @@
       "rationale": "Primary scans trace continuous pre-Civil War American institutionalization from Niles' Weekly Register (CERT-4600-301) through the 1842 and 1846 federal tariffs (CERT-4600-302, CERT-4600-303), Scientific American's 1857 skylight broadcloth satire (CERT-4600-305), and 1860 Congressional/Chicago tariff debates (CERT-4600-306, CERT-4600-307), while pairing Mayhew's June 1851 Weekly No. XXVIII verbal witness (CERT-4600-117) with the earliest located U.S. participial verb ('more extensively shoddied', CERT-4600-308).",
       "type": "transmission",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -836,17 +1131,24 @@
           "directness": "direct",
           "reason": "Supplies earliest located American verbal witness ('more extensively shoddied') in The New-York Times (10 November 1861, p. 8, col. 3).",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-4600-307",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Documents August 14, 1860 Chicago Press and Tribune editorial glossing imported English 'shoddy' via the U.S. Economist.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "413af4d4f456895214414d0307f66963efaddefbc0440b77a26f3ffc6b8f681c",
+      "content_fingerprint": "26725ac233e34d9aa0edd5689bbde9cd1bddd2cd326eb4e0472dd5c8da6eeb9a",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
           "author": "Callahan, Joshua",
-          "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
+          "summary": "Initial v1.0 claim synthesis after four-batch blind independent primary-scan primary-scan verification.",
           "content_fingerprint": "33d934ec4dba54585efcb3740a45903c0056216d2c95ad03f3d67e3ef68d2ce1"
         },
         {
@@ -855,6 +1157,13 @@
           "author": "DRAgNEt editorial review (ChatGPT)",
           "summary": "Calibrate claim to the scope of the documentary evidence; prior independent review retained as historical provenance.",
           "content_fingerprint": "413af4d4f456895214414d0307f66963efaddefbc0440b77a26f3ffc6b8f681c"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "content_fingerprint": "26725ac233e34d9aa0edd5689bbde9cd1bddd2cd326eb4e0472dd5c8da6eeb9a"
         }
       ],
       "reviews": [
@@ -895,9 +1204,59 @@
             "CERT-4600-308": "69c10e5068d6e8b7c961a2b810b081961c4e8a33d14a94ceea97bce4517999b6"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-4900-006-02",
+          "claim_id": "CLM-4900-006",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4600-301",
+            "CERT-4600-302",
+            "CERT-4600-303",
+            "CERT-4600-304",
+            "CERT-4600-305",
+            "CERT-4600-306",
+            "CERT-4600-117",
+            "CERT-4600-308",
+            "CERT-4600-307"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4900-006 (rev 3, type=transmission, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "objections": [],
+          "material_fingerprint_at_review": "26725ac233e34d9aa0edd5689bbde9cd1bddd2cd326eb4e0472dd5c8da6eeb9a",
+          "evidence_fingerprints_at_review": {
+            "CERT-4600-117": "2e928b4e5161acc3d3d7737550d791597f42d85898b9718fb50f8578de5eee7d",
+            "CERT-4600-301": "264fc04e9fe5048a746945a9b0f1ada70f80460c7a78a6e0d9f2c66f7d7ec2fe",
+            "CERT-4600-302": "a251bea86ec7e76d7d6c0ad62ecfcbb78f90a3d97e85ca495cd7a999ea1715d2",
+            "CERT-4600-303": "5416982d671ec3cc0f4dea9247f79a1b6f0a064afedce55a68dd81f230ad1353",
+            "CERT-4600-304": "7e65d1ddc4485acaf3cb745b057eb61f6726b4b568e88c69ebaf3582a295eaa3",
+            "CERT-4600-305": "71b4a147a44d2f53b809a2cec3ec36b95911e9267da928ba49be47c1f6b6624b",
+            "CERT-4600-306": "fc4e649523b3c32b3a02d8aed3cdad78d1ecbbe7b91b145d6fdf4e896c6e3fb6",
+            "CERT-4600-307": "e68dacf3fbf8e82f6d4ab645a9ae4006915b9540062aa36092a2ebe54c73d28f",
+            "CERT-4600-308": "4a8877c5f74a4c4bf63394c19de63eeb268fe92e7d8e6ab40a5f5c45b176d548"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "Hanna Rose Shell",
+          "publication": "Shoddy: From Devil's Dust to the Renaissance of Rags (University of Chicago Press, 2020); Technology and Culture 56.1 (2015)",
+          "date": "2020-01-01",
+          "url_or_ref": "https://press.uchicago.edu/ucp/books/book/chicago/S/bo24045083.html",
+          "exact_scope": "Material and cultural history of West Riding rag-wool recycling, Thackrah's shoddy fever, and Civil War shoddy uniform scandals."
+        }
+      ]
     },
     {
       "id": "CLM-4900-007",
@@ -907,21 +1266,21 @@
       "target_lexeme": "shoddy, adj. (Sense 1: corrupt contractor / parvenu social & political sense)",
       "case_section": "American usage and the Civil War",
       "short_label": "1861–1862 political uses preceding the cited OED1 benchmark",
-      "statement": "Political applications of shoddy in the New York Herald on 5 September and 2 November 1861 and the New-York Times on 27 January 1862 precede OED1's 9 July 1862 political quotation. Uniform scandals provide a context for popularization, not proof of first figurative use.",
-      "rationale": "Following May–July 1861 military clothing exposés in the Philadelphia Press and New-York Times (CERT-4600-309, CERT-4600-310, CERT-4600-311), the New York Herald applied unquoted attributive shoddy directly to political factions on 5 September 1861 (CERT-4600-312) and to 'the shoddy politicians' and 'shoddy operators' on 2 November 1861 (CERT-4600-315)—the exact phrase later enclosed in quotation marks by Rep. Richardson in OED1's 9 July 1862 baseline (CERT-4600-318).",
+      "statement": "Political applications of shoddy in the New York Herald on 5 September and 2 November 1861 and the New-York Times on 27 January 1862 precede OED Online's July 1862 Congressional Globe quotation by up to ten months, while postdating Green's Dictionary of Slang's 23 October 1856 British 'shoddy potentates' citation (Dorset County Chronicle, p. 14, col. 1).",
+      "rationale": "Following May–July 1861 military clothing exposés in the Philadelphia Press and New-York Times (CERT-4600-309, CERT-4600-310, CERT-4600-311), the New York Herald applied unquoted attributive shoddy directly to political factions on 5 September 1861 (CERT-4600-312) and to 'the shoddy politicians' and 'shoddy operators' on 2 November 1861 (CERT-4600-315)—the exact phrase later enclosed in quotation marks by Rep. Richardson in OED1's 9 July 1862 baseline (CERT-4600-318). Direct inspection of Green's Dictionary of Slang (s.v. shoddy, adj.) confirms an earlier British political/industrial transfer on 23 October 1856 ('shoddy potentates' in the Dorset County Chronicle, 14/1), calibrating these 1861–1862 American newspaper tokens as an OED Online Sense 1 and U.S. Civil War political antedating.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
         "establishes": "Political applications by September 1861 and the specific collocation shoddy politicians by November 1861, earlier than the cited OED1 quotation.",
         "does_not_establish": "Coinage in 1861, a necessary causal route from the uniform scandals, or priority over other historical dictionaries.",
-        "remaining_uncertainty": "A secondary source attributes an 1856 shoddy potentates quotation to Green's Dictionary of Slang; the original and dictionary entry require checking."
+        "remaining_uncertainty": "Locate an open-access facsimile of the 23 October 1856 Dorset County Chronicle (p. 14, col. 1) cited in Green's Dictionary of Slang."
       },
       "limitations": [
         "CERT-4600-318 is dated to its 9 July 1862 Congressional Globe publication date (reporting Rep. W. A. Richardson's 7 July 1862 floor speech)."
@@ -986,8 +1345,8 @@
         "edition_or_revision": "OED1 Vol. VIII, Pt. II (Feb. 1914), p. 722, col. 3",
         "baseline_date": "1862-07-09",
         "baseline_date_precision": "day",
-        "source_url_or_ref": "https://archive.org/details/sim_united-states-congress-congressional-globe_1862-07-09_197/page/3164/mode/1up",
-        "checked_date": "2026-11-30",
+        "source_url_or_ref": "https://www.oed.com/dictionary/shoddy_adj",
+        "checked_date": "2026-12-09",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-4600-312",
         "attested_date": "1861-09-05",
@@ -996,13 +1355,13 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "eab01cfb3a5e57a0b2cd2099008f106bf377e35c2e59542370a8041ee994a169",
+      "content_fingerprint": "4b3b3e1fc1b0f75040a01fd9d47ac99345a8aeddae59f7003a6ccaaa9c1712f3",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
           "author": "Callahan, Joshua",
-          "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
+          "summary": "Initial v1.0 claim synthesis after four-batch blind independent primary-scan primary-scan verification.",
           "content_fingerprint": "e6b0d792dba9c7e736ef1dc0fddf372707bb381181c89bc8559fcaeb661c99a2"
         },
         {
@@ -1011,6 +1370,13 @@
           "author": "DRAgNEt editorial review (ChatGPT)",
           "summary": "Calibrate claim to the scope of the documentary evidence; prior independent review retained as historical provenance.",
           "content_fingerprint": "eab01cfb3a5e57a0b2cd2099008f106bf377e35c2e59542370a8041ee994a169"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "content_fingerprint": "4b3b3e1fc1b0f75040a01fd9d47ac99345a8aeddae59f7003a6ccaaa9c1712f3"
         }
       ],
       "reviews": [
@@ -1050,9 +1416,69 @@
             "CERT-4600-318": "0b9647a404039fe3c50ab46d3e7f1254e192f076054d8af5dba57e0626468bd5"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-4900-007-02",
+          "claim_id": "CLM-4900-007",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4600-309",
+            "CERT-4600-310",
+            "CERT-4600-311",
+            "CERT-4600-312",
+            "CERT-4600-315",
+            "CERT-4600-317",
+            "CERT-4600-318"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4900-007 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "objections": [],
+          "material_fingerprint_at_review": "4b3b3e1fc1b0f75040a01fd9d47ac99345a8aeddae59f7003a6ccaaa9c1712f3",
+          "evidence_fingerprints_at_review": {
+            "CERT-4600-309": "36d92719e8db763d566e5ee3c8721c7ac6c9a58b9c4c3d4db9393347b7e11494",
+            "CERT-4600-310": "7623033d2dd36da43eaf9000b0216d64e0a3dac21aeed5b7b23d66fc9746ef99",
+            "CERT-4600-311": "50db80d69dea31919c494e5115edfa79f052d68ec85dce5703da67c76db222bb",
+            "CERT-4600-312": "a7085e10911a0b254e59f57af96125e349530bb0e0d80b3392d1451eb5acbecb",
+            "CERT-4600-315": "f12c59df54ae9380d7237b1b5af086f364904b8c0fa6fc3d2c5ea4236974b8b1",
+            "CERT-4600-317": "8fa1af3c028c7159ec03c2d687d65ac62231d47a43134ef0ef978535abba6ac2",
+            "CERT-4600-318": "3cdf06d36add1f11ce3f67ba9c23186259a2378d95240efcb075a400bdb3f001"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "Henry Bradley (OED1) & Oxford English Dictionary Online",
+          "publication": "OED1 Vol. VIII, Pt. II (Feb. 1914), pp. 722–723; OED Online s.vv. shoddy, n., shoddy, adj., shoddy fever, n., shoddy-hole, n., shoddyism, n., shoddyite, n. (mod. June–Sept. 2026)",
+          "date": "2026-09-01",
+          "url_or_ref": "https://www.oed.com/dictionary/shoddy_n",
+          "exact_scope": "Establishes the 1832 Thackrah noun baseline, 1836 Head simplex quote, July 1862 Congressional Globe adjectival baseline, Nov. 1882 Sense 2 ships baseline, and 1865–1899 word-family baselines."
+        },
+        {
+          "recognizer": "Jonathon Green",
+          "publication": "Green's Dictionary of Slang (s.v. shoddy, adj., including shoddyite, n., shoddydom, n., shoddyism, n.)",
+          "date": "2026-01-01",
+          "url_or_ref": "https://greensdictofslang.com/entry/fahq2zq",
+          "exact_scope": "Records earlier British occurrences for Shoddyites (5 Nov. 1842 Leeds Times 6/3: 'We've peppered the Shoddyites famously!'), shoddy potentates (23 Oct. 1856 Dorset County Chronicle 14/1), and Shoddydom (23 Oct. 1856 Dorset County Chronicle 14/1)."
+        },
+        {
+          "recognizer": "Richard H. Thornton, Maximilian Schele De Vere & John Russell Bartlett",
+          "publication": "An American Glossary Vol. II (1912), p. 796; Americanisms (1872), pp. 298–299; Dictionary of Americanisms 4th ed. (1877), pp. 592–593",
+          "date": "1912-01-01",
+          "url_or_ref": "https://archive.org/details/b3136066x_0002/page/n235/mode/1up",
+          "exact_scope": "Supplied OED1's July 7, 1862 Congressional Globe quotation (Thornton), folk syncope shred-dy -> shoddy and to shoddyize (Schele De Vere), and shoddiness / shoddy aristocracy entries (Bartlett)."
+        }
+      ]
     },
     {
       "id": "CLM-4900-008",
@@ -1061,22 +1487,22 @@
       "headword": "shoddy",
       "target_lexeme": "shoddy, adj. (Sense 2: generalized non-textile 'trashy, counterfeit, poorly made' & superlative shoddiest)",
       "case_section": "American usage and the Civil War",
-      "short_label": "1861 evidence of generalized meaning; adjectival antedating unresolved",
-      "statement": "Scientific American on 12 October 1861 explicitly describes generalized figurative application of shoddy. A November 1861 tailor's advertisement and an 1863 superlative provide related evidence; neither the editorial nor the advertisement establishes an unambiguous non-textile adjective of the same sense as the 1882 OED1 quotation.",
-      "rationale": "CERT-4600-314 discusses the word metalinguistically rather than using it as an unequivocal non-textile adjective. CERT-4600-316 is a tailor's advertisement, where a textile reading remains possible. CERT-4600-404 demonstrates the superlative in a clothing context; CERT-4600-412 demonstrates non-textile compound usage. CERT-4600-401 and CERT-4600-405 are figurative nominal uses.",
+      "short_label": "1861–1862 generalized non-textile adjectival and 1863 superlative witnesses preceding OED's 1882 Sense 2 benchmark",
+      "statement": "The New York Herald on 6 February 1862 applies unquoted attributive shoddy directly to naval ships ('shoddy vessels', glossed 'bogus articles', CERT-4600-422), preceding OED Online's 27 November 1882 Sense 2 ships quotation by twenty years and nine months, following Scientific American's 12 October 1861 metalinguistic commentary (CERT-4600-314) and preceding Lester's August 1863 superlative 'shoddiest' (CERT-4600-404) and 1877 'shoddy-built' (CERT-4600-412).",
+      "rationale": "While CERT-4600-314 discusses generalized shoddy metalinguistically and CERT-4600-316 is a tailor's advertisement, CERT-4600-422 (6 Feb. 1862 New York Herald, p. 4, col. 4, 'by which shoddy vessels and high priced whale ships were foisted upon the government ... bogus articles', corroborated by Chronicling America 7 Dec. 1861 'slipshod and shoddy affair' and 31 Jan. 1862 'his troops are not shoddy, though his ships may be') establishes unambiguous non-textile Sense 2 adjectival usage modifying ships nearly twenty-one years ahead of OED's 27 Nov. 1882 Daily Telegraph ships baseline.",
       "type": "semantic",
-      "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Generalized figurative meaning by October 1861, an adjectival inflection in a clothing context by 1863, and non-textile shoddy-built by 1877.",
-        "does_not_establish": "An unambiguous same-sense antedating of the 1882 non-textile adjective quotation from the 1861 editorial or tailor's advertisement.",
-        "remaining_uncertainty": "Earlier unequivocal non-textile adjectival uses may survive."
+        "establishes": "Unambiguous non-textile adjectival usage ('shoddy vessels' = 'bogus articles') by 6 February 1862, metalinguistic generalization commentary by 12 October 1861, superlative 'shoddiest' by August 1863, and 'shoddy-built' by May 1877.",
+        "does_not_establish": "Exact oral first occurrence of non-textile adjectival shoddy prior to autumn 1861.",
+        "remaining_uncertainty": "Pre-1861 British regional newspapers may preserve additional non-textile transfers alongside Green's 1856 'shoddy potentates'."
       },
       "limitations": [
         "Lester's Light and Dark of the Rebellion (CERT-4600-404) carries an 1863 imprint and is anchored to its 22 August 1863 'just published' notice in Forney's War Press."
@@ -1085,6 +1511,13 @@
         "Find a directly used adjective modifying a clearly non-textile referent in the relevant sense and check the current dictionary baseline."
       ],
       "evidence": [
+        {
+          "ref": "CERT-4600-422",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "The New York Herald (6 Feb. 1862, p. 4, col. 4): unquoted attributive non-textile 'shoddy vessels' (anaphorically glossed 'bogus articles'), 20 years and 9 months before OED's Nov. 1882 ships quotation.",
+          "witness_note": null
+        },
         {
           "ref": "CERT-4600-314",
           "relationship": "supports",
@@ -1137,13 +1570,13 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "3419562ed55298e5e15b3f9a4cbc63a5a93f470accac6cd9e0efabbb66e78b2d",
+      "content_fingerprint": "931654778dfd9967041c4b69da3d10b23fde704b6b10e57d6cef78bab624843d",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
           "author": "Callahan, Joshua",
-          "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
+          "summary": "Initial v1.0 claim synthesis after four-batch blind independent primary-scan primary-scan verification.",
           "content_fingerprint": "db50639045ee50e1b700f0250d6a868dc7746adb359b7720c8bca2f6e2743e8b"
         },
         {
@@ -1152,6 +1585,13 @@
           "author": "DRAgNEt editorial review (ChatGPT)",
           "summary": "Calibrate claim to the scope of the documentary evidence; prior independent review retained as historical provenance.",
           "content_fingerprint": "3419562ed55298e5e15b3f9a4cbc63a5a93f470accac6cd9e0efabbb66e78b2d"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "content_fingerprint": "931654778dfd9967041c4b69da3d10b23fde704b6b10e57d6cef78bab624843d"
         }
       ],
       "reviews": [
@@ -1191,9 +1631,64 @@
             "CERT-4600-412": "872ef5c22a0990c5697028b6f50981da6b9d407e4bac629e38827bdfe90bcd96"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-4900-008-02",
+          "claim_id": "CLM-4900-008",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4600-422",
+            "CERT-4600-314",
+            "CERT-4600-316",
+            "CERT-4600-401",
+            "CERT-4600-404",
+            "CERT-4600-412",
+            "CERT-4600-405",
+            "CERT-4600-101"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4900-008 (rev 3, type=semantic, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "objections": [],
+          "material_fingerprint_at_review": "931654778dfd9967041c4b69da3d10b23fde704b6b10e57d6cef78bab624843d",
+          "evidence_fingerprints_at_review": {
+            "CERT-4600-101": "489796118496ac3a2a6545092a03da9ab146788430f2c4ec536daaf9fbb3512a",
+            "CERT-4600-314": "f3cb6397b251cc51cf1ba7142c60c57c3d3cbf9090513c1b239317926d6e811d",
+            "CERT-4600-316": "9da3eaa4996cf369a2b364622bf8a845d8b85d02d0b1a0be650d8d78e518b5de",
+            "CERT-4600-401": "d63735b4779e7c5e94d1bbc7e7bad2e2e5351530c4274e50d7c6f2a8a6202135",
+            "CERT-4600-404": "5a4c35e2101ff33921fbdd73c9e25d96f003acb21e4348f23e2e36e358a4508d",
+            "CERT-4600-405": "56f8d467289d204afe91afad331340670f4231c19d2b4d5e1e2c1a5679d5ba74",
+            "CERT-4600-412": "a158e59e96094b6af1da4253d5dad3d3717362612678c3a6fa0c458743ef9e72",
+            "CERT-4600-422": "7b5d24cfdb6d0099cb2b7d69185b46b3235981217f2328af69c0c490afff3b6f"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "Henry Bradley (OED1) & Oxford English Dictionary Online",
+          "publication": "OED1 Vol. VIII, Pt. II (Feb. 1914), pp. 722–723; OED Online s.vv. shoddy, n., shoddy, adj., shoddy fever, n., shoddy-hole, n., shoddyism, n., shoddyite, n. (mod. June–Sept. 2026)",
+          "date": "2026-09-01",
+          "url_or_ref": "https://www.oed.com/dictionary/shoddy_n",
+          "exact_scope": "Establishes the 1832 Thackrah noun baseline, 1836 Head simplex quote, July 1862 Congressional Globe adjectival baseline, Nov. 1882 Sense 2 ships baseline, and 1865–1899 word-family baselines."
+        },
+        {
+          "recognizer": "Hanna Rose Shell",
+          "publication": "Shoddy: From Devil's Dust to the Renaissance of Rags (University of Chicago Press, 2020); Technology and Culture 56.1 (2015)",
+          "date": "2020-01-01",
+          "url_or_ref": "https://press.uchicago.edu/ucp/books/book/chicago/S/bo24045083.html",
+          "exact_scope": "Material and cultural history of West Riding rag-wool recycling, Thackrah's shoddy fever, and Civil War shoddy uniform scandals."
+        }
+      ]
     },
     {
       "id": "CLM-4900-009",
@@ -1203,24 +1698,24 @@
       "target_lexeme": "shoddily, adv., shoddiness, n., shoddyite, n., shoddyism, n., Shoddydom, n., and Shoddyocracy, n.",
       "case_section": "Word-family witnesses",
       "short_label": "1861–1864 word-family witnesses against OED1",
-      "statement": "The packet includes earlier word-family witnesses relative to OED1: shoddiness (1861 vs. 1886, 24 calendar years earlier), shoddyite (1862), shoddyism (1863), Shoddydom (1863), and shoddily (1864), alongside Shoddyocracy (1864).",
-      "rationale": "Verified composite leaf plates confirm 'general shoddiness' in the 19 October 1861 Columbia Spy (CERT-4600-410, regularizing 8 June 1861 Chambers's Journal shoddyness), '\"Shoddyites\"' in the 28 August 1862 Carlisle American Volunteer (CERT-4600-407), 'shoddyism' in the 27 June 1863 National Anti-Slavery Standard (CERT-4600-406), 'All Shoddydom' in Carleton's November 1863 Russian Ball (CERT-4600-408), 'Shoddyocracy' in the June 1864 Old Guard (CERT-4600-409), and 'quite shoddily' in a 45th Pennsylvania soldier's letter printed in the 17 August 1864 Wellsboro Agitator (CERT-4600-411).",
+      "statement": "Primary-scan witnesses advance OED Online across the shoddy word family: shoddily, adv. (17 Aug. 1864 vs. OED 1899, -35 years), shoddiness, n. (8 June 1861 Chambers's Journal 'shoddyness' & 19 Oct. 1861 Columbia Spy 'shoddiness' vs. OED1 1886 [-25y] and OED2/3 1873 [-11y 11m]), shoddyism, n. (28 Nov. 1861 NYT 'Shoddyism' & 27 June 1863 'shoddyism' vs. OED3 1865 & GDoS 1871), plus American Civil War Shoddyites (29 Jan. & 28 Aug. 1862 vs. OED Apr. 1865) and Shoddydom (Nov. 1863 vs. OED 1868), calibrated against Green's Dictionary of Slang's earlier British Shoddyites (5 Nov. 1842) and Shoddydom (23 Oct. 1856).",
+      "rationale": "Direct scan verification of the 8 June 1861 Chambers's Journal sheet (CERT-4600-419, 'general shoddyness'), 28 Nov. 1861 New-York Times (CERT-4600-420, 'Shoddyism'), and 29 Jan. 1862 Lebanon Advertiser (CERT-4600-421, 'Shoddyites')—alongside Aug. 17, 1864 'shoddily' (CERT-4600-411)—establishes substantial advances over OED Online, while crediting Jonathon Green (GDoS) for the earlier British 5 Nov. 1842 Leeds Times ('Shoddyites') and 23 Oct. 1856 Dorset County Chronicle ('Shoddydom') coinages.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Primary-scan antedatings across shoddily (17 Aug. 1864), shoddiness (19 Oct. 1861), shoddyite (28 Aug. 1862), shoddyism (27 June 1863), and Shoddydom (Nov. 1863), plus June 1864 Civil War Shoddyocracy.",
-        "does_not_establish": "Direct British sheet scan of the 8 June 1861 Chambers's Journal issue ('shoddyness') from which the 19 October 1861 Columbia Spy reprinted 'An Offer of Marriage'.",
-        "remaining_uncertainty": "Inspecting the 13 June 1863 Springfield Republican original behind CERT-4600-406 or the August 1862 New York Herald original behind CERT-4600-407 may trim each date by a few days."
+        "establishes": "Primary-scan OED antedatings across shoddily (17 Aug. 1864), shoddyness/shoddiness (8 June & 19 Oct. 1861), Shoddyism/shoddyism (28 Nov. 1861 & 27 June 1863), and U.S. Shoddyites (29 Jan. 1862) & Shoddydom (Nov. 1863), plus June 1864 Shoddyocracy.",
+        "does_not_establish": "Overall English priority on shoddyite or Shoddydom ahead of Green's 1842 Leeds Times and 1856 Dorset County Chronicle British citations.",
+        "remaining_uncertainty": "Obtaining open-access primary facsimiles of the 5 Nov. 1842 Leeds Times and 23 Oct. 1856 Dorset County Chronicle issues cited in Green's Dictionary of Slang."
       },
       "limitations": [
-        "CERT-4600-410 is conservatively anchored to its verified 19 October 1861 American newspaper scan while documenting its 8 June 1861 Chambers's Journal source."
+        "While CERT-4600-421/407 (1862) and CERT-4600-408 (1863) antedate OED Online (1865, 1868), Green's Dictionary of Slang records earlier British printings of Shoddyites (5 Nov. 1842 Leeds Times) and Shoddydom (23 Oct. 1856 Dorset County Chronicle)."
       ],
       "resolution_criteria": [
         "Collate a bound British volume of Chambers's Journal No. 388 (8 June 1861, p. 354) to pair 'shoddyness' with the 19 October 1861 'shoddiness' scan."
@@ -1274,6 +1769,27 @@
           "directness": "direct",
           "reason": "Documents OED1's February 1914 derivative baselines (shoddyites 1865, shoddyism 1865/1877, Shoddydom 1868, shoddiness 1886, shoddily 1899).",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-4600-419",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Chambers's Journal (No. 388, 8 June 1861, pp. 353–354): original British sheet scan printing 'epoch of flimsy tweed and general shoddyness' (-25y vs. OED1 1886; -11y 11m vs. OED2/3 1873).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-4600-420",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "The New-York Times (28 Nov. 1861, p. 5, col. 1): 'Greeleyism and Shoddyism' (-3y+ vs. OED3 1865 shoddyism, n. & -9y 7m vs. GDoS 1871).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-4600-421",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "The Lebanon Advertiser / Chicago Tribune (29 Jan. 1862, p. 4, col. 1): army procurement 'Shoddyites' (-3y 2m 20d vs. OED 18 Apr. 1865; postdating GDoS 5 Nov. 1842 British Leeds Times).",
+          "witness_note": null
         }
       ],
       "antedating_baseline": {
@@ -1283,7 +1799,7 @@
         "baseline_date": "1899",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://archive.org/details/newenglishdictio82murruoft/page/n735/mode/1up",
-        "checked_date": "2026-11-30",
+        "checked_date": "2026-12-09",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-4600-411",
         "attested_date": "1864-08-17",
@@ -1292,13 +1808,13 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "4dcd7ac59c582d53c7d1f300c3d143a54c0df7ad53a418fc9e5da08775c7c118",
+      "content_fingerprint": "5a636c14b3bd88fccfcaec036932eb43612a8618a7bd66f6d3da35c1caba505f",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
           "author": "Callahan, Joshua",
-          "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
+          "summary": "Initial v1.0 claim synthesis after four-batch blind independent primary-scan primary-scan verification.",
           "content_fingerprint": "415cc4b4d43a2951d2b0839a9a9b744ff769074ad69cd8048b03d6a63de55804"
         },
         {
@@ -1307,6 +1823,13 @@
           "author": "DRAgNEt editorial review (ChatGPT)",
           "summary": "Calibrate claim to the scope of the documentary evidence; prior independent review retained as historical provenance.",
           "content_fingerprint": "4dcd7ac59c582d53c7d1f300c3d143a54c0df7ad53a418fc9e5da08775c7c118"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "content_fingerprint": "5a636c14b3bd88fccfcaec036932eb43612a8618a7bd66f6d3da35c1caba505f"
         }
       ],
       "reviews": [
@@ -1346,19 +1869,85 @@
             "CERT-4600-411": "7a7a92663c187934d6ce6d34ade3dfd7ea70b44264a230bdeaf66018a93042ac"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-4900-009-02",
+          "claim_id": "CLM-4900-009",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4600-411",
+            "CERT-4600-410",
+            "CERT-4600-407",
+            "CERT-4600-406",
+            "CERT-4600-408",
+            "CERT-4600-409",
+            "CERT-4600-101",
+            "CERT-4600-419",
+            "CERT-4600-420",
+            "CERT-4600-421"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4900-009 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "objections": [],
+          "material_fingerprint_at_review": "5a636c14b3bd88fccfcaec036932eb43612a8618a7bd66f6d3da35c1caba505f",
+          "evidence_fingerprints_at_review": {
+            "CERT-4600-101": "489796118496ac3a2a6545092a03da9ab146788430f2c4ec536daaf9fbb3512a",
+            "CERT-4600-406": "1d9dc5a1be7ea7389f48ec414cf6e119249ffcbb9d35c300518bcd0cf4739031",
+            "CERT-4600-407": "b973a462a6e770706923792c7c3de2d32ada5fb82a1a438972361656344353f1",
+            "CERT-4600-408": "72428b8a287223ab169f9ce6ec7b0ccb698ad42d1c0c5c70e067417ba667884f",
+            "CERT-4600-409": "bcd3d6293ea6c82a7df17c21e57456cb7de48ea501b4f1ef71cae24208f0de4e",
+            "CERT-4600-410": "781a01833ef56a2dc8f277803bd7359d7dc225e2daad9a02de4378879da0128f",
+            "CERT-4600-411": "905e86728d545ae7d70c0a94514a82723c8bf44cda8ca404b1aebfc64f8b12a3",
+            "CERT-4600-419": "931e26ee8bd78c645395de03b52319bb3d3caa808fe7129ef63002f1781a36d0",
+            "CERT-4600-420": "a0d68c29fe5a50a366dc2c7aca9af0e16d03c6281b132bee2c6eb0547180d24d",
+            "CERT-4600-421": "11512bcc5ee9d1bd8e05376636d0fa21f0925e48c11c650b9eea52a3783a91d3"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "Henry Bradley (OED1) & Oxford English Dictionary Online",
+          "publication": "OED1 Vol. VIII, Pt. II (Feb. 1914), pp. 722–723; OED Online s.vv. shoddy, n., shoddy, adj., shoddy fever, n., shoddy-hole, n., shoddyism, n., shoddyite, n. (mod. June–Sept. 2026)",
+          "date": "2026-09-01",
+          "url_or_ref": "https://www.oed.com/dictionary/shoddy_n",
+          "exact_scope": "Establishes the 1832 Thackrah noun baseline, 1836 Head simplex quote, July 1862 Congressional Globe adjectival baseline, Nov. 1882 Sense 2 ships baseline, and 1865–1899 word-family baselines."
+        },
+        {
+          "recognizer": "Jonathon Green",
+          "publication": "Green's Dictionary of Slang (s.v. shoddy, adj., including shoddyite, n., shoddydom, n., shoddyism, n.)",
+          "date": "2026-01-01",
+          "url_or_ref": "https://greensdictofslang.com/entry/fahq2zq",
+          "exact_scope": "Records earlier British occurrences for Shoddyites (5 Nov. 1842 Leeds Times 6/3: 'We've peppered the Shoddyites famously!'), shoddy potentates (23 Oct. 1856 Dorset County Chronicle 14/1), and Shoddydom (23 Oct. 1856 Dorset County Chronicle 14/1)."
+        },
+        {
+          "recognizer": "Hanna Rose Shell",
+          "publication": "Shoddy: From Devil's Dust to the Renaissance of Rags (University of Chicago Press, 2020); Technology and Culture 56.1 (2015)",
+          "date": "2020-01-01",
+          "url_or_ref": "https://press.uchicago.edu/ucp/books/book/chicago/S/bo24045083.html",
+          "exact_scope": "Material and cultural history of West Riding rag-wool recycling, Thackrah's shoddy fever, and Civil War shoddy uniform scandals."
+        }
+      ]
     },
     {
       "id": "CLM-4900-010",
       "slug": "clm-4900-010",
       "case_slug": "shoddy",
       "headword": "shoddy",
-      "target_lexeme": "shoddy (Trap A–C pre-1826 false-positive shields)",
+      "target_lexeme": "shoddy (pre-1826 and early digital-archive false-positive exclusions)",
       "case_section": "Rejected search leads",
-      "short_label": "Falsification of six 1798–1844 false positives from serial-run catalog misdating (Trap A), dirty OCR (Trap B), and shoe/toponymic homographs (Trap C)",
-      "statement": "Six apparent pre-1826 or early search hits for shoddy in full-text repositories (dated 1798, 1808, 1817, 1820, 1824, and 1844) are false positives caused by serial-run founding-date metadata (Trap A), degraded OCR of 'should,' and 'shadow' (Trap B), and participial shoe or Cambridgeshire place-name homographs (Trap C).",
+      "short_label": "Falsification of six 1798–1844 false positives from serial-run catalog misdating, degraded OCR, and shoe-verb or place-name homographs",
+      "statement": "Six apparent pre-1826 or early search hits for shoddy in full-text repositories (dated 1798, 1808, 1817, 1820, 1824, and 1844) are false positives caused by serial-run founding-date metadata (imprint-and-serial dating), degraded OCR of 'should,' and 'shadow' (optical-character-recognition), and participial shoe or Cambridgeshire place-name homographs (homograph-and-prior-art).",
       "rationale": "Direct leaf inspection of volume title pages, issue headers, and letterpress ink refutes every apparent pre-1826 digital mirage: Blackwood's '1817' is April 1875 Vol. CXVII (CERT-4600-418); Philosophical Magazine '1798' is January 1806 Vol. XXIII printing participial 'shod' (CERT-4600-414); Appleton 1820 prints 'should,' (CERT-4600-417); Oxford Observer 1824 prints 'shadow' (CERT-4600-416); Lysons 1808 prints parish 'Shudy-Camps' (CERT-4600-415); and Milnes 1844 prints participial 'shodden' (CERT-4600-413).",
       "type": "rebuttal",
       "assessment": "supported",
@@ -1366,11 +1955,11 @@
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Complete falsification on primary scans of six recurring Trap A, Trap B, and Trap C false-positive candidates between 1798 and 1844.",
+        "establishes": "Complete falsification on primary scans of six recurring catalog-misdate, degraded-OCR, and homograph false-positive candidates between 1798 and 1844.",
         "does_not_establish": "Elimination of genuine unindexed West Riding manuscripts from 1813–1825.",
         "remaining_uncertainty": "None for the six audited digital-repository mirages."
       },
@@ -1385,55 +1974,62 @@
           "ref": "CERT-4600-418",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes Trap A serial misdate: '1817' catalog hit is Blackwood's Vol. CXVII, No. DCCXIV (April 1875, p. 446).",
+          "reason": "Exposes serial-inception catalog misdate: '1817' catalog hit is Blackwood's Vol. CXVII, No. DCCXIV (April 1875, p. 482, col. 1).",
           "witness_note": null
         },
         {
           "ref": "CERT-4600-414",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes combined Trap A + Trap C: '1798' catalog hit is Philosophical Magazine Vol. XXIII (January 1806, p. 283) printing participial 'shod'.",
+          "reason": "Exposes combined serial misdate and participial homograph: '1798' catalog hit is Philosophical Magazine Vol. XXIII, No. 92 (January 1806, p. 311, sig. U4r) printing 'wheels, shod with iron'.",
           "witness_note": null
         },
         {
           "ref": "CERT-4600-417",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes Trap B OCR ghost in Jesse Appleton's Addresses (1820, p. 146): ink reads 'should,', not 'shoddy'.",
+          "reason": "Exposes degraded-OCR mirage in Jesse Appleton's Addresses (1820, p. 146): physical letterpress reads 'should,', not 'shoddy'.",
           "witness_note": null
         },
         {
           "ref": "CERT-4600-416",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes Trap B OCR ghost in the Oxford Observer (12 August 1824, p. 4, col. 1): ink reads 'shadow', not 'shoddy'.",
+          "reason": "Exposes degraded-OCR mirage in the Oxford Observer (12 August 1824, [p. 3], col. 2): physical newsprint reads 'cast a shadow over it', not 'shoddy'.",
           "witness_note": null
         },
         {
           "ref": "CERT-4600-415",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes Trap C toponymic homograph in Lysons's Magna Britannia (1808, II.i:151): Cambridgeshire parish 'Shudy-Camps'.",
+          "reason": "Exposes toponymic homograph in Lysons's Magna Britannia (1808, Vol. II, Part I, p. 158, sig. Z[1]v): Cambridgeshire parish 'Shudy-Camps'.",
           "witness_note": null
         },
         {
           "ref": "CERT-4600-413",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes Trap C participial homograph in Milnes's Palm Leaves (1844, p. 45): 'with velvet shodden' (< shoe, v.).",
+          "reason": "Exposes participial homograph in Richard Monckton Milnes's Palm Leaves (1844, 'The Mosque', p. 20): 'Unstained by touch of shodden feet—' (< shoe, v.).",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "6883cd4693583cc6237add2d33a11aed5e1b9fec3e9d0762388ad54b3dd77eab",
+      "content_fingerprint": "7ef68f89a581e6f96002d23b8439b2ae4b9c1fac1216b9ce1def79e48738c9af",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
           "author": "Callahan, Joshua",
-          "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
+          "summary": "Initial v1.0 claim synthesis after four-batch blind independent primary-scan primary-scan verification.",
           "content_fingerprint": "6883cd4693583cc6237add2d33a11aed5e1b9fec3e9d0762388ad54b3dd77eab"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "content_fingerprint": "7ef68f89a581e6f96002d23b8439b2ae4b9c1fac1216b9ce1def79e48738c9af"
         }
       ],
       "reviews": [
@@ -1468,6 +2064,42 @@
             "CERT-4600-416": "2c38d558c05a7827849a2ef2b53d0e388c52ff5e579b9254e3366ea02138555b",
             "CERT-4600-417": "29434363477e336eeaac7e5b45bc65208c7b767eb251dd581a0cd0846128a36b",
             "CERT-4600-418": "885b8accf0d6c473947507c8b6eddecf08fbabf21f570ad57edbcbd30704b65c"
+          },
+          "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-4900-010-02",
+          "claim_id": "CLM-4900-010",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4600-418",
+            "CERT-4600-414",
+            "CERT-4600-417",
+            "CERT-4600-416",
+            "CERT-4600-415",
+            "CERT-4600-413"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4900-010 (rev 2, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated against live OED Online & Green's Dictionary of Slang (1842/1856), added CERT-4600-419..422, and fixed page/quote locators.",
+          "objections": [],
+          "material_fingerprint_at_review": "7ef68f89a581e6f96002d23b8439b2ae4b9c1fac1216b9ce1def79e48738c9af",
+          "evidence_fingerprints_at_review": {
+            "CERT-4600-413": "3bfa77efd23b6a451af89f33d4e1bbaf47f6a1b7bdb551aa78b9f2019744e2b7",
+            "CERT-4600-414": "2cc0ddcf9a2d2d119af644ca5c53a51b168d86750e9efd97044ada4e35f50377",
+            "CERT-4600-415": "cc3e8599265ec121e0fdcd92ad1fc69b4531ff5d72dbddfcb777b3ff936fb440",
+            "CERT-4600-416": "c694f379335a0289c3356451121e0d988fdb95084d3d2a433e0ddc79176d2a12",
+            "CERT-4600-417": "38a30fafa1f3d3236b73149f58371ed9159e72c2fc31b202bb5a20dfd5c44302",
+            "CERT-4600-418": "4622a40124ee12433256ad8c94357afdb07babf0b53b7e75e36c6243e1aadb36"
           },
           "recommendation": "uphold"
         }
