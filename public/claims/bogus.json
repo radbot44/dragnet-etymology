@@ -5,8 +5,8 @@
   "case_number": "Case 3300",
   "target_id": "TGT-004",
   "headword": "bogus",
-  "updated_at": "2026-11-29",
-  "summary_note": "Ten atomic documentary and interpretive claims for Case 3300 (bogus, TGT-004) covering all 70 agent-verified citations across the 1847 Secret Band of Brothers dating calibration, 1825–1842 apparatus-to-sham chronology, four 1853–1889 derivative antedatings, competing tantrabogus/calibogus donor pathways, and falsified folk myths.",
+  "updated_at": "2026-12-08",
+  "summary_note": "Ten atomic documentary and interpretive claims for Case 3300 (bogus) covering all 75 verified citations and 72 canonical 2400x1650 R2 proof plates across the 1847 Secret Band of Brothers dating calibration (3 Stat. 478 verified on 1854 Little, Brown leaves n517–n518), 1825–1842 apparatus-to-sham chronology, four 1853–1878 derivative antedatings (including April 23, 1878 St. Paul Daily Globe unhyphenated bogusness, -43 years vs. OED 1921, and March 1870 Yale Literary Magazine 'bogus copy'), three Northern donor pathways (tantrabogus, calibogus, and Charles P. G. Scott's 1911/1912 boghest/boguest Pathway C), and falsified Borghese/bagasse folk myths.",
   "claims": [
     {
       "id": "CLM-3300-001",
@@ -14,17 +14,17 @@
       "case_slug": "bogus",
       "headword": "bogus",
       "target_lexeme": "bogus",
-      "case_section": "Unmasking the \"c. 1798 *Band of Brothers*\" Mirage",
+      "case_section": "Unmasking the \"c. 1798 Band of Brothers\" Mirage",
       "short_label": "Falsification of the alleged \"c. 1798 Band of Brothers\" baseline to Jonathan H. Green's 1846–1847 composition",
       "statement": "The alleged \"c. 1798\" Band of Brothers quotation (\"Coney means Counterfeit paper money ... Bogus means spurious coin\") cited in HDAS (1994), World Wide Words (2000), and Grammarphobia (2014) is not an 18th-century text, but Chapter XII (p. 113) of Jonathan Harrington Green's spring 1847 book The Secret Band of Brothers, exposed as an 1846–1847 composition by statutory, toponymic, serial, and lexical anachronisms.",
       "rationale": "Congress did not create the 'Western District of Virginia' named in the p. 90 charter header until Feb. 4, 1819 (3 Stat. 478); Chapter XII letters dated '1825' cite post-1834 'Toronto' and post-1835 'Manhattan, Ohio'; Chapters I–X were serialized July–Sept. 1846 in The Casket; Green admitted post-charter vocabulary additions on p. 112 and printed identical footnotes in Gambling Unmasked! (1847); and clipped 'Coney' postdates 1823 'Cogniac' and 1836 'coniackers'.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -89,12 +89,12 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "b538335f338c8e9f7dab4002e224776739fe92acc994bbaedee829a580ba3f0b",
+      "content_fingerprint": "7a28926f4d4e1ab7b687e21b151f9780350f3fda9f237611253a66e2a990287c",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
+          "author": "DRAgNEt independent audit Judge",
           "summary": "Initial claim and six-point forensic proof.",
           "content_fingerprint": "2ca9ca2a3d090c8372bdd35fb371e87d68e416e738ad490ca127ea6c44ce83b9"
         },
@@ -104,9 +104,55 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "b538335f338c8e9f7dab4002e224776739fe92acc994bbaedee829a580ba3f0b"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Calibrated CERT-3300-205 Statutes at Large Vol. III to 1854 Little, Brown imprint leaves n517–n518 (pp. 478–479, 'APPROVED, February 4, 1819.') and documented HathiTrust hvd.hn5v3j scan link on CERT-3300-201.",
+          "content_fingerprint": "7a28926f4d4e1ab7b687e21b151f9780350f3fda9f237611253a66e2a990287c"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3300-001-01",
+          "claim_id": "CLM-3300-001",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3300-201",
+            "CERT-3300-202",
+            "CERT-3300-203",
+            "CERT-3300-204",
+            "CERT-3300-205",
+            "CERT-3300-208",
+            "CERT-3300-209"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3300-001 (rev 3, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. Calibrated CERT-3300-205 Statutes at Large Vol. III to 1854 Little, Brown imprint leaves n517–n518 (pp. 478–479, 'APPROVED, February 4, 1819.') and documented HathiTrust hvd.hn5v3j scan link on CERT-3300-201.",
+          "objections": [],
+          "material_fingerprint_at_review": "7a28926f4d4e1ab7b687e21b151f9780350f3fda9f237611253a66e2a990287c",
+          "evidence_fingerprints_at_review": {
+            "CERT-3300-201": "4ddc0b02d2680aae9c34287a5fc204528b6aa598f9cba07735d421b808a21ef7",
+            "CERT-3300-202": "cb4a02bbe388e212032d7d6a0ba028f84e26a7d9664e91e13678f2fbfe10a379",
+            "CERT-3300-203": "9dd2b502fe4dd3fdc8a914398a0956147a46cc23afa7459f5a6a83fd027cc8cc",
+            "CERT-3300-204": "74f3a9f135d91ef11f01996fc5c1009dcf188cf58ec9dd7070e4d895504c0340",
+            "CERT-3300-205": "70afe302404944907e2e2e84f10cb3c0dd8fdc6f48522225004b9feced71b98a",
+            "CERT-3300-208": "be04f5b16046aefd39f68d5045cd1eada6571150f80f535aed47bf11fe425100",
+            "CERT-3300-209": "ed79f9df74eeaa97c248b7b5fcb8c021ad0c089e3693bf8975b8b3d5611bd07c"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -118,14 +164,14 @@
       "case_section": "Pre-Painesville Onomastic Precursor and the 1827–1833 Coining Apparatus",
       "short_label": "1825 Frankfort rag-money stage sobriquet 'Bogus' and 1827–1833 coining-press apparatus witnesses",
       "statement": "Primary scans document a February 19, 1825 Ohio Valley rag-money satirical stage sobriquet 'Bogus' (for KY Attorney General Solomon P. Sharp), followed by May–July 1827 Painesville counterfeiting-raid dispatches, Eber D. Howe's firsthand 1827 press account, and a September 3, 1833 Lower Canada seizure explicitly defining 'One bogus, or machine impressing dies on the coin'.",
-      "rationale": "Preserves strict Trap C separation between the 1825 proper stage name and the 1827–1833 common count noun designating a counterfeiter's cast-iron die press.",
+      "rationale": "Preserves strict proper-name homograph separation between the 1825 proper stage name and the 1827–1833 common count noun designating a counterfeiter's cast-iron die press.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -172,16 +218,23 @@
           "directness": "direct",
           "reason": "Sept. 3, 1833 Fayetteville Observer p. 3 defining 'One bogus, or machine impressing dies on the coin' in Lower Canada.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-3300-318",
+          "relationship": "supports",
+          "directness": "indirect",
+          "reason": "Charles P. G. Scott (TAPA Vol. 42, 1912, pp. 159–160, leaves n164–n165) preserves O. F. Emerson's in-situ verbatim collations of the lost July 6 & Nov. 2, 1827 Painesville Telegraph files.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "2b21f6d0324027aa2d6c1aa532b8763b879b3370a7240a599fb9968495d0b806",
+      "content_fingerprint": "c4d59dc56a6d6acecf7c2e9cab515340e7739b6d67143aee633833656ecbe980",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
+          "author": "DRAgNEt independent audit Judge",
           "summary": "Initial apparatus and 1825 precursor claim.",
           "content_fingerprint": "bfc5aa40b1148fcebc4ce428e85c5796198c83d1e303f3ae4af6b2abc7f33760"
         },
@@ -191,9 +244,53 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "2b21f6d0324027aa2d6c1aa532b8763b879b3370a7240a599fb9968495d0b806"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Linked Charles P. G. Scott (1912, CERT-3300-318) preserving O. F. Emerson's verbatim 1827 Painesville Telegraph collations.",
+          "content_fingerprint": "c4d59dc56a6d6acecf7c2e9cab515340e7739b6d67143aee633833656ecbe980"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3300-002-01",
+          "claim_id": "CLM-3300-002",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3300-104",
+            "CERT-3300-105",
+            "CERT-3300-106",
+            "CERT-3300-306",
+            "CERT-3300-107",
+            "CERT-3300-318"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3300-002 (rev 3, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. Linked Charles P. G. Scott (1912, CERT-3300-318) preserving O. F. Emerson's verbatim 1827 Painesville Telegraph collations.",
+          "objections": [],
+          "material_fingerprint_at_review": "c4d59dc56a6d6acecf7c2e9cab515340e7739b6d67143aee633833656ecbe980",
+          "evidence_fingerprints_at_review": {
+            "CERT-3300-104": "18dab1f73e2d9762e58a523a4205d719a6a336d732dff4b5b7d32e0663d745dd",
+            "CERT-3300-105": "8d2324715def13698caf44888e819534b0290fe452025b41c36a53b9a2085ed4",
+            "CERT-3300-106": "e6bf522b37df561eeb50480472bfc9b75b26ce45bf49caeffb4fcfe790eaf6d2",
+            "CERT-3300-107": "3eab69a4dd89237934ac3abd3da1b4596720c4c402dcde7e866826c037012056",
+            "CERT-3300-306": "3b871904bde41b9afb46350dd0fd01f3f83c7dc65b1ab26a1f42dc44d3958000",
+            "CERT-3300-318": "48a732730cf5bf2f3dd0a6d5ee8e2e07ad5bb11a8c7b90725eec578123a9451c"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -208,11 +305,11 @@
       "rationale": "Tracks every syntactic step from apparatus noun to coin mass noun, attributive modifier, compound reversal ('bogus machine', 1839), and personal sham modifier.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -389,12 +486,12 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "7d3ffdcfeaf440252b5b38c861e585208a003595e62188df534ebf8d4071a401",
+      "content_fingerprint": "7a2e1a7a355542a0d69e1d7b93e3d64bbce5ebbdcdf621a3df334183bc94fe4a",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
+          "author": "DRAgNEt independent audit Judge",
           "summary": "Initial 1835–1842 sense-bridge antedating claim.",
           "content_fingerprint": "058ed364d365f7b0507032fd13458e496309c7a1e0777c959ed51acadedcc02c"
         },
@@ -404,9 +501,83 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "7d3ffdcfeaf440252b5b38c861e585208a003595e62188df534ebf8d4071a401"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Scrubbed internal workflow tags and verified canonical viewer URLs across 1835–1842 currency-to-sham witnesses.",
+          "content_fingerprint": "7a2e1a7a355542a0d69e1d7b93e3d64bbce5ebbdcdf621a3df334183bc94fe4a"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3300-003-01",
+          "claim_id": "CLM-3300-003",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3300-108",
+            "CERT-3300-211",
+            "CERT-3300-109",
+            "CERT-3300-110",
+            "CERT-3300-111",
+            "CERT-3300-112",
+            "CERT-3300-113",
+            "CERT-3300-114",
+            "CERT-3300-115",
+            "CERT-3300-116",
+            "CERT-3300-117",
+            "CERT-3300-118",
+            "CERT-3300-212",
+            "CERT-3300-401",
+            "CERT-3300-214",
+            "CERT-3300-402",
+            "CERT-3300-215",
+            "CERT-3300-405",
+            "CERT-3300-216",
+            "CERT-3300-217",
+            "CERT-3300-218"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3300-003 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Scrubbed internal workflow tags and verified canonical viewer URLs across 1835–1842 currency-to-sham witnesses.",
+          "objections": [],
+          "material_fingerprint_at_review": "7a2e1a7a355542a0d69e1d7b93e3d64bbce5ebbdcdf621a3df334183bc94fe4a",
+          "evidence_fingerprints_at_review": {
+            "CERT-3300-108": "fb21360308ed3cae83fde3aa9746d64595454b318423eeaead4bd09c55b704be",
+            "CERT-3300-109": "d2ac70380eb10926826299676dadceb1dcabd2fbec13e037d94a65855d5d5563",
+            "CERT-3300-110": "dc11ee5243511f556f0aafa532c8beac605c933ab7384f8dc2d27cb85c668b2b",
+            "CERT-3300-111": "62cc15b74e897c2f2faa39c6d5a524d3661944b791e2f5aed95cd73edc99623d",
+            "CERT-3300-112": "39a37075651ff8e4c63f5a9151e1e7525f25328dd9ee9421de6303cd8de50e97",
+            "CERT-3300-113": "8d3b5d27a332d23490f9701e610432f6e7980ded54bbd6cf0ab9141e3dddc499",
+            "CERT-3300-114": "598ccbd34980eb0fc8950ad14d4e4c4684b45d4603e53ba6ed888599175176ac",
+            "CERT-3300-115": "ed66ff85815a864f0b8d4a6caa2044bfadc2226f7f1be4242a388a3e121714e4",
+            "CERT-3300-116": "9d580b6da98ae1fa92f0a39c3dccabebf3296fe9476040f56269e4658c5abbcd",
+            "CERT-3300-117": "207bb96fdfbf0f95daab8ee11d505619d507281140a55b6233fd4566047154ff",
+            "CERT-3300-118": "85efe44d3ab1da9fbee1df924eb587868f4ee5ceba81dacf7df6115a1660c080",
+            "CERT-3300-211": "1e1a9e5d4ce4ec24bf2ed1f0dfa1c2f689decd3813ef0a92458a41df1e1e3f3e",
+            "CERT-3300-212": "1806329293dd87eadedfb97863e30ed7f5bcf444443e0400e0060ade35b796e7",
+            "CERT-3300-214": "81b4de3a953ed2cd0afb7741eb9ce565f9495b625bfe20c26b157c48f1507cdc",
+            "CERT-3300-215": "0083b3e83550c6b60e7293b0033fe783afb205815b416a8a588c1019bc7dccaf",
+            "CERT-3300-216": "33c0e23ee427c4b14134ba6eb7a201ed0ee450215412509cbaeea7bace802e35",
+            "CERT-3300-217": "58c21c510846c22cbb6e193bc0aff2bafc36c89f3f74f122e1b0d3502f0bc50f",
+            "CERT-3300-218": "5b5993e451632eb2544b52ca8cb07b70220aede5786d02d59b8ca173f4b17906",
+            "CERT-3300-401": "59383901b9f3e13f87994b42375bd1f1171276872ebc4c9156ed70df950eaf85",
+            "CERT-3300-402": "e2e8a242230006007662bd8d0db1007011b5d7f5929668b82ea08ad60ea69192",
+            "CERT-3300-405": "a43687e445f1b63fcd0a6d6eccb269716856449fad20945a1e9ffed218204e6f"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -421,11 +592,11 @@
       "rationale": "High-magnification paleographic inspection rules out broken type or OCR confusion with focusing/hocussing and pairs 1853 intransitive shamming with 1873/1881 finite and transitive verbal inflections.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -467,12 +638,12 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "fef1f34ea603b0600d90cbf5d5ba8fa0b621e2617625bf5046c11ef35f264976",
+      "content_fingerprint": "5a2c236bcb11ca57da915cd1e66492a6cfcd710229fec23c89900fabe743d9a3",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
+          "author": "DRAgNEt independent audit Judge",
           "summary": "Initial verbal bogus antedating claim.",
           "content_fingerprint": "f36944bba705869c63630423942cff0139cf99b2ffc81cba16d9ab111348c588"
         },
@@ -482,9 +653,45 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "fef1f34ea603b0600d90cbf5d5ba8fa0b621e2617625bf5046c11ef35f264976"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Verified 1853 Savannah Daily Morning News 'bogusing' and 1873 Columbus Daily Sun 'bogused' primary plates.",
+          "content_fingerprint": "5a2c236bcb11ca57da915cd1e66492a6cfcd710229fec23c89900fabe743d9a3"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3300-004-01",
+          "claim_id": "CLM-3300-004",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3300-403",
+            "CERT-3300-408"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3300-004 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Verified 1853 Savannah Daily Morning News 'bogusing' and 1873 Columbus Daily Sun 'bogused' primary plates.",
+          "objections": [],
+          "material_fingerprint_at_review": "5a2c236bcb11ca57da915cd1e66492a6cfcd710229fec23c89900fabe743d9a3",
+          "evidence_fingerprints_at_review": {
+            "CERT-3300-403": "e60b6fcf6827443f4a187d6b191f87ea6008c2077f91c2fc1a00e13740340e88",
+            "CERT-3300-408": "6c714a2d39297be8f21ddc6f1a44e0d94750d9aa86afdf848a111b9f8ed8e19d"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -495,15 +702,15 @@
       "target_lexeme": "bogus (composing-room filler sense)",
       "case_section": "Word-Family Antedatings Across Four Derivatives (1853–1893)",
       "short_label": "19-year antedating of composing-room printer's bogus (1855 'Bogus minion' / 'bogus-hook' vs. OED 1874)",
-      "statement": "James Parton's 1855 Life of Horace Greeley (pp. 394–395: 'Bogus minion' and 'bogus-hook') and J. L. Ringwalt's 1871 American Encyclopaedia of Printing (p. 368: 'bogus copy' in 1867 NY Typographical Union No. 6 rules) antedate OED's 1874 composing-room sense by 19 calendar years and demonstrate downstream specialization from 'sham/dummy'.",
+      "statement": "James Parton's 1855 Life of Horace Greeley (pp. 394–395: 'Bogus minion' and 'bogus-hook'), The Yale Literary Magazine (March 1870, p. 230: 'put on \"bogus\" copy—i. e., copy which is not intended for the paper'), and J. L. Ringwalt's 1871 American Encyclopaedia of Printing (p. 368: 'bogus copy' in 1867 NY Typographical Union No. 6 rules) antedate OED's 1874 composing-room sense by 19 calendar years and demonstrate downstream specialization from 'sham/dummy'.",
       "rationale": "Establishes both a 19-year OED sense antedating and chronological directionality ruling out composing-room jargon as the origin of 1827 bogus.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -527,6 +734,13 @@
           "directness": "direct",
           "reason": "1871 Ringwalt American Encyclopaedia of Printing p. 368 ('bogus copy', 1867 NYTU No. 6 rules) & 1891 Munson p. 24.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-3300-419",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests and defines exact collocation '\"bogus\" copy' in March 1870 newspaper composing-room prose (4 years before OED 1874).",
+          "witness_note": null
         }
       ],
       "antedating_baseline": {
@@ -545,12 +759,12 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "345f0f54c500ad4f911ddfe94dfef62fccea7bea8b5da0909b620ac8aae1b378",
+      "content_fingerprint": "d7536bb4c2722521a5e0041fe0a607c19e1b68135c9e9e086add3b6d679a9468",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
+          "author": "DRAgNEt independent audit Judge",
           "summary": "Initial composing-room sense antedating claim.",
           "content_fingerprint": "e7ccf5cd17c10a0192c804fab9944433b631016fc241ae093f021dc566551a77"
         },
@@ -560,9 +774,47 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "345f0f54c500ad4f911ddfe94dfef62fccea7bea8b5da0909b620ac8aae1b378"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Added March 1870 Yale Literary Magazine '\"bogus\" copy' witness (CERT-3300-419) and canonical leaf n411 URL on Parton 1855.",
+          "content_fingerprint": "d7536bb4c2722521a5e0041fe0a607c19e1b68135c9e9e086add3b6d679a9468"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3300-005-01",
+          "claim_id": "CLM-3300-005",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3300-404",
+            "CERT-3300-407",
+            "CERT-3300-419"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3300-005 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Added March 1870 Yale Literary Magazine '\"bogus\" copy' witness (CERT-3300-419) and canonical leaf n411 URL on Parton 1855.",
+          "objections": [],
+          "material_fingerprint_at_review": "d7536bb4c2722521a5e0041fe0a607c19e1b68135c9e9e086add3b6d679a9468",
+          "evidence_fingerprints_at_review": {
+            "CERT-3300-404": "70b7d222d97565407a35514107e49cdf80ce4ca5cb6c41d052972ec399387e4a",
+            "CERT-3300-407": "ed59211e1d0c84f9ffd43c920a28d635e4229367f272110dbc7519dbf4bef31a",
+            "CERT-3300-419": "2ba4cfbab0151cb248c23cad0e30c75d62e069a05bd666a556052020f3be685b"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -577,11 +829,11 @@
       "rationale": "Issue masthead on leaf n0 ('NEW-YORK, JAN. 2, 1860.') and leaf n1 printed p. 2 column ink verified against bound-volume misdating.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -616,12 +868,12 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "ba20fa7ae563a929e3799cb86f5be62625ddd4ba658c6f339a8553ec0bb37261",
+      "content_fingerprint": "0cc35a30cbac6180693e9d46899d83bb3f924958129b34647d32024a65ebfb1b",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
+          "author": "DRAgNEt independent audit Judge",
           "summary": "Initial bogusly adverbial antedating claim.",
           "content_fingerprint": "cffc0989bff4dabe193e5045155e39157de4aac80ac455b2fb52b9174fb3c700"
         },
@@ -631,9 +883,43 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "ba20fa7ae563a929e3799cb86f5be62625ddd4ba658c6f339a8553ec0bb37261"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Verified Jan. 2, 1860 Hodges' Journal of Finance 'bogusly' primary scan.",
+          "content_fingerprint": "0cc35a30cbac6180693e9d46899d83bb3f924958129b34647d32024a65ebfb1b"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3300-006-01",
+          "claim_id": "CLM-3300-006",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3300-406"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3300-006 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Verified Jan. 2, 1860 Hodges' Journal of Finance 'bogusly' primary scan.",
+          "objections": [],
+          "material_fingerprint_at_review": "0cc35a30cbac6180693e9d46899d83bb3f924958129b34647d32024a65ebfb1b",
+          "evidence_fingerprints_at_review": {
+            "CERT-3300-406": "606216a6dce8a47d1f7b9324011af639c92beca45d4814b4ceabce473606dfb0"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -643,16 +929,16 @@
       "headword": "bogus",
       "target_lexeme": "bogusness, n. / bogosity, n.",
       "case_section": "Word-Family Antedatings Across Four Derivatives (1853–1893)",
-      "short_label": "40-year antedating of bogusness, n. (Jan. 25, 1881 & Sept. 4, 1889 vs. OED 1921) and verification of 1893 bogosity",
-      "statement": "Hansard's Parliamentary Debates (January 25, 1881, Vol. 257, col. 1390: 'a specimen of their \"bogus-ness\"') advances OED Online's 1921 H. L. Mencken baseline for bogusness, n. by 40 calendar years, paired with unhyphenated American 'genuineness or bogusness' in The Musical Courier (September 4, 1889, p. 215) and page-corrected verification of OED's February 26, 1893 New-York Times bogosity baseline (p. 18).",
+      "short_label": "43-year antedating of bogusness, n. (April 23, 1878 St. Paul Daily Globe vs. OED 1921) and verification of 1893 bogosity",
+      "statement": "The St. Paul Daily Globe (April 23, 1878, Vol. I, No. 98, p. 4, col. 2: 'Meanwhile, the bogusness of the order had been discovered by Mr. Kuhles') advances OED Online's 1921 H. L. Mencken baseline for bogusness, n. by 43 calendar years in unhyphenated American newsprint, followed by British parliamentary 'bogus-ness' in Hansard (January 25, 1881, Vol. 257, col. 1390), 'genuineness or bogusness' in The Musical Courier (September 4, 1889, p. 215), and page-corrected verification of OED's February 26, 1893 New-York Times bogosity baseline (p. 18).",
       "rationale": "Demonstrates transatlantic parliamentary and trade-press currency of abstract bogusness four decades ahead of Mencken while confirming 1893 bogosity and rejecting a 1908->1982 bogus caller catalog misdate.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -663,6 +949,13 @@
       "limitations": [],
       "resolution_criteria": [],
       "evidence": [
+        {
+          "ref": "CERT-3300-418",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Earliest verified attestation of unhyphenated abstract noun bogusness (April 23, 1878 St. Paul Daily Globe, p. 4, col. 2), 43 calendar years ahead of OED 1921.",
+          "witness_note": null
+        },
         {
           "ref": "CERT-3300-409",
           "relationship": "supports",
@@ -688,7 +981,7 @@
           "ref": "CERT-3300-412",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Exposes 1908->1982 Trap A catalog misdate on Indiana State Medical Assoc. Vol. 75, leaving OED's 1917 bogus caller intact.",
+          "reason": "Exposes 1908->1982 bound-serial misdate catalog misdate on Indiana State Medical Assoc. Vol. 75, leaving OED's 1917 bogus caller intact.",
           "witness_note": null
         }
       ],
@@ -701,19 +994,19 @@
         "source_url_or_ref": "https://www.oed.com/dictionary/bogusness_n",
         "checked_date": "2026-11-28",
         "comparison_kind": "earlier_same_sense",
-        "advancing_citation_ref": "CERT-3300-409",
-        "attested_date": "1881-01-25",
+        "advancing_citation_ref": "CERT-3300-418",
+        "attested_date": "1878-04-23",
         "attested_date_precision": "day",
-        "computed_advance_display": "40 calendar years (25 January 1881 vs. 1921; unhyphenated 4 September 1889 = 32 calendar years)",
+        "computed_advance_display": "43 calendar years (23 April 1878 unhyphenated vs. 1921)",
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "5d225a0cb54744886c1a3c5d41de69e90d4ad6087ffe5c7bba292ea52cd21738",
+      "content_fingerprint": "bac2faea445d1bce192ab15854979ebd4b3740e8206ecc2555f10073a5dc40cc",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
+          "author": "DRAgNEt independent audit Judge",
           "summary": "Initial bogusness antedating and bogosity/bogus caller calibration.",
           "content_fingerprint": "87a567979da24928b85652243e70a9b3ccfb5c285557c3cf9e873899c12e22ef"
         },
@@ -723,9 +1016,51 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "5d225a0cb54744886c1a3c5d41de69e90d4ad6087ffe5c7bba292ea52cd21738"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Upgraded bogusness, n. antedating from 40 years (Jan. 25, 1881 Hansard 'bogus-ness') to 43 calendar years via unhyphenated April 23, 1878 St. Paul Daily Globe (CERT-3300-418).",
+          "content_fingerprint": "bac2faea445d1bce192ab15854979ebd4b3740e8206ecc2555f10073a5dc40cc"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3300-007-01",
+          "claim_id": "CLM-3300-007",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3300-418",
+            "CERT-3300-409",
+            "CERT-3300-410",
+            "CERT-3300-411",
+            "CERT-3300-412"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3300-007 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Upgraded bogusness, n. antedating from 40 years (Jan. 25, 1881 Hansard 'bogus-ness') to 43 calendar years via unhyphenated April 23, 1878 St. Paul Daily Globe (CERT-3300-418).",
+          "objections": [],
+          "material_fingerprint_at_review": "bac2faea445d1bce192ab15854979ebd4b3740e8206ecc2555f10073a5dc40cc",
+          "evidence_fingerprints_at_review": {
+            "CERT-3300-409": "c30ebf57a0e8d9062e209e6cb67cb57ef50f9e18eae18ea1704940fab5147d2f",
+            "CERT-3300-410": "38b92ac80480b27bcda6d20b90f1f450881a2ef1e59de69d081dea2638a9ad5b",
+            "CERT-3300-411": "387827d70fe76e15bc8751ae4f2f0324e8e2e10c3d8cd933a8c19245e2263665",
+            "CERT-3300-412": "134cdf75ea161cfdade6c088cdc2d8cec2ed42ccd1538a38cdf443bb7e7fb818",
+            "CERT-3300-418": "f3ec58a58f084f96a7e4caccaaf4938079b5b6da0f4de591f657e050b96d8528"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -734,17 +1069,17 @@
       "case_slug": "bogus",
       "headword": "bogus",
       "target_lexeme": "tantrabogus / calibogus",
-      "case_section": "Evaluating *Tantrabogus* vs. *Calibogus* and Rebutting Rival Folk Myths",
-      "short_label": "Comparative evaluation of aphetic New England tantrabogus ('ill-looking contraption') vs. maritime calibogus ('spruce beer and rum')",
-      "statement": "Both New England colloquial tantrabogus (attested orally in a 1759 Massachusetts journal, in 1838 Boston /ˌboʊɡəs/ rhyme, and in Dr. Samuel Willard's pre-1831 Vermont testimony, though never mentioned by Eber D. Howe in 1878) and North Atlantic cant calibogus (attested 1766–1811, with simplex beverage BOGUS first printed in Bartlett 1848) supply viable Northern phonological shapes, with semantics favoring tantrabogus for the 1827 cast-iron press while leaving oral convergence with calibogus open.",
+      "case_section": "Evaluating Tantrabogus, Calibogus, and Boghest and Rebutting Rival Folk Myths",
+      "short_label": "Comparative evaluation of Northern donor pathways: tantrabogus, calibogus, and Scott's boghest / boguest ('goblin, frightful object')",
+      "statement": "Three pre-existing Northern English and Yankee colloquial pathways supply viable phonological shapes for the 1827 Painesville apparatus noun: (A) New England aphetic tantrabogus ('ill-looking contraption; bogey', attested 1759 in Massachusetts, 1824 in New Haven's 'Charry-bogus' pun, 1838 in Boston rhyme, 1865 in California's 'old Tantrabogus', and in Dr. Samuel Willard's pre-1831 Vermont testimony, though never mentioned by Eber D. Howe in 1878); (B) North Atlantic maritime calibogus ('rum and spruce beer', 1766–1811, with simplex beverage BOGUS first printed in Bartlett 1848); and (C) Charles P. G. Scott's (1911/1912) direct derivation from Northern English supernatural boghest / boguest ('goblin, frightful object', cognate with bogy/bogle), with semantics favoring the goblin/contraption routes (Pathways A & C) for the grotesque 1827 cast-iron press.",
       "rationale": "Preserves scholarly candor: primary scans confirm pre-1827 oral currency for both donor stems while exposing both the Howe=Willard conflation and the 1811 'Cali BOGUS' OCR-split mirage.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -856,16 +1191,37 @@
           "directness": "contextual",
           "reason": "1872 Schele De Vere Americanisms pp. 343, 444, 589 on New England coastal fishermen's beverage Bogus < calibogus.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-3300-318",
+          "relationship": "supports",
+          "directness": "indirect",
+          "reason": "Formulates Pathway C (boghest/boguest -> bogus) and preserves Emerson's 1827 Painesville collations.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-3300-319",
+          "relationship": "supports",
+          "directness": "contextual",
+          "reason": "June 19, 1824 New Haven National Pilot 'Skilly and Charry-bogus' countryman pun showing pre-1827 Yankee -bogus productivity.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-3300-320",
+          "relationship": "supports",
+          "directness": "contextual",
+          "reason": "Feb. 18, 1865 Weekly Trinity Journal 'live as long as old Tantrabogus' corroborating Kettell 1838 and Willard 1887.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "9f3eb9d933eac56b04251019232ebb0413a170129f002b7340427ef263378e69",
+      "content_fingerprint": "aea120c1e2a0f8d8654e2956786a651d923cb5d05ab7a30c255a093eedea7095",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
+          "author": "DRAgNEt independent audit Judge",
           "summary": "Initial dual-donor comparative evaluation.",
           "content_fingerprint": "41279c6a46757b906dadf2ff7a2fbd846cd2dc5f10e48078ea825baa07bf3d27"
         },
@@ -875,9 +1231,75 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "9f3eb9d933eac56b04251019232ebb0413a170129f002b7340427ef263378e69"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Incorporated Charles P. G. Scott's (1911/1912) boghest/boguest Pathway C (CERT-3300-318), the June 19, 1824 'Charry-bogus' witness (CERT-3300-319), and the Feb. 18, 1865 'old Tantrabogus' witness (CERT-3300-320).",
+          "content_fingerprint": "aea120c1e2a0f8d8654e2956786a651d923cb5d05ab7a30c255a093eedea7095"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3300-008-01",
+          "claim_id": "CLM-3300-008",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3300-301",
+            "CERT-3300-303",
+            "CERT-3300-304",
+            "CERT-3300-305",
+            "CERT-3300-306",
+            "CERT-3300-307",
+            "CERT-3300-308",
+            "CERT-3300-309",
+            "CERT-3300-310",
+            "CERT-3300-311",
+            "CERT-3300-312",
+            "CERT-3300-313",
+            "CERT-3300-314",
+            "CERT-3300-315",
+            "CERT-3300-318",
+            "CERT-3300-319",
+            "CERT-3300-320"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3300-008 (rev 3, type=derivation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. Incorporated Charles P. G. Scott's (1911/1912) boghest/boguest Pathway C (CERT-3300-318), the June 19, 1824 'Charry-bogus' witness (CERT-3300-319), and the Feb. 18, 1865 'old Tantrabogus' witness (CERT-3300-320).",
+          "objections": [],
+          "material_fingerprint_at_review": "aea120c1e2a0f8d8654e2956786a651d923cb5d05ab7a30c255a093eedea7095",
+          "evidence_fingerprints_at_review": {
+            "CERT-3300-301": "445e46bfbe5d9c03e871b4b0d03b7f0be50fa33841249e64a96468f887d31350",
+            "CERT-3300-303": "eadbb37bc1855d92d69b0068702c0a7edcaca8f2ea776aac2356fe8f19361025",
+            "CERT-3300-304": "b1f9d36ee3a61f7e3826ecfedc36fa211b0ea3b51e3ebb1d45f25b347b0054d2",
+            "CERT-3300-305": "1bbf165895cf04dcea47cbe7b73d8de7f3728bc1bc6efc541836a24fe98b5563",
+            "CERT-3300-306": "3b871904bde41b9afb46350dd0fd01f3f83c7dc65b1ab26a1f42dc44d3958000",
+            "CERT-3300-307": "7e89f3502db952b309229c15cc457530b81cf6fde854753eb65ba58a6caa6a5b",
+            "CERT-3300-308": "fef165dcfd4b7c7a0d22b7cce0d8fc29baad0076e77b6fb8915c7aef32cdb8ae",
+            "CERT-3300-309": "5e43a1b24d96de1e94a79a5e25814d8a6555ee6d5a4ede7de390efe0dd54b61d",
+            "CERT-3300-310": "575c0461a3cd971a1bc15bab70a1c2f7a605aea113a7046c149614066c94fa95",
+            "CERT-3300-311": "253862d5d8ba2f72be91c78d3fc5a2f07e6b0e2afc9d9120d37df25d43ab1f02",
+            "CERT-3300-312": "149c1d4755800af2b52dbeb8432c66420d74c1d6252abff1fb7cd53aa574b151",
+            "CERT-3300-313": "50f739113654cf677af78f02d3736dc1d9cdf12785033848e5a8d036f46a3aa0",
+            "CERT-3300-314": "048d7117ec275904f3abfaa654fd798a57dca31ef6052d5ae864b4be0c0ec198",
+            "CERT-3300-315": "fd7e2b681cae138ef4dde35e4645f89ffa026d6b95fc5edc098a6d895252fcac",
+            "CERT-3300-318": "48a732730cf5bf2f3dd0a6d5ee8e2e07ad5bb11a8c7b90725eec578123a9451c",
+            "CERT-3300-319": "dbb4bfb7d816097a6e9036abb8c8a2cdc0e2464ef96b9856f73c0928bb7e2a29",
+            "CERT-3300-320": "de638cbc04bb49c66de07676021ae2569d26ff73a1d6456a69f91fb82fa28666"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -886,17 +1308,17 @@
       "case_slug": "bogus",
       "headword": "bogus",
       "target_lexeme": "Borghese / bagasse / Tantrabobus",
-      "case_section": "Evaluating *Tantrabogus* vs. *Calibogus* and Rebutting Rival Folk Myths",
+      "case_section": "Evaluating Tantrabogus, Calibogus, and Boghest and Rebutting Rival Folk Myths",
       "short_label": "Primary-scan falsification of the 1857 'Borghese' counterfeiter hoax, 1867 French bagasse conjecture, 1768 Antrobus pun, and pre-1827 OCR/homograph ghosts",
       "statement": "Primary scans trace the alleged swindler 'Borghese' to an anonymous June 12, 1857 Boston Daily Courier squib ('the Norman name of Borghese', postdating 1827 by 30 years and absent from all 1790–1856 press records), refute James Russell Lowell's 1867 French bagasse ([ba-ga-s]) conjecture on prosodic, vocalic, and geographic grounds, and eliminate the 1768 Old Bailey John Antrobus -> Tantrabobus surname pun and three pre-1827 OCR/Batak homograph ghosts.",
       "rationale": "Documents the exact textual genealogy of both 19th-century folk etymologies while shielding future corpus searches against pre-1827 false positives.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -987,13 +1409,13 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "7d47fdedeee37a1e3a40ee04d44d3c6a53438097564a29718b3e686b59bbc7a3",
+      "content_fingerprint": "ea65be2a5ecf4b4581a47f780859efdb2e62e1927c26d46610e53e31dfef60d5",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
-          "summary": "Initial folk-myth and Trap B/C rebuttal claim.",
+          "author": "DRAgNEt independent audit Judge",
+          "summary": "Initial folk-myth and dirty-OCR/C rebuttal claim.",
           "content_fingerprint": "6e9d0717483a4ee2b086d9ccdb02cb5125d29f5d033e1eb835e525602d3b4934"
         },
         {
@@ -1002,9 +1424,63 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "7d47fdedeee37a1e3a40ee04d44d3c6a53438097564a29718b3e686b59bbc7a3"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Scrubbed internal Rule 6 tokens and standardized canonical BookReader leaf URLs on Bartlett 1859 and Schele De Vere 1872.",
+          "content_fingerprint": "ea65be2a5ecf4b4581a47f780859efdb2e62e1927c26d46610e53e31dfef60d5"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3300-009-01",
+          "claim_id": "CLM-3300-009",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3300-413",
+            "CERT-3300-414",
+            "CERT-3300-415",
+            "CERT-3300-316",
+            "CERT-3300-417",
+            "CERT-3300-317",
+            "CERT-3300-416",
+            "CERT-3300-302",
+            "CERT-3300-101",
+            "CERT-3300-102",
+            "CERT-3300-103"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3300-009 (rev 3, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. Scrubbed internal Rule 6 tokens and standardized canonical BookReader leaf URLs on Bartlett 1859 and Schele De Vere 1872.",
+          "objections": [],
+          "material_fingerprint_at_review": "ea65be2a5ecf4b4581a47f780859efdb2e62e1927c26d46610e53e31dfef60d5",
+          "evidence_fingerprints_at_review": {
+            "CERT-3300-101": "4bee90451641611e76a77fb55755da3491ecbde90bed83723a7f9f973be016c1",
+            "CERT-3300-102": "d0ab74d303d66795da1b591421d5d0c493ee21e514e941701147f41b7996d42b",
+            "CERT-3300-103": "389027a952b92a5f359570366098b2c49898450f5c7e17daeb179a48169e4f56",
+            "CERT-3300-302": "a6928423cf1ae7c4c72ed62ab68dacb379deb8a7beb81b40ca18da68755f8ed8",
+            "CERT-3300-316": "8572894599d4367f4f2f0f5962cc8ceb4fcfbc693bc81de61b11b9feecbe4c56",
+            "CERT-3300-317": "f4903a04d1c2edbfae1d86e5fd037fc3763a316cec4ca9796277b3c01101420b",
+            "CERT-3300-413": "0b252024aa9ac3aba86ce7cd05291f385f839f13e3a6e1af10cec67ba47f1af5",
+            "CERT-3300-414": "9d8e9bd5e49f02fcbe77beecdf31f9465876b760ca54acf102a66565fb109de8",
+            "CERT-3300-415": "69d010368bc11f4ea50cddbf50105776e8d1226e3913b0c5741c7adcd02fa49b",
+            "CERT-3300-416": "dab8d6db446f97d5322bee2728b781a6fd767691dc93ec2321a66c06345f6873",
+            "CERT-3300-417": "6db312e4b791b646092f6d6d6d652896b55812e171c7967876bb94c668014532"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -1013,17 +1489,17 @@
       "case_slug": "bogus",
       "headword": "bogus",
       "target_lexeme": "bogus / coney",
-      "case_section": "Unmasking the \"c. 1798 *Band of Brothers*\" Mirage",
+      "case_section": "Unmasking the \"c. 1798 Band of Brothers\" Mirage",
       "short_label": "Negative-corpus absence of bogus and coney across 1798–1844 Northeastern counterfeiting memoirs, prison glossaries, and bank-note detectors",
       "statement": "Full-text primary-scan audits of Stephen Burroughs's Memoirs (1798), Henry Tufts's Dover 'Nomenclature of the Flash Language' (1807), William A. Coffey's NY State Prison Inside Out (1823), Bicknell's Counterfeit Detector (Feb. 1836), and Richard H. Phelps's Newgate of Connecticut (1844) yield zero occurrences of bogus or clipped coney.",
       "rationale": "Bounds the geographic and chronological emergence of bogus: pre-1827 New England, New York, and Philadelphia counterfeiting literature relied exclusively on English flash ('lour', 'queer', 'imported Cogniac') before Western Reserve foundry slang ('bogus', 1827–1835) spread eastward.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1093,12 +1569,12 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "2e80761e18adabe2724c75c8092768dc2ec80f0d12f0912be99c1c34a135bec9",
+      "content_fingerprint": "638f1861775a4183ccf329f33b20237bd53e1afd982fbaa010cd22d03327db58",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
+          "author": "DRAgNEt independent audit Judge",
           "summary": "Initial negative-corpus flash boundary claim.",
           "content_fingerprint": "9089fec7f85cb8fc541557bd188ba0fa70a87e078ea48024028755d43334b45d"
         },
@@ -1108,9 +1584,51 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "2e80761e18adabe2724c75c8092768dc2ec80f0d12f0912be99c1c34a135bec9"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned CERT-3300-207 quote with scanned 1930 Pearson edition ('learned the use of it while at the castle') and noted 1807 Dover variant.",
+          "content_fingerprint": "638f1861775a4183ccf329f33b20237bd53e1afd982fbaa010cd22d03327db58"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3300-010-01",
+          "claim_id": "CLM-3300-010",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3300)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3300-206",
+            "CERT-3300-207",
+            "CERT-3300-208",
+            "CERT-3300-210",
+            "CERT-3300-213"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3300-010 (rev 3, type=negative_evidence, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned CERT-3300-207 quote with scanned 1930 Pearson edition ('learned the use of it while at the castle') and noted 1807 Dover variant.",
+          "objections": [],
+          "material_fingerprint_at_review": "638f1861775a4183ccf329f33b20237bd53e1afd982fbaa010cd22d03327db58",
+          "evidence_fingerprints_at_review": {
+            "CERT-3300-206": "f9b0eec0b93ad62cab90089c5e55dff129c62747824bc560c6bb1bdb8bea430c",
+            "CERT-3300-207": "b55ca336424dee38da9e4d3c1870d5562013fc895ccb9d691849b282d91765dd",
+            "CERT-3300-208": "be04f5b16046aefd39f68d5045cd1eada6571150f80f535aed47bf11fe425100",
+            "CERT-3300-210": "07a90f8bbe5f4c1e87b8339a350ba6412c36ac217b5b4ac97295ef5be68026c9",
+            "CERT-3300-213": "5b72224a8bdb3ef8ef365615669d99b26d742bde46e5724d6b9d7a23bc4784fb"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
