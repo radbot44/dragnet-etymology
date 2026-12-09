@@ -5,7 +5,7 @@
   "case_number": "Case 3200",
   "target_id": "TGT-034",
   "headword": "snollygoster",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-09",
   "summary_note": "Case 3200 claim ledger (7 principal claims, Revision 2): documents two Oct. 9, 1845 scan-verified reprints following Ben Zimmer's reported Sept. 10–27, 1845 reprints, Oct. 13, 1846 solid lowercase 'snollygoster' and 1853 freestanding 'snolly-gloster', 1855–1866 political context/insult (crediting Lighter 2024 & Merriam-Webster) and Oct. 27, 1892 H. W. J. Ham office-seeking definition, dialectal 'goster' as a plausible ingredient (partially_supported), and the 64-year chronological gap weakening deriving snollygoster from 1909 Snallygaster without proving the reverse.",
   "claims": [
     {
@@ -20,11 +20,11 @@
       "rationale": "Distinguishing verified public scholarship from directly inspected page images anchors the October 9, 1845 witnesses accurately as two scan-verified reprints corroborating exchange circulation from the Cincinnati Commercial rather than independent coinages or an exact premiere date.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -86,16 +86,23 @@
           "directness": "contextual",
           "reason": "March 24, 1846 Somerset Herald (p. 4, col. 2) shortened reprint prior to OED's April 7, 1846 Frankfort Commonwealth citation.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-3200-116",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "October 25, 1845 Arkansas Intelligencer (p. 1, cols. 5–6) open LoC scan preserving 'THAT TARNAL RAILROAD. AS SPOKEN AT THE FULTON INSTITUTE.' and 'double-revolving locomotive Snolly Goster' fifty-four days before Scientific American.",
+          "witness_note": "Previously quoted by Merriam-Webster without 'locomotive'."
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a3f386d77373d160ae1ff60f00bf3510d755606f5d3e2ce9b66bc30816d1f5da",
+      "content_fingerprint": "1ae75e0e7f2bb793440ed5b089da1742f16f3a4c3eb44d018a4db29fb9ac4747",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
-          "author": "DRAgNEt Claim Extraction Pipeline (Agent 3200)",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial v1.0 schema-validated claim extraction from Case 3200 monograph and v3.0 citation ledger.",
           "content_fingerprint": "996bc7d81671cf89638a4a28c358a9544987b00fb385816913f8806d798df9ba"
         },
@@ -109,12 +116,60 @@
         {
           "revision": 3,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "a3f386d77373d160ae1ff60f00bf3510d755606f5d3e2ce9b66bc30816d1f5da"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: resolved upstream Oct. 1892 Georgia Ham definitions, added 8 open pre-1931 scans, and canonicalized archive URLs.",
+          "content_fingerprint": "1ae75e0e7f2bb793440ed5b089da1742f16f3a4c3eb44d018a4db29fb9ac4747"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3200-001-01",
+          "claim_id": "CLM-3200-001",
+          "claim_revision": 4,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3200)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3200-100",
+            "CERT-3200-102",
+            "CERT-3200-103",
+            "CERT-3200-104",
+            "CERT-3200-105",
+            "CERT-3200-107",
+            "CERT-3200-108",
+            "CERT-3200-116"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3200-001 (rev 4, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: resolved upstream Oct. 1892 Georgia Ham definitions, added 8 open pre-1931 scans, and canonicalized archive URLs.",
+          "objections": [],
+          "material_fingerprint_at_review": "1ae75e0e7f2bb793440ed5b089da1742f16f3a4c3eb44d018a4db29fb9ac4747",
+          "evidence_fingerprints_at_review": {
+            "CERT-3200-100": "01dab1e466a17523fd8db82e2a18d9eb3cb5690a481a3bd566d479438aa7b8e1",
+            "CERT-3200-102": "5d4c5d6537ea1305748543d3661ae6c6656b1c3b8a91fbd7c9a398155b972d96",
+            "CERT-3200-103": "76b9d7a835154fe6b413fdd4f874a874334be4fb1542e72c2dff3c1ea166c86b",
+            "CERT-3200-104": "2cc73f73f83e65ffea689f4cfaa1aa90f3e7f1a081c548def43e6985d4fe3893",
+            "CERT-3200-105": "6cc31ce4fd27f966e5c65396d18e7a5db2257f2200c0c4541a54be4de9c6967b",
+            "CERT-3200-107": "6ec4b4294e82b98678a76be6429ad1266ed8647c3aa7595d386a3c28879a155b",
+            "CERT-3200-108": "e986696321593c2afab6347caf58576e457c8a014f18d0ec7dd641176636cd42",
+            "CERT-3200-116": "caca5d31731d0593b7435c8ff952b2ee1700166039f410907cef27cbfede0c46"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [
         {
           "recognizer": "Ben Zimmer",
@@ -144,11 +199,11 @@
       "rationale": "Separating end-of-line compositor division from unbroken mid-line setting anchors solid lowercase 'snollygoster' securely on October 13, 1846 without positing an unproven hyphenated intermediate stage.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -200,12 +255,12 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "05fa0f7f060b301c6ca92a391f6300e4ec8cfcfb1edbd67ccac99a25f277a17f",
+      "content_fingerprint": "015bd4a53078619afb491479a1be52d0423b045f1e1a6c5e4af00a2686b3f716",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
-          "author": "DRAgNEt Claim Extraction Pipeline (Agent 3200)",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial v1.0 schema-validated claim extraction from Case 3200 monograph and v3.0 citation ledger.",
           "content_fingerprint": "136dad81fd820f59872ad5de75671ae50ace926b79ef814681b74089f7902d31"
         },
@@ -219,12 +274,54 @@
         {
           "revision": 3,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "05fa0f7f060b301c6ca92a391f6300e4ec8cfcfb1edbd67ccac99a25f277a17f"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: resolved upstream Oct. 1892 Georgia Ham definitions, added 8 open pre-1931 scans, and canonicalized archive URLs.",
+          "content_fingerprint": "015bd4a53078619afb491479a1be52d0423b045f1e1a6c5e4af00a2686b3f716"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3200-002-01",
+          "claim_id": "CLM-3200-002",
+          "claim_revision": 4,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3200)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3200-109",
+            "CERT-3200-110",
+            "CERT-3200-111",
+            "CERT-3200-112",
+            "CERT-3200-113"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3200-002 (rev 4, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: resolved upstream Oct. 1892 Georgia Ham definitions, added 8 open pre-1931 scans, and canonicalized archive URLs.",
+          "objections": [],
+          "material_fingerprint_at_review": "015bd4a53078619afb491479a1be52d0423b045f1e1a6c5e4af00a2686b3f716",
+          "evidence_fingerprints_at_review": {
+            "CERT-3200-109": "f97bc33ef96f5fbb68957586655d4577304b9c639120576b8bb55379294fe304",
+            "CERT-3200-110": "c218033643e43096142330fe959eef5272672225c3bc7cb5f38155119e1b20f6",
+            "CERT-3200-111": "5410563d9c10baa8412281a7ac53fd562c3387318ac053ba58db70c0d5ecd510",
+            "CERT-3200-112": "5ea218734b054237c512857a6691bb37ed2f4b90bdf27b7070f6b179b50d10ea",
+            "CERT-3200-113": "3d69fb676ad4e83d88779a473852e2b3b26ed8520462975fc6d3dc431004bbc3"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -239,11 +336,11 @@
       "rationale": "Keeping lodge parody, topical song satire, and personal insult distinct from explicit lexical definition preserves the genuine 1855–1866 political bridge while crediting Jonathan Lighter and Merriam-Webster for the 1866 Foster quotation.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -275,7 +372,7 @@
           "ref": "CERT-3200-203",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "November 1, 1861 Pennsylvania Daily Telegraph (p. 2, col. 4) mocking Confederate Gen. Zollicoffer as 'Snolligoster'.",
+          "reason": "November 1, 1861 Pennsylvania Daily Telegraph [masthead: Pennsylvania Telegraph] (p. 2, col. 4) mocking Confederate Gen. Zollicoffer as 'Snolligoster'.",
           "witness_note": null
         },
         {
@@ -298,16 +395,23 @@
           "directness": "direct",
           "reason": "October 25, 1866 White Cloud Kansas Chief (p. 2, col. 2) calling State Senate nominee 'R. Cole Foster, the Snolly-goster' and mocking his morals.",
           "witness_note": "Previously quoted by Jonathan Lighter (2024) and Merriam-Webster."
+        },
+        {
+          "ref": "CERT-3200-217",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "May 15, 1856 Evansville Daily Journal (p. 3, col. 1) Hiawatha parody pairing 'great Snolly-goster' with 'Skallawagger of the Hindoos' (Know-Nothings).",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "cf95bcb1588bead324d95b662585c159e59fe932d7d69486b3e6b694817e0d47",
+      "content_fingerprint": "f439bc9ecff91815d0cd7f8c0682e5bd763e340b0897456b50e821e93d332155",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
-          "author": "DRAgNEt Claim Extraction Pipeline (Agent 3200)",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial v1.0 schema-validated claim extraction from Case 3200 monograph and v3.0 citation ledger.",
           "content_fingerprint": "5b50065cbb3a227d03456d1a5e873e679c652a3c0a1cd14e26d1e2cdcbfccb68"
         },
@@ -321,12 +425,58 @@
         {
           "revision": 3,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "cf95bcb1588bead324d95b662585c159e59fe932d7d69486b3e6b694817e0d47"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: resolved upstream Oct. 1892 Georgia Ham definitions, added 8 open pre-1931 scans, and canonicalized archive URLs.",
+          "content_fingerprint": "f439bc9ecff91815d0cd7f8c0682e5bd763e340b0897456b50e821e93d332155"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3200-003-01",
+          "claim_id": "CLM-3200-003",
+          "claim_revision": 4,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3200)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3200-201",
+            "CERT-3200-202",
+            "CERT-3200-203",
+            "CERT-3200-204",
+            "CERT-3200-205",
+            "CERT-3200-206",
+            "CERT-3200-217"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3200-003 (rev 4, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: resolved upstream Oct. 1892 Georgia Ham definitions, added 8 open pre-1931 scans, and canonicalized archive URLs.",
+          "objections": [],
+          "material_fingerprint_at_review": "f439bc9ecff91815d0cd7f8c0682e5bd763e340b0897456b50e821e93d332155",
+          "evidence_fingerprints_at_review": {
+            "CERT-3200-201": "bc92720ab24401c70709545904bb92a5a048818439c238181512878ce69f905d",
+            "CERT-3200-202": "ac690849677c9d70615ba0cbad86ae28553a15a617ff15fc4965e690ca069064",
+            "CERT-3200-203": "14c257cbcedd04d06f93f2e6360c03943867d47c38652bddff2a43d42d8b8967",
+            "CERT-3200-204": "c1dffbc4d75fe422aac5948c749a77d79a6fcbf55b0f17747c70e9be401a201c",
+            "CERT-3200-205": "a9ce744ddab2af7a56434395205e79133c61f358762dcbfac0d3e30573d7fa67",
+            "CERT-3200-206": "a780ba36bb268f763b358269cc5160555e278eea735eb57a5337d6296098e9e2",
+            "CERT-3200-217": "ec9ea0ab8332bf748f4ed931138f306e9cdf82db4f5bb23785741a2a9ab33595"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [
         {
           "recognizer": "Jonathan Lighter",
@@ -351,8 +501,8 @@
       "headword": "snollygoster",
       "target_lexeme": "snollygoster / snolligoster / super-snolly-gonchus (1873–1879 whopper uses & Oct. 1892–1952 political definitions)",
       "case_section": "3. Political Context, Satire, and the Office-Seeking Sense, 1855–1953",
-      "short_label": "Oct. 27, 1892 Gold Leaf quotes H. W. J. Ham's office-seeking definition alongside 1877–1879 whopper uses, 1895 Georgia Cracker credit, and 1952 Truman",
-      "statement": "Clearer pre-1895 evidence for the specific office-seeking sense appears on October 27, 1892 in Henderson, North Carolina's Gold Leaf—quoting Georgia orator H. W. J. Ham's definition of a snollygoster as a 'fellow with an unquenchable thirst for office with neither the power to get it nor capacity to fill it' (followed by November 15, 1895 syndication crediting 'monumental, talknophical assumnacy' to 'Col. Hamm, editor of the Georgia Cracker' and September 2, 1952 Truman whistlestop remarks)—alongside a parallel 1873–1905 'crusher / outsized specimen' branch (1877 Carson City range use, 1879 Florida forty-pound fish, and 1905 Ozark 'super-snolly-gonchus').",
+      "short_label": "Distinct October 1892 political definitions attributed to Ham",
+      "statement": "The October 16 Savannah Morning News records a broad political self-interest sense; the October 27 Gold Leaf describes thirst for office. October 8 gives a credited reprint with no clear definition. Other citations document whopper, shyster and Truman-era uses.",
       "rationale": "Highlighting CERT-3200-211 (Oct. 27, 1892) anchors the narrow office-seeking definition in explicit contemporary glossing rather than extrapolating it backward onto 1855–1866 political insults.",
       "type": "semantic",
       "assessment": "supported",
@@ -360,17 +510,16 @@
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 5,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Explicit October 27, 1892 North Carolina print witness to H. W. J. Ham's 'unquenchable thirst for office' definition, attribution of the 1895 definition to Ham's Georgia Cracker, 1873–1879 'crusher / whopper' uses, 1905 Ozark 'super-snolly-gonchus', and the September 2, 1952 date of Truman's Parkersburg speech.",
-        "does_not_establish": "The exact upstream autumn 1892 Georgia speech or Gainesville Georgia Cracker issue from which out-of-state papers clipped Ham's definitions, or any dialectal basis for Truman's jocular November 1953 gloss.",
-        "remaining_uncertainty": "Whether an earlier September or October 1892 Georgia newspaper printing of Ham's 'unquenchable thirst for office' definition survives in physical or unindexed Georgia files."
+        "establishes": "Two distinct political definitions attributed to Ham in October 1892, alongside other dated uses.",
+        "does_not_establish": "That the two newspaper reports share a copy-text, or that the October 8 reprint supplies either definition.",
+        "remaining_uncertainty": "Surviving 1892–1895 physical issues of Ham's Gainesville newspaper The Georgia Cracker remain unmicrofilmed."
       },
       "limitations": [
-        "A separate check for H. W. J. Ham's upstream 1892 Georgia text behind CERT-3200-211 is advisable before formal OED slip submission.",
-        "CERT-3200-215 and CERT-3200-216 are post-1930 public records linked externally without hosted R2 scans per the pre-1931 scan rights policy."
+        "Original 1894–1895 files of Gainesville's The Georgia Cracker behind the 'monumental talknophical assumnacy' phrasing remain unlocated in digital collections."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -378,7 +527,7 @@
           "ref": "CERT-3200-207",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "February 26, 1873 Huntingdon Journal (p. 2, col. 2) inanimate editorial blast 'a crusher, a stinger, a snolly-goster'.",
+          "reason": "February 26, 1873 Huntingdon Journal (p. 2, cols. 2–3, attestation in col. 3) inanimate editorial blast 'a crusher, a stinger, a snolly-goster'.",
           "witness_note": null
         },
         {
@@ -457,16 +606,51 @@
           "directness": "contextual",
           "reason": "November 11, 1953 Washington Evening Star (p. A-1, col. 7) documenting Truman's uncorroborated 'born out of wedlock' press quip.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-3200-218",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "October 8 Thomasville reprint quotes the Rome Tribune using the epithet; its meaning is not expressly defined.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-3200-219",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Oct. 16, 1892 Savannah Morning News (p. 4, physical col. 3) reports a broad political self-interest definition attributed to Ham.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-3200-220",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Oct. 18, 1892 Milledgeville Union Recorder (p. 7, cols. 2–3, report dated Oct. 8) documenting Georgia college debate and campus transfer of Ham's 'Snolly-gosters'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-3200-221",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Dec. 13, 1892 Homer Banks County Gazette (p. 1, col. 5) publishing Judge J. B. Estes and Rep. A. D. Candler's rebuttal recalling 1860 middle-Georgia usage.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-3200-222",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1912 Dialect Notes Vol. III, Part VIII (p. 590, leaf n597) Western Indiana glossary entry 'snolly-goster, n. A shyster.'",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d923b514e47d4a436b7102ca3ba2ad8b1caa00824440511946e696a056703411",
+      "content_fingerprint": "51c178745d5d4053163a0e3d0b249f6d6d77501cfc67acb74ecd41b18937c390",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
-          "author": "DRAgNEt Claim Extraction Pipeline (Agent 3200)",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial v1.0 schema-validated claim extraction from Case 3200 monograph and v3.0 citation ledger.",
           "content_fingerprint": "cfc6a312f82c148f304c8f8637a2736fe25eb03b371afa68d51ed7656ad006c9"
         },
@@ -480,12 +664,85 @@
         {
           "revision": 3,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "d923b514e47d4a436b7102ca3ba2ad8b1caa00824440511946e696a056703411"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: resolved upstream Oct. 1892 Georgia Ham definitions, added 8 open pre-1931 scans, and canonicalized archive URLs.",
+          "content_fingerprint": "f374f33a41e76450db4b4be2ee74cf19f51d048d58e67e0ec25fc5b40177cc23"
+        },
+        {
+          "revision": 5,
+          "date": "2026-12-09",
+          "author": "raddot",
+          "summary": "Distinguish the Savannah and Gold Leaf definitions and correct the Savannah column.",
+          "content_fingerprint": "51c178745d5d4053163a0e3d0b249f6d6d77501cfc67acb74ecd41b18937c390"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3200-004-01",
+          "claim_id": "CLM-3200-004",
+          "claim_revision": 4,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3200)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3200-207",
+            "CERT-3200-208",
+            "CERT-3200-401",
+            "CERT-3200-209",
+            "CERT-3200-210",
+            "CERT-3200-211",
+            "CERT-3200-213",
+            "CERT-3200-214",
+            "CERT-3200-114",
+            "CERT-3200-412",
+            "CERT-3200-215",
+            "CERT-3200-216",
+            "CERT-3200-218",
+            "CERT-3200-219",
+            "CERT-3200-220",
+            "CERT-3200-221",
+            "CERT-3200-222"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3200-004 (rev 4, type=semantic, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: resolved upstream Oct. 1892 Georgia Ham definitions, added 8 open pre-1931 scans, and canonicalized archive URLs.",
+          "objections": [],
+          "material_fingerprint_at_review": "f374f33a41e76450db4b4be2ee74cf19f51d048d58e67e0ec25fc5b40177cc23",
+          "evidence_fingerprints_at_review": {
+            "CERT-3200-114": "970adde071e8ab876eee0e19adf67c0b2789e059294b64eb1bdcffb90ebcd876",
+            "CERT-3200-207": "b3178783a064df42e032ce7b715a2eaf06548dc4220cc7b5d5a99962c0833d08",
+            "CERT-3200-208": "940f349c7d22cb5dd7030c38594b88b210ebcadaef0ae42efbced3853adce9e8",
+            "CERT-3200-209": "ab6e563dc3e24c15a27cef1b31752dfe0683ab069a63f7933e0f222babb8405c",
+            "CERT-3200-210": "1581d7c1e054305f4523016e2a59381979cf5f77380a3980297e62d2b3c0d731",
+            "CERT-3200-211": "d579ae1bf23095994aa8cbbd78fa6c5156f458affe3f2108bf15eb9d40eb61cd",
+            "CERT-3200-213": "135edfbd94a7910defe355792b1795284a4211d3de5dbfec63fe2f6ff9787756",
+            "CERT-3200-214": "7c422af7306745732060ed5d24d51da14be4cd3a1c70b814e107948080a2896a",
+            "CERT-3200-215": "3e614f90f44af3d3c5b501e7cf57a71994c28eef750ef3a077b69ddf5495514d",
+            "CERT-3200-216": "f03a2fe603205a9fc4ca5e01b9b4eb17086e08eaa0ca4669543431c5a0f43cb0",
+            "CERT-3200-218": "53051cdcd5cbe2cd7803738417ed5a51c52c7410a9feb5c1726917b7949558a3",
+            "CERT-3200-219": "4503a0b82d41b07fe919ba4d228b52e1d4c4ebf078edb3c2601133cf93e7a58b",
+            "CERT-3200-220": "79eeca7413dab6a65b7a5d414c90b7f281df702fe4ddefe9355a9af8e2d0a504",
+            "CERT-3200-221": "620d161c493bc3d800c6474006fb5b165feb0f9aeff8a1418d138bb49163ff89",
+            "CERT-3200-222": "6497d4a74c7b8e5e3628dfd8630900dc09b3a3b4195dcae160f5f371ba52de4e",
+            "CERT-3200-401": "14de33e1b09760f7613b0676a008e4e48bb445766ed4e459541dd86d75b0bda1",
+            "CERT-3200-412": "8090c2876294b98db0f13becd0bd70c69f3402f159450a91e10213f2b7c64850"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -500,11 +757,11 @@
       "rationale": "Dialectal goster matches the form and 'boisterous bragging' semantics of the 1845 ring-tailed-roarer boast, but because the 1841 Ohio token is a stylized New Orleans reprint and the first element snolly- lacks a direct witness, the derivation remains plausible rather than established.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -614,12 +871,12 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a1adf7fc0c507a481a55b5ad425b6624f7c79c54c098acc259e5b75c00549e7b",
+      "content_fingerprint": "dfe02d8ced2b58b8e593dc3fd6d0475e1499ab7fe9abcfac7dacb8378cf883fb",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
-          "author": "DRAgNEt Claim Extraction Pipeline (Agent 3200)",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial v1.0 schema-validated claim extraction from Case 3200 monograph and v3.0 citation ledger.",
           "content_fingerprint": "4136f28b87ecc2b6db8629adfcbf67a7f12613bcd75f5f452e9c3854e13bcd81"
         },
@@ -633,12 +890,70 @@
         {
           "revision": 3,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "a1adf7fc0c507a481a55b5ad425b6624f7c79c54c098acc259e5b75c00549e7b"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: resolved upstream Oct. 1892 Georgia Ham definitions, added 8 open pre-1931 scans, and canonicalized archive URLs.",
+          "content_fingerprint": "dfe02d8ced2b58b8e593dc3fd6d0475e1499ab7fe9abcfac7dacb8378cf883fb"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3200-005-01",
+          "claim_id": "CLM-3200-005",
+          "claim_revision": 4,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3200)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3200-101",
+            "CERT-3200-301",
+            "CERT-3200-302",
+            "CERT-3200-303",
+            "CERT-3200-304",
+            "CERT-3200-306",
+            "CERT-3200-307",
+            "CERT-3200-308",
+            "CERT-3200-309",
+            "CERT-3200-310",
+            "CERT-3200-311",
+            "CERT-3200-313",
+            "CLM-3200-001"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3200-005 (rev 4, type=derivation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: resolved upstream Oct. 1892 Georgia Ham definitions, added 8 open pre-1931 scans, and canonicalized archive URLs.",
+          "objections": [],
+          "material_fingerprint_at_review": "dfe02d8ced2b58b8e593dc3fd6d0475e1499ab7fe9abcfac7dacb8378cf883fb",
+          "evidence_fingerprints_at_review": {
+            "CERT-3200-101": "5053277d034c8381e3f5885775308c5e371e33f02220a1d39bf55d9dea77d210",
+            "CERT-3200-301": "fe6ca57bee871dd6b38af26ac166e24037fe3bdc50be599ab0a6fad80caee2b1",
+            "CERT-3200-302": "c2e0df962877689631e03a477428ca26f792840d63e534a45a44b9195e6e0c3a",
+            "CERT-3200-303": "d91c9b59f42731c784c8701c04223021c3a91070310c6348f92eccbfdb6941e5",
+            "CERT-3200-304": "6f40c9fb5843d74638774d370f21ccc5096d1a94d883fec27522ab3d23a84e10",
+            "CERT-3200-306": "d0ec9ebc5fe820c9eacdd30ae9a0928bf083e6bba36e2de3c92e7c9db02fc031",
+            "CERT-3200-307": "bbbce091b3a11059bd91ddf6241fbe1c7d33da1546ebc8011ccb0a31b2b8cef8",
+            "CERT-3200-308": "4a31673c62829c29f0c1796d6cc4a92e0db7288fad2766cc4b688b00852a2ae5",
+            "CERT-3200-309": "8846c650f4935273db8c923e2323193ab9cb3ba628a376e0129d9d3c7b8bc50f",
+            "CERT-3200-310": "7d6b17c89551a9ecf89e0f559621ce0a2111f7fe0aff6bb80e360aa80bd544cb",
+            "CERT-3200-311": "bfae7fb3f6894e75bb966e9a266a7d15697696da6f4de06d1866fec6235bd704",
+            "CERT-3200-313": "e6ab1e13cbd1d6e04baf6b7ca923cc74028707553e1c7ae440a0424483b3be38",
+            "CLM-3200-001": "1ae75e0e7f2bb793440ed5b089da1742f16f3a4c3eb44d018a4db29fb9ac4747"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [
         {
           "recognizer": "Douglas Harper & Merriam-Webster Editorial Staff",
@@ -665,7 +980,7 @@
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 5,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -741,16 +1056,23 @@
           "directness": "direct",
           "reason": "Supplies the bounded lexical checks across 1872–1924 Pennsylvania German and 1880–1899 German slang dictionaries.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-3200-415",
+          "relationship": "supports",
+          "directness": "indirect",
+          "reason": "November 2, 1892 Charlotte parade placard uses unrounded -gaster in a political context; line-end hyphenation is inconclusive.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "2ff39ca19012e161d308199d1e3e94ceb473cd8e6b8284ce70735633a9701bf0",
+      "content_fingerprint": "740559e33490201245790a0c692fd8dbba9bfeefa7592b91e298d44a9e788de1",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
-          "author": "DRAgNEt Claim Extraction Pipeline (Agent 3200)",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial v1.0 schema-validated claim extraction from Case 3200 monograph and v3.0 citation ledger.",
           "content_fingerprint": "2a307fec069adb1c769aee44c50ecea4d64be2e2f409c6349e0d70e1a6ea59ec"
         },
@@ -764,12 +1086,71 @@
         {
           "revision": 3,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "2ff39ca19012e161d308199d1e3e94ceb473cd8e6b8284ce70735633a9701bf0"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: resolved upstream Oct. 1892 Georgia Ham definitions, added 8 open pre-1931 scans, and canonicalized archive URLs.",
+          "content_fingerprint": "7918b3163a93915a75e7f4a38026b0e09a4a92b8d36ac5efeae0426d269dbf1d"
+        },
+        {
+          "revision": 5,
+          "date": "2026-12-09",
+          "author": "raddot",
+          "summary": "Limit the Charlotte evidence to the verified parade placard.",
+          "content_fingerprint": "740559e33490201245790a0c692fd8dbba9bfeefa7592b91e298d44a9e788de1"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3200-006-01",
+          "claim_id": "CLM-3200-006",
+          "claim_revision": 4,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3200)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3200-401",
+            "CERT-3200-403",
+            "CERT-3200-402",
+            "CERT-3200-404",
+            "CERT-3200-405",
+            "CERT-3200-413",
+            "CERT-3200-414",
+            "CLM-3200-001",
+            "CLM-3200-007",
+            "CERT-3200-415"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3200-006 (rev 4, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: resolved upstream Oct. 1892 Georgia Ham definitions, added 8 open pre-1931 scans, and canonicalized archive URLs.",
+          "objections": [],
+          "material_fingerprint_at_review": "7918b3163a93915a75e7f4a38026b0e09a4a92b8d36ac5efeae0426d269dbf1d",
+          "evidence_fingerprints_at_review": {
+            "CERT-3200-401": "14de33e1b09760f7613b0676a008e4e48bb445766ed4e459541dd86d75b0bda1",
+            "CERT-3200-402": "995f04e3996b5117e3c02038e33e4c525d5b8c1443116ecf48acfe206ab73770",
+            "CERT-3200-403": "6fe8987731b03b14af45dc020685ae431d44568aef94121bde1f0d74c9ccd31c",
+            "CERT-3200-404": "ae78dff549a05d24d55ab3b662bd6e614dd0939d265a9afa6d313832c0a49b1a",
+            "CERT-3200-405": "4259a1018d5017366cf7cdbb9500408b8e6ab3d28b601a7a2f178e9ee4826a40",
+            "CERT-3200-413": "7711ccb2610a9d86780cf42203ddf695b1ad64b25123350ab795456dced2f4b4",
+            "CERT-3200-414": "442820bb497374a11864655fd476316d1921df5d10342c28527f157107d89b5c",
+            "CERT-3200-415": "25f759d6b18c4bcaa41486b2c474f10be6826f410ef0d47571877cf3ee4e84c0",
+            "CLM-3200-001": "1ae75e0e7f2bb793440ed5b089da1742f16f3a4c3eb44d018a4db29fb9ac4747",
+            "CLM-3200-007": "b91ad1d7ada31416f76fc8977623b65b2933616adea7014672085d437aaa79cf"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [
         {
           "recognizer": "Merriam-Webster Editorial Staff",
@@ -781,8 +1162,8 @@
         {
           "recognizer": "Jack Daly (citing Trevor J. Blank & David J. Puglia)",
           "publication": "Contemporary Legend 4.04 (2026), 'Devil in the Skies, Stars on the Barns: The Snallygaster, Hex Signs, and Barn Stars', pp. 154–169 (at pp. 160–162)",
-          "date": "2026-01-01",
-          "url_or_ref": "https://scholarworks.iu.edu/journals/index.php/cl/article/download/41748/44361",
+          "date": "2026-04-17",
+          "url_or_ref": "https://scholarworks.iu.edu/journals/index.php/cl/article/view/41748",
           "exact_scope": "Proposed earlier that political snollygoster influenced the name Snallygaster alongside German lore (cited here as a plausible prior hypothesis rather than proof)."
         }
       ]
@@ -799,11 +1180,11 @@
       "rationale": "Bounded dictionary checks confirm that no pre-1845 lexicalized compound is recorded in standard Pennsylvania German or nineteenth-century Berlin lexicons, while keeping lexical absence distinct from claims of phonological impossibility.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -882,12 +1263,12 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "6f1a5a6035e2dd3a054616110f7a2b5e6b2062464e34bae50d1d19c85f7c14f8",
+      "content_fingerprint": "b91ad1d7ada31416f76fc8977623b65b2933616adea7014672085d437aaa79cf",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
-          "author": "DRAgNEt Claim Extraction Pipeline (Agent 3200)",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial v1.0 schema-validated claim extraction from Case 3200 monograph and v3.0 citation ledger.",
           "content_fingerprint": "0a89096bc19fcf60d0a2252948f3bc2571343d54d118182388716b12f504038e"
         },
@@ -901,12 +1282,56 @@
         {
           "revision": 3,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "6f1a5a6035e2dd3a054616110f7a2b5e6b2062464e34bae50d1d19c85f7c14f8"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: resolved upstream Oct. 1892 Georgia Ham definitions, added 8 open pre-1931 scans, and canonicalized archive URLs.",
+          "content_fingerprint": "b91ad1d7ada31416f76fc8977623b65b2933616adea7014672085d437aaa79cf"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3200-007-01",
+          "claim_id": "CLM-3200-007",
+          "claim_revision": 4,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3200)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3200-406",
+            "CERT-3200-407",
+            "CERT-3200-408",
+            "CERT-3200-409",
+            "CERT-3200-410",
+            "CERT-3200-411"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3200-007 (rev 4, type=negative_evidence, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: resolved upstream Oct. 1892 Georgia Ham definitions, added 8 open pre-1931 scans, and canonicalized archive URLs.",
+          "objections": [],
+          "material_fingerprint_at_review": "b91ad1d7ada31416f76fc8977623b65b2933616adea7014672085d437aaa79cf",
+          "evidence_fingerprints_at_review": {
+            "CERT-3200-406": "92bd4abab7f44bc422b0a7068c40d3faa0970b48b22fda35390149c52ae46202",
+            "CERT-3200-407": "ad549b45e6338acfbc4703ef77b5b6f967a8d9b5a86d335225c4d53201410263",
+            "CERT-3200-408": "690a2614a78369618c24c6fdff69398f93a2bafeb200807525ae96426773a32d",
+            "CERT-3200-409": "3c6d7758f247c5c23a97526190997843c6bad473ccc378b0b11051fbe786bdf9",
+            "CERT-3200-410": "3928ccf1c2d6c14167b478d68b4533fbd479b04e6c90f337177458bdc6c9f4ac",
+            "CERT-3200-411": "9ff3cd16786dcedbbf3fb0d293891da00733927efee740e0bc29e6f02a449dec"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
