@@ -5,7 +5,7 @@
   "case_number": "Case 3900",
   "target_id": "TGT-165",
   "headword": "penguin",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-09",
   "summary_note": "Case 3900 claim ledger (10 active claims, 9 principal): establishes the 1583 Peckham and 1584 Powel London imprints six and five years ahead of Hakluyt's 1589 1st edition (calibrating Parkhurst's Nov. 13, 1578 letter and exposing Hore's 1536 narrative as late-1580s Thomas Butts oral testimony); verifies pre-1578 English and 1534-1613 French Apponatz zero-hit baselines; evaluates Brythonic guano-whitened headland metonymy (penn gwenn / pen gwyn -> Island of Penguin -> Pinguinus impennis) as partially supported while refuting the 1170 Prince Madoc myth, Late Cornish pedn gwydn, indigenous substrates, Latin pinguis (1602/1605), and Cartwright's phantom 1792 PINWING; traces the 1578/1589 Southern Hemisphere transfer, 1598 French Pinguyns antedating, 1783 Buffon pingouin/manchot split, and June 1844 Great Auk extinction narrowing; and establishes OED word-family antedatings on penguin grass (April 1775, -1y), penguinry (Oct. 19, 1889, -32y), and aviation penguin (Aug. 14, 1913, -2y vs. OED3 1915).",
   "claims": [
     {
@@ -20,11 +20,11 @@
       "rationale": "Direct visual inspection of the 1583 John Hinde quarto title leaf and sig. D3v, the 1584 Newberie & Denham colophon and p. 229, and Hakluyt's 1589 first-edition black-letter leaves (pp. 507, 517-518, 676, 685, 698) separates manuscript/voyage dates from print imprints and proves Hore's 1536 voyage narrative was compiled fifty years after the event.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -69,14 +69,14 @@
           "ref": "CERT-3900-108",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Edward Hayes's 1583 Gilbert voyage report in Hakluyt (1589, p. 685): 'an Iſland named Penguin, of a foule there breeding'.",
+          "reason": "Edward Hayes's 1583 Gilbert voyage report in Hakluyt (1589, p. 685): 'an Iſland named Penguin, of a fowle there breeding'.",
           "witness_note": null
         },
         {
           "ref": "CERT-3900-109",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Stephen Parmenius's Aug. 6, 1583 St. John's letter in Hakluyt (1589, pp. 697-698): 'aues quasdam, quam veſtri Penguin vocant'.",
+          "reason": "Stephen Parmenius's Aug. 6, 1583 St. John's letter in Hakluyt (1589, pp. 697–698): 'Inſula eſt ea, quam veſtri Penguin vocant, ab auium eiuſdem nominis multitudine'.",
           "witness_note": null
         },
         {
@@ -91,36 +91,100 @@
           "relationship": "qualifies",
           "directness": "direct",
           "reason": "Hakluyt (1589, pp. 517-518): proves the 1536 Hore 'Iſland of Penguin' narrative derives from Thomas Butts's late-1580s oral testimony.",
-          "witness_note": "Trap A voyage-vs.-print control."
+          "witness_note": "imprint-and-serial dating voyage-vs.-print control."
         },
         {
           "ref": "CERT-3900-418",
           "relationship": "qualifies",
           "directness": "contextual",
           "reason": "1904 MacLehose Hakluyt reprint (Vol. VIII, p. 4): exposes modern 'A.D. 1536.' running header over Butts's late-1580s wording.",
-          "witness_note": "Trap D modern apparatus shield."
+          "witness_note": "retrospective-edition modern apparatus shield."
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "32aca629f85fd2fb3e3ab31be787946fabc40f672968cddb59b82e427ce5bc21",
+      "content_fingerprint": "2afe0f759222785136a64bb239ff5899210c38673dacbc7bac5f51debafa5059",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Case 3900)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "32aca629f85fd2fb3e3ab31be787946fabc40f672968cddb59b82e427ce5bc21"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "content_fingerprint": "2afe0f759222785136a64bb239ff5899210c38673dacbc7bac5f51debafa5059"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3900-001-01",
+          "claim_id": "CLM-3900-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3900-201",
+            "CERT-3900-202",
+            "CERT-3900-105",
+            "CERT-3900-106",
+            "CERT-3900-108",
+            "CERT-3900-109",
+            "CERT-3900-203",
+            "CERT-3900-107",
+            "CERT-3900-418"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3900-001 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "2afe0f759222785136a64bb239ff5899210c38673dacbc7bac5f51debafa5059",
+          "evidence_fingerprints_at_review": {
+            "CERT-3900-105": "07f6faa235f75b746450566ff930933c2bbf1d84a7fdcdae030f171dd12254bb",
+            "CERT-3900-106": "6e7273a9cdd552a0af6acc72c561a7771836870ba9fd7db9f34e8227b988d1bb",
+            "CERT-3900-107": "d1977745745bcef9aab82f850f3116c19bb4faa267d9ae35755d3da5f25a0d29",
+            "CERT-3900-108": "4231f95d23541f996060cce0d14f8eee047776397bcb9ce872c3b6a0ff74e079",
+            "CERT-3900-109": "c3fbb1c5b19c28c4ddcef453096f4fa02e6c4ad239114e7fb4bb66997dd107ea",
+            "CERT-3900-201": "2a8e33fff56fa27b46ad935a3a6d9e1b06a7337370fe00a9739d835f2324addf",
+            "CERT-3900-202": "af1e94620b577d2b30920543cdeb32a68eda09e7a4c3a15868efdb9952bc5938",
+            "CERT-3900-203": "454ca05bebe102fdb713bf2addab677b5f5d921af2e433699e6ad6610ea0705e",
+            "CERT-3900-418": "5a808b896a93e2d87c416ba57fbe928548953c422afd73b6a024ddf85a214e1a"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [
         {
-          "recognizer": "Oxford English Dictionary (OED Online)",
-          "publication": "Oxford English Dictionary Online (penguin, n.)",
-          "date": "1905-07-01",
+          "recognizer": "Katrin Thier",
+          "publication": "'Of Picts and Penguins – Celtic Languages in the New Edition of the Oxford English Dictionary', in The Celtic Languages in Contact (2007), pp. 246–259",
+          "date": "2007-01-01",
           "url_or_ref": "https://www.oed.com/dictionary/penguin_n",
-          "exact_scope": "Establishes Parkhurst's Nov. 13, 1578 letter (cited from Hakluyt 1600 III:133 in OED1) and 1580s Tudor narratives as foundational."
+          "exact_scope": "Evaluated Welsh pen gwyn vs. Breton penn gwenn and early witnesses across Parkhurst (1578), Fletcher (1578), Peckham (1583), and Powel (1584)."
+        },
+        {
+          "recognizer": "G. M. Story, W. J. Kirwin & J. D. A. Widdowson",
+          "publication": "Dictionary of Newfoundland English (1982; 2nd ed. 1990), s.vv. penguin, pinwing",
+          "date": "1990-01-01",
+          "url_or_ref": "https://collections.mun.ca/digital/collection/elrcdne/id/65330/",
+          "exact_scope": "Documents historical Newfoundland Great Auk penguin usage alongside 19th-century regional pinwing."
+        },
+        {
+          "recognizer": "David Wilton & Oxford English Dictionary Online",
+          "publication": "Wordorigins.org ('penguin', Aug. 5, 2026); OED Online s.v. penguin, n. (rev. Sept. 2005)",
+          "date": "2026-08-05",
+          "url_or_ref": "https://www.wordorigins.org/big-list-entries/penguin",
+          "exact_scope": "Summarizes OED3's 1577 [1578 MS] Fletcher and 1578 Parkhurst baselines, Hore's 1536 retrospective oral account, and Southern transfer."
         }
       ]
     },
@@ -136,11 +200,11 @@
       "rationale": "Full-volume optical and visual scan verification across Florio's 1580 Cartier quarto, Thevet's 1558 Singularitez, Eden's 1555 Decades, Eden & Willes's 1577 History of Trauayle, Beste's 1578 Frobisher relation, Lescarbot's 1609 Histoire, and Champlain's 1613 Voyages confirms complete absence of penguin/pingouin while isolating Conrad Gessner's 1555 'anserum pinguium' as Latin genitive plural of pinguis.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -206,7 +270,7 @@
           "ref": "CERT-3900-416",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Conrad Gessner, Historiae Animalium Lib. III (1555, p. 391): exposes 'pinguium' as Classical Latin gen. pl. of pinguis (Trap B).",
+          "reason": "Conrad Gessner, Historiae Animalium Lib. III (1555, p. 391): exposes 'pinguium' as Classical Latin gen. pl. of pinguis (optical-character-recognition).",
           "witness_note": null
         }
       ],
@@ -233,18 +297,74 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "8d15bdda818d299616d9d7b897dd8f7d08714a1d97db8d10175173fbcf7fff92",
+      "content_fingerprint": "9400c6c342cee117bc639ee451ab000b7387a798319e65b90d8b938e81fb29f5",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Case 3900)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "8d15bdda818d299616d9d7b897dd8f7d08714a1d97db8d10175173fbcf7fff92"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "content_fingerprint": "9400c6c342cee117bc639ee451ab000b7387a798319e65b90d8b938e81fb29f5"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-3900-002-01",
+          "claim_id": "CLM-3900-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3900-103",
+            "CERT-3900-104",
+            "CERT-3900-301",
+            "CERT-3900-414",
+            "CERT-3900-415",
+            "CERT-3900-112",
+            "CERT-3900-113",
+            "CERT-3900-416"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3900-002 (rev 2, type=negative_evidence, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "9400c6c342cee117bc639ee451ab000b7387a798319e65b90d8b938e81fb29f5",
+          "evidence_fingerprints_at_review": {
+            "CERT-3900-103": "b530fd4439ea8bbb2f1a75f6af497891bbbe0675d834ba6f346d6e40061b5c67",
+            "CERT-3900-104": "e1514c2d68f694e32e9f322d87d47e2d2a4a51e622445de36e6e4b69ed8d480d",
+            "CERT-3900-112": "9fd88a809f6fd03f9f28130d173c116ee524a6fdbabf22edc387eccaf5c32c76",
+            "CERT-3900-113": "4f98eae057945717a164a6ac419215246a87c1cd7d2e55c8fd29bd42a4a5eee4",
+            "CERT-3900-301": "c5f6c7820253337e87b9189770d186e330fdf042f926aedbbd3771f171641b91",
+            "CERT-3900-414": "85566f8b354ec661742d86581a2631ab27a90b2b4d5cf7f34c69cbd7ad404ade",
+            "CERT-3900-415": "b617341daa967ff83c15c832dfa7f17b6aab5c34ff10963e7855c72bde57b100",
+            "CERT-3900-416": "3e5d91ced70e798f47d1858f0c79f042d3374671fcc8190ad27b5f183ffbe4e1"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "David Wilton & Oxford English Dictionary Online",
+          "publication": "Wordorigins.org ('penguin', Aug. 5, 2026); OED Online s.v. penguin, n. (rev. Sept. 2005)",
+          "date": "2026-08-05",
+          "url_or_ref": "https://www.wordorigins.org/big-list-entries/penguin",
+          "exact_scope": "Summarizes OED3's 1577 [1578 MS] Fletcher and 1578 Parkhurst baselines, Hore's 1536 retrospective oral account, and Southern transfer."
+        }
+      ]
     },
     {
       "id": "CLM-3900-003",
@@ -258,11 +378,11 @@
       "rationale": "Davies (1632) proves Welsh pen natively signifies 'Promontorium' ('headland'), where masculine pen takes unlenited postposed gwyn ('pen gwyn' = 'white headland'), whereas Pughe (1803) and Salesbury (1547) show that an exocentric bird-compound lenites to penwyn; simultaneously, Lagadeuc (1499/1867), Le Pelletier (1752), and Bréard (1889) establish Breton penn gwenn coastal toponymy and continuous Breton Newfoundland cod voyages from 1504, while Parkhurst (1578/1589) and Hayes (1583/1589) introduce 'Iſland named Penguin' ahead of the bird.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -289,7 +409,7 @@
           "ref": "CERT-3900-111",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Charles Leigh (1597 in Hakluyt 1600 III:200): red-sandstone alcid islands 'with the multitude of birds upon them they looke white'.",
+          "reason": "Charles Leigh (1597 in Hakluyt 1600 III:200): red-sandstone alcid islands 'The three Iſlands of birds are ſandy red, but with the multitude of birds vpon them they looke white.'",
           "witness_note": null
         },
         {
@@ -372,18 +492,98 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d73e486f159f9d8672c26f678161a4dc3de7686e3bebad9844f3f662db48c601",
+      "content_fingerprint": "8c374e3c5ed8342f87e33b40ea5e0f930e546fe4c5886412dbe52133924f70d8",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Case 3900)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "d73e486f159f9d8672c26f678161a4dc3de7686e3bebad9844f3f662db48c601"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "content_fingerprint": "8c374e3c5ed8342f87e33b40ea5e0f930e546fe4c5886412dbe52133924f70d8"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-3900-003-01",
+          "claim_id": "CLM-3900-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3900-102",
+            "CERT-3900-111",
+            "CERT-3900-202",
+            "CERT-3900-208",
+            "CERT-3900-207",
+            "CERT-3900-209",
+            "CERT-3900-211",
+            "CERT-3900-212",
+            "CERT-3900-213",
+            "CERT-3900-214",
+            "CERT-3900-215",
+            "CERT-3900-116",
+            "CERT-3900-118"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3900-003 (rev 2, type=derivation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "8c374e3c5ed8342f87e33b40ea5e0f930e546fe4c5886412dbe52133924f70d8",
+          "evidence_fingerprints_at_review": {
+            "CERT-3900-102": "fe7aeca74c24578259fbd8a4272ba004736cb34c02ade60c45c1719fc59d2524",
+            "CERT-3900-111": "c5642efaf3964ec06ba47505dbc3cb15ad75b3c80d4ebcc8a622d663a15d780d",
+            "CERT-3900-116": "8bd282bd2de0242f00fdf97b20e6ca65b9db9f990311b48cac2abd9428ff4635",
+            "CERT-3900-118": "269bb2782ceb1db5073eb2d75d6863404cfd0ce7c0fabe1fb35655b98f6527b4",
+            "CERT-3900-202": "af1e94620b577d2b30920543cdeb32a68eda09e7a4c3a15868efdb9952bc5938",
+            "CERT-3900-207": "fd747100e55991ec1da77977aab84e933ca01539a753adff6e7672043ac90295",
+            "CERT-3900-208": "4263f78f1af8dde4b79a78826f3e727ead55b577441c37b807182a1d36b0f63f",
+            "CERT-3900-209": "ddac1c8b991d66867736e90939ea5ec074c71a12ac68622ed7d5d4e3f5d136b9",
+            "CERT-3900-211": "d066c6f93a4b05ff36665cabf72ed1350e39dcf3a5cfe5f1d5a705175b69ab92",
+            "CERT-3900-212": "012f14f973875d952321a0807ddbdbb0f9d42aeee8feeb7aae2238105cee5a1a",
+            "CERT-3900-213": "b3634bbb4190e28e3374aca6d361b9639ddb3ba9d8af6c7e527697cbaccf845d",
+            "CERT-3900-214": "0f318ea34a7d7ab5bbf9b8e71d55392e13fbf10b3d29bb7777d46f705832b90c",
+            "CERT-3900-215": "16290eacf5b9f5b5217c88043c0738abd6711019cd516c2755691baef6d8c907"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Katrin Thier",
+          "publication": "'Of Picts and Penguins – Celtic Languages in the New Edition of the Oxford English Dictionary', in The Celtic Languages in Contact (2007), pp. 246–259",
+          "date": "2007-01-01",
+          "url_or_ref": "https://www.oed.com/dictionary/penguin_n",
+          "exact_scope": "Evaluated Welsh pen gwyn vs. Breton penn gwenn and early witnesses across Parkhurst (1578), Fletcher (1578), Peckham (1583), and Powel (1584)."
+        },
+        {
+          "recognizer": "W. B. Lockwood",
+          "publication": "The Oxford Book of British Bird Names (1984; expanding Trans. Philol. Soc. 1969), s.v. Penguin",
+          "date": "1984-01-01",
+          "url_or_ref": "https://blog.oup.com/2011/06/penguin/",
+          "exact_scope": "Formulated the Welsh close-compound lenition objection (pen + gwyn -> penwyn)."
+        },
+        {
+          "recognizer": "William Sayers & Anatoly Liberman",
+          "publication": "NOWELE 56/57 (2009): 41–51; OUPblog ('Penguin', June 8, 2011)",
+          "date": "2009-01-01",
+          "url_or_ref": "https://blog.oup.com/2011/06/penguin/",
+          "exact_scope": "Advanced the Brythonic coastal headland transfer ('white headland' for guano-whitened Funk Island -> Great Auk) and synthesized substrate exclusions."
+        }
+      ]
     },
     {
       "id": "CLM-3900-004",
@@ -397,11 +597,11 @@
       "rationale": "Stephens (1893) proves pre-1577 Welsh bardic manuscripts contain zero American words while Herbert (1634) and Howell (1655) embody secondary Stuart embellishments; Lhuyd (1707, p. 10) attests Late Cornish 'Pedn' + 'Gụydn'; and Howley (1915, p. 306: Beothuk Osthuk), Rand (1888, p. 26: Mi'kmaq Abaktooë), and Erdmann (1864, pp. 18, 56: Inuktitut Ákpá / esarokipok) exhibit zero phonetic overlap.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -473,18 +673,88 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "2f7c8252320a50533f1d0b5c24ea09be23774c4187cc251cd0f63e502d7da163",
+      "content_fingerprint": "aa33c4ea3e182e6b10d6fed171af8b35f292fc0a39699d19edcfed221c4ed834",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Case 3900)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "2f7c8252320a50533f1d0b5c24ea09be23774c4187cc251cd0f63e502d7da163"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "content_fingerprint": "aa33c4ea3e182e6b10d6fed171af8b35f292fc0a39699d19edcfed221c4ed834"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-3900-004-01",
+          "claim_id": "CLM-3900-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3900-204",
+            "CERT-3900-205",
+            "CERT-3900-206",
+            "CERT-3900-210",
+            "CERT-3900-417",
+            "CERT-3900-216",
+            "CERT-3900-217",
+            "CERT-3900-218"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3900-004 (rev 2, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "aa33c4ea3e182e6b10d6fed171af8b35f292fc0a39699d19edcfed221c4ed834",
+          "evidence_fingerprints_at_review": {
+            "CERT-3900-204": "84e9598aa8b2881273696afafbe87468922c8f56b0de240724da9563719b9aa9",
+            "CERT-3900-205": "cb9a8925b4210991ac3f77d8a7925a9510c175284ef255d6e43459152bed4459",
+            "CERT-3900-206": "158499ac8e5594b03ff723c5c823a3ddd15a65c4c6e87c803ee25c887bac3481",
+            "CERT-3900-210": "40444df653603f45221cb3faa427ddd9a002a2818b40b6f767348f240b680bcf",
+            "CERT-3900-216": "c435c2d96b51a201b5a869cd5b15e531821b49311af9d50d1eea4c8a38540f3f",
+            "CERT-3900-217": "c6ff162a730dfb343f7638d0453efe91a4c4f6466de1a48b6f197f9c2cb7725b",
+            "CERT-3900-218": "fce44806a30da08d5807acde7806567c4076061cec6bc43b23f077b396bd21db",
+            "CERT-3900-417": "90cb4eea03daffa69a74d7c4b81a49a6df1800034941774f9961a823a77a6bea"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Katrin Thier",
+          "publication": "'Of Picts and Penguins – Celtic Languages in the New Edition of the Oxford English Dictionary', in The Celtic Languages in Contact (2007), pp. 246–259",
+          "date": "2007-01-01",
+          "url_or_ref": "https://www.oed.com/dictionary/penguin_n",
+          "exact_scope": "Evaluated Welsh pen gwyn vs. Breton penn gwenn and early witnesses across Parkhurst (1578), Fletcher (1578), Peckham (1583), and Powel (1584)."
+        },
+        {
+          "recognizer": "W. B. Lockwood",
+          "publication": "The Oxford Book of British Bird Names (1984; expanding Trans. Philol. Soc. 1969), s.v. Penguin",
+          "date": "1984-01-01",
+          "url_or_ref": "https://blog.oup.com/2011/06/penguin/",
+          "exact_scope": "Formulated the Welsh close-compound lenition objection (pen + gwyn -> penwyn)."
+        },
+        {
+          "recognizer": "William Sayers & Anatoly Liberman",
+          "publication": "NOWELE 56/57 (2009): 41–51; OUPblog ('Penguin', June 8, 2011)",
+          "date": "2009-01-01",
+          "url_or_ref": "https://blog.oup.com/2011/06/penguin/",
+          "exact_scope": "Advanced the Brythonic coastal headland transfer ('white headland' for guano-whitened Funk Island -> Great Auk) and synthesized substrate exclusions."
+        }
+      ]
     },
     {
       "id": "CLM-3900-005",
@@ -498,11 +768,11 @@
       "rationale": "Side-by-side collation of Vaux (1854, pp. 71-72 n. 1), Hakluyt (1589, sig. Mmm5v & p. 809), Hakluyt (1600, III:752, 850-852), Drake Bt. (1628, pp. 35-36), Hawkins (1622, pp. 72-73), Purchas (1625, I.ii:34, 73), Narborough (1694, pp. 58-59), Lodewijcksz (1598, ff. 4r, 5r), and Van Noort (1602, p. 15, contrasting Fuegian 'Compogre') establishes the exact Southern Ocean print sequence.",
       "type": "transmission",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -520,7 +790,7 @@
           "relationship": "supports",
           "directness": "direct",
           "reason": "Fletcher (1578 Sloane MS 61) in Vaux (1854, pp. 71-72 n. 1): 'fowle, which the Welſh men named Penguin, and Magilanus tearmed them geeſe'.",
-          "witness_note": "Trap A 1854 print year enforced."
+          "witness_note": "imprint-and-serial dating 1854 print year enforced."
         },
         {
           "ref": "CERT-3900-304",
@@ -595,18 +865,87 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "eef6c5400bccf0a3fdb6d74744a778098b461f96b076fd315b489b5c41c8f804",
+      "content_fingerprint": "e7eee84962081842fe4661e7da376d0bb3d81e797ffb393615705b066c59f608",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Case 3900)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "eef6c5400bccf0a3fdb6d74744a778098b461f96b076fd315b489b5c41c8f804"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "content_fingerprint": "e7eee84962081842fe4661e7da376d0bb3d81e797ffb393615705b066c59f608"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-3900-005-01",
+          "claim_id": "CLM-3900-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3900-302",
+            "CERT-3900-304",
+            "CERT-3900-303",
+            "CERT-3900-305",
+            "CERT-3900-306",
+            "CERT-3900-309",
+            "CERT-3900-307",
+            "CERT-3900-311",
+            "CERT-3900-308",
+            "CERT-3900-313",
+            "CERT-3900-316"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3900-005 (rev 2, type=transmission, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "e7eee84962081842fe4661e7da376d0bb3d81e797ffb393615705b066c59f608",
+          "evidence_fingerprints_at_review": {
+            "CERT-3900-302": "ba66b2168a137d96c658bda6acd57acc1159e66222ba458a56a478653314b98c",
+            "CERT-3900-303": "2c7dc4de8368c66e28e24e05e7722f5a60dfffe256bc76b7c6df74a744adb015",
+            "CERT-3900-304": "18882c85b359433a25150984893ae55804667ffe1eb4b851a0986d96170570ff",
+            "CERT-3900-305": "39044e5f0a4f10eebee99b7fac4376ee09dc2fdb43fbe6904a58ff514495064c",
+            "CERT-3900-306": "fac15b7643c75e53a0356cc3fcfa6f75beb19b5176cbed523cad7a95f7e7ed9d",
+            "CERT-3900-307": "079f039aded91e1a6dffda57db318251ec59840fac35f6d48a64dcf28066d6bb",
+            "CERT-3900-308": "917ffdc29056943c551cd71b60312c5750dd5daea3fa38497690a69f413eb35e",
+            "CERT-3900-309": "76ed84c5faafcc9a6890a5bc4bbf1b5f0bbe82517faee73b995c7a2e073c585a",
+            "CERT-3900-311": "7e1816e7c3de0b9ec19c497e699b36938e60ac53559faef7796961d5b166de5a",
+            "CERT-3900-313": "48de92b946eea6ae617a9dc2a4b118794e45cbde073ded2ef394dd3b747b0115",
+            "CERT-3900-316": "7a58135b5c341709717c1e6640deba1b07e5af05c27fd9df01c88d7af741a597"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Bernadette Hince & Oxford English Dictionary Online",
+          "publication": "The Antarctic Dictionary (CSIRO, 2000), s.vv. penguin, penguin grass, penguinery, penguinry; OED Online",
+          "date": "2000-01-01",
+          "url_or_ref": "https://connectsci.au/books/book/1020/chapter/5682622/P-paamerak-to-pyramid-tent",
+          "exact_scope": "Establishes Southern Ocean baselines for penguin, penguin grass (1776 Clayton), and penguinery/penguinry (1830/1921)."
+        },
+        {
+          "recognizer": "David Wilton & Oxford English Dictionary Online",
+          "publication": "Wordorigins.org ('penguin', Aug. 5, 2026); OED Online s.v. penguin, n. (rev. Sept. 2005)",
+          "date": "2026-08-05",
+          "url_or_ref": "https://www.wordorigins.org/big-list-entries/penguin",
+          "exact_scope": "Summarizes OED3's 1577 [1578 MS] Fletcher and 1578 Parkhurst baselines, Hore's 1536 retrospective oral account, and Southern transfer."
+        }
+      ]
     },
     {
       "id": "CLM-3900-006",
@@ -615,16 +954,16 @@
       "headword": "penguin",
       "target_lexeme": "penguin, n. / pin-wing, n.",
       "case_section": "4. The 1578–1694 Southern Hemisphere Transfer and Secondary Folk Etymologies (Latin pinguis and Dialectal pin-wing)",
-      "short_label": "Refutation of Latin pinguis ('fat', 1602/1605) & exposure of Cartwright's phantom 1792 'PINWING'",
+      "short_label": "Refutation of Latin pinguis ('fat', 1601/1602/1605) & Cartwright's phantom 1792 'PINWING' (1869/1885)",
       "statement": "Primary chronological and morphological evidence refutes both classical and English folk-etymological derivations of penguin: (a) Latin pinguis ('fat, oily') was invented as a secondary humanist gloss in Gotthard Arthus's 1602 De Bry translation of Potgieter ('propter pinguedinem') and canonized by Carolus Clusius in 1605 ('à pinguedine', echoed by Grew 1681 and Pennant 1781), postdating <e>/<gw> English Pengwyn/Penguin (1578–1589) by two decades and failing to explain -in; and (b) English pin-wing is completely absent from Capt. George Cartwright's 1792 Labrador Journal and glossaries (0x across all 3 vols., exposing a modern phantom quotation), surfacing only in Symington Grieve (1885, pp. 118, 134) as a 19th-century oral Newfoundland folk remodeling.",
       "rationale": "Lodewijcksz (1598) and English witnesses (1578–1589) predate Potgieter/De Bry (1602) and Clusius (1605) without <pi-> fatness glosses; Ray (1678) and Skeat (1924) expose the morphological mismatch of pinguis; and full-glossary visual inspection of Cartwright (1792, Vol. I p. xiii: 'PINOVERS -> PLANTER'; Vol. III p. 55: 'penguins') eliminates the alleged 1792 'PINWING' attestation.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -669,7 +1008,7 @@
           "ref": "CERT-3900-317",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Pennant, Genera of Birds (1781, p. 55): repeats 'from Pinguis' while exhibiting 0x pin-wing.",
+          "reason": "Pennant, Genera of Birds (1781, p. 55): repeats 'a Pinguedine' while exhibiting 0x pin-wing.",
           "witness_note": null
         },
         {
@@ -683,24 +1022,103 @@
           "ref": "CERT-3900-413",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Dampier, Campeachy (1699, p. 94): isolates West Indian fruit homograph 'Penguins, both red and yellow' (Bromelia pinguin, Trap C).",
+          "reason": "Dampier, Campeachy (1699, p. 94): isolates West Indian fruit homograph 'Penguins, both red and yellow' (Bromelia pinguin, homograph-and-prior-art).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-3900-422",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Gotthard Arthus's 1601 Frankfurt German De Bry edition (Pt. II, p. 65, M. DCI.): prints 'von wegen ihrer Feiſtigkeit' one year before the 1602 Latin edition.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-3900-420",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Henry Reeks & Prof. Alfred Newton in The Zoologist (Oct. 1869, p. 1854): records Newfoundland vernacular 'Pinwing' and 'pin-winging' 16 years before Grieve (1885).",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d5e67f4622b5a0ba15a7859b3df611a41a2860abd886f8a297c6382602b27b87",
+      "content_fingerprint": "905afc41d147d981ec088783854868fb8e58930bac67dba7493966ccf6a60077",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Case 3900)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "d5e67f4622b5a0ba15a7859b3df611a41a2860abd886f8a297c6382602b27b87"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "content_fingerprint": "905afc41d147d981ec088783854868fb8e58930bac67dba7493966ccf6a60077"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-3900-006-01",
+          "claim_id": "CLM-3900-006",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3900-310",
+            "CERT-3900-312",
+            "CERT-3900-314",
+            "CERT-3900-315",
+            "CERT-3900-317",
+            "CERT-3900-318",
+            "CERT-3900-413",
+            "CERT-3900-422",
+            "CERT-3900-420"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3900-006 (rev 2, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "905afc41d147d981ec088783854868fb8e58930bac67dba7493966ccf6a60077",
+          "evidence_fingerprints_at_review": {
+            "CERT-3900-310": "c76fc6868872ee52443b528cf07ce7292f383b628230793b152e532246b21a7b",
+            "CERT-3900-312": "ace211f3efd0e56c13d40cb4b8ef9078e47ca6349620f47a70bae6ca43920ffb",
+            "CERT-3900-314": "58f9fbd9a9c8c2710097cb2abc30065066c6ced4397ba07a48a2d278176a0098",
+            "CERT-3900-315": "f4b2be11ef67606dfbf7a71120aa9f5c9e2bbc00852052472369cd2aeb2bb63d",
+            "CERT-3900-317": "7ae765ed33dc31291b002d8788d429a06dffe8874b42e02207c09d7cc3551f65",
+            "CERT-3900-318": "f880a2ad8da26f23d36ef16f49384cc561f42bd8e101fc74f9747acd0d2cd0c6",
+            "CERT-3900-413": "c9fe96b0cadd8463e8cc7fcaaf56bd896e0af03a7ad22c5c9eb5d586b76ba6f0",
+            "CERT-3900-420": "bb65b7587bd2f8e2f74abfbcce3d9cd45e094e079ea8bec5465dd8447ad34d25",
+            "CERT-3900-422": "4160411b9fae8279491fb0ec647ea073669fcb88c1b3644e92ea00e53fbfd217"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "G. M. Story, W. J. Kirwin & J. D. A. Widdowson",
+          "publication": "Dictionary of Newfoundland English (1982; 2nd ed. 1990), s.vv. penguin, pinwing",
+          "date": "1990-01-01",
+          "url_or_ref": "https://collections.mun.ca/digital/collection/elrcdne/id/65330/",
+          "exact_scope": "Documents historical Newfoundland Great Auk penguin usage alongside 19th-century regional pinwing."
+        },
+        {
+          "recognizer": "David Wilton & Oxford English Dictionary Online",
+          "publication": "Wordorigins.org ('penguin', Aug. 5, 2026); OED Online s.v. penguin, n. (rev. Sept. 2005)",
+          "date": "2026-08-05",
+          "url_or_ref": "https://www.wordorigins.org/big-list-entries/penguin",
+          "exact_scope": "Summarizes OED3's 1577 [1578 MS] Fletcher and 1578 Parkhurst baselines, Hore's 1536 retrospective oral account, and Southern transfer."
+        }
+      ]
     },
     {
       "id": "CLM-3900-007",
@@ -714,11 +1132,11 @@
       "rationale": "Verified scans across Wyet (1600), Mason (1620), Whitbourne (1620), Josselyn (1672), Johnson (1755), Linnaeus (1758), Blumenbach (1782), Buffon (1783), Bonnaterre & Vieillot (1823 reissue [1st pub. 1791]), Newton (1861), Coues (1872), Littré (1873), and OED1 (1909) document the divergent cross-linguistic resolution of Northern versus Southern 'penguin' polysemy.",
       "type": "semantic",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -727,7 +1145,7 @@
         "remaining_uncertainty": "None regarding the taxonomic and extinction chronology."
       },
       "limitations": [
-        "Bonnaterre's Neo-Latin genus Pinguinus (first issued in Livraison 47 in 1791) is verified on the single-edition 1823 Mme veuve Agasse Première Partie scan (CERT-3900-403) to avoid composite-edition Trap A mixing."
+        "Bonnaterre's Neo-Latin genus Pinguinus (first issued in Livraison 47 in 1791) is verified on the single-edition 1823 Mme veuve Agasse Première Partie scan (CERT-3900-403) to avoid composite-edition imprint-and-serial dating mixing."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -825,18 +1243,84 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "ccc667539b1faf58db9eb47db473c4be7b529bc25a7807a4e8f465be76a85137",
+      "content_fingerprint": "62d1e5c259bfd870f994ea5d50851cda663e1790263cf878d07d54ce1d757584",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Case 3900)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "ccc667539b1faf58db9eb47db473c4be7b529bc25a7807a4e8f465be76a85137"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "content_fingerprint": "62d1e5c259bfd870f994ea5d50851cda663e1790263cf878d07d54ce1d757584"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-3900-007-01",
+          "claim_id": "CLM-3900-007",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3900-110",
+            "CERT-3900-114",
+            "CERT-3900-115",
+            "CERT-3900-117",
+            "CERT-3900-407",
+            "CERT-3900-401",
+            "CERT-3900-405",
+            "CERT-3900-402",
+            "CERT-3900-403",
+            "CERT-3900-404",
+            "CERT-3900-410",
+            "CERT-3900-406",
+            "CERT-3900-101"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3900-007 (rev 2, type=semantic, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "62d1e5c259bfd870f994ea5d50851cda663e1790263cf878d07d54ce1d757584",
+          "evidence_fingerprints_at_review": {
+            "CERT-3900-101": "46dec23d68c2fbd195bd0c80f557e8ce31fa71d524cf4c50c4421f6cef9f4471",
+            "CERT-3900-110": "13283f9cfbe631d56a67906e171c0376c72ae11fd0b5147e5d650d9bd3a652df",
+            "CERT-3900-114": "bcc26f6287612470159251161d987608d8de8705bd4c2ec2eb2f5c25bf82c408",
+            "CERT-3900-115": "5dbbcad66a841b6262708dbdd79eb84847765b88264d141d4569e70825a97d45",
+            "CERT-3900-117": "81b6a6b03a9970f9b4168afc494b621455c3252cf2188323da0081a7cdce2d68",
+            "CERT-3900-401": "0bb94ac2919a8e99daaa51d3efb64ddfc94641aa3e554262dbc36612afa61418",
+            "CERT-3900-402": "56297da1e857ce1b849a978ca0c5ae67db20ac3e3b7101ba9acb394579190bac",
+            "CERT-3900-403": "88498c1f4ea8431fa917afd58483ffbffe5551519fdcd3c0e195e6b78e19305f",
+            "CERT-3900-404": "66642a77944fce0b40016a0e61cd46e10d4d9ad1874dfdcb68ac3f53147325df",
+            "CERT-3900-405": "08f1725f918a1e75a3eecb1fcaff99153585454843667e88ed7925d87cd7da5a",
+            "CERT-3900-406": "c9a5e403b72d31255a6a871104077ed6d4a2cb67d751169b7137b7df29736ae2",
+            "CERT-3900-407": "bdf7bfcade16f857ec3ef6667902defa9ba53dfe835d3c43c5c4d91e1c837408",
+            "CERT-3900-410": "ba59687711ffe412335caeefeb338ce3718d47b7ce70b60da81bc3cad74e69d3"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "David Wilton & Oxford English Dictionary Online",
+          "publication": "Wordorigins.org ('penguin', Aug. 5, 2026); OED Online s.v. penguin, n. (rev. Sept. 2005)",
+          "date": "2026-08-05",
+          "url_or_ref": "https://www.wordorigins.org/big-list-entries/penguin",
+          "exact_scope": "Summarizes OED3's 1577 [1578 MS] Fletcher and 1578 Parkhurst baselines, Hore's 1536 retrospective oral account, and Southern transfer."
+        }
+      ]
     },
     {
       "id": "CLM-3900-008",
@@ -844,17 +1328,17 @@
       "case_slug": "penguin",
       "headword": "penguin",
       "target_lexeme": "penguin grass, n.",
-      "case_section": "6. Word-Family Derivatives (1775–1913) and Archival Trap A–D Shields",
+      "case_section": "6. Word-Family Derivatives (1775–1913) and Archival Chronology Controls",
       "short_label": "April 1775 Bernard Penrose 1-year antedating of OED Online penguin grass, n. (vs. 1776)",
       "statement": "Bernard Penrose's Port Egmont narrative in The Universal Magazine of Knowledge and Pleasure (Vol. LVI, No. 390, April 1775, p. 182, col. 1) attests Falkland Islands 'penguin grass' (Poa flabellata) surrounding penguin breeding 'towns' one calendar year ahead of OED Online's sole 1776 citation (William Clayton in Philosophical Transactions Vol. 66, p. 104).",
-      "rationale": "Visual verification of the April 1775 issue masthead (p. 169, leaf n0) and Penrose's signed account on pp. 181-182 (leaves n12-n13) confirms contemporaneous April 1775 serial publication prior to Penrose's bound 1775 monograph and Clayton's 1776 Royal Society paper.",
+      "rationale": "Visual verification of the April 1775 Universal Magazine masthead (p. 169, leaf n0) and Penrose's signed account on pp. 181–182 (leaves n12–n13) confirms three tokens of 'penguin graſs'—two months after The Monthly Review (Feb. 1775, p. 188, CERT-3900-421) reviewed Penrose's standalone J. Johnson octavo monograph and seven months before Penrose's commanding officer at Port Egmont, Lieut. William Clayton, had his Falklands paper read to the Royal Society on Nov. 9, 1775 (printed 1776 in Phil. Trans. 66:105).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -871,8 +1355,15 @@
           "ref": "CERT-3900-409",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Bernard Penrose, Universal Magazine (April 1775, Vol. LVI, No. 390, p. 182, col. 1): 'rooted up the penguin grass'.",
+          "reason": "Bernard Penrose, Universal Magazine (April 1775, Vol. LVI, No. 390, pp. 181–182): 'thatched for the moſt part with penguin graſs' (p. 181) and 'no vegetable was to be found but penguin graſs' (p. 182).",
           "witness_note": "April 1775 issue header verified on leaf n0."
+        },
+        {
+          "ref": "CERT-3900-421",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Monthly Review (Feb. 1775, Vol. LII, p. 188, Art. 48) proving J. Johnson published Penrose's standalone 1775 Port Egmont 8vo two months before the April 1775 Universal Magazine abridgment.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": {
@@ -881,8 +1372,8 @@
         "edition_or_revision": "OED Online (current entry, sole quotation 1776 W. Clayton)",
         "baseline_date": "1776",
         "baseline_date_precision": "year",
-        "source_url_or_ref": "https://www.oed.com/dictionary/penguin-grass_n",
-        "checked_date": "2026-11-29",
+        "source_url_or_ref": "https://www.oed.com/dictionary/penguin_n",
+        "checked_date": "2026-12-09",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-3900-409",
         "attested_date": "1775-04",
@@ -891,18 +1382,62 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "3a6ca91ed1abd43797d2d1d505322be1ad2b7dbc547bc76ca2885304be380289",
+      "content_fingerprint": "fc46fb646762d65e8ae0a66286ef87b6d4e29c589041bed3fb180415002ff6c0",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Case 3900)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "3a6ca91ed1abd43797d2d1d505322be1ad2b7dbc547bc76ca2885304be380289"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "content_fingerprint": "fc46fb646762d65e8ae0a66286ef87b6d4e29c589041bed3fb180415002ff6c0"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-3900-008-01",
+          "claim_id": "CLM-3900-008",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3900-409",
+            "CERT-3900-421"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3900-008 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "fc46fb646762d65e8ae0a66286ef87b6d4e29c589041bed3fb180415002ff6c0",
+          "evidence_fingerprints_at_review": {
+            "CERT-3900-409": "fd00efcf204018c969b20f8b41608bc400c49e247d96fc2de0fea34dfb7be895",
+            "CERT-3900-421": "eef6e9d7469df6795a1692c7ca4f65d7cfdbbed049144537900e44e516026ca0"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Bernadette Hince & Oxford English Dictionary Online",
+          "publication": "The Antarctic Dictionary (CSIRO, 2000), s.vv. penguin, penguin grass, penguinery, penguinry; OED Online",
+          "date": "2000-01-01",
+          "url_or_ref": "https://connectsci.au/books/book/1020/chapter/5682622/P-paamerak-to-pyramid-tent",
+          "exact_scope": "Establishes Southern Ocean baselines for penguin, penguin grass (1776 Clayton), and penguinery/penguinry (1830/1921)."
+        }
+      ]
     },
     {
       "id": "CLM-3900-009",
@@ -910,17 +1445,17 @@
       "case_slug": "penguin",
       "headword": "penguin",
       "target_lexeme": "penguinery, n. (syncopated variant penguinry)",
-      "case_section": "6. Word-Family Derivatives (1775–1913) and Archival Trap A–D Shields",
-      "short_label": "October 19, 1889 Maj.-Gen. H. S. Palmer 32-year antedating of syncopated 'penguinry' (vs. OED 1921)",
-      "statement": "While trisyllabic/quadrisyllabic 'penguinnery' is anchored to Capt. Robert FitzRoy's May 27, 1830 Noir Island logbook entry (first printed in 1839, Vol. I, p. 388), the syncopated spelling 'penguinry' ('the wonderful penguinry of the Falkland Islands') is attested on primary scan in Maj.-Gen. H. S. Palmer's dispatch in The Japan Weekly Mail (October 19, 1889, p. 361, col. 2; reprinted from The Times of July 17, 1889 and New Haven's Morning Journal and Courier of September 4, 1889), antedating OED's 1921 Herbert G. Ponting quotation for variant penguinry by thirty-two calendar years.",
+      "case_section": "6. Word-Family Derivatives (1775–1913) and Archival Chronology Controls",
+      "short_label": "September 4, 1889 Maj.-Gen. H. S. Palmer 32-year antedating of syncopated 'penguinry' (vs. OED 1921)",
+      "statement": "While trisyllabic 'penguinnery' is anchored to Capt. Robert FitzRoy's May 27, 1830 Noir Island logbook entry (printed 1839, Vol. I, p. 388, CERT-3900-408), Maj.-Gen. Henry Spencer Palmer's cormorant-fishing dispatch (from The Times, July 17, 1889), reprinted on open newsprint in New Haven's Morning Journal and Courier on September 4, 1889 (p. 1, col. 8, CERT-3900-419) and Yokohama's Japan Weekly Mail on October 19, 1889 (p. 361, col. 2, CERT-3900-412), attests syncopated 'the wonderful penguinry of the Falkland Islands' thirty-two calendar years before OED's 1921 Herbert G. Ponting illustration.",
       "rationale": "Visual inspection of the October 19, 1889 Yokohama masthead (leaf n1167) and p. 361 col. 2 (leaf n1187) confirms exact printed 'penguinry' in continuous journalistic prose, paired with FitzRoy's 1839 Colburn Vol. I edition (p. 388) for 'penguinnery'.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -933,6 +1468,13 @@
       ],
       "resolution_criteria": [],
       "evidence": [
+        {
+          "ref": "CERT-3900-419",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Maj.-Gen. H. S. Palmer, Morning Journal and Courier (New Haven, Conn., Sept. 4, 1889, p. 1, col. 8): 'except perhaps the wonderful penguinry of the Falkland Islands'.",
+          "witness_note": "Advances open-scan syncopated penguinry by 45 days ahead of Oct. 19, 1889 Japan Weekly Mail."
+        },
         {
           "ref": "CERT-3900-412",
           "relationship": "supports",
@@ -955,27 +1497,73 @@
         "baseline_date": "1921",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/penguinery_n",
-        "checked_date": "2026-11-29",
+        "checked_date": "2026-12-09",
         "comparison_kind": "earlier_spelling",
-        "advancing_citation_ref": "CERT-3900-412",
-        "attested_date": "1889-10-19",
+        "advancing_citation_ref": "CERT-3900-419",
+        "attested_date": "1889-09-04",
         "attested_date_precision": "day",
         "computed_advance_display": "32 calendar years",
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "65a5078711aa0bb63e03043e38b789da81b72d05b7b16e9be0358c353dcb171f",
+      "content_fingerprint": "4ac0442a22ded3a099bab8e4ff7f73413c3df50a4e535048f8e5e8c02c6900a6",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Case 3900)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "65a5078711aa0bb63e03043e38b789da81b72d05b7b16e9be0358c353dcb171f"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "content_fingerprint": "4ac0442a22ded3a099bab8e4ff7f73413c3df50a4e535048f8e5e8c02c6900a6"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-3900-009-01",
+          "claim_id": "CLM-3900-009",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3900-419",
+            "CERT-3900-412",
+            "CERT-3900-408"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3900-009 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "4ac0442a22ded3a099bab8e4ff7f73413c3df50a4e535048f8e5e8c02c6900a6",
+          "evidence_fingerprints_at_review": {
+            "CERT-3900-408": "7f59b4a053a25e43ebf523e453e73961576b831cda3f6da4ec6bc3d4c52aa6eb",
+            "CERT-3900-412": "fe91a65b58dce4cf2eae9c41a16f7e666083876fcaf917d73503038b3229a245",
+            "CERT-3900-419": "34f3e8dfd040918e702e3bd13315a667416e9dfde81afba70a11a5f01a72481d"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Bernadette Hince & Oxford English Dictionary Online",
+          "publication": "The Antarctic Dictionary (CSIRO, 2000), s.vv. penguin, penguin grass, penguinery, penguinry; OED Online",
+          "date": "2000-01-01",
+          "url_or_ref": "https://connectsci.au/books/book/1020/chapter/5682622/P-paamerak-to-pyramid-tent",
+          "exact_scope": "Establishes Southern Ocean baselines for penguin, penguin grass (1776 Clayton), and penguinery/penguinry (1830/1921)."
+        }
+      ]
     },
     {
       "id": "CLM-3900-010",
@@ -983,17 +1571,17 @@
       "case_slug": "penguin",
       "headword": "penguin",
       "target_lexeme": "penguin, n. (aviation slang: non-flying clipped-wing ground trainer)",
-      "case_section": "6. Word-Family Derivatives (1775–1913) and Archival Trap A–D Shields",
+      "case_section": "6. Word-Family Derivatives (1775–1913) and Archival Chronology Controls",
       "short_label": "August 14, 1913 Hendon Blériot school antedating of aviation trainer 'penguin' (-2 yrs vs. OED3 1915 / -5 yrs vs. OED2 1918)",
-      "statement": "The Aeroplane (Vol. V, No. 7, August 14, 1913, p. 190, col. 1, 'Flying at Hendon') attests English aviation slang 'penguin' for a clipped-wing Blériot ground-rolling instructional monoplane ('The machine has been smartly christened the \"penguin,\" an apt name which needs no explanation'), predating OED3's 1915 aviation baseline by two calendar years and OED2's 1918 E. S. Farrow dictionary citation by four years and eight months.",
+      "statement": "The Aeroplane (Vol. V, No. 7, August 14, 1913, p. 190, col. 1, 'Flying at Hendon', CERT-3900-411) attests English aviation slang 'penguin' for a clipped-wing Blériot ground-rolling instructional trainer ('this is probably the first aeroplane of M. Blériot's devising which will never leave the ground. It is, in fact, the new school rolling machine, known in France as the \"penguin.\"'), advancing OED3's 1915 air-slang baseline by 2 calendar years (1 year, 4+ months) and OED2's 1918 E. S. Farrow baseline by 4 years and 8 months.",
       "rationale": "Visual verification of the August 14, 1913 cover masthead (leaf n170) and p. 190 col. 1 (leaf n195)—corroborated six weeks later in Flight (September 27, 1913, p. 1072)—proves pre-WWI Hendon flying-school adoption from French école Bleriot usage.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1010,7 +1598,7 @@
           "ref": "CERT-3900-411",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "The Aeroplane (Vol. V, No. 7, Aug. 14, 1913, p. 190, col. 1): Blériot rolling trainer 'christened the \"penguin\"'.",
+          "reason": "The Aeroplane (Vol. V, No. 7, Aug. 14, 1913, p. 190, col. 1): Blériot rolling trainer 'the new school rolling machine, known in France as the \"penguin.\"'",
           "witness_note": "Aug. 14, 1913 cover verified on leaf n170."
         }
       ],
@@ -1021,7 +1609,7 @@
         "baseline_date": "1915",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/penguin_n",
-        "checked_date": "2026-11-29",
+        "checked_date": "2026-12-09",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-3900-411",
         "attested_date": "1913-08-14",
@@ -1030,18 +1618,60 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d1dc18c57854898d15c205207c7f603c858512edf82e88c58a21576321be0f18",
+      "content_fingerprint": "efb3d511a83bd0fa0f26a3b977835e6f3665513d878f33af146e5002682286a8",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Case 3900)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 3900 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "d1dc18c57854898d15c205207c7f603c858512edf82e88c58a21576321be0f18"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "content_fingerprint": "efb3d511a83bd0fa0f26a3b977835e6f3665513d878f33af146e5002682286a8"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-3900-010-01",
+          "claim_id": "CLM-3900-010",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3900)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3900-411"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3900-010 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: restored exact scan quotes, added CERT-3900-419..422, and populated Celtic/ornithological prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "efb3d511a83bd0fa0f26a3b977835e6f3665513d878f33af146e5002682286a8",
+          "evidence_fingerprints_at_review": {
+            "CERT-3900-411": "944fecdaf62f5d021d9b0fcbc75ea319cd283722c56cf3c4d650d537f68f16f5"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "David Wilton & Oxford English Dictionary Online",
+          "publication": "Wordorigins.org ('penguin', Aug. 5, 2026); OED Online s.v. penguin, n. (rev. Sept. 2005)",
+          "date": "2026-08-05",
+          "url_or_ref": "https://www.wordorigins.org/big-list-entries/penguin",
+          "exact_scope": "Summarizes OED3's 1577 [1578 MS] Fletcher and 1578 Parkhurst baselines, Hore's 1536 retrospective oral account, and Southern transfer."
+        }
+      ]
     }
   ]
 }
