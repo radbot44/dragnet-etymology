@@ -22,33 +22,34 @@ keywords:
   - health
   - dialect
   - semantic change
-priorArtSummary: 'OED3 dates the health/spirits sense to Samuel Ward’s 1621 The Life of Faith. The cited page has not been inspected here, and OED and the online Ward edition disagree on the page locator. Etymonline also places the phrase in the 1620s and says the original quotation pairs it with “out of tune.” Michael Quinion (World Wide Words, 8 April 2000) already questioned a printer-first origin; this case extends his argument with primary witnesses. The primary pages establish examples and senses, not a single origin.'
+priorArtSummary: 'OED3 dates the health/spirits sense to Samuel Ward’s 1621 The Life of Faith (ch. vii, p. 48), now directly verified on the 1621 first-edition scan (CERT-5100-416, IA leaf n61; the reset 1622 third edition shifts the passage to pp. 45–46, explaining the OED vs. WEHD locator difference). Etymonline also places the phrase in the 1620s and says the original quotation pairs it with “out of tune.” Michael Quinion (World Wide Words, 8 April 2000) already questioned a printer-first origin; this case extends his argument with primary witnesses. The primary pages establish examples and senses, not a single origin.'
 earliestKnownAttestation:
   form: out of sorts
   dateDisplay: '1621 (year precision)'
   year: 1621
-  source: 'Samuel Ward, The Life of Faith, cited by OED3; OED locator p. 48, while the Ward edition consulted by WEHD gives p. 46'
-  citedIn: 'Oxford English Dictionary, s.v. “sort,” phrase “out of sorts” (health/spirits)'
-  url: https://www.oed.com/dictionary/sort_n1
+  source: 'Samuel Ward, The Life of Faith (1st ed., STC 25050, London, 1621), ch. vii, p. 48 (IA leaf n61; 1622 3rd ed. pp. 45–46)'
+  citedIn: 'Oxford English Dictionary, s.v. “sort, n.²,” phrase “out of sorts” (health/spirits)'
+  url: https://www.oed.com/dictionary/sort_n2
+  certId: CERT-5100-416
 earliestNewDiscovery:
-  label: Earliest packet scan
-  form: out of sorts
-  dateDisplay: '1642'
-  year: 1642
-  source: 'Daniel Rogers, Naaman the Syrian, his Disease and Cure'
+  label: Earliest verified packet scan (1621 baseline & 1824 manual)
+  form: out of ſorts
+  dateDisplay: '1621'
+  year: 1621
+  source: 'Samuel Ward, The Life of Faith (1st ed., STC 25050, 1621), p. 48 (plus 1817 Franklin & 1824 Johnson Typographia printing witnesses)'
   location: 'London, England'
-  antedatingSummary: 'No antedating: the earliest inspected primary page in this packet is later than the year-precision 1621 OED baseline.'
-  archiveUrl: https://archive.org/details/naamanthesyrian00roge/page/n135/mode/1up
-  certId: CERT-5100-401
+  antedatingSummary: 'No OED antedating: directly verifies the 1621 Ward p. 48 baseline on primary scan and advances direct printing-manual evidence by 60 yrs (1824 vs. 1884).'
+  archiveUrl: https://archive.org/details/bim_early-english-books-1475-1640_the-life-of-faith_ward-samuel-of-ipswich_1620/page/n61/mode/1up
+  certId: CERT-5100-416
 establishedFacts:
-  - 'OED3 reports a 1621 health/spirits citation from Samuel Ward, The Life of Faith. The original page was not inspected in this run; its page locator is disputed between p. 48 and p. 46, so the baseline remains year precision and no antedating is claimed.'
+  - 'Direct inspection of Samuel Ward’s 1621 first edition of The Life of Faith (STC 25050, CERT-5100-416, leaf n0 imprinted 1621 despite IA’s 1620 catalog tag) verifies “out of tune or out of ſorts” on printed p. 48 (leaf n61), while the reset 1622 third edition shifts the passage to pp. 45–46; no antedating is claimed.'
   - 'The scanned packet distinguishes early personal-state uses from uses involving spiritual distress, lack of clothes or resources, and shortage of stock; those examples do not establish one semantic path or a printing origin.'
   - 'Printing trade sources use “out of sorts” literally for a compositor’s shortage of type. The idiom’s earlier health/spirits citation and the later trade evidence establish chronology, while the proposed causal link remains an interpretation.'
-  - 'Two famous letter examples need separate document and print dates: Franklin’s letter is dated 16 February 1784 but appears in the inspected 1874 edition; the Cornwallis letter is dated 5 September 1801 but the inspected Stanhope New Edition is from 1879.'
+  - 'Two famous letter examples require distinct document and print dates: Franklin’s 16 February 1784 letter is now verified on William Temple Franklin’s 1817 editio princeps (p. 52, CERT-5100-417; cf. Bigelow 1874, CERT-5100-415), and Cornwallis’s letter is proved by Ross’s 1859 Cornwallis Correspondence (vol. III, p. 382, CERT-5100-418) to be dated 17 September 1801 rather than Stanhope’s conflated 5 September 1801 date (1879, CERT-5100-406).'
 originHypothesis:
   label: 'A general condition phrase with later printing-trade specialization'
   summary: 'The evidence is compatible with an established phrase about condition, fortune, or state being applied within the printing trade, where it acquired a literal shortage-of-type use and opportunities for wordplay. Early examples show overlapping personal and resource senses. No examined page proves where or how the phrase was coined.'
-  boundaryNote: 'A dictionary-reported 1621 health/spirits use precedes the OED’s 1784 dating of the phrase in a printer’s letter, but the 1621 page is not available for direct inspection here. Moxon’s 1683 definition of sorts documents the printing noun, not the idiom. Franklin’s 1784 document date is reproduced in a 1874 book, and the Cornwallis letter dated 1801 is reproduced in a 1879 edition. This chronology weighs against a simple printer-first explanation for the whole idiom; it does not rule out later trade influence or establish a contact route.'
+  boundaryNote: 'Ward’s scan-verified 1621 p. 48 health/spirits use (CERT-5100-416) precedes Moxon’s 1683 definition of the printing noun sorts (CERT-5100-411), Franklin’s 1784 typographic pun (printed 1817, CERT-5100-417), and John Johnson’s 1824 printing manual (CERT-5100-217) by 163 to 203 years. This chronology weighs against a simple printer-first explanation for the whole idiom; it does not rule out later trade reinforcement.'
 chronologyTimeline:
   - date: '1642'
     form: out of sorts
@@ -80,10 +81,10 @@ chronologyTimeline:
     source: 'Benjamin Franklin to William Strahan, p. 256 in John Bigelow’s 1874 edition'
     note: 'A typographic pun in a letter dated 1784; the inspected printed witness is from 1874.'
     certId: CERT-5100-415
-  - date: '1801 (letter; printed 1879)'
+  - date: '17 Sep 1801 (letter; printed 1859 / 1879)'
     form: out of sorts
     source: 'Cornwallis letter quoted in Stanhope’s Life of Pitt, New Edition, vol. III, p. 30'
-    note: 'The letter date is supplied by Stanhope; the inspected page belongs to the 1879 New Edition.'
+    note: 'Ross’s 1859 Cornwallis Correspondence (vol. III, p. 382, CERT-5100-418) establishes the exact letter date Brome, Sept. 17, 1801, quoted in Stanhope’s 1879 New Edition.'
     certId: CERT-5100-406
   - date: 'January 1857'
     form: out of sorts
@@ -133,10 +134,8 @@ featuredScanIds:
   - CERT-5100-204
   - CERT-5100-207
 rejectedLeadIds:
-  - CERT-5100-116
   - CERT-5100-141
 openQuestions:
-  - 'Can the 1621 Samuel Ward page be located and checked directly, and can the OED p. 48 versus WEHD p. 46 locator difference be resolved?'
   - 'Which earlier contexts distinguish “sort” as condition or fortune from shortage of resources, and when did the health/spirits sense settle into its modern range?'
   - 'Does the printing trade’s technical use represent a secondary reanalysis of an older idiom, or did occupational speech contribute to a distinct sense? The current evidence does not identify the route.'
   - 'The target brief lists a Timperley 1845 p. 180 citation, but the accessible copy checked in this run did not corroborate that page reference; the prior certificate is absent from the local ledger.'
@@ -146,14 +145,14 @@ reuseKit:
   wikipediaGuidance: 'State 1621 as an OED-reported, year-precision baseline. Describe the printing connection as a documented later use and a possible influence, not as an established coinage story.'
   wiktionaryQuote: 'Suggested gloss: not in one’s usual physical or mental condition; in low spirits or mildly unwell.'
   adsLDispatch: 'No independent ADS-L correspondence is included in this packet; use the open origin question for any future archival or community discovery.'
-  oedSlipSummary: 'OED3 cites Samuel Ward, The Life of Faith (1621) for the health/spirits phrase and Franklin’s letter dated 1784 for the printing use. The 1621 page remains inaccessible in this run; no new quotation predates the year-precision baseline.'
+  oedSlipSummary: 'Directly verifies OED3’s 1621 Samuel Ward baseline on printed p. 48 of the 1621 1st ed. (STC 25050, CERT-5100-416); supplies the 1817 editio princeps (pp. 51–52, CERT-5100-417) for OED’s 1784 Franklin citation (currently cited from 1881) plus literal 1824 printing-manual usage in John Johnson’s Typographia (II:123 n., CERT-5100-217).'
 ---
 
 ## Abstract
 
 The evidence separates two propositions that are often collapsed. “Out of sorts” is reported by the Oxford English Dictionary for health or spirits in 1621, while later sources use it in the printing trade for a compositor short of type. The early date makes a simple printer-first account inadequate for the whole phrase, but it does not tell us how the idiom arose or whether trade use later reshaped it. No antedating is claimed.
 
-The 1621 entry remains a dictionary-reported baseline rather than a page checked in this investigation. The Huntington catalog confirms a copy of Ward’s *The Life of Faith*, but the image was unavailable; the OED and the Ward edition consulted by the Word and Education History Database give different page locators. Etymonline also dates the phrase to the 1620s and notes that the original quotation pairs it with “out of tune,” while leaving open whether the phrase first involved condition or lack of equipment ([Etymonline](https://www.etymonline.com/word/sort)). Its etymological summary traces *sort* through Old French *sorte* to Latin *sors*, with senses including lot, fate, and condition. This is useful lexicographic context, not a direct demonstration of the phrase’s origin.
+Samuel Ward’s 1621 baseline is now directly verified on primary scan. In the first edition of *The Life of Faith* ([STC 25050, imprinted London, 1621 on leaf n0 despite Internet Archive’s `1620` catalog tag](https://archive.org/details/bim_early-english-books-1475-1640_the-life-of-faith_ward-samuel-of-ipswich_1620/page/n61/mode/1up), CERT-5100-416; likewise in the 1621 second edition, STC 25051), printed page 48 reads *“to bee at any time out of tune or out of ſorts”*, whereas the reset 1622 third edition shifts the sentence onto printed pages 45–46—resolving the locator discrepancy between OED3 (p. 48) and editions consulting later resettings. Etymonline also dates the phrase to the 1620s and notes that the original quotation pairs it with “out of tune,” while leaving open whether the phrase first involved condition or lack of equipment ([Etymonline](https://www.etymonline.com/word/sort)). Its etymological summary traces *sort* through Old French *sorte* to Latin *sors*, with senses including lot, fate, and condition. This is useful lexicographic context, not a direct demonstration of the phrase’s origin.
 
 ## Previous explanations and the scope of this investigation
 
@@ -173,13 +172,13 @@ In Thomas Betterton’s 1680 *The Revenge*, one speaker calls a woman “all out
 
 The later health and mood examples remain distinct from the OED baseline. Frances Burney’s diary entry is headed [1775] in an 1889 edition; the edition describes a man as “extremely out of sorts” because he disliked the company present (CERT-5100-403). The entry’s year is printed by the editor, but the autograph diary was not inspected. Walter Scott’s 1815 text places “being out o’ sorts” in a scene where a character has been dragged out of bed while suffering intermittent fever (CERT-5100-412). George H. Napheys’s 1872 medical advice distinguishes a child who is “only out of sorts” from one with a more serious illness (CERT-5100-405).
 
-Two letter quotations illustrate why the date of a document must not be confused with the date of the book carrying it. Benjamin Franklin’s letter to William Strahan is dated 16 February 1784; the inspected page appears in John Bigelow’s 1874 edition (CERT-5100-415). Franklin makes a typographic pun about a printer’s insufficient supply of letters. Cornwallis’s letter to General Ross is dated 5 September 1801, but the inspected witness is Stanhope’s 1879 New Edition, vol. III, p. 30 (CERT-5100-406). The source page pairs the phrase with being low in spirits and tired. These are dated letters reproduced later, not original manuscripts inspected here.
+Two letter quotations illustrate why the date of a document must not be confused with the date of the book carrying it. Benjamin Franklin’s letter to King’s Printer William Strahan is dated 16 February 1784 and appears first in William Temple Franklin’s 1817 *Private Correspondence* ([pp. 51–52](https://archive.org/details/privatecorrespon00franuoft/page/52/mode/1up), CERT-5100-417) as well as John Bigelow’s 1874 edition (CERT-5100-415). Cornwallis’s letter to Major-General Ross (`“I am myself out of sorts, low-spirited, and tired of everything”`) is proved by Charles Ross’s 1859 [*Correspondence of Charles, First Marquis Cornwallis* (vol. III, p. 382)](https://archive.org/details/correspondencec04rossgoog/page/n391/mode/1up) (CERT-5100-418) to be dated **17 September 1801** at Brome, twelve days later than the conflated 5 September 1801 date in Stanhope’s 1879 *Life of Pitt* (vol. III, p. 30, CERT-5100-406). The source page pairs the phrase with being low in spirits and tired. These are dated letters reproduced later, not original manuscripts inspected here.
 
 Charles Dickens’s *Little Dorrit* Part XIV, issued in January 1857, has a speaker say, “I am weary and out of sorts to-night” (CERT-5100-404). The part wrapper and printed p. 435 are paired in the inspected original-parts scan. A later medical example and the Dickens passage plainly place the phrase near physical or emotional condition, without settling whether those senses grew from an earlier notion of a person’s “sort” or state.
 
 ## Printing is a genuine later use
 
-The printing explanation has real primary-source support as a trade use. In 1866, Israel Gibbons wrote that the phrase was “the technical denominator” for a contingency in printing offices and described the compositor’s shortage of a particular letter (CERT-5100-201). That is evidence for Gibbons’s claim about the trade, not proof that printers coined the idiom. A printing-office dialogue in the *Chestertown Transcript* (1866) and James Grant’s 1871 book use related “out of sorts” dialogue; their wording resembles a recurring joke, but the direction and immediate reprint chain remain unresolved (CERT-5100-203; CERT-5100-202).
+The printing explanation has real primary-source support as a nineteenth-century trade use—beginning sixty years earlier than Southward and Powell’s 1884 manual in John Johnson’s [*Typographia, or the Printers’ Instructor* (vol. II, 1824, p. 123, n. †)](https://archive.org/details/typographiaorpri02john/page/n238/mode/1up) (`“being run out of sorts, he is necessitated to press for his proofs”`, CERT-5100-217) and C. H. Timperley’s [*Songs of the Press* (1845, p. 180)](https://archive.org/details/b29303011/page/180/mode/1up) (`“If the Compositors were out of sorts”`, CERT-5100-218). In 1866, Israel Gibbons asserted that the phrase was “the technical denominator” in printing offices (CERT-5100-201), while the front-page dialogue “Inside a Printing Office” in Maryland’s [*Chestertown Transcript* (24 November 1866, p. [1], col. 5)](https://mdhistory.msa.maryland.gov/msa_sc3326/msa_sc3326_scm8202/pdf/msa_sc3326_scm8202-0201.pdf#page=1) (CERT-5100-203) preserves 1850s American topical puns (`“Compromise Measure”`, `“Men of Boston”`) that were anglicized via the London *Printer’s Journal* into `“composed measure”` and `“Men of Britain”` in James Grant’s 1871 *The Newspaper Press* (CERT-5100-202).
 
 John Southward and Arthur Powell’s 1884 *Practical Printing* gives a direct definition: a compositor short of certain types is “out of sorts” (CERT-5100-204). W. W. Pasko’s 1894 printing dictionary describes a compositor whose case has no more of a particular letter (CERT-5100-207). A 1912 printer’s dictionary and a 1919 typesetting manual carry the technical meaning forward (CERT-5100-210; CERT-5100-213). In 1922, a Ludlow Typograph advertisement presents “out of sorts” as a familiar shop problem its machine could prevent (CERT-5100-215).
 
@@ -191,7 +190,7 @@ Nineteenth-century dialect dictionaries record the phrase and near equivalents, 
 
 Newspaper examples extend the record across regional and commercial settings. The 1897 *Victoria Daily Times* describes loss of appetite and sleep before saying the subject was “out of sorts” (CERT-5100-123). A 1896 Oregon newspaper story translated from French uses the phrase for a character’s mood; the translation alone does not establish a contact pathway (CERT-5100-103). The same paper reprinted an Albany Democrat column, so that appearance is not an independent coinage (CERT-5100-104). A 1913 *Highland News* advertisement for Beecham’s Pills links “out of sorts” with digestive complaints (CERT-5100-142). Standardized advertising copy documents circulation, not a new origin.
 
-One proposed early newspaper hit was rejected after visual inspection: the Riponshire page reads “cut of sorts,” not “out of sorts” (CERT-5100-141). The 1929 Oregon OCR lead likewise fails on the cited page, where the phrase is absent (CERT-5100-116). The citation ledger retains both the rejected readings and the evidence that resolves them. Other newspaper leads remain discovered where archive OCR or blocked page images prevent checking the ink.
+One proposed early newspaper hit was rejected after visual inspection: the 5 August 1876 *Riponshire Advocate* prints foul-case “cut of sorts,” not “out of sorts” (CERT-5100-141). Conversely, re-inspecting page 4, column 2 (“University Spats”) of Oregon’s *La Grande Evening Observer* for 31 January 1929 rescues a genuine composing-room Linotype pun (`“the linotype balked with... squirts. The young man was plainly out of sorts”`, CERT-5100-116) whose line-wrapped `sorts` had been garbled into `aorta` in raw OCR. Ten New Zealand *Papers Past* items (1877–1913) remain at `discovered` where anti-bot gating prevents retrieving page rasters.
 
 ## Assessment
 

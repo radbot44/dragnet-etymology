@@ -5,7 +5,7 @@
   "case_number": "Case 1600",
   "target_id": "TGT-104",
   "headword": "hokum",
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-12-08",
   "summary_note": "Claim-level evidence ledger for Case 1600 (hokum): separates 28 October 1899 New York Clipper hokum, n. (deduplicating CERT-1600-106 and CERT-1600-206 as one witness), 1913 hoke, n., 1918 hoke, v., and 1919 hokey, adj. antedatings from hocus × bunkum blending and 1856 Punch Cockney oakum rebuttals.",
   "claims": [
     {
@@ -14,7 +14,7 @@
       "case_slug": "hokum",
       "headword": "hokum",
       "target_lexeme": "hokum, n.",
-      "case_section": "Section 1: Theatrical Noun Antedating",
+      "case_section": "2. Primary-Source Chronology: From 1899 Booking Cards to Variety's \"Oakum\" Controversy",
       "short_label": "28 October 1899 New York Clipper antedating of theatrical hokum, n. (vs. OED 1917)",
       "statement": "Ed. Bryan and Madge Norman's professional card in The New York Clipper attests theatrical 'hokum' on 28 October 1899, eighteen calendar years before OED's unrevised 1917 baseline for 'hokum, n.' (and more than six years before Roy L. McCardell's 20 January 1906 Evening World feature).",
       "rationale": "Direct scan inspection of the 28 October 1899 New York Clipper (p. 732, col. 4) verifies lowercase theatrical 'hokum' in a vaudeville performers' advertisement.",
@@ -24,7 +24,7 @@
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -33,7 +33,7 @@
         "remaining_uncertainty": "OED's 1917 New York Sun baseline is recorded at year precision."
       },
       "limitations": [
-        "CERT-1600-106 and CERT-1600-206 document this single 28 October 1899 advertisement and count as one historical witness."
+        "CERT-1600-106 and CERT-1600-206 document this single 28 October 1899 advertisement and count as one historical witness; OED's 1917 New York Sun baseline is recorded at year precision (18 calendar years)."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -75,7 +75,7 @@
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "0d24c32206c4629e24bf2f6d79fdc148a08de4a26d8f539dfbc95181ff4dc3a3",
+      "content_fingerprint": "7d90c305ecbb9513e79153b729d33f5729a416a952b04e6788de9b660b913ba9",
       "revision_history": [
         {
           "revision": 1,
@@ -83,6 +83,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hokum.",
           "content_fingerprint": "0d24c32206c4629e24bf2f6d79fdc148a08de4a26d8f539dfbc95181ff4dc3a3"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with hokum.md Section 2 heading and standardized 18-calendar-year OED comparison note.",
+          "content_fingerprint": "7d90c305ecbb9513e79153b729d33f5729a416a952b04e6788de9b660b913ba9"
         }
       ],
       "reviews": [
@@ -113,6 +120,36 @@
             "CERT-1600-106": "bf5347b27c6382c6dc827280bc5dbd0f323e56c7e2d1872fbaeacdf21ca15d67"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-1600-001-02",
+          "claim_id": "CLM-1600-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1600-106",
+            "CERT-1600-101",
+            "CERT-1600-102"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1600-001 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section with hokum.md Section 2 heading and standardized 18-calendar-year OED comparison note.",
+          "objections": [],
+          "material_fingerprint_at_review": "7d90c305ecbb9513e79153b729d33f5729a416a952b04e6788de9b660b913ba9",
+          "evidence_fingerprints_at_review": {
+            "CERT-1600-101": "37acdcc91d792d40d12f6ad9200a2a5fc463d4a4b776da2b776627789bc55807",
+            "CERT-1600-102": "2e9c6f1dd20e036396a0422d53d92857fa035c737a30b0609913f711f187adee",
+            "CERT-1600-106": "31db4313701804c5f09feb2b8dc17f42e907666b69df80799d4a214019f0d683"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -123,17 +160,17 @@
       "case_slug": "hokum",
       "headword": "hokum",
       "target_lexeme": "hokum, n.",
-      "case_section": "Section 1: Witness Deduplication & Edition Gate",
-      "short_label": "Single-witness identity of CERT-1600-106/206 (28 Oct 1899) and seven additional duplicate/edition pairs",
-      "statement": "CERT-1600-106 and CERT-1600-206 document the exact same 28 October 1899 New York Clipper advertisement (one historical witness, not two), seven additional cross-shard pairs duplicate identical print occurrences (111=207, 112=210, 114=212, 115=216, 116=217, 121=221, 119=222 plus 118=318 and 304=316), and CERT-1600-119/222 expose a 1929 T. S. Denison rear catalog bound behind a 1906 copyright page.",
+      "case_section": "1. Prior Scholarship and Lexicographical Baseline",
+      "short_label": "Single-witness identity of CERT-1600-106/206 (28 Oct 1899) and nine additional duplicate/edition pairs",
+      "statement": "CERT-1600-106 and CERT-1600-206 document the exact same 28 October 1899 New York Clipper advertisement (one historical witness, not two), nine additional cross-record pairs document identical print occurrences (111=207, 112=210, 114=212, 115=216, 116=217, 121=221, 119=222, 118=318, and 304=316), and CERT-1600-119/222 expose a c. 1929 T. S. Denison rear catalog bound behind Mayme Riddle Bitney's 1906 copyright page.",
       "rationale": "Explicit deduplication enforces DRAgNEt's witness-counting rule that multiple citation records for the same print occurrence never inflate independent witness counts.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -257,11 +294,39 @@
           "directness": "direct",
           "reason": "Companion record for the 1929 Denison catalog bound in Bitney (1906).",
           "witness_note": "Duplicate of CERT-1600-119."
+        },
+        {
+          "ref": "CERT-1600-118",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "6 Dec 1856 Punch p. 222 witness paired with full-page plate CERT-1600-318.",
+          "witness_note": "Same 6 Dec 1856 Punch occurrence as CERT-1600-318."
+        },
+        {
+          "ref": "CERT-1600-318",
+          "relationship": "qualifies",
+          "directness": "direct",
+          "reason": "Companion upright-title plate for 6 Dec 1856 Punch p. 222.",
+          "witness_note": "Duplicate witness of CERT-1600-118."
+        },
+        {
+          "ref": "CERT-1600-304",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1857 Cambrian Journal Vol. IV, p. 194 Tenby mummers' play witness paired with CERT-1600-316.",
+          "witness_note": "Same 1857 Cambrian Journal p. 194 occurrence as CERT-1600-316."
+        },
+        {
+          "ref": "CERT-1600-316",
+          "relationship": "qualifies",
+          "directness": "direct",
+          "reason": "Companion recto-title record for 1857 Cambrian Journal Vol. IV, p. 194.",
+          "witness_note": "Duplicate witness of CERT-1600-304."
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "0f759e84416f0e5162f2de55e491819ef8da8e7bb66ae505586af40248bd6a73",
+      "content_fingerprint": "04222d6b79295df35fc569dfa1f5ecfbe467c195777d2d42cbc66b03d66a55f4",
       "revision_history": [
         {
           "revision": 1,
@@ -269,9 +334,81 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hokum.",
           "content_fingerprint": "0f759e84416f0e5162f2de55e491819ef8da8e7bb66ae505586af40248bd6a73"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with Section 1, added explicit evidence links for CERT-1600-118/318 and CERT-1600-304/316 pairs, and corrected Bitney (1906) authorship.",
+          "content_fingerprint": "04222d6b79295df35fc569dfa1f5ecfbe467c195777d2d42cbc66b03d66a55f4"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1600-002-01",
+          "claim_id": "CLM-1600-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1600-106",
+            "CERT-1600-206",
+            "CERT-1600-111",
+            "CERT-1600-207",
+            "CERT-1600-112",
+            "CERT-1600-210",
+            "CERT-1600-114",
+            "CERT-1600-212",
+            "CERT-1600-115",
+            "CERT-1600-216",
+            "CERT-1600-116",
+            "CERT-1600-217",
+            "CERT-1600-121",
+            "CERT-1600-221",
+            "CERT-1600-119",
+            "CERT-1600-222",
+            "CERT-1600-118",
+            "CERT-1600-318",
+            "CERT-1600-304",
+            "CERT-1600-316"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1600-002 (rev 2, type=source_relationship, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section with Section 1, added explicit evidence links for CERT-1600-118/318 and CERT-1600-304/316 pairs, and corrected Bitney (1906) authorship.",
+          "objections": [],
+          "material_fingerprint_at_review": "04222d6b79295df35fc569dfa1f5ecfbe467c195777d2d42cbc66b03d66a55f4",
+          "evidence_fingerprints_at_review": {
+            "CERT-1600-106": "31db4313701804c5f09feb2b8dc17f42e907666b69df80799d4a214019f0d683",
+            "CERT-1600-111": "fe8eaf1db64d1896d0b8dd69e419fd9ae5d6a555dbc0254ff89ec0569dec04b8",
+            "CERT-1600-112": "52e211e5b84382b7ce1330924e7799c52eb5b3d01e328df298197fe6502006a0",
+            "CERT-1600-114": "74e5c440c821d715d1a11a304eb43b2527e64c045f5360143657b5182d621fc2",
+            "CERT-1600-115": "a91d28636c70227a4cafe709efa8bc69ca556bfaeed2285895e84a68db111dcc",
+            "CERT-1600-116": "8464eae956b34f0c599354fc97b9d607bb7711ff383a0cd15ca49abfbfbbf2de",
+            "CERT-1600-118": "2cc7d2ac9c7e471fae949d79c6dc197f976ee44e5d405be0ab9cfe468e23a0aa",
+            "CERT-1600-119": "23ca9819c02cb7daea4b5f3cb2d5e0463b2b2ab7bce863f79cb2194e3dab7f06",
+            "CERT-1600-121": "a92ab188d207e9a8666967fa47cd764865915201581ef34be5c94458ccf0c250",
+            "CERT-1600-206": "272f98578b27201816020ccc51fbc95573038300a30c38f32329e0aa0939bee3",
+            "CERT-1600-207": "bcbc919635e5af6a92051f6c9b906b65d1eaa9ea32581c7ea3c1a96cc7e149b5",
+            "CERT-1600-210": "a1137b98584c4da12eefe71d172fda173a12c4110a3230f63fce471ed09a96f9",
+            "CERT-1600-212": "318e2f5d5c0e7f17fb44856a2b8852dd49fb3ce981ebe60d17e3c6b7dcd0724e",
+            "CERT-1600-216": "716dac52a5a533c614c2ee07cd080a3856d79a01e34cc36de762c306a7286ae4",
+            "CERT-1600-217": "79102a1c47a5e915fab32656c9b175fdc511adb2366cf351e26a5a116df1901a",
+            "CERT-1600-221": "639d3fa2294421baffbd6ceb9c12c66c427c259058e8e1bcd29936f55431b825",
+            "CERT-1600-222": "82d3193d055acc4c086288d652eeb87d7a724402afcbe6a0103c6be23452bc62",
+            "CERT-1600-304": "ebd833f18d7e2dacd396a1c9928417a0cbaf7ac1e58f3a14ddc19830795e6e7c",
+            "CERT-1600-316": "15fbeba808e638ed90d57a670284e4b0baf6be6b8f162c9bb87161c7130fd488",
+            "CERT-1600-318": "9c96c7f8a5fa47840bbb4c407978dd8941ec72af621b113d1f2c6b66d4f5d61e"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -280,17 +417,17 @@
       "case_slug": "hokum",
       "headword": "hokum",
       "target_lexeme": "Hokum (stage name) / hokum, n.",
-      "case_section": "Section 2: Onomastic Precursors & Vaudeville Diffusion",
-      "short_label": "1889/1899 Clipper 'Hokum' character-name precursors and 1907-1915 vaudeville 'hokum'/'oakum' diffusion",
-      "statement": "The New York Clipper attests capitalized 'Hokum' as a comic character/performer name on 28 September 1889 and 14 October 1899 prior to lowercase common-noun 'hokum' (28 October 1899), followed by sustained 1907-1915 Variety, Billboard, Smart Set, and Green Book diffusion alongside backstage 'oakum' / 'hocum' variants.",
+      "case_section": "2. Primary-Source Chronology: From 1899 Booking Cards to Variety's \"Oakum\" Controversy",
+      "short_label": "1889/1899 Clipper 'Hokum' character/club precursors and 1907–1915 vaudeville & daily-press diffusion",
+      "statement": "The New York Clipper records capitalized 'Silas Hokum' as a farce character name on 28 September 1889 (excluded proper-name lead) and Philadelphia's 'Hokum Club' on 14 October 1899 prior to lowercase common-noun 'hokum' (28 October 1899), followed by sustained 1907–1915 Variety, Los Angeles Herald, Smart Set, Green Book, Billboard, Washington Times, Washington Herald, and Evening Public Ledger diffusion alongside backstage 'oakum' / 'hocum' / 'hokem' variants.",
       "rationale": "Keeping the 1889 and 14 October 1899 capitalized character names distinct from the 28 October 1899 common noun avoids conflating proper stage names with lexicalized slang.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -305,16 +442,16 @@
       "evidence": [
         {
           "ref": "CERT-1600-204",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Attests comic character name 'Hokum' in The New York Clipper on 28 September 1889.",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "Records farce character name 'Silas Hokum, a new postmaster' in The New York Clipper on 28 September 1889 (quarantined as proper-name homograph).",
           "witness_note": null
         },
         {
           "ref": "CERT-1600-205",
-          "relationship": "supports",
+          "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Attests capitalized 'Hokum' in The New York Clipper on 14 October 1899, two weeks before CERT-1600-106.",
+          "reason": "Records Philadelphia theatrical club name ('The members of Hokum Club of that city') in The New York Clipper on 14 October 1899, two weeks before CERT-1600-106.",
           "witness_note": null
         },
         {
@@ -335,7 +472,14 @@
           "ref": "CERT-1600-109",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests 'hokum' in Channing Pollock's Smart Set essay (1 November 1908).",
+          "reason": "Attests 'sure fire hokum' in Channing Pollock's Smart Set essay (November 1908, p. 152, col. 2).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1600-226",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests West Coast daily-newspaper theatrical usage ('hand out a high class line of hokum') in the Los Angeles Herald on 9 November 1908 (p. 5, col. 3).",
           "witness_note": null
         },
         {
@@ -370,27 +514,41 @@
           "ref": "CERT-1600-208",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests pitchman 'hokum' in The Billboard on 23 August 1913.",
+          "reason": "Attests pitchman adoption of 'hokum' in The Billboard ('Pipes for Pitchmen') on 23 August 1913.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1600-227",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Defines vaudeville slapstick comedy via the synonym triad \"'jasbo,' 'hokum' or 'gravy'\" in The Washington Times on 30 November 1913 (p. 18, col. 1).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1600-228",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests pre-1915 attributive variant \"a comic 'hokem' sketch\" in The Washington Herald on 18 October 1914 (sp=20, col. 6).",
           "witness_note": null
         },
         {
           "ref": "CERT-1600-104",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests attributive '\"Hokum\" Stuff' in Philadelphia Evening Public Ledger on 13 February 1915.",
+          "reason": "Attests attributive '\"Hokum\" Stuff' in Philadelphia's Evening Public Ledger on 13 February 1915.",
           "witness_note": null
         },
         {
           "ref": "CERT-1600-209",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Documents continuing Billboard pitchman 'Hokum' usage on 10 January 1925.",
+          "reason": "Documents musical/minstrel extension ('Hokum, Blues Harmony' & 'End-Men Jokes, Eccentrics, Hokum') in The Billboard on 10 January 1925.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "e4f0c115b07f3928cbf8049897bb23f53379f6651836161c3f5573e3ea934404",
+      "content_fingerprint": "9bb51c64a64b813f0e0c2f682ac3aab73347056f3608643cfa77d4145fec3cc4",
       "revision_history": [
         {
           "revision": 1,
@@ -398,9 +556,71 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hokum.",
           "content_fingerprint": "e4f0c115b07f3928cbf8049897bb23f53379f6651836161c3f5573e3ea934404"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with Section 2, calibrated CERT-1600-204 ('Silas Hokum'), CERT-1600-205 ('Hokum Club'), and CERT-1600-209 ('Hokum, Blues Harmony'), and added LoC discoveries CERT-1600-226..228.",
+          "content_fingerprint": "9bb51c64a64b813f0e0c2f682ac3aab73347056f3608643cfa77d4145fec3cc4"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1600-003-01",
+          "claim_id": "CLM-1600-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1600-204",
+            "CERT-1600-205",
+            "CERT-1600-107",
+            "CERT-1600-103",
+            "CERT-1600-109",
+            "CERT-1600-226",
+            "CERT-1600-108",
+            "CERT-1600-110",
+            "CERT-1600-211",
+            "CERT-1600-113",
+            "CERT-1600-208",
+            "CERT-1600-227",
+            "CERT-1600-228",
+            "CERT-1600-104",
+            "CERT-1600-209"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1600-003 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section with Section 2, calibrated CERT-1600-204 ('Silas Hokum'), CERT-1600-205 ('Hokum Club'), and CERT-1600-209 ('Hokum, Blues Harmony'), and added LoC discoveries CERT-1600-226..228.",
+          "objections": [],
+          "material_fingerprint_at_review": "9bb51c64a64b813f0e0c2f682ac3aab73347056f3608643cfa77d4145fec3cc4",
+          "evidence_fingerprints_at_review": {
+            "CERT-1600-103": "7cb1ee1f12a461f7e1dde6767e4521a9fd3e01fad0f16a97f81f86392266f4fe",
+            "CERT-1600-104": "7a4e005aa0dd4ff695a9f6f7736486dc858e46d067cc0163d2600c2157f663dc",
+            "CERT-1600-107": "fa7b2a3b691977465cb92560e81593ec7416f488802625af584b815b42257a74",
+            "CERT-1600-108": "190f07d9a9ee6af744dcd30173f4c1c5cb5b531b62b27c4b0edf089823bf9589",
+            "CERT-1600-109": "26318b38b7115ea4965ce706a6eaf549971d9a51fc33b05a21bf68af3006faf9",
+            "CERT-1600-110": "1ad2a62f87d48b67c0fa71afc70cff6136be2867f98d72529cdef67f276d9979",
+            "CERT-1600-113": "82473b8256682c349946f1cb3f467e381c9dd95dd58501aa1381cee10cb95dab",
+            "CERT-1600-204": "65637eb56ff5bc5173bb9abc7d9e8df301eb7cdf0b6992b9fd750eed0b4214f3",
+            "CERT-1600-205": "d46b6a5ecec7476fc68d2130ad7fa3e200b3a51ba17f31fde45512d28000198d",
+            "CERT-1600-208": "9af8e2f033f2b97ac54a60e313fb8d4658cfd77259e49689c2dfdce939fba472",
+            "CERT-1600-209": "c53d17b7ebbab01553aca655d123e35a2aa91c900b9e492a5e750c017a550076",
+            "CERT-1600-211": "b6f2de837ec8129b8394c0e9f68abf5d373d80b0a7d4f829fe1d87ea16bd6b65",
+            "CERT-1600-226": "a3458cf7deb0543845d5e701f6b2d350beb0b53fc355431ed0e04764ed4ff90c",
+            "CERT-1600-227": "9bb1e8b15942b63e81a2f116918b4a07d29473208ad1484de1bf6e598b448a2e",
+            "CERT-1600-228": "182c7166460594266e2e3b1605fa269505d1b801326eb581d6badb593ba2271b"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -409,17 +629,17 @@
       "case_slug": "hokum",
       "headword": "hokum",
       "target_lexeme": "hoke, n.",
-      "case_section": "Section 3: Back-Formations (hoke, n., hoke, v., hokey, adj.)",
+      "case_section": "3. Unidirectional Word-Family Derivation: Hokum (1899) to Hoke (1913–1918) and Hokey (1919)",
       "short_label": "11 April 1913 Variety emergence of back-formed nominal hoke, n.",
       "statement": "Variety attests clipped nominal 'hoke' ('theatrical hokum, stock comic business') on 11 April 1913, followed by 15 October 1915 and 12 May 1916 occurrences, five years before the earliest verified verbal 'hoked' (1918).",
       "rationale": "Nominal back-formation 'hoke' (< 'hokum') precedes verbal 'hoke (up)' and adjectival 'hokey' in Variety's trade columns.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -456,7 +676,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a6820af687dcfec13d349c0cadd3bceeb8f836aef2d8063ecb11404a5580235c",
+      "content_fingerprint": "7706880d5b2de87e4cbe91195c4e113aac84b14acb92dce348798fd126175ee7",
       "revision_history": [
         {
           "revision": 1,
@@ -464,9 +684,47 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hokum.",
           "content_fingerprint": "a6820af687dcfec13d349c0cadd3bceeb8f836aef2d8063ecb11404a5580235c"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with hokum.md Section 3 heading.",
+          "content_fingerprint": "7706880d5b2de87e4cbe91195c4e113aac84b14acb92dce348798fd126175ee7"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1600-004-01",
+          "claim_id": "CLM-1600-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1600-114",
+            "CERT-1600-213",
+            "CERT-1600-214"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1600-004 (rev 2, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section with hokum.md Section 3 heading.",
+          "objections": [],
+          "material_fingerprint_at_review": "7706880d5b2de87e4cbe91195c4e113aac84b14acb92dce348798fd126175ee7",
+          "evidence_fingerprints_at_review": {
+            "CERT-1600-114": "74e5c440c821d715d1a11a304eb43b2527e64c045f5360143657b5182d621fc2",
+            "CERT-1600-213": "0e780683de90d7f5f87107ab6f6e0ed6813ca1b68713de6892825bee3e184da5",
+            "CERT-1600-214": "6f1464190a6541a7fc352f12f3279e59fe93342f0c931c42175f4f0e529874f3"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -475,17 +733,17 @@
       "case_slug": "hokum",
       "headword": "hokum",
       "target_lexeme": "hoke, v.",
-      "case_section": "Section 3: Back-Formations (hoke, n., hoke, v., hokey, adj.)",
-      "short_label": "25 January 1918 Variety antedating of hoke, v. (vs. OED 14 February 1935)",
-      "statement": "Variety attests past-participle/verbal 'hoked' on 25 January 1918 (and 'hoked it up' on 9 May 1919), antedating OED's 14 February 1935 baseline for 'hoke, v.' by 17 years, 0 months, and 20 days.",
+      "case_section": "3. Unidirectional Word-Family Derivation: Hokum (1899) to Hoke (1913–1918) and Hokey (1919)",
+      "short_label": "25 January 1918 Variety antedating of hoke, v. (17 calendar years vs. OED 1935; 7 yrs vs. 1925 hoke up)",
+      "statement": "Variety attests transitive verbal 'hoked' on 25 January 1918 (and 'hoking' / 'hoked it up' on 9 May 1919), antedating OED's year-only 1935 baseline for 'hoke, v.' by 17 calendar years (and advancing Lighter's HDAS / Green's 14 February 1925 baseline for phrasal 'hoke up' by 7 years and 18 days).",
       "rationale": "Both 1918 and 1919 Variety scans verify productive transitive verbal usage in Broadway and vaudeville reviews.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -494,7 +752,7 @@
         "remaining_uncertainty": "1914-1917 Variety columns may hold unindexed finite forms."
       },
       "limitations": [
-        "Advancing witness uses inflected 'hoked' matching OED's transitive stage sense."
+        "OED's 1976 Supplement baseline for hoke, v. ('1935') is year-only, bounding the formal OED advance to 17 calendar years (14 February 1925 is the day-precise HDAS / Green's baseline for phrasal 'hoke up')."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -516,20 +774,20 @@
       "antedating_baseline": {
         "authority": "Oxford English Dictionary Online (OED)",
         "entry_and_sense": "hoke, v. ('to introduce hokum into; to falsify or over-act')",
-        "edition_or_revision": "OED 1976 Supplement entry (unrevised in OED Online)",
-        "baseline_date": "1935-02-14",
-        "baseline_date_precision": "day",
+        "edition_or_revision": "OED 1976 Supplement entry (unrevised in OED Online; cf. 14 Feb 1925 hoke up in Lighter HDAS 1997 / Green's)",
+        "baseline_date": "1935",
+        "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/hoke_v",
-        "checked_date": "2026-11-26",
+        "checked_date": "2026-12-08",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-1600-215",
         "attested_date": "1918-01-25",
         "attested_date_precision": "day",
-        "computed_advance_display": "17 years, 0 months, and 20 days (25 January 1918 vs. 14 February 1935)",
+        "computed_advance_display": "17 calendar years (25 January 1918 vs. 1935)",
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c913c1b1cb11454169aef8d1dba9d5566e90c51cde27e0b61a9305f533819298",
+      "content_fingerprint": "4b62331f4851ff84f5d5ef48d3b6b2d98c9187f96858bc77661832a44c071378",
       "revision_history": [
         {
           "revision": 1,
@@ -537,9 +795,45 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hokum.",
           "content_fingerprint": "c913c1b1cb11454169aef8d1dba9d5566e90c51cde27e0b61a9305f533819298"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with Section 3 and corrected conflated '1935-02-14' baseline date to OED's year-only '1935' (17 calendar years), crediting 14 Feb. 1925 to HDAS / Green's for phrasal 'hoke up'.",
+          "content_fingerprint": "4b62331f4851ff84f5d5ef48d3b6b2d98c9187f96858bc77661832a44c071378"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1600-005-01",
+          "claim_id": "CLM-1600-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1600-215",
+            "CERT-1600-115"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1600-005 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section with Section 3 and corrected conflated '1935-02-14' baseline date to OED's year-only '1935' (17 calendar years), crediting 14 Feb. 1925 to HDAS / Green's for phrasal 'hoke up'.",
+          "objections": [],
+          "material_fingerprint_at_review": "4b62331f4851ff84f5d5ef48d3b6b2d98c9187f96858bc77661832a44c071378",
+          "evidence_fingerprints_at_review": {
+            "CERT-1600-115": "a91d28636c70227a4cafe709efa8bc69ca556bfaeed2285895e84a68db111dcc",
+            "CERT-1600-215": "10b609d99c57698e80cdc39736842f278fd7a598a14ef0f2ee1b4a205a7103f8"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -548,17 +842,17 @@
       "case_slug": "hokum",
       "headword": "hokum",
       "target_lexeme": "hokey, adj.",
-      "case_section": "Section 3: Back-Formations (hoke, n., hoke, v., hokey, adj.)",
+      "case_section": "3. Unidirectional Word-Family Derivation: Hokum (1899) to Hoke (1913–1918) and Hokey (1919)",
       "short_label": "25 July 1919 Variety antedating of hokey, adj. (vs. OED 1945)",
       "statement": "Variety attests adjectival 'hokey' ('contrived, full of theatrical hokum') on 25 July 1919—followed by 1920, 1921, 1922, and 1927 Variety reviews—twenty-six calendar years before OED's 1945 baseline for 'hokey, adj.'.",
       "rationale": "Scan-verified Variety notices establish continuous Broadway trade usage of 'hokey' from July 1919 onward, also predating Shapiro's 19 May 1922 ADS-L report (CERT-1600-105) by nearly three years.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -623,7 +917,7 @@
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "b894c4b9a6107f53c3a9b2d63fd09011c8d07ab1fafd4f93ce8e6c4b190ed10c",
+      "content_fingerprint": "f5322e417404512e6c41954f153ded1e23c2655f122fc8e44d8caa8669b218ef",
       "revision_history": [
         {
           "revision": 1,
@@ -631,9 +925,51 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hokum.",
           "content_fingerprint": "b894c4b9a6107f53c3a9b2d63fd09011c8d07ab1fafd4f93ce8e6c4b190ed10c"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with hokum.md Section 3 heading.",
+          "content_fingerprint": "f5322e417404512e6c41954f153ded1e23c2655f122fc8e44d8caa8669b218ef"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1600-006-01",
+          "claim_id": "CLM-1600-006",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1600-116",
+            "CERT-1600-218",
+            "CERT-1600-219",
+            "CERT-1600-105",
+            "CERT-1600-220"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1600-006 (rev 2, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section with hokum.md Section 3 heading.",
+          "objections": [],
+          "material_fingerprint_at_review": "f5322e417404512e6c41954f153ded1e23c2655f122fc8e44d8caa8669b218ef",
+          "evidence_fingerprints_at_review": {
+            "CERT-1600-105": "c9d0344f1f1f214c7c82427c4b1a5b46700ab3a5d51c009b7111217209b4ce1d",
+            "CERT-1600-116": "8464eae956b34f0c599354fc97b9d607bb7711ff383a0cd15ca49abfbfbbf2de",
+            "CERT-1600-218": "cddf9aa7e8388264b2309670583e48ee23aa4f3b11bf2bd8024d9e227753b6fc",
+            "CERT-1600-219": "e9d99bd4f8b799bda34f4b2d4c3349fd3e5b6bc8a42c067419ba14f24b873a8d",
+            "CERT-1600-220": "177b437384e5ae6e157e147f64211f2ead06f4427f8c1c1a14dc8226ae1023f0"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -642,17 +978,17 @@
       "case_slug": "hokum",
       "headword": "hokum",
       "target_lexeme": "hokum, n.",
-      "case_section": "Section 4: Bounded Negative Show-World Corpus",
+      "case_section": "2. Primary-Source Chronology: From 1899 Booking Cards to Variety's \"Oakum\" Controversy",
       "short_label": "Zero pre-1906 hokum/hoke/hokey tokens across 20.97M chars of circus, minstrel, medicine-show, and 1904 McCardell texts",
       "statement": "Full-text regex sweeps across 20,969,536 characters in 18 circus memoirs, blackface minstrel manuals, and patent-medicine exposés (1863-1911) plus Roy L. McCardell's 1904 Show Girl and Her Friends find zero pre-1906 occurrences of 'hokum', 'hocum', 'hoakum', 'hoke', or 'hokey'.",
       "rationale": "Even McCardell—who popularized 'hokum' in January-March 1906—used 'gazizz' rather than 'hokum' in his 1904 chorus-girl volume, pointing to concentrated late-1890s New York vaudeville trade incubation.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -714,7 +1050,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "ea1ac3bf4058d89b6899b7d4e496ed1f75eb552483f81f29fe6396e35b739420",
+      "content_fingerprint": "7cbb063767db03fa31041846d749aeb436665a2249f93317e6d26b2bfc827261",
       "revision_history": [
         {
           "revision": 1,
@@ -722,9 +1058,49 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hokum.",
           "content_fingerprint": "ea1ac3bf4058d89b6899b7d4e496ed1f75eb552483f81f29fe6396e35b739420"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with hokum.md Section 2 heading where the 19-volume negative corpus is presented.",
+          "content_fingerprint": "7cbb063767db03fa31041846d749aeb436665a2249f93317e6d26b2bfc827261"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1600-007-01",
+          "claim_id": "CLM-1600-007",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1600-202",
+            "CERT-1600-201",
+            "CERT-1600-122",
+            "CERT-1600-203"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1600-007 (rev 2, type=negative_evidence, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section with hokum.md Section 2 heading where the 19-volume negative corpus is presented.",
+          "objections": [],
+          "material_fingerprint_at_review": "7cbb063767db03fa31041846d749aeb436665a2249f93317e6d26b2bfc827261",
+          "evidence_fingerprints_at_review": {
+            "CERT-1600-122": "68c42c8b5d21d49e088e95ca431caab289f1246cca90b1cc90be082f8294cbe3",
+            "CERT-1600-201": "5fbd9b11a66e2ec7932bef68ecd5359ef45c1f951ae67c615f821cffe84b6edd",
+            "CERT-1600-202": "f22cb25060a961d4d1504eb5bcd625487a3ed1512f628271b1bbdab440d15b0e",
+            "CERT-1600-203": "ab13cc643433c82fca38ff5bccdfcdef2cd00378d165fd4bf2d936de2da37f4a"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -733,17 +1109,17 @@
       "case_slug": "hokum",
       "headword": "hokum",
       "target_lexeme": "hokum, n.",
-      "case_section": "Section 5: Blending vs. Showfolk Contact Hypotheses",
+      "case_section": "4. Evaluating Origin Hypotheses and Archival Traps",
       "short_label": "hocus(-pocus) × bunkum blending hypothesis vs. British mummers' patter, Anglo-Romani hokkano, and 'oakum' folk etymology",
       "statement": "American theatrical 'hokum' is most plausibly analyzed as a blend of 'hocus(-pocus)' and 'bunkum' in late-19th-century variety slang—potentially reinforced by British mummers' formulaic 'hokum' patter (1857-1864) or Anglo-Romani 'hokkano'/'hokkeny' ('deception, trick')—whereas 1907-1936 backstage 'oakum'/'hoakum' explanations reflect secondary folk-etymological rationalization.",
       "rationale": "Both 'hocus' and 'bunkum' were active in 19th-century American theatrical vocabulary, whereas performers' own 1909 Variety letters ('hocum' vs. 'oakum') show guesswork after the word was already established.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -769,97 +1145,97 @@
           "ref": "CERT-1600-314",
           "relationship": "supports",
           "directness": "contextual",
-          "reason": "Attests 'Hocus' in Grose's Vulgar Tongue (1785).",
+          "reason": "Attests 'Hocus Pocus' and clipped 'Hocus' in Grose's Vulgar Tongue (1785, sig. O2r).",
           "witness_note": null
         },
         {
           "ref": "CERT-1600-307",
           "relationship": "supports",
           "directness": "contextual",
-          "reason": "Attests 'HOKY-POKY' ('hocus-pocus') in Halliwell (1846).",
+          "reason": "Attests 'HOKY-POKY' ('Hocus-pocus') in Halliwell (1846, I:455) and 'HOKEY-POKEY' ('cheat; swindle; nonsense') in Farmer & Henley (1893, III:330).",
           "witness_note": null
         },
         {
           "ref": "CERT-1600-305",
           "relationship": "supports",
           "directness": "contextual",
-          "reason": "Attests 'Hocus' in Farmer & Henley (1893).",
-          "witness_note": "Farmer & Henley Slang and Its Analogues Vol. III ('Hocus'); paired shard citation with Vol. I 'Bunkum' (CERT-1600-315)."
+          "reason": "Attests clipped simplex 'Hocus' ('A cheat; an imposter') in Farmer & Henley Vol. III (1893, p. 324).",
+          "witness_note": null
         },
         {
           "ref": "CERT-1600-315",
           "relationship": "supports",
           "directness": "contextual",
-          "reason": "Attests 'Bunkum' from 27 September 1828 in Farmer & Henley.",
-          "witness_note": "Farmer & Henley Slang and Its Analogues Vol. I ('Bunkum'); paired shard citation with Vol. III 'Hocus' (CERT-1600-305)."
+          "reason": "Attests 'Talking to Bunkum!' (27 September 1828 Niles' Register) in Richard H. Thornton's An American Glossary, Vol. I (1912, p. 121), paired with Farmer & Henley Vol. III 'Hocus'.",
+          "witness_note": null
         },
         {
           "ref": "CERT-1600-306",
           "relationship": "supports",
           "directness": "contextual",
-          "reason": "Attests theatrical/political 'Bunkum' in Bartlett (1848).",
+          "reason": "Attests political/performative 'BUNKUM' in John Russell Bartlett's Dictionary of Americanisms (1848, pp. 54–55).",
           "witness_note": null
         },
         {
           "ref": "CERT-1600-304",
           "relationship": "qualifies",
           "directness": "indirect",
-          "reason": "Attests Welsh/British mummers' nonsense formula 'hokum' in Barnaschone (1857; paired with CERT-1600-316).",
-          "witness_note": "Duplicate shard twin for the same 1857 Cambrian Journal Gower mummers' formula ('hokum, skokum, alicompane'); counted as 1 primary witness, reprinted in Chambers 1864 (CERT-1600-117)."
+          "reason": "Attests Tenby (Pembrokeshire) mummers' quack-doctor formula 'hokum, skokum, alicompane' in Barnaschone's Cambrian Journal (1857, IV:194; paired with CERT-1600-316).",
+          "witness_note": "Same 1857 Tenby Cambrian Journal p. 194 text as CERT-1600-316; counted as 1 primary witness."
         },
         {
           "ref": "CERT-1600-316",
           "relationship": "qualifies",
           "directness": "indirect",
-          "reason": "Companion Cambrian Journal (1857) scan for mummers' 'hokum'.",
-          "witness_note": "Duplicate shard twin for the same 1857 Cambrian Journal Gower mummers' formula ('hokum, skokum, alicompane'); counted as 1 primary witness, reprinted in Chambers 1864 (CERT-1600-117)."
+          "reason": "Companion recto-title Cambrian Journal (1857, IV:194) plate for Tenby mummers' 'hokum, skokum, alicompane' (corroborated in Laws 1888, p. 416).",
+          "witness_note": "Duplicate witness of CERT-1600-304."
         },
         {
           "ref": "CERT-1600-117",
           "relationship": "qualifies",
           "directness": "indirect",
-          "reason": "Attests mummers' 'hokum' formula in Chambers's Book of Days (1864).",
-          "witness_note": "1864 Chambers's Book of Days derivative antiquarian reprint of the 1857 Gower mummers' formula."
+          "reason": "Attests mummers' 'hokum, shokum, alicampane' formula in Chambers's Book of Days (1864, II:741).",
+          "witness_note": "1864 derivative antiquarian reprint of the 1857 Tenby mummers' formula."
         },
         {
           "ref": "CERT-1600-301",
           "relationship": "qualifies",
           "directness": "indirect",
-          "reason": "Attests Anglo-Romani 'hokkeny' ('trick, lie') in Leland (1873; paired with CERT-1600-313).",
-          "witness_note": "Co-citation from Charles G. Leland's same 1873 English Gipsies and Their Language volume; counted as 1 lexicographical work."
+          "reason": "Attests Anglo-Romani 'Hocben, huckaben, hokkeny' ('lie, deception and humbug') in Leland's English Gipsies (1873, p. 89; paired with CERT-1600-313).",
+          "witness_note": "Co-citation from Leland's 1873 English Gipsies volume."
         },
         {
           "ref": "CERT-1600-313",
           "relationship": "qualifies",
           "directness": "indirect",
-          "reason": "Attests Anglo-Romani 'hokkerben' in Leland (1873).",
-          "witness_note": "Co-citation from Charles G. Leland's same 1873 English Gipsies and Their Language volume; counted as 1 lexicographical work."
+          "reason": "Attests Anglo-Romani 'hokkerben' ('to humbug them') in Leland's English Gipsies (1873, p. 43).",
+          "witness_note": "Co-citation from Leland's 1873 English Gipsies volume."
         },
         {
           "ref": "CERT-1600-302",
           "relationship": "qualifies",
           "directness": "indirect",
-          "reason": "Attests Anglo-Romani 'Hokkano' ('great trick') in Borrow (1874).",
+          "reason": "Attests Anglo-Romani 'Hokkano, s. A lie' in George Borrow's Romano Lavo-Lil (1874, p. 51) and 'Hokkaben' in Smart & Crofton (1875, p. 83).",
           "witness_note": null
         },
         {
           "ref": "CERT-1600-303",
           "relationship": "qualifies",
           "directness": "indirect",
-          "reason": "Attests 'hokkani' in Leland's The Gypsies (1882).",
+          "reason": "Attests 'The hokkani boro, or great trick' in Leland's The Gypsies (Boston, 1882, p. 348).",
           "witness_note": null
         },
         {
           "ref": "CERT-1600-225",
           "relationship": "qualifies",
           "directness": "contextual",
-          "reason": "Documents Mencken (1936) repeating folk-etymological 'hoakum'/'oakum' lore.",
+          "reason": "Documents H. L. Mencken (1936, p. 189) recording Walter J. Kingsley's retrospective Cockney 'hoakum' fable.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "9e3d7f0f0c85af8428754c3bb75434fced2dfd251e462f521abb44bfb377416b",
+      "content_fingerprint": "6184974bf6ce0a3a81136535ebca2389d655aedf9b2a7f0ea5e86779acb59f9c",
       "revision_history": [
         {
           "revision": 1,
@@ -874,9 +1250,69 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Added explicit witness_notes deduplicating Cambrian Journal 1857/Chambers 1864 mummers' twins and Leland 1873 / Farmer & Henley shard pairs.",
           "content_fingerprint": "9e3d7f0f0c85af8428754c3bb75434fced2dfd251e462f521abb44bfb377416b"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with Section 4 and corrected CERT-1600-315 (Thornton 1912 Vol. I, p. 121, not Farmer & Henley Vol. I), CERT-1600-304/316 (Tenby Pembrokeshire, not Gower), and CERT-1600-302 (Borrow gloss 'A lie', reserving 'great trick' for CERT-1600-303 'hokkani boro').",
+          "content_fingerprint": "6184974bf6ce0a3a81136535ebca2389d655aedf9b2a7f0ea5e86779acb59f9c"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1600-008-01",
+          "claim_id": "CLM-1600-008",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CLM-1600-001",
+            "CERT-1600-314",
+            "CERT-1600-307",
+            "CERT-1600-305",
+            "CERT-1600-315",
+            "CERT-1600-306",
+            "CERT-1600-304",
+            "CERT-1600-316",
+            "CERT-1600-117",
+            "CERT-1600-301",
+            "CERT-1600-313",
+            "CERT-1600-302",
+            "CERT-1600-303",
+            "CERT-1600-225"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1600-008 (rev 3, type=derivation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. Aligned case_section with Section 4 and corrected CERT-1600-315 (Thornton 1912 Vol. I, p. 121, not Farmer & Henley Vol. I), CERT-1600-304/316 (Tenby Pembrokeshire, not Gower), and CERT-1600-302 (Borrow gloss 'A lie', reserving 'great trick' for CERT-1600-303 'hokkani boro').",
+          "objections": [],
+          "material_fingerprint_at_review": "6184974bf6ce0a3a81136535ebca2389d655aedf9b2a7f0ea5e86779acb59f9c",
+          "evidence_fingerprints_at_review": {
+            "CERT-1600-117": "1857d52056527ff17047b85cdce6b7c952761e82f8fc4480e1744c1efb2dd240",
+            "CERT-1600-225": "045d977bee017fc8ebdc921a5068f868658af7c129f564bc9ac5b555e7566acf",
+            "CERT-1600-301": "2f5acbcfd243123efb95ea55fba56919c72e5cf64f29a1a8d5c3e84d471110b7",
+            "CERT-1600-302": "23cfd8b716253094b833ec216e0ab90293ea8dc5592f04583038a193149aee60",
+            "CERT-1600-303": "a3188139f837c4650ab5122353f54bd5560018665eab013ff814ec5567b0109a",
+            "CERT-1600-304": "ebd833f18d7e2dacd396a1c9928417a0cbaf7ac1e58f3a14ddc19830795e6e7c",
+            "CERT-1600-305": "71d3e9df6d1cf29a8729652580a1bf364d27e12a62dd7ec8c25480c93da8843e",
+            "CERT-1600-306": "1524443c70d03ccfbe1ac6213d4c0a4ac4f9881d78434fa704a8004ef29b9ca6",
+            "CERT-1600-307": "0409b92dd2199b0e6db16589c586ae19b044f02f347886a86b21c9b1c56d78bf",
+            "CERT-1600-313": "4eb75594042f74d955fafaa6e824ee013760536792eac02428046af1a4aa69f2",
+            "CERT-1600-314": "4c4f0e43a81e46c34abf79a60b2202e96ea8a1c73ff1baf5ab64769b2bb37a82",
+            "CERT-1600-315": "7ac9f073f99d8cc2fa3d8e929494e5f2b2172ae0bb3c5ae16f620bc6d71260c6",
+            "CERT-1600-316": "15fbeba808e638ed90d57a670284e4b0baf6be6b8f162c9bb87161c7130fd488",
+            "CLM-1600-001": "7d90c305ecbb9513e79153b729d33f5729a416a952b04e6788de9b660b913ba9"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -885,17 +1321,17 @@
       "case_slug": "hokum",
       "headword": "hokum",
       "target_lexeme": "hokum (1856 Punch)",
-      "case_section": "Section 5: Rebuttal of 1856 Punch Penal 'hokum'",
+      "case_section": "1. Prior Scholarship and Lexicographical Baseline",
       "short_label": "Rebuttal of December 1856 Punch 'hokum' as Cockney h-prothesis for penal 'oakum' rather than theatrical hokum",
       "statement": "The 6 and 20 December 1856 Punch occurrences of 'that blessed hokum' and 'tese hokum' represent fictional convict James Hardy's hypercorrect Cockney h-insertion on prison 'oakum' (rope-picking), with no semantic or historical link to American vaudeville 'hokum'.",
-      "rationale": "Full context of the 1856 Punch ticket-of-leave satire ('picking that blessed hokum' in prison alongside systematic h-dropping/h-insertion) resolves the apparent homograph noted on ADS-L.",
+      "rationale": "Full context of the 1856 Punch ticket-of-leave satire ('tarein your ands to peaces with that blessed hokum' and 'or tese hokum' in prison alongside systematic Cockney h-dropping and h-insertion) resolves the apparent homograph noted on ADS-L.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -912,7 +1348,7 @@
           "ref": "CERT-1600-118",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows 6 December 1856 Punch 'picking that blessed hokum' occurs in a prison oakum-picking letter with Cockney h-prothesis.",
+          "reason": "Shows 6 December 1856 Punch 'tarein your ands to peaces with that blessed hokum' occurs in a prison oakum-teasing letter with Cockney h-prothesis.",
           "witness_note": "Same 6 Dec 1856 Punch page as CERT-1600-318."
         },
         {
@@ -953,7 +1389,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "2c6731403216cf4a9a316fa6aaafb6b6abc2461cd8c7ab028aca1a39990d29f3",
+      "content_fingerprint": "fb6c2a8ae10a44dabc1267197fc2b19ddca74ffb637d3e947da88e0715597dd9",
       "revision_history": [
         {
           "revision": 1,
@@ -961,9 +1397,53 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hokum.",
           "content_fingerprint": "2c6731403216cf4a9a316fa6aaafb6b6abc2461cd8c7ab028aca1a39990d29f3"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with Section 1 and corrected CERT-1600-118 verbatim wording ('tarein your ands to peaces with that blessed hokum', without 'picking').",
+          "content_fingerprint": "fb6c2a8ae10a44dabc1267197fc2b19ddca74ffb637d3e947da88e0715597dd9"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1600-009-01",
+          "claim_id": "CLM-1600-009",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1600-118",
+            "CERT-1600-318",
+            "CERT-1600-309",
+            "CERT-1600-312",
+            "CERT-1600-308",
+            "CERT-1600-317"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1600-009 (rev 2, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section with Section 1 and corrected CERT-1600-118 verbatim wording ('tarein your ands to peaces with that blessed hokum', without 'picking').",
+          "objections": [],
+          "material_fingerprint_at_review": "fb6c2a8ae10a44dabc1267197fc2b19ddca74ffb637d3e947da88e0715597dd9",
+          "evidence_fingerprints_at_review": {
+            "CERT-1600-118": "2cc7d2ac9c7e471fae949d79c6dc197f976ee44e5d405be0ab9cfe468e23a0aa",
+            "CERT-1600-308": "7a51d34ac325772d4171a2252b36c8d09e20820265ed16610984ca02083f90dc",
+            "CERT-1600-309": "e6729d659d5c97bee8db33fa9ee69c9a68ac641b40ac0071d8ae0b7dc8e41435",
+            "CERT-1600-312": "6b5ee4a65b3a47895c34fe7b70e4d59349641d906c0d53af1e2e119c5f1a985b",
+            "CERT-1600-317": "618302a1f68d0fb0b33efa75eec353b2bce3ffff4554e6d1ef12a4015d0a6f8e",
+            "CERT-1600-318": "9c96c7f8a5fa47840bbb4c407978dd8941ec72af621b113d1f2c6b66d4f5d61e"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -972,17 +1452,17 @@
       "case_slug": "hokum",
       "headword": "hokum",
       "target_lexeme": "hokum, n.",
-      "case_section": "Section 6: Quarantined OCR Ghosts & Homographs",
+      "case_section": "4. Evaluating Origin Hypotheses and Archival Traps",
       "short_label": "Quarantine of 1882-1996 OCR ghosts, surnames, foreign homographs, and misdated serials in hokum",
-      "statement": "Nine rejected leads in the hokum ledger—including 1882 'LOCUM', 1889 'Horsman', 1893 Urdu/Arabic 'Hokum', Dec 1899 surname 'Yokum', 1905 acronym/name 'HOCUM', 1907 'Roster', 1914 'looked', and misdated 1922/1996 items—are verified false positives unrelated to theatrical 'hokum'.",
+      "statement": "Ten rejected leads in the hokum ledger—1882 Mayor 'Hocum Hosford', Sept. 1889 farce character 'Silas Hokum', Nov. 1889 OCR ghost on 'E. I. Horsman', 1893 Malay/Arabic treatise 'Khususol Hokum' (< Arabic hukm 'decree'), Dec. 1899 Long Island estate 'Hokum', June 1905 circus equestrian 'GLADYS HOCUM', Feb. 1907 OCR ghost on 'Roster', Apr. 1914 OCR ghost on 'looked', and misdated 1922 Theatre Magazine and 1996 UCLA Daily Bruin items—are verified false positives unrelated to theatrical 'hokum'.",
       "rationale": "Direct scan inspection isolates broken-type OCR misreads and non-English homographs.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -991,7 +1471,7 @@
         "remaining_uncertainty": "None; scan readings are unambiguous."
       },
       "limitations": [
-        "Applies strictly to the nine audited rejected_lead records."
+        "Applies strictly to the ten audited rejected_lead records."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -999,69 +1479,76 @@
           "ref": "CERT-1600-310",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows 1882 Supreme Court transcript 'HOCUM' is broken-type 'LOCUM'.",
+          "reason": "Shows 1882 U.S. Supreme Court transcript 'HOCUM HOSFORD' is the personal given name of Lowell, MA mayor and mill treasurer Hocum Hosford (1825–1881).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1600-204",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Shows 28 September 1889 New York Clipper 'Silas Hokum, a new postmaster' is a capitalized farce character surname.",
           "witness_note": null
         },
         {
           "ref": "CERT-1600-320",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows 16 Nov 1889 Harper's Weekly hit is surname 'Horsman'.",
+          "reason": "Shows 16 November 1889 Harper's Weekly OCR 'E. f. Hokum an' reads 'E. I. Horsman, Publisher' in physical ink.",
           "witness_note": null
         },
         {
           "ref": "CERT-1600-311",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 1893 'Khususol Hokum' as a non-English Indian treatise title.",
+          "reason": "Identifies 1893 'Khususol Hokum' as a Malay/Arabic-script legal treatise where Romanized 'Hokum' represents Arabic hukm ('legal judgment, decree').",
           "witness_note": null
         },
         {
           "ref": "CERT-1600-321",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows 8 Dec 1899 New York Times hit is proper name 'Yokum'/'Hokum'.",
+          "reason": "Shows 8 December 1899 New York Times 'Hokum, near Babylon' is lawyer Benjamin D. Silliman's Long Island country estate name.",
           "witness_note": null
         },
         {
           "ref": "CERT-1600-121",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows 24 Jun 1905 Billboard 'HOCUM' is a proper name/acronym.",
+          "reason": "Shows 24 June 1905 Billboard 'GLADYS HOCUM' (p. 25, col. 2) is the surname of child circus bareback equestrian Gladys Hocum.",
           "witness_note": null
         },
         {
           "ref": "CERT-1600-120",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows 23 Feb 1907 Clipper hit is OCR ghost on 'Roster'.",
+          "reason": "Shows 23 February 1907 New York Clipper OCR 'Hokum-' is a broken-type misread of printed 'Roster of side show'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1600-224",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows 25 Apr 1914 Billboard hit reads 'looked' in ink.",
+          "reason": "Shows 25 April 1914 Billboard OCR 'hoked' reads 'looked exceedingly pretty' in physical ink.",
           "witness_note": null
         },
         {
           "ref": "CERT-1600-319",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes misdated Theatre Magazine volume (Dec 1922).",
+          "reason": "Exposes '1900' founding-year catalog misdate on December 1922 Theatre Magazine (Vol. XXXVI, p. 375).",
           "witness_note": null
         },
         {
           "ref": "CERT-1600-223",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes misdated 23 Feb 1996 UCLA Daily Bruin item.",
+          "reason": "Exposes '1912' catalog misdate on 23 February 1996 UCLA Daily Bruin review of Rumble in the Bronx.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f7cc937f70e9a7427340adbbed695099f2087d1a96873048ea13f5d464e499ff",
+      "content_fingerprint": "5ba5c9cb97a7b9918cd4af3ad06c7b5a9fec7c36c83b1c5040d48f97f821ad73",
       "revision_history": [
         {
           "revision": 1,
@@ -1069,9 +1556,61 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 claim extraction for hokum.",
           "content_fingerprint": "f7cc937f70e9a7427340adbbed695099f2087d1a96873048ea13f5d464e499ff"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned case_section with Section 4, added demoted character-name homograph CERT-1600-204, and fixed fabricated descriptions on CERT-1600-310 (Mayor Hocum Hosford, not 'LOCUM'), 311 (Malay/Arabic hukm), 321 (Babylon estate 'Hokum', not 'Yokum'), and 121 (circus equestrian Gladys Hocum).",
+          "content_fingerprint": "5ba5c9cb97a7b9918cd4af3ad06c7b5a9fec7c36c83b1c5040d48f97f821ad73"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-1600-010-01",
+          "claim_id": "CLM-1600-010",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 1600)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-1600-310",
+            "CERT-1600-204",
+            "CERT-1600-320",
+            "CERT-1600-311",
+            "CERT-1600-321",
+            "CERT-1600-121",
+            "CERT-1600-120",
+            "CERT-1600-224",
+            "CERT-1600-319",
+            "CERT-1600-223"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-1600-010 (rev 2, type=source_relationship, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned case_section with Section 4, added demoted character-name homograph CERT-1600-204, and fixed fabricated descriptions on CERT-1600-310 (Mayor Hocum Hosford, not 'LOCUM'), 311 (Malay/Arabic hukm), 321 (Babylon estate 'Hokum', not 'Yokum'), and 121 (circus equestrian Gladys Hocum).",
+          "objections": [],
+          "material_fingerprint_at_review": "5ba5c9cb97a7b9918cd4af3ad06c7b5a9fec7c36c83b1c5040d48f97f821ad73",
+          "evidence_fingerprints_at_review": {
+            "CERT-1600-120": "68b81e786959923e456b742653a05cb1139e28ef00dbe85ceb957532776e6906",
+            "CERT-1600-121": "a92ab188d207e9a8666967fa47cd764865915201581ef34be5c94458ccf0c250",
+            "CERT-1600-204": "65637eb56ff5bc5173bb9abc7d9e8df301eb7cdf0b6992b9fd750eed0b4214f3",
+            "CERT-1600-223": "0cf0e3bb5d5ee1969e4ba651272205deba48b7f7aa174af034db08b0e13c078e",
+            "CERT-1600-224": "3dbe318b73169791790be06ea6b224e5e1afc30cfbc43f32f7e6db2367f1de22",
+            "CERT-1600-310": "1aae06a231a18d7e44ad865279d46d909b113197025ff814d9507d9f4319e64b",
+            "CERT-1600-311": "e5744f9ef006769714b1cca3300f9f9079ba45805bb314032ae0c593202c0225",
+            "CERT-1600-319": "57d1d28fa43f6ffa8418a32a26355cd642afb4d2b687d03089f1554543bf4606",
+            "CERT-1600-320": "5572f5ebae7c39260926ddd23b08b1c30f5e119e43188121fb422a9dc76cb231",
+            "CERT-1600-321": "c60ee736c527ac9e36de5c000ac807bc211d7a460d2bd518cdb6b83a8eb0d442"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
