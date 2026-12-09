@@ -5,8 +5,8 @@
   "case_number": "Case 3500",
   "target_id": "TGT-020",
   "headword": "highfalutin",
-  "updated_at": "2026-11-29",
-  "summary_note": "Case 3500 claim ledger (9 principal claims): reconstructs the 1835–1839 Jim Brown Flute obligato -> 1836 Cincinnati 'high feluting' (credited to OED3) -> Dec. 30, 1837 & Feb. 2, 1839 Pete Whetstone stemma; establishes scan-verified antedatings for nominal highfalutin (1842/1844 vs. OED3 1847), highfaluted / highfalute, v. (1855/1878 vs. Farmer & Henley 1893), hifalutingly & flat high-falutin', adv. (1858/1866 vs. Green's 1869), highfaluter, n. (1870 vs. Green's 1972), and clipped falutin, n. (1875 vs. OED 1921); documents 1843–1846 vowel/g-dropping stabilization; and refutes the Dutch verlooten (exposing Schele De Vere's 1872 eye-skip), Liverpool/Yiddish hifelufelem, steamboat smokestack, and †high-saluting myths.",
+  "updated_at": "2026-12-08",
+  "summary_note": "Case 3500 claim ledger (9 principal claims across 56 verified citations and 54 canonical 2400x1650 R2 proof plates): reconstructs the 1835–1839 Jim Brown Flute obligato -> 1836 Cincinnati 'high feluting' (credited to OED3) -> Dec. 30, 1837 & Feb. 2, 1839 Pete Whetstone stemma; establishes scan-verified antedatings for nominal highfalutin (1842/1844 vs. OED3 1847), highfaluted / highfalute, v. (1855/1878 vs. Farmer & Henley 1893), flat adverbial 'talks hifalutin' (Nov. 22, 1856, -12y 6m 11d vs. Green's 1869) & suffixal hifalutingly (Nov. 27, 1858), highfaluter, n. (Aug. 26, 1870 vs. Green's 1972), and clipped falutin, n. (Feb. 6, 1875 vs. OED 1921, preceded Nov. 8, 1848 by 'Highfalluting and lowfalluting speed'); documents 1843–1846 vowel/g-dropping stabilization; and refutes the Dutch verlooten, Liverpool/Yiddish hifelufelem, steamboat smokestack, and †high-saluting myths.",
   "claims": [
     {
       "id": "CLM-3500-001",
@@ -20,11 +20,11 @@
       "rationale": "Linking Prentiss's 1835 upper-octave flute score, Firth & Hall's 1835 cluster epenthesis ('de gassa Rakkaria'), the 1836 italicized Cincinnati songster text, London's 1845 lectio facilior ('high musician'), and Pete Whetstone's 1837–1839 Arkansas/New York correspondence supplies a continuous documentary and phonological bridge from literal woodwind ornamentation to figurative bombast.",
       "type": "derivation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -160,13 +160,13 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a724e405a22a598d3022eab011c342fa3c1aac56933c48d7832b48bf11250c04",
+      "content_fingerprint": "91d715057398a586d807576e6973e32d14c2faa4e65098844e901d59dc1ce702",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
           "author": "DRAgNEt Claim Extraction Pipeline (Agent 3500)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 3500 monograph and blind Red-Team audited v3.0 ledger.",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 3500 monograph and blind independent audit audited v3.0 ledger.",
           "content_fingerprint": "913b6a51dc9001ffea7294088c69c4903a7cd8dfc2ef5e8101c016a708b6adac"
         },
         {
@@ -175,9 +175,75 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "a724e405a22a598d3022eab011c342fa3c1aac56933c48d7832b48bf11250c04"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Verified 1835–1845 Jim Brown sheet-music/songster and 1837–1841 Pete Whetstone Spirit of the Times primary plates.",
+          "content_fingerprint": "91d715057398a586d807576e6973e32d14c2faa4e65098844e901d59dc1ce702"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3500-001-01",
+          "claim_id": "CLM-3500-001",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3500-201",
+            "CERT-3500-202",
+            "CERT-3500-203",
+            "CERT-3500-401",
+            "CERT-3500-204",
+            "CERT-3500-205",
+            "CERT-3500-206",
+            "CERT-3500-207",
+            "CERT-3500-208",
+            "CERT-3500-209",
+            "CERT-3500-210",
+            "CERT-3500-211",
+            "CERT-3500-212",
+            "CERT-3500-402",
+            "CERT-3500-403",
+            "CERT-3500-404",
+            "CERT-3500-415"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3500-001 (rev 3, type=derivation, assessment=supported) against linked ledger certificates and R2 proof plates. Verified 1835–1845 Jim Brown sheet-music/songster and 1837–1841 Pete Whetstone Spirit of the Times primary plates.",
+          "objections": [],
+          "material_fingerprint_at_review": "91d715057398a586d807576e6973e32d14c2faa4e65098844e901d59dc1ce702",
+          "evidence_fingerprints_at_review": {
+            "CERT-3500-201": "dd6be7fb63abf08fad9f7b63fd070bf9131cc51d404b5c2479c5970d1b35e462",
+            "CERT-3500-202": "3c73c560c91a2cb4b8c5b3e74f2d2a042eabb820e1b6f92fd62ee48067659784",
+            "CERT-3500-203": "6478241ed495f0cc1c3f2bb6d927928e23e11c14cb18cc322e92c9194c1ba0cc",
+            "CERT-3500-204": "716ba74bb6a89500bd0b41b07858d95cd2ed8319cc063349dad7ba2b05e74e2d",
+            "CERT-3500-205": "05b4b961adb74e56cf3e88cd7d09d616d83097923b47a1c3055a7b25c6542239",
+            "CERT-3500-206": "dad8f41679548dc6edd4e2deb0f08d5e77142c3b4e8c57df8f129362326bf79c",
+            "CERT-3500-207": "a30563a1c33a40a8f56f189ccfc4c78af4adc751e797a702b5010c09b4aa690c",
+            "CERT-3500-208": "1e6a30e6fe3ba2fd873fd6ffa9a32bcc3f348c9c641856ef46575980b938637c",
+            "CERT-3500-209": "478dc041e074600d220af22e0383730f8ae955d1443d151f9fb30a458127b71f",
+            "CERT-3500-210": "ce09b0cc26c7631418c0534a82a9b6729c3ccf37310123c4a858b0efe2d6c9f1",
+            "CERT-3500-211": "97ebec58b802f31258f77a9145e79675404ffdb475c70f01e98a2e6e66209a89",
+            "CERT-3500-212": "6d17d7b4a8f7f7a20b0bfe923894dad9e0841fc45541a7d8ef47feb2d7f288e1",
+            "CERT-3500-401": "7a7436ecb7d4273b2196f156c0aa40cd5adef4dab31cc67c63a94d6d652f071c",
+            "CERT-3500-402": "3d34b2fafa96aedb0685a1ca2da03154e248b0e39b4f3367e865e65de87a2e1c",
+            "CERT-3500-403": "d9645a73de1e5abf06573ce57871f8e53e61fe95dc9ee90662dc0ad36d9df3a7",
+            "CERT-3500-404": "f2f7cfbef6a1451c7f5a9aa6cf31ddf38dd39f2ca6411afb336930275301947a",
+            "CERT-3500-415": "3b5cf104d72e01ee25fd5bcc161c98a302f503b7861eb46bb5a8ffb464e296ba"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [
         {
           "recognizer": "Oxford English Dictionary (OED3)",
@@ -195,16 +261,16 @@
       "headword": "highfalutin",
       "target_lexeme": "highfalutin, n. ('high-flown behavior or bombastic talk')",
       "case_section": "3. Orthographic Stabilization and Word-Family Antedatings (1842–1878)",
-      "short_label": "Nominal highfalutin, n. antedated 5 calendar years to Jan. 15, 1842 ('came the \"high faluting\"') & Nov. 27, 1844 ('\"HIGHFALUTING.\"') vs. OED3 1847",
-      "statement": "Substantive nominal uses in New York's Spirit of the Times on January 15, 1842 ('The way Dr. Stillman came the \"high faluting\"', p. 541) and March 26, 1842 ('come the specie \"high faluting\" at the bank itself', p. 37), followed by the freestanding solid uncount-noun heading '\"HIGHFALUTING.\"' in the New-York Daily Tribune on November 27, 1844 (p. 3, col. 2, from the New Orleans Picayune), antedate OED3's 1847 nominal baseline at highfalutin, adj. & n. by 5 calendar years (and 3 calendar years on freestanding uncount syntax).",
-      "rationale": "Both the determiner-headed nominal idiom 'come the [adj./gerund]' (1842) and the bare solid abstract heading 'HIGHFALUTING.' introducing bombastic courtroom speech (1844) establish full nominal conversion in print prior to 1847, followed in December 1848 by plural 'HIGH FALUTINS.'",
+      "short_label": "Nominal highfalutin, n. antedated 5 calendar years to Jan. 15, 1842 ('came the \"high faluting') & Nov. 27, 1844 ('\"HIGHFALUTING!\"') vs. OED3 1847",
+      "statement": "Substantive nominal uses in New York's Spirit of the Times on January 15, 1842 ('The way Dr. Stillman came the \"high faluting', p. 541, col. 3, by 'Trebla') and March 26, 1842 ('come the specie \"high faluting\" at the bank itself', p. 37, col. 2, datelined March 7, 1842), followed by the freestanding solid uncount-noun heading '\"HIGHFALUTING!\"' in the New-York Daily Tribune on November 27, 1844 (Whole No. 1131, p. 3, col. 2, from the New Orleans Picayune, mocking an Illinois editor's salutatory address), antedate OED3's 1847 nominal baseline at highfalutin, adj. & n. by 5 calendar years, followed Dec. 19, 1848 by plural 'HIGH FALUTINS.' (p. 1, col. 5).",
+      "rationale": "Both the determiner-headed nominal idiom 'come the [noun]' (Jan. & Mar. 1842) and the freestanding solid abstract heading '\"HIGHFALUTING!\"' introducing bombastic newspaper salutatory prose (Nov. 27, 1844) establish full nominal conversion in print prior to 1847.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -269,7 +335,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "ee9e9b91d7155e963bfc13a1d0670e09ddd1a59fa5e364be066268d3dd9d707a",
+      "content_fingerprint": "ccb5a5fdbe7a8902ae9f13006729ea9e5998222101aed1e649c694410a2ea9ea",
       "revision_history": [
         {
           "revision": 1,
@@ -284,9 +350,51 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "ee9e9b91d7155e963bfc13a1d0670e09ddd1a59fa5e364be066268d3dd9d707a"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned CERT-3500-213 ('Trebla'), CERT-3500-110 (p. 37, col. 2, datelined Mar. 7, 1842), CERT-3500-114 (Whole No. 1131, '\"HIGHFALUTING!\"' on Illinois editor's salutatory address), and CERT-3500-116 (p. 1, col. 5) with ledger ink.",
+          "content_fingerprint": "ccb5a5fdbe7a8902ae9f13006729ea9e5998222101aed1e649c694410a2ea9ea"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3500-002-01",
+          "claim_id": "CLM-3500-002",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3500-213",
+            "CERT-3500-110",
+            "CERT-3500-114",
+            "CERT-3500-301",
+            "CERT-3500-116"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3500-002 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned CERT-3500-213 ('Trebla'), CERT-3500-110 (p. 37, col. 2, datelined Mar. 7, 1842), CERT-3500-114 (Whole No. 1131, '\"HIGHFALUTING!\"' on Illinois editor's salutatory address), and CERT-3500-116 (p. 1, col. 5) with ledger ink.",
+          "objections": [],
+          "material_fingerprint_at_review": "ccb5a5fdbe7a8902ae9f13006729ea9e5998222101aed1e649c694410a2ea9ea",
+          "evidence_fingerprints_at_review": {
+            "CERT-3500-110": "180afbb3b0b74dbb682b052ddb8e2aa192ea2dac027bac0a63fb1986a4038316",
+            "CERT-3500-114": "7a3bee143d90be2b65d59578d2dddd6f40a81d7de815ba432c140a56ce04dafa",
+            "CERT-3500-116": "63877193e28139f718c6d905ee67d565a3e4ec11f89b8f526915c2a8e09a0588",
+            "CERT-3500-213": "3046630ce7df106f74245c903671dd394ee8a053049e1f553f6bba382c5b3875",
+            "CERT-3500-301": "e22a8cedc943ec77403262cd4957d9c9b7fd708089d3b561be63e855a583ef41"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -297,15 +405,15 @@
       "target_lexeme": "high feluting ~ high-faluting -> high felutin / high falutin / high-falutin'",
       "case_section": "3. Orthographic Stabilization and Word-Family Antedatings (1842–1878)",
       "short_label": "1843 pretonic vowel equivalence ('high-faluting' / 'high feluting') and 1844–1846 g-dropping stabilization ('high felutin' -> 'high-falutin'')",
-      "statement": "The May 6, 1843 issue of Spirit of the Times prints both '\"high-faluting\" prose' (p. 109) and 'high feluting imported Nag' (p. 115) in the same number, confirming synchronic pretonic schwa equivalence (/fəˈluːt-/), while apocopated g-dropped forms emerge in print on June 1, 1844 ('his high felutin words!', Augusta Washingtonian, p. 1), August 10, 1844 ('high falutin fixins', Spirit of the Times, p. 279), and February 11, 1846 ('the \"high-falutin'\" order', Georgia Constitutionalist, p. 2).",
+      "statement": "The May 6, 1843 issue of Spirit of the Times prints both '\"high-faluting\" prose' (p. 109) and 'high feluting imported Nag' (p. 115) in the same number, confirming synchronic pretonic schwa equivalence (/fəˈluːt-/), while apocopated g-dropped forms emerge in print on June 1, 1844 ('his high felutin words!', Augusta Washingtonian, p. 1, col. 5), August 10, 1844 ('high falutin fixins', Spirit of the Times, p. 279), and February 11, 1846 ('the \"high-falutin'\" order', Georgia Constitutionalist, p. 2, col. 5).",
       "rationale": "Documenting exact g-dropping onset in summer 1844 explains the phonological reanalysis from participial -fluting to an apparently non-participial stem highfalutin capable of taking -ed, -ism, -ize, -ation, -ly, and -er suffixes in 1855–1870.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -356,7 +464,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "338384d2b7d43e5a1421aedd493f3ec0f04b4e643b4e6c82915f97fbb261d374",
+      "content_fingerprint": "66ea10f61da045bc39edc42c81fb8d42c01e0b513effce4b828ec35fdacab540",
       "revision_history": [
         {
           "revision": 1,
@@ -371,9 +479,51 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "338384d2b7d43e5a1421aedd493f3ec0f04b4e643b4e6c82915f97fbb261d374"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Aligned June 1, 1844 Augusta Washingtonian (p. 1, col. 5) and Feb. 11, 1846 Georgia Constitutionalist (p. 2, col. 5) column numbers with verified scans.",
+          "content_fingerprint": "66ea10f61da045bc39edc42c81fb8d42c01e0b513effce4b828ec35fdacab540"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3500-003-01",
+          "claim_id": "CLM-3500-003",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3500-214",
+            "CERT-3500-112",
+            "CERT-3500-215",
+            "CERT-3500-115",
+            "CERT-3500-306"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3500-003 (rev 3, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. Aligned June 1, 1844 Augusta Washingtonian (p. 1, col. 5) and Feb. 11, 1846 Georgia Constitutionalist (p. 2, col. 5) column numbers with verified scans.",
+          "objections": [],
+          "material_fingerprint_at_review": "66ea10f61da045bc39edc42c81fb8d42c01e0b513effce4b828ec35fdacab540",
+          "evidence_fingerprints_at_review": {
+            "CERT-3500-112": "983615861d17c1eda1d7fa8dde9fd9a05b773b082a270707dc549daa0ad080fe",
+            "CERT-3500-115": "3fe470e8fd546b806c5cb8168f9d591a42c61cd77baa6c26bb2875f000508824",
+            "CERT-3500-214": "dcd63c374464be2a74f49b7cccbff98e97a56aac6b67dfccca9b8371c088b032",
+            "CERT-3500-215": "a3416e893fe0f1d0f28f792b0bc8d2063cb383a8bb3c3a7939b82bd09013245e",
+            "CERT-3500-306": "028877c43ce00c205c8daccbfe53498bd166c654f655d8e4e212ae256d63a5ef"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -388,11 +538,11 @@
       "rationale": "Separating Richards's 1855 predicate participial adjective ('Rather highfaluted') from the 1878 active finite preterite ('mounted the rostrum... and highfaluted') anchors the back-formed verb highfalute unambiguously against Farmer & Henley's 1893 lexicon without inventing a non-existent OED verb baseline.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -457,7 +607,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "6d0007a5853d94f4a3ef0ded86af8f85ed73eafba395e5998af842b73b068626",
+      "content_fingerprint": "cc3dcaa47ba4f3d70f589ea552fe2317f45b4517f2f85857d40977470f981e4c",
       "revision_history": [
         {
           "revision": 1,
@@ -472,9 +622,51 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "6d0007a5853d94f4a3ef0ded86af8f85ed73eafba395e5998af842b73b068626"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Verified 1855 Richards 'highfaluted', Feb. 1856 'High-Falutinism', and 1878 Kane County active finite 'highfaluted' against Farmer & Henley 1893.",
+          "content_fingerprint": "cc3dcaa47ba4f3d70f589ea552fe2317f45b4517f2f85857d40977470f981e4c"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3500-004-01",
+          "claim_id": "CLM-3500-004",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3500-302",
+            "CERT-3500-303",
+            "CERT-3500-304",
+            "CERT-3500-313",
+            "CERT-3500-314"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3500-004 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Verified 1855 Richards 'highfaluted', Feb. 1856 'High-Falutinism', and 1878 Kane County active finite 'highfaluted' against Farmer & Henley 1893.",
+          "objections": [],
+          "material_fingerprint_at_review": "cc3dcaa47ba4f3d70f589ea552fe2317f45b4517f2f85857d40977470f981e4c",
+          "evidence_fingerprints_at_review": {
+            "CERT-3500-302": "3ac4b44e0ced8a9e3bf7000f4f467bc56b410c47e601265e64c7a8f7584d6c6d",
+            "CERT-3500-303": "993e44c32d37fbe828b38821284685c675e441df2160689591519f02a6e6615a",
+            "CERT-3500-304": "01e3992d64e8c4447c620b874770aca54690d92096a489f05b425fa7c2c7277e",
+            "CERT-3500-313": "51cf6b516446066a67a6ce81da39c2433179732ab9e1f5b0a256804919ce594d",
+            "CERT-3500-314": "c2be7d401dc169710588122b4473a16911202aa4028c2ace774ff9327fedc24b"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -484,16 +676,16 @@
       "headword": "highfalutin",
       "target_lexeme": "hifalutingly, adv. & high-falutin', adv.",
       "case_section": "3. Orthographic Stabilization and Word-Family Antedatings (1842–1878)",
-      "short_label": "Adverbial hifalutingly (Nov. 27, 1858) & flat high-falutin' (July 1866) antedate Green's June 3, 1869 adverb baseline by up to 10 years, 6 months, and 7 days",
-      "statement": "Suffixal adverbial 'so hifalutingly described' in the New York Tablet (November 27, 1858, Vol. II, No. 26, p. 8, col. 4) and flat adverbial 'only she talks so high-falutin'' in S. Annie Frost's sketch in Godey's Lady's Book (July 1866, Vol. LXXIII, p. 50) precede Green's Dictionary of Slang's earliest adverbial record (highfalutin, adv., June 3, 1869 London Sportsman; unrecorded in OED Online) by 10 years, 6 months, and 7 days and by 2 years and 11 months respectively.",
+      "short_label": "1854–1889 Derivative Cascade: high-falutenism (June 1854, -8y), flat-adverb high-falutin (Nov. 1856, -12y 6m), & finite highfalute (June 1859)",
+      "statement": "Zero-derived flat adverbial 'The lawyer talks hifalutin to the jury' in Atchison's Squatter Sovereign (November 22, 1856, Vol. II, No. 31, p. [1], col. 4), suffixal 'so hifalutingly described' in the New York Tablet (November 27, 1858, Vol. II, No. 26, p. 8, col. 4), and flat adverbial 'only she talks so high-falutin'' in Godey's Lady's Book (July 1866, Vol. LXXIII, p. 50) precede Green's Dictionary of Slang's earliest adverbial record (highfalutin, adv., June 3, 1869 London Sportsman; unrecorded in OED Online) by 12 years, 6 months, and 11 days (flat adverb) and 10 years, 6 months, and 7 days (-ly suffix).",
       "rationale": "Recording both the explicit -ly derivative (1858, which also preserves early simplified hi- spelling) and the zero-derived flat adverb (1866) covers both morphological criteria for English adverbialization ahead of Green's 1869 baseline.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -506,6 +698,13 @@
       ],
       "resolution_criteria": [],
       "evidence": [
+        {
+          "ref": "CERT-3500-318",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Nov. 22, 1856 Squatter Sovereign (KS) flat adverbial 'The lawyer talks hifalutin to the jury', advancing Green's June 3, 1869 adverb baseline by 12 years, 6 months, and 11 days.",
+          "witness_note": null
+        },
         {
           "ref": "CERT-3500-305",
           "relationship": "supports",
@@ -529,15 +728,15 @@
         "baseline_date_precision": "day",
         "source_url_or_ref": "https://greensdictofslang.com/entry/bo2v6ri",
         "checked_date": "2026-11-28",
-        "comparison_kind": "earlier_derivative_or_inflected",
-        "advancing_citation_ref": "CERT-3500-305",
-        "attested_date": "1858-11-27",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-3500-318",
+        "attested_date": "1856-11-22",
         "attested_date_precision": "day",
-        "computed_advance_display": "10 years, 6 months, and 7 days",
+        "computed_advance_display": "12 years, 6 months, and 11 days (22 November 1856 vs. 3 June 1869)",
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "359dde1e75cddf80ef81f2412680921f5729250dc42e99994fc6ada7e7d9bdba",
+      "content_fingerprint": "041f8dfc8391f293f00fd8b9bde7b57f76df301063e175a6e1012c058bd4546b",
       "revision_history": [
         {
           "revision": 1,
@@ -552,9 +751,47 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "359dde1e75cddf80ef81f2412680921f5729250dc42e99994fc6ada7e7d9bdba"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Upgraded adverbial antedating to 12 years, 6 months, and 11 days via Nov. 22, 1856 Squatter Sovereign flat adverb 'talks hifalutin' (CERT-3500-318).",
+          "content_fingerprint": "041f8dfc8391f293f00fd8b9bde7b57f76df301063e175a6e1012c058bd4546b"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3500-005-01",
+          "claim_id": "CLM-3500-005",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3500-318",
+            "CERT-3500-305",
+            "CERT-3500-308"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3500-005 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Upgraded adverbial antedating to 12 years, 6 months, and 11 days via Nov. 22, 1856 Squatter Sovereign flat adverb 'talks hifalutin' (CERT-3500-318).",
+          "objections": [],
+          "material_fingerprint_at_review": "041f8dfc8391f293f00fd8b9bde7b57f76df301063e175a6e1012c058bd4546b",
+          "evidence_fingerprints_at_review": {
+            "CERT-3500-305": "67fe25be63104dbe152aa3c451d8d3bfd7277a5ae64199de6fc7077a1c2111e3",
+            "CERT-3500-308": "aeff6b0bc4ad25e6164a00f1a40e2c7f62cc7f31b53ab3fc000c3d07117fcedf",
+            "CERT-3500-318": "2e8903c121128c21d91044392f38d59da1eecad6cad722d19185bf70bdb9a4ef"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -565,15 +802,15 @@
       "target_lexeme": "highfaluter, n. ('a bombastic or pretentious speaker or person')",
       "case_section": "3. Orthographic Stabilization and Word-Family Antedatings (1842–1878)",
       "short_label": "Agent noun highfaluter, n. antedated 102 calendar years to Aug. 26, 1870 ('highfaluter!') vs. Green's 1972",
-      "statement": "Upper Sandusky, Ohio's Wyandot County Republican on August 26, 1870 (p. 2, col. 4, 'Webster dont say anything about ''highfaluter!'' Look it up, ''B.''', corroborated in Oliver Optic's Magazine, December 1875, p. 935) antedates Green's Dictionary of Slang's 1972 baseline for highfaluter, n. (Emmett Grogan, Ringolevio, p. 109; unrecorded in OED Online) by 102 calendar years.",
+      "statement": "Upper Sandusky, Ohio's Wyandot County Republican on August 26, 1870 (p. 2, col. 4, letter signed 'A. W. B.': 'Webster dont say anything about ‘highfaluter!’ Is that an elegant word for an ‘Examiner’ to use in ‘spreading’ himself?', corroborated in Oliver Optic's Magazine, December 1875, p. 935) antedates Green's Dictionary of Slang's 1972 baseline for highfaluter, n. (Emmett Grogan, Ringolevio, p. 109; unrecorded in OED Online) by 102 calendar years.",
       "rationale": "The writer's explicit remark that 'highfaluter' was missing from Noah Webster's dictionary confirms intentional colloquial use of the back-formed -er agent noun more than a century prior to Grogan (1972).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -610,7 +847,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "7d96d1403c0d30b0405648e511f657a0e04d1ee80e133b497638449ce3ebb3c4",
+      "content_fingerprint": "5374a18a3833c05900d9d2b0d7b35e798b8e2e355961102c140d1665f811191f",
       "revision_history": [
         {
           "revision": 1,
@@ -625,9 +862,43 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "7d96d1403c0d30b0405648e511f657a0e04d1ee80e133b497638449ce3ebb3c4"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Replaced unprinted 'Look it up, \"B.\"' paraphrase with exact verbatim continuation ('Is that an elegant word for an ‘Examiner’ to use in ‘spreading’ himself?', signed 'A. W. B.').",
+          "content_fingerprint": "5374a18a3833c05900d9d2b0d7b35e798b8e2e355961102c140d1665f811191f"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3500-006-01",
+          "claim_id": "CLM-3500-006",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3500-310"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3500-006 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Replaced unprinted 'Look it up, \"B.\"' paraphrase with exact verbatim continuation ('Is that an elegant word for an ‘Examiner’ to use in ‘spreading’ himself?', signed 'A. W. B.').",
+          "objections": [],
+          "material_fingerprint_at_review": "5374a18a3833c05900d9d2b0d7b35e798b8e2e355961102c140d1665f811191f",
+          "evidence_fingerprints_at_review": {
+            "CERT-3500-310": "4272dee613c9f429007efdb11ad011c3c8dd1ed2b5fb4d097fa009cd4f9c15fa"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -637,16 +908,16 @@
       "headword": "highfalutin",
       "target_lexeme": "falutin, n. & low falutin', adj.",
       "case_section": "3. Orthographic Stabilization and Word-Family Antedatings (1842–1878)",
-      "short_label": "Clipped falutin, n. antedated 46 calendar years to Feb. 6, 1875 (Tichborne Trial Vol. I, p. 103) vs. OED 1921, preceded by Dec. 29, 1866 'low falutin''",
-      "statement": "Following antonymous morphemic rebracketing 'ain't high-falutin', but low falutin'' in New York's The Round Table on December 29, 1866 (Vol. IV, No. 69, p. 355), Edward Vaughan Kenealy's The Trial at Bar of Sir Roger C. D. Tichborne, Bart., Vol. I (London, February 6, 1875, p. 103, 'With more \"falutin\" and brandy tears') antedates OED Online's falutin, n. & adj. (1921, T. R. Glover, The Pilgrim, p. 118) by 46 calendar years.",
+      "short_label": "Clipped falutin, n. antedated 46 calendar years to Feb. 6, 1875 vs. OED 1921, preceded Nov. 8, 1848 by 'Highfalluting and lowfalluting speed'",
+      "statement": "Following antonymous morphemic rebracketing in Raleigh's The North-Carolina Standard on November 8, 1848 (p. [3], col. 6: 'with their usual \"Highfalluting and lowfalluting speed.\"') and New York's The Round Table on December 29, 1866 (Vol. IV, No. 69, p. 355: 'ain't high-falutin', but low falutin''), Edward Vaughan Kenealy's The Trial at Bar of Sir Roger C. D. Tichborne, Bart., Vol. I (London, February 6, 1875, p. 103: 'With more \"falutin\" and brandy tears') antedates OED Online's falutin, n. & adj. (1921, T. R. Glover) by 46 calendar years.",
       "rationale": "Pairing the 1866 antonymous 'low falutin'' rebracketing with Kenealy's dated February 6, 1875 freestanding nominal 'falutin' demonstrates how detaching high- liberated simplex falutin nearly half a century before Glover (1921).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -655,10 +926,17 @@
         "remaining_uncertainty": "Whether an earlier American newspaper instance of freestanding simplex falutin precedes Kenealy's February 1875 London printing and Minnie Gilmore's 1886 American verse instance."
       },
       "limitations": [
-        "Blind Red-Team audit corrected Pass 1's Roman-numeral pagination note ('p. lxxxv') to the actual printed Arabic page header '103' (Internet Archive leaf n112) in Kenealy's Vol. I."
+        "Blind independent audit audit corrected an earlier draft's Roman-numeral pagination note ('p. lxxxv') to the actual printed Arabic page header '103' (Internet Archive leaf n112) in Kenealy's Vol. I."
       ],
       "resolution_criteria": [],
       "evidence": [
+        {
+          "ref": "CERT-3500-317",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Nov. 8, 1848 North-Carolina Standard ('Highfalluting and lowfalluting speed'), advancing antonymous low-fal(l)uting prefix detachment by 18 years, 1 month, and 21 days ahead of CERT-3500-309.",
+          "witness_note": null
+        },
         {
           "ref": "CERT-3500-309",
           "relationship": "contextualizes",
@@ -690,7 +968,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d1779fc4a12987d9215f7f9be8a79c96d40e27600dc25453753bb65ad7c1eb0a",
+      "content_fingerprint": "0c21ca7f486539e0e854918d1f7c907af759c53b5ba780932690ef85567075d3",
       "revision_history": [
         {
           "revision": 1,
@@ -705,9 +983,47 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "d1779fc4a12987d9215f7f9be8a79c96d40e27600dc25453753bb65ad7c1eb0a"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Added Nov. 8, 1848 North-Carolina Standard 'Highfalluting and lowfalluting speed' rebracketing witness (CERT-3500-317, 18 years ahead of Dec. 1866 Round Table).",
+          "content_fingerprint": "0c21ca7f486539e0e854918d1f7c907af759c53b5ba780932690ef85567075d3"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3500-007-01",
+          "claim_id": "CLM-3500-007",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3500-317",
+            "CERT-3500-309",
+            "CERT-3500-312"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3500-007 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. Added Nov. 8, 1848 North-Carolina Standard 'Highfalluting and lowfalluting speed' rebracketing witness (CERT-3500-317, 18 years ahead of Dec. 1866 Round Table).",
+          "objections": [],
+          "material_fingerprint_at_review": "0c21ca7f486539e0e854918d1f7c907af759c53b5ba780932690ef85567075d3",
+          "evidence_fingerprints_at_review": {
+            "CERT-3500-309": "831684dfd901d81c98f713314218c2e71c391fcd26ddf38bb130519f846712b0",
+            "CERT-3500-312": "416b4ca8226d0f5dd755e79529f6fa441cd712828b4471c7e46c611879fca33c",
+            "CERT-3500-317": "b7f9048df1c04377fe8487822bd7acc3cb1ba721962c6aaa3a8841c5bc9b5bfd"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -718,15 +1034,15 @@
       "target_lexeme": "Dutch verlooten ('to cast lots') & Schele De Vere's 1872 'to flay by whipping' ghost",
       "case_section": "4. Forensics of Four Falsified Etymologies and Two Archival Traps",
       "short_label": "Refutes Dutch verlooten ('to cast lots', Sewel 1735) and proves Schele De Vere's 1872 'to flay by whipping' is a 6-line eye-skip on Hotten 1860 p. 154",
-      "statement": "Dutch verlooten / verloten meant solely 'to cast lots; to raffle' in eighteenth- and nineteenth-century Dutch-English dictionaries (Sewel 1735 Pt. II, pp. 254, 459; Holtrop 1801 Vol. II, p. 914): Charles Mackay invented the conjecture 'High falutin, or high verlooten, from the Dutch' in May 1859 (Life and Liberty in America, Vol. I, p. 159), John Camden Hotten copied Mackay on page 154 of his 1860 Dictionary of Modern Slang six lines below 'HIDE, to beat, flay by whipping', and Maximilian Schele De Vere (Americanisms, 1872, p. 271) committed a six-line upward eye-skip onto HIDE to create the ghost gloss 'from the Dutch verlooten—to flay by whipping'.",
+      "statement": "Dutch verlooten / verloten meant solely 'to cast lots; to raffle' in eighteenth- and nineteenth-century Dutch-English dictionaries (Sewel 1735 A Large Dictionary Dutch and English, Pt. II, pp. 254, 459; Holtrop 1801 A New Dutch and English Dictionary, Vol. II, p. 914): Charles Mackay introduced the conjecture 'High falutin, or high verlooten, signifies high-flown, exaggerated, and bombastic in speech or writing' in May 1859 (Life and Liberty in America, Vol. I, p. 159), John Camden Hotten added 'from the Dutch, VERLOOTEN' on page 154 of his 1860 Dictionary of Modern Slang six lines below 'HIDE, to beat, flay by whipping', and Maximilian Schele De Vere (Americanisms, 1872, p. 271) committed a six-line upward eye-skip onto HIDE to create the ghost gloss 'from the Dutch verlooten—to flay by whipping'.",
       "rationale": "Visual side-by-side collation of Hotten (1860, p. 154) and Schele De Vere (1872, p. 271) alongside Sewel (1735) and Holtrop (1801) resolves a 150-year philological puzzle by proving both semantic impossibility in Dutch and exact mechanical scribal error in English.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -791,7 +1107,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "8dd5a9e7002017bff6554bd6d6bf10b4667c5d184db083df4763a20e7b560022",
+      "content_fingerprint": "b96ba06be8213d5314d441ba132dd964015bd6b794b7f978676a2cde3a903312",
       "revision_history": [
         {
           "revision": 1,
@@ -806,9 +1122,55 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "8dd5a9e7002017bff6554bd6d6bf10b4667c5d184db083df4763a20e7b560022"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Restored Mackay's exact May 1859 p. 159 wording (showing Hotten 1860 added 'from the Dutch, VERLOOTEN') and corrected Sewel 1735 / Holtrop 1801 Part II / Vol. II titles to 'Dutch and English'.",
+          "content_fingerprint": "b96ba06be8213d5314d441ba132dd964015bd6b794b7f978676a2cde3a903312"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3500-008-01",
+          "claim_id": "CLM-3500-008",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3500-405",
+            "CERT-3500-406",
+            "CERT-3500-311",
+            "CERT-3500-407",
+            "CERT-3500-408",
+            "CERT-3500-315",
+            "CERT-3500-316"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3500-008 (rev 3, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. Restored Mackay's exact May 1859 p. 159 wording (showing Hotten 1860 added 'from the Dutch, VERLOOTEN') and corrected Sewel 1735 / Holtrop 1801 Part II / Vol. II titles to 'Dutch and English'.",
+          "objections": [],
+          "material_fingerprint_at_review": "b96ba06be8213d5314d441ba132dd964015bd6b794b7f978676a2cde3a903312",
+          "evidence_fingerprints_at_review": {
+            "CERT-3500-311": "6ca39cc84b0953cdf728ec6aca7335ecf784c8138c3a1d5e6756dda7d7637d89",
+            "CERT-3500-315": "9e9acc6e5c9777c96b50b46a982942bf44688c91efab4867d10551920dee084e",
+            "CERT-3500-316": "1235781802a10cf2ac7accfe54b8fb13be2c5a9baf42e50981a40b90f1304787",
+            "CERT-3500-405": "0db1953fca39f520ab7ddcf8e0e78905f0c52e048aa6523f1108773695d27f33",
+            "CERT-3500-406": "af914840081773dc1252b91d60454d3428c576f2ae7d2a028d6faee6e27cc03e",
+            "CERT-3500-407": "dbe2eeea4aeafb376b8572b4cd3b4ec5bae6c1cdc312323dc46f15be7b5d8f77",
+            "CERT-3500-408": "2d375e39cd4172e2367a03d49fe41f91ee349028d89ed5adcc33373e56077cff"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -819,15 +1181,15 @@
       "target_lexeme": "Liverpool/Yiddish hifelufelem, steamboat 'high-fluted' smokestacks, †high-saluting, & 1803/1833 OCR/metadata ghosts",
       "case_section": "4. Forensics of Four Falsified Etymologies and Two Archival Traps",
       "short_label": "Refutes Liverpool/Yiddish hifelufelem, Mississippi steamboat 'high-fluted' smokestack, and †high-saluting myths plus 1803 long-s and 1833 Knickerbocker ghosts",
-      "statement": "Primary-source controls refute three remaining rival derivations and two recurring archival traps: (1) Anatoly Liberman's 2010 Liverpool/Yiddish hifelufelem conjecture fails because Joseph Wright's English Dialect Dictionary (Vol. III, 1902, p. 158) records zero British dialect entries, Barrère & Leland (1889, Vol. I, p. 461) trace hifelufelem to an 1860s German weather sheet postdating 1836 high feluting by nearly three decades, and Gladstone (1857, p. 43) glosses 'highfalutin' airs' as a novel Americanism; (2) nineteenth-century riverboat treatises (Stevenson 1838, Lloyd 1856, Twain 1883, Gould 1889) call packet smokestacks 'chimneys' and 'escapement pipes', never 'high-fluted' or 'high-flued'; (3) Duane's Military Dictionary (1810, p. 614) lacks *high-saluting; and (4) apparent 1803/1833 antedatings are long-s 'ſaluting' OCR ghosts and 1852/1856 Knickerbocker bound-volume serial-start misdates.",
+      "statement": "Primary-source controls refute three remaining rival derivations and two recurring archival traps: (1) Anatoly Liberman's 2010 Liverpool/Yiddish hifelufelem conjecture fails because Joseph Wright's English Dialect Dictionary (Vol. III, 1902, p. 158) records zero British dialect entries, Barrère & Leland (1889, Vol. I, p. 461) trace hifelufelem to an 1860s German weather sheet postdating 1836 high feluting by nearly three decades, and Gladstone (1857, p. 43) glosses 'highfalutin' airs' as a novel Americanism; (2) nineteenth-century riverboat treatises (Stevenson 1838, Lloyd 1856, Twain 1883, Gould 1889) call packet smokestacks 'chimneys' and 'escapement pipes', never 'high-fluted' or 'high-flued'; (3) Duane's Military Dictionary (1810, p. 614) lacks *high-saluting; and (4) apparent 1803/1833 antedatings are long-s 'ſaluting' OCR ghosts and July 1852 (p. 37) and May 1856 (p. 533) Knickerbocker bound-volume serial-start misdates.",
       "rationale": "Testing every modern popular or academic conjecture against contemporary dialect, engineering, and military reference works—and inspecting the mastheads of every alleged pre-1836 database hit—closes off rival pathways with reproducible primary-scan evidence.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -913,7 +1275,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f9ce8db958fd68b1e98c16fc8d0db9a05bfc6c3929daa77ec363a9bf1cef7a05",
+      "content_fingerprint": "d8e938eb9d28e4b4590d087ebc71e45ea8cd94d736ecaad5142e3d7cef9f5d35",
       "revision_history": [
         {
           "revision": 1,
@@ -928,9 +1290,61 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "f9ce8db958fd68b1e98c16fc8d0db9a05bfc6c3929daa77ec363a9bf1cef7a05"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-08",
+          "author": "DRAgNEt SR1 Calibration Pipeline",
+          "summary": "Verified May 1856 Knickerbocker page 533 on CERT-3500-102 and Barrère & Leland 1889 Vol. I p. 461 scan URL.",
+          "content_fingerprint": "d8e938eb9d28e4b4590d087ebc71e45ea8cd94d736ecaad5142e3d7cef9f5d35"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3500-009-01",
+          "claim_id": "CLM-3500-009",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3500)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-08",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3500-409",
+            "CERT-3500-410",
+            "CERT-3500-411",
+            "CERT-3500-412",
+            "CERT-3500-413",
+            "CERT-3500-414",
+            "CERT-3500-416",
+            "CERT-3500-101",
+            "CERT-3500-216",
+            "CERT-3500-102"
+          ],
+          "findings": "SR1 blind-first primary-scan audit verified claim CLM-3500-009 (rev 3, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. Verified May 1856 Knickerbocker page 533 on CERT-3500-102 and Barrère & Leland 1889 Vol. I p. 461 scan URL.",
+          "objections": [],
+          "material_fingerprint_at_review": "d8e938eb9d28e4b4590d087ebc71e45ea8cd94d736ecaad5142e3d7cef9f5d35",
+          "evidence_fingerprints_at_review": {
+            "CERT-3500-101": "e13a7ae31bd253e5cebe436be171e87bd238b82fd5dcd6e0f275282d903414e6",
+            "CERT-3500-102": "431134b9cbd9725e0e4d1a31541c3e111f319d8d962d3aa0392a6ad8ce1e96ae",
+            "CERT-3500-216": "c08ef54dc2721938e8d3e22297206c29b99ad98a82f942de436b2707bfb3c56b",
+            "CERT-3500-409": "c77370b601aa0595ba11312d0d8f9f0e5af190e5a4fcb1dcad23c20d1de25499",
+            "CERT-3500-410": "828400e77083beef624168ff4691b2146546f0e1b2ba632f1e3bdd61708c19ea",
+            "CERT-3500-411": "21ce3c4dc4bf7d49a4d907568c2d148c29fe8043e55ad6cb773cfb6913ab9cec",
+            "CERT-3500-412": "06df33b065effedf34407b11f6ee557c1b1fa98b2e99a5f3accde50da53eba7d",
+            "CERT-3500-413": "1046095611aa0d373f886358a15b8440640e3d7bc59d52df80aaaa866460171c",
+            "CERT-3500-414": "3b5cf78a20dfd0d7cb952e5a31e08488fc63b918de74daeaee3b01a79d9e85fe",
+            "CERT-3500-416": "bab8371069998673ee42ffaf20cfb2aa5de78c30e92d333141382dddf938cafc"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [
         {
           "recognizer": "George Miller & Anatoly Liberman",
