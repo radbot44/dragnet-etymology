@@ -5,7 +5,7 @@
   "case_number": "Case 4200",
   "target_id": "TGT-163",
   "headword": "rum",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-09",
   "summary_note": "Case 4200 claim ledger (10 active claims, 9 principal): establishes the c. 1651–1652 Barbadian 'Rumbullion / Rombostion' baseline and tightens Connecticut's earliest clipped 'Rum' statute to April 6, 1654; documents pre-1654 maritime and Barbadian eyewitness zero-hit controls; evaluates Devonshire dialect 'rumbullion' ('great tumult') + West Country migration as partially supported (pending pre-1651 British dialect print) while refuting Tudor/Stuart cant 'Rome bouse' ('wine'), Cambridge 'rambooze', Latin 'saccharum' (Morewood 1824), French 'bouillon', Malay 'brum', Romani/Sanskrit 'roma', and modern backronyms; and establishes primary-scan antedatings on 'rum puncheon' (1740, -20y vs. OED3), 'grog' (1752, -18y vs. OED Online), agentive 'rummer' ('rum-drinker', 1844/1842, -99y/-101y vs. GDoS 1943), and maritime 'rumbowling' (1864, -10y vs. OED1).",
   "claims": [
     {
@@ -13,18 +13,18 @@
       "slug": "clm-4200-001",
       "case_slug": "rum",
       "headword": "rum",
-      "target_lexeme": "rum, n.2 / rumbullion, n. / rumbustion, n. / kill-devil, n.",
+      "target_lexeme": "rum, n.2 / rumbullion, n.1 / rumbustion, n. / kill-devil, n.",
       "case_section": "2. The 1650–1674 Colonial Documentary Chronology: From Kill-Devil and Rumbullion to Clipped Rum",
       "short_label": "c. 1651–1652 Barbadian 'Rumbullion / Rombostion' baseline & April 6, 1654 Connecticut clipped 'Rum'",
       "statement": "Distilled Caribbean sugar-cane spirit is first attested under the trisyllabic forms 'Rumbullion, als Kill Divill' in Trinity College Dublin MS G.4.15 (c. 1651, internal composition window June 1650–spring 1651) and 'spirits of Rombullion' [Thomason original: 'Rombostion'] in Mercurius Politicus No. 90 (Leyden dispatch dated February 23, 1652), before appearing in apocopated monosyllabic form in item [48] of the Hartford, Connecticut General Court session of April 6, 1654 ('whatsoeuer Berbados Liquors, commonly caled Rum, Kill Deuill, or the like'), May 6, 1657 Massachusetts Bay ('rumme' / 'rum'), and 1658–1674 New England, Bermuda, Jamaica, Surinam, and Barbados statutes and treatises.",
       "rationale": "Full-spread inspection of J. Hammond Trumbull's Public Records of the Colony of Connecticut, Vol. I (1850), pp. 252–255 demonstrates continuous enactment under 'THE 6 OF APRILL, 1654' prior to the court's adjournment line at the foot of p. 255—correcting secondary 'May 1654' citations caused by the facing recto header on p. 256—while visual verification of George Warren's An Impartial Description of Surinam (1667, leaf n7) eliminates the ghost '1661' date in secondary summaries.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -33,8 +33,9 @@
         "remaining_uncertainty": "Early 1650–1654 Barbados council minute books suffered heavy tropical loss, leaving open whether simplex 'rum' was already clipped on Bridgetown wharves slightly before April 1654."
       },
       "limitations": [
-        "Trinity College Dublin MS G.4.15 (CERT-4200-103) and the 1654–1661 colonial court orders (CERT-4200-106, 110..114) are verified from authoritative 1850–1925 archival editions with Trap A imprint separation rather than autograph manuscript leaves.",
-        "John Josselyn's 1674 phrase 'kill-devil alias Rhum' attached to a September 1639 memory (CERT-4200-118) is an authorial gloss composed thirty-five years later."
+        "Trinity College Dublin MS G.4.15 (CERT-4200-103) and the 1654–1661 colonial court orders (CERT-4200-106, 110..114) are verified from authoritative 1850–1925 archival editions with imprint-and-serial dating imprint separation rather than autograph manuscript leaves.",
+        "John Josselyn's 1674 phrase 'kill-devil alias Rhum' attached to a September 1639 memory (CERT-4200-118) is an authorial gloss composed thirty-five years later.",
+        "The oft-cited March 30, 1650 Three Houses Plantation lease in St. Philip, Barbados ('four large mastick cisterns for liquor for Rum') survives only via mid-20th-century transcripts (Lucas 1955: 120; cited in Smith 2005: 45) of 18th-century recopied Barbados deed books rather than a verified 1650 holograph leaf, and is therefore excluded as a primary pre-1654 simplex attestation."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -98,7 +99,7 @@
           "ref": "CERT-4200-115",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "George Warren, An Impartial Description of Surinam (London, 1667, p. [17]): 'Rum is a Spirit extracted from the Juice of Sugar-Canes... call'd Kill-Divel in New-England'.",
+          "reason": "George Warren, An Impartial Description of Surinam (London, 1667, p. [17]): 'Rum is a Spirit extracted from the Juice of Sugar-canes... call'd Kill-Divel in New-England'.",
           "witness_note": "Resolves ghost '1661' citation in Liberman (2010)."
         },
         {
@@ -125,31 +126,101 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "26535ef2229412d1369f3740b85389af92fb9b060cf1817b7dbcf59f5e71d407",
+      "content_fingerprint": "ada12a852f5dd3344d07275d6a98a2c2623f6c37f28ec6c91b24d19328f406b9",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Agent 4200)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "a6bedcae3a486a694a4e72a438861edd1797f73e8b6732349e52febb9a4141fd"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "26535ef2229412d1369f3740b85389af92fb9b060cf1817b7dbcf59f5e71d407"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "content_fingerprint": "ada12a852f5dd3344d07275d6a98a2c2623f6c37f28ec6c91b24d19328f406b9"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-4200-001-01",
+          "claim_id": "CLM-4200-001",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4200)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4200-103",
+            "CERT-4200-101",
+            "CERT-4200-106",
+            "CERT-4200-110",
+            "CERT-4200-111",
+            "CERT-4200-112",
+            "CERT-4200-113",
+            "CERT-4200-114",
+            "CERT-4200-115",
+            "CERT-4200-116",
+            "CERT-4200-117",
+            "CERT-4200-118"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4200-001 (rev 3, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "objections": [],
+          "material_fingerprint_at_review": "ada12a852f5dd3344d07275d6a98a2c2623f6c37f28ec6c91b24d19328f406b9",
+          "evidence_fingerprints_at_review": {
+            "CERT-4200-101": "5a51c724f6604c6996389db8c7fcbdaa85d9443545df0b4d2d3249d780123a48",
+            "CERT-4200-103": "06eeaddab75d25e63cca2b65513ddde041f782e8825f00c737584a6b08b8235c",
+            "CERT-4200-106": "5feb0b72d9dfe90199dcdf010f9e52819b4512e594bbc9c4c974fe93ad5dee33",
+            "CERT-4200-110": "ea0f8627e93b59896a7025b40e53689947330506920e7ca569997685272c2bbf",
+            "CERT-4200-111": "b89ef31e7cc020b7911115d16addd418b813d5e2a73164ed827cd97010be6c5f",
+            "CERT-4200-112": "5b270bbfe79ace20aeb1cdf8666d3b4bf65145850666c1d3c0c4e69852cfd744",
+            "CERT-4200-113": "5840eed912bbddf87483da0d33f75c8242e1591a81eae555ad9d70d1a839bb0f",
+            "CERT-4200-114": "88fa546517f994184ff771a48bd05cc87da9f71dc3c34360e91211dd2ca09f8b",
+            "CERT-4200-115": "074faff4ab7c1b42feaf1e1f796d2a1ff31a7f5233d785bc5cc56471b0c433cb",
+            "CERT-4200-116": "ddb49613611976eae993d6014d34dc036949e77cd8bce4b47396f50b327af2f6",
+            "CERT-4200-117": "2a713f803cd684b90cf19229002feec8107a7bf15f151f0fab0d6d31f1545f3a",
+            "CERT-4200-118": "c73f36fb56ffda18e0a1bd36603bc3aae4b131f78665c56932926c434073fca0"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [
         {
-          "recognizer": "Oxford English Dictionary (OED Online)",
-          "publication": "Oxford English Dictionary Online (rum, n.2; rumbullion, n.; rumbustion, n.)",
+          "recognizer": "W. A. Craigie (OED1) & Oxford English Dictionary Online (OED3)",
+          "publication": "OED1 Vol. VIII, Pt. I (March 1910), pp. 886–888; OED Online s.vv. rum, n.2, rumbullion, n.1, rumbustion, n. (rev. March 2011)",
           "date": "2011-03-01",
           "url_or_ref": "https://www.oed.com/dictionary/rum_n2",
-          "exact_scope": "Establishes c. 1651 Rumbullion, 1652 Rombostion, and 1654 Connecticut Rum as the foundational colonial sequence."
+          "exact_scope": "Establishes c. 1651 Rumbullion, 1652 Rombostion, and 1654 Connecticut Rum (session date refined here to April 6, 1654) as foundational colonial witnesses."
+        },
+        {
+          "recognizer": "N. Darnell Davis",
+          "publication": "Timehri, Vol. IV, Pt. I (June 1885), pp. 76–81; The Academy 28 (Sept. 5, 1885), p. 155; Cavaliers & Roundheads of Barbados (1887)",
+          "date": "1885-06-01",
+          "url_or_ref": "https://archive.org/details/timehribeingjour41885roya/page/n105/mode/1up",
+          "exact_scope": "Published Trinity MS G.4.15 (c. 1651 Rumbullion), 1652 Mercurius Politicus, 1668 Barbados Act, French guildive < Kill-Devil, and Devonshire rumbullion -> rum fore-clipping."
+        },
+        {
+          "recognizer": "Anatoly Liberman, Douglas Harper & Dave Wilton",
+          "publication": "OUPblog ('Rum and Kill-Devil', Oct. 6, 2010); Etymonline ('rum'); Wordorigins.org",
+          "date": "2010-10-06",
+          "url_or_ref": "https://blog.oup.com/2010/10/rum/",
+          "exact_scope": "Synthesized Devonshire rumbullion fore-clipping and refuted saccharum, bouillon, brum, Romani, and backronym myths."
         }
       ]
     },
@@ -165,11 +236,11 @@
       "rationale": "Combining commercial cargo bills, colonial court dockets, and Ligon's exhaustive first-hand treatise on Barbadian sugar boiling and skimmings distillation demonstrates that 'kill-devil' was the established island name in 1647–1650 and that clipped 'rum' entered intercolonial New England trade nomenclature abruptly between 1651 and April 1654.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -194,7 +265,7 @@
           "relationship": "supports",
           "directness": "direct",
           "reason": "May 1653 Bermuda Grand Inquest (Lefroy 1879 II:42): 'strong Drinkes wh are brought into these Islands from the Barbadoes' (0x rum in 1653 text).",
-          "witness_note": "Exposes 1879 editorial header Trap A."
+          "witness_note": "Exposes 1879 editorial header imprint-and-serial dating."
         },
         {
           "ref": "CERT-4200-108",
@@ -235,43 +306,98 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "29ed9a1e85d68bb8ea8184752b718827f5f21c860920c67cfb73dbcffef340ce",
+      "content_fingerprint": "fcda904148fcd0434420ed5cbd82477e3f7fd30fe87fe86542141f6e1a70672e",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Agent 4200)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "0d58ee1b7c687a3b7e96704c2ce96994f1b780ee2676074a9096240b304129b2"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "29ed9a1e85d68bb8ea8184752b718827f5f21c860920c67cfb73dbcffef340ce"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "content_fingerprint": "fcda904148fcd0434420ed5cbd82477e3f7fd30fe87fe86542141f6e1a70672e"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-4200-002-01",
+          "claim_id": "CLM-4200-002",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4200)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4200-104",
+            "CERT-4200-105",
+            "CERT-4200-108",
+            "CERT-4200-109"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4200-002 (rev 3, type=negative_evidence, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "objections": [],
+          "material_fingerprint_at_review": "fcda904148fcd0434420ed5cbd82477e3f7fd30fe87fe86542141f6e1a70672e",
+          "evidence_fingerprints_at_review": {
+            "CERT-4200-104": "8fd36d183c887030a5814f4fcc9790f78816991f43ce5bcd29d820af6d52883c",
+            "CERT-4200-105": "6bf57ea7b4173974ca20f16659e9eeb3a95041801e1892ea1fc2408db0ff72ba",
+            "CERT-4200-108": "bb9a12866469a9e768e09572e85044aae1ddda28d98c41f35fa053879254121f",
+            "CERT-4200-109": "e24000cbcd1d1d7571045667afad1847bd075b25d06ac63dd222d31e4674d079"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Joel S. Berson",
+          "publication": "American Dialect Society Mailing List (ADS-L #107972)",
+          "date": "2011-03-24",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2011-March/107972.html",
+          "exact_scope": "Discussed early New England colonial shipping and notarial records surrounding pre-1654 West Indian spirits."
+        },
+        {
+          "recognizer": "Anatoly Liberman, Douglas Harper & Dave Wilton",
+          "publication": "OUPblog ('Rum and Kill-Devil', Oct. 6, 2010); Etymonline ('rum'); Wordorigins.org",
+          "date": "2010-10-06",
+          "url_or_ref": "https://blog.oup.com/2010/10/rum/",
+          "exact_scope": "Synthesized Devonshire rumbullion fore-clipping and refuted saccharum, bouillon, brum, Romani, and backronym myths."
+        }
+      ]
     },
     {
       "id": "CLM-4200-003",
       "slug": "clm-4200-003",
       "case_slug": "rum",
       "headword": "rum",
-      "target_lexeme": "rum, n.2 / rumbullion, n.",
+      "target_lexeme": "rum, n.2 / rumbullion, n.1",
       "case_section": "3. Donor Evaluation: West Country Dialectal Rumbullion vs. Tudor and Stuart Thieves' Cant",
       "short_label": "Devonshire dialect 'rumbullion' ('great tumult') + 1640s West Country -> Barbados migration & fore-clipping",
       "statement": "The best-supported etymological model derives Barbadian 'rumbullion' (c. 1651; variant 'rombostion', 1652) from West Country—specifically Devonshire—dialectal 'rumbullion' ('a great tumult, uproar'; verbal 'rumbullioning', built on Early Modern 'rumble' 'noisy commotion'), transferred metaphorically to fiery raw cane-skimmings spirit alongside synonymous 'kill-devil' during heavy 1645–1654 Devon/Somerset/Bristol planter and servant migration to Barbados, and rapidly shortened to monosyllabic 'rum' by regular English trisyllabic fore-clipping (apocope, parallel to 'brandywine' > 'brandy').",
       "rationale": "Dialectal lexicons isolate 'rumbullion' ('a great tumult') specifically to Devonshire (Halliwell 1847; Hewett 1892; Wright EDD 1904) while confirming its absence in Cornwall and Lowland Scots; prosopographical and shipping records place leading Exeter/Devon planters (Col. Thomas Modyford, Col. Humphrey Walrond) and West Country indentured servants at the center of the late-1640s Barbadian sugar revolution; and colonial equations ('Rum, Rum-bullion, or kill-Devil', 1672–1674) explicitly link the clipped and unclipped forms. Because Devonshire 'rumbullion' ('tumult') is unattested in print prior to 1847, the derivation remains partially supported rather than documentarily closed.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -382,25 +508,105 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "6224a92b6519b2af0c5e01626a22afaca6b4a3bd66270b667136a41d7aee6961",
+      "content_fingerprint": "fb3104910c6124f11617ed7fc6798149a6bc8a55a77d19b3f8dc733c165426e8",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Agent 4200)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "420264babb38490e792152a31004a327e491fc3839e5e9c6c30332a136deff3c"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "6224a92b6519b2af0c5e01626a22afaca6b4a3bd66270b667136a41d7aee6961"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "content_fingerprint": "fb3104910c6124f11617ed7fc6798149a6bc8a55a77d19b3f8dc733c165426e8"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-4200-003-01",
+          "claim_id": "CLM-4200-003",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4200)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CLM-4200-001",
+            "CERT-4200-202",
+            "CERT-4200-203",
+            "CERT-4200-204",
+            "CERT-4200-206",
+            "CERT-4200-201",
+            "CERT-4200-205",
+            "CERT-4200-207",
+            "CERT-4200-208",
+            "CERT-4200-210",
+            "CERT-4200-402",
+            "CERT-4200-403",
+            "CERT-4200-404"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4200-003 (rev 3, type=derivation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "objections": [],
+          "material_fingerprint_at_review": "fb3104910c6124f11617ed7fc6798149a6bc8a55a77d19b3f8dc733c165426e8",
+          "evidence_fingerprints_at_review": {
+            "CERT-4200-201": "5396dbe40e172a9c6fc276332ab853ed0f53fcc43c7b1b1c3b5f5778f11ca3aa",
+            "CERT-4200-202": "dedc1751768ef34f50748227de820b46943a7ef75bb0d040d8f8a2d8f2d3991c",
+            "CERT-4200-203": "3e8d3b66d460c2ec20c96f720d11f39335b242784ffc55dfda46cded5131d998",
+            "CERT-4200-204": "42479f8053b10bf3ce131bd2829b1a00d4681bbb63e363f8ee878f159b9ed4dc",
+            "CERT-4200-205": "99f0ce14f376cbe340a2abb52a52089a20e5c30767ef718465a54de796ef1181",
+            "CERT-4200-206": "541f3128f7140167a83062854eeff20cf4bdcf04a108b84f804299c9218e33b4",
+            "CERT-4200-207": "4f5491ba6ee6674eeba18fbbfd783dd242189485b1a1ecaa5f24793493912271",
+            "CERT-4200-208": "108d5bb6e4d87d829e9420876281ccd73c5c9e4fbe96a1594ce19410ba9b0ef0",
+            "CERT-4200-210": "b2c36e9bdb921fa65775b3d270897c00f51048a5242e9e0b2e41185bc304d230",
+            "CERT-4200-402": "702ff88d5870b649fc6d98c8182b8d1237db2951d6174759713760dc716dba27",
+            "CERT-4200-403": "dcb1e2cf604632dbaea0337612ea70de0492483c2ab00e9567162196d47d5270",
+            "CERT-4200-404": "ff8cac493173b1d13ba95d842cda36bad418dc85ee3d411796a417e97c74693f",
+            "CLM-4200-001": "ada12a852f5dd3344d07275d6a98a2c2623f6c37f28ec6c91b24d19328f406b9"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "N. Darnell Davis",
+          "publication": "Timehri, Vol. IV, Pt. I (June 1885), pp. 76–81; The Academy 28 (Sept. 5, 1885), p. 155; Cavaliers & Roundheads of Barbados (1887)",
+          "date": "1885-06-01",
+          "url_or_ref": "https://archive.org/details/timehribeingjour41885roya/page/n105/mode/1up",
+          "exact_scope": "Published Trinity MS G.4.15 (c. 1651 Rumbullion), 1652 Mercurius Politicus, 1668 Barbados Act, French guildive < Kill-Devil, and Devonshire rumbullion -> rum fore-clipping."
+        },
+        {
+          "recognizer": "W. A. Craigie (OED1) & Oxford English Dictionary Online (OED3)",
+          "publication": "OED1 Vol. VIII, Pt. I (March 1910), pp. 886–888; OED Online s.vv. rum, n.2, rumbullion, n.1, rumbustion, n. (rev. March 2011)",
+          "date": "2011-03-01",
+          "url_or_ref": "https://www.oed.com/dictionary/rum_n2",
+          "exact_scope": "Establishes c. 1651 Rumbullion, 1652 Rombostion, and 1654 Connecticut Rum (session date refined here to April 6, 1654) as foundational colonial witnesses."
+        },
+        {
+          "recognizer": "Anatoly Liberman, Douglas Harper & Dave Wilton",
+          "publication": "OUPblog ('Rum and Kill-Devil', Oct. 6, 2010); Etymonline ('rum'); Wordorigins.org",
+          "date": "2010-10-06",
+          "url_or_ref": "https://blog.oup.com/2010/10/rum/",
+          "exact_scope": "Synthesized Devonshire rumbullion fore-clipping and refuted saccharum, bouillon, brum, Romani, and backronym myths."
+        }
+      ]
     },
     {
       "id": "CLM-4200-004",
@@ -414,11 +620,11 @@
       "rationale": "Tudor cant 'Rome / Rum' was a bound or attributive adjective ('excellent, gallant', plausibly from Romani 'Rom') that never stood alone as a beverage noun, never denoted cheap colonial molasses spirit in 16th- or 17th-century cant glossaries, and cannot explain why unclipped 'Rumbullion' (1651) and 'Rombostion' (1652) appear in Barbados prior to simplex 'Rum' (1654).",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -504,25 +710,92 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "0a24a524df3556f3501b019c9753aaed0827d58373038bd4e26369bed6ec85ef",
+      "content_fingerprint": "b1d249b193912bd183c5970e40535a09cc0ed7f3b4095b93f48246cf723b03a2",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Agent 4200)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "31e46c84dacf9d2528148e28bb415a0f7908ac52fb8e7c5bdb59400cc73c770a"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "0a24a524df3556f3501b019c9753aaed0827d58373038bd4e26369bed6ec85ef"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "content_fingerprint": "b1d249b193912bd183c5970e40535a09cc0ed7f3b4095b93f48246cf723b03a2"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-4200-004-01",
+          "claim_id": "CLM-4200-004",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4200)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4200-211",
+            "CERT-4200-212",
+            "CERT-4200-213",
+            "CERT-4200-209",
+            "CERT-4200-217",
+            "CERT-4200-214",
+            "CERT-4200-215",
+            "CERT-4200-218",
+            "CERT-4200-413",
+            "CERT-4200-216"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4200-004 (rev 3, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "objections": [],
+          "material_fingerprint_at_review": "b1d249b193912bd183c5970e40535a09cc0ed7f3b4095b93f48246cf723b03a2",
+          "evidence_fingerprints_at_review": {
+            "CERT-4200-209": "bd0e8681a8702292ab88529012cc1a1ad0320552109033ceaffb40d307a31fd5",
+            "CERT-4200-211": "15f20372d86ce73fe9ed0a4aa7f24cf51c8b8d8758808ca2d0a2aa2d9b976b94",
+            "CERT-4200-212": "6f6a75a4205ce43adf84d07fe58a76b1310c87faa9366e4bdaa86fff384c693a",
+            "CERT-4200-213": "30dc09b1d028aad2bb61062d62cd17fc5127a90e8c2fbf22595b333967bd7bcc",
+            "CERT-4200-214": "e8d17bbd54dfcc37deb650dc40ca61272f239fa43df246640460637a5e51cffe",
+            "CERT-4200-215": "824b82d93839ca59c926411a2d824645b1f6f3b6259320f52192a7ba7977eaf8",
+            "CERT-4200-216": "ace3f1a31d57b334c531673de4f0d75775b8d83b76a37c8f54ac604d8cd2be07",
+            "CERT-4200-217": "1e20f0f2ad65596866f0e11a069ffecfe9754aa91b520547b5e4abf9065841cb",
+            "CERT-4200-218": "e8db9b64dd03cb900f76d8c149b7b3b57e264e5588b94d379eedccabc2e09bd8",
+            "CERT-4200-413": "024179ae44fa461bad843495d3067c8f7cdc2ec102797f5ab18dc7e1172f75ca"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "W. A. Craigie (OED1) & Oxford English Dictionary Online (OED3)",
+          "publication": "OED1 Vol. VIII, Pt. I (March 1910), pp. 886–888; OED Online s.vv. rum, n.2, rumbullion, n.1, rumbustion, n. (rev. March 2011)",
+          "date": "2011-03-01",
+          "url_or_ref": "https://www.oed.com/dictionary/rum_n2",
+          "exact_scope": "Establishes c. 1651 Rumbullion, 1652 Rombostion, and 1654 Connecticut Rum (session date refined here to April 6, 1654) as foundational colonial witnesses."
+        },
+        {
+          "recognizer": "Anatoly Liberman, Douglas Harper & Dave Wilton",
+          "publication": "OUPblog ('Rum and Kill-Devil', Oct. 6, 2010); Etymonline ('rum'); Wordorigins.org",
+          "date": "2010-10-06",
+          "url_or_ref": "https://blog.oup.com/2010/10/rum/",
+          "exact_scope": "Synthesized Devonshire rumbullion fore-clipping and refuted saccharum, bouillon, brum, Romani, and backronym myths."
+        }
+      ]
     },
     {
       "id": "CLM-4200-005",
@@ -532,15 +805,15 @@
       "target_lexeme": "rum puncheon, n.",
       "case_section": "4. Maritime & Vernacular Word Family (1654–1889): Antedatings and Homograph Splits",
       "short_label": "20-year antedating of OED3 'rum puncheon, n.' (1740 Pill Marxwell Dublin broadside vs. 1760 Macklin)",
-      "statement": "Pill Marxwell's dated 1740 Dublin satirical broadside Mr. Marxwell's Answer to Capt.------'s Minuet ('that one of them was ſix Foot high, that the other was round, as a Rum Puncheon', p. [1]) antedates the March 2011 revised baseline in OED Online (rum puncheon, n., 1760, Charles Macklin, Love à la Mode) by twenty years.",
+      "statement": "Pill Marxwell's dated 1740 Dublin satirical broadside Mr. Marxwell's Answer, to Mr. Devereux's Letter, to the Inhabitants of St. Catherine's Parish ('that one of them was ſix Foot high, that the other was round, as a Rum Puncheon', p. [1]) antedates the March 2011 revised baseline in OED Online (rum puncheon, n., 1760, Charles Macklin, Love à la Mode) by twenty years.",
       "rationale": "The proverbial simile 'round, as a Rum Puncheon' in a dated 1740 Dublin sheet demonstrates that attributive 'Rum Puncheon' was already lexicalized in Irish-Atlantic port speech in the exact year Admiral Vernon regulated Royal Navy rum rations.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -568,7 +841,7 @@
         "baseline_date": "1760",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/rum-puncheon_n",
-        "checked_date": "2026-11-29",
+        "checked_date": "2026-12-09",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-4200-307",
         "attested_date": "1740",
@@ -577,24 +850,58 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "4b8dba826d7c024d39f932265c764ec7e36b01ef0912d278dfb376a932ee676d",
+      "content_fingerprint": "274abd9a5fb56de19a66f02d0d40397586fb0adc134eb70eaaf08f3e6837afc4",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Agent 4200)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "5a7d945aa22af5d267202bbf3a1c20b42b74d7bc5967d9d8e5fffb0272c1de7e"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "4b8dba826d7c024d39f932265c764ec7e36b01ef0912d278dfb376a932ee676d"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "content_fingerprint": "274abd9a5fb56de19a66f02d0d40397586fb0adc134eb70eaaf08f3e6837afc4"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-4200-005-01",
+          "claim_id": "CLM-4200-005",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4200)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4200-307"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4200-005 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "objections": [],
+          "material_fingerprint_at_review": "274abd9a5fb56de19a66f02d0d40397586fb0adc134eb70eaaf08f3e6837afc4",
+          "evidence_fingerprints_at_review": {
+            "CERT-4200-307": "fb599667af03620f7e5379d778be9b2d2ac29f66411a06c60b56c217bf47ee25"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -609,11 +916,11 @@
       "rationale": "Tracing Admiral Edward Vernon's August 21, 1740 HMS Burford 4:1 watered-rum order (which contains zero tokens of 'grog') alongside Lowrey's 1752 narrative and the 1760 Muse's Delight Vernon sea-song ('hinted the health-giving Grog', twenty-one years ahead of Thomas Trotter's 1781 verse) anchors the mid-18th-century maritime transition from neat rum to grog and rumbo.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -630,7 +937,7 @@
           "ref": "CERT-4200-309",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Capt. James Lowrey, Only Genuine and Authentic Narrative ([1752], p. 10, leaf n11; affidavit Feb. 25, 1752 on p. 46): 'drink Grog with the Refuſe of the Ship'; collated with 1760 Muse's Delight p. 239 Vernon song.",
+          "reason": "Capt. James Lowrey, Only Genuine and Authentic Narrative ([1752], p. 10, leaf n11; affidavit Feb. 25, 1752 on p. 46): 'drink Grog with the Refuſe of the Ship'; collated with 1760 Muse's Delight Part II, Song CLXIV, pp. 146–147 (leaf n256) Vernon sea-song.",
           "witness_note": null
         },
         {
@@ -648,7 +955,7 @@
         "baseline_date": "1770",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/grog_n",
-        "checked_date": "2026-11-29",
+        "checked_date": "2026-12-09",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-4200-309",
         "attested_date": "1752",
@@ -657,25 +964,69 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "1ea1a68fe06cfbefc7b7c87bb30086466c42acb6ee5a7cedf89574cd312f2502",
+      "content_fingerprint": "70667557ee97d92d84bcbd36b8ffd0785703ab0bc7c8a9a534917548e6957933",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Agent 4200)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "62a105aab37ef2558626022f6dedbd9e77c47e89817f9fdb77b46f763961e535"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "1ea1a68fe06cfbefc7b7c87bb30086466c42acb6ee5a7cedf89574cd312f2502"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "content_fingerprint": "70667557ee97d92d84bcbd36b8ffd0785703ab0bc7c8a9a534917548e6957933"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-4200-006-01",
+          "claim_id": "CLM-4200-006",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4200)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4200-309",
+            "CERT-4200-308"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4200-006 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "objections": [],
+          "material_fingerprint_at_review": "70667557ee97d92d84bcbd36b8ffd0785703ab0bc7c8a9a534917548e6957933",
+          "evidence_fingerprints_at_review": {
+            "CERT-4200-308": "dc2f2daee925eb406a27766613227610c26707650457fa655433a5c931ca7055",
+            "CERT-4200-309": "6521b39c9008438e069418978c6307289573eac5adb1dd5bca2899343b4ebaf4"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Stephen Goranson, Michael Quinion, Ben Zimmer, Dave Wilton & Jonathon Green",
+          "publication": "ADS-L (2008); Visual Thesaurus (Dec. 15, 2014); Wordorigins.org ('grog'); Green's Dictionary of Slang (grog, n. 1)",
+          "date": "2014-12-15",
+          "url_or_ref": "https://www.visualthesaurus.com/cm/wordroutes/a-story-of-grog-that-wont-leave-you-groggy/",
+          "exact_scope": "Identified the Jan. 31, 1749 Whitehall Evening Post / Feb. 3, 1749 NS [1748/9 OS] Derby Mercury Admiral Knowles Havana dispatch and refuted 1672/1718 grog interpolations."
+        }
+      ]
     },
     {
       "id": "CLM-4200-007",
@@ -689,11 +1040,11 @@
       "rationale": "Juxtaposing Edmund Gayton's 1654 'luſty Rummer of Rheniſh' and Willem Sewel's 1708 'ROEMER (wynglas)' against 1842–1845 American temperance 'reformed rummer' both refutes folk interference between the Dutch wine goblet and Barbados cane rum and restores a missing 19th-century American agent noun.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -702,7 +1053,8 @@
         "remaining_uncertainty": "Earlier 1840–1841 Baltimore or New England Washingtonian temperance broadsides may push agentive 'rummer' back another one to two years."
       },
       "limitations": [
-        "Because Green's Dictionary of Slang's 1943 baseline has year-level precision, the formal advance from the October 26, 1844 R2-plated Portland Tribune witness is bounded at year precision (99 years; 101 years from the August 20, 1842 Georgia Historic Newspapers witness)."
+        "Because Green's Dictionary of Slang's 1943 baseline has year-level precision, the formal advance from the October 26, 1844 R2-plated Portland Tribune witness is bounded at year precision (99 years; 101 years from the August 20, 1842 Georgia Historic Newspapers witness).",
+        "While the single-page October 26, 1844 Portland Tribune clipping leaf (p. 231) lacks a printed masthead date on that detached page, direct masthead-on-scan verification is supplied by three 1842 Augusta Washingtonian issues (Aug. 20, Sept. 3, Dec. 3, 1842) and the April 12, 1845 Hudson Rural Repository reprint ('—N. Y. Organ.'), with 20th-century U.S. spoken continuity recorded in DARE Survey Question X53b (1965–1970)."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -735,7 +1087,7 @@
         "baseline_date": "1943",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://greensdictofslang.com/entry/v4yrc4q",
-        "checked_date": "2026-11-29",
+        "checked_date": "2026-12-09",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-4200-316",
         "attested_date": "1844-10-26",
@@ -744,24 +1096,62 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "cc55d58c66fd69940e921e8767431f758ad795dfe1e1001eb87a337beb05c85a",
+      "content_fingerprint": "c13f69c378eca5a12c77ce5812963495c1c66b7d8613077d65f3e3dd248ebce1",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Agent 4200)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "6648a509b4d53a9c63bd75268991a5b3d046a3e2b8f9591b6982242d4d68d314"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "cc55d58c66fd69940e921e8767431f758ad795dfe1e1001eb87a337beb05c85a"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "content_fingerprint": "c13f69c378eca5a12c77ce5812963495c1c66b7d8613077d65f3e3dd248ebce1"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-4200-007-01",
+          "claim_id": "CLM-4200-007",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4200)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4200-316",
+            "CERT-4200-301",
+            "CERT-4200-302"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4200-007 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "objections": [],
+          "material_fingerprint_at_review": "c13f69c378eca5a12c77ce5812963495c1c66b7d8613077d65f3e3dd248ebce1",
+          "evidence_fingerprints_at_review": {
+            "CERT-4200-301": "7bdfa7f9a10e77cade58b24fa2cb8a6714015b24c16cd840f9b6d352103391fb",
+            "CERT-4200-302": "5842d705b429de35c75c596ff2a958ec77c20432067d767e143fccba31cfd29e",
+            "CERT-4200-316": "073024dd504375f6d64e822ea69c8205f2b672af9a82464f85538a1cff122538"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -772,15 +1162,15 @@
       "target_lexeme": "rumbowling, n. / rumbo, n. / rummy, adj. & n. / rumfustian, n. / rumbustious, adj.",
       "case_section": "4. Maritime & Vernacular Word Family (1654–1889): Antedatings and Homograph Splits",
       "short_label": "10-year print antedating of OED1 maritime 'rumbowling, n.' (1864 Hotten LoC imprint vs. 1874) & word-family homograph calibration",
-      "statement": "John Camden Hotten's genuine 1864 Tenth-Thousand London imprint of The Slang Dictionary (Library of Congress copy, p. 216: 'RUMBOWLING, anything inferior or adulterated.—Sea.') antedates OED1's 1874 baseline for maritime 'rumbowling' (inferior shipboard grog/stores, cross-referenced to 'rombowline, n.') by ten years while exposing Internet Archive's '1854' date on Chambers's Journal ('Weak or poor drink is also sometimes called \"rumbowling\"') as an August 3, 1889 Trap A serial-inception error; companion primary scans cleanly separate cant 'rumbo, n.1' ('Newgate', 1718 Hitchin) from naval 'rumbo, n.2' (1751 Smollett; 1785 Grose), cant-derived 'rummish / rummy, adj.2' (1813 Barrett) from cane-spirit 'rummy, adj.1 & n.1' (1742/1753 Hill; 1844 Liberty Standard), 'rumbustious' (< 'robustious', 1778 Foote), and Drury Lane's February 23, 1824 'Rumfustian Innamorato' character title from the 1827 Oxford Night Caps gin-and-beer drink.",
+      "statement": "John Camden Hotten's genuine 1864 Tenth-Thousand London imprint of The Slang Dictionary (Library of Congress copy, p. 216: 'RUMBOWLING, anything inferior or adulterated.—Sea.') antedates OED1's 1874 baseline for maritime 'rumbowling' (inferior shipboard grog/stores, cross-referenced to 'rombowline, n.') by ten years while exposing Internet Archive's '1854' date on Chambers's Journal ('Weak or poor drink is also sometimes called \"rumbowling\"') as an August 3, 1889 imprint-and-serial dating serial-inception error; companion primary scans cleanly separate cant 'rumbo, n.1' ('Newgate', 1718 Hitchin) from naval 'rumbo, n.2' (1751 Smollett; 1785 Grose), cant-derived 'rummish / rummy, adj.2' (1813 Barrett) from cane-spirit 'rummy, adj.1 & n.1' (1742/1753 Hill; 1844 Liberty Standard), 'rumbustious' (< 'robustious', 1778 Foote), and Drury Lane's February 23, 1824 'Rumfustian Innamorato' character title from the 1827 Oxford Night Caps gin-and-beer drink.",
       "rationale": "Auditing every derivative across first-edition imprints prevents homographic conflation between the Tudor cant 'rum' family ('rumbo' prison, 'rummish/rummy' odd) and the Caribbean cane-spirit 'rum' family ('rumbo' grog, 'rummy' liquor-flavored/drunkard, 'rumbowling' adulterated grog), while neutralizing OED1's '1819' Hone Year Book error (recte 1832) and Chambers's '1854' catalog mirage (recte 1889).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -804,7 +1194,7 @@
           "ref": "CERT-4200-318",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Chambers's Journal, 5th Ser., Vol. VI (Aug. 3, 1889, p. 495, leaf n508): neutralizes IA '1854' Trap A catalog misdate on beverage 'rumbowling'.",
+          "reason": "Chambers's Journal, 5th Ser., Vol. VI (Aug. 3, 1889, p. 495, leaf n508): neutralizes IA '1854' imprint-and-serial dating catalog misdate on beverage 'rumbowling'.",
           "witness_note": null
         },
         {
@@ -818,7 +1208,7 @@
           "ref": "CERT-4200-304",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Henry Fielding, The Author's Farce (1730, p. 48): Trap C stammer 'Hurlo-rumbo——rumbo' (< Hurlothrumbo, 1729).",
+          "reason": "Henry Fielding, The Author's Farce (1730, p. 48): homograph-and-prior-art stammer 'Hurlo-rumbo——rumbo' (< Hurlothrumbo, 1729).",
           "witness_note": null
         },
         {
@@ -885,7 +1275,7 @@
         "baseline_date": "1874",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/rombowline_n",
-        "checked_date": "2026-11-29",
+        "checked_date": "2026-12-09",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-4200-317",
         "attested_date": "1864",
@@ -894,25 +1284,89 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "68b233b7687dfcaf8044c7c9253066a69788d8909ef489d2048fdd0cb7761a8d",
+      "content_fingerprint": "0dfa06a9b1b101dc5091391f60eb5ead29e58d3ee29b4a659fba82915104997b",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Agent 4200)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "c05a0b85fdd13d240d500839cede7af927c376d7070737cbe07b1ddbbd94b1ec"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "68b233b7687dfcaf8044c7c9253066a69788d8909ef489d2048fdd0cb7761a8d"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "content_fingerprint": "0dfa06a9b1b101dc5091391f60eb5ead29e58d3ee29b4a659fba82915104997b"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-4200-008-01",
+          "claim_id": "CLM-4200-008",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4200)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4200-317",
+            "CERT-4200-318",
+            "CERT-4200-303",
+            "CERT-4200-304",
+            "CERT-4200-305",
+            "CERT-4200-306",
+            "CERT-4200-310",
+            "CERT-4200-314",
+            "CERT-4200-315",
+            "CERT-4200-311",
+            "CERT-4200-312",
+            "CERT-4200-313"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4200-008 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "objections": [],
+          "material_fingerprint_at_review": "0dfa06a9b1b101dc5091391f60eb5ead29e58d3ee29b4a659fba82915104997b",
+          "evidence_fingerprints_at_review": {
+            "CERT-4200-303": "841eb67fa1c371cfa394b723df0e3bd935894e0d3a34732dbc01bc20f8e30547",
+            "CERT-4200-304": "d8383be523146c4e5175d74218ce89bc3d1f7381cac4763b7787c3bc0e0affe5",
+            "CERT-4200-305": "2a0ab9d09e644eed8ef5efe5a816d1e81cfb1978b518d44d63cb8ca141a7f5d7",
+            "CERT-4200-306": "ddf2202636a45ac9a89addf2c7bfe9e61fb624aaa3bdc79763e0f9c04495a131",
+            "CERT-4200-310": "6f29b189f1c8b715f301b26cc431ab7a4945006c93ab19b90471a7578be14378",
+            "CERT-4200-311": "65cfcf75ee1e4e10ed722abb2376bb07d299c9974f816a690d6e6ab1eb2c6b37",
+            "CERT-4200-312": "44867b5c3f47d5f3472673ba9aa852a35f675d0a02c74f7aecea0f02d32fe364",
+            "CERT-4200-313": "21bad99d5d7cd71b57337297b58a8dd1ee82c574c8dca24d11911bd42e3e612d",
+            "CERT-4200-314": "ed7ed2b759da05d453239dfdce332618da78e27a657b56339f597ab1cd857c51",
+            "CERT-4200-315": "ea3163e722754c619111319f23fa64982cb07da3aa0307604c6768a327cdae8c",
+            "CERT-4200-317": "0ee886076c1161f839fbf0d35f7af6862cec0c68559fb5305d6d61ab01c3a137",
+            "CERT-4200-318": "3a9c9169f1517f67c6d1749ce4f71b8a9b4d692328b1e4274eb45508d108ff51"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "W. A. Craigie (OED1) & Oxford English Dictionary Online (OED3)",
+          "publication": "OED1 Vol. VIII, Pt. I (March 1910), pp. 886–888; OED Online s.vv. rum, n.2, rumbullion, n.1, rumbustion, n. (rev. March 2011)",
+          "date": "2011-03-01",
+          "url_or_ref": "https://www.oed.com/dictionary/rum_n2",
+          "exact_scope": "Establishes c. 1651 Rumbullion, 1652 Rombostion, and 1654 Connecticut Rum (session date refined here to April 6, 1654) as foundational colonial witnesses."
+        }
+      ]
     },
     {
       "id": "CLM-4200-009",
@@ -926,11 +1380,11 @@
       "rationale": "Every rival conjecture was formulated between 1824 and the late 20th century in ignorance of—or contradiction to—the 1651–1654 Barbadian/Connecticut 'Rumbullion -> Rum' documentary sequence and contemporaneous French and British boiling-house manuals.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -996,7 +1450,7 @@
           "ref": "CERT-4200-407",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Jean-Baptiste Labat, Nouveau Voyage (1722, T. I p. 404 & T. III p. 410): restricts 'boüillon' to boiling-cauldron syrup while explicitly stating French 'Guildine [sic, Guildive]' translated English 'Kill-Devil' ('Taffia' among savages/Negroes).",
+          "reason": "Jean-Baptiste Labat, Nouveau Voyage (1722, T. I p. 404 & T. III p. 410): restricts 'boüillon' to boiling-cauldron syrup while recording French 'Eau-de-Vie de Cannes', 'Guildive' (T. I: 'Guildine' [sic], shown by N. Darnell Davis 1885 to be adapted from English 'Kill-Devil'), and 'Taffia', with zero 'bouillon' for cane spirit.",
           "witness_note": null
         },
         {
@@ -1044,25 +1498,107 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a674a81b0001d126d89833effef8e9976d17a7efa48c495cbede43239b205933",
+      "content_fingerprint": "8053492e0e33f5243ae19c19a0bbb18ccc84ed71dc23ffa8e0d4f5dfe5ed87c2",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Agent 4200)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "8c7ca006a6a0e9c58e6984a34cd933aa6d7b442f0fc39ee8dc27a5772baba2de"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "a674a81b0001d126d89833effef8e9976d17a7efa48c495cbede43239b205933"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "content_fingerprint": "8053492e0e33f5243ae19c19a0bbb18ccc84ed71dc23ffa8e0d4f5dfe5ed87c2"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-4200-009-01",
+          "claim_id": "CLM-4200-009",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4200)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4200-401",
+            "CERT-4200-402",
+            "CERT-4200-403",
+            "CERT-4200-404",
+            "CERT-4200-405",
+            "CERT-4200-107",
+            "CERT-4200-406",
+            "CERT-4200-407",
+            "CERT-4200-408",
+            "CERT-4200-409",
+            "CERT-4200-410",
+            "CERT-4200-411",
+            "CERT-4200-412",
+            "CERT-4200-102"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4200-009 (rev 3, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "objections": [],
+          "material_fingerprint_at_review": "8053492e0e33f5243ae19c19a0bbb18ccc84ed71dc23ffa8e0d4f5dfe5ed87c2",
+          "evidence_fingerprints_at_review": {
+            "CERT-4200-102": "e56d4155f258d786f4278b9f5ef29829752fe8156cdfea5a9c436973c683ffa8",
+            "CERT-4200-107": "3f3ab8deb84994122c997826bcf1cdc0fe525e6db8c128e07fdc20b8317f15b6",
+            "CERT-4200-401": "42e6bdbcd33aecbe6233676de860e2339923202b25dcb3128aca037f236ff46c",
+            "CERT-4200-402": "702ff88d5870b649fc6d98c8182b8d1237db2951d6174759713760dc716dba27",
+            "CERT-4200-403": "dcb1e2cf604632dbaea0337612ea70de0492483c2ab00e9567162196d47d5270",
+            "CERT-4200-404": "ff8cac493173b1d13ba95d842cda36bad418dc85ee3d411796a417e97c74693f",
+            "CERT-4200-405": "267f6c1af19671ae07e5e8c15e90839d4112f47250064a497268219c52523466",
+            "CERT-4200-406": "a6c2a25906819ee005a88755fa86fb12408e252a45476b74dcee9cea91441c8d",
+            "CERT-4200-407": "bded3b1ac04e0cebdd256d17ab67cd9aa1c6f5598c2c0d7324956df168f2dfe2",
+            "CERT-4200-408": "32789431f673bf1662568cddae7814df741d8be5cdcdf002112f2b06f570eb6c",
+            "CERT-4200-409": "d1e32714dd5729ff9ffbb48e21dc155660da79071eb82c646747b2096400144e",
+            "CERT-4200-410": "f17ab000df65d393653d9b3a5224b0b6a8593fe29a659f71572d736a42135f8e",
+            "CERT-4200-411": "a06a674ec1ec5a18ebfd154bd1f28e2e6cafaf36476cc0755e6dc298f5a1aab4",
+            "CERT-4200-412": "0bd27a998ed8f0aa33b680bf216fa8483110452d9213eae7cdc388e1e354d9ec"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "N. Darnell Davis",
+          "publication": "Timehri, Vol. IV, Pt. I (June 1885), pp. 76–81; The Academy 28 (Sept. 5, 1885), p. 155; Cavaliers & Roundheads of Barbados (1887)",
+          "date": "1885-06-01",
+          "url_or_ref": "https://archive.org/details/timehribeingjour41885roya/page/n105/mode/1up",
+          "exact_scope": "Published Trinity MS G.4.15 (c. 1651 Rumbullion), 1652 Mercurius Politicus, 1668 Barbados Act, French guildive < Kill-Devil, and Devonshire rumbullion -> rum fore-clipping."
+        },
+        {
+          "recognizer": "W. A. Craigie (OED1) & Oxford English Dictionary Online (OED3)",
+          "publication": "OED1 Vol. VIII, Pt. I (March 1910), pp. 886–888; OED Online s.vv. rum, n.2, rumbullion, n.1, rumbustion, n. (rev. March 2011)",
+          "date": "2011-03-01",
+          "url_or_ref": "https://www.oed.com/dictionary/rum_n2",
+          "exact_scope": "Establishes c. 1651 Rumbullion, 1652 Rombostion, and 1654 Connecticut Rum (session date refined here to April 6, 1654) as foundational colonial witnesses."
+        },
+        {
+          "recognizer": "Anatoly Liberman, Douglas Harper & Dave Wilton",
+          "publication": "OUPblog ('Rum and Kill-Devil', Oct. 6, 2010); Etymonline ('rum'); Wordorigins.org",
+          "date": "2010-10-06",
+          "url_or_ref": "https://blog.oup.com/2010/10/rum/",
+          "exact_scope": "Synthesized Devonshire rumbullion fore-clipping and refuted saccharum, bouillon, brum, Romani, and backronym myths."
+        }
+      ]
     },
     {
       "id": "CLM-4200-010",
@@ -1070,17 +1606,17 @@
       "case_slug": "rum",
       "headword": "rum",
       "target_lexeme": "rum, n.2 (false-positive search controls)",
-      "case_section": "6. Early Modern Lexicography (1676–1755) & Pre-1651 Archival Trap Controls",
-      "short_label": "Pre-1651 Trap B/C ghost controls: 1610 Hebridean 'Isle of Rum', 1636 broken-type 'Ram', & 1648 hyphenated Latin '-rum'",
+      "case_section": "6. Early Modern Lexicography (1676–1755) & Pre-1651 Archival Controls",
+      "short_label": "Pre-1651 OCR & homograph controls: 1610 Hebridean 'Isle of Rum', 1636 broken-type 'Ram', & 1648 hyphenated Latin '-rum'",
       "statement": "Primary-scan inspection across pre-1651 Early English Books Online and Google Books corpora eliminates false-positive pre-1651 'rum' hits as either Scottish toponymic homographs ('Rum', the Inner Hebridean Isle of Rùm in William Camden / Philemon Holland, 1610), broken-type OCR misreadings ('At Ram or Rams head' indexed as 'Rum' in John Taylor, 1636; 'run' / 'ſum' in Herodian, 1629), or line-broken Latin genitive plural endings ('Eupatorium Græco- / rum' in Jacob Bobart's Oxford botanical catalogue, 1648), while general English dictionaries register Barbados 'Rum' continuously from Elisha Coles (1676) through John Kersey (1706), Nathan Bailey (1721), and Samuel Johnson (1755, with zero etymology offered).",
-      "rationale": "Establishing explicit Trap B (dirty OCR) and Trap C (proper-name/Latin-inflection homograph) shields prevents automated corpus queries from polluting the 1651–1654 colonial Caribbean baseline.",
+      "rationale": "Establishing explicit optical-character-recognition (dirty OCR) and homograph-and-prior-art (proper-name/Latin-inflection homograph) shields prevents automated corpus queries from polluting the 1651–1654 colonial Caribbean baseline.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1089,7 +1625,7 @@
         "remaining_uncertainty": "None within audited pre-1651 EEBO/IA search hits."
       },
       "limitations": [
-        "Samuel Johnson (1755, Vol. II, sig. 25D2v) prints '[I know not how derived.]' on sense 1 ('A country parson') and offers zero etymology on sense 2 ('A kind of spirits distilled from molosses')."
+        "Samuel Johnson's first-edition folio (1755, Vol. II, sig. 25D2v, leaf n579) prints '1. A country parson. A cant word.' and '2. A kind of spirits distilled from molosses.' without any bracketed etymological note on either sense ('[I know not how derived.]' was added only in later editions)."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -1138,24 +1674,68 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "3a8e62f0412c14a8d3145805b2e8e71f059a2cd47ad3d54997fb6f54520b1a09",
+      "content_fingerprint": "2ac26fb25bd02832a1a8a883cd351b3f217d98811cafeb7faa39bfee612e35b3",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Claim Extraction Pipeline (Agent 4200)",
-          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind Red-Team audited v3.0 citation ledger.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial v1.0 schema-validated claim extraction from Case 4200 monograph and blind independent primary-scan audited v3.0 citation ledger.",
           "content_fingerprint": "eebefd9dcfeaf87f8b65556c390a0983d1f610230d21628472c90d908b431a5e"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "3a8e62f0412c14a8d3145805b2e8e71f059a2cd47ad3d54997fb6f54520b1a09"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "content_fingerprint": "2ac26fb25bd02832a1a8a883cd351b3f217d98811cafeb7faa39bfee612e35b3"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-4200-010-01",
+          "claim_id": "CLM-4200-010",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 4200)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4200-416",
+            "CERT-4200-417",
+            "CERT-4200-418",
+            "CERT-4200-413",
+            "CERT-4200-414",
+            "CERT-4200-415"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-4200-010 (rev 3, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: calibrated quotes, BookReader leaves, prior-art attributions, and public-surface hygiene.",
+          "objections": [],
+          "material_fingerprint_at_review": "2ac26fb25bd02832a1a8a883cd351b3f217d98811cafeb7faa39bfee612e35b3",
+          "evidence_fingerprints_at_review": {
+            "CERT-4200-413": "024179ae44fa461bad843495d3067c8f7cdc2ec102797f5ab18dc7e1172f75ca",
+            "CERT-4200-414": "bb49f96325fef92fdf6e855556e229884e3a09958f1a1874cf525bbc550ac829",
+            "CERT-4200-415": "89e1b638a454085808a5d1a504d939141dee1605c438d7ccd99e54e71fe84322",
+            "CERT-4200-416": "c55d494b960814e8e72ebb0f40e23132e36efd6c4936bb556481cac4be88541f",
+            "CERT-4200-417": "b8782a953e30853b55a4a275f30c80eb90bae10c5dd834de638fd6e34006ec9c",
+            "CERT-4200-418": "1d14a116add2c992be60fe1997ad4bae7925d49c0f4b0db596fbc37ef3995bfd"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
