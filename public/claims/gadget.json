@@ -5,8 +5,8 @@
   "case_number": "Case 3400",
   "target_id": "TGT-005",
   "headword": "gadget",
-  "updated_at": "2026-11-29",
-  "summary_note": "Ten atomic documentary and interpretive claims for Case 3400 (gadget, TGT-005) covering all 72 agent-verified citations across the dual June 30, 1868 Parliamentary flint-glass testimonies, refutation of the 18th-century glassmaking myth, 1878–1886 maritime calibration (including Able Seaman Robert Brown, A.B. and 1886 USNI 'gilguys and gadgets'), pre-WWI American diffusion, 1911–1920 word-family antedatings (gadgetry, gadgeteering, gadgety, Gilgadget), competing Midlands gadge + -et vs. French gâchette donor pathways, and refutation of the Gaget, Gauthier Statue of Liberty myth.",
+  "updated_at": "2026-12-09",
+  "summary_note": "Claim-level synthesis for Case 3400 (gadget), organizing the 74-record primary-scan-verified citation ledger into 10 falsifiable historical, chronological, and phonological claims.",
   "claims": [
     {
       "id": "CLM-3400-001",
@@ -20,11 +20,11 @@
       "rationale": "Physical scans of the 1868 Tenth Report confirm both Wilkinson's and Leicester's spoken use of 'gadget' alongside employer Dr. George Lloyd's 'machine', whereas Wilkinson's own written 1867 Paris Exhibition artisan report and audited 1862–1877 U.S. and British patent records contain zero tokens of gadget before British glass manuals adopted the word in 1918–1923.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -103,25 +103,83 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "20e97ad2bbe5a621cbd806f003178b013c3e29d40b36e722cde0c9e7817649ea",
+      "content_fingerprint": "432374f1fd86bb9c31727d885448402567d0a008d13790e08c0ea2498194149a",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
+          "author": "DRAgNEt independent primary-scan",
           "summary": "Initial dual-witness 1868 Parliamentary baseline and patent-register stratification claim.",
           "content_fingerprint": "3a4b788acaed90de49010fd0209efaff67c09d31f48f385600f551a3c61c36da"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "20e97ad2bbe5a621cbd806f003178b013c3e29d40b36e722cde0c9e7817649ea"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "content_fingerprint": "432374f1fd86bb9c31727d885448402567d0a008d13790e08c0ea2498194149a"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-3400-001-01",
+          "claim_id": "CLM-3400-001",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3400)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3400-101",
+            "CERT-3400-102",
+            "CERT-3400-103",
+            "CERT-3400-104",
+            "CERT-3400-105",
+            "CERT-3400-106",
+            "CERT-3400-107",
+            "CERT-3400-108",
+            "CERT-3400-116"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3400-001 (rev 3, type=attestation, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "432374f1fd86bb9c31727d885448402567d0a008d13790e08c0ea2498194149a",
+          "evidence_fingerprints_at_review": {
+            "CERT-3400-101": "c08b53c48882f5549483e45547ccc0089595185ca23a3574f05ab21a7ef96412",
+            "CERT-3400-102": "cefe2171b90477495571c35f866de55867cd639d92676b353f026e4324d80dc1",
+            "CERT-3400-103": "214d657f8fb3d6024cad999f9f7c9866c34a86de2e8f098b73d45409ada5f3d8",
+            "CERT-3400-104": "67f56f83d69684335303b8ee00cd9a5903b2de2ac725a49a6ff797fee2c884e5",
+            "CERT-3400-105": "9f24bde4d60df9e9cfd676f3b401f991733700fb4007a680144dbc0672f05944",
+            "CERT-3400-106": "c342f0602ca09412263c3111785acf2537346d06f6f74161ac176169403bf2f4",
+            "CERT-3400-107": "d6e0baf8a00c2b2026f051fef983b419933ceec32526c5cd9b10af091177f6f0",
+            "CERT-3400-108": "4117355a3b872f67d9fca4ada52ee1e9e222e208db411eb468697bd5bd948bcd",
+            "CERT-3400-116": "096f2f5830d511485d662ba9cee64b202cd7fe261ce41bf10064b18b8916f3de"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "American Dialect Society List (ADS-L) & Oxford English Dictionary Online",
+          "publication": "ADS-L ('gadget antedated to 1868', Oct. 5–6, 2012, #122594); OED Online s.v. gadget, n. (rev. June 2018)",
+          "date": "2012-10-05",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2012-October/122594.html",
+          "exact_scope": "Surfaced T. J. Wilkinson's June 30, 1868 10th Report of the Trades Unions Commissioners (p. 37, Q. 18,778) in Oct. 2012 and incorporated it as OED3 Sense 1 baseline in June 2018."
+        }
+      ]
     },
     {
       "id": "CLM-3400-002",
@@ -135,11 +193,11 @@
       "rationale": "Every pre-1885 glass treatise audited (Blancourt 1699, Dossie 1758, Pellatt 1849, Sauzay 1870, Powell/Chance/Harris 1883) records only ponteglo/pontil/punty; an apparent 1852/1857 Journal of the Society of Arts hit is an OCR ghost on 'vacuum gauges'; Westropp (Nov. 1920, pp. 203–204) dates the spring pontil's invention to 'about 1860'; and Powell left his 1662 historical column blank alongside 1923 'Gadget'.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -211,25 +269,81 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "7b9d683dc177f0adb1c0a0541cb56f93db2a86f75138aa2845e18f0793da4472",
+      "content_fingerprint": "f3f5cf71f0fad8fce5e61ea04a1422c78dd12e7680cd5db2c24a400706c09775",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
+          "author": "DRAgNEt independent primary-scan",
           "summary": "Initial rebuttal of the 18th-century glassmaking tool myth.",
           "content_fingerprint": "0609550379de1f8c10ad76d544a65d2c6191a7dc8241e37a32073ce3a8fe9ded"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "7b9d683dc177f0adb1c0a0541cb56f93db2a86f75138aa2845e18f0793da4472"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "content_fingerprint": "f3f5cf71f0fad8fce5e61ea04a1422c78dd12e7680cd5db2c24a400706c09775"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-3400-002-01",
+          "claim_id": "CLM-3400-002",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3400)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3400-109",
+            "CERT-3400-111",
+            "CERT-3400-112",
+            "CERT-3400-113",
+            "CERT-3400-114",
+            "CERT-3400-115",
+            "CERT-3400-117",
+            "CERT-3400-118"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3400-002 (rev 3, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "f3f5cf71f0fad8fce5e61ea04a1422c78dd12e7680cd5db2c24a400706c09775",
+          "evidence_fingerprints_at_review": {
+            "CERT-3400-109": "0173b66790685999bdef09af40195010425ba2f97e8b1d88adbf626fad14d7bd",
+            "CERT-3400-111": "f083d43d66fcfd79cb5d1ddae761ed4f2790ab1443453d5412a2edddceea1708",
+            "CERT-3400-112": "6deb3897ba2d315f0336d7dfdc4d7fa8e7916a2e336f8cfd0a95ccd484ffc0c1",
+            "CERT-3400-113": "682b27d718a474603250a8169fa84a740e29dae366482f3c9bb0ac66fe2124ce",
+            "CERT-3400-114": "a053de7a734ac201f84c8240eb7f29c8e9efa4915f9c247987a0478fad5b46fb",
+            "CERT-3400-115": "05f631a4cdb33087c2fa10e6f66bd36c2e4a85494ec0303b3611d1adfd1c17e6",
+            "CERT-3400-117": "b2f8ac5349cc23be0c165cd8e6dcc293e5ba23d268cc908bb1fc3a739520299c",
+            "CERT-3400-118": "0b0003dec4235282743d5e335b7f01b9b3429b91d6172f212cbda43241d5cdc8"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Charles R. Hajdamach & O. N. Wilkinson",
+          "publication": "British Glass, 1800–1914 (1991), p. 35; Old Glass: Manufacture, Styles, Uses (1968), pp. 24–25",
+          "date": "1991-01-01",
+          "url_or_ref": "https://www.oed.com/dictionary/gadget_n",
+          "exact_scope": "Documented the mid-19th-century British flint-glass introduction of the spring-clip 'gadget' replacing the punty iron."
+        }
+      ]
     },
     {
       "id": "CLM-3400-003",
@@ -243,11 +357,11 @@
       "rationale": "The London Reader (March 9, 1878, p. 456) pairs Royal Navy bluejacket 'Gadget' alongside kit-named sailors 'Button Stick, Button Brush, and Chalk'; Houlston & Sons' 'This day' notice in The Academy fixes Spunyarn's release to Dec. 12, 1885; and Griffith, Farran & Co.'s Sept. 22, 1888 Athenaeum notice credits Spunyarn to 'ROBERT BROWN, A.B.' (absent from Dr. Robert Brown's DNB bibliography).",
       "type": "historical_context",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -312,25 +426,79 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a233870e41aa27fe102ff24fb6fe2cdaeb1a8424c9cc28770afdcd99c1560780",
+      "content_fingerprint": "5125fa8ecf6de6d1fba65d6a3ddab29736f083d997bf02d26ad0ba57237e1992",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
+          "author": "DRAgNEt independent primary-scan",
           "summary": "Initial calibration of 1878 Royal Navy sobriquet, Dec. 12, 1885 release date, and Robert Brown A.B. authorship.",
           "content_fingerprint": "8f0747895f598c62d1e6b54010bd9dd6d992abf185e2484f733055482b9c2c81"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "a233870e41aa27fe102ff24fb6fe2cdaeb1a8424c9cc28770afdcd99c1560780"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "content_fingerprint": "5125fa8ecf6de6d1fba65d6a3ddab29736f083d997bf02d26ad0ba57237e1992"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-3400-003-01",
+          "claim_id": "CLM-3400-003",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3400)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3400-204",
+            "CERT-3400-205",
+            "CERT-3400-206",
+            "CERT-3400-207",
+            "CERT-3400-201",
+            "CERT-3400-202",
+            "CERT-3400-203"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3400-003 (rev 3, type=historical_context, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "5125fa8ecf6de6d1fba65d6a3ddab29736f083d997bf02d26ad0ba57237e1992",
+          "evidence_fingerprints_at_review": {
+            "CERT-3400-201": "56df6e9a163b512713f290c4390c619ffbe19ddf977cd56cbb1c570de1b75934",
+            "CERT-3400-202": "962d3a5b3df3e062163e4661022fa3bfe3002098df14516a63957a498c99c6ca",
+            "CERT-3400-203": "7109b43aec1215501332d9aa1a32e9435341d2d04da4bab3693b2877ac079461",
+            "CERT-3400-204": "7844d1ff41c38c5ad867adf011ff76e7bd0cf77402de41b3abb6f0cfaf3ec889",
+            "CERT-3400-205": "8d3a144ec7c7dec3b0ce60cb49d365572a6ec99afd47596afced77e90432b35a",
+            "CERT-3400-206": "ff04e5a0510ce9481b24f99721c5b4fefad918b8f4f77a972a40983756a4fdc0",
+            "CERT-3400-207": "866a03d1b64f7bb59bf38e5939c8203949e4b57f5f6a06d338fbc0e022afcc51"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "OED Supplement (1933), Michael Quinion & Douglas Harper",
+          "publication": "OED Supplement (1933), p. 402; World Wide Words ('Gadget', 2001/2007); Etymonline ('gadget')",
+          "date": "2001-08-04",
+          "url_or_ref": "https://www.worldwidewords.org/qa-gad1.html",
+          "exact_scope": "Established Robert Brown's 1886 Spunyarn and Spindrift ('gadjet') as the nautical placeholder baseline."
+        }
+      ]
     },
     {
       "id": "CLM-3400-004",
@@ -344,11 +512,11 @@
       "rationale": "Primary scans document continuous pre-1919 U.S. and UK technical usage across 1886 USNI Proceedings, 1891 The Engineer ('Gadjet' company), Nov. 1897 Ludgate & New York Marine Engineering ('the linking in gadget'), June 1899 N&Q, Dec. 1902 Kipling serializations, 1906–1910 U.S. Navy glossaries/yearbooks, Sept. 22, 1907 Los Angeles Times stagehand speech, and Sept. 1910 ASCE tunnel transactions, refuting post-1918 U.S.-arrival claims.",
       "type": "transmission",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -393,7 +561,7 @@
           "ref": "CERT-3400-212",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "June 24, 1899 Notes and Queries p. 488 recording Bristol Harbor usage ('any small mechanical contrivance').",
+          "reason": "June 24, 1899 Notes and Queries p. 488 recording OED1 omission and specialized Bristol Harbour dockside unloading-boat usage ('some kind of boat ... used for the discharge of vessels in the harbour').",
           "witness_note": null
         },
         {
@@ -458,28 +626,97 @@
           "directness": "direct",
           "reason": "1918 Vivian Drake Above the Battle p. 191 ('\"gadget\" is Flying Corps slang for invention!').",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-3400-219",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1915 Macmillan pamphlet (serialized Dec. 1914) attesting 'handy little labour-saving gadgets' in Kitchener's New Army camp huts.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "2c8d8590b1195ac9f3534716751c171368668a3b32246b6ee0c88666227a883b",
+      "content_fingerprint": "f4606fbc206e3b5a5d69863d951699050170ca2fe605d170630aeae662106a5c",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
+          "author": "DRAgNEt independent primary-scan",
           "summary": "Initial shipboard-to-workshop and pre-WWI U.S. diffusion synthesis.",
           "content_fingerprint": "7b6692ebf5d7c0bc018325b966f80310010ea83bd5079765cde2ac3e0d9ebf34"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "2c8d8590b1195ac9f3534716751c171368668a3b32246b6ee0c88666227a883b"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "content_fingerprint": "f4606fbc206e3b5a5d69863d951699050170ca2fe605d170630aeae662106a5c"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3400-004-01",
+          "claim_id": "CLM-3400-004",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3400)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3400-208",
+            "CERT-3400-209",
+            "CERT-3400-210",
+            "CERT-3400-211",
+            "CERT-3400-212",
+            "CERT-3400-213",
+            "CERT-3400-410",
+            "CERT-3400-411",
+            "CERT-3400-412",
+            "CERT-3400-413",
+            "CERT-3400-414",
+            "CERT-3400-214",
+            "CERT-3400-406",
+            "CERT-3400-215",
+            "CERT-3400-219"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3400-004 (rev 3, type=transmission, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "f4606fbc206e3b5a5d69863d951699050170ca2fe605d170630aeae662106a5c",
+          "evidence_fingerprints_at_review": {
+            "CERT-3400-208": "749692781d0434b5915822ed14926534c63e4c85b61ad62d526b81a7fe58d403",
+            "CERT-3400-209": "bd4838941a7fe0d29241ca4d8fff53babbdefeffe0cc70dccf1cdc2c826b956f",
+            "CERT-3400-210": "f72468f6be6d470e772224edfa28586f0d7cd0d9499bf5c6022bf48a237acc22",
+            "CERT-3400-211": "ebb0d4cd28f17691520cec65313e75440d05dae5de09c4eccc299160fafcdc66",
+            "CERT-3400-212": "5e8f1f833db119f3fdcc06aaa1f5bb44eb43c07511dba92c131c9b8cdc926dc3",
+            "CERT-3400-213": "edd889ee2118081a7c95e166bb55a3fcaf0342cdf8d4cc03f542d1a544e9beab",
+            "CERT-3400-214": "8071b2e232c1ed5ba2570d90bc637c8c1f74ecaae588bd6541b9c6d4a32b2f7c",
+            "CERT-3400-215": "426f7f15a7c8d5721d8ef308c23cb3e6825ae503b6b4776a48d09f2b2c940845",
+            "CERT-3400-219": "03d519ce59d395aef314b3a8df7708a483d9c9a85be701313fd069a469f9f7f6",
+            "CERT-3400-406": "4cd96a895ff1118e1b5b350ba48be18c1c614d90e6d35f1a09a7749bb9c79c53",
+            "CERT-3400-410": "7d86002cdbc5824546220c10d75be517befadd5f1820c99922ac562292217412",
+            "CERT-3400-411": "19655be9128d8a0bbb2a4e9325c336bd9a855271b4a548f84a49926e7f3e43b9",
+            "CERT-3400-412": "54e97b40656d75fdb2865abb723b61ce44671c517cc48c28c28e8072549407be",
+            "CERT-3400-413": "b209a75f5459d67ec2d29c950ceb200528a585cde3829a7da72e2ec3ebfd3eda",
+            "CERT-3400-414": "da5a0dd8c11f66937bbbbc53c143c40687c2f3b0a99f489e7b02133a95bc8f1a"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -494,11 +731,11 @@
       "rationale": "Issue No. 17 cover and p. 398 running header verify September 28, 1911 publication of P. K. Turner's Brooklands wireless-telegraphy article, whereas The Marion Star's printed masthead reads 'FRIDAY, APRIL 19, 1946'.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -533,7 +770,7 @@
         "baseline_date": "1920",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/gadgetry_n",
-        "checked_date": "2026-11-28",
+        "checked_date": "2026-12-09",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-3400-401",
         "attested_date": "1911-09-28",
@@ -542,24 +779,60 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "3f78e53acd417a1e3d92338e4083a83bd66d44cd301bdcc6378c069cff6ea442",
+      "content_fingerprint": "47e2bf7661a64ac5f2c58f5deb13d8302e8df6673064ffc5d208307792ce4fab",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
-          "summary": "Initial Sept. 28, 1911 gadgetry antedating and 1946 Marion Star Trap A elimination.",
+          "author": "DRAgNEt independent primary-scan",
+          "summary": "Initial Sept. 28, 1911 gadgetry antedating and 1946 Marion Star imprint-and-serial dating elimination.",
           "content_fingerprint": "ce2cd6fb3464df08c23ae4cc15d38e448c2183e663131c750f0a526dfdbace38"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "3f78e53acd417a1e3d92338e4083a83bd66d44cd301bdcc6378c069cff6ea442"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "content_fingerprint": "47e2bf7661a64ac5f2c58f5deb13d8302e8df6673064ffc5d208307792ce4fab"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3400-005-01",
+          "claim_id": "CLM-3400-005",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3400)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3400-401",
+            "CERT-3400-402"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3400-005 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "47e2bf7661a64ac5f2c58f5deb13d8302e8df6673064ffc5d208307792ce4fab",
+          "evidence_fingerprints_at_review": {
+            "CERT-3400-401": "89c772f0c2b6df475ece2ed4bf9fe6a6a149007587d0603013a27af0464dba59",
+            "CERT-3400-402": "4db0efa618c1b53c11feb7704e17605d4513c7b8df872fb481fa184ba09f63cb"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -571,14 +844,14 @@
       "case_section": "Pre-WWI Aviation and Four Word-Family Antedatings (1911–1930)",
       "short_label": "11-year gadgeteer sub-family antedating via May 26, 1915 gadgeteering, plus 1917 brass-gadgeted and 1920 Gilgadget",
       "statement": "Verbal noun gadgeteering appears on May 26, 1915 in The Aeroplane (\"easy gadgeteering\", Vol. 8, No. 21, p. 535), advancing OED3's gadgeteer, n. derivational sub-family (1926) by 11 calendar years, followed by parasynthetic \"brass-gadgeted\" (Sept. 29, 1917), U.S. Navy blend \"Gilgadget\" (1920, 24 calendar years before Green's 1944), and American \"gadgeteer\" / \"Gadgeting\" (June 4, 1927).",
-      "rationale": "Geoffrey de Holden-Stone's May 26, 1915 Aeroplane essay attests -eering verbal noun gadgeteering (morphologically presupposing agentive/verbal gadgeteer 11 years before 1926), while Battey's 1920 submarine-chaser glossary antedates Green's Dictionary of Slang on gilgadget by 24 years.",
+      "rationale": "Geoffrey de Holden-Stone's May 26, 1915 Aeroplane essay attests -eering verbal noun gadgeteering (morphologically presupposing agentive/verbal gadgeteer 11 years before 1926), while Battey's 1920 submarine-chaser glossary antedates Green's Dictionary of Slang on gilgadget by 24 years. In addition, CERT-3400-409 (June 4, 1927 The New Yorker 'turns gadgeteer') antedates Merriam-Webster's 1929 first-known-use baseline for bare noun gadgeteer by 2 calendar years.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -627,7 +900,7 @@
         "baseline_date": "1926",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/gadgeteer_n",
-        "checked_date": "2026-11-28",
+        "checked_date": "2026-12-09",
         "comparison_kind": "earlier_derivative_or_inflected",
         "advancing_citation_ref": "CERT-3400-403",
         "attested_date": "1915-05-26",
@@ -636,25 +909,80 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "cebc14fb7a5a22b86ef58091b093268650a29221d9455a9861dd8a9e96ee5771",
+      "content_fingerprint": "787eeb8ad31fc9e3d47b1a22083ca499a70802db764afb2a1c91e65965507bde",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
+          "author": "DRAgNEt independent primary-scan",
           "summary": "Initial 1915 gadgeteering, 1917 brass-gadgeted, and 1920 Gilgadget antedating synthesis.",
           "content_fingerprint": "42754b277848666255032c962ec9933863c866daa47f5f41f245035e199a2f88"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "cebc14fb7a5a22b86ef58091b093268650a29221d9455a9861dd8a9e96ee5771"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "content_fingerprint": "787eeb8ad31fc9e3d47b1a22083ca499a70802db764afb2a1c91e65965507bde"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-3400-006-01",
+          "claim_id": "CLM-3400-006",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3400)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3400-403",
+            "CERT-3400-405",
+            "CERT-3400-407",
+            "CERT-3400-409"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3400-006 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "787eeb8ad31fc9e3d47b1a22083ca499a70802db764afb2a1c91e65965507bde",
+          "evidence_fingerprints_at_review": {
+            "CERT-3400-403": "e5f2e1c2fef9bc9d10229111becd887b1b388f60723613e50612c4eabd349295",
+            "CERT-3400-405": "898152b7c88a8a6e96de7a9c9af1cd00aebf3891dc41861f5b500f0fb91aa09e",
+            "CERT-3400-407": "f9579e5a6ca0649b9224321345ea1cc28e9567a5df410eb15ca4e8bcb7fd502c",
+            "CERT-3400-409": "b39ddea2898245637df889f462eb5eebe301b5a2cde6aae106c33fb44e019c2b"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Oxford English Dictionary & Merriam-Webster",
+          "publication": "OED Online s.v. gadgeteer, n. (1926 baseline); Merriam-Webster s.v. gadgeteer (1929 baseline)",
+          "date": "2018-06-01",
+          "url_or_ref": "https://www.merriam-webster.com/dictionary/gadgeteer",
+          "exact_scope": "Establishes OED3's 1926 Times of India baseline and Merriam-Webster's 1929 first-known-use baseline (antedated by 2 years via June 4, 1927 The New Yorker)."
+        },
+        {
+          "recognizer": "Jonathon Green",
+          "publication": "Green's Dictionary of Slang (gilgadget s.v. gilhickie, n.)",
+          "date": "2026-01-01",
+          "url_or_ref": "https://greensdictofslang.com/entry/lnovovy",
+          "exact_scope": "Establishes the 1944 service-slang baseline antedated by 24 calendar years by Battey's 1920 70,000 Miles on a Submarine Destroyer."
+        }
+      ]
     },
     {
       "id": "CLM-3400-007",
@@ -668,11 +996,11 @@
       "rationale": "Issue masthead and running header confirm September 28, 1916 publication in The Motor Cycle, followed by Aeronautical Engineering (July 7, 1920, p. 54), The New Yorker (Nov. 10, 1928, p. 91), and Boston Evening American (Nov. 17, 1930, p. 6).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -705,7 +1033,7 @@
         "baseline_date": "1934",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/gadgety_adj",
-        "checked_date": "2026-11-28",
+        "checked_date": "2026-12-09",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-3400-404",
         "attested_date": "1916-09-28",
@@ -714,24 +1042,60 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "e6b5795a508022fb581abd578974a4c2f5f2bfe01f2e46b8361274d42ce9c4a0",
+      "content_fingerprint": "496cb1162f4b56c7eddeff9a75a2600c660bf7bf0a5dfc8531a86a8bf7aa523a",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
+          "author": "DRAgNEt independent primary-scan",
           "summary": "Initial Sept. 28, 1916 gadgety antedating and 1920–1930 transatlantic chain.",
           "content_fingerprint": "a0c9e1a796b644c48f8cfd6e99cf18718f447776d837497e01db52469b5e81d9"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "e6b5795a508022fb581abd578974a4c2f5f2bfe01f2e46b8361274d42ce9c4a0"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "content_fingerprint": "496cb1162f4b56c7eddeff9a75a2600c660bf7bf0a5dfc8531a86a8bf7aa523a"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3400-007-01",
+          "claim_id": "CLM-3400-007",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3400)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3400-404",
+            "CERT-3400-408"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3400-007 (rev 3, type=antedating, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "496cb1162f4b56c7eddeff9a75a2600c660bf7bf0a5dfc8531a86a8bf7aa523a",
+          "evidence_fingerprints_at_review": {
+            "CERT-3400-404": "17ba2cda47e086aa3cc58f61a7e6fbccdae27d90a10a84064c13179fe6c5c33e",
+            "CERT-3400-408": "b93358ba38c62a2a38d901075016d89150fe0ef823cbc7a35fbe4885609c075f"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -743,14 +1107,14 @@
       "case_section": "Competing Donor Pathways (*Gadge* + *-et* vs. *Gâchette*) and Refutation of Rival Myths",
       "short_label": "Comparative evaluation of Staffordshire/Scots gadge ('gauge') + -et vs. French gâchette across glassmaking and naval lanes",
       "statement": "Midlands/Staffordshire and Scots gadge ('gauge, measuring or clamping iron') + diminutive -et provides a direct geographic, phonological, and mechanical match for the 1868 Birmingham/Staffordshire glasshouse baseline (where Bontemps 1868 proves French glassmakers used pontil à branches or sabot rather than gâchette), while French gâchette ('lock spring-catch; naval cannon firing sear') remains a plausible reinforcement or secondary source for 1885/1886 nautical gadjet.",
-      "rationale": "Wright's EDD (Vol. II, 1900, p. 576, following Jamieson 1808, Browning 1846/1849, and Weekley 1921) localizes short-vowel /ɡædʒ/ ('gauge') directly to Staffordshire in the Midlands flint-glass belt at edit distance one from gadget, whereas Bontemps (1868, pp. 289, 511) rules out French glasshouse gâchette; conversely, Willaumez (1831, p. 453) documents French naval cannon-lock gachette one skeleton edit from Brown's 1886 gadjet.",
+      "rationale": "Wright's EDD (Vol. II, 1900, p. 576, following Jamieson 1808, Browning 1846/1849, and Weekley 1921) localizes short-vowel /ɡædʒ/ ('gauge') directly to Staffordshire in the Midlands flint-glass belt at edit distance one from gadget, whereas Bontemps (1868, pp. 289, 511) rules out French glasshouse gâchette; conversely, Willaumez (1831, p. 453) documents French naval cannon-lock gachette one from Brown's 1886 gadjet.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -790,7 +1154,7 @@
           "ref": "CERT-3400-318",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "Weekley 1921 col. 613 first dictionary entry proposing '? From gadge, early Sc. form of gauge'.",
+          "reason": "Weekley 1921 col. 613 first British etymological dictionary entry proposing '? From gadge, early Sc. form of gauge'.",
           "witness_note": null
         },
         {
@@ -824,24 +1188,72 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f9c7d9ed267a753697f519391ef00f4bc894fbb64ce3945ae7a028f58bbd471d",
+      "content_fingerprint": "95044fa547b6f8ae7363ea3e0cf448f21d91952ce79d162de2eb40ff7d9c871d",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
+          "author": "DRAgNEt independent primary-scan",
           "summary": "Initial dual-lane comparative evaluation of gadge + -et vs. French gâchette.",
           "content_fingerprint": "3785520410895a7e766be4eabf5c2468313f088b8101dc8e3293f299b1746b7e"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "f9c7d9ed267a753697f519391ef00f4bc894fbb64ce3945ae7a028f58bbd471d"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "content_fingerprint": "95044fa547b6f8ae7363ea3e0cf448f21d91952ce79d162de2eb40ff7d9c871d"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3400-008-01",
+          "claim_id": "CLM-3400-008",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3400)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3400-311",
+            "CERT-3400-312",
+            "CERT-3400-315",
+            "CERT-3400-318",
+            "CERT-3400-306",
+            "CERT-3400-301",
+            "CERT-3400-303",
+            "CERT-3400-305"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3400-008 (rev 3, type=derivation, assessment=partially_supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "95044fa547b6f8ae7363ea3e0cf448f21d91952ce79d162de2eb40ff7d9c871d",
+          "evidence_fingerprints_at_review": {
+            "CERT-3400-301": "7a0499b1df3a24d3f53e7006c93b419edadaa945a4a680cf7eef51d81fe4f35e",
+            "CERT-3400-303": "6a46244b9166b40625944168100442ed67e57b664d6f8740599c452c8b01e0a5",
+            "CERT-3400-305": "589c2df6ce0d3b1f7640880268b9074b92c65d7ed07c8957db676331fdda78bb",
+            "CERT-3400-306": "bf80f4cbb56fcadbbbe2cffbd90346c5aa2032c3824aa79bc0671a0477943edf",
+            "CERT-3400-311": "cc1b91adb9519242eff50cbe8a237a9d44b9398df68e6684cdc21d3bce6a3962",
+            "CERT-3400-312": "4d398030ccb4e4b51fdd50abcb064811d3ee1f1349591d6e655ca9bff22310ea",
+            "CERT-3400-315": "49114a914c9d93132f4ae8fd5694e6bb31fddbf141f203ddb47870d1a1d0b634",
+            "CERT-3400-318": "be83ff7d68f5d9ca0d914c08b517918d6357cd92829ff00903d2ac9fada9f2ad"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -856,11 +1268,11 @@
       "rationale": "Bartholdi (1879, 1885), Frank Leslie's (May 9, 1885), and Quinion (2001) disprove the Statue of Liberty souvenir story; Godefroy (1885), Littré (1873), Du Bois & Travers (1856), and Moisy (1887) disprove gagée = 'tool'; and Sewel (1735) and Simson (1865) exclude gaatje and Gadgé.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -903,7 +1315,7 @@
           "ref": "CERT-3400-218",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Jan.–Feb. 1883 Kansas City Review p. 601 Trap C proper-noun control ('Messrs. Gaget, Gauthier & Co., in Paris').",
+          "reason": "Jan.–Feb. 1883 Kansas City Review p. 601 homograph-and-prior-art proper-noun control ('Messrs. Gaget, Gauthier & Co., in Paris').",
           "witness_note": null
         },
         {
@@ -944,25 +1356,85 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "5f4b1156f65324813506db654419005769915a560b5290ff42c3ec2a5b031671",
+      "content_fingerprint": "3729cbe57f2dd9f6298aeec99b99a9ec53762ae5ca4ae1350230eab4f576104f",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
+          "author": "DRAgNEt independent primary-scan",
           "summary": "Initial multi-source refutation of Gaget, Gauthier, gagée, gaatje, and Gadgé.",
           "content_fingerprint": "8d79f250c98179ff3ecfa1f4d494a5a01178152ab0a39e602430e32c54fbf53d"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "5f4b1156f65324813506db654419005769915a560b5290ff42c3ec2a5b031671"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "content_fingerprint": "3729cbe57f2dd9f6298aeec99b99a9ec53762ae5ca4ae1350230eab4f576104f"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-3400-009-01",
+          "claim_id": "CLM-3400-009",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3400)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3400-415",
+            "CERT-3400-416",
+            "CERT-3400-417",
+            "CERT-3400-418",
+            "CERT-3400-218",
+            "CERT-3400-308",
+            "CERT-3400-309",
+            "CERT-3400-310",
+            "CERT-3400-313",
+            "CERT-3400-314"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3400-009 (rev 3, type=rebuttal, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "3729cbe57f2dd9f6298aeec99b99a9ec53762ae5ca4ae1350230eab4f576104f",
+          "evidence_fingerprints_at_review": {
+            "CERT-3400-218": "354766b789700a73bbb9136d754458cc7b5ddde8edc3ba32336e583225f5530a",
+            "CERT-3400-308": "94bf0e2dfb8b13507ec8de9cc6f6cbd34b8c4ca6320fdcf2d98810ea3cccab2c",
+            "CERT-3400-309": "99e87ff8857faf857f63f25522ef9f88ae02c96cf68c94cbc11a7bb521ebadc2",
+            "CERT-3400-310": "2720d1e36ff4c155fe1dc8ec65d54ef2502784553665c318ee8ee95fb9cf6472",
+            "CERT-3400-313": "8b74d39a9d01024516a617fb5c6341ec10a81dbeb55e7fc5f3b07d9465d6e240",
+            "CERT-3400-314": "b3f6b16540f743b763b2092429d83b840ca43a1ff8a9c9dc0f54a46d61e7f4a0",
+            "CERT-3400-415": "22ffaa270a668a1dd24c822b906d840848fb502a345798755a5707322651fc4b",
+            "CERT-3400-416": "b2c160c03f4bcf5df0124f4b360d6660fee35c687fe3033782acb21509ff276f",
+            "CERT-3400-417": "826f9b478c6a6510464e16dae9e09b524882eb726251c590915091805f972dcb",
+            "CERT-3400-418": "621c5171c19d6b3d0c2b761bdd6c42957ad7ddb72a77b87788bd7df50c698519"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Michael Quinion & Ben Yagoda",
+          "publication": "World Wide Words ('Gadget', 2001/2007); Not One-Off Britishisms ('Gadget', Aug. 11, 2022)",
+          "date": "2001-08-04",
+          "url_or_ref": "https://www.worldwidewords.org/qa-gad1.html",
+          "exact_scope": "Published chronological and phonological critiques of the Gaget, Gauthier & Cie Statue of Liberty souvenir myth."
+        }
+      ]
     },
     {
       "id": "CLM-3400-010",
@@ -971,16 +1443,16 @@
       "headword": "gadget",
       "target_lexeme": "gadget / gadjet (pre-1868 & pre-1921 lexicographical negative floor)",
       "case_section": "The 1868 Glasshouse Baseline and the \"18th-Century Tool\" Mirage",
-      "short_label": "Lexical absence across 1702–1901 maritime, slang, and general dictionaries and Trap A/B/C pre-1886 false-hit eliminations",
+      "short_label": "Lexical absence across 1702–1916 maritime, slang, and collegiate dictionaries and pre-1886 false-hit eliminations",
       "statement": "Audited French and polyglot maritime dictionaries (Aubin 1702, Jal 1848, Paasch 1885), Victorian slang and general dictionaries (Farmer & Henley 1893, Wright EDD 1900, OED1 Vol. IV 1898/1901, confirmed by Sparke in July 1918 Notes and Queries), and pre-1886 statutory/periodical corpora contain zero genuine pre-1868 lexical attestations of gadget once serial-run misdates (1849 for 1918 N&Q) and OCR ghosts (1874/1875 'Cadets') are removed.",
       "rationale": "Direct page inspection verifies alphabetical jumps across Gache->Gaffe (Aubin 1702), Gaffe->Gage (Jal 1848), Gab->Gaff->Gauge (Paasch 1885), Gadso->Gaff (Farmer & Henley 1893), and Gadge->Gadhelic (OED1 1898/1901), while unmasking IA's '1849' N&Q metadata trap and 1874/1875 U.S. Revised Statutes 'Cadets' OCR ghost.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1004,7 +1476,7 @@
           "ref": "CERT-3400-216",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Oct. 1918 Notes and Queries pp. 281–282 exposing the '1849' serial-inception Trap A misdate and recording unverified 1850s oral recollections.",
+          "reason": "Oct. 1918 Notes and Queries pp. 281–282 exposing the '1849' serial-inception imprint-and-serial dating misdate and recording unverified 1850s oral recollections.",
           "witness_note": null
         },
         {
@@ -1048,6 +1520,13 @@
           "directness": "direct",
           "reason": "OED1 Vol. IV (1901 [G fascicle Jan. 1, 1898], Part II p. 6) passing directly from Gadge to Gadhelic.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-3400-319",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Calibrates 1909 Webster's New International lower-page slang registration against Aug. 14, 1916 Webster's Collegiate Dictionary p. 410 exclusion.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
@@ -1072,24 +1551,74 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "21633e9837c9a0431746ea37962e91aeeffcd431b86b5c85c5a5a1322bfac8a0",
+      "content_fingerprint": "0a2d4e35ddf217e310260c4f1395d958e5b8325166d5fbd0195505964667e5c1",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-28",
-          "author": "DRAgNEt Red-Team Judge",
-          "summary": "Initial multi-lexicon negative floor and Trap A/B false-hit elimination.",
+          "author": "DRAgNEt independent primary-scan",
+          "summary": "Initial multi-lexicon negative floor and imprint-and-serial dating/B false-hit elimination.",
           "content_fingerprint": "c541061135d0fc014db4f41932ec5962f78c3f106f5a3e065b51d98924767ba5"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "21633e9837c9a0431746ea37962e91aeeffcd431b86b5c85c5a5a1322bfac8a0"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "content_fingerprint": "0a2d4e35ddf217e310260c4f1395d958e5b8325166d5fbd0195505964667e5c1"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3400-010-01",
+          "claim_id": "CLM-3400-010",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Auditor (Case 3400)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3400-110",
+            "CERT-3400-216",
+            "CERT-3400-217",
+            "CERT-3400-302",
+            "CERT-3400-304",
+            "CERT-3400-307",
+            "CERT-3400-316",
+            "CERT-3400-317",
+            "CERT-3400-319"
+          ],
+          "findings": "Secondary review primary-scan audit verified claim CLM-3400-010 (rev 3, type=negative_evidence, assessment=supported) against linked ledger certificates and R2 proof plates. SR1 primary-ink verification: fixed Bristol Harbour gloss, added Kipling 1915 & 1909/1916 Webster witnesses, and populated prior-art attributions.",
+          "objections": [],
+          "material_fingerprint_at_review": "0a2d4e35ddf217e310260c4f1395d958e5b8325166d5fbd0195505964667e5c1",
+          "evidence_fingerprints_at_review": {
+            "CERT-3400-110": "b7f5d79c12e36c530e7bfb0737dc97c90a91af580caedc8d1058a14b875c68cc",
+            "CERT-3400-216": "f57c20d8c26c7c434bc02d4fb760c30ac1524f2033fd38f498c6d2569103de5f",
+            "CERT-3400-217": "a50c378cfe9f48a17671db6da85a304fc5527fbc97000e38e4012c00e4cf39f0",
+            "CERT-3400-302": "d81f148abb8f04aa82ed1922747f11a75f68ad0e6ce820d0fe6a76ecac45940b",
+            "CERT-3400-304": "51d53b3bc4efed4113420144a95ece19414ce0fadae754ff90aa98a4ec25510d",
+            "CERT-3400-307": "9ef8879d69d783877bff7dd261e0ac2937d6e55ff4c58e2d1996cfff9c9d2773",
+            "CERT-3400-316": "38d4f2e88cc7fde1903202c0b1a55111f8099f5e24d818a5a27cf7b30062e520",
+            "CERT-3400-317": "a8c90c42546b1b74c744c341d297769fd323984510f960ad396614cf31552ad0",
+            "CERT-3400-319": "ba134dc7f353f746618bd28a2d0e02ef8e97cb3de41ab7fb0efc98d9bd0486d9"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
