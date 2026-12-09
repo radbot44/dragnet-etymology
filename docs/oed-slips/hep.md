@@ -26,13 +26,13 @@ Prepared December 5, 2026 (`Callahan, Joshua`) following two-pass primary-scan v
 * **Box 4 (Bibliographical details)**: George V. Hobart ('Hugh McHugh'), *Jim Hickey: A Story of the One-Night Stands* (New York: G. W. Dillingham Co., issued Oct. 1904), Ch. I, p. 15; 'Personals', *Los Angeles Herald*, Vol. XXXIV, No. 7, 8 Oct. 1906, p. 8, col. 1; '“A Man Who—”', *The San Francisco Call*, Vol. CVII, No. 97, 7 Mar. 1910, [p. 6], col. 6.
 * **Box 5 (Any other information)**: Pins OED3's 1904 opening quotation for [OED `hip, adj.`](https://www.oed.com/dictionary/hip_adj) to the copyright verso's `Issued October, 1904` notice (`1x hip`, `0x hep` across the volume; note Hobart himself reverted to `hep to` in 21 Aug. 1908 *Virginia Enterprise*, p. 7, `CERT-9600-118`) and supplies non-literary 1906 private classified (`got hip`) and 1910 prepositional (`hip to`) Pacific Coast witnesses.
 
-### 10.322 `hip, v.5` (December 5, 1905 Twenty-Six-Year Antedating in Intransitive Prepositional `hip to`)
+### 10.322 — 1905 intransitive `hip to` (“understand, catch on”)
 * **Visual Verification**: [Chronicling America Scan (*The St. Louis Republic*, 5 Dec. 1905, p. 7, seq. 7, col. 7)](https://www.loc.gov/resource/sn84020274/1905-12-05/ed-1/?sp=7) (`CERT-9600-407`; cf. `CERT-9600-403`)
-* **Box 1 (Word or phrase)**: `hip, v.5` (intransitive with *to*: to understand, catch on to)
+* **Box 1 (Word or phrase)**: Intransitive `hip to`: to understand, catch on to.
 * **Box 2 (Year of quotation)**: 1905 (5 December)
 * **Box 3 (Full text of quotation)**: '“Well, look here, young feller,” said Williams, “we don’t want any slang around here. Are you wise? See? How do you expect us to ‘hip’ to the sort of hot air that you’ve been spielin’? Nothing but straight English in this station. Now chase yourself back there to a cell, will you?”'
 * **Box 4 (Bibliographical details)**: 'Policeman Lectures Tramp for His Use of Slang. But the Force of the Homiletic Was Lost Through Officer’s Use of Police Lingo', *The St. Louis Republic* (St. Louis, Mo.), 98th Year, 5 Dec. 1905, p. 7 (seq. 7), col. 7.
-* **Box 5 (Any other information)**: Antedates [OED `hip, v.5`](https://www.oed.com/dictionary/hip_v5) (`1932–`, Baltimore *Evening Sun*) by **more than 26 years** (26 years+), attesting infinitival `to 'hip' to` explicitly glossed alongside police lingo `'Are you wise?'` in dialogue with a railroad hobo (`'blind baggage'`).
+* **Box 5 (Any other information)**: This is not a same-sense antedating of the 1932 causative example under [OED `hip, v.5`](https://www.oed.com/dictionary/hip_v5), where someone is made aware of something.
 
 ### 10.323 `hep, v.` (December 19, 1914 Passive Participial Antedating `was hepped to it`)
 * **Visual Verification**: [Chronicling America Scan (*The Huttig News*, Ark., 19 Dec. 1914, [p. 1], seq. 1, col. 4)](https://www.loc.gov/resource/sn89051318/1914-12-19/ed-1/?sp=1) (`CERT-9600-410`; cf. `CERT-9600-402`)
