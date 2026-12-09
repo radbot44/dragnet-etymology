@@ -43,6 +43,44 @@ const claimStats = computeCaseClaimStats(caseClaims);
 const aiReviewedCaseClaims =
   claimStats.byReviewStatus.agent_reviewed + claimStats.byReviewStatus.independently_agent_reviewed;
 
+const dictionarySlips = caseClaims
+  .filter(
+    (clm) =>
+      (clm.type === 'antedating' &&
+        (clm.assessment === 'supported' || clm.assessment === 'partially_supported')) ||
+      ((clm.type === 'rebuttal' || clm.type === 'source_relationship') &&
+        clm.is_principal &&
+        clm.assessment === 'supported')
+  )
+  .map((clm) => {
+    const primaryCertId =
+      clm.antedating_baseline?.advancing_citation_ref ??
+      clm.evidence.find((e) => e.relationship === 'supports' && e.ref.startsWith('CERT-'))?.ref ??
+      clm.referenced_citation_ids[0] ??
+      null;
+    const witness = primaryCertId ? byId.get(primaryCertId) ?? null : null;
+    const ab = clm.antedating_baseline;
+    const slipLines = [
+      `HEADWORD: ${d.headword}${clm.target_lexeme ? ` (${clm.target_lexeme})` : ''}`,
+      ab
+        ? `BASELINE: ${ab.authority} (${ab.entry_and_sense}, ${ab.edition_or_revision}): ${ab.baseline_date} -> ${ab.attested_date} (${ab.computed_advance_display})`
+        : `PROPOSITION (${clm.id}): ${clm.short_label}`,
+      witness
+        ? `WITNESS (${witness.id}): "${witness.attested_form}" — ${witness.date_display} · ${witness.source_publication}${witness.page_and_column ? `, ${witness.page_and_column}` : ''}`
+        : `STATEMENT: ${clm.statement}`,
+      witness?.reprint_of ? `REPRINT LINEAGE: Reprint/reset of ${witness.reprint_of}` : null,
+      witness ? `QUOTE: ${witness.verbatim_quote}` : null,
+      witness?.source_url ? `ARCHIVE: ${witness.source_url}` : null,
+      `BOUNDARY: Establishes: ${clm.evidence_boundary.establishes} | Does not establish: ${clm.evidence_boundary.does_not_establish}`,
+      `PERMALINK: ${new URL(`/claims/${clm.slug}/`, Astro.site).toString()}`,
+    ].filter(Boolean);
+    return {
+      claim: clm,
+      witness,
+      copyText: slipLines.join('\n'),
+    };
+  });
+
 const featuredScans = d.featuredScanIds
   .map((id) => byId.get(id))
   .filter((c): c is NonNullable<typeof c> => Boolean(c && c.scan.hosted_path));
@@ -96,7 +134,7 @@ const statusLabels: Record<string, string> = {
   pdfUrl={d.pdfUrl}
   ogImage={featuredScans[0]?.scan.hosted_path || undefined}
 >
-  <article style="padding: 2rem 0 3rem;">
+  <article id="case-article-root" style="padding: 2rem 0 3rem;">
     <div class="overview-layout case-overview">
     <header class="page-intro">
       <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.45rem;">
@@ -199,12 +237,170 @@ const statusLabels: Record<string, string> = {
           {stats.totalEvaluated} Citations{caseHasClaims ? ` · ${claimStats.activeClaims} Claims` : ''}
         </div>
         <div class="stat-sub">
-          {stats.attestations} attestations · {stats.hypotheses} hypotheses · {stats.rejectedLeads} rejected leads
+          {stats.reprintEchoes > 0
+            ? `${stats.independentAttestations} independent attestations (+${stats.reprintEchoes} reprints)`
+            : `${stats.attestations} attestations`}{' '}
+          · {stats.hypotheses} hypotheses · {stats.rejectedLeads} rejected leads
         </div>
       </div>
     </div>
 
     </div>
+
+    {dictionarySlips.length > 0 && (
+      <div class="view-mode-bar" role="region" aria-label="Reading mode">
+        <div style="font-size: 0.85rem; color: var(--ink-muted);">
+          <strong>Reading Mode:</strong> Switch between the full working paper and condensed dictionary-revision slips.
+        </div>
+        <div class="view-mode-toggle" role="group" aria-label="Select case view">
+          <button type="button" class="view-mode-btn" data-set-case-view="full" aria-pressed="true">
+            Full Working Paper
+          </button>
+          <button type="button" class="view-mode-btn" data-set-case-view="slips" aria-pressed="false">
+            Lexicographer Slip View ({dictionarySlips.length} {dictionarySlips.length === 1 ? 'slip' : 'slips'})
+          </button>
+        </div>
+      </div>
+    )}
+
+    {dictionarySlips.length > 0 && (
+      <section id="lexicographer-slips" class="lexicographer-slips-panel split-section" aria-label="Lexicographer submission slips">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;">
+          <h2 style="font-family: var(--font-serif); font-size: 1.55rem; margin: 0;">
+            Lexicographer Delta &amp; Primary Submission Slips ({dictionarySlips.length})
+          </h2>
+          <span style="font-size: 0.84rem; color: var(--ink-muted);">
+            Direct url: <code>?view=slips</code>
+          </span>
+        </div>
+        <p style="font-size: 0.92rem; color: var(--ink-muted); margin: 0.35rem 0 0.85rem;">
+          Condensed view surfacing only baseline-moving antedatings and documentary baseline recalibrations for{' '}
+          <strong>{d.headword}</strong>, paired directly with inspected page ink and copy-ready dictionary slips.
+        </p>
+
+        <ul class="slip-cards-list">
+          {dictionarySlips.map(({ claim: clm, witness, copyText }) => {
+            const ab = clm.antedating_baseline;
+            return (
+              <li class="slip-card">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem;">
+                  <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
+                    <a href={`/claims/${clm.slug}/`} style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700;">
+                      {clm.id}
+                    </a>
+                    {witness && (
+                      <>
+                        <span style="color: var(--ink-muted);">·</span>
+                        <a href={`/citations/${witness.slug}/`} style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700;">
+                          {witness.id}
+                        </a>
+                      </>
+                    )}
+                    {witness?.stemma_cluster_id && (
+                      <span class="badge badge-stemma" title="Reprint / exchange stemma cluster">
+                        stemma: {witness.stemma_cluster_id}
+                      </span>
+                    )}
+                  </div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
+                    <ClaimBadges
+                      type={clm.type}
+                      assessment={clm.assessment}
+                      reviewStatus={clm.review_status}
+                      hasStaleReviews={clm.has_stale_reviews}
+                      crossFamilyVerified={clm.is_cross_family_verified}
+                      upholdingModelFamilies={clm.upholding_model_families}
+                      externallyRecognized={clm.external_recognition.length > 0}
+                      showKind={false}
+                    />
+                    <button type="button" class="slip-copy-btn" data-copy-slip={copyText}>
+                      Copy OED / ADS-L Slip
+                    </button>
+                  </div>
+                </div>
+
+                <h3 style="font-family: var(--font-serif); font-size: 1.18rem; margin: 0.15rem 0 0.35rem;">
+                  <a href={`/claims/${clm.slug}/`} style="color: var(--ink); text-decoration: none;">
+                    {clm.short_label}
+                  </a>
+                </h3>
+
+                {ab ? (
+                  <div style="font-size: 0.88rem; background: var(--surface-alt); border-radius: 6px; padding: 0.55rem 0.75rem; margin-bottom: 0.55rem;">
+                    <strong>{ab.authority}</strong> (<code>{ab.entry_and_sense}</code>, {ab.edition_or_revision}):{' '}
+                    baseline <strong>{ab.baseline_date}</strong> → attested <strong>{ab.attested_date}</strong>{' '}
+                    (<strong style="color: var(--accent);">{ab.computed_advance_display}</strong>)
+                  </div>
+                ) : (
+                  <p style="font-size: 0.89rem; margin: 0 0 0.55rem;">{clm.statement}</p>
+                )}
+
+                <div class="slip-card-grid">
+                  <div>
+                    {witness ? (
+                      <>
+                        <div style="font-size: 0.88rem; margin-bottom: 0.3rem;">
+                          <strong>“{witness.attested_form}”</strong> ({witness.date_display}) —{' '}
+                          <span>{witness.source_publication}</span>
+                          {witness.page_and_column && <span>, {witness.page_and_column}</span>}
+                        </div>
+                        {witness.reprint_of && (
+                          <div style="font-size: 0.81rem; color: #6e4206; margin-bottom: 0.35rem;">
+                            <strong>Reprint lineage:</strong> Reprints or resets {witness.reprint_of}
+                          </div>
+                        )}
+                        <blockquote class="slip-quote">{witness.verbatim_quote}</blockquote>
+                        <div style="font-size: 0.81rem; color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: 0.65rem;">
+                          <span>
+                            {witness.masthead_date_verified
+                              ? '✓ Masthead/edition date verified'
+                              : 'Pending masthead check'}
+                          </span>
+                          <span>·</span>
+                          <a href={witness.source_url} target="_blank" rel="noopener noreferrer">
+                            Open archival page ↗
+                          </a>
+                          <span>·</span>
+                          <a href={`/citations/${witness.slug}/`}>Full citation record →</a>
+                        </div>
+                      </>
+                    ) : (
+                      <p style="font-size: 0.88rem; color: var(--ink-muted); margin: 0;">{clm.rationale}</p>
+                    )}
+
+                    <div style="font-size: 0.8rem; color: var(--ink-muted); border-top: 1px solid var(--border); margin-top: 0.6rem; padding-top: 0.45rem;">
+                      <strong>Does not establish:</strong> {clm.evidence_boundary.does_not_establish}
+                    </div>
+                  </div>
+
+                  <div>
+                    {witness?.scan?.hosted_path ? (
+                      <a href={witness.scan.hosted_path} target="_blank" rel="noopener noreferrer" style="display: block;">
+                        <img
+                          src={witness.scan.hosted_path}
+                          alt={`Proof plate for ${witness.id} (${witness.attested_form}, ${witness.date_display})`}
+                          loading="lazy"
+                          style="width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; display: block;"
+                        />
+                      </a>
+                    ) : (
+                      <div style="border: 1px dashed var(--border); border-radius: 6px; padding: 0.85rem; font-size: 0.83rem; color: var(--ink-muted);">
+                        Post-1930 or external baseline witness (no locally hosted public-domain scan).{' '}
+                        {witness?.source_url && (
+                          <a href={witness.source_url} target="_blank" rel="noopener noreferrer">
+                            Inspect at archive ↗
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
 
     <section id="evidence-summary" class="split-section">
       <section style="border: 1px solid var(--border); border-radius: 8px; padding: 1.15rem 1.25rem; background: var(--surface); margin: 1.5rem 0;">
@@ -300,6 +496,8 @@ const statusLabels: Record<string, string> = {
                           assessment={clm.assessment}
                           reviewStatus={clm.review_status}
                           hasStaleReviews={clm.has_stale_reviews}
+                          crossFamilyVerified={clm.is_cross_family_verified}
+                          upholdingModelFamilies={clm.upholding_model_families}
                           externallyRecognized={clm.external_recognition.length > 0}
                           showKind={false}
                         />
@@ -347,6 +545,8 @@ const statusLabels: Record<string, string> = {
                           assessment={clm.assessment}
                           reviewStatus={clm.review_status}
                           hasStaleReviews={clm.has_stale_reviews}
+                          crossFamilyVerified={clm.is_cross_family_verified}
+                          upholdingModelFamilies={clm.upholding_model_families}
                           externallyRecognized={clm.external_recognition.length > 0}
                           showKind={false}
                         />
@@ -475,4 +675,53 @@ const statusLabels: Record<string, string> = {
       />
     </section>
   </article>
+
+  <script is:inline>
+    (() => {
+      const root = document.getElementById('case-article-root');
+      if (!root) return;
+      const buttons = Array.from(root.querySelectorAll('[data-set-case-view]'));
+      if (buttons.length > 0) {
+        const setMode = (mode, pushUrl) => {
+          const isSlips = mode === 'slips';
+          root.classList.toggle('is-slip-view', isSlips);
+          for (const btn of buttons) {
+            btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-case-view') === mode));
+          }
+          if (pushUrl && window.history && window.history.replaceState) {
+            const url = new URL(window.location.href);
+            if (isSlips) url.searchParams.set('view', 'slips');
+            else url.searchParams.delete('view');
+            window.history.replaceState({}, '', url.toString());
+          }
+        };
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('view') === 'slips' || window.location.hash === '#lexicographer-slips') {
+          setMode('slips', false);
+        }
+        for (const btn of buttons) {
+          btn.addEventListener('click', () => {
+            setMode(btn.getAttribute('data-set-case-view') || 'full', true);
+          });
+        }
+      }
+
+      for (const copyBtn of Array.from(root.querySelectorAll('[data-copy-slip]'))) {
+        copyBtn.addEventListener('click', async () => {
+          const text = copyBtn.getAttribute('data-copy-slip') || '';
+          if (!text || !navigator.clipboard) return;
+          const orig = copyBtn.textContent;
+          try {
+            await navigator.clipboard.writeText(text);
+            copyBtn.textContent = 'Copied slip ✓';
+            setTimeout(() => {
+              copyBtn.textContent = orig;
+            }, 1800);
+          } catch {
+            copyBtn.textContent = 'Copy failed';
+          }
+        });
+      }
+    })();
+  </script>
 </BaseLayout>

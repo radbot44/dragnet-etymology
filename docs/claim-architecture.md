@@ -34,8 +34,8 @@ Each published Case File (`src/content/cases/<case_slug>.md`) has a correspondin
 
 ### 2.2 Permanent Monotonic Claim IDs & Lifecycle
 
-- **`id` (`^CLM-\d{3,4}-\d{3}$`)**: Scoped strictly to the numeric digits of `case_number` (for `"Case 1800"`, every claim in `public/claims/ballyhoo.json` uses prefix `CLM-1800-`, e.g., `CLM-1800-001`, `CLM-1800-002`, …, with sequence `001`–`999`).
-- **`slug` (`^clm-\d{3,4}-\d{3}$`)**: Must equal `id.toLowerCase()` (resolving to `/claims/clm-1800-001/`).
+- **`id` (`^CLM-\d{3,}-\d{3}$`)**: Scoped strictly to the numeric digits of `case_number` (for `"Case 1800"`, every claim in `public/claims/ballyhoo.json` uses prefix `CLM-1800-`, e.g., `CLM-1800-001`, `CLM-1800-002`, …, with sequence `001`–`999`).
+- **`slug` (`^clm-\d{3,}-\d{3}$`)**: Must equal `id.toLowerCase()` (resolving to `/claims/clm-1800-001/`).
 - **Monotonicity & Stability**: Claim IDs are permanent identifiers allocated monotonically per case namespace. They are **never** derived from array index or wording, and are **never** reused or renumbered if claims are reordered, superseded, or withdrawn.
 - **Presentation Ordering (`sort_order` & `is_principal`)**:
   - `is_principal` (`boolean`): Marks headline claims surfaced in Case File executive summaries. Every ledger must contain at least one `active` claim with `is_principal: true`. Claims with `lifecycle_status !== "active"` must set `is_principal: false`.
@@ -223,3 +223,17 @@ If `claim.review_status !== "unreviewed"` and no **non-stale** review satisfies 
      node scripts/validate-claims.mjs --file public/claims/<slug>.json
      python3 scripts/validate_claims.py --file public/claims/<slug>.json
      ```
+
+---
+
+## 10. Citation Verification Floor, Reprint Lineage & Cross-Family Paleography
+
+1. **Documentary Verification Floor (`validate-claims.mjs`)**:
+   - Active `supported` claims of type `attestation` or `antedating` must link at least one direct `supports` edge to a `CERT-*` witness at `verification_level` in `agent_verified`, `human_verified`, or `externally_recognized`, and `antedating_baseline.advancing_citation_ref` on an active `supported` antedating cannot be `discovered`.
+   - Every `CLM-*` identifier cited in `src/content/cases/*.md` must resolve to an `active` claim in `public/claims/*.json`.
+2. **Reprint-Chain & Stemma Lineage (`reprint_of`, `stemma_cluster_id`)**:
+   - Citation records in `public/ledgers/*.json` (`schema_version: "3.0"`) optionally carry `reprint_of` (an existing `CERT-*` ID with acyclic global lineage, or a bibliographic citation string for an unrecovered parent issue) and `stemma_cluster_id` (`^[a-z0-9]+(?:-[a-z0-9]+)*$`), both excluded from `dragnet-citation-material-v1`.
+3. **Cross-Family Paleography Decorrelation (`scripts/cross_family_paleography.py`)**:
+   - Exports narrative-stripped blind paleography packs (`manifest.json`, `verdicts.template.json`, `PROMPT_INSTRUCTIONS.md`) and imports offline verdicts enforcing distinct vendor/architecture model families (`inferModelFamily`) and live SHA-256 fingerprint parity.
+4. **Canonical Validator & Thin Python Shim**:
+   - `scripts/validate-claims.mjs` is the single canonical implementation of Claim Schema `v1.0`, precision date math, DAG acyclicity, and three-layer SHA-256 hashing; `scripts/validate_claims.py` is a thin Python compatibility shim delegating to `validate-claims.mjs`.

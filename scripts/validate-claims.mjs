@@ -98,6 +98,12 @@ export const VALID_RECOMMENDATIONS = new Set([
   'needs_human_review',
 ]);
 
+export const VERIFIED_CITATION_LEVELS = new Set([
+  'agent_verified',
+  'human_verified',
+  'externally_recognized',
+]);
+
 const ALLOWED_LEDGER_KEYS = new Set([
   'schema_version',
   'claim_ledger_id',
@@ -892,6 +898,108 @@ function isNonEmptyString(v) {
   return typeof v === 'string' && v.trim().length > 0;
 }
 
+export function computeAllFingerprints(options = {}) {
+  const rootDir = path.resolve(options.rootDir ?? DEFAULT_ROOT);
+  const publicDir = path.resolve(options.publicDir ?? path.join(rootDir, 'public'));
+  const ledgersDir = path.resolve(options.ledgersDir ?? path.join(publicDir, 'ledgers'));
+  const claimsDir = path.resolve(options.claimsDir ?? path.join(publicDir, 'claims'));
+
+  const citationById = new Map();
+  if (fs.existsSync(ledgersDir)) {
+    for (const f of fs.readdirSync(ledgersDir).filter((n) => n.endsWith('.json')).sort()) {
+      const d = JSON.parse(fs.readFileSync(path.join(ledgersDir, f), 'utf-8'));
+      for (const c of d.citations ?? []) {
+        if (c && typeof c.id === 'string') citationById.set(c.id, c);
+      }
+    }
+  }
+
+  const claimById = new Map();
+  if (fs.existsSync(claimsDir)) {
+    for (const f of fs.readdirSync(claimsDir).filter((n) => n.endsWith('.json')).sort()) {
+      const d = JSON.parse(fs.readFileSync(path.join(claimsDir, f), 'utf-8'));
+      for (const c of d.claims ?? []) {
+        if (c && typeof c.id === 'string') claimById.set(c.id, c);
+      }
+    }
+  }
+
+  const ctx = {
+    citationById,
+    claimById,
+    publicDir,
+    scanManifest: readScanManifest(publicDir),
+    scanHashCache: new Map(),
+    citationFpCache: new Map(),
+    intrinsicFpCache: new Map(),
+    contentFpCache: new Map(),
+  };
+
+  const citationFingerprints = {};
+  for (const [cid, cit] of Array.from(citationById.entries()).sort((a, b) => compareCodePoints(a[0], b[0]))) {
+    const fp = computeCitationMaterialFingerprint(cit, publicDir, ctx.scanHashCache, ctx.scanManifest);
+    ctx.citationFpCache.set(cid, fp);
+    citationFingerprints[cid] = fp;
+  }
+
+  const contentFingerprints = {};
+  const evidenceFingerprints = {};
+  for (const [clmId, clm] of Array.from(claimById.entries()).sort((a, b) => compareCodePoints(a[0], b[0]))) {
+    evidenceFingerprints[clmId] = computeClaimEvidenceFingerprints(clm, ctx);
+    contentFingerprints[clmId] = computeClaimContentFingerprint(clm, ctx);
+  }
+
+  return { contentFingerprints, evidenceFingerprints, citationFingerprints };
+}
+
+export function evaluateInMemoryContext(payload = {}) {
+  const publicDir = path.resolve(payload.publicDir ?? path.join(DEFAULT_ROOT, 'public'));
+  const citationById = new Map();
+  for (const c of payload.citations ?? []) {
+    if (c && typeof c.id === 'string') citationById.set(c.id, c);
+  }
+  const claimById = new Map();
+  for (const c of payload.claims ?? []) {
+    if (c && typeof c.id === 'string') claimById.set(c.id, c);
+  }
+
+  const ctx = {
+    citationById,
+    claimById,
+    publicDir,
+    scanManifest: readScanManifest(publicDir),
+    scanHashCache: new Map(),
+    citationFpCache: new Map(),
+    intrinsicFpCache: new Map(),
+    contentFpCache: new Map(),
+  };
+
+  const citationFingerprints = {};
+  for (const [cid, cit] of citationById.entries()) {
+    const fp = computeCitationMaterialFingerprint(cit, publicDir, ctx.scanHashCache, ctx.scanManifest);
+    ctx.citationFpCache.set(cid, fp);
+    citationFingerprints[cid] = fp;
+  }
+
+  const contentFingerprints = {};
+  const evidenceFingerprints = {};
+  for (const [clmId, clm] of claimById.entries()) {
+    evidenceFingerprints[clmId] = computeClaimEvidenceFingerprints(clm, ctx);
+    contentFingerprints[clmId] = computeClaimContentFingerprint(clm, ctx);
+  }
+
+  let targetResult = null;
+  if (payload.targetClaim && typeof payload.targetClaim === 'object') {
+    const tc = payload.targetClaim;
+    targetResult = {
+      contentFingerprint: computeClaimContentFingerprint(tc, ctx),
+      evidenceFingerprints: computeClaimEvidenceFingerprints(tc, ctx),
+    };
+  }
+
+  return { citationFingerprints, contentFingerprints, evidenceFingerprints, targetResult };
+}
+
 export function stampClaimLedgerFingerprints(targetPaths, options = {}) {
   const rootDir = path.resolve(options.rootDir ?? DEFAULT_ROOT);
   const publicDir = path.resolve(options.publicDir ?? path.join(rootDir, 'public'));
@@ -1473,6 +1581,27 @@ export function validateClaims(options = {}) {
         }
       }
 
+      // Citation verification floor for active supported attestation & antedating claims
+      if (
+        clm.lifecycle_status === 'active' &&
+        clm.assessment === 'supported' &&
+        (clm.type === 'attestation' || clm.type === 'antedating') &&
+        Array.isArray(clm.evidence)
+      ) {
+        const hasVerifiedCitationSupport = clm.evidence.some((edge) => {
+          if (!edge || typeof edge !== 'object' || edge.relationship !== 'supports') return false;
+          const ref = String(edge.ref ?? '');
+          if (!CERT_ID_RE.test(ref) || !citationById.has(ref)) return false;
+          const cit = citationById.get(ref);
+          return VERIFIED_CITATION_LEVELS.has(cit?.verification_level);
+        });
+        if (!hasVerifiedCitationSupport) {
+          errors.push(
+            `${label}: Active supported ${clm.type} claim requires at least 1 'supports' edge to a verified citation (agent_verified, human_verified, or externally_recognized); cannot rest solely on 'discovered' records`
+          );
+        }
+      }
+
       // Antedating baseline
       if (clm.type === 'antedating' && !clm.antedating_baseline) {
         errors.push(`${label}: Claim of type 'antedating' requires antedating_baseline`);
@@ -1513,6 +1642,16 @@ export function validateClaims(options = {}) {
             if (!claimEvidenceRefs.has(ab.advancing_citation_ref)) {
               errors.push(
                 `${abLabel}: advancing_citation_ref '${ab.advancing_citation_ref}' must also appear in claim.evidence`
+              );
+            }
+            if (
+              clm.lifecycle_status === 'active' &&
+              clm.assessment === 'supported' &&
+              citationById.has(ab.advancing_citation_ref) &&
+              citationById.get(ab.advancing_citation_ref)?.verification_level === 'discovered'
+            ) {
+              errors.push(
+                `${abLabel}: Active supported antedating claim cannot use unverified 'discovered' citation '${ab.advancing_citation_ref}' as advancing_citation_ref`
               );
             }
           }
@@ -1882,22 +2021,33 @@ function parseCliArgs(argv) {
     allowEmpty: false,
     requireAllCases: false,
     json: false,
+    computeFingerprintsJson: false,
+    evalContextStdin: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--root') opts.rootDir = argv[++i];
+    else if (a === '--public-dir') opts.publicDir = argv[++i];
     else if (a === '--claims-dir') opts.claimsDir = argv[++i];
     else if (a === '--ledgers-dir') opts.ledgersDir = argv[++i];
     else if (a === '--cases-dir') opts.casesDir = argv[++i];
+    else if (a === '--open-questions-path') opts.openQuestionsPath = argv[++i];
     else if (a === '--file') opts.files.push(argv[++i]);
     else if (a === '--stamp-fingerprints') opts.stampPaths.push(argv[++i]);
     else if (a === '--allow-empty') opts.allowEmpty = true;
     else if (a === '--require-all-cases') opts.requireAllCases = true;
     else if (a === '--json') opts.json = true;
+    else if (a === '--compute-fingerprints-json') opts.computeFingerprintsJson = true;
+    else if (a === '--eval-context-stdin') opts.evalContextStdin = true;
     else if (a === '--help' || a === '-h') opts.help = true;
     else throw new Error(`Unknown CLI argument: ${a}`);
   }
   return opts;
+}
+
+function writeStdoutAndSetExit(text, exitCode = 0) {
+  process.exitCode = exitCode;
+  process.stdout.write(text.endsWith('\n') ? text : `${text}\n`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -1906,39 +2056,48 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     cli = parseCliArgs(process.argv.slice(2));
   } catch (err) {
     console.error(err.message);
-    process.exit(2);
+    process.exitCode = 2;
+    cli = null;
   }
 
-  if (cli.help) {
-    console.log(
-      'Usage: node scripts/validate-claims.mjs [--root DIR] [--claims-dir DIR] [--ledgers-dir DIR] [--cases-dir DIR] [--file PATH] [--stamp-fingerprints PATH] [--allow-empty] [--require-all-cases] [--json]'
-    );
-    process.exit(0);
-  }
-
-  if (cli.stampPaths.length > 0) {
-    const stamped = stampClaimLedgerFingerprints(cli.stampPaths, cli);
-    if (!cli.json) {
-      console.log(
-        `STAMPED_CLAIM_FINGERPRINTS (${stamped.claimsStamped} claims across ${stamped.filesStamped} file(s)).`
+  if (cli) {
+    if (cli.help) {
+      writeStdoutAndSetExit(
+        'Usage: node scripts/validate-claims.mjs [--root DIR] [--public-dir DIR] [--claims-dir DIR] [--ledgers-dir DIR] [--cases-dir DIR] [--open-questions-path PATH] [--file PATH] [--stamp-fingerprints PATH] [--compute-fingerprints-json] [--eval-context-stdin] [--allow-empty] [--require-all-cases] [--json]',
+        0
       );
+    } else if (cli.evalContextStdin) {
+      const stdinRaw = fs.readFileSync(0, 'utf-8');
+      const payload = JSON.parse(stdinRaw || '{}');
+      const out = evaluateInMemoryContext(payload);
+      writeStdoutAndSetExit(JSON.stringify(out), 0);
+    } else if (cli.computeFingerprintsJson) {
+      const out = computeAllFingerprints(cli);
+      writeStdoutAndSetExit(JSON.stringify(out), 0);
+    } else if (cli.stampPaths.length > 0) {
+      const stamped = stampClaimLedgerFingerprints(cli.stampPaths, cli);
+      if (cli.json) {
+        writeStdoutAndSetExit(JSON.stringify(stamped), 0);
+      } else {
+        writeStdoutAndSetExit(
+          `STAMPED_CLAIM_FINGERPRINTS (${stamped.claimsStamped} claims across ${stamped.filesStamped} file(s)).`,
+          0
+        );
+      }
+    } else {
+      const res = validateClaims(cli);
+      if (cli.json) {
+        writeStdoutAndSetExit(JSON.stringify(res, null, 2), res.ok ? 0 : 1);
+      } else if (!res.ok) {
+        console.error(`CLAIM_VALIDATION_FAILED with ${res.errors.length} error(s):`);
+        for (const e of res.errors) console.error(`  - ${e}`);
+        process.exitCode = 1;
+      } else {
+        writeStdoutAndSetExit(
+          `CLAIM_SCHEMA_AND_GRAPH_CHECKS_PASSED (${res.stats.claimLedgers}/${res.stats.publishedCases} case claim ledgers, ${res.stats.totalClaims} claims [${res.stats.activeClaims} active], ${res.stats.reviews} reviews [${res.stats.staleReviews} stale]).`,
+          0
+        );
+      }
     }
-    process.exit(0);
   }
-
-  const res = validateClaims(cli);
-  if (cli.json) {
-    console.log(JSON.stringify(res, null, 2));
-    process.exit(res.ok ? 0 : 1);
-  }
-
-  if (!res.ok) {
-    console.error(`CLAIM_VALIDATION_FAILED with ${res.errors.length} error(s):`);
-    for (const e of res.errors) console.error(`  - ${e}`);
-    process.exit(1);
-  }
-
-  console.log(
-    `CLAIM_SCHEMA_AND_GRAPH_CHECKS_PASSED (${res.stats.claimLedgers}/${res.stats.publishedCases} case claim ledgers, ${res.stats.totalClaims} claims [${res.stats.activeClaims} active], ${res.stats.reviews} reviews [${res.stats.staleReviews} stale]).`
-  );
 }

@@ -2,7 +2,7 @@
   "name": "dragnet-etymology",
   "version": "4.2.0",
   "private": true,
-  "description": "DRAgNEt — Deep Research Agent Network for Etymology: Open-access archival case files, primary-scan proof plates, claim-level evidence graphs, and machine-validated lexicons deployed on Cloudflare Static Assets.",
+  "description": "DRAgNEt \u2014 Deep Research Agent Network for Etymology: Open-access archival case files, primary-scan proof plates, claim-level evidence graphs, and machine-validated lexicons deployed on Cloudflare Static Assets.",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
@@ -15,7 +15,8 @@
     "validate": "node scripts/validate-site.mjs",
     "validate:claims": "node scripts/validate-claims.mjs --require-all-cases",
     "validate:py": "python3 scripts/validate_submission.py",
-    "package-release": "python3 scripts/package_release_assets.py"
+    "package-release": "python3 scripts/package_release_assets.py",
+    "paleography": "python3 scripts/cross_family_paleography.py"
   },
   "dependencies": {
     "@astrojs/rss": "4.0.9",

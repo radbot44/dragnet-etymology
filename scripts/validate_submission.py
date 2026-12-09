@@ -2,26 +2,9 @@
 """
 validate_submission.py (DRAgNEt v3 + Claim Architecture v1.0 — Zero-Dependency Stdlib Ready)
 --------------------------------------------------------------------------------------------
-Automated structural, cross-reference, rights-boundary, claim-graph, and sanitization validator.
+Automated structural, cross-reference, rights-boundary, reprint-stemma, claim-graph, and sanitization validator.
 Uses PyYAML when installed and falls back cleanly to pure Python 3 stdlib on machines
 without PyYAML (such as fresh Windows Python installations).
-
-What this script ACTUALLY verifies:
-  1. Workspace Sanitization: Zero Google Drive/Docs links or internal workspace IDs in src/, public/, or research-system/.
-  2. Ledger Schema & Verification Rules: Every record in public/ledgers/*.json has valid record_type and verification_level;
-     records marked 'human_verified' MUST name human_verified_by and human_verified_date; records marked 'externally_recognized'
-     MUST include external_recognition.
-  3. Evidence & Image-Rights Gate: Every attestation/hypothesis has an https:// source_url; every hosted_path exists on disk
-     (<= 5 MB); works with publication_year > 1930 may NOT bundle scans in public/scans/ unless rights_cleared is true.
-  4. Bidirectional Cross-Referencing: Every citation ID referenced in a Case File's YAML frontmatter OR Markdown prose
-     exists in that Case File's JSON ledger, and published cases stay synced in public/data/open-questions.json.
-  5. Editorial Lint: Author citations use 'Last, First' format; prose and frontmatter contain no raw 4-decimal harness
-     scores or artificial decimal-year antedating strings (e.g., '-30.9 yrs').
-  6. Claim-Level Evidence Architecture (v1.0): Validates public/claims/*.json schemas, acyclic inferential DAG,
-     chronological precision bounds, SHA-256 content/evidence fingerprints, and dynamic review staleness.
-
-What this script DOES NOT verify (requires human philological review):
-  - Historical accuracy of diplomatic transcriptions against page ink, semantic interpretation, or completeness of prior art.
 """
 from __future__ import annotations
 import json
@@ -58,6 +41,9 @@ WORKSPACE_LEAK_RE = re.compile(
 RAW_SCORE_RE = re.compile(r"\b(?:SLPL|JW|jaro[_ -]?winkler|skeleton_similarity)\s*=\s*\d\.\d{3,4}\b", re.IGNORECASE)
 DECIMAL_YEAR_RE = re.compile(r"(?:-?\b\d+\.\d+\s*(?:yrs?|years?)\b)", re.IGNORECASE)
 CERT_ID_RE = re.compile(r"\bCERT-\d{3,}-\d{3}[A-Za-z]?\b")
+CERT_ID_EXACT_RE = re.compile(r"^CERT-\d{3,}-\d{3}[A-Za-z]?$")
+CLAIM_ID_FIND_RE = re.compile(r"\bCLM-\d{3,}-\d{3}\b")
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
 def extract_frontmatter_fallback(fm_text: str) -> dict[str, Any]:
@@ -136,10 +122,32 @@ def load_r2_scan_manifest(public_dir: Path = PUBLIC_DIR) -> tuple[dict[str, dict
     return manifest, errors
 
 
+def detect_reprint_cycles(reprint_parent_by_cert: dict[str, str]) -> list[list[str]]:
+    cycles: list[list[str]] = []
+    seen: set[str] = set()
+    for start_id in sorted(reprint_parent_by_cert.keys()):
+        visited: list[str] = []
+        cur: str | None = start_id
+        while cur and cur in reprint_parent_by_cert:
+            if cur in visited:
+                idx = visited.index(cur)
+                loop = [*visited[idx:], cur]
+                sig = "->".join(sorted(loop[:-1]))
+                if sig not in seen:
+                    seen.add(sig)
+                    cycles.append(loop)
+                break
+            visited.append(cur)
+            cur = reprint_parent_by_cert.get(cur)
+    return cycles
+
+
 def validate_ledger(
     ledger_path: Path,
     public_dir: Path = PUBLIC_DIR,
     r2_manifest: dict[str, dict[str, Any]] | None = None,
+    reprint_edges_out: dict[str, str] | None = None,
+    pending_reprint_targets_out: list[tuple[str, str, str]] | None = None,
 ) -> tuple[set[str], int, list[str]]:
     errors: list[str] = []
     hosted_count = 0
@@ -186,6 +194,30 @@ def validate_ledger(
         if rt in {"attestation", "hypothesis"} and not src_url.startswith("https://"):
             errors.append(f"{ledger_path.name} [{cid}]: {rt} requires an https:// source_url (got {src_url!r})")
 
+        if "reprint_of" in c and c["reprint_of"] is not None:
+            rep = c["reprint_of"]
+            if not isinstance(rep, str) or not rep.strip():
+                errors.append(f"{ledger_path.name} [{cid}]: reprint_of must be a non-empty string or null")
+            else:
+                rep_s = rep.strip()
+                if rep_s == cid:
+                    errors.append(f"{ledger_path.name} [{cid}]: Self-referential reprint_of '{rep_s}' is forbidden")
+                elif rep_s.upper().startswith("CERT-"):
+                    if not CERT_ID_EXACT_RE.fullmatch(rep_s):
+                        errors.append(f"{ledger_path.name} [{cid}]: Invalid CERT-* reprint_of identifier '{rep_s}'")
+                    else:
+                        if pending_reprint_targets_out is not None:
+                            pending_reprint_targets_out.append((ledger_path.name, cid, rep_s))
+                        if reprint_edges_out is not None:
+                            reprint_edges_out[cid] = rep_s
+
+        if "stemma_cluster_id" in c and c["stemma_cluster_id"] is not None:
+            scid = c["stemma_cluster_id"]
+            if not isinstance(scid, str) or not SLUG_RE.fullmatch(scid):
+                errors.append(
+                    f"{ledger_path.name} [{cid}]: stemma_cluster_id {scid!r} must be a lowercase kebab-case slug or null"
+                )
+
         scan = c.get("scan") or {}
         hosted = scan.get("hosted_path")
         pub_yr = c.get("publication_year")
@@ -216,6 +248,7 @@ def validate_case_file(
     md_path: Path,
     ledger_map: dict[str, set[str]],
     open_targets_by_id: dict[str, dict[str, Any]] | None = None,
+    global_claim_status_by_id: dict[str, tuple[str, str]] | None = None,
 ) -> list[str]:
     errors: list[str] = []
     raw = md_path.read_text(encoding="utf-8")
@@ -244,7 +277,6 @@ def validate_case_file(
         errors.append(f"{md_path.name}: Missing YAML frontmatter field 'targetId'")
     elif open_targets_by_id is not None and fm.get("publicationStatus") != "under_review":
         tgt = open_targets_by_id.get(target_id)
-        # Off-board cases do not need an entry in open-questions.json; only verify board entries when present.
         if tgt is not None and (tgt.get("status") != "published_case" or tgt.get("case_slug") != md_path.stem):
             errors.append(
                 f"{md_path.name}: open-questions.json target '{target_id}' must have status='published_case' and case_slug={md_path.stem!r} "
@@ -268,6 +300,17 @@ def validate_case_file(
         if ref_id not in valid_ids:
             errors.append(f"{md_path.name}: References citation '{ref_id}' which does not exist in {ledger_slug}.json")
 
+    if global_claim_status_by_id is not None:
+        referenced_claims = set(CLAIM_ID_FIND_RE.findall(full_text))
+        for clm_id in sorted(referenced_claims):
+            meta = global_claim_status_by_id.get(clm_id)
+            if meta is None:
+                errors.append(f"{md_path.name}: References claim '{clm_id}' which is absent from public/claims/*.json")
+            elif meta[1] != "active":
+                errors.append(
+                    f"{md_path.name}: References non-active claim '{clm_id}' (lifecycle_status={meta[1]!r} in {meta[0]})"
+                )
+
     return errors
 
 
@@ -276,6 +319,9 @@ def main() -> int:
     all_errors.extend(check_workspace_leaks(ROOT))
 
     ledger_map: dict[str, set[str]] = {}
+    all_cert_ids: set[str] = set()
+    reprint_edges: dict[str, str] = {}
+    pending_reprint_targets: list[tuple[str, str, str]] = []
     ledger_files = sorted(LEDGERS_DIR.glob("*.json"))
     if not ledger_files:
         all_errors.append("No JSON ledgers found in public/ledgers/")
@@ -285,10 +331,34 @@ def main() -> int:
 
     total_hosted = 0
     for lf in ledger_files:
-        ids, h_cnt, errs = validate_ledger(lf, PUBLIC_DIR, r2_manifest=r2_manifest)
+        ids, h_cnt, errs = validate_ledger(
+            lf,
+            PUBLIC_DIR,
+            r2_manifest=r2_manifest,
+            reprint_edges_out=reprint_edges,
+            pending_reprint_targets_out=pending_reprint_targets,
+        )
         ledger_map[lf.stem] = ids
+        all_cert_ids.update(ids)
         total_hosted += h_cnt
         all_errors.extend(errs)
+
+    for lf_name, cid, target_id in pending_reprint_targets:
+        if target_id not in all_cert_ids:
+            all_errors.append(f"{lf_name} [{cid}]: reprint_of target '{target_id}' does not exist in public/ledgers/*.json")
+    for cyc in detect_reprint_cycles(reprint_edges):
+        all_errors.append(f"Citation reprint_of cycle detected: {' -> '.join(cyc)}")
+
+    claim_files = sorted(CLAIMS_DIR.glob("*.json")) if CLAIMS_DIR.exists() else []
+    global_claim_status_by_id: dict[str, tuple[str, str]] | None = {} if claim_files else None
+    for clm_f in claim_files:
+        try:
+            cd = json.loads(clm_f.read_text(encoding="utf-8"))
+            for clm in cd.get("claims") or []:
+                if isinstance(clm, dict) and isinstance(clm.get("id"), str):
+                    global_claim_status_by_id[clm["id"]] = (clm_f.name, str(clm.get("lifecycle_status") or ""))
+        except Exception:
+            pass
 
     open_targets_by_id: dict[str, dict[str, Any]] | None = None
     open_q_path = PUBLIC_DIR / "data" / "open-questions.json"
@@ -305,7 +375,7 @@ def main() -> int:
         all_errors.append("No Case File Markdown files found in src/content/cases/")
     seen_target_ids: dict[str, str] = {}
     for cf in case_files:
-        all_errors.extend(validate_case_file(cf, ledger_map, open_targets_by_id))
+        all_errors.extend(validate_case_file(cf, ledger_map, open_targets_by_id, global_claim_status_by_id))
         raw_cf = cf.read_text(encoding="utf-8")
         if raw_cf.startswith("---"):
             pts = raw_cf.split("---", 2)
@@ -319,7 +389,6 @@ def main() -> int:
                     else:
                         seen_target_ids[tid_cf] = cf.stem
 
-    claim_files = sorted(CLAIMS_DIR.glob("*.json")) if CLAIMS_DIR.exists() else []
     allow_empty_claims = len(case_files) < 18 and len(claim_files) == 0
     claim_res = validate_claims.validate_claims(
         root_dir=ROOT,

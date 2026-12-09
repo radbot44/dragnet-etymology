@@ -7,12 +7,14 @@
  *
  * Enforces:
  *   1. Workspace Sanitization: Zero Google Drive/Docs links or internal IDs in src/, public/, research-system/.
- *   2. Ledger Schema v3.0: Valid record_type & 4-level verification_level, non-duplicate IDs,
- *      mandatory human_verified_by/date on 'human_verified', external_recognition on 'externally_recognized'.
+ *   2. Ledger Schema v3.0 & Reprint Stemmas: Valid record_type & 4-level verification_level, non-duplicate IDs,
+ *      mandatory human_verified_by/date on 'human_verified', external_recognition on 'externally_recognized',
+ *      and acyclic/resolved 'reprint_of' + kebab-case 'stemma_cluster_id' lineage metadata.
  *   3. Evidence & Image-Rights Gate: HTTPS source_url on attestations/hypotheses; hosted_path exists (<= 5 MB);
  *      works with publication_year > 1930 cannot bundle scans in public/scans/ unless rights_cleared === true.
- *   4. Bidirectional Cross-Referencing: Every CERT-... ID in a Case File's frontmatter or body exists in its ledger,
- *      and every published Case File is synchronized with public/data/open-questions.json when present.
+ *   4. Bidirectional Cross-Referencing: Every CERT-... and CLM-... ID in a Case File's frontmatter or body exists
+ *      (and every prose-referenced CLM-... has lifecycle_status === 'active'), and every published Case File is
+ *      synchronized with public/data/open-questions.json when present.
  *   5. Editorial Lint: 'Last, First' authorCitation; zero raw 4-decimal harness scores or decimal-year strings.
  *   6. Claim-Level Architecture v1.0: Delegates to validateClaims() across public/claims/*.json.
  */
@@ -34,6 +36,9 @@ const WORKSPACE_LEAK_RE =
 const RAW_SCORE_RE = /\b(?:SLPL|JW|jaro[_ -]?winkler|skeleton_similarity)\s*=\s*\d\.\d{3,4}\b/i;
 const DECIMAL_YEAR_RE = /(?:-?\b\d+\.\d+\s*(?:yrs?|years?)\b)/i;
 const CERT_ID_RE = /\bCERT-\d{3,}-\d{3}[A-Za-z]?\b/g;
+const CERT_ID_EXACT_RE = /^CERT-\d{3,}-\d{3}[A-Za-z]?$/;
+const CLAIM_ID_RE = /\bCLM-\d{3,}-\d{3}\b/g;
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function walkFiles(dir, exts) {
   const out = [];
@@ -55,6 +60,30 @@ function extractFrontmatterField(fmText, key) {
   const m = fmText.match(re);
   if (!m) return '';
   return m[1].trim().replace(/^['"]|['"]$/g, '');
+}
+
+export function detectReprintCycles(reprintParentByCertId) {
+  const cycles = [];
+  const seen = new Set();
+  for (const startId of Array.from(reprintParentByCertId.keys()).sort()) {
+    const visited = [];
+    let cur = startId;
+    while (cur && reprintParentByCertId.has(cur)) {
+      if (visited.includes(cur)) {
+        const idx = visited.indexOf(cur);
+        const loop = [...visited.slice(idx), cur];
+        const sig = loop.slice(0, -1).sort().join('->');
+        if (!seen.has(sig)) {
+          seen.add(sig);
+          cycles.push(loop);
+        }
+        break;
+      }
+      visited.push(cur);
+      cur = reprintParentByCertId.get(cur);
+    }
+  }
+  return cycles;
 }
 
 export function validateSite(rootDir = ROOT) {
@@ -116,8 +145,11 @@ export function validateSite(rootDir = ROOT) {
     }
   }
 
-  // 2. Validate ledgers
+  // 2. Validate ledgers & collect global CERT-* index + reprint_of edges
   const ledgerMap = new Map();
+  const globalCertFileMap = new Map();
+  const pendingCertReprintTargets = [];
+  const reprintParentByCertId = new Map();
   const citationSlugs = new Set();
   const ledgerFiles = fs.existsSync(ledgersDir)
     ? fs.readdirSync(ledgersDir).filter((f) => f.endsWith('.json')).sort()
@@ -158,6 +190,7 @@ export function validateSite(rootDir = ROOT) {
         errors.push(`${lf}: Duplicate citation id '${cid}'`);
       }
       seenIds.add(cid);
+      globalCertFileMap.set(cid, lf);
 
       if (c.slug !== cid.toLowerCase()) {
         errors.push(`${lf} [${cid}]: Citation slug must be '${cid.toLowerCase()}'`);
@@ -183,6 +216,32 @@ export function validateSite(rootDir = ROOT) {
         !String(c.source_url || '').startsWith('https://')
       ) {
         errors.push(`${lf} [${cid}]: ${c.record_type} requires an https:// source_url`);
+      }
+
+      if (c.reprint_of !== undefined && c.reprint_of !== null) {
+        if (typeof c.reprint_of !== 'string' || c.reprint_of.trim().length === 0) {
+          errors.push(`${lf} [${cid}]: reprint_of must be a non-empty string or null`);
+        } else {
+          const rep = c.reprint_of.trim();
+          if (rep === cid) {
+            errors.push(`${lf} [${cid}]: Self-referential reprint_of '${rep}' is forbidden`);
+          } else if (/^cert-/i.test(rep)) {
+            if (!CERT_ID_EXACT_RE.test(rep)) {
+              errors.push(`${lf} [${cid}]: Invalid CERT-* reprint_of identifier '${rep}'`);
+            } else {
+              pendingCertReprintTargets.push({ lf, cid, targetId: rep });
+              reprintParentByCertId.set(cid, rep);
+            }
+          }
+        }
+      }
+
+      if (c.stemma_cluster_id !== undefined && c.stemma_cluster_id !== null) {
+        if (typeof c.stemma_cluster_id !== 'string' || !SLUG_RE.test(c.stemma_cluster_id)) {
+          errors.push(
+            `${lf} [${cid}]: stemma_cluster_id '${c.stemma_cluster_id}' must be a lowercase kebab-case slug or null`
+          );
+        }
       }
 
       if (!c.scan || typeof c.scan !== 'object' || Array.isArray(c.scan)) {
@@ -220,7 +279,35 @@ export function validateSite(rootDir = ROOT) {
     totalCitations += seenIds.size;
   }
 
-  // 3. Validate Case Files & bidirectional cross-references
+  for (const { lf, cid, targetId } of pendingCertReprintTargets) {
+    if (!globalCertFileMap.has(targetId)) {
+      errors.push(`${lf} [${cid}]: reprint_of target '${targetId}' does not exist in public/ledgers/*.json`);
+    }
+  }
+  for (const cyc of detectReprintCycles(reprintParentByCertId)) {
+    errors.push(`Citation reprint_of cycle detected: ${cyc.join(' -> ')}`);
+  }
+
+  const claimFiles = fs.existsSync(claimsDir)
+    ? fs.readdirSync(claimsDir).filter((f) => f.endsWith('.json')).sort()
+    : [];
+  const globalClaimStatusById = new Map();
+  for (const clmFile of claimFiles) {
+    try {
+      const cData = JSON.parse(fs.readFileSync(path.join(claimsDir, clmFile), 'utf-8'));
+      for (const clm of cData.claims ?? []) {
+        if (clm && typeof clm.id === 'string') {
+          globalClaimStatusById.set(clm.id, {
+            file: clmFile,
+            lifecycle_status: clm.lifecycle_status,
+          });
+        }
+      }
+    } catch {
+      // JSON parse errors are reported by validateClaims() below
+    }
+  }
+
   const caseFiles = fs.existsSync(casesDir)
     ? fs.readdirSync(casesDir).filter((f) => f.endsWith('.md')).sort()
     : [];
@@ -275,7 +362,6 @@ export function validateSite(rootDir = ROOT) {
       }
       if (openTargetsById && publicationStatus !== 'under_review') {
         const tgt = openTargetsById.get(targetId);
-        // Off-board cases do not need an entry in open-questions.json; only verify board entries when present.
         if (tgt && (tgt.status !== 'published_case' || tgt.case_slug !== caseSlug)) {
           errors.push(
             `${cf}: open-questions.json target '${targetId}' must have status='published_case' and case_slug='${caseSlug}' (got status='${tgt.status}', case_slug='${tgt.case_slug}')`
@@ -304,12 +390,22 @@ export function validateSite(rootDir = ROOT) {
         errors.push(`${cf}: References citation '${refId}' which is absent from ${ledgerSlug}.json`);
       }
     }
+
+    if (claimFiles.length > 0) {
+      const mentionedClaims = new Set(raw.match(CLAIM_ID_RE) || []);
+      for (const clmId of [...mentionedClaims].sort()) {
+        const clmMeta = globalClaimStatusById.get(clmId);
+        if (!clmMeta) {
+          errors.push(`${cf}: References claim '${clmId}' which is absent from public/claims/*.json`);
+        } else if (clmMeta.lifecycle_status !== 'active') {
+          errors.push(
+            `${cf}: References non-active claim '${clmId}' (lifecycle_status='${clmMeta.lifecycle_status}' in ${clmMeta.file})`
+          );
+        }
+      }
+    }
   }
 
-  // 4. Validate v1.0 Claim Ledgers
-  const claimFiles = fs.existsSync(claimsDir)
-    ? fs.readdirSync(claimsDir).filter((f) => f.endsWith('.json')).sort()
-    : [];
   const allowEmptyClaims = caseFiles.length < 18 && claimFiles.length === 0;
   const claimRes = validateClaims({
     rootDir,

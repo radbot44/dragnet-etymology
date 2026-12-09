@@ -173,6 +173,8 @@ const pageKeywords = Array.from(
           assessment={claim.assessment}
           reviewStatus={claim.review_status}
           hasStaleReviews={claim.has_stale_reviews}
+          crossFamilyVerified={claim.is_cross_family_verified}
+          upholdingModelFamilies={claim.upholding_model_families}
           externallyRecognized={claim.external_recognition.length > 0}
           lifecycleStatus={claim.lifecycle_status}
           verbose={true}
@@ -434,6 +436,8 @@ const pageKeywords = Array.from(
                     assessment={up.assessment}
                     reviewStatus={up.review_status}
                     hasStaleReviews={up.has_stale_reviews}
+                    crossFamilyVerified={up.is_cross_family_verified}
+                    upholdingModelFamilies={up.upholding_model_families}
                     showType={false}
                   />
                 </div>
@@ -452,6 +456,8 @@ const pageKeywords = Array.from(
                     assessment={down.assessment}
                     reviewStatus={down.review_status}
                     hasStaleReviews={down.has_stale_reviews}
+                    crossFamilyVerified={down.is_cross_family_verified}
+                    upholdingModelFamilies={down.upholding_model_families}
                     showType={false}
                   />
                 </div>
@@ -470,6 +476,8 @@ const pageKeywords = Array.from(
                     assessment={cr.assessment}
                     reviewStatus={cr.review_status}
                     hasStaleReviews={cr.has_stale_reviews}
+                    crossFamilyVerified={cr.is_cross_family_verified}
+                    upholdingModelFamilies={cr.upholding_model_families}
                     showType={false}
                   />
                 </div>

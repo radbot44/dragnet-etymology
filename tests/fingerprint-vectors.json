@@ -1,0 +1,72 @@
+{
+  "schema": "dragnet-fingerprint-test-vectors-v1",
+  "sample_citation": {
+    "id": "CERT-900-101",
+    "case_slug": "gimmick",
+    "attested_form": "gimmick",
+    "record_type": "attestation",
+    "verification_level": "agent_verified",
+    "publication_year": 1893,
+    "date_display": "1893-03-11",
+    "sort_date": "1893-03-11",
+    "source_publication": "Electrical Review",
+    "source_url": "https://archive.org/details/example",
+    "page_and_column": "p. 56, col. 2",
+    "verbatim_quote": "caused the flopper to fall down on the mizzen reciprocal eccentricity gimmick",
+    "masthead_date_verified": true,
+    "catalog_year": 1893,
+    "masthead_year": 1893,
+    "scan": {
+      "hosted_path": null,
+      "rights_status": "public_domain_pre1931"
+    }
+  },
+  "sample_claim": {
+    "id": "CLM-900-001",
+    "slug": "clm-900-001",
+    "case_slug": "gimmick",
+    "headword": "gimmick",
+    "target_lexeme": "gimmick",
+    "short_label": "1893 Electrical Review reprint witness",
+    "statement": "Electrical Review reprints the 1893 Bucksport electric-plant paragraph.",
+    "rationale": "Printed foot credit names Bangor, Me., News.",
+    "type": "attestation",
+    "assessment": "supported",
+    "review_status": "unreviewed",
+    "is_principal": true,
+    "lifecycle_status": "active",
+    "revision": 1,
+    "supersedes": [],
+    "superseded_by": null,
+    "evidence_boundary": {
+      "establishes": "March 11, 1893 New York trade-journal reprinting.",
+      "does_not_establish": "Ultimate coiners prior to February 1893.",
+      "remaining_uncertainty": "Original Maine compositor identity."
+    },
+    "limitations": [
+      "Reprint of Bangor Daily News item."
+    ],
+    "resolution_criteria": [],
+    "evidence": [
+      {
+        "ref": "CERT-900-101",
+        "relationship": "supports",
+        "directness": "direct",
+        "reason": "Primary trade-journal witness.",
+        "witness_note": null
+      }
+    ],
+    "antedating_baseline": null,
+    "negative_evidence_bounds": null,
+    "revision_history": [],
+    "reviews": [],
+    "external_recognition": []
+  },
+  "expected": {
+    "citation_material_fingerprint": "30ded81cc1f7a99d5cb961a80c5aaae653dd845a206495208b2a3099224cebad",
+    "claim_evidence_fingerprints": {
+      "CERT-900-101": "30ded81cc1f7a99d5cb961a80c5aaae653dd845a206495208b2a3099224cebad"
+    },
+    "claim_content_fingerprint": "e2265bf7d30bbfa01db3029706d5e58579b4163fc090de14185c7b1cb0f2d460"
+  }
+}

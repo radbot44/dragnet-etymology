@@ -191,6 +191,8 @@ export interface HydratedClaimRecord extends Omit<ClaimRecord, 'reviews'> {
   reviews: HydratedClaimReview[];
   has_stale_reviews: boolean;
   non_stale_reviews_count: number;
+  upholding_model_families: string[];
+  is_cross_family_verified: boolean;
   upstream_claim_ids: string[];
   downstream_claim_ids: string[];
   cross_ref_claim_ids: string[];
@@ -403,6 +405,43 @@ export function getClaimEpistemicKind(type: ClaimType): ClaimEpistemicKind {
 
 export function isInferentialRelationship(rel: EvidenceRelationship): boolean {
   return rel === 'depends_on' || rel === 'supports';
+}
+
+export function inferModelFamily(modelVersion: string | null | undefined): string | null {
+  if (!modelVersion || typeof modelVersion !== 'string') return null;
+  let s = modelVersion.trim().toLowerCase();
+  if (!s) return null;
+  if (s.includes('/')) {
+    const [prefix, rest] = s.split('/', 2);
+    if (
+      ['anthropic', 'openai', 'google', 'meta', 'meta-llama', 'mistralai', 'qwen', 'deepseek', 'x-ai'].includes(
+        prefix
+      )
+    ) {
+      s = rest || prefix;
+    }
+  }
+  if (s.startsWith('gemini') || s.startsWith('gemma') || s.startsWith('palm') || s.startsWith('google')) {
+    return 'gemini';
+  }
+  if (s.startsWith('claude') || s.startsWith('anthropic')) return 'anthropic';
+  if (
+    s.startsWith('gpt-') ||
+    s.startsWith('gpt4') ||
+    s.startsWith('gpt5') ||
+    s.startsWith('chatgpt') ||
+    s.startsWith('openai') ||
+    /^o[134](?:$|[-_])/.test(s)
+  ) {
+    return 'openai';
+  }
+  if (s.startsWith('llama') || s.startsWith('meta-llama')) return 'meta';
+  if (s.startsWith('mistral') || s.startsWith('mixtral') || s.startsWith('pixtral')) return 'mistral';
+  if (s.startsWith('qwen')) return 'qwen';
+  if (s.startsWith('deepseek')) return 'deepseek';
+  if (s.startsWith('grok')) return 'xai';
+  const token = s.split(/[-_/:0-9.]/)[0]?.trim();
+  return token || s;
 }
 
 export function requiresResolutionCriteria(type: ClaimType, assessment: ClaimAssessment): boolean {
@@ -973,6 +1012,7 @@ export interface ClaimStats {
   byReviewStatus: Record<ClaimReviewStatus, number>;
   staleReviewClaims: number;
   externallyRecognizedClaims: number;
+  crossFamilyVerifiedClaims: number;
   totalEvidenceEdges: number;
   citationEdges: number;
   inferentialClaimEdges: number;
@@ -1270,6 +1310,21 @@ export function loadClaimGraph(options?: ClaimGraphOptions): LoadedClaimGraph {
         reviews: hydratedReviews,
         has_stale_reviews: hydratedReviews.some((r) => r.is_stale),
         non_stale_reviews_count: hydratedReviews.filter((r) => !r.is_stale).length,
+        upholding_model_families: Array.from(
+          new Set(
+            hydratedReviews
+              .filter((r) => !r.is_stale && r.recommendation === 'uphold' && r.reviewer_kind !== 'human')
+              .map((r) => inferModelFamily(r.model_version))
+              .filter((f): f is string => Boolean(f))
+          )
+        ).sort(compareCodePoints),
+        is_cross_family_verified:
+          new Set(
+            hydratedReviews
+              .filter((r) => !r.is_stale && r.recommendation === 'uphold' && r.reviewer_kind !== 'human')
+              .map((r) => inferModelFamily(r.model_version))
+              .filter((f): f is string => Boolean(f))
+          ).size >= 2,
         upstream_claim_ids: upstreamIds,
         downstream_claim_ids: downstreamIds,
         cross_ref_claim_ids: crossIds,
@@ -1498,6 +1553,7 @@ export function computeCaseClaimStats(claims: readonly HydratedClaimRecord[]): C
   let supersededClaims = 0;
   let withdrawnClaims = 0;
   let principalClaims = 0;
+  let crossFamilyVerifiedClaims = 0;
   let documentaryClaims = 0;
   let interpretiveClaims = 0;
   let staleReviewClaims = 0;
@@ -1521,6 +1577,7 @@ export function computeCaseClaimStats(claims: readonly HydratedClaimRecord[]): C
     if (c.review_status in byReviewStatus) byReviewStatus[c.review_status] += 1;
 
     if (c.has_stale_reviews) staleReviewClaims += 1;
+    if (c.is_cross_family_verified) crossFamilyVerifiedClaims += 1;
     if ((c.external_recognition?.length ?? 0) > 0) externallyRecognizedClaims += 1;
 
     for (const e of c.evidence ?? []) {
@@ -1544,6 +1601,7 @@ export function computeCaseClaimStats(claims: readonly HydratedClaimRecord[]): C
     byReviewStatus,
     staleReviewClaims,
     externallyRecognizedClaims,
+    crossFamilyVerifiedClaims,
     totalEvidenceEdges,
     citationEdges,
     inferentialClaimEdges,

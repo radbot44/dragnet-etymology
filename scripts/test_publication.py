@@ -347,6 +347,233 @@ class PublicationTests(unittest.TestCase):
             _, dup_errs = validate_submission.load_r2_scan_manifest(pub)
             self.assertTrue(any("Duplicate scan entry" in e for e in dup_errs))
 
+    def test_fingerprint_vectors_and_reprint_lineage_invariance(self):
+        import validate_claims
+
+        vec_path = Path(__file__).resolve().parent.parent / "tests" / "fingerprint-vectors.json"
+        vec = json.loads(vec_path.read_text(encoding="utf-8"))
+        cit = dict(vec["sample_citation"])
+        clm = dict(vec["sample_claim"])
+        exp = vec["expected"]
+
+        with TemporaryDirectory() as directory:
+            pub = Path(directory) / "public"
+            pub.mkdir()
+            self.assertEqual(
+                validate_claims.compute_citation_material_fingerprint(cit, pub),
+                exp["citation_material_fingerprint"],
+            )
+            cit_with_stemma = dict(
+                cit,
+                verification_level="human_verified",
+                reprint_of="Bangor Daily News (24 Feb 1893)",
+                stemma_cluster_id="bucksport-1893-electric-plant",
+            )
+            self.assertEqual(
+                validate_claims.compute_citation_material_fingerprint(cit_with_stemma, pub),
+                exp["citation_material_fingerprint"],
+            )
+            ctx = validate_claims.FingerprintContext({cit["id"]: cit_with_stemma}, {clm["id"]: clm}, pub)
+            self.assertEqual(
+                validate_claims.compute_claim_evidence_fingerprints(clm, ctx),
+                exp["claim_evidence_fingerprints"],
+            )
+            self.assertEqual(
+                validate_claims.compute_claim_content_fingerprint(clm, ctx),
+                exp["claim_content_fingerprint"],
+            )
+
+    def test_verification_floor_and_prose_claim_cross_refs_and_reprint_cycles(self):
+        import validate_claims
+        import validate_submission
+
+        vec_path = Path(__file__).resolve().parent.parent / "tests" / "fingerprint-vectors.json"
+        vec = json.loads(vec_path.read_text(encoding="utf-8"))
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            pub = root / "public"
+            (pub / "ledgers").mkdir(parents=True)
+            (pub / "claims").mkdir(parents=True)
+            (root / "src" / "content" / "cases").mkdir(parents=True)
+
+            disc_cit = dict(vec["sample_citation"], verification_level="discovered")
+            (pub / "ledgers" / "gimmick.json").write_text(
+                json.dumps({
+                    "schema_version": "3.0",
+                    "ledger_id": "gimmick",
+                    "case_number": "Case 900",
+                    "target_id": "TGT-001",
+                    "headword": "gimmick",
+                    "publication_status": "working_paper",
+                    "publication_status_note": "Test",
+                    "updated_at": "2026-12-09",
+                    "prior_art_baselines": {},
+                    "citations": [disc_cit],
+                }),
+                encoding="utf-8",
+            )
+            clm = dict(vec["sample_claim"])
+            clm["content_fingerprint"] = vec["expected"]["claim_content_fingerprint"]
+            clm["revision_history"] = [{
+                "revision": 1,
+                "date": "2026-12-09",
+                "author": "Callahan, Joshua",
+                "summary": "Initial extraction.",
+                "content_fingerprint": vec["expected"]["claim_content_fingerprint"],
+            }]
+            (pub / "claims" / "gimmick.json").write_text(
+                json.dumps({
+                    "schema_version": "1.0",
+                    "claim_ledger_id": "gimmick",
+                    "case_slug": "gimmick",
+                    "case_number": "Case 900",
+                    "target_id": "TGT-001",
+                    "headword": "gimmick",
+                    "updated_at": "2026-12-09",
+                    "summary_note": None,
+                    "claims": [clm],
+                }),
+                encoding="utf-8",
+            )
+            res_floor = validate_claims.validate_claims(root_dir=root)
+            self.assertFalse(res_floor["ok"])
+            self.assertTrue(any("cannot rest solely on 'discovered'" in e for e in res_floor["errors"]))
+
+            ver_cit = dict(disc_cit, verification_level="agent_verified")
+            (pub / "ledgers" / "gimmick.json").write_text(
+                json.dumps({
+                    "schema_version": "3.0",
+                    "ledger_id": "gimmick",
+                    "case_number": "Case 900",
+                    "target_id": "TGT-001",
+                    "headword": "gimmick",
+                    "publication_status": "working_paper",
+                    "publication_status_note": "Test",
+                    "updated_at": "2026-12-09",
+                    "prior_art_baselines": {},
+                    "citations": [ver_cit],
+                }),
+                encoding="utf-8",
+            )
+            res_ok = validate_claims.validate_claims(root_dir=root)
+            self.assertTrue(res_ok["ok"], res_ok["errors"])
+
+            md_file = root / "src" / "content" / "cases" / "gimmick.md"
+            md_file.write_text(
+                "---\nledgerSlug: 'gimmick'\ntargetId: 'TGT-001'\nauthorCitation: 'Callahan, Joshua'\n---\n"
+                "Body cites CERT-900-101 and ghost CLM-900-999 plus withdrawn CLM-900-002.\n",
+                encoding="utf-8",
+            )
+            case_errs = validate_submission.validate_case_file(
+                md_file,
+                {"gimmick": {"CERT-900-101"}},
+                None,
+                {"CLM-900-001": ("gimmick.json", "active"), "CLM-900-002": ("gimmick.json", "withdrawn")},
+            )
+            self.assertTrue(any("CLM-900-999" in e for e in case_errs))
+            self.assertTrue(any("non-active claim 'CLM-900-002'" in e for e in case_errs))
+
+            cyc = validate_submission.detect_reprint_cycles({
+                "CERT-900-101": "CERT-900-102",
+                "CERT-900-102": "CERT-900-101",
+            })
+            self.assertEqual(len(cyc), 1)
+
+    def test_cross_family_paleography_export_and_import_decorrelation(self):
+        import cross_family_paleography
+        import record_claim_review
+        import validate_claims
+
+        vec_path = Path(__file__).resolve().parent.parent / "tests" / "fingerprint-vectors.json"
+        vec = json.loads(vec_path.read_text(encoding="utf-8"))
+        exp_fp = vec["expected"]["claim_content_fingerprint"]
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            pub = root / "public"
+            (pub / "ledgers").mkdir(parents=True)
+            (pub / "claims").mkdir(parents=True)
+            (root / "src" / "content" / "cases").mkdir(parents=True)
+
+            cit = dict(vec["sample_citation"], publication_year=1530, verbatim_quote="a pedlars frenche or a gyberiſhe")
+            (pub / "ledgers" / "gimmick.json").write_text(
+                json.dumps({
+                    "schema_version": "3.0",
+                    "ledger_id": "gimmick",
+                    "case_number": "Case 900",
+                    "target_id": "TGT-001",
+                    "headword": "gimmick",
+                    "publication_status": "working_paper",
+                    "publication_status_note": "Test",
+                    "updated_at": "2026-12-09",
+                    "prior_art_baselines": {},
+                    "citations": [cit],
+                }),
+                encoding="utf-8",
+            )
+            clm = dict(vec["sample_claim"])
+            (pub / "claims" / "gimmick.json").write_text(
+                json.dumps({
+                    "schema_version": "1.0",
+                    "claim_ledger_id": "gimmick",
+                    "case_slug": "gimmick",
+                    "case_number": "Case 900",
+                    "target_id": "TGT-001",
+                    "headword": "gimmick",
+                    "updated_at": "2026-12-09",
+                    "summary_note": None,
+                    "claims": [dict(clm, content_fingerprint=exp_fp, revision_history=[{
+                        "revision": 1,
+                        "date": "2026-12-09",
+                        "author": "Callahan, Joshua",
+                        "summary": "Init",
+                        "content_fingerprint": exp_fp,
+                    }])],
+                }),
+                encoding="utf-8",
+            )
+            validate_claims.stamp_claim_ledger_fingerprints([pub / "claims" / "gimmick.json"], root_dir=root)
+            self.assertEqual(record_claim_review.main([
+                "--root", str(root),
+                "--slug", "gimmick",
+                "--id", "CLM-900-001",
+                "--status", "independently_agent_reviewed",
+                "--reviewer", "Pass 2 Red-Team",
+                "--model-version", "gemini-3-pro",
+                "--findings", "Initial Gemini scan check.",
+            ]), 0)
+
+            bundle_dir = root / "bundle"
+            self.assertEqual(cross_family_paleography.main([
+                "export", "--root", str(root), "--out", str(bundle_dir)
+            ]), 0)
+
+            tmpl = json.loads((bundle_dir / "verdicts.template.json").read_text(encoding="utf-8"))
+            same_verdict = root / "same.json"
+            same_verdict.write_text(json.dumps([dict(
+                tmpl[0],
+                reviewer_id="Second Gemini Run",
+                model_version="gemini-2.5-pro",
+                findings="Same family test.",
+            )]), encoding="utf-8")
+            self.assertEqual(cross_family_paleography.main([
+                "import", "--root", str(root), "--bundle", str(bundle_dir), "--verdicts", str(same_verdict)
+            ]), 1)
+
+            cross_verdict = root / "cross.json"
+            cross_verdict.write_text(json.dumps([dict(
+                tmpl[0],
+                reviewer_id="Cross-Family Audit (Claude)",
+                model_version="claude-opus-4-6",
+                findings="Verified 1530 long-s gyberiſhe reading independently.",
+            )]), encoding="utf-8")
+            self.assertEqual(cross_family_paleography.main([
+                "import", "--root", str(root), "--bundle", str(bundle_dir), "--verdicts", str(cross_verdict)
+            ]), 0)
+            updated_claims = json.loads((pub / "claims" / "gimmick.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(updated_claims["claims"][0]["reviews"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

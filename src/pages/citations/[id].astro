@@ -10,6 +10,10 @@ import {
 } from '../../lib/claims';
 import {
   getAllCitations,
+  getCitationById,
+  getReprintChildren,
+  getStemmaPeers,
+  isCertReprintRef,
   VERIFICATION_LABELS,
   RECORD_TYPE_LABELS,
   type CitationRecord,
@@ -24,6 +28,10 @@ export function getStaticPaths() {
 }
 
 const { citation: c } = Astro.props as { citation: CitationRecord };
+const reprintParentCert = isCertReprintRef(c.reprint_of) ? getCitationById(c.reprint_of.trim()) : null;
+const reprintChildren = getReprintChildren(c.id);
+const stemmaPeers = getStemmaPeers(c);
+const hasReprintLineage = Boolean(c.reprint_of || c.stemma_cluster_id || reprintChildren.length > 0);
 const backlinks = getClaimsForCitation(c.id).filter((b) => b.claim.lifecycle_status === 'active');
 const caseHasClaims = hasClaimLedger(c.case_slug);
 const caseClaimsCount = getClaimsForCase(c.case_slug, { includeNonActive: false }).length;
@@ -129,6 +137,44 @@ const verifyIssueUrl = `${SITE_GITHUB_URL}/issues/new?title=${encodeURIComponent
           <>
             <dt style="color: var(--ink-muted);">External Recognition</dt>
             <dd style="margin: 0;">{c.external_recognition}</dd>
+          </>
+        )}
+
+        {hasReprintLineage && (
+          <>
+            <dt style="color: var(--ink-muted);">Reprint / Exchange Lineage</dt>
+            <dd style="margin: 0;">
+              {reprintParentCert ? (
+                <div>
+                  Reprints or resets{' '}
+                  <a href={`/citations/${reprintParentCert.slug}/`}>
+                    <strong>{reprintParentCert.id}</strong>
+                  </a>{' '}
+                  ({reprintParentCert.source_publication.split('(')[0].trim()}, {reprintParentCert.date_display})
+                </div>
+              ) : c.reprint_of ? (
+                <div>Reprints or derives from: <strong>{c.reprint_of}</strong></div>
+              ) : null}
+              {reprintChildren.length > 0 && (
+                <div>
+                  Downstream exchange reprints ({reprintChildren.length}):{' '}
+                  {reprintChildren.map((child, idx) => (
+                    <>
+                      {idx > 0 && ', '}
+                      <a href={`/citations/${child.slug}/`}>{child.id}</a> ({child.date_display})
+                    </>
+                  ))}
+                </div>
+              )}
+              {c.stemma_cluster_id && (
+                <div style="margin-top: 0.2rem; font-size: 0.84rem; color: var(--ink-muted);">
+                  Stemma cluster: <code>{c.stemma_cluster_id}</code>
+                  {stemmaPeers.length > 0 && (
+                    <span> · {stemmaPeers.length + 1} linked witnesses in cluster</span>
+                  )}
+                </div>
+              )}
+            </dd>
           </>
         )}
       </dl>
@@ -258,6 +304,8 @@ const verifyIssueUrl = `${SITE_GITHUB_URL}/issues/new?title=${encodeURIComponent
                       assessment={claim.assessment}
                       reviewStatus={claim.review_status}
                       hasStaleReviews={claim.has_stale_reviews}
+                      crossFamilyVerified={claim.is_cross_family_verified}
+                      upholdingModelFamilies={claim.upholding_model_families}
                       externallyRecognized={claim.external_recognition.length > 0}
                     />
                   </td>

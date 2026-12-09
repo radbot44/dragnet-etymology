@@ -29,6 +29,8 @@ export interface CitationRecord {
   masthead_date_verified: boolean;
   catalog_year: number | string | null;
   masthead_year: number | string | null;
+  reprint_of?: string | null;
+  stemma_cluster_id?: string | null;
   linguistic_note: string;
   analysis_notes: string;
   scan: {
@@ -56,6 +58,9 @@ export interface CaseLedger {
 export interface LedgerStats {
   totalEvaluated: number;
   attestations: number;
+  independentAttestations: number;
+  reprintEchoes: number;
+  stemmaClusters: number;
   contextualControls: number;
   hypotheses: number;
   rejectedLeads: number;
@@ -68,8 +73,10 @@ export interface LedgerStats {
 
 const LEDGERS_DIR = path.resolve(process.cwd(), 'public/ledgers');
 const OPEN_Q_PATH = path.resolve(process.cwd(), 'public/data/open-questions.json');
+const CERT_ID_EXACT_RE = /^CERT-\d{3,}-\d{3}[A-Za-z]?$/;
 
 let _cache: CaseLedger[] | null = null;
+let _byIdCache: Map<string, CitationRecord> | null = null;
 
 export function getAllLedgers(): CaseLedger[] {
   if (_cache) return _cache;
@@ -89,10 +96,24 @@ export function getLedgerBySlug(slug: string): CaseLedger {
   return found;
 }
 
+export function isCertReprintRef(reprintOf: string | null | undefined): reprintOf is string {
+  return typeof reprintOf === 'string' && CERT_ID_EXACT_RE.test(reprintOf.trim());
+}
+
 export function computeLedgerStats(citations: CitationRecord[]): LedgerStats {
+  const attestationsList = citations.filter((c) => c.record_type === 'attestation');
+  const reprintEchoes = attestationsList.filter((c) => isCertReprintRef(c.reprint_of)).length;
+  const clusters = new Set(
+    citations
+      .map((c) => c.stemma_cluster_id)
+      .filter((s): s is string => typeof s === 'string' && s.trim().length > 0)
+  );
   return {
     totalEvaluated: citations.length,
-    attestations: citations.filter((c) => c.record_type === 'attestation').length,
+    attestations: attestationsList.length,
+    independentAttestations: attestationsList.length - reprintEchoes,
+    reprintEchoes,
+    stemmaClusters: clusters.size,
     contextualControls: citations.filter((c) => c.record_type === 'contextual_evidence').length,
     hypotheses: citations.filter((c) => c.record_type === 'hypothesis').length,
     rejectedLeads: citations.filter((c) => c.record_type === 'rejected_lead').length,
@@ -108,6 +129,25 @@ export function getAllCitations(): CitationRecord[] {
   return getAllLedgers()
     .flatMap((l) => l.citations)
     .sort((a, b) => a.sort_date.localeCompare(b.sort_date) || a.id.localeCompare(b.id));
+}
+
+export function getCitationById(certId: string): CitationRecord | null {
+  if (!_byIdCache) {
+    _byIdCache = new Map(getAllCitations().map((c) => [c.id, c]));
+  }
+  return _byIdCache.get(certId) ?? null;
+}
+
+export function getReprintChildren(certId: string): CitationRecord[] {
+  return getAllCitations().filter((c) => c.reprint_of?.trim() === certId);
+}
+
+export function getStemmaPeers(citation: CitationRecord): CitationRecord[] {
+  const cluster = citation.stemma_cluster_id?.trim();
+  if (!cluster) return [];
+  return getAllCitations().filter(
+    (c) => c.stemma_cluster_id?.trim() === cluster && c.id !== citation.id
+  );
 }
 
 export function getOpenQuestionsData(): {

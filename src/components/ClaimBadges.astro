@@ -16,6 +16,8 @@ interface Props {
   reviewStatus: ClaimReviewStatus;
   hasStaleReviews?: boolean;
   externallyRecognized?: boolean;
+  crossFamilyVerified?: boolean;
+  upholdingModelFamilies?: string[];
   lifecycleStatus?: LifecycleStatus;
   showKind?: boolean;
   showType?: boolean;
@@ -28,6 +30,8 @@ const {
   reviewStatus,
   hasStaleReviews = false,
   externallyRecognized = false,
+  crossFamilyVerified = false,
+  upholdingModelFamilies = [],
   lifecycleStatus = 'active',
   showKind = true,
   showType = true,
@@ -62,6 +66,10 @@ const reviewText = verbose
 const assessText = verbose
   ? `Assessment: ${CLAIM_ASSESSMENT_LABELS[assessment]}`
   : CLAIM_ASSESSMENT_LABELS[assessment];
+const crossFamilyText =
+  verbose && upholdingModelFamilies.length >= 2
+    ? `Cross-family AI (${upholdingModelFamilies.join(' + ')})`
+    : 'Cross-family AI';
 ---
 
 <span class="claim-badge-row">
@@ -80,6 +88,18 @@ const assessText = verbose
   )}
   <span class={`badge badge-assess-${assessment}`}>{assessText}</span>
   <span class={`badge badge-review-${reviewStatus}`}>{reviewText}</span>
+  {crossFamilyVerified && (
+    <span
+      class="badge badge-cross-family"
+      title={
+        upholdingModelFamilies.length >= 2
+          ? `Upheld across distinct AI model families: ${upholdingModelFamilies.join(', ')}`
+          : 'Upheld across two or more distinct AI model families'
+      }
+    >
+      {crossFamilyText}
+    </span>
+  )}
   {hasStaleReviews && (
     <span class="badge badge-review-stale">Review stale</span>
   )}
