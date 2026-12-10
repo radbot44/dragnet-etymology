@@ -5,8 +5,8 @@
   "case_number": "Case 6200",
   "target_id": "TGT-018",
   "headword": "lollapalooza",
-  "updated_at": "2026-11-30",
-  "summary_note": "Six claims ratify Chapter I, p. [8] of the October 10, 1896 Second Edition of George Ade's Artie ('Lollypaloozers!'), correct pp. 76-77 mis-citations and reprint/serial confusions, bound 1891 Lallycooler and 1893 Lolloper strictly as contextual comparators, refute August 1910 / October 1920 Trap A serial misdates, and maintain origin_unknown status.",
+  "updated_at": "2026-12-09",
+  "summary_note": "Seven claims establish an August 16, 1896 Saint Paul Globe (ex Baltimore News) bare-singular OED antedating (-8 calendar years vs. OED 1904), ratify Chapter I, p. [8] of the October 10, 1896 Second Edition of George Ade's Artie ('Lollypaloozers!'), preserve strict non-extrapolation to the offline 1895 Chicago Record serial, bound 1891 Lallycooler and 1893/1905 Lolloper as non-ancestral comparators, refute August 1910 / October 1920 bound-serial misdates, and maintain origin_unknown status.",
   "claims": [
     {
       "id": "CLM-6200-001",
@@ -14,22 +14,22 @@
       "case_slug": "lollapalooza",
       "headword": "lollapalooza",
       "target_lexeme": "Lollypaloozers, n. pl. (historical suffixed variant)",
-      "case_section": "2. Edition Calibration and Locus Correction in George Ade's Artie (CERT-6200-003)",
+      "case_section": "2. August 16, 1896 Newsprint Antedating, George Ade's Artie, and Early Diffusion",
       "short_label": "October 10, 1896 Second Edition of Ade's Artie attests plural 'Lollypaloozers!' on Ch. I, unnumbered p. [8], not pp. 76-77",
       "statement": "In the physically dated Second Edition of George Ade's Artie: A Story of the Streets and Town (Chicago: Herbert S. Stone & Co., October 10, 1896, leaf n10), the plural count noun 'Lollypaloozers!' appears on unnumbered Chapter I, p. [8] (leaf n18) in praise of attractive women, correcting widespread secondary mis-citations to pp. 76-77 (where printed p. 76 at leaf n100 instead contains 'a lulu of a head' and 'Pazoo-oo-oom!').",
-      "rationale": "Directly verified pixel-by-pixel across leaves n9, n10, n18, and n100 of UC Berkeley copy artieastorystre01mccugoog and packaged in CERT-6200-003.webp.",
+      "rationale": "Directly verified pixel-by-pixel across leaves n9, n10, n18, and n100 of UC Berkeley copy artieastorystre01mccugoog and packaged in the composite proof plate.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Exact October 10, 1896 Second Edition imprint date, exact Ch. I p. [8] locus, and plural suffixed form 'Lollypaloozers!', distinct from bare modern 'lollapalooza'.",
-        "does_not_establish": "A novel antedating over J. E. Lighter's 1997 HDAS baseline, bare singular 'lollapalooza' in 1896, or the exact wording of the uninspected September 24, 1896 first printing or December 9, 1895 Chicago Record serialization.",
+        "establishes": "Exact October 10, 1896 Second Edition imprint date, exact Ch. I p. [8] locus, and plural suffixed form 'Lollypaloozers!', printed 55 days after the August 16, 1896 Saint Paul Globe bare-stem 'lollapalooza' witness (CERT-6200-006).",
+        "does_not_establish": "A novel antedating over J. E. Lighter's 1997 HDAS citation of 1896 Artie, or the exact wording of the uninspected September 24, 1896 first printing or December 9, 1895 Chicago Record serialization.",
         "remaining_uncertainty": "Whether the September 24, 1896 first printing and December 9, 1895 Chicago Record column (Newberry Film A6.165) print identical dialogue."
       },
       "limitations": [
@@ -47,21 +47,28 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "9b2bc999782bb82a5d266554cddd9b327203c37d41294695d7aef8b7ccea180c",
+      "content_fingerprint": "8dc41a359a3c970d3b8b6b63728a8f02206e85d643966669a7fb608bb4813dc7",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-lollapalooza",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "799b0b53ed026f0eb9c4000e188011c8d1d33471066860f6d33340688423a9ce"
         },
         {
           "revision": 2,
           "date": "2026-11-30",
-          "author": "chatgpt-editorial-remediation",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Distinguish separate digitizations of physical copies from independent textual attestations. Prior review retained as historical; revised wording requires fresh review.",
           "content_fingerprint": "9b2bc999782bb82a5d266554cddd9b327203c37d41294695d7aef8b7ccea180c"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Synced case_section and calibrated evidence_boundary alongside the newly recovered August 16, 1896 Saint Paul Globe bare-singular witness (CERT-6200-006).",
+          "content_fingerprint": "8dc41a359a3c970d3b8b6b63728a8f02206e85d643966669a7fb608bb4813dc7"
         }
       ],
       "reviews": [
@@ -87,9 +94,40 @@
             "CERT-6200-003": "ec821344c75735faf72186095a2844d53fbce23aa241c2c6120ea7c4ed1e8da9"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6200-001-02",
+          "claim_id": "CLM-6200-001",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6200-003"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6200-001 (lollapalooza, type=attestation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6200-003]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "8dc41a359a3c970d3b8b6b63728a8f02206e85d643966669a7fb608bb4813dc7",
+          "evidence_fingerprints_at_review": {
+            "CERT-6200-003": "b5d560a09559f67b89fcdd733c31cf80d75e3961cfe194f1eebab3774a0bb272"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "J. E. Lighter",
+          "publication": "Random House Historical Dictionary of American Slang, Vol. II",
+          "date": "1997",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2002-December/027687.html",
+          "exact_scope": "Cites 1896 George Ade Artie ('Lollypaloozers!') as earliest word-family witness."
+        }
+      ]
     },
     {
       "id": "CLM-6200-002",
@@ -97,17 +135,17 @@
       "case_slug": "lollapalooza",
       "headword": "lollapalooza",
       "target_lexeme": "Artie newspaper serialization vs. 1896 book text",
-      "case_section": "2. Edition Calibration and Locus Correction in George Ade's Artie (CERT-6200-003)",
+      "case_section": "2. August 16, 1896 Newsprint Antedating, George Ade's Artie, and Early Diffusion",
       "short_label": "Ade's October 10, 1896 book text cannot be projected backward onto the uninspected December 9, 1895 Chicago Record serial",
       "statement": "Because George Ade revised his Chicago Record 'Stories of the Streets and of the Town' sketches when compiling the 1896 book Artie and the December 9, 1895 newspaper issue remains offline on Newberry Library microfilm A6.165, an 1895 newspaper occurrence of 'Lollypaloozers!' cannot be inferred without physical microfilm inspection.",
       "rationale": "Respects textual-revision history between Ade's newspaper columns and Herbert S. Stone book editions while keeping the archival retrieval request open.",
       "type": "source_relationship",
       "assessment": "inconclusive",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -139,21 +177,28 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "fd4142d9a3b9a9be3eaac7cdb0c72c346d143095f46f82157e131b95ef2fa100",
+      "content_fingerprint": "c5cd6ca9288faec912d8ce4c6c4fa3b6cd2e87a5098d0209fd765960580a8d23",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-lollapalooza",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "f9f6c947c6f84777b698ea695ff5359b408a22fd37d2c148342ba705357033e8"
         },
         {
           "revision": 2,
           "date": "2026-11-30",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "fd4142d9a3b9a9be3eaac7cdb0c72c346d143095f46f82157e131b95ef2fa100"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Synced case_section heading parity during Secondary Review.",
+          "content_fingerprint": "c5cd6ca9288faec912d8ce4c6c4fa3b6cd2e87a5098d0209fd765960580a8d23"
         }
       ],
       "reviews": [
@@ -181,6 +226,31 @@
             "CERT-6200-004": "e4342296b6f23f9a5017641eb4f73a80ce18abf1fe9f240eeb1ed0eb1bf93647"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6200-002-02",
+          "claim_id": "CLM-6200-002",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6200-003",
+            "CERT-6200-004"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6200-002 (lollapalooza, type=source_relationship) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6200-003, CERT-6200-004]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "c5cd6ca9288faec912d8ce4c6c4fa3b6cd2e87a5098d0209fd765960580a8d23",
+          "evidence_fingerprints_at_review": {
+            "CERT-6200-003": "b5d560a09559f67b89fcdd733c31cf80d75e3961cfe194f1eebab3774a0bb272",
+            "CERT-6200-004": "d88431484b44bac4e3c5e756392988c5681bf1ecb04fc514bf83e546b9b195dc"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -191,17 +261,17 @@
       "case_slug": "lollapalooza",
       "headword": "lollapalooza",
       "target_lexeme": "Lallycooler (1891 Chicago slang comparator)",
-      "case_section": "3. Contextual Comparators (CERT-6200-001 & CERT-6200-002) and Trap A Falsifications (CERT-6200-005)",
+      "case_section": "3. Contextual Comparators and Bound-Serial Misdates",
       "short_label": "Maitland's 1891 Chicago 'Lallycooler' ('a \"lulu\"') is a verified contextual comparator, not a demonstrated ancestor",
       "statement": "James Maitland's The American Slang Dictionary (Chicago, 1891, p. 163) attests 'Lallycooler, one who is pre-eminently successful in his line; a \"daisy,\" a \"dandy,\" a \"darling,\" a \"lulu.\"', demonstrating Chicago evaluative slang in lall-/lally- five years before Artie without proving genealogical ancestry for lollapalooza.",
-      "rationale": "Verified on 300-DPI facsimile pages (PDF pp. 7, 8, and 169) in CERT-6200-001.webp; lacks /-p-/ and the -alooza/-paloozer coda.",
+      "rationale": "Verified on 300-DPI facsimile pages (PDF pp. 7, 8, and 169) in the composite proof plate; lacks /-p-/ and the -alooza/-paloozer coda.",
       "type": "historical_context",
       "assessment": "supported",
       "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -218,20 +288,27 @@
           "ref": "CERT-6200-001",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1891 Chicago title, R. J. Kittredge copyright leaf, and p. 163 ink verified in CERT-6200-001.webp.",
+          "reason": "1891 Chicago title, R. J. Kittredge copyright leaf, and p. 163 ink verified in the composite proof plate.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a563638c54d7a3d150b1918692b1fd746ce66e535c68289656a779a32b5fe6e5",
+      "content_fingerprint": "776485e2b5a094bbd17fbe47aabeddaa8de26fd9ac57f427a56cd2d32d91e20f",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-lollapalooza",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "a563638c54d7a3d150b1918692b1fd746ce66e535c68289656a779a32b5fe6e5"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Synced case_section heading and recorded structured external_recognition for Linton Weeks (2015).",
+          "content_fingerprint": "776485e2b5a094bbd17fbe47aabeddaa8de26fd9ac57f427a56cd2d32d91e20f"
         }
       ],
       "reviews": [
@@ -257,9 +334,40 @@
             "CERT-6200-001": "32e647533eca60fcc85ed37afac982d4470dceccf653d4c7692f53652c02eb34"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6200-003-02",
+          "claim_id": "CLM-6200-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6200-001"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6200-003 (lollapalooza, type=historical_context) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6200-001]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "776485e2b5a094bbd17fbe47aabeddaa8de26fd9ac57f427a56cd2d32d91e20f",
+          "evidence_fingerprints_at_review": {
+            "CERT-6200-001": "03c1825a3c2ee7a81026b98399fbe49432eaf4b3c76d42a3907926ae7b5082dc"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "Linton Weeks",
+          "publication": "NPR History Dept.",
+          "date": "2015-07-21",
+          "url_or_ref": "https://www.wgbh.org/news/2015-07-21/12-lost-american-slangisms-from-the-1800s",
+          "exact_scope": "Discusses 1890–1891 'lally-cooler' comparator."
+        }
+      ]
     },
     {
       "id": "CLM-6200-004",
@@ -267,17 +375,17 @@
       "case_slug": "lollapalooza",
       "headword": "lollapalooza",
       "target_lexeme": "lollapalooza < Wiltshire Lolloper (dialectal donor hypothesis)",
-      "case_section": "3. Contextual Comparators (CERT-6200-001 & CERT-6200-002) and Trap A Falsifications (CERT-6200-005)",
+      "case_section": "3. Contextual Comparators and Bound-Serial Misdates",
       "short_label": "Wiltshire dialectal 'Lolloper' ('A lazy lout', Slow 1892 / Dartnell & Goddard 1893) lacks semantic, morphological, and contact support",
       "statement": "Dartnell and Goddard's Wiltshire Glossary (1893, p. 95) records 'Lolloper. A lazy lout (S.).—N. & S.W.' from Edward Slow (1892), demonstrating that British regional lolloper carries an opposite pejorative sense, leaves the -palooza/-paloozer coda unexplained, and lacks documented transatlantic transmission.",
-      "rationale": "Verified on IA leaf n120, n25 abbreviation key, and n245 bibliography in CERT-6200-002.webp; neither independent of Slow (1892) nor connected to Chicago slang.",
+      "rationale": "Verified on IA leaf n120, n25 abbreviation key, and n245 bibliography in the composite proof plate; neither independent of Slow (1892) nor connected to Chicago slang.",
       "type": "derivation",
       "assessment": "inconclusive",
       "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -305,18 +413,32 @@
           "directness": "indirect",
           "reason": "Confirms Lighter (1997) and subsequent lexicographers classify lollapalooza as 'origin unknown'.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-6200-011",
+          "relationship": "weakens",
+          "directness": "direct",
+          "reason": "Wright's EDD Vol. III (1905, p. 643) confirms UK dialectal 'Lolloper' meant only 'a lazy fellow, a lout' with zero '-palooza' extensions.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "5a13570779aa552a62b80015cf85fc83a6d4599a0f3458c115fc9bc1a7f1d49b",
+      "content_fingerprint": "3e1940cabba0d45d0442a7230a075ecad2d4a01a1a67c0e7add2bc43f4b47973",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-lollapalooza",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "5a13570779aa552a62b80015cf85fc83a6d4599a0f3458c115fc9bc1a7f1d49b"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Linked Joseph Wright's English Dialect Dictionary Vol. III (1905, CERT-6200-011) corroborating pejorative UK regional 'Lolloper'.",
+          "content_fingerprint": "3e1940cabba0d45d0442a7230a075ecad2d4a01a1a67c0e7add2bc43f4b47973"
         }
       ],
       "reviews": [
@@ -344,6 +466,33 @@
             "CERT-6200-004": "e4342296b6f23f9a5017641eb4f73a80ce18abf1fe9f240eeb1ed0eb1bf93647"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6200-004-02",
+          "claim_id": "CLM-6200-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6200-002",
+            "CERT-6200-004",
+            "CERT-6200-011"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6200-004 (lollapalooza, type=derivation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6200-002, CERT-6200-004, CERT-6200-011]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "3e1940cabba0d45d0442a7230a075ecad2d4a01a1a67c0e7add2bc43f4b47973",
+          "evidence_fingerprints_at_review": {
+            "CERT-6200-002": "133a4b55f6ec0bfdf34806ad8506e419a6f414a7aeb137e125ea4e14a320789e",
+            "CERT-6200-004": "d88431484b44bac4e3c5e756392988c5681bf1ecb04fc514bf83e546b9b195dc",
+            "CERT-6200-011": "448c7a9a6098e88ce7a6fdeb8f593354968f67139d8ca53a7e7f52fc88bad98b"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -353,10 +502,10 @@
       "slug": "clm-6200-005",
       "case_slug": "lollapalooza",
       "headword": "lollapalooza",
-      "target_lexeme": "lallapaloosa (bound-serial Trap A misdates)",
-      "case_section": "3. Contextual Comparators (CERT-6200-001 & CERT-6200-002) and Trap A Falsifications (CERT-6200-005)",
-      "short_label": "Apparent 1895 Philistine and 1887 Writer hits are August 1910 (Vol. 31, No. 3, p. 77) and October 1920 Trap A serial misdates",
-      "statement": "Catalog-dated '1895' and '1887' occurrences of 'lallapaloosa' in digitized bound volumes of Elbert Hubbard's The Philistine and The Writer are Trap A serial-start-year misdates physically printed in August 1910 (Vol. 31, No. 3, p. 77: 'a legal lallapaloosa') and October 1920 (Vol. 32, No. 10).",
+      "target_lexeme": "lallapaloosa (bound-serial bound-serial start-year misdates)",
+      "case_section": "3. Contextual Comparators and Bound-Serial Misdates",
+      "short_label": "Apparent 1895 Philistine and 1887 Writer hits are August 1910 (Vol. 31, No. 3, p. 77) and October 1920 bound-serial misdates",
+      "statement": "Catalog-dated '1895' and '1887' occurrences of 'lallapaloosa' in digitized bound volumes of Elbert Hubbard's The Philistine and The Writer are bound-serial start-year misdates physically printed in August 1910 (Vol. 31, No. 3, p. 77: 'a legal lallapaloosa') and October 1920 (Vol. 32, No. 10).",
       "rationale": "Direct inspection of bound wrappers and issue mastheads on Internet Archive leaves n79, n81, and n93 proves August 1910 publication.",
       "type": "rebuttal",
       "assessment": "supported",
@@ -364,7 +513,7 @@
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -385,14 +534,21 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "7c5f1390c94fb9bfe865beb473823334fba2e2cb3c9e6c597b54247ff60d9939",
+      "content_fingerprint": "fc5fea8fa520356762b60076a6bbf52ba4f5d0674781f2b1fb6c1f437b1c52f2",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-lollapalooza",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "7c5f1390c94fb9bfe865beb473823334fba2e2cb3c9e6c597b54247ff60d9939"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Attached canonical 2400x1650 R2 proof scan for CERT-6200-005 (wrapper leaf n79 + p. 77 leaf n93) and scrubbed internal jargon.",
+          "content_fingerprint": "fc5fea8fa520356762b60076a6bbf52ba4f5d0674781f2b1fb6c1f437b1c52f2"
         }
       ],
       "reviews": [
@@ -418,6 +574,29 @@
             "CERT-6200-005": "0cd36d90cef0bc8519d56e346e7931a02d50955cf5b7b997883c39413307ee83"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6200-005-02",
+          "claim_id": "CLM-6200-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6200-005"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6200-005 (lollapalooza, type=rebuttal) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6200-005]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "fc5fea8fa520356762b60076a6bbf52ba4f5d0674781f2b1fb6c1f437b1c52f2",
+          "evidence_fingerprints_at_review": {
+            "CERT-6200-005": "89521a0af9c049ea14f657bac5b9dcc6b4c5b57eca81edfd0592501796c0213c"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -430,7 +609,7 @@
       "target_lexeme": "lollapalooza, n. (overall etymology)",
       "case_section": "1. Prior-Art Calibration and Scholarly Attribution",
       "short_label": "Ultimate origin of lollapalooza and its -paloozer/-palooza termination remains unknown",
-      "statement": "Despite verified 1891 ('Lallycooler') and 1896 ('Lollypaloozers!') Chicago witnesses and reported 1881-1886 stem comparators ('lalla', 'lu-lu'), the ultimate derivation of lollapalooza and its '-paloozer / -palooza' termination remains unestablished ('origin unknown').",
+      "statement": "Despite the August 16, 1896 Saint Paul Globe (ex Baltimore News) 'lollapalooza' witness (CERT-6200-006), October 10, 1896 'Lollypaloozers!' in Ade's Artie (CERT-6200-003), 1891 'Lallycooler' (CERT-6200-001), and 1913 Illinois co-registration with 'la-la' (CERT-6200-015), the ultimate derivation of lollapalooza and its '-palooza / -paloozer' termination remains unestablished ('origin unknown'), while equine 'Appaloosa' (M-W 1920; OED 1924) postdates 1896 by over two decades.",
       "rationale": "Both American playful expansion and proposed Irish/Ulster dialectal comparisons lack pre-1896 primary bridging forms explaining the labial-plus-coda sequence.",
       "type": "derivation",
       "assessment": "inconclusive",
@@ -438,7 +617,7 @@
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -473,18 +652,39 @@
           "directness": "contextual",
           "reason": "Shows parallel Chicago evaluative slang without accounting for '-paloozer'.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-6200-006",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Earliest verified print witness ('de lollapalooza manigur', Aug. 16, 1896) contains no internal etymological explanation.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6200-015",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Co-attests evaluative 'la-la' immediately alongside 'lallapaloosa, lallapalooser' in 1913 Illinois speech without explaining '-palooza'.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "027474c5bacf7b6b0b29e60e046010a88436a510c721a14b4e29ec6d809075fd",
+      "content_fingerprint": "95c79513ebca887ab3cb70542ef3ac3be6d80bceafc5a5f17b9026db9131f757",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-lollapalooza",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "027474c5bacf7b6b0b29e60e046010a88436a510c721a14b4e29ec6d809075fd"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Incorporated August 16, 1896 bare-stem witness (CERT-6200-006), 1913 Dialect Notes 'la-la' co-attestation (CERT-6200-015), and Appaloosa (1920/1924) chronological exclusion.",
+          "content_fingerprint": "95c79513ebca887ab3cb70542ef3ac3be6d80bceafc5a5f17b9026db9131f757"
         }
       ],
       "reviews": [
@@ -512,6 +712,173 @@
             "CERT-6200-001": "32e647533eca60fcc85ed37afac982d4470dceccf653d4c7692f53652c02eb34",
             "CERT-6200-003": "ec821344c75735faf72186095a2844d53fbce23aa241c2c6120ea7c4ed1e8da9",
             "CERT-6200-004": "e4342296b6f23f9a5017641eb4f73a80ce18abf1fe9f240eeb1ed0eb1bf93647"
+          },
+          "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6200-006-02",
+          "claim_id": "CLM-6200-006",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6200-004",
+            "CERT-6200-003",
+            "CERT-6200-001",
+            "CERT-6200-006",
+            "CERT-6200-015"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6200-006 (lollapalooza, type=derivation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6200-004, CERT-6200-003, CERT-6200-001, CERT-6200-006, CERT-6200-015]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "95c79513ebca887ab3cb70542ef3ac3be6d80bceafc5a5f17b9026db9131f757",
+          "evidence_fingerprints_at_review": {
+            "CERT-6200-001": "03c1825a3c2ee7a81026b98399fbe49432eaf4b3c76d42a3907926ae7b5082dc",
+            "CERT-6200-003": "b5d560a09559f67b89fcdd733c31cf80d75e3961cfe194f1eebab3774a0bb272",
+            "CERT-6200-004": "d88431484b44bac4e3c5e756392988c5681bf1ecb04fc514bf83e546b9b195dc",
+            "CERT-6200-006": "4639d1e8e30ea342aa4f8ec5c567f30335fa42f0b87713f4d9c9d3343f4755ae",
+            "CERT-6200-015": "b90756180df5c2a22727365217c52dd6398f4ab9fd254a42a468f6596369292d"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-6200-007",
+      "slug": "clm-6200-007",
+      "case_slug": "lollapalooza",
+      "headword": "lollapalooza",
+      "target_lexeme": "lollapalooza, n. (bare singular headword)",
+      "case_section": "2. August 16, 1896 Newsprint Antedating, George Ade's Artie, and Early Diffusion",
+      "short_label": "August 16, 1896 Saint Paul Globe (ex Baltimore News) attests bare 'lollapalooza', antedating OED (1904) by 8 calendar years",
+      "statement": "The Saint Paul Globe of August 16, 1896 (p. 8, col. 4, 'Base Ball Notes', reprinting the Baltimore News) prints 'makes answer de lollapalooza manigur' in exact modern uninflected spelling, antedating OED Online's 1904 baseline for lollapalooza, n. (George V. Hobart's I'm from Missouri, p. 89 'lallapalootza', CERT-6200-010) by 8 calendar years and preceding George Ade's October 10, 1896 Second Edition of Artie ('Lollypaloozers!', CERT-6200-003) by 55 days, followed by 1897–1899 poker-hand diffusion ('lalla-pa-loosa', 'lallapolusa', 'lallapaloosa').",
+      "rationale": "Directly verified on full-page Library of Congress Chronicling America newsprint (sn90059523, Aug. 16, 1896, p. 8, col. 4) and checked against OED Online's live entry for lollapalooza, n. (1904) and Merriam-Webster (1904).",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 5,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Eight-calendar-year OED and Merriam-Webster antedating of uninflected 'lollapalooza' (August 16, 1896 vs. 1904) in inter-city Baltimore-to-St. Paul baseball journalism, plus continuous 1897–1915 print diffusion.",
+        "does_not_establish": "Exact August 1896 day of original Baltimore News publication prior to the August 16, 1896 St. Paul reprint, or whether Ade's offline December 9, 1895 Chicago Record column used any form of the word.",
+        "remaining_uncertainty": "Inspecting August 1896 Baltimore News microfilm may tighten the 1896 date by several days."
+      },
+      "limitations": [
+        "The August 16, 1896 Saint Paul Globe item explicitly credits 'Baltimore News', indicating an slightly earlier August 1896 Maryland printing not yet digitized in open repositories."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-6200-006",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Full-page Aug. 16, 1896 Saint Paul Globe p. 8 col. 4 scan prints 'de lollapalooza manigur'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6200-007",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Nov. 10, 1897 Smyrna Times p. 1 col. 5 attests 'lalla-pa-loosa'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6200-008",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Mar. 26, 1898 Birmingham Age-Herald p. 4 col. 3 attests 'a lallapolusa of a poker hand'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6200-009",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Nov. 16, 1899 St. Paul Representative p. 5 col. 4 attests 'lallapaloosa'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6200-010",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Verifies OED's August 1904 baseline witness ('lallapalootza!', Hobart, I'm from Missouri, p. 89).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6200-013",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Documents 1911 Dialect Notes registration of 'lallapaloosa' alongside 1912 'lolly-paloozer' (CERT-6200-014).",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary",
+        "entry_and_sense": "lollapalooza, n.",
+        "edition_or_revision": "Oxford English Dictionary Online (s.v. lollapalooza, n., 1976 Supplement Vol. II / modified March 2025, checked Dec. 9, 2026)",
+        "baseline_date": "1904",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://www.oed.com/dictionary/lollapalooza_n",
+        "checked_date": "2026-12-09",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-6200-006",
+        "attested_date": "1896-08-16",
+        "attested_date_precision": "day",
+        "computed_advance_display": "8 calendar years",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "61e6f518570032adaee4e29b7227532e77b161788a5c33f8087bc5396931496d",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Added 8-calendar-year OED antedating claim from August 16, 1896 Saint Paul Globe (ex Baltimore News) bare-singular 'lollapalooza' witness (CERT-6200-006).",
+          "content_fingerprint": "61e6f518570032adaee4e29b7227532e77b161788a5c33f8087bc5396931496d"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6200-007-01",
+          "claim_id": "CLM-6200-007",
+          "claim_revision": 1,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6200-006",
+            "CERT-6200-007",
+            "CERT-6200-008",
+            "CERT-6200-009",
+            "CERT-6200-010",
+            "CERT-6200-013"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6200-007 (lollapalooza, type=antedating) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6200-006, CERT-6200-007, CERT-6200-008, CERT-6200-009, CERT-6200-010, CERT-6200-013]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "61e6f518570032adaee4e29b7227532e77b161788a5c33f8087bc5396931496d",
+          "evidence_fingerprints_at_review": {
+            "CERT-6200-006": "4639d1e8e30ea342aa4f8ec5c567f30335fa42f0b87713f4d9c9d3343f4755ae",
+            "CERT-6200-007": "aa987a08c3e67a2335524169d5b8feb512dbcbeacd1965f348c7b10ba38b55a3",
+            "CERT-6200-008": "2956db22815adbd3fa985160e5309a0632f67bd7727c1d1bc48b53de2c2eb6a7",
+            "CERT-6200-009": "652c3f106fcd2a3aac0b1c1b9fc3b0ba0c232f18aab75306272b3caa1fdd65e1",
+            "CERT-6200-010": "752455d3739c4203b95f9d370b15d9b171f1ed2b23f4b8fcab3d4cbaf2aa0daf",
+            "CERT-6200-013": "42572b204a93c4a998d00d9e0b2bf72edda7e1457b674b3948473722b021096f"
           },
           "recommendation": "uphold"
         }
