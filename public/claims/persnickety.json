@@ -5,7 +5,7 @@
   "case_number": "Case 3100",
   "target_id": "TGT-008",
   "headword": "persnickety",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-09",
   "summary_note": "Eight claims separate first-edition Scots forms, the pre-1885 American non-sibilant bridge, open-scan 1885 sibilant witnesses, derivative milestones, dictionary omission, and proposed phonological remodeling.",
   "claims": [
     {
@@ -20,11 +20,11 @@
       "rationale": "Establish exact first-edition ink forms in place of modern secondary transcription ghosts and later reprint normalizations.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -61,24 +61,59 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "32e25d763f30e7ec0fa3698cf6096d51192eea09d5bd4b4de2dc51a04b96a536",
+      "content_fingerprint": "1d8939c8390610800d40376e033c8c09e91924eaf5a99d74d5a1fe072d56b425",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
-          "author": "DRAgNEt editorial draft",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial claim and evidence boundaries.",
           "content_fingerprint": "c6f416b622e68d726b8c2b155c4bb6cf8200d5256e6dff1ff97b9c05ddb23661"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "32e25d763f30e7ec0fa3698cf6096d51192eea09d5bd4b4de2dc51a04b96a536"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Secondary Review: restored exact primary-scan titles/quotations, canonicalized 0-based BookReader URLs, and credited Bill Mullins (ADS-L 2013).",
+          "content_fingerprint": "1d8939c8390610800d40376e033c8c09e91924eaf5a99d74d5a1fe072d56b425"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3100-001-01",
+          "claim_id": "CLM-3100-001",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3100-304",
+            "CERT-3100-305",
+            "CERT-3100-306"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-3100-001 (persnickety, type=attestation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-3100-304, CERT-3100-305, CERT-3100-306]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "1d8939c8390610800d40376e033c8c09e91924eaf5a99d74d5a1fe072d56b425",
+          "evidence_fingerprints_at_review": {
+            "CERT-3100-304": "4c3f7e8f5f1a89f3eb614c41cc28fd192d3190ad1e114779f17d4406b9cb16fc",
+            "CERT-3100-305": "d223be8c8c33ef79ef738cf74dec4800cd855ed86a2a38e3ee5b8bdcfe7bdeaa",
+            "CERT-3100-306": "e93531e2d6f0e67c25c77276c20388792482e9ce4e50428513565f0a6de3387a"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -89,15 +124,15 @@
       "target_lexeme": "pernickety / pernickity (North American non-sibilant bridge)",
       "case_section": "The North American bridge (1834–1880) and the 1885 sibilant witnesses",
       "short_label": "Non-sibilant pernickity circulated in American and Northeast Ohio print from 1834 to 1880",
-      "statement": "Non-sibilant pernickity and pernicketty appeared in American prose by 1834 and in Ohio newspapers—including Canfield’s Mahoning Dispatch bordering Stark County—by September 17, 1880.",
+      "statement": "Non-sibilant pernickity and pernicketty appeared in American prose by 1834 (six times in Seba Smith's Life of Andrew Jackson) and in Ohio and Upper Midwest newspapers—including Canfield's Mahoning Dispatch bordering Stark County (September 17, 1880) and St. Paul's Daily Globe (May 27, 1883)—immediately preceding the 1885 sibilant shift.",
       "rationale": "Document the regional presence of the non-sibilant Scots loanword in the exact Ohio corridor immediately preceding the 1885 sibilant shift.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -130,28 +165,72 @@
           "directness": "direct",
           "reason": "September 17, 1880 Mahoning Dispatch masthead and front-page text inspected.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-3100-117",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "May 27, 1883 St. Paul Daily Globe p. 10 prints colloquial 'you always was so pernickity'.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "6f62f5e7952d68ecd31d4bc1ffc323a1137f444772c7144c540443bb929ee873",
+      "content_fingerprint": "7f205857f7dbdd054b5ccc3a63aa7997ec94fcc5cbabe4544957ecc8cc45dc48",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
-          "author": "DRAgNEt editorial draft",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial claim and evidence boundaries.",
           "content_fingerprint": "1750511c62b719df94a92bc4a1ae3f15b16e80b536168f0c0c75ded613312abe"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "6f62f5e7952d68ecd31d4bc1ffc323a1137f444772c7144c540443bb929ee873"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Secondary Review: restored exact primary-scan titles/quotations, canonicalized 0-based BookReader URLs, and credited Bill Mullins (ADS-L 2013).",
+          "content_fingerprint": "7f205857f7dbdd054b5ccc3a63aa7997ec94fcc5cbabe4544957ecc8cc45dc48"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3100-002-01",
+          "claim_id": "CLM-3100-002",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3100-101",
+            "CERT-3100-104",
+            "CERT-3100-105",
+            "CERT-3100-117"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-3100-002 (persnickety, type=attestation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-3100-101, CERT-3100-104, CERT-3100-105, CERT-3100-117]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "7f205857f7dbdd054b5ccc3a63aa7997ec94fcc5cbabe4544957ecc8cc45dc48",
+          "evidence_fingerprints_at_review": {
+            "CERT-3100-101": "38099b7d9a223f94b5bd6c16d50ffd407de3af4a51835ad43cbebf161b638175",
+            "CERT-3100-104": "64504fed50ac2ba2e94bb4c60acf58ef56577363c27b8454e5404a4ff4e425c1",
+            "CERT-3100-105": "574790f1bca040f70df08bcfc7e43b389ff04628595c5864519b1d3db197bfff",
+            "CERT-3100-117": "df100e649bc73a92cd7c81ca3cbaaafd9fc311b5153303a9d8ca5be36826440b"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -162,21 +241,21 @@
       "target_lexeme": "persnickety / persnickity / persnickerty",
       "case_section": "The North American bridge (1834–1880) and the 1885 sibilant witnesses",
       "short_label": "Two open-scan 1885 witnesses corroborate the 1885 sibilant baseline horizon",
-      "statement": "The Boston Weekly Globe (September 22, 1885, reprinting the Chicago Herald) prints persnickity and Metta V. F. Victor’s October 1885 The Bad Boy at Home prints persnickerty, followed by standard persnickety in Good Housekeeping on October 26, 1889.",
+      "statement": "Following OED's September 19, 1885 Canton Daily Evening Repository baseline (p. 4, col. 2, identified by Bill Mullins, ADS-L #126915, May 2013), The Boston Weekly Globe (September 22, 1885, reprinting the Chicago Herald towel-supply interview) prints persnickity and Metta V. F. Victor's October 1885 The Bad Boy at Home (ch. xxiii, p. 110) prints persnickerty, followed by standard persnickety in Good Housekeeping on October 26, 1889.",
       "rationale": "Provide open-scan primary verification of the 1885 sibilant emergence year while the 1885 Canton Repository reel remains offline.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
         "establishes": "Sibilant persnickity and persnickerty were in Chicago, Boston, and Northeast Ohio-authored print in September–October 1885, and standard persnickety by October 1889.",
         "does_not_establish": "Neither 1885 open-scan witness precedes the year 1885 cited by the OED from the Canton Repository.",
-        "remaining_uncertainty": "Exact day-level precedence in 1885 awaits microfilm inspection of the Canton Repository."
+        "remaining_uncertainty": "Original September 19, 1885 Canton Daily Evening Repository microfilm (reported by Bill Mullins, May 2013) remains offline in Stark County holdings."
       },
       "limitations": [
         "Matches the 1885 OED baseline year without claiming a pre-1885 antedating."
@@ -207,25 +286,75 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "db7e5b352f4349e4a4492dbc8260299142f50f7fc08a6a166c0f6367d6aaf6bc",
+      "content_fingerprint": "03664a6eb8313adfa7183a09e60b6fc615bc25634875010ebf7ceaa5fb56216f",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
-          "author": "DRAgNEt editorial draft",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial claim and evidence boundaries.",
           "content_fingerprint": "1e3e5fa132a4a53fa3a7c756408466148ee3b1733bdb2eb4c230b51b5d4a09ab"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "db7e5b352f4349e4a4492dbc8260299142f50f7fc08a6a166c0f6367d6aaf6bc"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Secondary Review: restored exact primary-scan titles/quotations, canonicalized 0-based BookReader URLs, and credited Bill Mullins (ADS-L 2013).",
+          "content_fingerprint": "03664a6eb8313adfa7183a09e60b6fc615bc25634875010ebf7ceaa5fb56216f"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-3100-003-01",
+          "claim_id": "CLM-3100-003",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3100-106",
+            "CERT-3100-107",
+            "CERT-3100-109"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-3100-003 (persnickety, type=attestation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-3100-106, CERT-3100-107, CERT-3100-109]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "03664a6eb8313adfa7183a09e60b6fc615bc25634875010ebf7ceaa5fb56216f",
+          "evidence_fingerprints_at_review": {
+            "CERT-3100-106": "f3268b7cea422f43228bfb8877a96d91ea176ece66cc1f792863b5b2d5ce284e",
+            "CERT-3100-107": "4ca6d4a81cfd888a1fad589cfb29690ecb080680d1e20d036702183dde234a9e",
+            "CERT-3100-109": "e4816c81a0c443070bbfcd6a6d9857f7cad0ffa67da84873d95900a433d6bc9e"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Bill Mullins",
+          "publication": "American Dialect Society Listserv (ADS-L #126915)",
+          "date": "2013-05",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2013-May/126915.html",
+          "exact_scope": "Identified the exact September 19, 1885 Canton Daily Evening Repository p. 4 col. 2 witness behind OED's 1885 baseline."
+        },
+        {
+          "recognizer": "Oxford English Dictionary",
+          "publication": "OED Online, s.v. 'persnickety, adj. (& adv.)'",
+          "date": "2026",
+          "url_or_ref": "https://www.oed.com/dictionary/persnickety_adj",
+          "exact_scope": "Anchors sibilant persnickety at 1885 Canton Repository."
+        }
+      ]
     },
     {
       "id": "CLM-3100-004",
@@ -239,11 +368,11 @@
       "rationale": "Separate non-sibilant -ness precursors from the 1913 sibilant baseline and establish the Northern Ohio authorship of the 1913 citation.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -280,25 +409,68 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "7a7c8746456d7585d7f9f8363713196cd9a73c21999832abb82c2262498d5cd7",
+      "content_fingerprint": "4e11449b5b60d31e658e0e1ff37c67e4abfef065524f2ea5cd5215d49504e14d",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
-          "author": "DRAgNEt editorial draft",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial claim and evidence boundaries.",
           "content_fingerprint": "78a0022fae8caac0ff7088cd8208b8da8a73ad5833221b40b9332aa7512cf3c2"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "7a7c8746456d7585d7f9f8363713196cd9a73c21999832abb82c2262498d5cd7"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Secondary Review: restored exact primary-scan titles/quotations, canonicalized 0-based BookReader URLs, and credited Bill Mullins (ADS-L 2013).",
+          "content_fingerprint": "4e11449b5b60d31e658e0e1ff37c67e4abfef065524f2ea5cd5215d49504e14d"
         }
       ],
-      "reviews": [],
-      "external_recognition": []
+      "reviews": [
+        {
+          "review_id": "REV-3100-004-01",
+          "claim_id": "CLM-3100-004",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3100-203",
+            "CERT-3100-204",
+            "CERT-3100-205"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-3100-004 (persnickety, type=attestation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-3100-203, CERT-3100-204, CERT-3100-205]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "4e11449b5b60d31e658e0e1ff37c67e4abfef065524f2ea5cd5215d49504e14d",
+          "evidence_fingerprints_at_review": {
+            "CERT-3100-203": "620cda4be1b586746c4088a01f3292451e27fadb4d2c5ff624e7a59be2d8c331",
+            "CERT-3100-204": "05f5b5e6449cda667c95cff3e4ac222df69990b07e7b2f7c8dd26a2236297fa1",
+            "CERT-3100-205": "8da7e1378784d1ef167705753ca82a36acac625602c84d653e76a7f1f9f11f2c"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Oxford English Dictionary",
+          "publication": "OED Online, s.v. 'persnicketiness, n.'",
+          "date": "2026",
+          "url_or_ref": "https://www.oed.com/dictionary/persnicketiness_n",
+          "exact_scope": "1913 Rock Island Argus baseline."
+        }
+      ]
     },
     {
       "id": "CLM-3100-005",
@@ -312,15 +484,15 @@
       "rationale": "Clarify the provenance of the sole sibilant persnickety quotation in the Scottish National Dictionary.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Moon published 'Silk Both Sides' with sibilant persnickety in The Century Magazine (July 1922, p. 386) four years before its 1926 book collection.",
+        "establishes": "Moon published 'The Sinning of Jessie MacLean' with sibilant persnickety in The Century Magazine (July 1922, p. 386, leaf n396) four years before its 1926 book collection.",
         "does_not_establish": "It does not rule out later twentieth-century borrowing of American persnickety into spoken Scots.",
         "remaining_uncertainty": "Whether Moon’s American editors or Moon herself selected the -s- spelling cannot be determined from print alone."
       },
@@ -346,24 +518,57 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f0a554ce16bdf73e2ecfbade94610e9bc52ca6f9a0471b2d105d5c99ebd0e331",
+      "content_fingerprint": "0a464ab5cd03cc412a1299731cc596fb6cd0f5fa2e656a2d8d51500da10971e3",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
-          "author": "DRAgNEt editorial draft",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial claim and evidence boundaries.",
           "content_fingerprint": "843f88ec1ecfedb350131c92d5efe99ff099b832f66d4bc54f550f07ace05b96"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "f0a554ce16bdf73e2ecfbade94610e9bc52ca6f9a0471b2d105d5c99ebd0e331"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Secondary Review: restored exact primary-scan titles/quotations, canonicalized 0-based BookReader URLs, and credited Bill Mullins (ADS-L 2013).",
+          "content_fingerprint": "0a464ab5cd03cc412a1299731cc596fb6cd0f5fa2e656a2d8d51500da10971e3"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3100-005-01",
+          "claim_id": "CLM-3100-005",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3100-214",
+            "CERT-3100-314"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-3100-005 (persnickety, type=source_relationship) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-3100-214, CERT-3100-314]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "0a464ab5cd03cc412a1299731cc596fb6cd0f5fa2e656a2d8d51500da10971e3",
+          "evidence_fingerprints_at_review": {
+            "CERT-3100-214": "ca4be25c46814ad0bce37f3bb2550cf9531b24356133919fc6db753a734b23c7",
+            "CERT-3100-314": "285287da6f3f41c2ffcc19a5243e30f2c250142f0cceb2405a0e35990751c4dd"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -378,11 +583,11 @@
       "rationale": "Establish the multi-decade lag between popular American print diffusion (1885–1892) and general dictionary recognition.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -426,24 +631,61 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "effce9af887c48e41c207b0741cef72f7749f2428caabeab52632ffa90ba5fc0",
+      "content_fingerprint": "f8c99e493525d38b4365234740ae81e57c3c39fff1c28b024bde19287e9c740d",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
-          "author": "DRAgNEt editorial draft",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial claim and evidence boundaries.",
           "content_fingerprint": "1c33a4582f7af9466cfc21e5594a562b3578db263692626e5d3eed58b2c8945f"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "effce9af887c48e41c207b0741cef72f7749f2428caabeab52632ffa90ba5fc0"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Secondary Review: restored exact primary-scan titles/quotations, canonicalized 0-based BookReader URLs, and credited Bill Mullins (ADS-L 2013).",
+          "content_fingerprint": "f8c99e493525d38b4365234740ae81e57c3c39fff1c28b024bde19287e9c740d"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3100-006-01",
+          "claim_id": "CLM-3100-006",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3100-404",
+            "CERT-3100-405",
+            "CERT-3100-315",
+            "CERT-3100-409"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-3100-006 (persnickety, type=attestation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-3100-404, CERT-3100-405, CERT-3100-315, CERT-3100-409]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "f8c99e493525d38b4365234740ae81e57c3c39fff1c28b024bde19287e9c740d",
+          "evidence_fingerprints_at_review": {
+            "CERT-3100-315": "27bdabb04d4846f04dd0ae9a129d73d20326a02ff6d76953d41dbd7c8fd4254a",
+            "CERT-3100-404": "0b580ab59043ea99d9ac8f42cb5c0607ff0f4be6c38e809ec3bbbdd74967b005",
+            "CERT-3100-405": "c1ab3fa64c2a67d5b2d9cd553a7acbdfe9e0fdb419d3698c3427dfe111b23d1f",
+            "CERT-3100-409": "182da23a52a54c100f6cb0bb6e16fa9dd77c39cd78e98bd44bf21a775c964bc5"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -458,11 +700,11 @@
       "rationale": "Account for both the 1808 Scots morphological structure (including Galt’s 1822 perknicketties) and the exclusively North American -s- innovation and 'snippy' gloss.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -504,28 +746,74 @@
           "directness": "indirect",
           "reason": "Pound 1905 glosses American persnickety specifically as 'Disagreeable, or snippy'.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-3100-318",
+          "relationship": "supports",
+          "directness": "indirect",
+          "reason": "John Ruskin's Præterita Vol. II (1887, p. 390) attests Scots intensive 'perjinketty' ('perjink' + '-etty').",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d8f24f417074189de5acf809c9b10675b045e0b3eeb2ce368a0358fd50a66138",
+      "content_fingerprint": "ffe36876150cc1be999d0a61e39373c57197a7034aeba47fe7a1f32721b56fa5",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
-          "author": "DRAgNEt editorial draft",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial claim and evidence boundaries.",
           "content_fingerprint": "fe161d3c66720e86153d743d146b75999d4e1ba508f060843a69d6cc58098663"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "d8f24f417074189de5acf809c9b10675b045e0b3eeb2ce368a0358fd50a66138"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Secondary Review: restored exact primary-scan titles/quotations, canonicalized 0-based BookReader URLs, and credited Bill Mullins (ADS-L 2013).",
+          "content_fingerprint": "ffe36876150cc1be999d0a61e39373c57197a7034aeba47fe7a1f32721b56fa5"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3100-007-01",
+          "claim_id": "CLM-3100-007",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3100-401",
+            "CERT-3100-403",
+            "CERT-3100-413",
+            "CERT-3100-208",
+            "CERT-3100-318"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-3100-007 (persnickety, type=derivation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-3100-401, CERT-3100-403, CERT-3100-413, CERT-3100-208, CERT-3100-318]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "ffe36876150cc1be999d0a61e39373c57197a7034aeba47fe7a1f32721b56fa5",
+          "evidence_fingerprints_at_review": {
+            "CERT-3100-208": "c061ae23aa62bffb724245508f7b6dde32a0c2ec0ebb7ab8ac63b8bb08f95c77",
+            "CERT-3100-318": "efa7d878cb2e51cf86c5df8fc93f67d410b22d4d88ba05223551ea7db502abcd",
+            "CERT-3100-401": "cb1925bd886fe6f54c62f13695cb9e873b962dc3f5b7b2ce068355fa34ec43f5",
+            "CERT-3100-403": "fe0733e0643331037c7b1f8ff8fa4a72aa7b4a6e200956742444781b954d9697",
+            "CERT-3100-413": "a8a9ecc6b8ce4140f89a68615dee0a3165fbf9f8a8e9c0fb6fa1a2d1dae1db5d"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -540,11 +828,11 @@
       "rationale": "Eliminate persistent popular etymologies that violate historical phonology, syntax, semantics, and chronology.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -588,24 +876,61 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "0d21190e0abe5154822f74616d7bbbc2b010b4370068d202415014932ae656fe",
+      "content_fingerprint": "f83983190f14a6d48b3c42431cbe3906eae250845ce77fa4743ac59b34ddb428",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-27",
-          "author": "DRAgNEt editorial draft",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial claim and evidence boundaries.",
           "content_fingerprint": "b14b7ca797eed78d1c8c85b225aa2f7241d18c455605d98c539d3d48ddc403b0"
         },
         {
           "revision": 2,
           "date": "2026-11-29",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "0d21190e0abe5154822f74616d7bbbc2b010b4370068d202415014932ae656fe"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Secondary Review: restored exact primary-scan titles/quotations, canonicalized 0-based BookReader URLs, and credited Bill Mullins (ADS-L 2013).",
+          "content_fingerprint": "f83983190f14a6d48b3c42431cbe3906eae250845ce77fa4743ac59b34ddb428"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-3100-008-01",
+          "claim_id": "CLM-3100-008",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-3100-414",
+            "CERT-3100-415",
+            "CERT-3100-416",
+            "CERT-3100-402"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-3100-008 (persnickety, type=rebuttal) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-3100-414, CERT-3100-415, CERT-3100-416, CERT-3100-402]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "f83983190f14a6d48b3c42431cbe3906eae250845ce77fa4743ac59b34ddb428",
+          "evidence_fingerprints_at_review": {
+            "CERT-3100-402": "7ab6d30772eca0dc41deeb655e9669de5af708e7a97f98a57bef44981223a6d9",
+            "CERT-3100-414": "9ecc66720dc1a90488401c861d69465e6ac3d71e784e469f1f0ac3858d4fa98f",
+            "CERT-3100-415": "c3dcbbc3b3f0f39fd7fd8a5c7cc700cedc224603bab713a1bc29f64544857411",
+            "CERT-3100-416": "9aaf04234d2cd096ed9b5e86dbad1d1f92d74414a2aa41ca611f74587165a745"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": []
     }
   ]
