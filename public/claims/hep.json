@@ -229,7 +229,7 @@
       "rationale": "Direct high-DPI verification of reel frame 0135 (?sp=7, printed p. 7, col. 7) confirms Special Officer Elmer Skipper Williams asking hobo Thomas Martin \"How do you expect us to 'hip' to the sort of hot air that you've been spielin'?\", unambiguously governed by infinitival marker \"to\" following \"expect us\".",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 3,
       "lifecycle_status": "active",
@@ -303,6 +303,31 @@
           "findings": "Independently audited all 2 linked evidence record(s) from prose-stripped blind brief 9603 against raw IIIF/BookReader page scans, front-page mastheads, gathering signatures, and live dictionary baselines; rebuilt all pre-1931 2400x1650 RGB WebP plates from scratch with zero Pass 1 SHA-256 overlaps and verified full diplomatic accuracy.",
           "objections": [],
           "material_fingerprint_at_review": "dbe733878bc38c907e8aad67766ff7286c6e1f0e09a811d39252a5458e185439",
+          "evidence_fingerprints_at_review": {
+            "CERT-9600-403": "420f23b1aad3e38aefed43be765c634675ab89e747b96818ed6e17d282c791ce",
+            "CERT-9600-407": "36b36467d126f37df8e6488811f61ad66bfbbefa81bcab3d95bec85738e0786e"
+          },
+          "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-9600-003-02",
+          "claim_id": "CLM-9600-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Post-Edit Verification Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9600-407",
+            "CERT-9600-403"
+          ],
+          "findings": "Verified rev 2 reclassification to type='attestation' (antedating_baseline=null), distinguishing the Dec. 5, 1905 St. Louis Republic p. 7, col. 7 intransitive construction 'How do you expect us to \\'hip\\' to the sort of hot air...' ('understand, catch on', CERT-9600-407) from OED3's 1932 transitive causative benchmark for hip, v.5 ('inform, make aware', CERT-9600-418).",
+          "objections": [],
+          "material_fingerprint_at_review": "06165f5445cabecbfb66fd7a849d8567bd35fc01d6e5cb338cdd84953dfa50ca",
           "evidence_fingerprints_at_review": {
             "CERT-9600-403": "420f23b1aad3e38aefed43be765c634675ab89e747b96818ed6e17d282c791ce",
             "CERT-9600-407": "36b36467d126f37df8e6488811f61ad66bfbbefa81bcab3d95bec85738e0786e"

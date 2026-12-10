@@ -664,7 +664,7 @@
       "rationale": "In Blackwood's Vol. XIV, No. LXXVIII (July 1823, p. 66, CERT-6500-115), Maginn modifies noun 'attempt' directly with '*yokel' ('At this *yokel attempt to set up a Champion provincial') and appends a footnote ('* Yokel.]—Provincial, I opine; but am not sure'), while New York's Albion (8 October 1825, p. 131, col. 3, CERT-6500-410) reprints London sparring coverage with 'the yokel style of Manning' (ahead of 0x controls in Webster 1828, CERT-6500-411, and Bartlett 1848, CERT-6500-412), and London's Monthly Magazine (August 1833, p. 162, CERT-6500-403) prints 'Oh! the yokel boy was soon forgot'.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
@@ -772,6 +772,39 @@
           "findings": "Upheld CLM-6500-005 (supported) after four-batch blind primary-scan, masthead/imprint, gathering-signature, diplomatic transcription, and Trap A–D verification across 6 certificates.",
           "objections": [],
           "material_fingerprint_at_review": "e081b2415fb41437883336c4fd6e0faac9c26e80957aa46594ce303f3b5d6efc",
+          "evidence_fingerprints_at_review": {
+            "CERT-6500-101": "3cee5461767690b17920d25a99533bdd01dc9100982497b38ab84e41842dceac",
+            "CERT-6500-115": "cbc64c953f0167542208017a5c8de1060fde113d6cd6eff93518219ace84d689",
+            "CERT-6500-403": "4967984cfc782a5b9ff0be70a8500387da71c3da1354f5ca77b922002ecf63db",
+            "CERT-6500-410": "1cc561a777745ed1239840dac90403e1844a91bc6140a3ca27a8053d71f31fdf",
+            "CERT-6500-411": "cf9af3ba52161bba2b02e50a7374578f512881a28cfe9ffc334c10abc5d53041",
+            "CERT-6500-412": "37fd285b879fa0736382befc14411fa02d215186ba9f7b95280e045dea619785"
+          },
+          "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6500-005-02",
+          "claim_id": "CLM-6500-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Post-Edit Verification Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6500-115",
+            "CERT-6500-410",
+            "CERT-6500-403",
+            "CERT-6500-101",
+            "CERT-6500-411",
+            "CERT-6500-412"
+          ],
+          "findings": "Verified rev 2 reclassification to type='attestation' (antedating_baseline=null) using Dickens's Feb. 1844 'yokel fashion' as the explicit like-for-like attributive comparator (-20y 7m) and confirming verbatim quotations in July 1823 Blackwood's ('At this *yokel attempt...', CERT-6500-115), Oct. 8, 1825 NY Albion London reprint ('the yokel style of Manning', CERT-6500-410), and Aug. 1833 Monthly Magazine (CERT-6500-403).",
+          "objections": [],
+          "material_fingerprint_at_review": "b7e51b848761a209daf43fde79559817adee00cf974a466c641652dc403ac57b",
           "evidence_fingerprints_at_review": {
             "CERT-6500-101": "3cee5461767690b17920d25a99533bdd01dc9100982497b38ab84e41842dceac",
             "CERT-6500-115": "cbc64c953f0167542208017a5c8de1060fde113d6cd6eff93518219ace84d689",
@@ -1141,7 +1174,7 @@
       "rationale": "Skeat (1910, CERT-6500-316), OED1 (1921, CERT-6500-101), and Merriam-Webster (CERT-6500-104) conjectured a figurative transfer from dialectal avian yokel, yet Grose's Provincial Glossary (1787, CERT-6500-310) has 0x, Bentley's Miscellany (1842) and Akerman's Wiltshire Tales (1853, p. 97, CERT-6500-312) attest avian 'Yuccle', Swainson's British Birds (1885, p. 99, CERT-6500-313) records 'Yuckel (Wilts). Yockel (Salop).' without a rustic-fool metaphor, Wright's EDD (1905, VI:561, 584, CERT-6500-314) shows avian 'yokel' is an 1882 West Somerset spelling of [jæ·kl] ('yackle') while human 'YOKEL, sb.1' cites 1888 Yorkshire, and Jamieson's 1808 Scottish Dictionary (CERT-6500-311) omits 'YOCHEL' prior to 1825.",
       "type": "rebuttal",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 90,
       "lifecycle_status": "active",
@@ -1265,6 +1298,43 @@
           "findings": "Upheld CLM-6500-009 (supported) after four-batch blind primary-scan, masthead/imprint, gathering-signature, diplomatic transcription, and Trap A–D verification across 8 certificates.",
           "objections": [],
           "material_fingerprint_at_review": "de7fe35c7714213cd444c2f5a46f325ae95d0fd0f5f8fc2b3a726eebd8f14a42",
+          "evidence_fingerprints_at_review": {
+            "CERT-6500-310": "e04670f91276f67ed9144e1c6525b24b8df4e3b3cedbad0bcea6477f70dd0843",
+            "CERT-6500-311": "5d0bb5dbb5144f5c796c17faad90a2df3d2c39a797436e3489b07c833ef1826d",
+            "CERT-6500-312": "6feead7f64d6b6791eb89318f3d6726ce7f60f37b155531dc690e0fe5431c433",
+            "CERT-6500-313": "8ab5965a614ecefd3ed1c3d86c1acf32cfc1d6e86b65a0c21d81d77a9f8b8787",
+            "CERT-6500-314": "94eb3fe89f1318a19b68660fb3a3043dbff6da126793157decc9fd2b9d1597e3",
+            "CERT-6500-316": "187358224315733c99706b77ac3a38487a041e9d348d93a14da5e2111ee766e8",
+            "CERT-6500-317": "b679719b34d8a69cae0e1b79308b63eb3dfa54af74d2252ef6578320abd64614",
+            "CERT-6500-318": "28ccedefdbff4ef104c9862aa374774bbeddab16755459e545c338b7e030a014"
+          },
+          "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6500-009-02",
+          "claim_id": "CLM-6500-009",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Post-Edit Verification Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6500-310",
+            "CERT-6500-311",
+            "CERT-6500-312",
+            "CERT-6500-313",
+            "CERT-6500-314",
+            "CERT-6500-316",
+            "CERT-6500-317",
+            "CERT-6500-318"
+          ],
+          "findings": "Verified rev 2 calibration to assessment='partially_supported', incorporating the 1842 Bentley's Miscellany printing of avian 'Yuccle' alongside Akerman (1853, CERT-6500-312), Swainson (1885, CERT-6500-313), and Wright's EDD 1882 West Somerset [jae.kl] entry (CERT-6500-314) while explicitly bounding unrecorded pre-1812 oral dialect speech.",
+          "objections": [],
+          "material_fingerprint_at_review": "260baa2151b469e06b3e2fc5e47dc343bf64ba03a501e5c29e576a5af21647ff",
           "evidence_fingerprints_at_review": {
             "CERT-6500-310": "e04670f91276f67ed9144e1c6525b24b8df4e3b3cedbad0bcea6477f70dd0843",
             "CERT-6500-311": "5d0bb5dbb5144f5c796c17faad90a2df3d2c39a797436e3489b07c833ef1826d",
