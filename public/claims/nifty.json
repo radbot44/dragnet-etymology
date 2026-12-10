@@ -532,7 +532,7 @@
       "rationale": "The same 1911 page bills the Nifty Girls by name. The 1916 apposition concerns Foley and O’Neill. Only the 1918 example in this sequence explicitly glosses nifties as bon mots.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 4,
       "lifecycle_status": "active",
@@ -679,6 +679,49 @@
           "findings": "Blind Red-Team Batch 2 (RT2) independently verified December 28, 1911 Hot Springs Sentinel-Record p. 7 col. 4 ('There are two of the “nifties”'), remediated Jack London's Oct. 1913 Valley of the Moon leaf offset from n450 (p. 440) to n451 (p. 441) on CERT-9100-211, calibrated CERT-9100-214 ('A Couple of Nifties') to contextual_evidence, verified Jack Lait's exact Feb. 10, 1918 Chicago Sunday Tribune col. 2 [of 5] baseline, corrected 'ball players' on CERT-9100-216, and verified May 9, 1924 'pulled a nifty' on CERT-9100-217.",
           "objections": [],
           "material_fingerprint_at_review": "bd9eddf0f504a13ab074fbeb6bd44bb0f2a024b3b43ff35ad74f9bcb136f8ad5",
+          "evidence_fingerprints_at_review": {
+            "CERT-9100-208": "7a2a8140f170036eedebdf612d2811e191b466ea1dbbc6326b003d7418d29f94",
+            "CERT-9100-209": "15ba154e0e0fe01ccb1e45f82ec5ed3d7f3d7f8865fc3a0a2246e98d79568a60",
+            "CERT-9100-210": "c271079cb6b718323bb8895642c061b0f4c5f1f681540163e419b5ca4238f297",
+            "CERT-9100-211": "85ed68a5433d19122c1e397fba9844589fc2fdd3bba0f3d4ea0509d46d0e964b",
+            "CERT-9100-213": "63521f9ccd932afd8f4f25bcf9c755603b14ee5f885fcc2df3f80e0857f0645c",
+            "CERT-9100-214": "c4dfdb07772938524c1c7844917f98a70da728919606f775db762da5edf791b0",
+            "CERT-9100-215": "bbe270791339890149ad046e87783cbcb294c5346da3ee092ab826aa664c55ff",
+            "CERT-9100-216": "e889f248684d45ea21d00e5d59fee1438a6fe146cedc8ade883db697c2e54b66",
+            "CERT-9100-217": "8ac3bb014ed4e4cd5ae33e66da7954903d78f2db3f35fa0d39a33c10e163d316",
+            "CERT-9100-218": "7b7581d815c8e45ed356287d76130d1699bba66d6f52d115321830fb3a5a2014",
+            "CERT-9100-418": "833fe29744c08d2a87b5b77225147d441cdf0d7e9492489fb0ef184565771f14"
+          },
+          "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-9100-004-02",
+          "claim_id": "CLM-9100-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Post-Edit Verification Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-9100-208",
+            "CERT-9100-209",
+            "CERT-9100-210",
+            "CERT-9100-211",
+            "CERT-9100-213",
+            "CERT-9100-214",
+            "CERT-9100-215",
+            "CERT-9100-216",
+            "CERT-9100-217",
+            "CERT-9100-218",
+            "CERT-9100-418"
+          ],
+          "findings": "Verified rev 2 reclassification to type='attestation' (antedating_baseline=null), separating the Dec. 28, 1911 Hot Springs Sentinel-Record p. 7 reference to performers billed on the same page as the Nifty Girls (CERT-9100-209) and the Feb. 15, 1916 Washington Herald performers' review ('Foley and O\\'Neill \"nifties\"') from Jack Lait's Feb. 10, 1918 Chicago Tribune 'bon mots' sense.",
+          "objections": [],
+          "material_fingerprint_at_review": "2e54a106d308ec0a6578510fbeca42663679f2d2ca78953d86363f25726cc3cc",
           "evidence_fingerprints_at_review": {
             "CERT-9100-208": "7a2a8140f170036eedebdf612d2811e191b466ea1dbbc6326b003d7418d29f94",
             "CERT-9100-209": "15ba154e0e0fe01ccb1e45f82ec5ed3d7f3d7f8865fc3a0a2246e98d79568a60",

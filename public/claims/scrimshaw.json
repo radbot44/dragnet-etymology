@@ -20,7 +20,7 @@
       "rationale": "While OED Online (CERT-10200-101, CERT-10200-102, CERT-10200-201) cites unillustrated 1821 and 1823 logbooks for scrimshaw, v. and scrimshawing, n. and opens scrimshaw, n. on September 8, 1846 in John Francis Akin's Ship Virginia logbook, direct inspection of KWM 407, MS p. 116 (leaf n117, CERT-10200-113) proves Akin wrote 'This season there has been not Much done but (scrim shont) as it is called'. Every other inspected open-access whaling logbook across 1826–1862 likewise preserves a nasal consonant: Brig By Chance (May 20, 1826 'Scrimshonting', CERT-10200-110), Ship Grand Turk (Oct. 26, 1835 'schrimshonting', CERT-10200-111), ODHS 649 (Sept. 20–21, 1843 'scrimshoning' / 'Schrimshorning', CERT-10200-112), Ship Ann Alexander (July 13, 1848 transitional 'Schrimshawning', CERT-10200-114), Bark Benjamin Cummings (Jan. 1, 1858 'Scrimshoning', CERT-10200-115), Ship Louisiana (Nov. 16, 1860 'Scrimshorning', CERT-10200-116), and Bark Ocean Rover (Sept. 12, 1862 'scrimishoning', CERT-10200-117), against pre-lexical 1815 Porter (CERT-10200-107) and 1839 Beale (CERT-10200-108).",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 1,
       "lifecycle_status": "active",
@@ -190,6 +190,51 @@
             "CERT-10200-117": "f308f59ecf070841f7545e2bf9606ed58dcd8d112af187bb4843428c82d45262"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-10200-001-02",
+          "claim_id": "CLM-10200-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Post-Edit Verification Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10200-101",
+            "CERT-10200-102",
+            "CERT-10200-105",
+            "CERT-10200-107",
+            "CERT-10200-110",
+            "CERT-10200-111",
+            "CERT-10200-112",
+            "CERT-10200-113",
+            "CERT-10200-114",
+            "CERT-10200-115",
+            "CERT-10200-116",
+            "CERT-10200-117"
+          ],
+          "findings": "Verified rev 2 restoration of John Francis Akin's exact Sept. 8, 1846 Ship Virginia logbook wording on CERT-10200-113 (KWM 407, MS p. 116: 'This season there has been not Much done but (scrim shont) as it is called') alongside the seven 1826-1862 nasal-stem whaling logbook facsimiles.",
+          "objections": [],
+          "material_fingerprint_at_review": "d74f77cfac4a71e45bc5ac001fa0335644a49857c82641450826522366eaf1f0",
+          "evidence_fingerprints_at_review": {
+            "CERT-10200-101": "0c44f2bc5c8942383b1d9fef1071009cca624e2fe5fefba056176f84ee50f611",
+            "CERT-10200-102": "7fdb88883b21e9c1fbdee1e00b57cc9e71190443a43ec7ba8a42ba8c624b1f51",
+            "CERT-10200-105": "3a778404aab4de273eb7e762896687271f6848accbc92fd52730afb093254747",
+            "CERT-10200-107": "6ea7f4bfd17fbc0994b62a8e720a4ba2aeb7f3206689b3cd01c6f690b67646a5",
+            "CERT-10200-110": "4af6caa02153ec475de888e082cdd8b3ebbe9c6ae09f1450e5539c79576d1ce8",
+            "CERT-10200-111": "aef2d687d195c561152c568f263fc3adc9dfe2bef160bc581bcb06010bcf7e01",
+            "CERT-10200-112": "6caf99e8e300735a3137543bd73440ed1cb4ab6f671a6f864bc7866fb8124ac4",
+            "CERT-10200-113": "cc290e9272c55670422c159767e08692664367a4e8b437327adf4b9b477428cc",
+            "CERT-10200-114": "46eb386b92c1ce374805e2b76230bc8adbdad4ac2df3bc9f6344ad4cc583432d",
+            "CERT-10200-115": "5d5bfc6281c4eb370fcf9773e1f53dc0bf49032e493e48099db6a8081e50fb68",
+            "CERT-10200-116": "879ac636bf7a2417f7ace8d629494a8b3fb3f6fa32f08a1229b46d5d4090bb0e",
+            "CERT-10200-117": "f308f59ecf070841f7545e2bf9606ed58dcd8d112af187bb4843428c82d45262"
+          },
+          "recommendation": "uphold"
         }
       ]
     },
@@ -205,7 +250,7 @@
       "rationale": "Prior lexicography treated Rev. Henry T. Cheever's The Whale and His Captors (imprint 1850, Ch. XIII, p. 204, sig. [N6v], CERT-10200-205; registered in New York on December 22, 1849 in The Literary World, CERT-10200-206) and Herman Melville's 1851 Moby-Dick as the earliest published books printing any member of the word family, while OED Online s.v. scrimshawing, n. (CERT-10200-201) omits Olmsted altogether. Primary-scan collation of Olmsted (1841, p. 149, leaf n162, CERT-10200-109) verifies italicized '\"schrimshawing,\"' set against verified 0x negative controls in contemporary whaling books by Hart (1835, CERT-10200-203), Beale (1839, CERT-10200-108), J. Ross Browne (1846, CERT-10200-204), and Nordhoff (1856, CERT-10200-212), and followed by Perkins (1854, CERT-10200-211) and Whitecar (1860 [cop. 1859], CERT-10200-213).",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 2,
       "lifecycle_status": "active",
@@ -357,6 +402,47 @@
             "CERT-10200-213": "11038c31160d8acfdef8129e49a1b08f1c7c754fc9c1bbaddb938dd4b3035c75"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-10200-002-02",
+          "claim_id": "CLM-10200-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Post-Edit Verification Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10200-201",
+            "CERT-10200-103",
+            "CERT-10200-109",
+            "CERT-10200-205",
+            "CERT-10200-206",
+            "CERT-10200-108",
+            "CERT-10200-203",
+            "CERT-10200-204",
+            "CERT-10200-212",
+            "CERT-10200-213"
+          ],
+          "findings": "Verified rev 2 reclassification to type='attestation' (antedating_baseline=null), calibrating Francis Allyn Olmsted's 1841 Incidents of a Whaling Voyage p. 149 ('schrimshawing', CERT-10200-109) to its 1841 imprint year (noting August 1841 dates the preface rather than release) and crediting Clarke's 1954 prior documentation.",
+          "objections": [],
+          "material_fingerprint_at_review": "caecc668ae8fdea1b5cfa789d601a6ab354a923fdd1dae30fc205b274489673f",
+          "evidence_fingerprints_at_review": {
+            "CERT-10200-103": "75afbee8255497bc1342190647b524e09ff8d7605e17ffc4bcdf212ce15d4fea",
+            "CERT-10200-108": "c634f2971c219b9ae13bd5c876a36b5f9b5ad71a0d1ed5ab7d97e8005c2db717",
+            "CERT-10200-109": "edfe7b8d5ab19db90a9598606ebc33bfd48f803470bf77ebf54ef7873936e54b",
+            "CERT-10200-201": "04fae474162fbbe70ca881195fc3f3d39d8823cf91e8efc7d7123a9792622c20",
+            "CERT-10200-203": "df8c61128ecb641710487e1135efcbf7892bdd185f8ad97c9c48a05330e43eda",
+            "CERT-10200-204": "18d7edafdd7c3a510a51040c6ef46af3f56c7024b32a1233390e296be37315d3",
+            "CERT-10200-205": "c5474932f47a28e21097eef738b1a4028741936a58e140948ee06de64b255543",
+            "CERT-10200-206": "a0efc23713107bb92ff4963a384cd503189900b2f39c0ea1db9b7c22ae5eece9",
+            "CERT-10200-212": "aaab0cdf35420067f57811125a807e58b087786f599b5f1f81c93f2fd6d6aaab",
+            "CERT-10200-213": "11038c31160d8acfdef8129e49a1b08f1c7c754fc9c1bbaddb938dd4b3035c75"
+          },
+          "recommendation": "uphold"
         }
       ]
     },
@@ -372,7 +458,7 @@
       "rationale": "OED Online classifies military scrimshank, v. (1882–, CERT-10200-403) and scrimshanking, n./adj. (1869– / 1881–, CERT-10200-404) as 'of unknown origin', disconnected from whaling scrimshaw. Primary-scan audit of Heustis (1847, Ch. XIII, p. 135, leaf n138, CERT-10200-409) records transitive 'scrimshank whale-bone into canes, busks, or ornaments, for their friends ashore' during off-watch hours aboard the Bridgeport whaleship Steiglitz—a carving sense distinct from OED3's 1882 military duty-evasion verb (where floor discussant Col. Lonsdale Hale, R.E., spoke of 'the common name of \"Skrim Shankers\"' on Feb. 17, 1882, CERT-10200-411). Meanwhile, inspecting p. 188 of Hunt's Yachting Magazine (April 1, 1869, CERT-10200-410) shows OED3's 1869 scrimshanking, n. source prints two-word Royal Navy cockpit slang 'scrimp shanking' for 'weathering any of his messmates' ('Avast there Master Wide-o, let's have none of your scrimp shanking'), documenting sharp evasion in a distinct naval construction (cf. Russell 1883 'Scrimshandy', CERT-10200-308; Barrère & Leland 1890, CERT-10200-412; Farmer & Henley 1903, CERT-10200-413).",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 3,
       "lifecycle_status": "active",
@@ -495,6 +581,43 @@
           "findings": "Independently audited all 8 linked evidence witnesses from raw archival page images and live reference entries under strict blind isolation (zero access to Pass 1 prose or Pass 1 WebP plates), verifying title-page/masthead dates, gathering signatures, diplomatic transcriptions, rebuilt 2400x1650 RGB WebP plates, and precision-bounded baseline comparisons.",
           "objections": [],
           "material_fingerprint_at_review": "e81c37ed2ad2926fb3343b136ec8e2fcf4d0da0bc259753a4c384d3a17e21c1c",
+          "evidence_fingerprints_at_review": {
+            "CERT-10200-308": "2be6db9598f3e14be624b92082f5dfaf9afc39fe5b0141a991e4cfd473338ce9",
+            "CERT-10200-403": "cce1df233f6f200aad64c94020e509d85fd8fdde1ae50aa3a5f7077dc64184a1",
+            "CERT-10200-404": "d362f433afc64a9dd3a770188d63188a434f7dfc5bea1ebc876408815a35cb16",
+            "CERT-10200-409": "1ab7949bf5642800278de248d8444b938092c58836832b6b5e52a3c7e4f470c5",
+            "CERT-10200-410": "c0588ab320708ac173e19fe04a7f4543b8a32c4fe5869ff63d99a06984bca795",
+            "CERT-10200-411": "dd9296e589e16a3d71953c954f41289e41e5f73edd06f9789dbc08544160b88d",
+            "CERT-10200-412": "961b97013b9f2f70bea50d10b86227766923b10c22b92689db8b7d336b7a7592",
+            "CERT-10200-413": "8ef6c803f9b4fdeaadd0b742d7d4442182fcb193e607d9b5acc24ce2c30e1d10"
+          },
+          "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-10200-003-02",
+          "claim_id": "CLM-10200-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Post-Edit Verification Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10200-403",
+            "CERT-10200-404",
+            "CERT-10200-409",
+            "CERT-10200-410",
+            "CERT-10200-411",
+            "CERT-10200-308",
+            "CERT-10200-412",
+            "CERT-10200-413"
+          ],
+          "findings": "Verified rev 2 reclassification to type='attestation' (antedating_baseline=null), distinguishing Capt. Daniel D. Heustis's 1847 transitive whalebone-carving verb ('scrimshank whale-bone into canes, busks, or ornaments', Ch. XIII, p. 135, CERT-10200-409) and April 1, 1869 Hunt's Yachting Magazine Royal Navy 'scrimp shanking' ('weathering any of his messmates', CERT-10200-410) from OED3's 1882 military duty-evasion verb.",
+          "objections": [],
+          "material_fingerprint_at_review": "c3dcd34e42744ea83f71059526b9c474e10f654b42eeae55334a47fcf70780cd",
           "evidence_fingerprints_at_review": {
             "CERT-10200-308": "2be6db9598f3e14be624b92082f5dfaf9afc39fe5b0141a991e4cfd473338ce9",
             "CERT-10200-403": "cce1df233f6f200aad64c94020e509d85fd8fdde1ae50aa3a5f7077dc64184a1",
@@ -806,7 +929,7 @@
       "rationale": "OED Online s.v. scrimshawed, adj. (CERT-10200-401) opens in 1879 in George Brown Goode's Catalogue of the Collection to Illustrate the Animal Resources and the Fisheries of the United States (U.S. National Museum Bulletin No. 14, Advertisement dated April 3, 1879, p. 207, sig. [13]3v, CERT-10200-406), where entry No. 25,659 describes '\"Scrimshawed\" walrus tusk... Capt. H. C. Chester.' Primary-scan collation uncovers the original 1876 accession listing for that identical donation in the Smithsonian Annual Report for 1876 (ordered printed March 1, 1877, p. 88, leaf n91, CERT-10200-405: 'Chester, Capt. H. C. ... scrimshawed tusks of walrus.'), followed in frontier newsprint by the Weekly New Mexican Review on September 19, 1883 ('a scrimshawed whale\\'s tooth', CERT-10200-407).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 6,
       "lifecycle_status": "active",
@@ -911,6 +1034,36 @@
           "findings": "Independently audited all 4 linked evidence witnesses from raw archival page images and live reference entries under strict blind isolation (zero access to Pass 1 prose or Pass 1 WebP plates), verifying title-page/masthead dates, gathering signatures, diplomatic transcriptions, rebuilt 2400x1650 RGB WebP plates, and precision-bounded baseline comparisons.",
           "objections": [],
           "material_fingerprint_at_review": "444b53bde96941476c08e456f9bc214cd08500b8dd9e111e1bdafa9e2d0afac1",
+          "evidence_fingerprints_at_review": {
+            "CERT-10200-401": "8f0be5677f78f036191cfacffadaeddcd8204fd22dc7a950f8194c23d2392c00",
+            "CERT-10200-405": "22f64641ac9644f95c857cb3e5466080102ca083e0c241ac942327ca9e9c25ca",
+            "CERT-10200-406": "4bf2e8134ff0195a943eee72f00f651e52b93844a76064d34d23cc81cb5c4449",
+            "CERT-10200-407": "b6cb29a6cc8e4586d5224f146429dba5e5a9263b90f8eca075f7d3b310a9f229"
+          },
+          "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-10200-006-02",
+          "claim_id": "CLM-10200-006",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Post-Edit Verification Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10200-401",
+            "CERT-10200-405",
+            "CERT-10200-406",
+            "CERT-10200-407"
+          ],
+          "findings": "Verified rev 2 year-precision calibration (attested_date='1877', precision='year') on CERT-10200-405 (Annual Report of the Smithsonian Institution for 1876, p. 88: 'scrimshawed tusks of walrus'), noting March 1, 1877 is the congressional printing-order date while preserving the 2-calendar-year advance ahead of Goode's 1879 museum bulletin.",
+          "objections": [],
+          "material_fingerprint_at_review": "a1b7c4f3fefe9ffc2f1bba55548ddfba3e48dcaab2d847e33594ef03573b90dd",
           "evidence_fingerprints_at_review": {
             "CERT-10200-401": "8f0be5677f78f036191cfacffadaeddcd8204fd22dc7a950f8194c23d2392c00",
             "CERT-10200-405": "22f64641ac9644f95c857cb3e5466080102ca083e0c241ac942327ca9e9c25ca",
@@ -1244,7 +1397,7 @@
       "rationale": "Every previous etymology struggled to unite three facts simultaneously: (a) early logbooks write -shont / -shon rather than -shaw (CERT-10200-110..117); (b) whalers also wrote 'scrimshank whale-bone' in 1847 (CERT-10200-409) while Royal Navy midshipmen rebuked 'weathering any of his messmates' as 'scrimp shanking' in 1869 (CERT-10200-410; cf. Whitney 1891 CERT-10200-309); and (c) pictorial whale-tooth engraving first flourished aboard British and Anglo-American South Sea whaleships c. 1817–1821 (CERT-10200-302). Joseph Wright's English Dialect Dictionary (Vol. V, 1905, p. [284], sig. [2O2v], CERT-10200-317) supplies the exact missing morphological link: alongside Scots/Northern scrimp / skrimp ('to deal sparingly, contract', Jamieson 1808, CERT-10200-316), Wexford and East Anglian speech—prime recruiting grounds for North Atlantic and South Sea crews—used 'scrimshin' and 'scrimshuns' [skri·mʃən] ('a very small piece; a miserable pittance', variant of scrimption). Working spare odds and ends ('scrimshins' / 'scrimps') of panbone, baleen, and ivory during idle watches naturally yielded *scrimshin / scrimshon -> Scrimshonting (with excrescent dental -t, 1826) and '(scrim shont)' (1846), from which syllable-final nasal loss via 'Schrimshawning' (1848) produced 'schrimshawing' (1841) / 'scrimshaw', colloquial -ander suffixation produced 'skimshander' / 'skrimshander' (1849–1851), and compounding with bone 'shank' / verbal 'scrimp' produced whaling 'scrimshank' (1847) and naval 'scrimp shanking' (1869).",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 9,
       "lifecycle_status": "active",
@@ -1386,6 +1539,47 @@
           "findings": "Independently audited all 10 linked evidence witnesses from raw archival page images and live reference entries under strict blind isolation (zero access to Pass 1 prose or Pass 1 WebP plates), verifying title-page/masthead dates, gathering signatures, diplomatic transcriptions, rebuilt 2400x1650 RGB WebP plates, and precision-bounded baseline comparisons.",
           "objections": [],
           "material_fingerprint_at_review": "211aad20011b6b940b40d04f9baa187beb9534eba931ef804e9e2c95ec4fe362",
+          "evidence_fingerprints_at_review": {
+            "CERT-10200-101": "0c44f2bc5c8942383b1d9fef1071009cca624e2fe5fefba056176f84ee50f611",
+            "CERT-10200-110": "4af6caa02153ec475de888e082cdd8b3ebbe9c6ae09f1450e5539c79576d1ce8",
+            "CERT-10200-113": "cc290e9272c55670422c159767e08692664367a4e8b437327adf4b9b477428cc",
+            "CERT-10200-114": "46eb386b92c1ce374805e2b76230bc8adbdad4ac2df3bc9f6344ad4cc583432d",
+            "CERT-10200-309": "d79bc3a37bcb599960c9dd9fc7c6427e6abb93732bc3a4b57baaae8191374d34",
+            "CERT-10200-316": "9e48889648fe8ce2ea9d305b33465f2e8504ce5bc4ca018c26225a20be033ae3",
+            "CERT-10200-317": "bcc498f790d834c4745b2b20fa43837842e843e5bfdd12f68506c91391c416ff",
+            "CERT-10200-403": "cce1df233f6f200aad64c94020e509d85fd8fdde1ae50aa3a5f7077dc64184a1",
+            "CERT-10200-409": "1ab7949bf5642800278de248d8444b938092c58836832b6b5e52a3c7e4f470c5",
+            "CERT-10200-410": "c0588ab320708ac173e19fe04a7f4543b8a32c4fe5869ff63d99a06984bca795"
+          },
+          "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-10200-009-02",
+          "claim_id": "CLM-10200-009",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Post-Edit Verification Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10200-101",
+            "CERT-10200-403",
+            "CERT-10200-309",
+            "CERT-10200-316",
+            "CERT-10200-317",
+            "CERT-10200-110",
+            "CERT-10200-113",
+            "CERT-10200-114",
+            "CERT-10200-409",
+            "CERT-10200-410"
+          ],
+          "findings": "Verified rev 2 rationale alignment with the primary text of Hunt's Yachting Magazine (April 1, 1869, p. 188, CERT-10200-410: rebuking 'weathering any of his messmates' as 'scrimp shanking') in the partially_supported scrimp/scrimshin maritime derivation synthesis.",
+          "objections": [],
+          "material_fingerprint_at_review": "b28326d837ca0f68fbc3cec3b99a23da11fd8b8be7e344eb5819239db4bc2e3f",
           "evidence_fingerprints_at_review": {
             "CERT-10200-101": "0c44f2bc5c8942383b1d9fef1071009cca624e2fe5fefba056176f84ee50f611",
             "CERT-10200-110": "4af6caa02153ec475de888e082cdd8b3ebbe9c6ae09f1450e5539c79576d1ce8",
