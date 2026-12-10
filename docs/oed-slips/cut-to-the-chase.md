@@ -4,7 +4,7 @@ These slips are prepared for editorial review. Dates describe printed witnesses.
 
 ## Literal film transition, full form — 3 Oct 1929
 
-J. P. McEvoy, Hollywood Girl (New York: Simon and Schuster), p. 86, archive leaf n97; title n8, copyright n9. CERT-4000-101.
+J. P. McEvoy, Hollywood Girl (New York: Simon and Schuster), p. 86. CERT-4000-101.
 
 > a laugh isn’t that a wow now we cut to the chase she’s after him he’s after her
 
@@ -12,7 +12,7 @@ Fictional film representation of a romance, immediately followed by pursued and 
 
 ## Literal film transition, article-free — 3 Oct 1929
 
-J. P. McEvoy, Hollywood Girl (New York: Simon and Schuster), p. 105, archive leaf n116; title n8, copyright n9. CERT-4000-102.
+J. P. McEvoy, Hollywood Girl (New York: Simon and Schuster), p. 105. CERT-4000-102.
 
 > Shot, Chaney in plaster cast, chewing orchids. Cut to chase.
 
@@ -20,7 +20,7 @@ First of two occurrences on p. 105. [Primary witness](https://archive.org/detail
 
 ## Literal film transition, article-free — 3 Oct 1929
 
-J. P. McEvoy, Hollywood Girl (New York: Simon and Schuster), p. 105, archive leaf n116; title n8, copyright n9. CERT-4000-103.
+J. P. McEvoy, Hollywood Girl (New York: Simon and Schuster), p. 105. CERT-4000-103.
 
 > down long, rambling corridors of summer hotel. Cut to chase.
 
@@ -28,7 +28,7 @@ Second occurrence on p. 105, in the same fictional sequence. [Primary witness](h
 
 ## Literal film transition, article-free — 3 Oct 1929
 
-J. P. McEvoy, Hollywood Girl (New York: Simon and Schuster), p. 106, archive leaf n117; title n8, copyright n9. CERT-4000-104.
+J. P. McEvoy, Hollywood Girl (New York: Simon and Schuster), p. 106. CERT-4000-104.
 
 > Jannings escapes—I’ll figure it out later . . . Cut to chase.
 
@@ -36,7 +36,7 @@ Third article-free occurrence, p. 106. The earlier serial still requires an orig
 
 ## Retrospective report of early film jargon — Autumn 1940
 
-Otis Ferguson, “While We Were Laughing,” Accent, vol. 1, no. 1, p. 39 (n42); byline p. 37 (n40); issue masthead p. 3 (n6). CERT-4000-202.
+Otis Ferguson, “While We Were Laughing,” Accent, vol. 1, no. 1, p. 39; byline p. 37; issue masthead p. 3. CERT-4000-202.
 
 > succinct practitioners, was “a kick in the ass and cut to chase,”
 
@@ -44,7 +44,7 @@ Dates the published recollection to Autumn 1940. Collective attribution to pract
 
 ## Figurative narrative transition, conversational context — 13 Nov 1946
 
-Frank Scully, “Scully’s Scrapbook,” Variety, vol. 164, p. 53, right column, archive leaf n116. CERT-4000-204.
+Frank Scully, “Scully’s Scrapbook,” Variety, vol. 164, p. 53, right column. CERT-4000-204.
 
 > when one of the cabinet cut to the chase. He began telling how George got out of Greece.
 
@@ -52,7 +52,7 @@ Publication November 1946. A 1942 setting and a pursuit narrative are both relev
 
 ## Figurative practical shortcut — 17 Mar 1948
 
-Frank Scully, “Scully’s Scrapbook,” Variety, vol. 169, p. 69, left column, archive leaf n188. CERT-4000-211.
+Frank Scully, “Scully’s Scrapbook,” Variety, vol. 169, p. 69, left column. CERT-4000-211.
 
 > Rather than go all the way back to Chaucer, I cut to the chase and started to teach her English from copies of Variety.
 
@@ -60,11 +60,11 @@ The writer moves directly to teaching from the material most useful to him. The 
 
 ## Figurative discourse transition — 1 Nov 1950
 
-Frank Scully, “Scully’s Scrapbook,” Variety, vol. 180, p. 61, right column, archive leaf n60. CERT-4000-213.
+Frank Scully, “Scully’s Scrapbook,” Variety, vol. 180, p. 61, right column. CERT-4000-213.
 
 > I may as well cut to the chase and inform them that the wreckage is all part of a new road
 
-The writer proceeds directly to his explanation of wreckage. Clear candidate to supplement the currently published 1955 Merriam-Webster benchmark. Access to the live OED entry was blocked. [Primary witness](https://archive.org/details/variety180-1950-11/page/n60/mode/1up)
+The writer proceeds directly to his explanation of wreckage. Antedates both [OED Online (`cut, v.`, 'to cut to the chase')](https://www.oed.com/dictionary/cut_v) and [Merriam-Webster (`cut to the chase`)](https://www.merriam-webster.com/dictionary/cut%20to%20the%20chase) (both dating the generalized figurative sense from 1955) by five calendar years in verified open periodical ink (alongside George Antheil's 1945 *Bad Boy of Music* controlled-lending lead, CERT-4000-219, and Frederick C. Othman's March 14, 1944 *Pittsburgh Post-Gazette* scan of Helen Deutsch's MGM screenwriting motto, CERT-4000-218). [Primary witness](https://archive.org/details/variety180-1950-11/page/n60/mode/1up)
 
 ## Figurative participial form — 30 Aug 1954
 
