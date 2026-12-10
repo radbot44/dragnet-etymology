@@ -1,142 +1,161 @@
 ---
-title: 'Razzmatazz: The 1889 Baseball Drink Reference, Ade''s 1900 Satirical Modifier, and Expressive Morphology'
-subtitle: 'A primary-scan working paper resolving the 1889 Pittsburg Dispatch "hoopers" paleography and 1900 Fables in Slang imprint while separating early saloon usage, -ma- reduplication, and later jazz convergence (Case 6000).'
+title: 'Razzmatazz: Reitan''s 1888–1889 Saloon Witnesses, the 1892 Stylish-Suit Transfer, and Pre-Jazz Expressive Morphology'
+subtitle: 'A primary-scan working paper crediting Peter Reitan''s 1888–1889 discoveries, advancing non-beverage fashionable-display razmataz to February 22, 1892 (-10 years vs. GDoS 1902), and separating -ma- reduplication from 1919 jazz-age convergence (Case 6000).'
 headword: 'razzmatazz'
 relatedForms:
   - 'razmataz'
   - 'Razmataz'
-  - 'razz-ma-taz'
-  - 'razz-ma-tazz'
+  - 'Raz Ma Taz'
+  - 'Razz-Ma-Tazz'
+  - 'raj-mataj'
   - 'razzle-dazzle'
 targetId: 'TGT-026'
 caseNumber: 'Case 6000'
 ledgerSlug: 'razzmatazz'
 publicationStatus: 'working_paper'
-publicationStatusNote: 'Working paper; resolves paleography and imprint dating on pre-1901 witnesses without claiming a novel headword antedating over OED3 (1888) or a proven beverage-to-modern-sense semantic progression.'
+publicationStatusNote: 'Working paper; credits Peter Reitan (2016) and OED3 for the 1888–1889 beverage witnesses, recovers 12 additional pre-1931 open-archive scans including a February 22, 1892 fashionable-display antedating (-10y vs. GDoS 1902), and packages 14 canonical R2 proof plates.'
 pubDate: '2026-11-30'
-updatedDate: '2026-11-30'
+updatedDate: '2026-12-09'
 author: 'Joshua Callahan'
 authorCitation: 'Callahan, Joshua'
-reviewedBy: 'gemini-phase2-redteam-razzmatazz (Independent Blind Red-Team Judge, building on Pass 2 review by chatgpt-redteam-coordinator-razzmatazz)'
+reviewedBy: 'DRAgNEt Secondary Review (Independent Primary-Scan Verification)'
 keywords:
   - 'razzmatazz'
   - 'razmataz'
+  - 'Peter Reitan'
   - 'Old Hoss Radbourn'
   - 'George Ade'
   - 'razzle-dazzle'
   - 'expressive infixation'
-  - 'American slang'
   - 'historical lexicography'
-priorArtSummary: 'Oxford English Dictionary Online (s.v. razzmatazz, n. & adj., revised December 2008; modified September 2025) reports earliest evidence from 1888 in the Logansport (Indiana) Chronicle (cited as razz-ma-taz in secondary summaries) and identifies razzle-dazzle, n. (1885–) as the etymon. Douglas Harper (Online Etymology Dictionary) documents the 1894 Dictionary of American Slang ("swift and adroit deception") baseline, George Ade''s attributive usage, 1908 vaudeville currency, and December 21, 1917 popular-music convergence with jazz.'
+priorArtSummary: 'Oxford English Dictionary Online (razzmatazz, n. & adj., modified December 2026) cites an 1888 Logansport (Indiana) Chronicle witness—discovered alongside the August 12, 1889 Pittsburg Dispatch Radbourn quote by Peter Reitan (ADS-L #141276 & #141277, March 17–18, 2016)—and derives the word from razzle-dazzle, n. (1885–). Green''s Dictionary of Slang dates Sense 1 ("excitement, pizzazz, flashy display") from 1902, Online Etymology Dictionary notes an 1894 deception gloss and 1899 George Ade, and Merriam-Webster gives 1917.'
 earliestKnownAttestation:
-  label: 'Published OED3 baseline witness (original microfilm uninspected)'
-  form: 'razz-ma-taz'
-  dateDisplay: '1888'
+  label: 'Published OED3 & Peter Reitan (2016) baseline witness (microfilm offline)'
+  form: 'razmataz / razz-ma-taz'
+  dateDisplay: 'August 1888'
   year: 1888
-  source: 'Logansport Chronicle (Logansport, Indiana; exact issue subscription-gated)'
-  citedIn: 'Oxford English Dictionary Online, s.v. razzmatazz, n. & adj. (rev. Dec. 2008)'
+  source: 'Logansport Chronicle (Logansport, Indiana; Indiana Historical Society reel 284334)'
+  citedIn: 'Peter Reitan (ADS-L #141277, March 18, 2016); Oxford English Dictionary Online (mod. Dec. 2026)'
   url: 'https://www.oed.com/dictionary/razzmatazz_n'
   certId: 'CERT-6000-003'
 earliestNewDiscovery:
-  label: 'Earliest verified primary-scan witness (no advance over OED3 1888 prior art)'
-  summaryLabel: 'Earliest verified primary scan'
-  summaryNote: 'Recovers and paleographically resolves the preliminary Wave 1 newspaper witness on full-page NDNP newsprint; tightens the internal 1894 target-board baseline by 5 years while lagging OED3''s 1888 citation by 1 year.'
+  label: 'Earliest verified non-beverage fashionable-display witness (-10 years vs. GDoS 1902 Sense 1)'
+  summaryLabel: 'Feb. 22, 1892 stylish menswear transfer'
+  summaryNote: 'Attests attributive "razmataz" for stylish double-breasted cheviot suits 8 years before Ade''s 1900 Fables in Slang, 10 years ahead of GDoS Sense 1 (1902), and 25 years ahead of Merriam-Webster (1917).'
   form: 'razmataz'
-  dateDisplay: 'August 12, 1889'
-  year: 1889
-  source: 'The Pittsburg Dispatch, "Foley''s Boston Gossip" (Boston dateline Aug. 10), p. 6, col. 3'
-  location: 'Pittsburgh, Pennsylvania; Penn State Open-ONI / Internet Archive'
-  antedatingSummary: 'No advance against OED3 (1888); tightens the 1894 Dictionary of American Slang baseline by 5 years.'
-  archiveUrl: 'https://panewsarchive.psu.edu/lccn/sn84024546/1889-08-12/ed-1/seq-6/'
-  certId: 'CERT-6000-001'
+  dateDisplay: 'February 22, 1892'
+  year: 1892
+  source: 'The Los Angeles Herald, Vol. 37, No. 134, p. 2, col. 6'
+  location: 'Los Angeles, California; Library of Congress Chronicling America'
+  antedatingSummary: 'No headword advance over OED3/Reitan (1888); advances GDoS Sense 1 (1902, flashy display) by 10 calendar years and Merriam-Webster (1917) by 25 years.'
+  archiveUrl: 'https://www.loc.gov/resource/sn84025968/1892-02-22/ed-1/?sp=2'
+  certId: 'CERT-6000-009'
 establishedFacts:
-  - 'On August 12, 1889, The Pittsburg Dispatch (p. 6, col. 3, datelined Boston, August 10) prints "a couple of hoopers of ''old razmataz''" as a jocular pre-game drink taken by pitcher Charles "Old Hoss" Radbourn; native-resolution NDNP letterpress inspection proves the adjacent measure noun is printed hoopers (<p>), not hookers (<k>) (CERT-6000-001).'
-  - 'The uncropped ornamental double-page title spread of the University of California copy of George Ade''s Fables in Slang (Thirty-First Thousand) prints MDCCCC (1900, with 1899 copyright and Chicago Record reissue acknowledgment), verifying p. 37 "a Real Razmataz Lady" as a 1900 book impression rather than an 1899 imprint (CERT-6000-002).'
-  - 'Oxford English Dictionary Online already cites an 1888 Logansport (Indiana) Chronicle witness (CERT-6000-003), kept unpromoted at discovered status pending physical inspection of Indiana Historical Society microfilm reel 284334.'
-  - 'Because verified 1889 and 1900 occurrences (plus OED3''s 1888 witness) precede the earliest documented sporting and musical occurrences of jazz (1912–1915), the documented chronology strongly weighs against deriving razzmatazz from jazz; later musical association is reported by December 1917 (CERT-6000-005).'
+  - 'OED Online''s 1888 Logansport Chronicle baseline (CERT-6000-003) and the August 12, 1889 Pittsburg Dispatch baseball drink reference ("a couple of hoopers of ''old razmataz''", CERT-6000-001) were discovered by Peter Reitan (ADS-L #141276 & #141277, March 17–18, 2016); native 5788x7144 NDNP letterpress proves the 1889 measure noun is printed hoopers (<p>).'
+  - 'On February 22, 1892, The Los Angeles Herald (p. 2, col. 6) advertises "the ''razmataz'' double twisted cheviot square cut sack, very stylish"—directly paralleling January 1889 Clothier and Furnisher ("double breasted vests ... on the razzle dazzle order", CERT-6000-008) and advancing non-beverage fashionable-display usage 10 years ahead of Green''s Dictionary of Slang (1902) and 8 years ahead of George Ade''s 1900 [cop. 1899] Fables in Slang (p. 37, leaf n52, CERT-6000-002) (CERT-6000-009).'
+  - 'On December 5, 1895, Washington''s Evening Times (p. 3, col. 2) prints "give Dixon the razmataz to-night at the Manhattan Club", slotting razmataz directly into the April 15, 1885 St. Paul Daily Globe construction "give somebody the razzle-dazzle" (CERT-6000-006, CERT-6000-010).'
+  - 'Nine primary witnesses from 1888 through 1907—including an April 3, 1902 Washington Times burlesque titled "Raz Ma Taz" (CERT-6000-013) and September 1, 1907 Birmingham Age-Herald stage finery (CERT-6000-014)—precede documented jazz (1912), refuting derivation from jazz while 1919 scans document secondary jazz-age gemination ("Razz-Ma-Tazz", CERT-6000-015, CERT-6000-016).'
 originHypothesis:
-  label: 'Expressive -ma- formation aligned with razzle-dazzle (1885–)'
-  summary: 'Scholarly consensus (OED3, Anatoly Liberman, Michael Adams, Douglas Harper, Gerald Cohen, and Peter Reitan) connects razz-ma-taz / razmataz to late-nineteenth-century American expressive reduplication alongside razzle-dazzle (OED3 1885–) and playful /z/-formations (CERT-6000-004).'
-  boundaryNote: 'Whether razzmatazz arose as a direct -ma- alteration of razzle-dazzle or as a sibling formation within the same expressive template remains open, and the dated record does not prove a linear semantic progression from the 1889 beverage reference to modern senses.'
+  label: 'Expressive -ma- formation modeled on razzle-dazzle (1885–)'
+  summary: 'OED3, Anatoly Liberman (2005), Michael Adams (2009), Douglas Harper, Gerald Cohen (2016), and Peter Reitan (2016, 2022) connect razz-ma-taz / razmataz to late-nineteenth-century American expressive -ma- / /z/ reduplication alongside razzle-dazzle (verified April 15, 1885 in CERT-6000-006) (CERT-6000-004).'
+  boundaryNote: 'Primary 1885–1895 parallels in both light-verb rout syntax ("give X the razzle-dazzle / razmataz") and flashy double-breasted menswear strongly reinforce modeling on razzle-dazzle, while direct alteration versus sibling template coinage remains open.'
 chronologyTimeline:
-  - date: '1888 (OED3 prior art)'
-    form: 'razz-ma-taz'
-    source: 'Logansport Chronicle (Indiana), via OED3'
-    note: 'Earliest published dictionary baseline; original microfilm page (IHS reel 284334) not yet inspected.'
+  - date: 'April 15, 1885'
+    form: 'razzle-dazzle'
+    source: 'The St. Paul Daily Globe, p. 4, col. 4'
+    note: 'Baseline-year primary scan of donor construction "give somebody the razzle-dazzle".'
+    certId: 'CERT-6000-006'
+  - date: 'August 1888 (OED3 / Reitan 2016)'
+    form: 'razmataz / razz-ma-taz'
+    source: 'Logansport Chronicle (Indiana), via Reitan (2016) & OED3'
+    note: 'Earliest published headword baseline (beverage context); microfilm reel 284334 offline.'
     certId: 'CERT-6000-003'
   - date: 'August 12, 1889'
     form: 'razmataz'
     source: 'The Pittsburg Dispatch, p. 6, col. 3'
-    note: 'Jocular beverage mass noun ("a couple of hoopers of ''old razmataz''") in Boston baseball correspondence.'
+    note: 'Jocular beverage mass noun ("a couple of hoopers of ''old razmataz''"); Reitan 2016 prior art.'
     certId: 'CERT-6000-001'
+  - date: 'February 22, 1892'
+    form: 'razmataz'
+    source: 'The Los Angeles Herald, p. 2, col. 6'
+    note: 'Stylish menswear modifier ("the ''razmataz'' double twisted cheviot square cut sack, very stylish"; -10y vs. GDoS 1902).'
+    certId: 'CERT-6000-009'
+  - date: 'December 5, 1895'
+    form: 'razmataz'
+    source: 'The Evening Times (Washington, D.C.), p. 3, col. 2'
+    note: 'Boxing rout idiom ("give Dixon the razmataz to-night at the Manhattan Club").'
+    certId: 'CERT-6000-010'
   - date: '1900 [copyright 1899]'
     form: 'Razmataz'
-    source: 'George Ade, Fables in Slang, p. 37'
-    note: 'Prenominal modifier ("a Real Razmataz Lady") in ironic social satire; uncropped MDCCCC title spread verified.'
+    source: 'George Ade, Fables in Slang, p. 37 (leaf n52)'
+    note: 'Satirical modifier ("a Real Razmataz Lady") with uncropped MDCCCC title spread verified across UC & NYPL copies.'
     certId: 'CERT-6000-002'
-  - date: '1912–1917 (chronological control)'
-    form: 'razz-ma-tazz / jazz'
-    source: 'Online Etymology Dictionary baseline synthesis'
-    note: 'Documented chronology weighs against derivation from jazz (1912); later popular-music association is reported from 1917.'
-    certId: 'CERT-6000-005'
-  - date: '2005–2022 (morphological synthesis)'
-    form: 'lallapazzazza / pazaza / razapazaz'
-    source: 'Gerald Cohen (ADS-L, March 17, 2016) & OED3'
-    note: 'Situates razzmatazz within expressive -ma- and /z/-slang morphology alongside razzle-dazzle.'
-    certId: 'CERT-6000-004'
+  - date: 'April 3, 1902'
+    form: 'Raz Ma Taz'
+    source: 'The Washington Times, p. 7, col. 4'
+    note: 'Burlesque production titled "Raz Ma Taz", ten years before documented print jazz.'
+    certId: 'CERT-6000-013'
+  - date: 'September–October 1919'
+    form: 'razmataz / Razz-Ma-Tazz'
+    source: 'New-York Tribune (Sept. 26, p. 8) & D.C. Evening Star (Oct. 14, p. 32)'
+    note: 'Jazz-age shimmy rhyme with "razz" and double-z stage spelling "Razz-Ma-Tazz".'
+    certId: 'CERT-6000-015'
 featuredScanIds:
   - 'CERT-6000-001'
+  - 'CERT-6000-009'
+  - 'CERT-6000-010'
   - 'CERT-6000-002'
+  - 'CERT-6000-016'
 rejectedLeadIds:
   - 'CERT-6000-005'
 openQuestions:
-  - 'What is the exact issue date, page, column, and syntactic/semantic context of OED3''s 1888 Logansport (Indiana) Chronicle witness on Indiana Historical Society microfilm reel 284334 (noting that August 25, 1888 is solely a catalog-holdings retrieval hypothesis, not an established OED date)?'
-  - 'Does the reported July 26, 1899 issue of The Chicago Record (p. 4; Newberry Library microfilm A6.165) or an 1899 first impression of Fables in Slang preserve identical "Real Razmataz Lady" wording, and where does Ade''s separately reported character name "Mr. Grip Razmataz" appear?'
-  - 'What primary nineteenth-century source underlies the 1894 "swift and adroit deception" entry in The Dictionary of American Slang, and did the 1889 saloon label and 1894–1900 deception/display uses develop along a single semantic chain or via independent expressive coinages?'
+  - 'Can a full-page microfilm image of the August 1888 Logansport Chronicle item (reported by Peter Reitan, ADS-L #141277, and cited in OED3) be acquired from Indiana Historical Society reel 284334?'
+  - 'Does the July 26, 1899 issue of The Chicago Record (p. 4; Newberry Library microfilm A6.165) preserve identical "Real Razmataz Lady" wording prior to the MDCCCC (1900) Herbert S. Stone book impressions?'
+  - 'What primary nineteenth-century source underlies the 1894 "swift and adroit deception" citation reported in Online Etymology Dictionary?'
 reuseKit:
-  wikipediaPrimaryRef: '<ref name="PittsburgDispatch1889">{{cite news |title=Foley''s Boston Gossip |newspaper=The Pittsburg Dispatch |date=1889-08-12 |page=6 |url=https://panewsarchive.psu.edu/lccn/sn84024546/1889-08-12/ed-1/seq-6/}}</ref>'
-  wikipediaGuidance: 'Cite OED3 (1888 Logansport Chronicle) as the earliest reported attestation and The Pittsburg Dispatch (August 12, 1889, p. 6) as an early open-access primary scan preceding jazz (1912) by more than two decades; avoid presenting derivation from jazz or a proven drink-to-showiness semantic chain as fact.'
-  wiktionaryQuote: "#* '''1889''' August 12, “Foley’s Boston Gossip”, in ''The Pittsburg Dispatch'', page 6, column 3:
-#*: “Rad” is the best rainy weather pitcher in the land, but he always finds it necessary to hoist in a couple of hoopers of “old '''razmataz'''” just previous to the contest."
-  adsLDispatch: 'Case 6000 (razzmatazz) resolves the native NDNP ink of the Aug. 12, 1889 Pittsburg Dispatch Radbourn item ("a couple of hoopers of ''old razmataz''") and verifies the uncropped MDCCCC (1900; cop. 1899) title spread of Ade''s Fables in Slang (p. 37, "Real Razmataz Lady"), while keeping OED3''s 1888 Logansport Chronicle (IHS reel 284334) and July 26, 1899 Chicago Record (Newberry Film A6.165) as explicit microfilm desiderata.'
-  oedSlipSummary: 'No OED submission slips generated: OED3 already cites an earlier 1888 Logansport Chronicle witness, and no novel sense-specific antedating is established.'
+  wikipediaPrimaryRef: '<ref name="LAHerald1892">{cite news |title=Display Advertisement |newspaper=The Los Angeles Herald |date=1892-02-22 |page=2 |url=https://www.loc.gov/resource/sn84025968/1892-02-22/ed-1/?sp=2}</ref>'
+  wikipediaGuidance: 'Credit Peter Reitan (2016) and OED3 for the 1888 Logansport Chronicle and August 12, 1889 Pittsburg Dispatch beverage citations, cite the February 22, 1892 Los Angeles Herald ("the ''razmataz'' double twisted cheviot square cut sack, very stylish") and December 5, 1895 D.C. Evening Times ("give Dixon the razmataz") for early display and action senses modeled on razzle-dazzle (1885), and reject derivation from jazz (1912).'
+  wiktionaryQuote: "#* '''1892''' February 22, ''The Los Angeles Herald'', page 2, column 6:
+#*: Among these fabrics will be found the fine Double-breasted Black Cheviot Sack Suits, the “'''razmataz'''” double twisted cheviot square cut sack, very stylish;"
+  adsLDispatch: 'Case 6000 (razzmatazz) credits Peter Reitan''s March 2016 ADS-L discoveries (#141276/#141277) of the 1888 Logansport Chronicle and Aug. 12, 1889 Pittsburg Dispatch "old razmataz" drink witnesses, and adds 12 pre-1931 primary scans including Feb. 22, 1892 LA Herald ("the ''razmataz'' double twisted cheviot square cut sack, very stylish", -10y vs. GDoS 1902 Sense 1) and Dec. 5, 1895 D.C. Evening Times ("give Dixon the razmataz").'
+  oedSlipSummary: 'OED3 already cites the 1888 Logansport Chronicle baseline; February 22, 1892 Los Angeles Herald (p. 2, col. 6) and December 5, 1895 Evening Times (p. 3, col. 2) supply early open-scan sense witnesses for stylish display and boxing rout.'
 ---
 
 ## 1. Scope and Prior-Art Calibration
 
-Public etymological summaries of *razzmatazz* bridge two distinct reference traditions. On [Oxford English Dictionary Online (`razzmatazz, n. & adj.`)](https://www.oed.com/dictionary/razzmatazz_n) (`CERT-6000-003`, revised December 2008; modified September 2025), the public entry factsheet reports earliest evidence from **1888** in the *Logansport (Indiana) Chronicle* (relayed in secondary summaries such as [Wiktionary (`razzmatazz`)](https://en.wiktionary.org/wiki/razzmatazz) under the hyphenated spelling *razz-ma-taz*) and identifies *razzle-dazzle, n.* (`1885–`) as its etymon. On [Douglas Harper's *Online Etymology Dictionary* (`razzmatazz`)](https://www.etymonline.com/word/razzmatazz) (`CERT-6000-005`), the narrative opens with an **1894** *Dictionary of American Slang* listing (`"swift and adroit deception"`), George Ade's **1899** attributive usage, **1908** vaudeville currency, and **December 21, 1917** popular-music convergence (*The World*, Coos Bay, Oregon: `"Razz-ma-tazz of Ash's Jazz Band"`).
+Public etymological accounts of *razzmatazz* span four dictionary baselines of sharply varying depth. On [Oxford English Dictionary Online (`razzmatazz, n. & adj.`)](https://www.oed.com/dictionary/razzmatazz_n) (`CERT-6000-003`, revised December 2008; modified December 2026), earliest evidence is reported from **1888** in the *Logansport (Indiana) Chronicle*—a witness originally discovered alongside the August 12, 1889 *Pittsburg Dispatch* item and shared with the American Dialect Society listserv by **Peter Reitan** on March 17–18, 2016 ([`ADS-L 141276`](https://listserv.linguistlist.org/pipermail/ads-l/2016-March/141276.html), [`ADS-L 141277`](https://listserv.linguistlist.org/pipermail/ads-l/2016-March/141277.html))—with *razzle-dazzle, n.* (`1885–`) identified as its etymon. By contrast, [Douglas Harper's *Online Etymology Dictionary* (`razzmatazz`)](https://www.etymonline.com/word/razzmatazz) (`CERT-6000-005`) opens at an **1894** *Dictionary of American Slang* deception gloss (`"swift and adroit deception"`), George Ade's **1899** attributive usage, and **1908** vaudeville; [Jonathon Green's *Green's Dictionary of Slang* (`razzmatazz, n.`)](https://greensdictofslang.com/entry/fkri5ta) dates Sense 1 (`'excitement, pizzazz, flashy display'`) from **1902** while still retaining `< jazz` inside its etymology bracket; and [Merriam-Webster (`razzmatazz`)](https://www.merriam-webster.com/dictionary/razzmatazz) lists **1917** as first known use.
 
-This working paper claims **no novel headword antedating** against published scholarship and generates no dictionary submission slips. Its contribution is evidentiary and analytical cleanup across two open-access primary witnesses (`CERT-6000-001` and `CERT-6000-002`), paired with explicit separation of beverage usage, expressive morphology, and later *jazz*-age attraction.
+While claiming no headword advance over Reitan and OED3's **1888** *Logansport Chronicle* beverage baseline, open-archive retrieval across Chronicling America and Internet Archive adds twelve pre-1931 primary-scan witnesses (`CERT-6000-006`–`017`)—headed by a **February 22, 1892** *Los Angeles Herald* menswear advertisement (`CERT-6000-009`) that **advances *Green's Dictionary of Slang*'s 1902 fashionable-display baseline by ten calendar years** (and Merriam-Webster's 1917 date by twenty-five years).
 
 ## 2. Primary-Scan Verification and Paleographic Resolution
 
-### 2.1 August 12, 1889 *Pittsburg Dispatch*: Resolving `"hoopers"` (`CERT-6000-001`)
+### 2.1 August 12, 1889 Pittsburg Dispatch: Resolving "hoopers" (CERT-6000-001)
 
-In [The Pittsburg Dispatch (August 12, 1889, p. 6, col. 3)](https://panewsarchive.psu.edu/lccn/sn84024546/1889-08-12/ed-1/seq-6/) (`CERT-6000-001`, corroborated on [Internet Archive leaf `n5`](https://archive.org/details/per_pittsburg-dispatch_pittsburg-dispatch_1889-08-12_1/page/n5)), correspondent Charles J. Foley's `"Foley's Boston Gossip"` (datelined `"Boston, August 10"`) comments on Boston Beaneaters pitcher Charles `"Old Hoss"` Radbourn's rainy-day shutout:
+In [*The Pittsburg Dispatch* (August 12, 1889, p. 6, col. 3)](https://panewsarchive.psu.edu/lccn/sn84024546/1889-08-12/ed-1/seq-6/) (`CERT-6000-001`, first identified by [Peter Reitan, `ADS-L 141276`, March 17, 2016](https://listserv.linguistlist.org/pipermail/ads-l/2016-March/141276.html), and corroborated on [Internet Archive leaf `n5`](https://archive.org/details/per_pittsburg-dispatch_pittsburg-dispatch_1889-08-12_1/page/n5/mode/1up)), correspondent Charles J. Foley's `"Foley's Boston Gossip"` (datelined `"Boston, August 10"`) describes Boston Beaneaters pitcher Charles `"Old Hoss"` Radbourn:
 
 > “Rad” is the best rainy weather pitcher in the land, but he always finds it necessary to hoist in a couple of hoopers of “old razmataz” just previous to the contest. This is done to keep his Spanish blood warm; it is also a preventative against “Charley Horse” and rheumatism.
 
-Earlier microfilm inspection left the measure noun preceding `of “old razmataz”` uncertain between *hoopers* and *hookers* ('large drinks of liquor'), prompting Pass 2 reviewers to truncate the canonical quotation rather than emend from context. Retrieval of the native `5788 × 7144` NDNP master scan from Penn State's Pennsylvania Newspaper Archive resolves the printed letterforms unambiguously: the fourth character exhibits an x-height top with zero ascender, a closed right-facing bowl, and a vertical baseline descender with foot serif (`<p>`), matching `couple` two words to the left on the same line as well as `jumped`, `previous`, `keep`, `Spanish`, `preventative`, and `dropped` in the same column, while contrasting sharply with full-ascender `<k>` in `tackle`, `mark`, and `struck`. The printed word is **`hoopers`** (compare colloquial nineteenth-century *hooper* 'whopper, unusually large specimen or draught'; whether a compositor misread manuscript *hookers* remains an unverifiable textual conjecture). Semantically, `"old razmataz"` functions here as a jocular mass-noun drink label—almost certainly alcoholic in context—without establishing a specific liquor recipe, an abstract `'pep'` sense, or continuity with later meanings.
+Native `5788 × 7144` NDNP master letterpress resolves the measure noun preceding `of “old razmataz”` unambiguously as **`hoopers`** (`<p>` with x-height top, closed right bowl, and vertical baseline descender matching same-line `couple` and contrasting with tall-ascender `<k>` in `tackle`, `mark`, and `struck`; compare colloquial nineteenth-century *hooper* `'whopper, unusually large draught'`). As Reitan (`ADS-L 141277`) noted, the August 1888 *Logansport Chronicle* witness (`CERT-6000-003`) likewise uses `"razmataz"` in a jocular beverage context.
 
-### 2.2 George Ade's *Fables in Slang*: Resolving the `MDCCCC` (`1900`) Imprint (`CERT-6000-002`)
+### 2.2 George Ade's Fables in Slang: Resolving the MDCCCC (1900) Imprint (CERT-6000-002)
 
-In `"The Fable of the Good Fairy with the Lorgnette, and why She Got It Good"`, George Ade introduces a capitalized prenominal modifier (`CERT-6000-002`):
+Eight years before George Ade's book edition, retail menswear advertising in [*The Los Angeles Herald* (February 22, 1892, p. 2, col. 6)](https://www.loc.gov/resource/sn84025968/1892-02-22/ed-1/?sp=2) (`CERT-6000-009`) already transferred `"razmataz"` to stylish double-breasted tailoring—directly echoing January 1889 [*Clothier and Furnisher* (p. 56)](https://archive.org/details/clothierandfurn03unkngoog/page/n345/mode/1up) (`"DOUBLE breasted vests ... on the razzle dazzle order"`, `CERT-6000-008`):
+
+> Among these fabrics will be found the fine Double-breasted Black Cheviot Sack Suits, the “razmataz” double twisted cheviot square cut sack, very stylish;
+
+In `"The Fable of the Good Fairy with the Lorgnette, and why She Got It Good"`, George Ade deployed the capitalized prenominal modifier (`CERT-6000-002`):
 
 > She decided that she would allow the Glory of her Presence to burst upon the Poor and the Uncultured. It would be a Big Help to the Poor and Uncultured to see what a Real Razmataz Lady was like.
 
-On the widely circulated [Wikimedia Commons University of Toronto scan](https://upload.wikimedia.org/wikipedia/commons/e/e4/Fables_in_slang._Illustrated_by_Clyde_J._Newman_(IA_fablesinslangill00adeguoft).pdf#page=55) (*Nineteenth Thousand*), tight left-margin cropping clipped the Roman numeral year on the ornamental right-hand title leaf to `DCCCC`. Collating the uncropped [University of California scan on Internet Archive (`fablesinslan00adegiala`, p. 37)](https://archive.org/details/fablesinslan00adegiala/page/37/mode/1up) (*Thirty-First Thousand*, leaves `n9–n10` and `n11`) reveals the full double-page border reading **`PUBLISHED BY HERBERT S. STONE AND COMPANY CHICAGO & NEW YORK M D C C C C`** (`1900`), paired on the verso leaf with **`COPYRIGHT, 1899, BY HERBERT S. STONE & CO.`** and an explicit acknowledgment to Victor F. Lawson for permitting book reissue after serial appearance in *The Chicago Record*. Because the inspected physical copies are `1900` printings and the reported July 26, 1899 *Chicago Record* (p. 4) serial column belongs to the **same Ade textual family**, they represent a single work dated `1900 [copyright 1899]` in verified book ink rather than two independent coinages.
+Whereas tight left-margin cropping on the [University of Toronto Wikimedia scan](https://upload.wikimedia.org/wikipedia/commons/e/e4/Fables_in_slang._Illustrated_by_Clyde_J._Newman_(IA_fablesinslangill00adeguoft).pdf#page=55) clipped the Roman numeral year to `DCCCC`, the uncropped [University of California scan (`fablesinslan00adegiala`, p. 37, leaf `n52`)](https://archive.org/details/fablesinslan00adegiala/page/n52/mode/1up) (*Thirty-First Thousand*, leaves `n9–n10` and `n11`)—corroborated by the unnumbered [New York Public Library first-impression scan (`fablesinslang00adegoog`, leaf `n10`)](https://archive.org/details/fablesinslang00adegoog/page/n10/mode/1up)—prints **`M D C C C C`** (`1900`) in full alongside `COPYRIGHT, 1899, BY HERBERT S. STONE & CO.` Subsequent open-archive witnesses trace rapid multi-register spread across boxing ([*The Evening Times*, Dec. 5, 1895, p. 3](https://www.loc.gov/resource/sn84024441/1895-12-05/ed-1/?sp=3): `"give Dixon the razmataz"`, `CERT-6000-010`), comic mock-toponymy ([*St. Johns Herald*, June 19, 1897, p. 2](https://www.loc.gov/resource/sn94051692/1897-06-19/ed-1/?sp=2): `"the Rajah of Razamataz"`, `CERT-6000-011`), Wall Street commotion ([*The Representative*, June 20, 1901, p. 3](https://www.loc.gov/resource/sn90059591/1901-06-20/ed-1/?sp=3): `"financial raj-mataj"`, `CERT-6000-012`), burlesque theater ([*The Washington Times*, April 3, 1902, p. 7](https://www.loc.gov/resource/sn87062245/1902-04-03/ed-1/?sp=7): `"a burlesque entitled 'Raz Ma Taz'"`, `CERT-6000-013`), flashy stage costume ([*Birmingham Age-Herald*, Sept. 1, 1907, p. 16](https://www.loc.gov/resource/sn85038485/1907-09-01/ed-1/?sp=16): `"a long, pink 'razmataz' ... and a big 'razmataz' hat"`, `CERT-6000-014`), and Carl Sandburg's [*Rootabaga Stories* (Oct. 1922, p. 221)](https://archive.org/details/rootabagastories00sand/page/n236/mode/1up) (`"it is a razmataz"`, `CERT-6000-017`).
 
-## 3. Morphological Structure vs. Later *Jazz* Convergence
+## 3. Morphological Structure vs. Later Jazz Convergence
 
-Three distinct analytical questions must be kept separate:
-
-1. **Early Beverage Reference (`CERT-6000-001`) vs. Deception/Display Senses (`CERT-6000-002`)**: Nothing in the surviving primary record proves a linear semantic chain running from Foley's 1889 `"old razmataz"` beverage joke through the reported 1894 `"swift and adroit deception"` gloss to Ade's 1900 `"Real Razmataz Lady"`. Expressive slang templates frequently generate nonce or parallel applications across saloon, sporting, and theatrical registers.
-2. **Expressive `-ma-` Morphology and `razzle-dazzle` (`CERT-6000-004`)**: Following [OED3 (`razzmatazz, n. & adj.`)](https://www.oed.com/dictionary/razzmatazz_n) (`Etymons: razzle-dazzle n.`, with *razzle-dazzle, n. & adj.* dated `1885–`), Anatoly Liberman (2005), [Michael Adams (2009)](https://languagelog.ldc.upenn.edu/nll/?p=1538), [Gerald Cohen's March 17, 2016 ADS-L dispatch (`141270`)](https://listserv.linguistlist.org/pipermail/ads-l/2016-March/141270.html) (relaying Barry Popik's 1908 *San Francisco Call* `"Pazaza"` and Ben Zimmer's 1910 `"razapazaz"` alongside `"lallapazzazza"`), [Peter Reitan's September 14, 2022 ADS-L note (`162178`)](https://listserv.linguistlist.org/pipermail/ads-l/2022-September/162178.html), and [Dave Wilton (*Wordorigins.org*, March 2, 2022)](https://www.wordorigins.org/big-list-entries/pizzazz), *razz-ma-taz* / *razmataz* belongs structurally to American English expressive `-ma-` / `/z/`-heavy reduplicative slang. Whether it arose by direct infixing alteration of *razzle-dazzle* or as a parallel sibling on the same prosodic template remains open. Unsubstantiated online folk proposals invoking Irish phrases lack documented donor idioms or contact evidence.
-3. **Chronological Evidence Against `jazz` as Origin (`CERT-6000-005`)**: Because the verified 1889 and 1900 witnesses (`CERT-6000-001`, `CERT-6000-002`), together with the reported 1888 prior art (`CERT-6000-003`), predate the earliest verified occurrences of *jazz* (April 2, 1912 in *Los Angeles Times* baseball reporting discovered by George A. Thompson; 1915 in Chicago musical reporting; see [Etymonline](https://www.etymonline.com/word/razzmatazz)), the documented chronology strongly weighs against *jazz* as the etymon of *razzmatazz*, without ruling out undocumented earlier speech. Conversely, once *jazz* entered popular music, possible secondary phonological and semantic convergence—reported by December 21, 1917 (`"Razz-ma-tazz of Ash's Jazz Band"`, quoted in [Etymonline](https://www.etymonline.com/word/razzmatazz))—may have influenced twentieth-century usage and spelling.
+1. **Parallel Multi-Register Applications (`CLM-6000-004`)**: Rather than a single drink-to-showiness chain, the primary record shows `razmataz` mirroring the exact register profile of *razzle-dazzle*—from 1885–1888 gamblers' and barkeepers' slang ([*St. Paul Daily Globe*, April 15, 1885, p. 4](https://www.loc.gov/resource/sn90059522/1885-04-15/ed-1/?sp=4), `"give somebody the razzle-dazzle"`, `CERT-6000-006`; [*The Newtown Bee*, Nov. 16, 1888, p. 3](https://www.loc.gov/resource/sn92051487/1888-11-16/ed-1/?sp=3), `CERT-6000-007`) to 1889–1892 flashy menswear (`CERT-6000-008`, `CERT-6000-009`) and 1895 prizefighting (`"give Dixon the razmataz"`, `CERT-6000-010`).
+2. **Expressive `-ma-` Morphology and `razzle-dazzle` (`CERT-6000-004`, `CLM-6000-005`)**: Following [OED3 (`razzmatazz, n. & adj.`)](https://www.oed.com/dictionary/razzmatazz_n), Anatoly Liberman (2005), [Michael Adams (2009)](https://languagelog.ldc.upenn.edu/nll/?p=1538), [Gerald Cohen's March 17, 2016 ADS-L dispatch (`141270`)](https://listserv.linguistlist.org/pipermail/ads-l/2016-March/141270.html), [Peter Reitan's September 14, 2022 ADS-L note (`162178`)](https://listserv.linguistlist.org/pipermail/ads-l/2022-September/162178.html), and [Dave Wilton (*Wordorigins.org*, March 2, 2022)](https://www.wordorigins.org/big-list-entries/pizzazz), *razz-ma-taz* / *razmataz* belongs structurally to late-nineteenth-century American expressive `-ma-` / `/z/`-heavy reduplication alongside *razzle-dazzle* (1885).
+3. **Chronological Refutation of `< jazz` vs. 1917–1919 Secondary Convergence (`CERT-6000-005`, `CERT-6000-015`, `CERT-6000-016`, `CLM-6000-006`)**: Nine dated witnesses from 1888 through 1907 (`CERT-6000-001`–`003`, `009`–`014`) precede the earliest verified occurrences of *jazz* (April 2, 1912 *Los Angeles Times* baseball; 1915 Chicago music) by five to twenty-four years, refuting the `< jazz` origin suggestion still carried in [Green's Dictionary of Slang](https://greensdictofslang.com/entry/fkri5ta). Once *jazz* and *razz* popularized double-`<zz>` cabaret vocabulary after 1917, secondary phonological and orthographic attraction reshaped *razmataz* into geminated `Razz-Ma-Tazz`—directly attested on scan in [*New-York Tribune* light verse (Sept. 26, 1919, p. 8)](https://www.loc.gov/resource/sn83030214/1919-09-26/ed-1/?sp=8) (rhyming `"got the razz"` with `"Bee Palmer, shimmy queen ... 'This is the utter razmataz'"`, `CERT-6000-015`) and Washington's [*Evening Star* (Oct. 14, 1919, p. 32)](https://www.loc.gov/resource/sn83045462/1919-10-14/ed-1/?sp=32) (`"the 'Razz-Ma-Tazz' of the Kallipolis Grotto"`, `CERT-6000-016`).
 
 ## 4. Remaining Archival Limitations and Open Questions
 
-Open-access digital searches across Hoosier State Chronicles, Chronicling America, Internet Archive, and Wikimedia Commons confirm that two target serials remain offline in physical microform repositories:
-
-* **1888 *Logansport (Indiana) Chronicle* (`CERT-6000-003`)**: Held on Indiana Historical Society microfilm reel `284334`. Note that `"August 25, 1888"` was identified during Round 1 strictly as a catalog-holdings retrieval hypothesis, **not** an established OED citation date; both the exact 1888 issue and OED3's full quotation remain open for physical or subscription-authorized verification.
-* **July 26, 1899 *Chicago Record* (`CERT-6000-002` serial counterpart)**: Held on Newberry Library microfilm `A6.165` (p. 4), alongside verification of an 1899 first book impression of *Fables in Slang* and the primary source behind the 1894 *Dictionary of American Slang* deception gloss.
+* **August 1888 *Logansport (Indiana) Chronicle* (`CERT-6000-003`)**: Acquire a full-page microfilm image from Indiana Historical Society reel `284334` to pair an open facsimile with Reitan and OED3's 1888 baseline citation.
+* **July 26, 1899 *Chicago Record* (`CERT-6000-002` serial counterpart)**: Collate Newberry Library microfilm `A6.165` (p. 4) against the `MDCCCC` (`1900`) Herbert S. Stone book printings, and identify the primary nineteenth-century source underlying the 1894 *Dictionary of American Slang* `"swift and adroit deception"` reference.

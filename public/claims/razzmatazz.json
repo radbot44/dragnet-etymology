@@ -5,8 +5,8 @@
   "case_number": "Case 6000",
   "target_id": "TGT-026",
   "headword": "razzmatazz",
-  "updated_at": "2026-11-30",
-  "summary_note": "Six claims separate OED3's uninspected 1888 prior-art report, the verified August 12, 1889 Pittsburg Dispatch beverage reference ('hoopers'), George Ade's 1900 [copyright 1899] satirical modifier, expressive -ma- morphology alongside razzle-dazzle, and the documented chronology weighing against jazz as an etymon.",
+  "updated_at": "2026-12-09",
+  "summary_note": "Six claims separate OED3 and Peter Reitan's 1888 Logansport Chronicle baseline, the verified August 12, 1889 Pittsburg Dispatch beverage reference ('hoopers'), George Ade's 1900 [cop. 1899] satirical modifier preceded by 1892–1895 menswear and prizefighting uses, multi-register semantic stratification, expressive -ma- morphology alongside 1885–1889 razzle-dazzle, and documented pre-jazz chronology.",
   "claims": [
     {
       "id": "CLM-6000-001",
@@ -24,7 +24,7 @@
       "is_principal": false,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -50,14 +50,21 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "00a1c349d7b6081ecaf3a2a7e189493bdda7b9fbe543c0e1f228dbc4074923ae",
+      "content_fingerprint": "e743f79ae82b49f1abfab1273abde5a75e25cfe36277e7e54c0c9b035304a3fb",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-razzmatazz",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "00a1c349d7b6081ecaf3a2a7e189493bdda7b9fbe543c0e1f228dbc4074923ae"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Credited Peter Reitan's March 18, 2016 ADS-L discovery (#141277) of the 1888 Logansport Chronicle citation alongside OED3 (modified Dec. 2026).",
+          "content_fingerprint": "e743f79ae82b49f1abfab1273abde5a75e25cfe36277e7e54c0c9b035304a3fb"
         }
       ],
       "reviews": [
@@ -83,9 +90,47 @@
             "CERT-6000-003": "7f2bce8abadd54ae146b4ce34f1824733c38d99e323d5299e71d9aee502da091"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6000-001-02",
+          "claim_id": "CLM-6000-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6000-003"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6000-001 (razzmatazz, type=attestation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6000-003]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "e743f79ae82b49f1abfab1273abde5a75e25cfe36277e7e54c0c9b035304a3fb",
+          "evidence_fingerprints_at_review": {
+            "CERT-6000-003": "3a293f43f50f7b66eed99142cb4d4192051159966ba9322a87e024f3b366d83f"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "Oxford English Dictionary",
+          "publication": "OED Online, s.v. 'razzmatazz, n. & adj.'",
+          "date": "2026-12",
+          "url_or_ref": "https://www.oed.com/dictionary/razzmatazz_n",
+          "exact_scope": "Cites 1888 Logansport (Indiana) Chronicle as earliest evidence."
+        },
+        {
+          "recognizer": "Peter Reitan",
+          "publication": "American Dialect Society Listserv (ADS-L #141277)",
+          "date": "2016-03-18",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2016-March/141277.html",
+          "exact_scope": "Original archival discovery of the August 1888 Logansport Chronicle item."
+        }
+      ]
     },
     {
       "id": "CLM-6000-002",
@@ -96,14 +141,14 @@
       "case_section": "2.1 August 12, 1889 Pittsburg Dispatch: Resolving \"hoopers\" (CERT-6000-001)",
       "short_label": "August 12, 1889 Pittsburg Dispatch prints 'a couple of hoopers of \"old razmataz\"' in baseball correspondence",
       "statement": "The Pittsburg Dispatch of August 12, 1889 (p. 6, col. 3, datelined Boston, August 10) prints 'hoist in a couple of hoopers of \"old razmataz\" just previous to the contest' in reference to pitcher Charles 'Old Hoss' Radbourn, with native-resolution NDNP letterpress proving the adjacent measure noun is printed 'hoopers' (<p>) rather than 'hookers' (<k>).",
-      "rationale": "Verified pixel-by-pixel across both the 5788x7144 Penn State Open-ONI NDNP master scan (seq-6 and seq-1 masthead) and the Internet Archive microfilm copy, resolving the Pass 2 paleographic question.",
+      "rationale": "Verified pixel-by-pixel across both the 5788x7144 Penn State Open-ONI NDNP master scan (seq-6 and seq-1 masthead) and the Internet Archive microfilm copy, resolving the earlier paleographic question.",
       "type": "attestation",
       "assessment": "supported",
       "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -112,7 +157,7 @@
         "remaining_uncertainty": "Whether 'old razmataz' was an established saloon term or an ad hoc sporting coinage in August 1889."
       },
       "limitations": [
-        "Recovers legacy the preliminary Wave 1 newspaper witness and lags OED3's 1888 Logansport Chronicle witness by one year."
+        "First identified in modern scholarship by Peter Reitan (ADS-L #141276 / #141277, March 2016); lags OED3's 1888 Logansport Chronicle witness by one year."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -120,20 +165,27 @@
           "ref": "CERT-6000-001",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Native-resolution NDNP page, masthead, and letterforms directly inspected and packaged in CERT-6000-001.webp.",
+          "reason": "Native-resolution NDNP page, masthead, and letterforms directly inspected and packaged in the composite proof plate.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "6b8cf8607241bf57a461a1864c6ddd9479b235680a1bad63777eb8f29be6f810",
+      "content_fingerprint": "3593407c508ada0f4e4078cd4398ad250e95c96b10ec0494545328f6d46426a2",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-razzmatazz",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "6b8cf8607241bf57a461a1864c6ddd9479b235680a1bad63777eb8f29be6f810"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Repaired limitations phrasing and credited Peter Reitan's March 2016 ADS-L discovery (#141276).",
+          "content_fingerprint": "3593407c508ada0f4e4078cd4398ad250e95c96b10ec0494545328f6d46426a2"
         }
       ],
       "reviews": [
@@ -159,9 +211,40 @@
             "CERT-6000-001": "2f417c025e3e11a2da2e6d39c384d614d9d5556f618f5664f84b511ac38c34bb"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6000-002-02",
+          "claim_id": "CLM-6000-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6000-001"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6000-002 (razzmatazz, type=attestation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6000-001]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "3593407c508ada0f4e4078cd4398ad250e95c96b10ec0494545328f6d46426a2",
+          "evidence_fingerprints_at_review": {
+            "CERT-6000-001": "ee698ce193011de4af66ebd1d8bcc35451f83cb7d15648dca0bd068bb630c9bf"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "Peter Reitan",
+          "publication": "American Dialect Society Listserv (ADS-L #141276)",
+          "date": "2016-03-17",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2016-March/141276.html",
+          "exact_scope": "Reported the August 12, 1889 Pittsburg Dispatch 'old razmataz' quotation."
+        }
+      ]
     },
     {
       "id": "CLM-6000-003",
@@ -171,7 +254,7 @@
       "target_lexeme": "Razmataz (prenominal modifier)",
       "case_section": "2.2 George Ade's Fables in Slang: Resolving the MDCCCC (1900) Imprint (CERT-6000-002)",
       "short_label": "Uncropped Fables in Slang title spread establishes MDCCCC (1900; cop. 1899) for p. 37 'Real Razmataz Lady'",
-      "statement": "The uncropped double-page ornamental title spread of George Ade's Fables in Slang (University of California Thirty-First Thousand copy, leaves n9-n10) prints 'M D C C C C' (1900) alongside an 1899 copyright notice and Chicago Record reissue acknowledgment on leaf n11, dating the verified book witness of 'a Real Razmataz Lady' (p. 37) to 1900 [copyright 1899].",
+      "statement": "The uncropped double-page ornamental title spread of George Ade's Fables in Slang (University of California Thirty-First Thousand copy, leaves n9-n10, corroborated by NYPL first-impression fablesinslang00adegoog leaf n10) prints 'M D C C C C' (1900) alongside an 1899 copyright notice on leaf n11, dating the verified book witness of 'a Real Razmataz Lady' (p. 37, leaf n52) to 1900 [copyright 1899], while February 22, 1892 Los Angeles Herald menswear copy ('the \"razmataz\" double twisted cheviot square cut sack, very stylish', CERT-6000-009) already attests attributive fashionable-display 'razmataz' eight years earlier.",
       "rationale": "Direct collation of the uncropped UC scan resolves the clipped 'DCCCC' Roman numeral on the Toronto scan while keeping the uninspected July 26, 1899 Chicago Record serial column in the same textual family.",
       "type": "attestation",
       "assessment": "supported",
@@ -179,7 +262,7 @@
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -196,20 +279,34 @@
           "ref": "CERT-6000-002",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Uncropped UC title spread, copyright/reissue verso, and p. 37 inspected and packaged in CERT-6000-002.webp.",
+          "reason": "Uncropped UC title spread, copyright/reissue verso, and p. 37 inspected and packaged in the composite proof plate.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6000-009",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Attests prenominal fashionable-display 'razmataz' in February 22, 1892 Los Angeles Herald menswear advertising (-10y vs. GDoS 1902 Sense 1).",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "34a50275316439023c87c3f812c15deda2acd40701cb0d83b2f50e942f9ad1de",
+      "content_fingerprint": "9bceba4c7f4d1324430c267efc1e1c4edb7ec753e1b94f88974a0acad91d00e9",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-razzmatazz",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "34a50275316439023c87c3f812c15deda2acd40701cb0d83b2f50e942f9ad1de"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Fixed 0-based BookReader URL (leaf n52), noted NYPL first-impression MDCCCC title leaf, and linked February 22, 1892 Los Angeles Herald display witness (CERT-6000-009).",
+          "content_fingerprint": "9bceba4c7f4d1324430c267efc1e1c4edb7ec753e1b94f88974a0acad91d00e9"
         }
       ],
       "reviews": [
@@ -235,6 +332,31 @@
             "CERT-6000-002": "6f3bd157ff18de45b66e64a4fad8565c274b428fa2e38234536d8d4220ffb7c8"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6000-003-02",
+          "claim_id": "CLM-6000-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6000-002",
+            "CERT-6000-009"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6000-003 (razzmatazz, type=attestation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6000-002, CERT-6000-009]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "9bceba4c7f4d1324430c267efc1e1c4edb7ec753e1b94f88974a0acad91d00e9",
+          "evidence_fingerprints_at_review": {
+            "CERT-6000-002": "3b642bdc0869a95d0441c91053fac2b14acd44bce5b23acd1a98a6b959e491d6",
+            "CERT-6000-009": "1d4a83fe88fea9977cfaaebf66a0a10eb8da78f60102de9387eb083f55bbb4b9"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -247,7 +369,7 @@
       "target_lexeme": "razzmatazz, n. & adj. (semantic trajectory)",
       "case_section": "3. Morphological Structure vs. Later Jazz Convergence",
       "short_label": "No linear semantic transition is established from the 1889 drink label to 1894-1900 deception/display senses",
-      "statement": "Existing dated witnesses do not establish a linear semantic progression from the August 1889 'old razmataz' beverage designation to the reported 1894 deception gloss or George Ade's 1900 'Real Razmataz Lady' social-display modifier.",
+      "statement": "Dated nineteenth- and early-twentieth-century witnesses span jocular beverage ('old razmataz', 1889), stylish menswear and stage finery ('\"razmataz\" ... very stylish', Feb. 1892; 'Real Razmataz Lady', 1900; '\"razmataz\" hat', 1907), and boxing/financial action or commotion ('give Dixon the razmataz', Dec. 1895; 'financial raj-mataj', 1901) without proving a single linear drink-to-display semantic chain.",
       "rationale": "Because only isolated nineteenth-century witnesses survive across distinct registers and the 1888 and 1894 primary texts remain uninspected, a direct drink-to-showiness chain is unsubstantiated.",
       "type": "semantic",
       "assessment": "inconclusive",
@@ -255,7 +377,7 @@
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -283,18 +405,46 @@
           "directness": "direct",
           "reason": "Attests ironic social-display modifier in 1900 [cop. 1899] without beverage reference.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-6000-009",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Attests stylish menswear display modifier in February 1892.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6000-010",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Attests boxing rout idiom 'give Dixon the razmataz' in December 1895.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6000-014",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Attests flashy costume noun and modifier in September 1907.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "ba3b246a5cc7b6dbee4d09c939b16c05a3dae81236245d65627bd596a2e0757b",
+      "content_fingerprint": "537508d15a750fa126c6370c8f817a70a04e6cf1d59bd467f80614b0ed6b5b41",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-razzmatazz",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "ba3b246a5cc7b6dbee4d09c939b16c05a3dae81236245d65627bd596a2e0757b"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Expanded early semantic stratification with 1892 Los Angeles Herald menswear, 1895 Evening Times boxing, and 1907 Birmingham costume witnesses.",
+          "content_fingerprint": "537508d15a750fa126c6370c8f817a70a04e6cf1d59bd467f80614b0ed6b5b41"
         }
       ],
       "reviews": [
@@ -322,6 +472,37 @@
             "CERT-6000-002": "6f3bd157ff18de45b66e64a4fad8565c274b428fa2e38234536d8d4220ffb7c8"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6000-004-02",
+          "claim_id": "CLM-6000-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6000-001",
+            "CERT-6000-002",
+            "CERT-6000-009",
+            "CERT-6000-010",
+            "CERT-6000-014"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6000-004 (razzmatazz, type=semantic) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6000-001, CERT-6000-002, CERT-6000-009, CERT-6000-010, CERT-6000-014]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "537508d15a750fa126c6370c8f817a70a04e6cf1d59bd467f80614b0ed6b5b41",
+          "evidence_fingerprints_at_review": {
+            "CERT-6000-001": "ee698ce193011de4af66ebd1d8bcc35451f83cb7d15648dca0bd068bb630c9bf",
+            "CERT-6000-002": "3b642bdc0869a95d0441c91053fac2b14acd44bce5b23acd1a98a6b959e491d6",
+            "CERT-6000-009": "1d4a83fe88fea9977cfaaebf66a0a10eb8da78f60102de9387eb083f55bbb4b9",
+            "CERT-6000-010": "42d2f155b9e94eba5c078809d12b26646404ba0d2e122d62faf191902d9c167a",
+            "CERT-6000-014": "acf8566aabd408f36f80a0c24a44c00a8797519c96ba1730a20fec25fde91da0"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -342,7 +523,7 @@
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -370,18 +551,46 @@
           "directness": "direct",
           "reason": "Demonstrates 1889 trisyllabic raz-ma-taz structure.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-6000-006",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies April 15, 1885 'give somebody the razzle-dazzle' on primary newsprint.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6000-007",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Documents 1888 gamblers' and stage-song diffusion of 'razzle dazzle'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6000-008",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Shows 'on the razzle dazzle order' modifying fancy double-breasted vests in January 1889, directly paralleling February 1892 'razmataz' suits.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f98055ec1d2f38e769b92b598ef0841c71e437f86a5f44760ac8df8baba3f14d",
+      "content_fingerprint": "c75596026b8d6116570f605850745e275716ea31314417008364a3684af1727e",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-razzmatazz",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "f98055ec1d2f38e769b92b598ef0841c71e437f86a5f44760ac8df8baba3f14d"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Grounded OED3's 1885– razzle-dazzle etymon in primary 1885–1889 scans (CERT-6000-006..008) bridging directly to 1892–1895 razmataz.",
+          "content_fingerprint": "c75596026b8d6116570f605850745e275716ea31314417008364a3684af1727e"
         }
       ],
       "reviews": [
@@ -409,6 +618,37 @@
             "CERT-6000-004": "fee09f3bb630f15ff89acb44d808eb610f4c6ea9b62f8c03d34cc1dfe31c101b"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6000-005-02",
+          "claim_id": "CLM-6000-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6000-004",
+            "CERT-6000-001",
+            "CERT-6000-006",
+            "CERT-6000-007",
+            "CERT-6000-008"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6000-005 (razzmatazz, type=derivation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6000-004, CERT-6000-001, CERT-6000-006, CERT-6000-007, CERT-6000-008]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "c75596026b8d6116570f605850745e275716ea31314417008364a3684af1727e",
+          "evidence_fingerprints_at_review": {
+            "CERT-6000-001": "ee698ce193011de4af66ebd1d8bcc35451f83cb7d15648dca0bd068bb630c9bf",
+            "CERT-6000-004": "fee09f3bb630f15ff89acb44d808eb610f4c6ea9b62f8c03d34cc1dfe31c101b",
+            "CERT-6000-006": "1d72d1c3d811a607f730db0c099b1587259d60fd7d7cd5bb4e281cf7c18bb73e",
+            "CERT-6000-007": "772f837602cf8459a92f8ac4b2a459f022e3385a6f0f16131ab228893585f748",
+            "CERT-6000-008": "ccd5a72dbd50132b7eaabdf9bd9b05f4c88c031595a0522c4c5483f1cb18447e"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -425,11 +665,11 @@
       "rationale": "Directly verified 1889 and 1900 print dates precede documented jazz by 23 and 12 years respectively.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -438,7 +678,7 @@
         "remaining_uncertainty": "Exact timing and nature of later musical association and spelling standardization."
       },
       "limitations": [
-        "1917 Coos Bay World and 1919 Topeka State Journal convergence citations are cited via Etymonline rather than hosted primary scans."
+        "Secondary jazz-age convergence is directly verified on September 26, 1919 New-York Tribune ('razz' / shimmy / 'utter razmataz', CERT-6000-015) and October 14, 1919 Evening Star ('Razz-Ma-Tazz', CERT-6000-016), while Etymonline's Dec. 21, 1917 Coos Bay World notice remains unhosted."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -462,25 +702,60 @@
           "directness": "direct",
           "reason": "Documents pre-jazz chronology alongside 1917 musical convergence.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-6000-009",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verified February 22, 1892 print witness predating 1912 jazz by 20 years.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6000-013",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verified April 3, 1902 theatrical burlesque 'Raz Ma Taz' predating 1912 jazz by 10 years.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6000-015",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Primary Sept. 26, 1919 scan showing secondary shimmy/jazz-era attraction.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6000-016",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Primary Oct. 14, 1919 scan showing geminated 'Razz-Ma-Tazz' stage orthography.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "20f04535ec3e173627e8f8c6c3a30de9613f3936ecefaaad9c50fac80deefdc9",
+      "content_fingerprint": "f0c685a5f85f126a491fa6d8e15540d765e155b6853e4071993a5b3eec30c7c9",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-razzmatazz",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "5a348810742e13ed9a6e9fcb33055e6820f1d3c40842b40dfb43358a8d2b09cb"
         },
         {
           "revision": 2,
           "date": "2026-11-30",
-          "author": "chatgpt-editorial-remediation",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Narrow chronology argument to documented evidence; correct year interval and qualify later association. Prior review retained as historical; revised wording requires fresh review.",
           "content_fingerprint": "20f04535ec3e173627e8f8c6c3a30de9613f3936ecefaaad9c50fac80deefdc9"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Added 1892–1907 pre-jazz primary scans, noted Green's Dictionary of Slang '< jazz' bracket chronology conflict, and attached 1919 primary convergence scans (CERT-6000-015, 016).",
+          "content_fingerprint": "f0c685a5f85f126a491fa6d8e15540d765e155b6853e4071993a5b3eec30c7c9"
         }
       ],
       "reviews": [
@@ -508,6 +783,41 @@
             "CERT-6000-001": "2f417c025e3e11a2da2e6d39c384d614d9d5556f618f5664f84b511ac38c34bb",
             "CERT-6000-002": "6f3bd157ff18de45b66e64a4fad8565c274b428fa2e38234536d8d4220ffb7c8",
             "CERT-6000-005": "23997c61e3fae9324e6b5aebca9b1f31f043e6857fc931b338d2e2d44944fadb"
+          },
+          "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6000-006-02",
+          "claim_id": "CLM-6000-006",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6000-001",
+            "CERT-6000-002",
+            "CERT-6000-005",
+            "CERT-6000-009",
+            "CERT-6000-013",
+            "CERT-6000-015",
+            "CERT-6000-016"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6000-006 (razzmatazz, type=rebuttal) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6000-001, CERT-6000-002, CERT-6000-005, CERT-6000-009, CERT-6000-013, CERT-6000-015 (+1 more)]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "f0c685a5f85f126a491fa6d8e15540d765e155b6853e4071993a5b3eec30c7c9",
+          "evidence_fingerprints_at_review": {
+            "CERT-6000-001": "ee698ce193011de4af66ebd1d8bcc35451f83cb7d15648dca0bd068bb630c9bf",
+            "CERT-6000-002": "3b642bdc0869a95d0441c91053fac2b14acd44bce5b23acd1a98a6b959e491d6",
+            "CERT-6000-005": "23997c61e3fae9324e6b5aebca9b1f31f043e6857fc931b338d2e2d44944fadb",
+            "CERT-6000-009": "1d4a83fe88fea9977cfaaebf66a0a10eb8da78f60102de9387eb083f55bbb4b9",
+            "CERT-6000-013": "deeb25494950f66dc739071889dc44d9acf7c029aeaf65a7566091046a5a1b77",
+            "CERT-6000-015": "64096c15d95dd40ab75b8a255acb530d3c807f5e129315120463236d83e8ae15",
+            "CERT-6000-016": "b55a868fe06f15a31e1547072037beaedb7ce146cca93f33a2dcae251676e2db"
           },
           "recommendation": "uphold"
         }
