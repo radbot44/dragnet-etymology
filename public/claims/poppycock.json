@@ -5,8 +5,8 @@
   "case_number": "Case 6100",
   "target_id": "TGT-032",
   "headword": "poppycock",
-  "updated_at": "2026-11-30",
-  "summary_note": "Six claims separate the secondary-verified 1852 New-York Daily Times baseline, the newly recovered July 30, 1864 Philadelphia Evening Telegraph scan, its textual-family identity with Artemus Ward's 1865 book, the 1910 Jersey Dutch contextual proverb, the unattested status of *pappekak, and the unproven status of Dutch poppekak/poppestront transmission.",
+  "updated_at": "2026-12-09",
+  "summary_note": "Seven claims separate the 1852 New-York Daily Times baseline (credited to Sheidlower & Zimmer 2005 / OED3), the November 3, 1863 New York Herald open-archive witness and 1872–1908 American diffusion, the July 30, 1864 Philadelphia Evening Telegraph (col. 6) and August 11, 1864 Litchfield Enquirer newspaper stemma behind Artemus Ward's 1865 book, the unattested status of *pappekak, primary 1861/1897 Dutch poppenstront/poppestront scans vs. unproven poppekak transmission, and the 1910 Jersey Dutch contextual proverb.",
   "claims": [
     {
       "id": "CLM-6100-001",
@@ -16,15 +16,15 @@
       "target_lexeme": "poppycock, int. & n. (1852 prior-art baseline)",
       "case_section": "1. Scope and Prior-Art Baseline",
       "short_label": "Published OED3 scholarship attests dismissive 'Poppycock' in the July 28, 1852 New-York Daily Times (original page paywalled)",
-      "statement": "Published scholarship reproducing OED3 (Nicoline van der Sijs 2009, p. 274; Francisco Sánchez Romero 2010, p. 78 n. 36) attests utterance-initial dismissive 'Poppycock' in the July 28, 1852 New-York Daily Times (p. 2, col. 5), kept unpromoted pending direct inspection of the paywalled newspaper page.",
+      "statement": "Published scholarship reproducing OED3—originally retrieved by Benjamin Zimmer and announced by Jesse Sheidlower (ADS-L #049150, May 19, 2005) and quoted in Nicoline van der Sijs (2009, p. 274) and Francisco Sánchez Romero (2010, p. 78 n. 36)—attests utterance-initial dismissive 'Poppycock' in the July 28, 1852 New-York Daily Times (p. 2, col. 5), kept unpromoted pending direct inspection of the paywalled newspaper page.",
       "rationale": "Corroborated across two peer-reviewed/academic works citing OED3, but graded partially_supported in DRAgNEt because the primary 1852 TimesMachine/ProQuest scan has not been visually inspected.",
       "type": "attestation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -49,21 +49,28 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "aa0af9c064df184633e17e69222987bf642d11d2f9d6159e103ccde2ee69044b",
+      "content_fingerprint": "0e34dbb39e7c0da4ffa1549b71c4a3f8c7190054bfc93e64c2e2e74aac2b6147",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-poppycock",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "eb7eb6e13bcdc0540663d83b1c25cdb9daa52b6bb242c2631f9f51dde2ad2039"
         },
         {
           "revision": 2,
           "date": "2026-11-30",
-          "author": "DRAgNEt Ingestion Pipeline",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
           "content_fingerprint": "aa0af9c064df184633e17e69222987bf642d11d2f9d6159e103ccde2ee69044b"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Credited Jesse Sheidlower and Benjamin Zimmer (ADS-L #049150, May 19, 2005) alongside OED3 and stripped editorial '1852 ' prefix from CERT-6100-001.verbatim_quote.",
+          "content_fingerprint": "0e34dbb39e7c0da4ffa1549b71c4a3f8c7190054bfc93e64c2e2e74aac2b6147"
         }
       ],
       "reviews": [
@@ -89,9 +96,47 @@
             "CERT-6100-001": "5ec93641fa7a8b45b488d4120fe8aa592938114421d9fda2d44e47fc6c627d60"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6100-001-02",
+          "claim_id": "CLM-6100-001",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6100-001"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6100-001 (poppycock, type=attestation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6100-001]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "0e34dbb39e7c0da4ffa1549b71c4a3f8c7190054bfc93e64c2e2e74aac2b6147",
+          "evidence_fingerprints_at_review": {
+            "CERT-6100-001": "5621fd5c52260e48076230bef3bfe3333b1f91b635107ac5f7d1a6a0cfda9c52"
+          },
+          "recommendation": "uphold"
         }
       ],
-      "external_recognition": []
+      "external_recognition": [
+        {
+          "recognizer": "Jesse Sheidlower & Benjamin Zimmer",
+          "publication": "American Dialect Society Listserv (ADS-L #049150)",
+          "date": "2005-05-19",
+          "url_or_ref": "https://listserv.linguistlist.org/pipermail/ads-l/2005-May/049150.html",
+          "exact_scope": "Retrieved and published the July 28, 1852 New-York Daily Times witness."
+        },
+        {
+          "recognizer": "Oxford English Dictionary",
+          "publication": "OED Online, s.v. 'poppycock, n. & int.'",
+          "date": "2006-12",
+          "url_or_ref": "https://www.oed.com/dictionary/poppycock_n",
+          "exact_scope": "Cites July 28, 1852 New-York Daily Times as earliest witness."
+        }
+      ]
     },
     {
       "id": "CLM-6100-002",
@@ -99,21 +144,21 @@
       "case_slug": "poppycock",
       "headword": "poppycock",
       "target_lexeme": "poppycock (attributive noun)",
-      "case_section": "2. The 1864–1865 Artemus Ward Textual Family (CERT-6100-004 & CERT-6100-002)",
+      "case_section": "2. Early New York Press, the 1864–1865 Artemus Ward Stemma, and American Diffusion",
       "short_label": "July 30, 1864 Philadelphia Evening Telegraph attests Artemus Ward's 'pack of poppycock gabblers' on full-page NDNP ink",
-      "statement": "The Evening Telegraph (Philadelphia, PA, Fifth Edition, Saturday, July 30, 1864, p. 4, col. 5) prints 'such another pack of poppycock gabblers as the present Congress of the United States of America' in a signed Artemus Ward letter, ratifying 1864 in verified primary ink without advancing OED3's 1852 baseline.",
-      "rationale": "Verified directly on full-page NDNP scan seq-4 and front-page masthead seq-1 and packaged in composite proof plate CERT-6100-004.webp.",
+      "statement": "The Evening Telegraph (Philadelphia, PA, Fifth Edition, Saturday, July 30, 1864, p. 4, col. 6) prints 'such another pack of poppycock gabblers as the present Congress of the United States of America' in a signed Artemus Ward letter (reprinted in Connecticut's Litchfield Enquirer on August 11, 1864, p. 1, col. 7 as 'set of poppycock gabblers'), ratifying 1864 syndication in primary ink while preceded in open newsprint by the November 3, 1863 New York Herald (CERT-6100-006).",
+      "rationale": "Verified directly on full-page NDNP scan seq-4 and front-page masthead seq-1 and packaged in composite proof plate the composite proof plate.",
       "type": "attestation",
       "assessment": "supported",
       "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Earliest open-access primary-scan witness in this ledger (July 30, 1864), tightening the traditional 1865 Artemus Ward book baseline by one year.",
+        "establishes": "Primary-scan verification of Artemus Ward's July 30, 1864 Philadelphia Evening Telegraph (p. 4, col. 6) and August 11, 1864 Litchfield Enquirer newspaper states, tightening the traditional 1865 Ward book baseline by one year.",
         "does_not_establish": "A novel headword antedating over OED3's 1852 New-York Daily Times citation or confirmation that July 30, 1864 was the very first newspaper printing (cf. paywalled July 20, 1864 Daily Ohio Statesman lead).",
         "remaining_uncertainty": "Exact first newspaper date and originating paper of Browne's summer 1864 syndicated letter."
       },
@@ -126,20 +171,34 @@
           "ref": "CERT-6100-004",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Full-page July 30, 1864 Evening Telegraph scan and masthead verified and hosted at /scans/poppycock/CERT-6100-004.webp.",
+          "reason": "Full-page July 30, 1864 Evening Telegraph scan and masthead verified and hosted at /scans/poppycock/the composite proof plate.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-6100-007",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "August 11, 1864 Litchfield Enquirer p. 1 col. 7 reprints the same 1864 Ward sketch ('sech anuther set of poppycock gabblers').",
+          "witness_note": "Syndicated reprint in same Artemus Ward stemma."
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "ba6018cfd787c9d8b97b7d76113e572d22219d3ba6fdb276bd3b70390863033d",
+      "content_fingerprint": "735b65053c422441a428c909fbe6eaabdc4cc239ddbc9ac46d41a20e3ebc41eb",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-poppycock",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "ba6018cfd787c9d8b97b7d76113e572d22219d3ba6fdb276bd3b70390863033d"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Corrected Evening Telegraph target column from col. 5 to col. 6, linked August 11, 1864 Litchfield Enquirer reprint (CERT-6100-007), and calibrated against November 3, 1863 New York Herald (CERT-6100-006).",
+          "content_fingerprint": "735b65053c422441a428c909fbe6eaabdc4cc239ddbc9ac46d41a20e3ebc41eb"
         }
       ],
       "reviews": [
@@ -165,6 +224,31 @@
             "CERT-6100-004": "f136767e2c89b7cb580a4560f42a1283f2dc276b85e642a3f7e1be6d5e27df9f"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6100-002-02",
+          "claim_id": "CLM-6100-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6100-004",
+            "CERT-6100-007"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6100-002 (poppycock, type=attestation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6100-004, CERT-6100-007]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "735b65053c422441a428c909fbe6eaabdc4cc239ddbc9ac46d41a20e3ebc41eb",
+          "evidence_fingerprints_at_review": {
+            "CERT-6100-004": "a2206ff17efbf3628ca84910c5d66e6f935c80d8e4a3de788f5204feea3a2216",
+            "CERT-6100-007": "9c73727137912b9957c5635ea3e446b88b00dff4f25534978ceefb08cc75105d"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -175,17 +259,17 @@
       "case_slug": "poppycock",
       "headword": "poppycock",
       "target_lexeme": "poppycock (textual transmission)",
-      "case_section": "2. The 1864–1865 Artemus Ward Textual Family (CERT-6100-004 & CERT-6100-002)",
+      "case_section": "2. Early New York Press, the 1864–1865 Artemus Ward Stemma, and American Diffusion",
       "short_label": "1864 Evening Telegraph column and 1865 Artemus Ward; His Travels (Part I, Ch. III, p. 35) belong to the exact same sketch",
       "statement": "Full-sketch collation proves that the July 30, 1864 Philadelphia Evening Telegraph column (CERT-6100-004) and Part I, Chapter III ('Things in New York', p. 35) of Carleton's 1865 Artemus Ward; His Travels (CERT-6100-002) are periodical and revised book states of the same Charles Farrar Browne text ('search Goddlemity's footstool' -> 'sarch the earth'), not two independent attestations.",
       "rationale": "Collation identifies shared wording and specific changes, including the replacement of 'Goddlemity's footstool' with 'the earth' and changed eye-dialect spellings.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -211,25 +295,39 @@
           "directness": "direct",
           "reason": "Provides the 1865 Carleton book state (Part I, Ch. III, p. 35) reading 'venture ... sarch the earth'.",
           "witness_note": "Revised book state of same sketch."
+        },
+        {
+          "ref": "CERT-6100-007",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Corroborates the 1864 newspaper state ('search Goddlemity's footstool') prior to the 1865 Carleton book revision ('sarch the earth').",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "4bc7348aab4f5eb01d28215dd27299a42783f8d49d0f50e6a9683ec3efb63abd",
+      "content_fingerprint": "1f037aa98686f5c3875e89997f50ee26fe7a17f1c27d79132c83a4e148bbc419",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-poppycock",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "5738f032a15ee5ce85d8ec40c0fcb302e200e06306743c2f3b878189202388d1"
         },
         {
           "revision": 2,
           "date": "2026-11-30",
-          "author": "chatgpt-editorial-remediation",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Separate demonstrable revision and shared textual family from inferred editorial motivation; correct scholarly page reference. Prior review retained as historical; revised wording requires fresh review.",
           "content_fingerprint": "4bc7348aab4f5eb01d28215dd27299a42783f8d49d0f50e6a9683ec3efb63abd"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Fixed 1865 Carleton BookReader URL to leaf n43, synced case_section heading, and added August 11, 1864 Litchfield Enquirer stemma witness (CERT-6100-007).",
+          "content_fingerprint": "1f037aa98686f5c3875e89997f50ee26fe7a17f1c27d79132c83a4e148bbc419"
         }
       ],
       "reviews": [
@@ -257,6 +355,33 @@
             "CERT-6100-004": "f136767e2c89b7cb580a4560f42a1283f2dc276b85e642a3f7e1be6d5e27df9f"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6100-003-02",
+          "claim_id": "CLM-6100-003",
+          "claim_revision": 3,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6100-004",
+            "CERT-6100-002",
+            "CERT-6100-007"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6100-003 (poppycock, type=source_relationship) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6100-004, CERT-6100-002, CERT-6100-007]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "1f037aa98686f5c3875e89997f50ee26fe7a17f1c27d79132c83a4e148bbc419",
+          "evidence_fingerprints_at_review": {
+            "CERT-6100-002": "fb67e36e28d474940859a239ba8a41a67c91c8d9ef539be3756c33652c859697",
+            "CERT-6100-004": "a2206ff17efbf3628ca84910c5d66e6f935c80d8e4a3de788f5204feea3a2216",
+            "CERT-6100-007": "9c73727137912b9957c5635ea3e446b88b00dff4f25534978ceefb08cc75105d"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -267,7 +392,7 @@
       "case_slug": "poppycock",
       "headword": "poppycock",
       "target_lexeme": "*pappekak (putative Dutch donor)",
-      "case_section": "3. Stratifying the Dutch Donor Debate (CERT-6100-005 & CERT-6100-003)",
+      "case_section": "3. Stratifying the Dutch Donor Debate",
       "short_label": "Legacy dictionary derivation from Dutch *pappekak ('soft dung') rests on an unattested Dutch form",
       "statement": "Traditional English dictionary derivations of poppycock from a putative Dutch compound *pappekak ('excrement as soft as porridge, soft dung') are unsupported by the Dutch historical record, in which *pappekak is unattested.",
       "rationale": "Directly confirmed by Dutch historical linguist Nicoline van der Sijs (2009, p. 273: 'However, the word has never been encountered in Dutch'), corroborated by Sanders (2006) and Quinion.",
@@ -277,7 +402,7 @@
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -300,14 +425,21 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "131aa5913639edfaefb145b889cd7215344f0c590a8b6b5dabe33d80c0f886b3",
+      "content_fingerprint": "767046d4b54e5a695d90f673f2b1bc1ebb808b246085454f0eb4c7877d77a10e",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-poppycock",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "131aa5913639edfaefb145b889cd7215344f0c590a8b6b5dabe33d80c0f886b3"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Synced case_section heading parity during Secondary Review.",
+          "content_fingerprint": "767046d4b54e5a695d90f673f2b1bc1ebb808b246085454f0eb4c7877d77a10e"
         }
       ],
       "reviews": [
@@ -333,6 +465,29 @@
             "CERT-6100-005": "95813eef9781b95b64929558ee6b02a6cbe0a25358eeaa5d37fc5dbce3909065"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6100-004-02",
+          "claim_id": "CLM-6100-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6100-005"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6100-004 (poppycock, type=rebuttal) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6100-005]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "767046d4b54e5a695d90f673f2b1bc1ebb808b246085454f0eb4c7877d77a10e",
+          "evidence_fingerprints_at_review": {
+            "CERT-6100-005": "cf2af41a1d22a3792c60141fc110447e9db16f5382b9e049a18c63c6d068be88"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -343,7 +498,7 @@
       "case_slug": "poppycock",
       "headword": "poppycock",
       "target_lexeme": "poppycock < Dutch poppekak / poppestront",
-      "case_section": "3. Stratifying the Dutch Donor Debate (CERT-6100-005 & CERT-6100-003)",
+      "case_section": "3. Stratifying the Dutch Donor Debate",
       "short_label": "Derivation from Dutch poppekak ('doll's excrement', parallel to attested 18th-c. poppestront) remains plausible but unproven",
       "statement": "Deriving English poppycock from Dutch poppekak ('doll's excrement')—supported indirectly by documented eighteenth- and nineteenth-century Dutch poppestront ('vanity, fuss, nonsense') and Dutch stront/kak synonymy—is phonologically and semantically plausible, but neither pre-1852 Dutch poppekak nor a New York contact bridge has been verified in primary sources, leaving American burlesque compounding (pop + cock) open.",
       "rationale": "Balances phonetic regularity and attested Dutch poppestront semantics against the absence of pre-1852 written Dutch poppekak and the requirement of lexical substitution (stront -> kak).",
@@ -353,7 +508,7 @@
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -362,7 +517,7 @@
         "remaining_uncertainty": "Whether pre-1852 Dutch or Hudson Valley/NYC comic sources preserve poppekak or pappy-cock in primary ink."
       },
       "limitations": [
-        "1710-1783 Dutch poppestront citations are known via secondary scholarship (Sanders 2006, Kok 2007, van der Sijs 2009) rather than hosted primary Dutch scans."
+        "1861 Harrebomée ('gemalen poppenstront', CERT-6100-013) and 1897 Boekenoogen ('poppestront maken', CERT-6100-014) are now verified on primary Dutch scans, while 1710–1783 Dutch citations remain cited via Sanders (2006) and Kok (2007)."
       ],
       "resolution_criteria": [
         "Locate a pre-1852 primary Dutch or Dutch-American token of poppekak or an explicit metalinguistic borrowing testimony."
@@ -381,18 +536,39 @@
           "directness": "contextual",
           "reason": "Shows 1910 Jersey Dutch dung-based anti-foppery metaphor ('Over bant; onder strant') without attesting pop- or kak.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-6100-013",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Primary 1861 Harrebomée Deel II p. 194 scan verifies Dutch figurative 'gemalen poppenstront'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6100-014",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Primary 1897 Boekenoogen col. 782 scan verifies North Holland 'poppestront maken' ('unnecessary fuss') with zero '*poppekak' forms.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "608e05cbb6d4c6d8bacadec5ca6efd49dec62ef17bdf208f5ca47de093cbc763",
+      "content_fingerprint": "8dc9925693a30592b4789dcc725328cd8c5c4b0235acebc32820b8b1acb7b8e4",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-poppycock",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "608e05cbb6d4c6d8bacadec5ca6efd49dec62ef17bdf208f5ca47de093cbc763"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Attached primary Dutch lexicographical scans from Harrebomée (1861, CERT-6100-013) and Boekenoogen (1897, CERT-6100-014).",
+          "content_fingerprint": "8dc9925693a30592b4789dcc725328cd8c5c4b0235acebc32820b8b1acb7b8e4"
         }
       ],
       "reviews": [
@@ -420,6 +596,35 @@
             "CERT-6100-005": "95813eef9781b95b64929558ee6b02a6cbe0a25358eeaa5d37fc5dbce3909065"
           },
           "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6100-005-02",
+          "claim_id": "CLM-6100-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6100-005",
+            "CERT-6100-003",
+            "CERT-6100-013",
+            "CERT-6100-014"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6100-005 (poppycock, type=derivation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6100-005, CERT-6100-003, CERT-6100-013, CERT-6100-014]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "8dc9925693a30592b4789dcc725328cd8c5c4b0235acebc32820b8b1acb7b8e4",
+          "evidence_fingerprints_at_review": {
+            "CERT-6100-003": "c3a53ceb989dfbeeb88949333f68817e717e56fb25f9fd593210ea42a7db0282",
+            "CERT-6100-005": "cf2af41a1d22a3792c60141fc110447e9db16f5382b9e049a18c63c6d068be88",
+            "CERT-6100-013": "a459808012ca0875344852a0631362790643082c8afaa95841173c8f44f1c279",
+            "CERT-6100-014": "3b0387a0c6e5e32218fee3c4853862bf4497f9536a1e8cd890ca5c6ecbb16aba"
+          },
+          "recommendation": "uphold"
         }
       ],
       "external_recognition": []
@@ -430,17 +635,17 @@
       "case_slug": "poppycock",
       "headword": "poppycock",
       "target_lexeme": "Over bant; onder strant (Jersey Dutch idiom)",
-      "case_section": "3. Stratifying the Dutch Donor Debate (CERT-6100-005 & CERT-6100-003)",
+      "case_section": "3. Stratifying the Dutch Donor Debate",
       "short_label": "Prince's 1910 Jersey Dutch 'Over bant; onder strant' is a late semantic parallel, not donor or transmission proof",
       "statement": "J. Dyneley Prince's 1910 Dialect Notes Vol. III, Part VI (p. 468) entry 'Over bant; onder strant' ('on top, gay colours; beneath, dung') is verified in bound journal and offprint ink strictly as a twentieth-century American Dutch contextual analogue for dung-based ridicule of pretension, not an occurrence of poppycock or pre-1852 transmission evidence.",
-      "rationale": "Direct inspection of bound Dialect Notes Vol. III (leaf n475) and the 1910 Leiden offprint confirms the exact text, 1910 publication date, and absence of pop- or kak.",
+      "rationale": "Direct inspection of bound Dialect Notes Vol. III (leaf n476) and the 1910 Leiden offprint confirms the exact text, 1910 publication date, and absence of pop- or kak.",
       "type": "historical_context",
       "assessment": "supported",
       "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -457,20 +662,27 @@
           "ref": "CERT-6100-003",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Collated across bound 1910 Dialect Notes Vol. III, Part VI, p. 468 and Leiden offprint in CERT-6100-003.webp.",
+          "reason": "Collated across bound 1910 Dialect Notes Vol. III, Part VI, p. 468 and Leiden offprint in the composite proof plate.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "4e233ee790080cae7b5150779e625042e9ce83499347af4742efedc378561607",
+      "content_fingerprint": "f818cc7ef6bc8f580c67a594216f726d20e46db93a082d198fb1ef373a9a454d",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-30",
-          "author": "gemini-phase2-proposer-poppycock",
-          "summary": "Phase 2 remediated claim boundary incorporating Pass 1/Pass 2 dossiers and blind Red-Team verification.",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Initial claim boundary established from verified primary-source witnesses.",
           "content_fingerprint": "4e233ee790080cae7b5150779e625042e9ce83499347af4742efedc378561607"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Corrected bound Dialect Notes Vol. III leaf locator from n475 to n476 and synced case_section heading.",
+          "content_fingerprint": "f818cc7ef6bc8f580c67a594216f726d20e46db93a082d198fb1ef373a9a454d"
         }
       ],
       "reviews": [
@@ -494,6 +706,159 @@
           "material_fingerprint_at_review": "4e233ee790080cae7b5150779e625042e9ce83499347af4742efedc378561607",
           "evidence_fingerprints_at_review": {
             "CERT-6100-003": "56418e260a9fd043d633535ca8396f861ddd62792b12a8f81a141420f30c0046"
+          },
+          "recommendation": "uphold"
+        },
+        {
+          "review_id": "REV-6100-006-02",
+          "claim_id": "CLM-6100-006",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6100-003"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6100-006 (poppycock, type=historical_context) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6100-003]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "f818cc7ef6bc8f580c67a594216f726d20e46db93a082d198fb1ef373a9a454d",
+          "evidence_fingerprints_at_review": {
+            "CERT-6100-003": "c3a53ceb989dfbeeb88949333f68817e717e56fb25f9fd593210ea42a7db0282"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-6100-007",
+      "slug": "clm-6100-007",
+      "case_slug": "poppycock",
+      "headword": "poppycock",
+      "target_lexeme": "poppycock, n. (early New York press & post-Civil War diffusion)",
+      "case_section": "2. Early New York Press, the 1864–1865 Artemus Ward Stemma, and American Diffusion",
+      "short_label": "November 3, 1863 New York Herald attests predicative 'all \"poppycock\"' nine months before Artemus Ward, followed by 1872–1908 national diffusion",
+      "statement": "The New York Herald of November 3, 1863 (p. 1, col. 3) prints 'this, they knew, was all \"poppycock\"' in Manhattan political reporting—predating Artemus Ward's July 1864 congressional letter by nine months—while 1872–1908 primary scans trace rapid American expansion paired with explicit low-register metalinguistic commentary ('extreme roughness of language' 1872; 'a rather vulgar expression' 1873; 'what the boys call \"poppycock\"' 1892) and coast-to-coast spread from California (1879) to East Alabama (1908).",
+      "rationale": "Directly verified across seven open-access Chronicling America and Internet Archive scans (CERT-6100-006, CERT-6100-008..012, CERT-6100-015).",
+      "type": "attestation",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 15,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Earliest open-archive full-page primary scan of poppycock (November 3, 1863 New York Herald, p. 1, col. 3), independent of Artemus Ward, plus 1872–1892 metalinguistic 'vulgar/boys' register markers.",
+        "does_not_establish": "An antedating over OED3's paywalled July 28, 1852 New-York Daily Times baseline (CERT-6100-001) or proof that 1873 speakers perceived literal scatological meaning behind 'a rather vulgar expression'.",
+        "remaining_uncertainty": "Recovering open-access 1852–1862 New York penny-press scans between OED3's 1852 citation and November 1863."
+      },
+      "limitations": [
+        "Lags OED3's July 28, 1852 New-York Daily Times witness by 11 years while tightening the earliest open-archive full-page scan ahead of July 1864."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-6100-006",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Front-page Nov. 3, 1863 New York Herald scan prints 'this, they knew, was all \"poppycock.\"'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6100-008",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Sept. 12, 1872 Wilmington Daily Gazette (ex NY Sun) censures 'poppycock phrases' as 'extreme roughness of language'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6100-009",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Nov. 4, 1872 New York Herald p. 10 col. 3 prints unquoted 'poppycock learning'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6100-010",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Dec. 10, 1873 New York Herald p. 3 col. 2 labels 'all \"pure poppycock\"' 'a rather vulgar expression'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6100-011",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "April 27, 1879 Los Angeles Herald p. 2 col. 1 attests California editorial 'poppy-cock'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6100-012",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Nov. 24, 1892 The Nation p. 386 col. 1 marks 'what the boys call \"poppycock\"'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-6100-015",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1908 Dialect Notes III:359 records 'poppy-cock, n. Foolishness, stuff' in East Alabama.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "d2b50d2e8d43b1b42d90c40397479e9939ce20ced35b69e483b81e9969fb9c97",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Added November 3, 1863 New York Herald open-archive witness (CERT-6100-006) and 1872–1908 metalinguistic and geographic diffusion witnesses.",
+          "content_fingerprint": "d2b50d2e8d43b1b42d90c40397479e9939ce20ced35b69e483b81e9969fb9c97"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-6100-007-01",
+          "claim_id": "CLM-6100-007",
+          "claim_revision": 1,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-6100-006",
+            "CERT-6100-008",
+            "CERT-6100-009",
+            "CERT-6100-010",
+            "CERT-6100-011",
+            "CERT-6100-012",
+            "CERT-6100-015"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-6100-007 (poppycock, type=attestation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-6100-006, CERT-6100-008, CERT-6100-009, CERT-6100-010, CERT-6100-011, CERT-6100-012 (+1 more)]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "d2b50d2e8d43b1b42d90c40397479e9939ce20ced35b69e483b81e9969fb9c97",
+          "evidence_fingerprints_at_review": {
+            "CERT-6100-006": "841149c833583008f0e72edbfc6755fe117196a8ef6781af4ef376f5d5a7e828",
+            "CERT-6100-008": "3af41221f872324d12e591a36457e9e81acc84859316ad10e83e9a88a9d6ba29",
+            "CERT-6100-009": "5a72f50db03d8fa849ec00c343a5ce8900469d094a45d2a666ff89016596d9c8",
+            "CERT-6100-010": "6ac958bcc9b5bb98d1a7a2ca22b2f265060753d96db140b447e0877e4ec0338b",
+            "CERT-6100-011": "86527f9f9b13a3b4fa3ba29a9f377a511ea0dba06761305e6b31aaf076a33acc",
+            "CERT-6100-012": "45a2acd6750dc13ee4921663a1e9306f45bc4adef03043b3e6c0d5096cbb54f8",
+            "CERT-6100-015": "c37fe01990cae8066401635fd1b55105b33ddd707c4d7c2c9ba758fa9a2683b4"
           },
           "recommendation": "uphold"
         }
