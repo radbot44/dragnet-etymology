@@ -9,7 +9,7 @@ ledgerSlug: "cut-to-the-chase"
 publicationStatus: "working_paper"
 publicationStatusNote: "Primary pages were checked independently. Discovered leads remain provisional. The film-editing origin is a historical inference."
 pubDate: "2026-11-29"
-updatedDate: "2026-11-29"
+updatedDate: "2026-12-09"
 author: "Joshua Callahan"
 authorCitation: "Callahan, Joshua"
 keywords: ["historical lexicography","film editing","silent film","J. P. McEvoy","Frank Scully"]
@@ -101,8 +101,8 @@ chronologyTimeline:
     source: "Frank Scully, “Portrait of an Undesirable Alien,” National Guardian, vol. 6, no. 45"
     note: "Scully gets straight to the subject of an immigration inquiry."
     certId: "CERT-4000-206"
-featuredScanIds: ["CERT-4000-101","CERT-4000-102","CERT-4000-104","CERT-4000-302","CERT-4000-303"]
-rejectedLeadIds: []
+featuredScanIds: ["CERT-4000-101","CERT-4000-102","CERT-4000-104","CERT-4000-304","CERT-4000-302"]
+rejectedLeadIds: ["CERT-4000-401"]
 openQuestions: ["Recover the original July 27 and August 3 McEvoy installments in Liberty and compare their wording with the book.","Find a pre-1929 source page bearing the exact phrase or an independently dated studio script.","Find independently authored uses of the generalized sense in the 1940s and early 1950s."]
 reuseKit:
   wikipediaPrimaryRef: "J. P. McEvoy, Hollywood Girl (Simon and Schuster, 1929), p. 86."
@@ -116,7 +116,7 @@ reuseKit:
 
 The first edition of J. P. McEvoy’s *Hollywood Girl* prints the full form on p. 86 (CERT-4000-101). The surrounding passage imagines a romance as a screen production and describes the pursuit immediately after the cue. The article-free form occurs twice on p. 105 and once on p. 106, within a mock film sequence (CERT-4000-102, CERT-4000-103, CERT-4000-104). The U.S. Copyright Office records the book’s publication on 3 October 1929 and lists the deposit date separately. [First edition, p. 86](https://archive.org/details/hollywoodgirl_202503/page/n97/mode/1up) · [Copyright catalog](https://archive.org/details/catalogofcopyrig261libr/page/n1535/mode/1up)
 
-The editing construction was already available. Sargent’s 1913 manual and Thomas’s 1914 example advance to particular scenes, and Wright’s 1922 account describes cutting a chase scene into another sequence under the term *run by* (CERT-4000-302, CERT-4000-301, CERT-4000-303). Otis Ferguson’s independent 1940 retrospective attributes an article-free maxim to early-comedy practitioners collectively (CERT-4000-202). [Wright, p. 183](https://archive.org/details/photoplaywriting00wriguoft/page/183/mode/1up) · [*Accent*, p. 39](https://archive.org/details/accent-1940_autumn-1940_1_1/page/n42/mode/1up)
+The editing construction was already available. Sargent’s 1913 manual (`we cut to the hero waiting for her`, p. 51; `cut to Sam`, p. 66) and Thomas’s 1914 manual (`Cut to / Scene 44`, p. 186; `“chase picture”`, p. 207) advance directly past elapsed preliminaries, and Wright’s 1922 account describes cutting a chase scene into another sequence under the term *run by* (CERT-4000-304, CERT-4000-302, CERT-4000-301, CERT-4000-305, CERT-4000-303). Otis Ferguson’s independent 1940 retrospective attributes an article-free maxim to early-comedy practitioners collectively (CERT-4000-202). [Wright, p. 183](https://archive.org/details/photoplaywriting00wriguoft/page/n186/mode/1up) · [*Accent*, p. 39](https://archive.org/details/accent-1940_autumn-1940_1_1/page/n42/mode/1up)
 
 ## From screen action to the point of a sentence
 
@@ -128,4 +128,4 @@ In August 1954 the *National Guardian* excerpt uses the inflected form in an imm
 
 ## Earlier and independent leads
 
-The reported August 1929 *Liberty* variant (CERT-4000-105), the 1934 Estcourt office motto (CERT-4000-201) and Othman’s 1944 Helen Deutsch motto (CERT-4000-203) await original ink. The reported 1947 Berkshire tax-relief passage has a possible date error. Its policy details match proposals debated in 1992, and an original dated page is needed. The verified findings favor extension from film-editing language, with both pre-1929 phrase history and diffusion beyond Scully still open. [Treasury briefing](https://fraser.stlouisfed.org/title/press-releases-united-states-department-treasury-6111/volume-314-587157/fulltext)
+Primary scan inspection of *Liberty* Part V (published July 12, 1929, cover July 20, p. 48; CERT-4000-106) and the 1929 U.S. Copyright Catalog ([p. 495](https://archive.org/details/catalogofcopyrig242libr/page/n501/mode/1up)) calibrates McEvoy’s unlocated *Liberty* Part VI and Part VII serial issues to **July 19, 1929** (`B 35554`) and **July 26, 1929** (`B 36498`; CERT-4000-105), while full-page newsprint from the [*Pittsburgh Post-Gazette* (March 14, 1944, p. 24)](https://archive.org/details/per_gl9scsg3k-gc_pittsburgh-post-gazette_1944-03-14/page/n23/mode/1up) directly verifies Frederick C. Othman’s report of MGM screenwriter Helen Deutsch’s wall motto `“When in doubt, cut to the chase.”` (CERT-4000-218, upgrading CERT-4000-203) and composer George Antheil’s 1945 memoir [*Bad Boy of Music*](https://archive.org/details/badboyofmusic0000geor) attests non-film discourse `“To cut to the chase: Stravinsky’s ‘neoclassicism’ was no new classicism”` (CERT-4000-219, controlled-lending page check pending; 1895 *Chin-Chin* p. 116 `go out to the chase` is rejected on scan as an OCR mirage, CERT-4000-401). The 1934 Estcourt office motto (CERT-4000-201) still awaits original ink. The reported 1947 Berkshire tax-relief passage has a possible date error. Its policy details match proposals debated in 1992, and an original dated page is needed. The verified findings favor extension from film-editing language, with both pre-1929 phrase history and diffusion beyond Scully still open. [Treasury briefing](https://fraser.stlouisfed.org/title/press-releases-united-states-department-treasury-6111/volume-314-587157/fulltext)

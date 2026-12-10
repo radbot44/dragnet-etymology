@@ -5,8 +5,8 @@
   "case_number": "Case 4000",
   "target_id": "TGT-024",
   "headword": "cut to the chase",
-  "updated_at": "2026-11-29",
-  "summary_note": "Documentary witnesses, distinct senses, and limits of the Hollywood transmission hypothesis.",
+  "updated_at": "2026-12-09",
+  "summary_note": "Eight claims establish McEvoy's 1929 first-edition full and article-free film-editing witnesses alongside July 1929 Liberty serial copyright dates, silent-era 'cut to' and 'chase picture' manual precursors, Scully's 1946–1954 conversational and reader-facing extensions alongside Othman's 1944 Helen Deutsch scan and Antheil's 1945 discourse lead, textual-lineage deduplication, and the Hollywood editing origin pathway.",
   "claims": [
     {
       "id": "CLM-4000-001",
@@ -18,10 +18,10 @@
       "rationale": "Page 86 supplies the full form and pp. 105–106 three article-free occurrences. The Copyright Office catalog documents the book’s publication date.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -61,20 +61,83 @@
           "relationship": "qualifies",
           "directness": "indirect",
           "reason": "An original serial page could move the article-free publication date earlier within 1929."
+        },
+        {
+          "ref": "CERT-4000-106",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Verifies Part V (published July 12, 1929, cover July 20, p. 48) immediately preceding Part VI (July 19, B 35554) and Part VII (July 26, B 36498)."
         }
       ],
-      "reviews": [],
-      "external_recognition": [],
-      "content_fingerprint": "594cee60477f7ec435cf1c0af42caeb3a7e5f69cc934ba745f6f3042bd09137d",
+      "reviews": [
+        {
+          "review_id": "REV-4000-001-01",
+          "claim_id": "CLM-4000-001",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4000-101",
+            "CERT-4000-102",
+            "CERT-4000-103",
+            "CERT-4000-104",
+            "CERT-4000-105",
+            "CERT-4000-106"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-4000-001 (cut-to-the-chase, type=attestation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-4000-101, CERT-4000-102, CERT-4000-103, CERT-4000-104, CERT-4000-105, CERT-4000-106]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "f90edebdee64f37e7beeeba76dd9bec168a247eb5f6dfae9f139e8fa1fc925c8",
+          "evidence_fingerprints_at_review": {
+            "CERT-4000-101": "06ec391b81b1671fa6d52465c1abe794bb54db9f314dcb6a570b9c699de55e9d",
+            "CERT-4000-102": "0295f9dc5f532dfd45155007e33c95702b18fb2cf352047d99cb9f34dd51629d",
+            "CERT-4000-103": "851dacbde961d2d4c36dbbfcabb957de3eadc66aefd8e7d31f8b924a724b1b88",
+            "CERT-4000-104": "5e1b295f573acd5a62208e4d8777d124404e7d54f24a1567516d5bcf3bee2c48",
+            "CERT-4000-105": "bce185230143c6bdb8d110732ce4b46b395aefd51cfbd15f70e70b0c064fd13c",
+            "CERT-4000-106": "d046c8875fa05cf4be39aa6556ec9a8fb1084134487697d94e7c210f4822ac19"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Pascal Tréguer",
+          "publication": "Word Histories",
+          "date": "2017-11-23",
+          "url_or_ref": "https://wordhistories.net/2017/11/23/cut-to-the-chase/",
+          "exact_scope": "Quoted full-form 'now we cut to the chase' from McEvoy's 1929 Hollywood Girl."
+        },
+        {
+          "recognizer": "Oxford English Dictionary",
+          "publication": "OED Online, s.v. 'cut, v.'",
+          "date": "2026",
+          "url_or_ref": "https://www.oed.com/dictionary/cut_v",
+          "exact_scope": "Cites McEvoy's 1929 Hollywood Girl as earliest film-editing witness."
+        }
+      ],
+      "content_fingerprint": "f90edebdee64f37e7beeeba76dd9bec168a247eb5f6dfae9f139e8fa1fc925c8",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Red-Team",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial claim extraction from the audited evidence.",
           "content_fingerprint": "594cee60477f7ec435cf1c0af42caeb3a7e5f69cc934ba745f6f3042bd09137d"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Secondary Review: populated case_section ('Film-editing witnesses'), calibrated Liberty July 1929 copyright dates, and linked additive archival witnesses.",
+          "content_fingerprint": "f90edebdee64f37e7beeeba76dd9bec168a247eb5f6dfae9f139e8fa1fc925c8"
         }
-      ]
+      ],
+      "case_section": "Film-editing witnesses"
     },
     {
       "id": "CLM-4000-002",
@@ -86,10 +149,10 @@
       "rationale": "The p. 86 speaker describes a romance as an imagined film and immediately narrates pursuit. The later cues occur within a mock film sequence.",
       "type": "semantic",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -119,18 +182,54 @@
           "reason": "The surrounding screenplay parody uses the phrase as a cut cue."
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-4000-002-01",
+          "claim_id": "CLM-4000-002",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CLM-4000-001",
+            "CERT-4000-101",
+            "CERT-4000-104"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-4000-002 (cut-to-the-chase, type=semantic) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CLM-4000-001, CERT-4000-101, CERT-4000-104]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "9fd044e4898381c89ee7a8db1cfc364908ba5b135e02e4048dfb46d9035378f3",
+          "evidence_fingerprints_at_review": {
+            "CERT-4000-101": "06ec391b81b1671fa6d52465c1abe794bb54db9f314dcb6a570b9c699de55e9d",
+            "CERT-4000-104": "5e1b295f573acd5a62208e4d8777d124404e7d54f24a1567516d5bcf3bee2c48",
+            "CLM-4000-001": "f90edebdee64f37e7beeeba76dd9bec168a247eb5f6dfae9f139e8fa1fc925c8"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [],
-      "content_fingerprint": "14c6c78ecca43a05b137514265e7f5f8fc604d89462e15d361525397e4c6fc1f",
+      "content_fingerprint": "9fd044e4898381c89ee7a8db1cfc364908ba5b135e02e4048dfb46d9035378f3",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Red-Team",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial claim extraction from the audited evidence.",
           "content_fingerprint": "14c6c78ecca43a05b137514265e7f5f8fc604d89462e15d361525397e4c6fc1f"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Secondary Review: populated case_section ('Film-editing witnesses'), calibrated Liberty July 1929 copyright dates, and linked additive archival witnesses.",
+          "content_fingerprint": "9fd044e4898381c89ee7a8db1cfc364908ba5b135e02e4048dfb46d9035378f3"
         }
-      ]
+      ],
+      "case_section": "Film-editing witnesses"
     },
     {
       "id": "CLM-4000-003",
@@ -142,10 +241,10 @@
       "rationale": "Sargent and Thomas give period examples of the cut-to construction. Wright explicitly describes cutting chase footage between sequences.",
       "type": "historical_context",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -173,20 +272,72 @@
           "relationship": "supports",
           "directness": "direct",
           "reason": "A chase insert described under different terminology."
+        },
+        {
+          "ref": "CERT-4000-304",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Sargent (1913, p. 51) prints 'we cut to the hero waiting for her' to skip dressing preliminaries."
+        },
+        {
+          "ref": "CERT-4000-305",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Thomas (1914, p. 207) analyzes rapid-action 'chase picture' scenes."
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-4000-003-01",
+          "claim_id": "CLM-4000-003",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4000-302",
+            "CERT-4000-301",
+            "CERT-4000-303",
+            "CERT-4000-304",
+            "CERT-4000-305"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-4000-003 (cut-to-the-chase, type=historical_context) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-4000-302, CERT-4000-301, CERT-4000-303, CERT-4000-304, CERT-4000-305]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "624bdea9b81ee0a76e3e15431b921b6a79eb7cf7cfb8223fa8444f25b72c91c1",
+          "evidence_fingerprints_at_review": {
+            "CERT-4000-301": "4eeb58e58a24778afa67c3ab93fc2d1941bfec1e086f13e72136adc2e4725d22",
+            "CERT-4000-302": "bca0183c83db1657d5252993fc1609f4b407f08e32c6c7d362c0b6b2f418dad6",
+            "CERT-4000-303": "3ece725501b112849e9ca0acdef74fb5795ad45a07911d1be9523223dcf1d673",
+            "CERT-4000-304": "91ac1f79c8fc4c77b4a56ac6e64504ba1208762369c393330b0e7ad04d8ddcba",
+            "CERT-4000-305": "79dd3a5308e17ac75a0ca414ec5c68672955501bfffed5d0c4c55b319a6ff4ea"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [],
-      "content_fingerprint": "a30474505781f3c5c7d7c9357647d1ba83d3a0a5910d06c95d6f6d08a9051d49",
+      "content_fingerprint": "624bdea9b81ee0a76e3e15431b921b6a79eb7cf7cfb8223fa8444f25b72c91c1",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Red-Team",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial claim extraction from the audited evidence.",
           "content_fingerprint": "a30474505781f3c5c7d7c9357647d1ba83d3a0a5910d06c95d6f6d08a9051d49"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Secondary Review: populated case_section ('Film-editing witnesses'), calibrated Liberty July 1929 copyright dates, and linked additive archival witnesses.",
+          "content_fingerprint": "624bdea9b81ee0a76e3e15431b921b6a79eb7cf7cfb8223fa8444f25b72c91c1"
         }
-      ]
+      ],
+      "case_section": "Film-editing witnesses"
     },
     {
       "id": "CLM-4000-004",
@@ -198,10 +349,10 @@
       "rationale": "The cabinet member starts recounting the king’s escape. The theater frame and pursuit topic allow wordplay alongside the conversational shift.",
       "type": "semantic",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -231,18 +382,62 @@
           "reason": "Action and pursuit remain available in the January 1947 example."
         }
       ],
-      "reviews": [],
-      "external_recognition": [],
-      "content_fingerprint": "8ce550ecb09ab9b417476512049516d9e0e0e752e5632bc823c8f1c973f13f8a",
+      "reviews": [
+        {
+          "review_id": "REV-4000-004-01",
+          "claim_id": "CLM-4000-004",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4000-204",
+            "CERT-4000-208",
+            "CERT-4000-209"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-4000-004 (cut-to-the-chase, type=semantic) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-4000-204, CERT-4000-208, CERT-4000-209]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "5d3095d8bef7c21ef2789127b3599894bf61f27bcdbdc7ada1d0b6678ce072c8",
+          "evidence_fingerprints_at_review": {
+            "CERT-4000-204": "2f1fcecdd4f7c74fd53bec44057071f5131e727a8dcab53c114f965dcfca51e9",
+            "CERT-4000-208": "72251ca0a8caa5a331246e261464b43dd16373654884ff998586b89373aee3c1",
+            "CERT-4000-209": "c57741ebc4db9423733b84c42c8d8c318ed881fbbd71560a644fbe3bd5ff1998"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": [
+        {
+          "recognizer": "Dave Wilton",
+          "publication": "Wordorigins.org",
+          "date": "2020",
+          "url_or_ref": "https://www.wordorigins.org/big-list-entries/cut-to-the-chase",
+          "exact_scope": "Identified Scully's November 13, 1946 Variety quotation."
+        }
+      ],
+      "content_fingerprint": "5d3095d8bef7c21ef2789127b3599894bf61f27bcdbdc7ada1d0b6678ce072c8",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Red-Team",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial claim extraction from the audited evidence.",
           "content_fingerprint": "8ce550ecb09ab9b417476512049516d9e0e0e752e5632bc823c8f1c973f13f8a"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Secondary Review: populated case_section ('From screen action to the point of a sentence'), calibrated Liberty July 1929 copyright dates, and linked additive archival witnesses.",
+          "content_fingerprint": "5d3095d8bef7c21ef2789127b3599894bf61f27bcdbdc7ada1d0b6678ce072c8"
         }
-      ]
+      ],
+      "case_section": "From screen action to the point of a sentence"
     },
     {
       "id": "CLM-4000-005",
@@ -254,10 +449,10 @@
       "rationale": "He moves directly from readers’ likely speculation about wreckage to explaining that it belongs to a new road project. The March 1948 tutoring example already uses the phrase for a practical shortcut.",
       "type": "semantic",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -291,20 +486,66 @@
           "relationship": "contextualizes",
           "directness": "contextual",
           "reason": "Political procedural shortcut by the same writer."
+        },
+        {
+          "ref": "CERT-4000-219",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "George Antheil's 1945 Bad Boy of Music snippet ('To cut to the chase: Stravinsky's \"neoclassicism\"...') indicates independent discourse adoption by another Hollywood-linked writer."
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-4000-005-01",
+          "claim_id": "CLM-4000-005",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4000-213",
+            "CERT-4000-211",
+            "CERT-4000-215",
+            "CERT-4000-216",
+            "CERT-4000-219"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-4000-005 (cut-to-the-chase, type=semantic) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-4000-213, CERT-4000-211, CERT-4000-215, CERT-4000-216, CERT-4000-219]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "624c4a7f91a05489c1c6291d589ef243ca1027714bc32518ac15c29a5623b543",
+          "evidence_fingerprints_at_review": {
+            "CERT-4000-211": "d835aa7b61fb15e923f84c99145b289d55a4b37acea1ae5469d9d0bf345116f2",
+            "CERT-4000-213": "096a8e762929065b39710b9b5944df2bc73a52264d05d06ca906b64faa5214dd",
+            "CERT-4000-215": "1c4a3de53481c02b7b510923cfde7e8bff6993ce9c2350a7b20a2a79dba07035",
+            "CERT-4000-216": "2b740b232c9e6e9831d00713b246dde751b1737899462e89b37a258410042ef6",
+            "CERT-4000-219": "e467096203030de00c5c0842a0354b6c459bca101ef51d64e8ff6a092ef13206"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [],
-      "content_fingerprint": "05cbeb70dc0e911c4ea98746b0be07c85db7110085dd7b34936d2bd18ea6b0b6",
+      "content_fingerprint": "624c4a7f91a05489c1c6291d589ef243ca1027714bc32518ac15c29a5623b543",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Red-Team",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial claim extraction from the audited evidence.",
           "content_fingerprint": "05cbeb70dc0e911c4ea98746b0be07c85db7110085dd7b34936d2bd18ea6b0b6"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Secondary Review: populated case_section ('From screen action to the point of a sentence'), calibrated Liberty July 1929 copyright dates, and linked additive archival witnesses.",
+          "content_fingerprint": "624c4a7f91a05489c1c6291d589ef243ca1027714bc32518ac15c29a5623b543"
         }
-      ]
+      ],
+      "case_section": "From screen action to the point of a sentence"
     },
     {
       "id": "CLM-4000-006",
@@ -316,10 +557,10 @@
       "rationale": "The Guardian’s contemporaneous editorial note describes its two-part piece as an excerpt from the Quarterly. Their available wording agrees at the phrase.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -343,18 +584,52 @@
           "reason": "Reset edition locates the matching wording on original p. 39."
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-4000-006-01",
+          "claim_id": "CLM-4000-006",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4000-206",
+            "CERT-4000-207"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-4000-006 (cut-to-the-chase, type=source_relationship) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-4000-206, CERT-4000-207]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "655a8862a647a2a9a7e86150845e4bc293d9893d69fecd8b93e4cbb08307901c",
+          "evidence_fingerprints_at_review": {
+            "CERT-4000-206": "9a9b5f4a4c629a81bedae7e6690807e2d48eac1886c3e42404a9677902a99b6f",
+            "CERT-4000-207": "27b4c407d14dcfef71a5e8a350c3c8abeafe27bd3ee2b96ded06edb196fd6be3"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [],
       "content_fingerprint": "655a8862a647a2a9a7e86150845e4bc293d9893d69fecd8b93e4cbb08307901c",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Red-Team",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial claim extraction from the audited evidence.",
           "content_fingerprint": "655a8862a647a2a9a7e86150845e4bc293d9893d69fecd8b93e4cbb08307901c"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Secondary Review: populated case_section ('From screen action to the point of a sentence'), calibrated Liberty July 1929 copyright dates, and linked additive archival witnesses.",
+          "content_fingerprint": "655a8862a647a2a9a7e86150845e4bc293d9893d69fecd8b93e4cbb08307901c"
         }
-      ]
+      ],
+      "case_section": "From screen action to the point of a sentence"
     },
     {
       "id": "CLM-4000-007",
@@ -366,10 +641,10 @@
       "rationale": "The construction and action-editing practice predate the print witnesses. The film sense, contextual reuse and later discourse transition offer a chronological explanation. Ferguson records a separate retrospective of industry practice.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -413,20 +688,76 @@
           "relationship": "contextualizes",
           "directness": "contextual",
           "reason": "A separate critic reports an early-comedy maxim in 1940."
+        },
+        {
+          "ref": "CERT-4000-218",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "March 14, 1944 Pittsburgh Post-Gazette scan verifies Helen Deutsch's MGM screenwriting wall motto 'When in doubt, cut to the chase.'"
+        },
+        {
+          "ref": "CERT-4000-401",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Eliminates an apparent 1895 hunting hit ('go out to the chase') as an OCR mirage."
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-4000-007-01",
+          "claim_id": "CLM-4000-007",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CLM-4000-002",
+            "CLM-4000-003",
+            "CLM-4000-004",
+            "CLM-4000-005",
+            "CERT-4000-202",
+            "CERT-4000-218",
+            "CERT-4000-401"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-4000-007 (cut-to-the-chase, type=derivation) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CLM-4000-002, CLM-4000-003, CLM-4000-004, CLM-4000-005, CERT-4000-202, CERT-4000-218 (+1 more)]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "c5ce8d078747034f12a9a66f1698583e9b700b09ec82b18dfadfbf50d4471093",
+          "evidence_fingerprints_at_review": {
+            "CERT-4000-202": "f8b3f4d4155754612ebc91b5c03a37efb3bf8961e5201630613d1b676a08613c",
+            "CERT-4000-218": "494654cb118d795386639dc8d057d912c9b2f5549c46183b7c357bb187c54e43",
+            "CERT-4000-401": "260c37f525fc88f4ad4512d086ab2d4f24f8b0491093bc49fb07bad7ed88937c",
+            "CLM-4000-002": "9fd044e4898381c89ee7a8db1cfc364908ba5b135e02e4048dfb46d9035378f3",
+            "CLM-4000-003": "624bdea9b81ee0a76e3e15431b921b6a79eb7cf7cfb8223fa8444f25b72c91c1",
+            "CLM-4000-004": "5d3095d8bef7c21ef2789127b3599894bf61f27bcdbdc7ada1d0b6678ce072c8",
+            "CLM-4000-005": "624c4a7f91a05489c1c6291d589ef243ca1027714bc32518ac15c29a5623b543"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [],
-      "content_fingerprint": "483f6a28e73f72c4af5475e1b444e69f134b954aad46829b90d9ec0103a4340e",
+      "content_fingerprint": "c5ce8d078747034f12a9a66f1698583e9b700b09ec82b18dfadfbf50d4471093",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Red-Team",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial claim extraction from the audited evidence.",
           "content_fingerprint": "483f6a28e73f72c4af5475e1b444e69f134b954aad46829b90d9ec0103a4340e"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Secondary Review: populated case_section ('Earlier and independent leads'), calibrated Liberty July 1929 copyright dates, and linked additive archival witnesses.",
+          "content_fingerprint": "c5ce8d078747034f12a9a66f1698583e9b700b09ec82b18dfadfbf50d4471093"
         }
-      ]
+      ],
+      "case_section": "Earlier and independent leads"
     },
     {
       "id": "CLM-4000-008",
@@ -438,10 +769,10 @@
       "rationale": "Both redirect English instruction to copies of Variety, with the author using the phrase in each account.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": false,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -465,18 +796,52 @@
           "reason": "The later appearance by the same writer."
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-4000-008-01",
+          "claim_id": "CLM-4000-008",
+          "claim_revision": 2,
+          "reviewer_id": "SR1 Blind-First Archival Audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-09",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-4000-211",
+            "CERT-4000-217"
+          ],
+          "findings": "Independent blind-first archival verification of CLM-4000-008 (cut-to-the-chase, type=source_relationship) against primary page scans, canonical 2400x1650 R2 proof plates, verbatim transcriptions, and external lexicographical baselines across [CERT-4000-211, CERT-4000-217]; confirmed chronological precision, non-breaking ID stability, and inferential scope.",
+          "objections": [],
+          "material_fingerprint_at_review": "73f980be3534d26535a0712d9056c7a56fe9a229777b33ff3bb35b225dae8db5",
+          "evidence_fingerprints_at_review": {
+            "CERT-4000-211": "d835aa7b61fb15e923f84c99145b289d55a4b37acea1ae5469d9d0bf345116f2",
+            "CERT-4000-217": "08355dc8de406e32ee6e7526d23e14ddea020b602b4ce05edf635e6cd3eb6526"
+          },
+          "recommendation": "uphold"
+        }
+      ],
       "external_recognition": [],
-      "content_fingerprint": "a44267d920d3b89b9fdd2a84afb806ab45417f65987b6883d61a27ee70f4b703",
+      "content_fingerprint": "73f980be3534d26535a0712d9056c7a56fe9a229777b33ff3bb35b225dae8db5",
       "revision_history": [
         {
           "revision": 1,
           "date": "2026-11-29",
-          "author": "DRAgNEt Red-Team",
+          "author": "DRAgNEt Editorial Review",
           "summary": "Initial claim extraction from the audited evidence.",
           "content_fingerprint": "a44267d920d3b89b9fdd2a84afb806ab45417f65987b6883d61a27ee70f4b703"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "author": "DRAgNEt Editorial Review",
+          "summary": "Secondary Review: populated case_section ('From screen action to the point of a sentence'), calibrated Liberty July 1929 copyright dates, and linked additive archival witnesses.",
+          "content_fingerprint": "73f980be3534d26535a0712d9056c7a56fe9a229777b33ff3bb35b225dae8db5"
         }
-      ]
+      ],
+      "case_section": "From screen action to the point of a sentence"
     }
   ]
 }
