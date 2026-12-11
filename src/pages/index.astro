@@ -8,6 +8,7 @@ import {
   getClaimsForCase,
   hasClaimLedger,
 } from '../lib/claims';
+import { getSlipCatalog } from '../lib/slips';
 import {
   getAllCitations,
   getLedgerBySlug,
@@ -55,6 +56,7 @@ const aiReviewedClaims =
   globalClaimStats.byReviewStatus.agent_reviewed +
   globalClaimStats.byReviewStatus.independently_agent_reviewed;
 const openData = getOpenQuestionsData();
+const slipCatalog = getSlipCatalog();
 const sampleCitations = allCitations.filter((c) => c.record_type === 'attestation').slice(0, 6);
 ---
 
@@ -75,6 +77,9 @@ const sampleCitations = allCitations.filter((c) => c.record_type === 'attestatio
     <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.75rem;">
       <a href="/claims/" style="background: var(--accent); color: #fff; padding: 0.6rem 1.05rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
         Explore Claim Index ({globalClaimStats.activeClaims} claims) →
+      </a>
+      <a href="/slips/" style="background: var(--verified); color: #fff; padding: 0.6rem 1.05rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
+        Browse Antedating Slips ({slipCatalog.counts.published_slips} slips · −{slipCatalog.counts.cumulative_max_years_saved} yrs) →
       </a>
       <a href="/citations/" style="background: var(--ink); color: var(--bg); padding: 0.6rem 1.05rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
         Search Citation Index ({globalStats.totalEvaluated} records) →

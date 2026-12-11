@@ -15,6 +15,7 @@
  */
 
 import { ASSIGNMENT_TOOLS, dispatchAssignmentTool } from './agent-assignments.ts';
+import { handleSlipsRestQuery, maybeHandleSlipEdgeRoute } from './slips-edge.ts';
 import {
   RETRIEVAL_TOOLS,
   buildRetrievalOpenApiPaths,
@@ -1233,7 +1234,7 @@ async function opUploadProofScan(
   if (!/^CERT-\d{3,}-\d{3}[A-Za-z]?$/.test(params.cert_id)) {
     throw new Error(`Invalid cert_id '${params.cert_id}' (expected CERT-<block>-<seq>, e.g. CERT-10300-107).`);
   }
-  if (!/^[a-z0-9-]+$/.test(params.case_slug)) {
+  if (!/^(?:[a-z0-9-]+|slips\/pack-\d{5,})$/.test(params.case_slug)) {
     throw new Error(`Invalid case_slug '${params.case_slug}'.`);
   }
   if (params.publication_year > 1930 && params.rights_cleared !== true) {
@@ -2908,6 +2909,9 @@ async function handleRestApi(request: Request, url: URL, env: Env): Promise<Resp
       const blindAudit = blindParam === '1' || blindParam === 'true';
       return jsonResponse(await opGetTargetBrief(env, slugOrId, { blind_audit: blindAudit }));
     }
+    if (request.method === 'GET' && sub === 'slips') {
+      return jsonResponse(await handleSlipsRestQuery(url, env));
+    }
     if (request.method === 'GET' && sub === 'search') {
       return jsonResponse(
         await opSearchCorpus(env, {
@@ -3415,6 +3419,19 @@ export default {
     }
     if (url.pathname.startsWith('/scans/')) {
       return handleScanRequest(request, url, env, ctx);
+    }
+    if (
+      url.pathname.startsWith('/slips/') ||
+      url.pathname.startsWith('/citations/cert-') ||
+      url.pathname.startsWith('/claims/clm-')
+    ) {
+      const slipResp = await maybeHandleSlipEdgeRoute(
+        request,
+        url,
+        env,
+        resolveCanonicalOrigin(url, env)
+      );
+      if (slipResp) return slipResp;
     }
     return env.ASSETS.fetch(request);
   },

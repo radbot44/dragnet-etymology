@@ -42,14 +42,19 @@ def main(base):
         return subprocess.check_output(["git", *args], cwd=root).decode("utf-8")
 
     errors = []
-    for path in git("diff", "--no-renames", "--name-only", base, "--", "public/claims").splitlines():
+    def extract_claims(doc):
+        if isinstance(doc.get("entries"), list):
+            return [c for e in doc["entries"] if isinstance(e, dict) for c in (e.get("claims") or [])]
+        return doc.get("claims", [])
+
+    for path in git("diff", "--no-renames", "--name-only", base, "--", "public/claims", "public/slips/packs").splitlines():
         if not path.endswith(".json"):
             continue
         if not git("ls-tree", "--name-only", base, "--", path).strip():
             continue
-        old = json.loads(git("show", f"{base}:{path}"))["claims"]
+        old = extract_claims(json.loads(git("show", f"{base}:{path}")))
         file = root / path
-        new = json.loads(file.read_text(encoding="utf-8"))["claims"] if file.exists() else []
+        new = extract_claims(json.loads(file.read_text(encoding="utf-8"))) if file.exists() else []
         errors.extend(compare(old, new, path))
     if errors:
         raise SystemExit("\n".join(errors))

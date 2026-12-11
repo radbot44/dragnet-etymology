@@ -884,6 +884,34 @@ def process_local_bundle(
 
     job = json.loads((work_dir / "outbox_job.json").read_text(encoding="utf-8"))
     stage = str(job["job_type"])
+    if stage == "slip_pack":
+        if not repo_dir:
+            raise ValueError("slip_pack ingestion requires --repo-dir pointing to dragnet-etymology checkout.")
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=repo_dir, check=True)
+        import pack_slip_outbox
+
+        def _mcp_slip_uploader(pack_id: str, cert_id: str, pub_yr: int, wp: Path):
+            b64 = base64.b64encode(wp.read_bytes()).decode("ascii")
+            res = mcp.call_tool(
+                "upload_proof_scan",
+                {
+                    "case_slug": f"slips/{pack_id}",
+                    "cert_id": cert_id,
+                    "publication_year": int(pub_yr),
+                    "image_base64": b64,
+                },
+                f"slip_up_{cert_id}",
+            )
+            return str(res["hosted_path"]), int(res["bytes"]), str(res["sha256"])
+
+        return pack_slip_outbox.ingest_slippack_bundle(
+            bundle_zip=local_file,
+            repo_dir=repo_dir,
+            work_dir=work_dir / "slip_ingest",
+            upload_fn=_mcp_slip_uploader,
+            git_commit_push=(os.environ.get("GITHUB_ACTIONS") == "true"),
+        )
     target_id = str(job.get("target_id") or "AUTO").strip().upper()
     case_slug = str(job["case_slug"]).strip().lower()
     agent_name = str(job["agent_name"])
@@ -1216,6 +1244,10 @@ def parse_outbox_filename_meta(name: str) -> Tuple[Optional[str], int, int]:
         vol = int(m_p2.group(3)) if m_p2.group(3) else 999
         return slug, 3, vol
 
+    m_sp = re.search(r"slippack__([A-Za-z0-9_-]+)\.(?:slippack|dragnet)\.zip$", name, re.IGNORECASE)
+    if m_sp:
+        return f"slippack-{m_sp.group(1).lower()}", 5, 0
+
     m_pr = re.search(r"(?:open_)?pr__RUN-(\d+)-([a-z0-9-]+)\.outbox\.json$", name, re.IGNORECASE)
     if m_pr:
         return m_pr.group(2).lower(), 4, 0
@@ -1239,7 +1271,7 @@ def list_drive_folder_items(drive, folder_id: str) -> List[Dict[str, Any]]:
             fields="nextPageToken,files(id, name, createdTime, size, description)",
         ).execute()
         for f in resp.get("files", []):
-            if str(f.get("name", "")).endswith((".dragnet.zip", ".outbox.json")):
+            if str(f.get("name", "")).endswith((".dragnet.zip", ".outbox.json", ".slippack.zip")):
                 items.append(f)
         page_token = resp.get("nextPageToken")
         if not page_token:
@@ -1411,6 +1443,7 @@ def main() -> int:
         assert parse_outbox_filename_meta("04_pass1__TGT-006__hornswoggle__final.dragnet.zip") == ("hornswoggle", 1, 999)
         assert parse_outbox_filename_meta("05_lock_pass2__RUN-6600-hornswoggle.outbox.json") == ("hornswoggle", 2, 0)
         assert parse_outbox_filename_meta("09_pass2__RUN-6600-hornswoggle__final.dragnet.zip") == ("hornswoggle", 3, 999)
+        assert parse_outbox_filename_meta("slippack__rt50k_wave2.slippack.zip") == ("slippack-rt50k_wave2", 5, 0)
         print("POLLER_V2_5_SELF_TEST_PASSED (Multi-volume R2 SHA-256 sync + R2 retry + circuit breaker)")
         return 0
 

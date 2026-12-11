@@ -80,7 +80,11 @@ def _allocate_review_id(claim_id: str, all_claim_files: list[Path]) -> str:
             d = json.loads(cf.read_text(encoding="utf-8"))
         except Exception:
             continue
-        for clm in d.get("claims", []):
+        all_clms = list(d.get("claims") or [])
+        for entry in d.get("entries") or []:
+            if isinstance(entry, dict):
+                all_clms.extend(entry.get("claims") or [])
+        for clm in all_clms:
             for rev in clm.get("reviews") or []:
                 if isinstance(rev, dict) and isinstance(rev.get("review_id"), str):
                     rid = rev["review_id"]
@@ -148,7 +152,16 @@ def _resolve_target_claim_file(
         for clm in d.get("claims", []):
             if isinstance(clm, dict) and clm.get("id") == claim_id:
                 return cf.resolve()
-    raise SystemExit(f"ERROR: Claim ID '{claim_id}' not found in any file under {claims_dir}")
+    slips_packs_dir = claims_dir.parent / "slips" / "packs"
+    if slips_packs_dir.exists():
+        for pf in sorted(slips_packs_dir.glob("pack-*.json")):
+            d = json.loads(pf.read_text(encoding="utf-8"))
+            for entry in d.get("entries") or []:
+                if isinstance(entry, dict):
+                    for clm in entry.get("claims") or []:
+                        if isinstance(clm, dict) and clm.get("id") == claim_id:
+                            return pf.resolve()
+    raise SystemExit(f"ERROR: Claim ID '{claim_id}' not found in any file under {claims_dir} or {slips_packs_dir}")
 
 
 def _verify_fingerprints_mode(
@@ -260,10 +273,21 @@ def main(argv: list[str] | None = None) -> int:
     # If target_path is outside claims_dir, ensure its claims are computed too
     data = json.loads(target_path.read_text(encoding="utf-8"))
     target_claim: dict[str, Any] | None = None
+    target_slip_entry: dict[str, Any] | None = None
     for clm in data.get("claims", []):
         if isinstance(clm, dict) and clm.get("id") == claim_id:
             target_claim = clm
             break
+    if target_claim is None and isinstance(data.get("entries"), list):
+        for entry in data["entries"]:
+            if isinstance(entry, dict):
+                for clm in entry.get("claims") or []:
+                    if isinstance(clm, dict) and clm.get("id") == claim_id:
+                        target_claim = clm
+                        target_slip_entry = entry
+                        break
+            if target_claim is not None:
+                break
     if target_claim is None:
         raise SystemExit(f"ERROR: Claim '{claim_id}' not found in {target_path}")
 
@@ -286,6 +310,14 @@ def main(argv: list[str] | None = None) -> int:
         for oc in data.get("claims", []):
             if isinstance(oc, dict) and isinstance(oc.get("id"), str):
                 claim_by_id[oc["id"]] = oc
+        for entry in data.get("entries") or []:
+            if isinstance(entry, dict):
+                for cit in entry.get("citations") or []:
+                    if isinstance(cit, dict) and isinstance(cit.get("id"), str):
+                        citation_by_id[cit["id"]] = cit
+                for oc in entry.get("claims") or []:
+                    if isinstance(oc, dict) and isinstance(oc.get("id"), str):
+                        claim_by_id[oc["id"]] = oc
         fp_ctx = validate_claims.FingerprintContext(citation_by_id, claim_by_id, pub_dir)
         live_content_fp = validate_claims.compute_claim_content_fingerprint(target_claim, fp_ctx)
         live_ev_fps = validate_claims.compute_claim_evidence_fingerprints(target_claim, fp_ctx)
@@ -414,7 +446,7 @@ def main(argv: list[str] | None = None) -> int:
     if claim_ev_refs and not inspected_refs:
         raise SystemExit(f"ERROR: {claim_id} has linked evidence; inspected_evidence_refs cannot be empty.")
 
-    all_claim_files = sorted(claims_dir.glob("*.json")) if claims_dir.exists() else []
+    all_claim_files = (sorted(claims_dir.glob("*.json")) if claims_dir.exists() else []) + (sorted((claims_dir.parent / "slips" / "packs").glob("pack-*.json")) if (claims_dir.parent / "slips" / "packs").exists() else [])
     if target_path not in [p.resolve() for p in all_claim_files]:
         all_claim_files.append(target_path)
 
@@ -454,6 +486,8 @@ def main(argv: list[str] | None = None) -> int:
             live_ev_fps,
         )
         data["updated_at"] = review_date
+        if target_slip_entry is not None:
+            target_slip_entry["updated_at"] = review_date
 
         target_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
