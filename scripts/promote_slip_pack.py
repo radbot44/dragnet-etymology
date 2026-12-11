@@ -54,7 +54,7 @@ def upload_via_wrangler(pack_id: str, scans_root: Path, bucket: str = "dragnet-s
         if actual_sha != meta["sha256"]:
             raise SystemExit(f"SHA-256 mismatch on {local_file}: expected {meta['sha256']}, got {actual_sha}")
         cmd = [
-            "npx",
+            shutil.which("npx") or "npx",
             "wrangler",
             "r2",
             "object",
