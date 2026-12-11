@@ -23,6 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateClaims } from './validate-claims.mjs';
+import { validateSlips } from './validate-slips.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -418,6 +419,20 @@ export function validateSite(rootDir = ROOT) {
     }
   }
 
+  const slipRes = validateSlips({
+    rootDir,
+    publicDir,
+    r2Manifest,
+    existingCaseSlugs: new Set(caseFiles.map((cf) => path.basename(cf, '.md'))),
+    existingCertIds: new Set(globalCertFileMap.keys()),
+    existingCaseTargetIds: seenCaseTargetIds,
+  });
+  if (!slipRes.ok) {
+    for (const se of slipRes.errors) {
+      errors.push(`[slips] ${se}`);
+    }
+  }
+
   return {
     ok: errors.length === 0,
     errors,
@@ -428,6 +443,11 @@ export function validateSite(rootDir = ROOT) {
       hostedScans: totalHostedScans,
       claimLedgers: claimRes.stats?.claimLedgers ?? 0,
       claims: claimRes.stats?.totalClaims ?? 0,
+      slipPacks: slipRes.stats?.packs ?? 0,
+      publishedSlips: slipRes.stats?.publishedSlips ?? 0,
+      stagedSlips: slipRes.stats?.stagedCandidates ?? 0,
+      slipCitations: slipRes.stats?.slipCitations ?? 0,
+      slipHostedScans: slipRes.stats?.slipHostedScans ?? 0,
     },
   };
 }
@@ -440,6 +460,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     process.exit(1);
   }
   console.log(
-    `STRUCTURAL_AND_SCHEMA_CHECKS_PASSED (${res.stats.cases} case files, ${res.stats.citations} ledger citations, ${res.stats.claims} claims across ${res.stats.claimLedgers} claim ledgers, ${res.stats.hostedScans} pre-1931 scans verified; diplomatic transcription accuracy still requires human philological inspection).`
+    `STRUCTURAL_AND_SCHEMA_CHECKS_PASSED (${res.stats.cases} case files, ${res.stats.citations} ledger citations, ${res.stats.claims} claims across ${res.stats.claimLedgers} claim ledgers, ${res.stats.hostedScans} case scans + ${res.stats.publishedSlips} published slips [${res.stats.slipCitations} slip citations, ${res.stats.slipHostedScans} slip scans] verified; diplomatic transcription accuracy still requires human philological inspection).`
   );
 }

@@ -1,0 +1,751 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_ACRONYM } from '../../consts';
+import { getSlipCatalog, POS_LABELS } from '../../lib/slips';
+
+const catalog = getSlipCatalog();
+const { counts, slips } = catalog;
+const posList = Array.from(new Set(slips.map((s) => s.pos))).sort();
+const serializedCatalog = JSON.stringify(catalog).replace(/</g, '\\u003c');
+---
+
+<BaseLayout
+  title={`Antedating & Citation Slip Repository (${counts.published_slips} Verified Slips) | ${SITE_ACRONYM}`}
+  description="Block-sharded repository of primary-ink verified English dictionary antedatings, 3-panel archival proof plates, SHA-256 fingerprinted claims, and ready-to-submit OED / ADS-L slips."
+>
+  <section style="padding: 2.2rem 0 3rem;">
+    <div class="overview-layout" style="padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem;">
+      <div class="page-intro">
+        <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;">
+          Block-Sharded Antedating Repository · Schema v1.0
+        </div>
+        <h1 style="font-family: var(--font-serif); font-size: clamp(1.85rem, 3.2vw, 2.5rem); margin: 0.35rem 0 0.55rem;">
+          Verified Antedating &amp; Citation Slips
+        </h1>
+        <p style="color: var(--ink-muted); max-width: 70ch; margin: 0;">
+          Corpus-scale lexicographical slips discovered by DRAgNEt&rsquo;s <strong>Reverse Trawl</strong> staircase cube
+          and verified directly on physical page scans. Every published slip enforces the same four evidentiary gates as
+          full Case File monographs—printed masthead date inspection, 3-panel pre-1931 R2 proof plates, three-layer
+          SHA-256 claim fingerprints, and blind Pass-2 reviews—without requiring a 3,000-word narrative essay.
+        </p>
+      </div>
+
+      <div class="stat-strip overview-stats">
+        <div class="stat-card">
+          <div class="stat-label">Published Slips</div>
+          <div class="stat-value">{counts.published_slips}</div>
+          <div class="stat-sub">
+            {counts.citations} citations · {counts.claims} reviewed claims ({counts.packs} {counts.packs === 1 ? 'pack' : 'packs'})
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Chronological Advance</div>
+          <div class="stat-value">−{counts.cumulative_max_years_saved} yrs</div>
+          <div class="stat-sub">
+            Cumulative best span · max −{counts.max_years_saved} yrs single slip
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Dictionary Baselines</div>
+          <div class="stat-value">{counts.oed_antedatings} OED3 · {counts.mw_antedatings} M-W</div>
+          <div class="stat-sub">
+            Live OED Online &amp; Merriam-Webster comparisons
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">R2 Proof Plates</div>
+          <div class="stat-value">{counts.hosted_scans}</div>
+          <div class="stat-sub">
+            2400×1650 RGB WebP 3-panel archival plates
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-bar slip-filters" role="search" aria-label="Filter antedating slip repository">
+      <input
+        id="slip-search"
+        class="filter-input"
+        type="search"
+        aria-label="Search antedating slips"
+        placeholder="Search headword, attested form, newspaper, quote, or CERT/CLM ID…"
+      />
+
+      <select id="slip-auth" class="filter-select" aria-label="Filter by dictionary authority">
+        <option value="">All authorities ({counts.published_slips})</option>
+        <option value="oed">Antedates OED3 ({counts.oed_antedatings})</option>
+        <option value="mw">Antedates Merriam-Webster ({counts.mw_antedatings})</option>
+        <option value="both">Antedates both OED3 &amp; M-W</option>
+      </select>
+
+      <select id="slip-pos" class="filter-select" aria-label="Filter by part of speech">
+        <option value="">All parts of speech</option>
+        {posList.map((p) => (
+          <option value={p}>{POS_LABELS[p] ?? p}</option>
+        ))}
+      </select>
+
+      <select id="slip-min-yrs" class="filter-select" aria-label="Filter by minimum years saved">
+        <option value="0">Any advance (1+ yr)</option>
+        <option value="5">5+ years earlier</option>
+        <option value="15">15+ years earlier</option>
+        <option value="25">25+ years earlier</option>
+        <option value="50">50+ years earlier</option>
+      </select>
+
+      <select id="slip-sort" class="filter-select" aria-label="Sort slips">
+        <option value="advance">Sort: Biggest antedating</option>
+        <option value="date">Sort: Earliest witness date</option>
+        <option value="word">Sort: Headword (A–Z)</option>
+        <option value="number">Sort: Slip ID (#20000+)</option>
+      </select>
+    </div>
+
+    <div class="citation-results" id="slip-results" tabindex="-1">
+      <p id="slip-count" role="status">Showing {slips.length} verified antedating slips</p>
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="/slips/catalog.min.json" class="filter-button" style="text-decoration: none; font-size: 0.82rem;" target="_blank" rel="noopener noreferrer">
+          Catalog JSON ↗
+        </a>
+        <button class="filter-button" id="slip-clear" type="button" hidden>Clear filters</button>
+      </div>
+    </div>
+
+    <p class="citation-empty" id="slip-empty" hidden>
+      No antedating slips match these filters. Clear the filters or search the <a href="/citations/">Case Citation Index</a>.
+    </p>
+
+    <div class="citation-table-wrap" id="slip-table-wrap">
+      <table class="citation-table slip-explorer-table" id="slip-table" role="table" aria-label="Verified antedating slips">
+        <thead>
+          <tr>
+            <th scope="col">Headword &amp; Sense</th>
+            <th scope="col">Verified Witness</th>
+            <th scope="col">OED3 Baseline</th>
+            <th scope="col">M-W Baseline</th>
+            <th scope="col">Max Span</th>
+            <th scope="col">Evidence &amp; Slip</th>
+          </tr>
+        </thead>
+        <tbody id="slip-tbody">
+          {slips.map((s) => (
+            <tr class="slip-summary-row" data-slug={s.slug}>
+              <td>
+                <div style="display: flex; align-items: baseline; gap: 0.45rem; flex-wrap: wrap;">
+                  <a href={`/slips/${s.slug}/`} class="slip-hw-link" data-open-slip={s.slug}>
+                    <strong>{s.hw}</strong>
+                  </a>
+                  <span class="slip-pos-tag">{POS_LABELS[s.pos] ?? s.pos}</span>
+                </div>
+                <div class="slip-gloss-preview">{s.gloss}</div>
+                <div class="slip-id-meta">SLIP-{s.n} · {s.cert} · {s.clm}</div>
+              </td>
+              <td>
+                <div style="font-family: var(--font-mono); font-size: 0.83rem; font-weight: 600;">{s.date_disp}</div>
+                <div style="font-size: 0.83rem; color: var(--ink);">{s.pub}</div>
+                <div style="font-size: 0.76rem; color: var(--ink-muted);">“{s.form}” · {s.page}</div>
+              </td>
+              <td style="font-family: var(--font-mono); font-size: 0.82rem;">
+                {s.oed_yrs !== null ? (
+                  <div>
+                    <span class="delta-pill">−{s.oed_yrs} {s.oed_yrs === 1 ? 'yr' : 'yrs'}</span>
+                    <div style="color: var(--ink-muted); font-size: 0.75rem; margin-top: 0.15rem;">vs. {s.oed_base}</div>
+                  </div>
+                ) : s.oed_base ? (
+                  <span style="color: var(--ink-muted);">OED {s.oed_base}</span>
+                ) : (
+                  <span style="color: var(--ink-muted);">—</span>
+                )}
+              </td>
+              <td style="font-family: var(--font-mono); font-size: 0.82rem;">
+                {s.mw_yrs !== null ? (
+                  <div>
+                    <span class="delta-pill">−{s.mw_yrs} {s.mw_yrs === 1 ? 'yr' : 'yrs'}</span>
+                    <div style="color: var(--ink-muted); font-size: 0.75rem; margin-top: 0.15rem;">vs. {s.mw_base}</div>
+                  </div>
+                ) : s.mw_base ? (
+                  <span style="color: var(--ink-muted);">M-W {s.mw_base}</span>
+                ) : (
+                  <span style="color: var(--ink-muted);">—</span>
+                )}
+              </td>
+              <td style="font-family: var(--font-mono); font-size: 0.88rem; font-weight: 700; color: var(--verified);">
+                −{s.best_yrs} {s.best_yrs === 1 ? 'yr' : 'yrs'}
+                <div style="font-size: 0.72rem; font-weight: 500; color: var(--ink-muted);">{s.best_auth}</div>
+              </td>
+              <td>
+                <div style="display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-start;">
+                  <button type="button" class="slip-inspect-btn" data-toggle-slip={s.slug} aria-expanded="false">
+                    Inspect plate &amp; slip ▾
+                  </button>
+                  <a href={`/slips/${s.slug}/`} style="font-size: 0.76rem; font-family: var(--font-mono);">
+                    Permalink ↗
+                  </a>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="citation-pagination" aria-label="Slip result pages" id="slip-pages" hidden>
+      <button type="button" class="filter-button" id="slip-prev">Previous</button>
+      <span id="slip-page-label"></span>
+      <button type="button" class="filter-button" id="slip-next">Next</button>
+    </nav>
+  </section>
+
+  <script type="application/json" id="slip-catalog-seed" set:html={serializedCatalog}></script>
+
+  <script is:inline>
+    (function () {
+      const seedEl = document.getElementById('slip-catalog-seed');
+      const catalog = seedEl ? JSON.parse(seedEl.textContent || '{"slips":[]}') : { slips: [] };
+      const allSlips = Array.isArray(catalog.slips) ? catalog.slips : [];
+
+      const qInput = document.getElementById('slip-search');
+      const authSel = document.getElementById('slip-auth');
+      const posSel = document.getElementById('slip-pos');
+      const minYrsSel = document.getElementById('slip-min-yrs');
+      const sortSel = document.getElementById('slip-sort');
+      const tbody = document.getElementById('slip-tbody');
+      const countEl = document.getElementById('slip-count');
+      const clearBtn = document.getElementById('slip-clear');
+      const emptyEl = document.getElementById('slip-empty');
+      const tableWrap = document.getElementById('slip-table-wrap');
+      const pagesNav = document.getElementById('slip-pages');
+      const prevBtn = document.getElementById('slip-prev');
+      const nextBtn = document.getElementById('slip-next');
+      const pageLabel = document.getElementById('slip-page-label');
+
+      const packCache = new Map();
+      const pageSize = 50;
+      let page = 1;
+      let expandedSlug = '';
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      async function fetchPack(packId) {
+        if (packCache.has(packId)) return packCache.get(packId);
+        const resp = await fetch(`/slips/packs/${encodeURIComponent(packId)}.json`);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status} loading ${packId}.json`);
+        const data = await resp.json();
+        packCache.set(packId, data);
+        return data;
+      }
+
+      function buildOedSlipText(entry, primaryCit, claims) {
+        const baselineLines = claims
+          .filter((c) => c.lifecycle_status === 'active' && c.antedating_baseline)
+          .map((c) => {
+            const ab = c.antedating_baseline;
+            return `${ab.authority} (${ab.entry_and_sense}, baseline ${ab.baseline_date}): advances by ${ab.computed_advance_display} [${c.id}]`;
+          })
+          .join('; ');
+        return [
+          `Box 1 (Word or phrase): ${entry.headword}, ${entry.pos} (attested form: "${primaryCit.attested_form}")`,
+          `Box 2 (Date of quotation): ${primaryCit.date_display} (${primaryCit.sort_date})`,
+          `Box 3 (Full text of quotation): "${primaryCit.verbatim_quote}"`,
+          `Box 4 (Bibliographical details): ${primaryCit.source_publication}, ${primaryCit.date_display}, ${primaryCit.page_and_column}. Archival scan: ${primaryCit.source_url}`,
+          `Box 5 (Notes & baseline comparison): ${baselineLines}. Primary-ink masthead & letterpress verified in DRAgNEt (${entry.slip_id} / ${primaryCit.id}; permalink: ${location.origin}/slips/${entry.slug}/).`,
+        ].join('\n');
+      }
+
+      function buildBibtex(entry, primaryCit) {
+        const yr = primaryCit.publication_year || String(primaryCit.sort_date || '').slice(0, 4) || '2026';
+        return [
+          `@misc{dragnet_slip_${entry.slip_number}_${entry.slug.replace(/-/g, '_')},`,
+          `  author = {Callahan, Joshua},`,
+          `  title = {{DRAgNEt Antedating Slip ${entry.slip_id}: ${entry.headword} (${primaryCit.date_display})}},`,
+          `  year = {2026},`,
+          `  note = {Primary witness: ${primaryCit.source_publication}, ${primaryCit.date_display}, ${primaryCit.page_and_column} (${yr}). Verified citation ${primaryCit.id}},`,
+          `  url = {${location.origin}/slips/${entry.slug}/}`,
+          `}`,
+        ].join('\n');
+      }
+
+      function renderDrawerHtml(row, entry) {
+        const cits = Array.isArray(entry.citations) ? entry.citations : [];
+        const clms = (entry.claims || []).filter((c) => c.lifecycle_status === 'active');
+        const primaryCit = cits.find((c) => c.id === row.cert) || cits[0] || {};
+        const st = entry.staircase_telemetry || null;
+        const oedSlip = buildOedSlipText(entry, primaryCit, clms);
+        const bibtex = buildBibtex(entry, primaryCit);
+
+        const claimsHtml = clms
+          .map((clm) => {
+            const ab = clm.antedating_baseline;
+            const rev = (clm.reviews || [])[clm.reviews.length - 1] || null;
+            return `
+              <div class="slip-claim-box">
+                <div class="slip-claim-head">
+                  <a href="/claims/${esc(clm.slug)}/" style="font-family: var(--font-mono); font-weight: 700; font-size: 0.8rem;">${esc(clm.id)}</a>
+                  <span class="badge badge-ver-agent_verified">${esc(clm.assessment)}</span>
+                  <span class="badge" style="background: var(--surface-alt); color: var(--ink);">${esc(clm.review_status.replace(/_/g, ' '))}</span>
+                  ${ab ? `<span class="delta-pill">−${esc(ab.computed_advance_display)} vs. ${esc(ab.authority)} (${esc(ab.baseline_date)})</span>` : ''}
+                </div>
+                <p style="margin: 0.45rem 0; font-size: 0.92rem;"><strong>${esc(clm.short_label)}</strong></p>
+                <p style="margin: 0 0 0.55rem; font-size: 0.87rem; color: var(--ink-muted);">${esc(clm.statement)}</p>
+                <div class="slip-boundary-grid">
+                  <div><strong>Establishes:</strong> ${esc(clm.evidence_boundary?.establishes)}</div>
+                  <div><strong>Does not establish:</strong> ${esc(clm.evidence_boundary?.does_not_establish)}</div>
+                  <div><strong>Remaining uncertainty:</strong> ${esc(clm.evidence_boundary?.remaining_uncertainty)}</div>
+                </div>
+                <div class="slip-fp-strip">
+                  <span>SHA-256 Claim Digest: <code>${esc(String(clm.content_fingerprint || '').slice(0, 20))}…</code></span>
+                  ${rev ? `<span>Pass-2 Review: <code>${esc(rev.review_id)}</code> (${esc(rev.recommendation)} by ${esc(rev.reviewer_id)})</span>` : ''}
+                  ${ab?.source_url_or_ref ? `<a href="${esc(ab.source_url_or_ref)}" target="_blank" rel="noopener noreferrer">Check ${esc(ab.authority)} baseline ↗</a>` : ''}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="slip-drawer">
+            <div class="slip-drawer-grid">
+              <div class="slip-plate-col">
+                <div class="slip-section-kicker">3-Panel Pre-1931 Archival Proof Plate (${esc(primaryCit.id)})</div>
+                ${
+                  primaryCit.scan?.hosted_path
+                    ? `<a href="${esc(primaryCit.scan.hosted_path)}" target="_blank" rel="noopener noreferrer" class="slip-plate-frame" title="Open full 2400×1650 RGB WebP proof plate in new tab">
+                        <img src="${esc(primaryCit.scan.hosted_path)}" alt="3-panel archival proof plate for ${esc(entry.headword)} (${esc(primaryCit.date_display)})" loading="lazy" />
+                      </a>
+                      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.45rem; font-size: 0.78rem; color: var(--ink-muted);">
+                        <span>Top: Printed masthead/running date · Left: Column highlight · Right: Diplomatic ink zoom</span>
+                        <a href="${esc(primaryCit.scan.hosted_path)}" target="_blank" rel="noopener noreferrer">Full 2400×1650 WebP ↗</a>
+                      </div>`
+                    : `<div class="slip-plate-missing">External archival witness: <a href="${esc(primaryCit.source_url)}" target="_blank" rel="noopener noreferrer">Open original scan ↗</a></div>`
+                }
+              </div>
+
+              <div class="slip-meta-col">
+                <div class="slip-section-kicker">Diplomatic Witness &amp; Bibliographic Record</div>
+                <blockquote class="slip-diplomatic-quote">“${esc(primaryCit.verbatim_quote)}”</blockquote>
+                <dl class="slip-dl">
+                  <dt>Attested Form</dt>
+                  <dd><strong>${esc(primaryCit.attested_form)}</strong> (<em>${esc(entry.headword)}, ${esc(entry.pos)}</em>)</dd>
+                  <dt>Publication &amp; Date</dt>
+                  <dd>${esc(primaryCit.source_publication)} — <strong>${esc(primaryCit.date_display)}</strong> (${esc(primaryCit.page_and_column)})</dd>
+                  <dt>Masthead Check</dt>
+                  <dd>${primaryCit.masthead_date_verified ? 'Printed masthead / running-head date verified on scan' : 'Catalog date'}</dd>
+                  <dt>Primary Archive</dt>
+                  <dd><a href="${esc(primaryCit.source_url)}" target="_blank" rel="noopener noreferrer">${esc(primaryCit.source_archive || 'Library of Congress')} — Open page scan ↗</a></dd>
+                  ${
+                    st
+                      ? `<dt>Staircase Continuity</dt>
+                         <dd>${st.pre1931_rungs ? `<strong>${esc(st.pre1931_rungs)}</strong> pre-1931 rungs` : 'Multi-rung verified'}${st.second_witness_date ? ` · 2nd rung: <code>${esc(st.second_witness_date)}</code>` : ''}${st.breakout_year ? ` · modern breakout: <code>${esc(st.breakout_year)}</code>` : ''}</dd>`
+                      : ''
+                  }
+                </dl>
+                ${primaryCit.linguistic_note ? `<p style="font-size: 0.85rem; color: var(--ink-muted); margin: 0.6rem 0 0;"><strong>Philological note:</strong> ${esc(primaryCit.linguistic_note)}</p>` : ''}
+
+                <div class="slip-action-bar">
+                  <button type="button" class="filter-button slip-copy-btn" data-copy-payload="${esc(oedSlip)}">
+                    Copy OED / ADS-L Box 1–5 Slip
+                  </button>
+                  <button type="button" class="filter-button slip-copy-btn" data-copy-payload="${esc(bibtex)}">
+                    Copy BibTeX
+                  </button>
+                  <a href="/slips/${esc(entry.slug)}/" class="filter-button" style="text-decoration: none;">
+                    Standalone Permalink →
+                  </a>
+                  <a href="/citations/${esc(primaryCit.slug)}/" class="filter-button" style="text-decoration: none;">
+                    ${esc(primaryCit.id)}
+                  </a>
+                  <a href="/slips/packs/${esc(row.pack)}.json" target="_blank" rel="noopener noreferrer" class="filter-button" style="text-decoration: none;">
+                    ${esc(row.pack)}.json ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.1rem; border-top: 1px solid var(--border); padding-top: 0.95rem;">
+              <div class="slip-section-kicker" style="margin-bottom: 0.55rem;">Fingerprinted Claims &amp; Lexicographical Baselines (${clms.length})</div>
+              ${claimsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      function getFilteredAndSorted() {
+        const q = qInput.value.trim().toLowerCase();
+        const terms = q.split(/\s+/).filter(Boolean);
+        const auth = authSel.value;
+        const pos = posSel.value;
+        const minYrs = Number.parseInt(minYrsSel.value, 10) || 0;
+        const sortBy = sortSel.value;
+
+        const matches = allSlips.filter((s) => {
+          if (pos && s.pos !== pos) return false;
+          if (s.best_yrs < minYrs) return false;
+          if (auth === 'oed' && !(typeof s.oed_yrs === 'number' && s.oed_yrs > 0)) return false;
+          if (auth === 'mw' && !(typeof s.mw_yrs === 'number' && s.mw_yrs > 0)) return false;
+          if (auth === 'both' && !(s.oed_yrs > 0 && s.mw_yrs > 0)) return false;
+          if (terms.length > 0) {
+            const hay = `${s.hw} ${s.form} ${s.gloss} ${s.pub} ${s.quote} ${s.date} ${s.date_disp} ${s.cert} ${s.clm} slip-${s.n}`.toLowerCase();
+            if (!terms.every((t) => hay.includes(t))) return false;
+          }
+          return true;
+        });
+
+        matches.sort((a, b) => {
+          if (sortBy === 'date') return String(a.date).localeCompare(String(b.date)) || a.n - b.n;
+          if (sortBy === 'word') return String(a.hw).localeCompare(String(b.hw), 'en', { sensitivity: 'base' });
+          if (sortBy === 'number') return a.n - b.n;
+          return b.best_yrs - a.best_yrs || String(a.date).localeCompare(String(b.date)) || a.n - b.n;
+        });
+
+        return matches;
+      }
+
+      async function toggleDrawer(slug) {
+        if (expandedSlug === slug) {
+          expandedSlug = '';
+          renderTable();
+          return;
+        }
+        expandedSlug = slug;
+        renderTable();
+      }
+
+      async function populateExpandedDrawer(row, containerCell) {
+        containerCell.innerHTML = `<div class="slip-drawer" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);">Loading ${esc(row.pack)}.json…</div>`;
+        try {
+          const pack = await fetchPack(row.pack);
+          const entry = (pack.entries || []).find((e) => e.slug === row.slug || e.slip_number === row.n);
+          if (!entry) {
+            containerCell.innerHTML = `<div class="slip-drawer">Slip entry not found in ${esc(row.pack)}.json.</div>`;
+            return;
+          }
+          containerCell.innerHTML = renderDrawerHtml(row, entry);
+          containerCell.querySelectorAll('.slip-copy-btn').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              const payload = btn.getAttribute('data-copy-payload') || '';
+              const orig = btn.textContent;
+              try {
+                await navigator.clipboard.writeText(payload);
+                btn.textContent = 'Copied ✓';
+                setTimeout(() => { btn.textContent = orig; }, 1800);
+              } catch {
+                btn.textContent = 'Copy failed';
+              }
+            });
+          });
+        } catch (err) {
+          containerCell.innerHTML = `<div class="slip-drawer" style="color: var(--falsified);">Failed to load slip shard: ${esc(err.message)}</div>`;
+        }
+      }
+
+      function renderTable() {
+        const matches = getFilteredAndSorted();
+        const pageCount = Math.max(1, Math.ceil(matches.length / pageSize));
+        page = Math.min(page, pageCount);
+        const start = (page - 1) * pageSize;
+        const slice = matches.slice(start, start + pageSize);
+
+        tbody.innerHTML = '';
+        for (const s of slice) {
+          const isOpen = expandedSlug === s.slug;
+          const tr = document.createElement('tr');
+          tr.className = `slip-summary-row${isOpen ? ' is-expanded' : ''}`;
+          tr.innerHTML = `
+            <td>
+              <div style="display: flex; align-items: baseline; gap: 0.45rem; flex-wrap: wrap;">
+                <a href="/slips/${esc(s.slug)}/" class="slip-hw-link" data-open-slip="${esc(s.slug)}"><strong>${esc(s.hw)}</strong></a>
+                <span class="slip-pos-tag">${esc(s.pos)}</span>
+              </div>
+              <div class="slip-gloss-preview">${esc(s.gloss)}</div>
+              <div class="slip-id-meta">SLIP-${s.n} · ${esc(s.cert)} · ${esc(s.clm)}</div>
+            </td>
+            <td>
+              <div style="font-family: var(--font-mono); font-size: 0.83rem; font-weight: 600;">${esc(s.date_disp)}</div>
+              <div style="font-size: 0.83rem; color: var(--ink);">${esc(s.pub)}</div>
+              <div style="font-size: 0.76rem; color: var(--ink-muted);">“${esc(s.form)}” · ${esc(s.page)}</div>
+            </td>
+            <td style="font-family: var(--font-mono); font-size: 0.82rem;">
+              ${
+                s.oed_yrs !== null
+                  ? `<span class="delta-pill">−${s.oed_yrs} ${s.oed_yrs === 1 ? 'yr' : 'yrs'}</span><div style="color: var(--ink-muted); font-size: 0.75rem; margin-top: 0.15rem;">vs. ${esc(s.oed_base)}</div>`
+                  : s.oed_base
+                  ? `<span style="color: var(--ink-muted);">OED ${esc(s.oed_base)}</span>`
+                  : '<span style="color: var(--ink-muted);">—</span>'
+              }
+            </td>
+            <td style="font-family: var(--font-mono); font-size: 0.82rem;">
+              ${
+                s.mw_yrs !== null
+                  ? `<span class="delta-pill">−${s.mw_yrs} ${s.mw_yrs === 1 ? 'yr' : 'yrs'}</span><div style="color: var(--ink-muted); font-size: 0.75rem; margin-top: 0.15rem;">vs. ${esc(s.mw_base)}</div>`
+                  : s.mw_base
+                  ? `<span style="color: var(--ink-muted);">M-W ${esc(s.mw_base)}</span>`
+                  : '<span style="color: var(--ink-muted);">—</span>'
+              }
+            </td>
+            <td style="font-family: var(--font-mono); font-size: 0.88rem; font-weight: 700; color: var(--verified);">
+              −${s.best_yrs} ${s.best_yrs === 1 ? 'yr' : 'yrs'}
+              <div style="font-size: 0.72rem; font-weight: 500; color: var(--ink-muted);">${esc(s.best_auth)}</div>
+            </td>
+            <td>
+              <div style="display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-start;">
+                <button type="button" class="slip-inspect-btn" data-toggle-slip="${esc(s.slug)}" aria-expanded="${isOpen ? 'true' : 'false'}">
+                  ${isOpen ? 'Close slip ▴' : 'Inspect plate & slip ▾'}
+                </button>
+                <a href="/slips/${esc(s.slug)}/" style="font-size: 0.76rem; font-family: var(--font-mono);">Permalink ↗</a>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(tr);
+
+          if (isOpen) {
+            const drawerTr = document.createElement('tr');
+            drawerTr.className = 'slip-drawer-row';
+            const td = document.createElement('td');
+            td.colSpan = 6;
+            drawerTr.appendChild(td);
+            tbody.appendChild(drawerTr);
+            populateExpandedDrawer(s, td);
+          }
+        }
+
+        tbody.querySelectorAll('[data-toggle-slip]').forEach((btn) => {
+          btn.addEventListener('click', () => toggleDrawer(btn.getAttribute('data-toggle-slip')));
+        });
+        tbody.querySelectorAll('[data-open-slip]').forEach((link) => {
+          link.addEventListener('click', (ev) => {
+            if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+            ev.preventDefault();
+            toggleDrawer(link.getAttribute('data-open-slip'));
+          });
+        });
+
+        const fmt = new Intl.NumberFormat();
+        countEl.textContent = matches.length
+          ? `Showing ${slice.length === 1 ? start + 1 : `${start + 1}–${start + slice.length}`} of ${fmt.format(matches.length)} verified antedating ${matches.length === 1 ? 'slip' : 'slips'}`
+          : 'No matching slips';
+        emptyEl.hidden = matches.length > 0;
+        tableWrap.hidden = matches.length === 0;
+        pagesNav.hidden = pageCount <= 1;
+        prevBtn.disabled = page === 1;
+        nextBtn.disabled = page === pageCount;
+        pageLabel.textContent = `Page ${page} of ${pageCount}`;
+
+        const hasActiveFilter = Boolean(
+          qInput.value.trim() || authSel.value || posSel.value || minYrsSel.value !== '0' || sortSel.value !== 'advance'
+        );
+        clearBtn.hidden = !hasActiveFilter;
+
+        const url = new URL(location.href);
+        const paramsMap = {
+          q: qInput.value.trim(),
+          auth: authSel.value,
+          pos: posSel.value,
+          minYrs: minYrsSel.value !== '0' ? minYrsSel.value : '',
+          sort: sortSel.value !== 'advance' ? sortSel.value : '',
+          slip: expandedSlug,
+          page: page > 1 ? String(page) : '',
+        };
+        for (const [k, v] of Object.entries(paramsMap)) {
+          if (v) url.searchParams.set(k, v);
+          else url.searchParams.delete(k);
+        }
+        if (url.href !== location.href) history.replaceState(history.state, '', url);
+      }
+
+      function readUrlState() {
+        const p = new URLSearchParams(location.search);
+        qInput.value = p.get('q') || '';
+        authSel.value = p.get('auth') || '';
+        posSel.value = p.get('pos') || '';
+        minYrsSel.value = p.get('minYrs') || '0';
+        sortSel.value = p.get('sort') || 'advance';
+        expandedSlug = p.get('slip') || '';
+        page = Math.max(1, Number.parseInt(p.get('page'), 10) || 1);
+      }
+
+      [qInput, authSel, posSel, minYrsSel, sortSel].forEach((el) =>
+        el.addEventListener('input', () => {
+          page = 1;
+          renderTable();
+        })
+      );
+
+      clearBtn.addEventListener('click', () => {
+        qInput.value = '';
+        authSel.value = '';
+        posSel.value = '';
+        minYrsSel.value = '0';
+        sortSel.value = 'advance';
+        expandedSlug = '';
+        page = 1;
+        renderTable();
+      });
+
+      prevBtn.addEventListener('click', () => { page = Math.max(1, page - 1); renderTable(); });
+      nextBtn.addEventListener('click', () => { page += 1; renderTable(); });
+      window.addEventListener('popstate', () => { readUrlState(); renderTable(); });
+
+      readUrlState();
+      renderTable();
+    })();
+  </script>
+</BaseLayout>
+
+<style is:global>
+  .slip-hw-link {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .slip-hw-link:hover {
+    text-decoration: underline;
+  }
+  .slip-pos-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    background: var(--surface-alt);
+    color: var(--ink-muted);
+    padding: 0.1rem 0.42rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .slip-gloss-preview {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin-top: 0.2rem;
+    max-width: 44ch;
+  }
+  .slip-id-meta {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    margin-top: 0.2rem;
+  }
+  .slip-inspect-btn {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--ink);
+    color: var(--surface);
+    border: 1px solid var(--ink);
+    border-radius: 5px;
+    padding: 0.35rem 0.65rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .slip-inspect-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .slip-summary-row.is-expanded {
+    background: var(--surface-alt);
+  }
+  .slip-drawer-row td {
+    background: var(--surface);
+    padding: 0 !important;
+    border-bottom: 2px solid var(--ink);
+  }
+  .slip-drawer {
+    padding: 1.25rem 1.35rem;
+  }
+  .slip-drawer-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 1.15fr) minmax(280px, 1fr);
+    gap: 1.35rem;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .slip-drawer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .slip-section-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+  }
+  .slip-plate-frame {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #101623;
+  }
+  .slip-plate-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .slip-diplomatic-quote {
+    margin: 0 0 0.85rem;
+    padding: 0.75rem 0.95rem;
+    background: var(--bg);
+    border-left: 3px solid var(--accent);
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+  .slip-dl {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+    margin: 0;
+  }
+  .slip-dl dt {
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .slip-dl dd {
+    margin: 0;
+  }
+  .slip-action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.95rem;
+  }
+  .slip-claim-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.65rem;
+  }
+  .slip-claim-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+  }
+  .slip-boundary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.5rem 0.85rem;
+    font-size: 0.8rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.6rem 0.75rem;
+  }
+  .slip-fp-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+</style>

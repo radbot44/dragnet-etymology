@@ -15,7 +15,7 @@ function dragnetBuildGate() {
           throw new Error(`DRAgNEt pre-build validation failed (${result.errors.length} error(s)):\n${msg}`);
         }
         console.log(
-          `[DRAgNEt Gate] Verified ${result.stats.cases} case files, ${result.stats.citations} citations, ${result.stats.claims ?? 0} claims, and ${result.stats.hostedScans} pre-1931 scans.`
+          `[DRAgNEt Gate] Verified ${result.stats.cases} case files, ${result.stats.publishedSlips ?? 0} published slips, ${result.stats.citations + (result.stats.slipCitations ?? 0)} citations, ${result.stats.claims ?? 0} claims, and ${result.stats.hostedScans + (result.stats.slipHostedScans ?? 0)} pre-1931 scans.`
         );
       },
     },

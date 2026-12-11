@@ -2,20 +2,24 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { getAllClaims } from '../lib/claims';
 import { getAllCitations } from '../lib/ledgers';
+import { getAllPublishedSlipRows } from '../lib/slips';
 
 export const GET: APIRoute = async ({ site }) => {
   const cases = await getCollection('cases');
   const claims = getAllClaims({ includeNonActive: false });
   const citations = getAllCitations();
+  const slips = getAllPublishedSlipRows();
   const base = site || new URL('https://dragnet.tch.one');
   const urls = [
     new URL('/', base).toString(),
+    new URL('/slips/', base).toString(),
     new URL('/claims/', base).toString(),
     new URL('/citations/', base).toString(),
     new URL('/open-questions/', base).toString(),
     new URL('/protocols/', base).toString(),
     new URL('/submit/', base).toString(),
     ...cases.map((c) => new URL(`/cases/${c.id}/`, base).toString()),
+    ...slips.map((s) => new URL(`/slips/${s.slug}/`, base).toString()),
     ...claims.map((clm) => new URL(`/claims/${clm.slug}/`, base).toString()),
     ...citations.map((c) => new URL(`/citations/${c.slug}/`, base).toString()),
   ];

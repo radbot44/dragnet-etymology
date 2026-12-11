@@ -1,0 +1,137 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import worker from '../worker/index.ts';
+import { validateSlips } from '../scripts/validate-slips.mjs';
+import { validateClaims } from '../scripts/validate-claims.mjs';
+import { validateSite } from '../scripts/validate-site.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+
+function makeStaticAssetsFetcher() {
+  return {
+    async fetch(input) {
+      const u = new URL(typeof input === 'string' ? input : input.url);
+      const cleanPath = u.pathname === '/404.html' ? 'public/data/open-questions.json' : `public${u.pathname}`;
+      const diskPath = path.join(ROOT, cleanPath);
+      if (u.pathname === '/404.html') {
+        return new Response('<html><body>404 Not Found</body></html>', {
+          status: 404,
+          headers: { 'Content-Type': 'text/html; charset=utf-8' },
+        });
+      }
+      if (!fs.existsSync(diskPath) || fs.statSync(diskPath).isDirectory()) {
+        return new Response('Static asset passthrough: ' + u.pathname, { status: 200 });
+      }
+      const ext = path.extname(diskPath);
+      const ct = ext === '.json' ? 'application/json; charset=utf-8' : 'text/html; charset=utf-8';
+      return new Response(fs.readFileSync(diskPath), {
+        status: 200,
+        headers: { 'Content-Type': ct, ETag: '"fixture-etag-1"' },
+      });
+    },
+  };
+}
+
+test('slip packs, virtual claim ledgers, R2 scan manifests, and site build gate pass 100%', () => {
+  const slipRes = validateSlips({ rootDir: ROOT, checkCatalog: true });
+  assert.equal(slipRes.ok, true, slipRes.errors.join('\n'));
+  assert.equal(slipRes.stats.packs, 1);
+  assert.equal(slipRes.stats.publishedSlips, 15);
+  assert.equal(slipRes.stats.stagedCandidates, 3);
+  assert.equal(slipRes.stats.slipHostedScans, 16);
+
+  const claimRes = validateClaims({ rootDir: ROOT, requireAllCases: true });
+  assert.equal(claimRes.ok, true, claimRes.errors.join('\n'));
+  assert.equal(claimRes.stats.claimLedgers, 90);
+  assert.equal(claimRes.stats.slipLedgers, 15);
+  assert.equal(claimRes.stats.totalClaims, 893 + 23);
+
+  const siteRes = validateSite(ROOT);
+  assert.equal(siteRes.ok, true, siteRes.errors.join('\n'));
+  assert.equal(siteRes.stats.publishedSlips, 15);
+});
+
+test('Worker Edge SSR renders /slips/<slug>/, /citations/cert-20xxx/, and /claims/clm-20xxx/ with zero static HTML files', async () => {
+  const ASSETS = makeStaticAssetsFetcher();
+  const env = { ASSETS, SITE_ORIGIN: 'https://dragnet.tch.one' };
+
+  // 1. /slips/sweet-talk/ permalink
+  const slipResp = await worker.fetch(new Request('https://dragnet.tch.one/slips/sweet-talk/'), env, {});
+  assert.equal(slipResp.status, 200);
+  const slipHtml = await slipResp.text();
+  assert.ok(slipHtml.includes('SLIP-20010'));
+  assert.ok(slipHtml.includes('80 calendar years'));
+  assert.ok(slipHtml.includes('The Evening Argus'));
+  assert.ok(slipHtml.includes('Box 1 (Word or phrase): sweet talk, noun'));
+
+  // 2. /citations/cert-20009-101/ child citation permalink (O(1) pack-20000 resolution)
+  const certResp = await worker.fetch(new Request('https://dragnet.tch.one/citations/cert-20009-101/'), env, {});
+  assert.equal(certResp.status, 200);
+  const certHtml = await certResp.text();
+  assert.ok(certHtml.includes('househusbands'));
+  assert.ok(certHtml.includes('San Andreas Independent'));
+
+  // 3. /claims/clm-20000-001/ child claim permalink (O(1) pack-20000 resolution)
+  const clmResp = await worker.fetch(new Request('https://dragnet.tch.one/claims/clm-20000-001/'), env, {});
+  assert.equal(clmResp.status, 200);
+  const clmHtml = await clmResp.text();
+  assert.ok(clmHtml.includes('CLM-20000-001'));
+  assert.ok(clmHtml.includes('45 calendar years'));
+  assert.ok(clmHtml.includes('REV-20000-001-01'));
+
+  // 4. Case citations < 20000 pass straight through to static ASSETS without interception
+  const caseCertResp = await worker.fetch(new Request('https://dragnet.tch.one/citations/cert-10800-107/'), env, {});
+  assert.equal(await caseCertResp.text(), 'Static asset passthrough: /citations/cert-10800-107/');
+
+  // 5. Public REST endpoint GET /api/v1/slips?authority=oed&min_years=20
+  const apiResp = await worker.fetch(
+    new Request('https://dragnet.tch.one/api/v1/slips?authority=oed&min_years=20'),
+    env,
+    {}
+  );
+  assert.equal(apiResp.status, 200);
+  const apiJson = await apiResp.json();
+  assert.ok(apiJson.matched >= 4);
+  assert.equal(apiJson.slips[0].slug, 'sweet-talk');
+
+  // 6. Unknown slip returns 404
+  const nfResp = await worker.fetch(new Request('https://dragnet.tch.one/slips/nonexistent-ghost-word/'), env, {});
+  assert.equal(nfResp.status, 404);
+});
+
+test('upload_proof_scan accepts block-sharded slips/pack-20000 namespace', async () => {
+  const bytes = Buffer.from('RIFF0000WEBPslipPackPlate');
+  const objects = new Map();
+  const SCANS = {
+    head: (k) => objects.get(k),
+    put: (k, d, meta) => objects.set(k, { size: d.length, ...meta }),
+  };
+  const req = new Request('https://dragnet.tch.one/mcp', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer fixture', 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      id: 1,
+      jsonrpc: '2.0',
+      method: 'tools/call',
+      params: {
+        name: 'upload_proof_scan',
+        arguments: {
+          case_slug: 'slips/pack-20000',
+          cert_id: 'CERT-20000-101',
+          publication_year: 1881,
+          image_base64: bytes.toString('base64'),
+        },
+      },
+    }),
+  });
+  const resp = await worker.fetch(req, { DRAGNET_API_KEY: 'fixture', SCANS }, {});
+  const { result } = await resp.json();
+  assert.ok(!result.isError);
+  const parsed = JSON.parse(result.content[0].text);
+  assert.ok(parsed.hosted_path.startsWith('/scans/slips/pack-20000/CERT-20000-101.'));
+  assert.ok(parsed.hosted_path.endsWith('.webp'));
+});

@@ -18,8 +18,18 @@ def verify(archive):
             (claim["id"], review["review_id"]): review["is_stale"]
             for claim in provenance["claims"] for review in claim["reviews"]
         }
-        for ledger in (public / "claims").glob("*.json"):
-            for claim in json.loads(ledger.read_text(encoding="utf-8"))["claims"]:
+        all_packaged_claims = [
+            claim
+            for ledger in (public / "claims").glob("*.json")
+            for claim in json.loads(ledger.read_text(encoding="utf-8"))["claims"]
+        ]
+        if (public / "slips" / "packs").exists():
+            for pack in (public / "slips" / "packs").glob("pack-*.json"):
+                for entry in json.loads(pack.read_text(encoding="utf-8")).get("entries", []):
+                    if entry.get("status") == "published_slip":
+                        all_packaged_claims.extend(entry.get("claims", []))
+        for claim in all_packaged_claims:
+            if True:
                 cid = claim["id"]
                 if fingerprints[cid] != claim["content_fingerprint"]:
                     raise ValueError(f"{cid}: release content fingerprint mismatch")
