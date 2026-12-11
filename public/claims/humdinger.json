@@ -1,0 +1,1180 @@
+{
+  "schema_version": "1.0",
+  "claim_ledger_id": "humdinger",
+  "case_slug": "humdinger",
+  "case_number": "Case 10500",
+  "target_id": "TGT-028",
+  "headword": "humdinger",
+  "updated_at": "2026-12-10",
+  "summary_note": "Ten v1.0 claims synthesized from 47 independently Red-Team-verified Schema v3.0 citations and 45 pre-1931 2400x1650 RGB WebP composite proof plates for Case 10500 (humdinger, TGT-028).",
+  "claims": [
+    {
+      "id": "CLM-10500-001",
+      "slug": "clm-10500-001",
+      "case_slug": "humdinger",
+      "headword": "humdinger",
+      "target_lexeme": "humdinger, n. (Sense 1: remarkable or superlative person, animal, or thing)",
+      "case_section": "2. The August 1893 Illinois Print Hearth and Pre-1905 Regional Diffusion (`CLM-10500-001`, `CLM-10500-005`)",
+      "short_label": "August 3, 1893 Canton Weekly Register earliest verified English attestation (-12y vs. OED 1905)",
+      "statement": "Primary newsprint inspection of Fulton County's Canton Weekly Register (Canton, Illinois, Forty-Fifth Year, No. 40, August 3, 1893, p. 5, col. 3, 'It Was a Muley Bull.') recovers the earliest verified English attestation of humdinger ('This animal was in every sense of the word a \"humdinger\" and it was imposssble to keep him still long enough to read the warrant to him'), advancing the Oxford English Dictionary's 1905 Dialect Notes baseline by 12 years (and preceding Green's February 16, 1904 Minneapolis Journal citation by 10 years, 6 months, and 13 days, as well as Fred Shapiro's April 7, 1896 Rockford Daily Register-Gazette citation by 2 years, 8 months, and 4 days).",
+      "rationale": "Blind Red-Team inspection of NDNP reel 00542864527 verifies an unbroken eight-page broadsheet sequence (seq. 0651-0658) between July 27 and August 10, 1893, matching front-page and page-5 running datelines ('THURSDAY, AUGUST 3, 1893'), internal August 3 Chicago World's Fair dispatches, and crisp handset foundry letterpress ink on CERT-10500-105 ahead of CERT-10500-111 and CERT-10500-401.",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 10,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Open-scan primary newsprint attestation of solid noun humdinger in west-central Illinois on August 3, 1893, 12 years ahead of OED's 1905 baseline.",
+        "does_not_establish": "Exact oral date of coinage prior to August 1893, given the metalinguistic framing 'in every sense of the word a \"humdinger\"'.",
+        "remaining_uncertainty": "Unindexed local Illinois and Upper Midwestern county weeklies from the 1880s and early 1890s not yet digitized in Chronicling America may hold slightly earlier print witnesses."
+      },
+      "limitations": [
+        "Enclosed in quotation marks with metalinguistic framing, indicating pre-existing local oral currency in central Illinois by summer 1893."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-10500-105",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies 'in every sense of the word a \"humdinger\"' in Canton Weekly Register, August 3, 1893, p. 5, col. 3.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-401",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Verifies OED's 1905 baseline in Louise Pound's Nebraska word-list, Dialect Notes Vol. III, Part I, p. 62.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-111",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Verifies Green's earliest surviving valid citation in The Minneapolis Journal, February 16, 1904, p. 11, col. 4.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary Online",
+        "entry_and_sense": "humdinger, n., Sense 1 ('A remarkable or outstanding person or thing, anything of notable excellence')",
+        "edition_or_revision": "OED Online (OED2 1989 entry, unrevised)",
+        "baseline_date": "1905",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://archive.org/details/dialectnotes03newhuoft/page/62/mode/1up",
+        "checked_date": "2026-12-10",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-10500-105",
+        "attested_date": "1893-08-03",
+        "attested_date_precision": "day",
+        "computed_advance_display": "12 years",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "75106455fea1d783a4095d9054afb73f892462c73e51f0675cda08c6df98f966",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-10",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 claim synthesis following four-batch blind Red-Team primary-scan verification.",
+          "content_fingerprint": "75106455fea1d783a4095d9054afb73f892462c73e51f0675cda08c6df98f966"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10500-001-01",
+          "claim_id": "CLM-10500-001",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-10",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10500-105",
+            "CERT-10500-401",
+            "CERT-10500-111"
+          ],
+          "findings": "Upheld CLM-10500-001 after blind full-reel NDNP audit of reel 00542864527 (seq. 0651-0658), dual p. 1 masthead and p. 5 running-header date verification (Aug. 3, 1893), internal 1893 World's Fair anchor check, and native-scale letterpress ink verification of CERT-10500-105 against baselines CERT-10500-401 and CERT-10500-111.",
+          "objections": [],
+          "material_fingerprint_at_review": "75106455fea1d783a4095d9054afb73f892462c73e51f0675cda08c6df98f966",
+          "evidence_fingerprints_at_review": {
+            "CERT-10500-105": "c64661203916e1982bf4b780c21b82d7167de2c4d75cd67980ac19a06d3a01c2",
+            "CERT-10500-111": "e485efe05533d3c794bfa145880683d18e52aad1ab7e491c2b4d2e477230fcff",
+            "CERT-10500-401": "0e1ccceee7e825fa815ae00e0150ca510a8b912534e8895c0952484620fbf673"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-10500-002",
+      "slug": "clm-10500-002",
+      "case_slug": "humdinger",
+      "headword": "humdinger",
+      "target_lexeme": "humdinger, n. (debunked nominal June 4, 1883 Livingston Daily Enterprise baseline)",
+      "case_section": "1. Prior-Art Calibration and the Collapse of Two Microfilm Baselines (`CLM-10500-002`, `CLM-10500-003`, `CLM-10500-004`)",
+      "short_label": "Forensic rebuttal of the nominal June 4, 1883 Livingston Daily Enterprise baseline as a c. July 1933 Golden Jubilee Linotype souvenir reset",
+      "statement": "The widely cited June 4, 1883 occurrence of humdinger in Livingston, Montana's The Daily Enterprise ('The show, he says, will be a humdinger', reported on ADS-L in September 2015) is not an 1883 imprint, but an unlabelled c. July 1933 fiftieth-anniversary Golden Jubilee miniature souvenir reset spliced in reverse page sequence onto NDNP microfilm reel 00295860479.",
+      "rationale": "Independent blind inspection of container 1883060401 (seq. 0004-0007) against authentic Vol. 1, No. 3 of June 6, 1883 (seq. 0011-0014) on the same reel establishes four convergent proofs on CERT-10500-101: a thirteen-fold pixel-area discontinuity (1920x2424 two-column leaflet vs. 6200x9976 six-column broadsheet), machine-cast post-1925 Mergenthaler Linotype Ionic No. 5 body slugs predating commercial newspaper Linotypes (July 1886), verbatim copying of a June 6, 1883 bank item onto page 3, and a joking 50-year 'prophecy' naming the exact dates (July 2, 3, and 4, 1933) of Livingston's Golden Jubilee and Livingston Round-Up rodeo.",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 20,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Falsifies the 1883 earliest baseline for humdinger by proving that frames 0004-0007 of LoC sn85053382 were typeset and printed c. July 1933 for Livingston's Golden Jubilee.",
+        "does_not_establish": "Whether an authentic broadsheet copy of Vol. 1, No. 1 (June 4, 1883) survives unfilmed in a private Montana collection without the interpolated 1933 Jubilee squib.",
+        "remaining_uncertainty": "None regarding the filmed Chronicling America witness, whose Linotype Ionic typography and July 2-4, 1933 rodeo schedule conclusively postdate 1925."
+      },
+      "limitations": [
+        "Because actual printing occurred in 1933 (post-1930), local scan hosting is withheld under the pre-1931 public-domain gate and verified directly via Library of Congress IIIF."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-10500-101",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Documents the reverse-spliced 1920x2424 Linotype souvenir leaflet on reel 00295860479 and its July 2-4, 1933 Golden Jubilee rodeo 'prophecy'.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "361b32b93e6a4b9114e32502c76ab3acc01eee7c5aaa6790d8de6d8eafbca23b",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-10",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 claim synthesis following four-batch blind Red-Team primary-scan verification.",
+          "content_fingerprint": "361b32b93e6a4b9114e32502c76ab3acc01eee7c5aaa6790d8de6d8eafbca23b"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10500-002-01",
+          "claim_id": "CLM-10500-002",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-10",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10500-101"
+          ],
+          "findings": "Upheld CLM-10500-002 after blind IIIF pixel-dimension audit (1920x2424 leaflet vs. 6200x9976 authentic June 6, 1883 broadsheet on reel 00295860479), reverse frame-order check (seq. 0007..0004), post-1925 Linotype Ionic No. 5 slug identification, and July 2-4, 1933 Golden Jubilee rodeo anachronism confirmation on CERT-10500-101.",
+          "objections": [],
+          "material_fingerprint_at_review": "361b32b93e6a4b9114e32502c76ab3acc01eee7c5aaa6790d8de6d8eafbca23b",
+          "evidence_fingerprints_at_review": {
+            "CERT-10500-101": "634449d8950eb790e40c1374163507bf982c8c32fc908688db73c8437e3ba580"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-10500-003",
+      "slug": "clm-10500-003",
+      "case_slug": "humdinger",
+      "headword": "humdinger",
+      "target_lexeme": "humdinger, n. (debunked nominal August 25, 1898 Yakima Herald baseline)",
+      "case_section": "1. Prior-Art Calibration and the Collapse of Two Microfilm Baselines (`CLM-10500-002`, `CLM-10500-003`, `CLM-10500-004`)",
+      "short_label": "Forensic rebuttal of Green's August 25, 1898 Yakima Herald baseline as an October 1921 Elks Lodge bulletin microfilm splice",
+      "statement": "Green's Dictionary of Slang's earliest citation for humdinger (dated August 25, 1898 in Washington State's Yakima Herald: 'The trip to Walla Walla promises to be a humdinger') actually derives from Volume 1, Number 12 (October 1921) of The Wapiti Clarion, a four-page Benevolent and Protective Order of Elks Lodge No. 318 bulletin erroneously spliced onto frames 17-20 of the August 25, 1898 Yakima Herald microfilm container.",
+      "rationale": "Full-container IIIF inspection of sn88085523/1898-08-25/ed-1/ (CERT-10500-104) confirms that frames 1-8 (3992x5894 px) are the authentic August 25, 1898 North Yakima Herald and frames 9-16 are an 1898 campaign supplement, whereas frame 17 (2725x3624 px) bears the explicit printed masthead 'THE Wapiti Clarion / B.P.O.E. 318 ... VOL. 1, OCTOBER, 1921, NO. 12', corroborated by candidates 'Initiated September 22, 1921', a 'Jazz Dance, October 6th', and post-1918 'Yakima, Wash.' municipal naming, leaving February 16, 1904 (CERT-10500-111) as Green's earliest valid citation.",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 30,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Proves that the nominal August 25, 1898 Yakima Herald witness was printed in October 1921 (a 23-year container-date artifact).",
+        "does_not_establish": "Absence of humdinger from unindexed late-1890s Pacific Northwest newspapers outside the spliced Yakima frame.",
+        "remaining_uncertainty": "None regarding the cited LoC frame sp=17, whose printed masthead and internal initiation dates explicitly read September-October 1921."
+      },
+      "limitations": [
+        "Illustrates NDNP container-level date inheritance when loose twentieth-century fraternal pamphlets were microfilmed at the end of nineteenth-century newspaper reels."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-10500-104",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies printed masthead 'THE Wapiti Clarion ... VOL. 1, OCTOBER, 1921, NO. 12' on seq. 17 of sn88085523/1898-08-25.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-111",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Establishes February 16, 1904 (The Minneapolis Journal) as the earliest valid citation remaining in Green's Dictionary of Slang.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "0358de7dfbd1a89dd4792135dfaa7fbbc51492e482aa0a7052bb5a17e0130209",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-10",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 claim synthesis following four-batch blind Red-Team primary-scan verification.",
+          "content_fingerprint": "0358de7dfbd1a89dd4792135dfaa7fbbc51492e482aa0a7052bb5a17e0130209"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10500-003-01",
+          "claim_id": "CLM-10500-003",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-10",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10500-104",
+            "CERT-10500-111"
+          ],
+          "findings": "Upheld CLM-10500-003 after blind 20-frame container audit of sn88085523/1898-08-25/ed-1/, confirming printed masthead 'THE Wapiti Clarion / B.P.O.E. 318 ... VOL. 1, OCTOBER, 1921, NO. 12' and Sept. 22, 1921 initiation roster at sp=17-18 (CERT-10500-104).",
+          "objections": [],
+          "material_fingerprint_at_review": "0358de7dfbd1a89dd4792135dfaa7fbbc51492e482aa0a7052bb5a17e0130209",
+          "evidence_fingerprints_at_review": {
+            "CERT-10500-104": "6d1b564f95aafc0e5828d8120ffb3e4fcf76dacad2c0712af5540cca625e3847",
+            "CERT-10500-111": "e485efe05533d3c794bfa145880683d18e52aad1ab7e491c2b4d2e477230fcff"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-10500-004",
+      "slug": "clm-10500-004",
+      "case_slug": "humdinger",
+      "headword": "humdinger",
+      "target_lexeme": "humdinger, n. (pre-1888 digital catalog and dirty-OCR false positives)",
+      "case_section": "1. Prior-Art Calibration and the Collapse of Two Microfilm Baselines (`CLM-10500-002`, `CLM-10500-003`, `CLM-10500-004`)",
+      "short_label": "Elimination of five pre-1888 book-catalog serial-start-year mirages (1912-1920) and the 1871 Chicago Tribune 'Almendinger' OCR ghost",
+      "statement": "Physical title-page and newsprint paleography across all remaining pre-1888 digital full-text hits eliminates every apparent pre-1893 candidate in the queried corpora: the November 24, 1871 Chicago Tribune newspaper hit is an ALTO dirty-OCR misreading of Cook County Supervisor 'Almendinger' ('Yeas—Albert, Almendinger, Bluthardt'), and four pre-1888 Internet Archive / Google Books serial hits (cataloged 1871, 1878, 1880, and 1887) are 1912-1920 imprints inheriting nineteenth-century periodical founding dates.",
+      "rationale": "Blind primary-scan verification confirms the German-American surname 'Almendinger' twice in roll-call lists on CERT-10500-102 and verifies physical title pages and internal post-1904/1912/1914 historical references on CERT-10500-209 (Oct. 2-3, 1912 vs. 1871), CERT-10500-210 (Jan. 14-15, 1913 vs. 1878), CERT-10500-211 (April 1916 vs. 1887), and CERT-10500-212 (Dec. 1920 vs. 1880).",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 40,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Falsifies all five pre-1888 search-index candidates surfaced across 77.9 million American Stories newspaper articles and BigQuery gdelt_ia_books.",
+        "does_not_establish": "Exhaustive negative absence across non-digitized nineteenth-century manuscripts or subscription-only regional newspaper archives.",
+        "remaining_uncertainty": "Low residual risk of dirty-OCR evasion in poor-quality newsprint scans, mitigated by broad articulatory and dirty-OCR regex sweeping."
+      },
+      "limitations": [
+        "Confirms that unverified serial catalog dates in Google Books and Internet Archive systematically inflate early-20th-century slang by 29 to 41 years."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-10500-102",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Proves November 24, 1871 Chicago Tribune hit prints roll-call surname 'Almendinger'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-209",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Proves nominal 1871 Fire Underwriters Northwest volume is the 43rd Annual Meeting held October 2-3, 1912.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-210",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Proves nominal 1878 Fire Underwriters Pacific volume is the 37th Annual Meeting held January 14-15, 1913.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-211",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Proves nominal 1887 Open Court hits are April-September 1916 WWI Neutrality Press advertisements.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-212",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Proves nominal 1880 Palm of Alpha Tau Omega hit is Vol. 40, No. 4 (December 1920).",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "be06ca03d1c6cffc827211fd1a1f94f5470951526bad01a1fd20a6ab60192404",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-10",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 claim synthesis following four-batch blind Red-Team primary-scan verification.",
+          "content_fingerprint": "be06ca03d1c6cffc827211fd1a1f94f5470951526bad01a1fd20a6ab60192404"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10500-004-01",
+          "claim_id": "CLM-10500-004",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-10",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10500-102",
+            "CERT-10500-209",
+            "CERT-10500-210",
+            "CERT-10500-211",
+            "CERT-10500-212"
+          ],
+          "findings": "Upheld CLM-10500-004 after blind primary-ink roll-call verification of 'Almendinger' on CERT-10500-102 (Nov. 24, 1871) and physical title-page / internal-chronology verification across all four 1912-1920 serial-start-year mirages (CERT-10500-209 through CERT-10500-212).",
+          "objections": [],
+          "material_fingerprint_at_review": "be06ca03d1c6cffc827211fd1a1f94f5470951526bad01a1fd20a6ab60192404",
+          "evidence_fingerprints_at_review": {
+            "CERT-10500-102": "c72a8e831bcf1fb849bfb159968a08be208c94d49f3fa4d95120a4cd485cc86a",
+            "CERT-10500-209": "07bb17a09abad497f2f9eb80a8ae6cae39b8c69080f3e351c33df5330dd1837b",
+            "CERT-10500-210": "21d668e97023bd35001a3926709e5431288d698aae9996c8b2f23f48de9fb31c",
+            "CERT-10500-211": "d0dfd97b5bce4e8dca59b55f93b0fc35b3d607946badf43f61aefd43c488d8af",
+            "CERT-10500-212": "ae28af4bc17aad00a9683191e0e0ba9dd53532757aa627eb7e30d737793bcd63"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-10500-005",
+      "slug": "clm-10500-005",
+      "case_slug": "humdinger",
+      "headword": "humdinger",
+      "target_lexeme": "humdinger, n. (1893-1904 Illinois print hearth and Western mining/sporting diffusion)",
+      "case_section": "2. The August 1893 Illinois Print Hearth and Pre-1905 Regional Diffusion (`CLM-10500-001`, `CLM-10500-005`)",
+      "short_label": "Illinois print hearth (1893-1904) and pre-OED Western mining, agricultural, technological, and baseball diffusion (1900-1904)",
+      "statement": "Primary-scan witnesses between 1893 and 1904 trace humdinger from an Upper Midwestern print hearth in west-central and northern Illinois (Canton August 3, 1893; Evanston/Chicago Spring 1903 Northwestern University Syllabus; Rock Island April 30, 1904 baseball batted-ball usage) across Western gold-rush mining camps (the Slate Creek, Alaska 'Humdinger placer mining claim' staked June 22, 1900), Idaho agriculture (December 30, 1902), Eastern Nebraska sports journalism (March 22, 1903, two years before Pound's 1905 Nebraska glossary), and Minnesota civic/industrial reporting (October 13, 1903 and February 16, 1904).",
+      "rationale": "Nine independently verified pre-1905 primary scans document both geographic spread and orthographic variation across solid 'humdinger' (CERT-10500-105, CERT-10500-108, CERT-10500-109, CERT-10500-111, CERT-10500-112), open 'hum dinger' / 'Hum Dinger' (CERT-10500-202 tightened via its Nineteen Hundred and Three imprint to Spring 1903; CERT-10500-110), and proprietary claim naming (CERT-10500-201, CERT-10500-106, CERT-10500-107) prior to CERT-10500-401.",
+      "type": "transmission",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 50,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Continuous pre-1905 regional print and onomastic attestation linking northern/central Illinois to Alaska, Idaho, Nebraska, and Minnesota between 1893 and 1904.",
+        "does_not_establish": "Single-point geographic origin to the exclusion of neighboring Upper Midwestern rail hubs.",
+        "remaining_uncertainty": "Additional 1894-1901 Midwestern county weeklies may further fill the seven-year gap between the 1893/1896 Illinois newspapers and the June 1900 Alaska claim."
+      },
+      "limitations": [
+        "The June 22, 1900 Alaska claim date is attested retrospectively in a May 25, 1903 Ninth Circuit opinion (123 F. 239) and June 1902 Valdez dispatches, typed strictly as contextual_evidence."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-10500-105",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Anchors west-central Illinois usage on August 3, 1893 (Canton Weekly Register).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-202",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies Spring 1903 Evanston/Chicago collegiate 'hum dinger' in Vol. 19 of Northwestern University's Syllabus (dated Nineteen Hundred and Three).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-112",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies April 30, 1904 Rock Island, Illinois unquoted baseball batted-ball usage ('lifting a humdinger to left').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-201",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Adjudicates the 'Humdinger placer mining claim' staked June 22, 1900 on Slate Creek, Alaska (123 F. 239, May 25, 1903).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-106",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Corroborates active mining operations on the Slate Creek 'Humdinger' claim in The Alaska Prospector, June 5, 1902.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-107",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Links Date & Rosenthall's Slate Creek 'Humdinger' claim directly to the Ninth Circuit litigants on June 26, 1902.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-108",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies December 30, 1902 Idaho agricultural usage ('the buckwheat crop this season is a humdinger').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-109",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies unquoted Omaha, Nebraska sports usage on March 22, 1903, two years ahead of Pound's 1905 Nebraska glossary.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-110",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies open-compound 'Hum Dinger' applied to electric dynamo equipment in Bemidji, Minnesota on October 13, 1903.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "b380a467110781040c2fc41f64d53ffc96223751737d6fe115db2a32ac03257a",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-10",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 claim synthesis following four-batch blind Red-Team primary-scan verification.",
+          "content_fingerprint": "b380a467110781040c2fc41f64d53ffc96223751737d6fe115db2a32ac03257a"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10500-005-01",
+          "claim_id": "CLM-10500-005",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-10",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10500-105",
+            "CERT-10500-202",
+            "CERT-10500-112",
+            "CERT-10500-201",
+            "CERT-10500-106",
+            "CERT-10500-107",
+            "CERT-10500-108",
+            "CERT-10500-109",
+            "CERT-10500-110"
+          ],
+          "findings": "Upheld CLM-10500-005 after blind masthead, colophon, and ink verification across all nine pre-1905 regional witnesses, including tightening CERT-10500-202 (Northwestern Syllabus Vol. 19) to Spring 1903 via its Nineteen Hundred and Three title-page imprint and rebuilding unclipped WebP plates on CERT-10500-108, 110, 201, and 202.",
+          "objections": [],
+          "material_fingerprint_at_review": "b380a467110781040c2fc41f64d53ffc96223751737d6fe115db2a32ac03257a",
+          "evidence_fingerprints_at_review": {
+            "CERT-10500-105": "c64661203916e1982bf4b780c21b82d7167de2c4d75cd67980ac19a06d3a01c2",
+            "CERT-10500-106": "255591f9c4ae457ff8a57622a2ec46aac2304c0d63d4244e7d38f661b05cddea",
+            "CERT-10500-107": "ad3e8e7d1eb08a2d56599699ff6c47f2fe636e21f8cf775b59ece60b59f66280",
+            "CERT-10500-108": "d78fd440f035fd5ce53de983ac1ec62cef041e4070d5c6d03af917351de8c541",
+            "CERT-10500-109": "8a7154a4de04e4f6d7450721e85b88d38bf373a9be244d8a5452cc03067eb915",
+            "CERT-10500-110": "1fa8db7570fe3bbae427ee52dea7689d067078ff76862cfb1f709e9abafd2169",
+            "CERT-10500-112": "f9583b0cdde5ea7a838e90185d2c091055b5991959c4c1aae8e17d671fa01461",
+            "CERT-10500-201": "86ea3479280cb71bd132d9b89003778cc4ccfe2e324cc828cca6a2f3f4b59a27",
+            "CERT-10500-202": "8eea1edb9601fe3f93d27c84dc8449e555fc0af19444c42b6a86e9c0cf45aeda"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-10500-006",
+      "slug": "clm-10500-006",
+      "case_slug": "humdinger",
+      "headword": "humdinger",
+      "target_lexeme": "hummer, n. (colloquial: person or thing of extraordinary excellence, speed, or energy)",
+      "case_section": "3. Resolving \"Etymology Unknown\": The *Hummer* (1876) + *Dinger* (1854/1892) Dual-Pathway Blend (`CLM-10500-006`, `CLM-10500-007`)",
+      "short_label": "August 1, 1876 New York Herald railway slang antedating of colloquial hummer (-31 years vs. OED 1907)",
+      "statement": "High-resolution letterpress inspection of The New York Herald (August 1, 1876, p. 2, col. 6, 'The Herald Train: A Lightning Trip') verifies American railroad slang hummer praising a high-speed express locomotive ('Captain Sawyer remarked, \"She's a hummer. You can't go back on old Seventy\"'), advancing OED Online's 1907 date for colloquial hummer ('A person or thing of extraordinary excellence') by 31 years and establishing vigorous pre-1893 American mechanical/occupational currency alongside May 10, 1883 New Haven fire-engine praise ('She is a hummer').",
+      "rationale": "Blind Red-Team glyph comparison on CERT-10500-305 confirms an open bottom arch and twin baseline serifs ('h', matching adjacent 'She's', 'honestly', 'have', 'has', and contrasting with closed-bowl 'b' in 'back', 'be', 'but') where legacy Chronicling America ALTO XML misread 'bummer', corroborated by CERT-10500-307 (May 10, 1883), earlier personal/dialect precursors (CERT-10500-301, CERT-10500-306), and Farmer & Henley's 1893 '(American)' gloss (CERT-10500-309).",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 60,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Primary American newsprint attestation of colloquial excellence/speed hummer on August 1, 1876, 31 years ahead of OED's 1907 baseline.",
+        "does_not_establish": "Whether 1870s American railroad hummer developed primarily from active verb hum ('move rapidly with a humming roar') or inherited Northern English dialectal Hummer ('anything extraordinarily large').",
+        "remaining_uncertainty": "Earlier 1860s-1870s railroad trade journals may push mechanical hummer slightly prior to August 1876."
+      },
+      "limitations": [
+        "Targets the left-hand donor lexeme hummer, n. rather than the compound headword humdinger itself."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-10500-305",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies 'She's a hummer. You can't go back on old Seventy' in The New York Herald, August 1, 1876, p. 2, col. 6.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-307",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Corroborates pre-1893 US mechanical praise ('\"Noisy 2\" ... She is a hummer') in New Haven on May 10, 1883.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-301",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Documents Restoration dramatic slang 'she's a hummer' in Otway's The Souldiers Fortune (1681, p. 4).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-306",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Documents North Holderness Yorkshire 'Hummer, N., anything extraordinarily large in size' (1877, p. 79).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-309",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Codifies 'HUMMER ... 2. (American).—A man or woman of notable parts; a HIGH STEPPER; a GOOD GOER' in Farmer & Henley Vol. III (1893, p. 380).",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary Online",
+        "entry_and_sense": "hummer, n. (colloquial sense: 'A person or thing of extraordinary excellence')",
+        "edition_or_revision": "OED Online (checked December 2026)",
+        "baseline_date": "1907",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://www.oed.com/dictionary/wizard_n",
+        "checked_date": "2026-12-10",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-10500-305",
+        "attested_date": "1876-08-01",
+        "attested_date_precision": "day",
+        "computed_advance_display": "31 years",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "33e06592fd6b4a2690c1e105c2b4042c2dfcf8e7441f4b3e5c78f0b18231c653",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-10",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 claim synthesis following four-batch blind Red-Team primary-scan verification.",
+          "content_fingerprint": "33e06592fd6b4a2690c1e105c2b4042c2dfcf8e7441f4b3e5c78f0b18231c653"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10500-006-01",
+          "claim_id": "CLM-10500-006",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-10",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10500-305",
+            "CERT-10500-307",
+            "CERT-10500-301",
+            "CERT-10500-306",
+            "CERT-10500-309"
+          ],
+          "findings": "Upheld CLM-10500-006 after blind pixel-level letterpress audit of CERT-10500-305 (Aug. 1, 1876 New York Herald, confirming open-arch 'h' in 'She's a hummer' vs. ALTO OCR 'bummer'), corroborated by CERT-10500-307 (May 10, 1883) and lexicon controls CERT-10500-301, 306, and 309.",
+          "objections": [],
+          "material_fingerprint_at_review": "33e06592fd6b4a2690c1e105c2b4042c2dfcf8e7441f4b3e5c78f0b18231c653",
+          "evidence_fingerprints_at_review": {
+            "CERT-10500-301": "a40eca24ac6a2b51a25cf66fd63e9309313224a3591d8e0ca01c0ea2c84202e6",
+            "CERT-10500-305": "d14b99d90fd8053029bf1bdc94b579e9b219036e799dcb79970ea1b73616b414",
+            "CERT-10500-306": "7398eab55e3415cfeabb002a64a9f1c08e79fbab3ce5a598852601cfba097437",
+            "CERT-10500-307": "0908ea4cbffbf764fd6d7c6f9b4dadab978db0ed95376d1a1979c6377a09730d",
+            "CERT-10500-309": "3bccb9aac5f5d123ba8d89ddf872990daca9f8203b875abdaf3006f3c293fb0b"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-10500-007",
+      "slug": "clm-10500-007",
+      "case_slug": "humdinger",
+      "headword": "humdinger",
+      "target_lexeme": "humdinger, n. (etymological derivation from hum[mer] + dinger)",
+      "case_section": "3. Resolving \"Etymology Unknown\": The *Hummer* (1876) + *Dinger* (1854/1892) Dual-Pathway Blend (`CLM-10500-006`, `CLM-10500-007`)",
+      "short_label": "Dual-pathway morphological derivation of humdinger from American colloquial hummer + dialectal superlative dinger",
+      "statement": "Humdinger originated in late-nineteenth-century Midwestern American vernacular as an overlapping expressive blend of colloquial hummer ('a fast, energetic, or exceptional person or machine') and British/regional dialectal dinger ('a violent blow' -> 'anything of a superlative character'), reinforced prosodically by pre-existing English hum- expressive formations (hum durgeon / humdudgeon, humstrum) and transparently parsed by early speakers as intensive hum- + dinger.",
+      "rationale": "Every chronological, phonological, semantic, and synchronic link is verified in primary scans: (1) clipping hum(mer) (KN-) + dinger (-TNL) yields the exact five-consonant skeleton KNTNL while semantically antonymic hum- compounds (hum durgeon, humdrum, humguffin, CERT-10500-302, CERT-10500-309) supply only prosodic scaffolding; (2) both bases independently shifted from physical blow to superlative specimen (ding 'beat; overcome, excel' CERT-10500-303; intensive ding CERT-10500-308; Northamptonshire dinger 'violent blow' 1854 CERT-10500-304; Yorkshire 'It's a dinger' 1892/1900 CERT-10500-310; US 'It is a dinger' 1904 CERT-10500-311; parallel Holderness Hummin/Hummer 1877 CERT-10500-306 and US railway hummer 1876 CERT-10500-305); and (3) speakers actively escalated simplex 'is a dinger' into 'Yes, it's a hum dinger' in 1909 fieldwork (CERT-10500-407) and punned 'with emphasis on the hum' in 1910 (CERT-10500-411).",
+      "type": "derivation",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 70,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Pre-1893 availability, exact consonantal alignment, dual blow-to-superlative semantic isomorphism, and live 1909-1910 speaker decomposition of hum(mer) + dinger.",
+        "does_not_establish": "A single named individual coiner or exact sub-blend proportion between lexical overlap (hummer + dinger) and prefixal intensification (hum- + dinger).",
+        "remaining_uncertainty": "Recovering pre-1894 American print witnesses of superlative simplex dinger (currently attested in Rockford, Illinois in Nov. 1894 per DARE and Colorado in Sept. 1904 per CERT-10500-311) would further tighten the American side of the dinger component."
+      },
+      "limitations": [
+        "No pre-1893 metalinguistic coinage diary survives; compositional proof rests on structural/semantic convergence plus 1903-1910 orthographic and conversational decomposition."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-10500-304",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Establishes English dialectal 'DINGER. A violent blow' in Baker's 1854 Northamptonshire glossary (Vol. I, p. 183).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-310",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Establishes regional British superlative 'Dinger, sb. ... (b) anything of a superlative character ... w.Yks. It's a dinger (Oct. 22, 1892)' in Wright EDD Vol. II (1900, p. 78).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-305",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Establishes pre-1893 American colloquial/railway 'She's a hummer' (August 1, 1876).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-306",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Demonstrates parallel blow-to-superlative semantics in Holderness Yorkshire 'Hummer, N., anything extraordinarily large in size' / 'Hummin, N., a flogging' (1877).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-407",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Captures live synchronic escalation from simplex 'is a dinger' to 'Yes, it's a hum dinger' in 1909 Northwest Arkansas Dialect Notes (Vol. III, Part V, p. 395).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-411",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Documents explicit speaker segmentation ('its a hum-dinger with emphasis on the hum') in Grand Junction, Colorado on August 16, 1910.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-302",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Documents 1785 Grose hum- expressive cohort (hum durgeon, hummer 'a rapper', humstrum).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-303",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Documents Scots/Northern English ding ('to beat, strike; to overcome, excel') in Jamieson Vol. I (1808).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-308",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Documents American intensive ding and compound dingbat in Bartlett 4th ed. (1884).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-311",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Verifies Western US newsprint superlative 'It is a dinger' in La Junta, Colorado on September 10, 1904.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "0e31e38c849c7a058b92190980e3cf7b9a7556b3d7f71b707883bbbaa46dd28d",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-10",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 claim synthesis following four-batch blind Red-Team primary-scan verification.",
+          "content_fingerprint": "0e31e38c849c7a058b92190980e3cf7b9a7556b3d7f71b707883bbbaa46dd28d"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10500-007-01",
+          "claim_id": "CLM-10500-007",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-10",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10500-304",
+            "CERT-10500-310",
+            "CERT-10500-305",
+            "CERT-10500-306",
+            "CERT-10500-407",
+            "CERT-10500-411",
+            "CERT-10500-302",
+            "CERT-10500-303",
+            "CERT-10500-308",
+            "CERT-10500-311"
+          ],
+          "findings": "Upheld CLM-10500-007 after blind primary-scan audit of all ten precursor/hinge records (patching quarto ink on CERT-10500-301, Holderness siglum 'N.' on CERT-10500-306, printed p. 78 on CERT-10500-310, and issue No. 38 on CERT-10500-311) alongside independent offline consonant-skeleton blend verification (KN + TNL = KNTNL).",
+          "objections": [],
+          "material_fingerprint_at_review": "0e31e38c849c7a058b92190980e3cf7b9a7556b3d7f71b707883bbbaa46dd28d",
+          "evidence_fingerprints_at_review": {
+            "CERT-10500-302": "c920b677b76467052cc2cdb8ecf772ad33b67a82126d065d889e88747a6d05ab",
+            "CERT-10500-303": "8bb5dff3c0da0e0d2226183ad57a1d885988d77e314776962fc35e953620eb5c",
+            "CERT-10500-304": "42830763fe9b2f296000d6d1be149d05ae4e3707808c28335fca0ad645d6f429",
+            "CERT-10500-305": "d14b99d90fd8053029bf1bdc94b579e9b219036e799dcb79970ea1b73616b414",
+            "CERT-10500-306": "7398eab55e3415cfeabb002a64a9f1c08e79fbab3ce5a598852601cfba097437",
+            "CERT-10500-308": "5a5e493ccde67dc300a2b71a2f8685a1247010137b77b9243e5d846b85d1b3d8",
+            "CERT-10500-310": "89cab06fc5cb65742d3a8242285ab68ce4f28d661e65090a69cddabe44eee5ba",
+            "CERT-10500-311": "68ddad42fba9834133720236a2498bebb91dc958a96e7684329efd1b370fa591",
+            "CERT-10500-407": "500b709bb9fa64a64acb59ee593d2b1f9596fbb26f820c7983d4f313eeaffe4a",
+            "CERT-10500-411": "4c3ff65816f0eac22c9d01517806103f83af59446d1bea79f619f3da603211e5"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-10500-008",
+      "slug": "clm-10500-008",
+      "case_slug": "humdinger",
+      "headword": "humdinger",
+      "target_lexeme": "humdinger, n. (1907-1913 partitive intensification, severe-weather bleaching, and entertainment/booster diffusion)",
+      "case_section": "4. Syntactic Grammaticalization, Severe-Weather Bleaching, and the 1938 Naval Electronics Reanalysis (`CLM-10500-008`, `CLM-10500-009`, `CLM-10500-010`)",
+      "short_label": "Post-1905 expansion into evaluative partitives ('a hum-dinger of a...'), severe-blizzard intensity (1909), and national trade/metalinguistic prose",
+      "statement": "Between 1907 and 1913, humdinger expanded from a human/object predicate compliment into a degree-intensifying binominal partitive noun ('had a hum-dinger of a time', January 25, 1907; 'a hum-dinger of an opening', March 1911), bleached positive approbation into pure scalar meteorological severity for a rail-halting Colorado blizzard ('The heavy snowfall... was a humdinger', January 30, 1909), and diffused nationwide across retail, vaudeville, carnival pitchman, baseball, and civic-club registers accompanied by explicit metalinguistic commentary on its novelty and 'crude' colloquial force.",
+      "rationale": "Fourteen primary-ink newspapers and trade periodicals verified across Batch 2 and Batch 4 trace each grammatical and sociolinguistic stage: partitive shell-noun syntax (CERT-10500-402, CERT-10500-207), retail puffery (CERT-10500-403), Missouri occupational praise and Southern regional attribution to Missouri (CERT-10500-404, CERT-10500-406), blizzard severity anchoring DARE's storm sense (CERT-10500-405), theatrical/carnival/sporting/Rotary boosterism (CERT-10500-203, CERT-10500-204, CERT-10500-205, CERT-10500-206, CERT-10500-410, CERT-10500-208), and explicit 1910 editorial glosses (CERT-10500-408, CERT-10500-409).",
+      "type": "semantic",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 80,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Documented 1907-1913 radiation across binominal partitives, ranked superlatives ('the humdinger of the year'), negative/severe weather events, and metalinguistically hedged national newsprint.",
+        "does_not_establish": "Exact first calendar day of the severe-weather sense prior to January 30, 1909.",
+        "remaining_uncertainty": "Regional city dailies from 1905-1906 may hold slightly earlier instances of 'a humdinger of a [N]'."
+      },
+      "limitations": [
+        "Metalinguistic hedges in 1910 Los Angeles and Kansas editorials show that awareness of the term remained uneven across regions and registers even five years after Pound's 1905 glossary."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-10500-402",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies binominal partitive 'had a hum-dinger of a time' in Holyoke, Colorado on January 25, 1907.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-405",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies meteorological scalar bleaching ('The heavy snowfall... was a humdinger') in Glenwood Springs, Colorado on January 30, 1909.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-403",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies Flagstaff retail merchandise puffery ('a line of Nelson shoes thats a Humdinger') on October 17, 1907.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-404",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies dual central-Missouri occupational praise tokens on August 6, 1908.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-406",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies September 11, 1909 Birmingham Age-Herald metalinguistic attribution to Missouri ('when a man is going some he is called a humdinger').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-203",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies November 28, 1908 New York Clipper vaudeville/circus anecdote usage.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-204",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies September 18, 1909 Billboard Illinois street-fair concessionaire advertisement.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-205",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies November 13, 1909 Billboard street-pitchman novelty advertisement (p. 51, cols. 3-4).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-206",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies definite superlative 'the humdinger of the year' in The Billboard, May 28, 1910.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-408",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies February 21, 1910 Los Angeles Herald inline definition ('You don't know what that is?').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-409",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies June 1, 1910 Kansas editorial register hedge ('to use a popular, though crude phrase, it is a \"humdinger.\"').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-410",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies July 15, 1910 baseball diamond praise ('Tommy is a \"hum-dinger\" on the ball diamond').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-207",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies March 1911 Railroad Man's Magazine telegrapher fiction usage (catching 1906 IA catalog misdate).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-208",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies November 1913 Rotarian appositional gloss ('a corker—a humdinger, to put it mildly and intelligently').",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "128cb68b86e179c3e5f8e00bf46bfc2a1139377ae82d8a340dac011175de3594",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-10",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 claim synthesis following four-batch blind Red-Team primary-scan verification.",
+          "content_fingerprint": "128cb68b86e179c3e5f8e00bf46bfc2a1139377ae82d8a340dac011175de3594"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10500-008-01",
+          "claim_id": "CLM-10500-008",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-10",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10500-402",
+            "CERT-10500-405",
+            "CERT-10500-403",
+            "CERT-10500-404",
+            "CERT-10500-406",
+            "CERT-10500-203",
+            "CERT-10500-204",
+            "CERT-10500-205",
+            "CERT-10500-206",
+            "CERT-10500-408",
+            "CERT-10500-409",
+            "CERT-10500-410",
+            "CERT-10500-207",
+            "CERT-10500-208"
+          ],
+          "findings": "Upheld CLM-10500-008 after blind masthead, column-grid, and letter-by-letter transcription audit across all fourteen 1907-1913 newspaper and periodical witnesses (patching exact page/column coordinates and rebuilding plates across CERT-10500-204..208 and CERT-10500-402..410).",
+          "objections": [],
+          "material_fingerprint_at_review": "128cb68b86e179c3e5f8e00bf46bfc2a1139377ae82d8a340dac011175de3594",
+          "evidence_fingerprints_at_review": {
+            "CERT-10500-203": "267dba2a1ddca2767633aaf6c80ffa1cf0746c34a926cc21b3ad6bc1a79ac57d",
+            "CERT-10500-204": "0fbb2903d503d5a617325edf7cf3fd398960285af1dda4a63180b24a2fe5c626",
+            "CERT-10500-205": "c1033e4f35a74efbc20758302547642910c696770a039997ebfd2fca326388e3",
+            "CERT-10500-206": "de1164f27b8614ee095069ae241a3db99a65ef838a91fbdf557fb2c5ed8c3f41",
+            "CERT-10500-207": "3cace563f46cd021a4e61d7d3a812f8e6292315ac174521111f181ab49a166f0",
+            "CERT-10500-208": "f8da802a52195848f98c3bd326b13aaa7ffb4d330d291d962bb0932e1290e232",
+            "CERT-10500-402": "0842cd5e2cccbf754d2726b418b8a277558ce2a4f7096cb0d42f5b14140b7625",
+            "CERT-10500-403": "d61687ad50910afd3d85d83f73afd3a690c9a9d45e6920922d986664b30ef794",
+            "CERT-10500-404": "9733f10544d9b284417184229aa14b248373512f8d7fff72bfda58f1459964a2",
+            "CERT-10500-405": "2974c4315b63296a0018e49e5ab1e2912e44bdf4b8363c4cfe2df74d0c44cf03",
+            "CERT-10500-406": "b7cbcd5cf769dfad4d4b3785948a84cf02f30a6f52e2797c1fdc53e38a63c125",
+            "CERT-10500-408": "d87d08daa9f1d86a959c29ae0dfe001ecf9147d9fc850dc4be0af81c76d6616a",
+            "CERT-10500-409": "309561a4528432eedfb6843d442d175fba04aeab9215eca24b0820658d8cc64e",
+            "CERT-10500-410": "c85090fe141d79207e67ba1781e05f4367733e55935b67515ee7cf80a415fbff"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-10500-009",
+      "slug": "clm-10500-009",
+      "case_slug": "humdinger",
+      "headword": "humdinger",
+      "target_lexeme": "humdinger, adj. (prenominal attributive modifier)",
+      "case_section": "4. Syntactic Grammaticalization, Severe-Weather Bleaching, and the 1938 Naval Electronics Reanalysis (`CLM-10500-008`, `CLM-10500-009`, `CLM-10500-010`)",
+      "short_label": "June 5, 1911 Durango Semi-Weekly Herald conversion to prenominal attributive modifier ('write humdinger speeches')",
+      "statement": "By June 5, 1911, humdinger had undergone syntactic conversion from a predicative/partitive count noun into an uninflected prenominal attributive modifier over plural nouns, attested in Durango, Colorado's The Semi-Weekly Herald (p. 2, col. 3: 'there are hack writers in Washington who write humdinger speeches, on any desired subject, for $10').",
+      "rationale": "Native 4022x5183 pixel inspection on CERT-10500-412 verifies both the June 5, 1911 front masthead and exact unquoted prenominal syntax ('write humdinger speeches ... for $10.'), confirming full grammatical conversion beyond binominal 'a hum-dinger of a [N]' (CERT-10500-402).",
+      "type": "attestation",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 90,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Unquoted prenominal attributive modifier syntax ('humdinger speeches') in American newsprint by June 5, 1911.",
+        "does_not_establish": "Gradable comparative or superlative adjectival inflection (*more humdinger).",
+        "remaining_uncertainty": "Sporadic prenominal attributive tokens in commercial display headlines may occur between 1908 and May 1911."
+      },
+      "limitations": [
+        "Functions as an uninflected noun-adjunct / attributive modifier rather than a predicate adjective without article."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-10500-412",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies 'hack writers in Washington who write humdinger speeches, on any desired subject, for $10' in The Semi-Weekly Herald, June 5, 1911, p. 2, col. 3.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10500-402",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Illustrates the earlier January 1907 binominal partitive bridge ('a hum-dinger of a time') preceding prenominal modifier conversion.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "bdadb68718e7bf59b04a288e520a3a29f587e144362b8c15ac896a1551460757",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-10",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 claim synthesis following four-batch blind Red-Team primary-scan verification.",
+          "content_fingerprint": "bdadb68718e7bf59b04a288e520a3a29f587e144362b8c15ac896a1551460757"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10500-009-01",
+          "claim_id": "CLM-10500-009",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-10",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10500-412",
+            "CERT-10500-402"
+          ],
+          "findings": "Upheld CLM-10500-009 after blind front-masthead check and native 4022x5183 glyph audit of CERT-10500-412 (Durango Semi-Weekly Herald, June 5, 1911, p. 2, col. 3), confirming unquoted prenominal modifier syntax 'write humdinger speeches' and printed '$10.' numeral.",
+          "objections": [],
+          "material_fingerprint_at_review": "bdadb68718e7bf59b04a288e520a3a29f587e144362b8c15ac896a1551460757",
+          "evidence_fingerprints_at_review": {
+            "CERT-10500-402": "0842cd5e2cccbf754d2726b418b8a277558ce2a4f7096cb0d42f5b14140b7625",
+            "CERT-10500-412": "2af1cf6dd6020a28eaddf9fb8656451900964cc62eba34d6962050d86cc0d5cf"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-10500-010",
+      "slug": "clm-10500-010",
+      "case_slug": "humdinger",
+      "headword": "humdinger",
+      "target_lexeme": "humdinger / hum dinger, n. (OED Sense 2: wireless/electronics AC heater hum-balancing potentiometer)",
+      "case_section": "4. Syntactic Grammaticalization, Severe-Weather Bleaching, and the 1938 Naval Electronics Reanalysis (`CLM-10500-008`, `CLM-10500-009`, `CLM-10500-010`)",
+      "short_label": "March 1938 British Admiralty Wireless Handbook punning technical reanalysis ('a hum dinger') for an AC valve-heater hum-nulling potentiometer",
+      "statement": "Volume II of the British Royal Navy's Admiralty Handbook of Wireless Telegraphy (B.R. 230, March 1938, Section 'N', para. 63; cf. Section 'F', para. 39 and Index) documents the secondary technical sense of hum dinger / Humdinger (OED Sense 2 baseline), in which British wireless engineers reanalyzed initial hum- literally as alternating-current filament hum and applied the slang compound to a 50-ohm variable potentiometer wired across a thermionic valve heater supply to cancel anti-phase mains hum.",
+      "rationale": "Blind verification of the March 1938 HMSO imprint, Section N para. 63 ('a hum dinger (48) also being provided. The latter consists of a potentiometer, of value about 50 ohms, connected across the heater supply'), Section F para. 39 ('the hum potentiometer (19), a \"hum dinger,\"'), and Index entry ('Humdinger .. F.39 ; N.63') on CERT-10500-413 confirms playful folk-technical reanalysis directly parallel to later audio engineering humbucker.",
+      "type": "semantic",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 100,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Verifies OED's 1938 British naval wireless-engineering baseline and its transparent punning reanalysis of hum- as AC mains hum.",
+        "does_not_establish": "Whether wireless amateur magazines (such as Wireless World or QST) printed informal workshop uses of humdinger for hum-balancing potentiometers in the late 1920s or early 1930s prior to official 1938 Admiralty codification.",
+        "remaining_uncertainty": "Targeted sweep of 1926-1937 British and American amateur radio serials could potentially antedate the 1938 Admiralty Handbook on Sense 2."
+      },
+      "limitations": [
+        "Recorded strictly with scan.hosted_path = null as an external post-1930 Crown Copyright reference under the pre-1931 rights gate."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-10500-413",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies March 1938 HMSO Admiralty Handbook of Wireless Telegraphy Vol. II Section N para. 63 definition and circuit description of 'a hum dinger (48)'.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "d4052ffeae858d233a09b0ed136671261776818076790d487de1c2abee99d737",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-10",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 claim synthesis following four-batch blind Red-Team primary-scan verification.",
+          "content_fingerprint": "d4052ffeae858d233a09b0ed136671261776818076790d487de1c2abee99d737"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-10500-010-01",
+          "claim_id": "CLM-10500-010",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-10",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-10500-413"
+          ],
+          "findings": "Upheld CLM-10500-010 after blind inspection of the March 1938 HMSO imprint, Section N para. 63 circuit description, Section F para. 39 cross-reference, and Index entry on CERT-10500-413, confirming post-1930 external-link-only compliance.",
+          "objections": [],
+          "material_fingerprint_at_review": "d4052ffeae858d233a09b0ed136671261776818076790d487de1c2abee99d737",
+          "evidence_fingerprints_at_review": {
+            "CERT-10500-413": "3692ccba2667a0d6dffa57a88cc3d6dfcda02deeb858c05984c8d6b24515d87c"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    }
+  ]
+}
