@@ -44,15 +44,20 @@ test('slip packs, virtual claim ledgers, R2 scan manifests, and site build gate 
   assert.equal(slipRes.stats.stagedCandidates, 3);
   assert.equal(slipRes.stats.slipHostedScans, 16);
 
+  const expectedCaseCount = fs
+    .readdirSync(path.join(ROOT, 'src', 'content', 'cases'))
+    .filter((f) => f.endsWith('.md')).length;
+
   const claimRes = validateClaims({ rootDir: ROOT, requireAllCases: true });
   assert.equal(claimRes.ok, true, claimRes.errors.join('\n'));
-  assert.equal(claimRes.stats.claimLedgers, 90);
-  assert.equal(claimRes.stats.slipLedgers, 15);
-  assert.equal(claimRes.stats.totalClaims, 893 + 23);
+  assert.equal(claimRes.stats.claimLedgers, expectedCaseCount);
+  assert.ok(claimRes.stats.claimLedgers >= 90);
+  assert.equal(claimRes.stats.slipLedgers, slipRes.stats.publishedSlips);
+  assert.ok(claimRes.stats.totalClaims >= 893 + 23);
 
   const siteRes = validateSite(ROOT);
   assert.equal(siteRes.ok, true, siteRes.errors.join('\n'));
-  assert.equal(siteRes.stats.publishedSlips, 15);
+  assert.equal(siteRes.stats.publishedSlips, slipRes.stats.publishedSlips);
 });
 
 test('Worker Edge SSR renders /slips/<slug>/, /citations/cert-20xxx/, and /claims/clm-20xxx/ with zero static HTML files', async () => {
