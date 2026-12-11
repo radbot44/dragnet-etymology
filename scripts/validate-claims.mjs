@@ -898,6 +898,57 @@ function isNonEmptyString(v) {
   return typeof v === 'string' && v.trim().length > 0;
 }
 
+function loadVirtualSlipPacks(publicDir, errors = null) {
+  const packsDir = path.join(publicDir, 'slips', 'packs');
+  const out = [];
+  if (!fs.existsSync(packsDir)) return out;
+  const files = fs
+    .readdirSync(packsDir)
+    .filter((f) => f.endsWith('.json'))
+    .sort(compareCodePoints);
+  for (const fileName of files) {
+    const fullPath = path.resolve(packsDir, fileName);
+    let packData;
+    try {
+      packData = JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
+    } catch (err) {
+      if (errors) errors.push(`public/slips/packs/${fileName}: Invalid JSON (${err.message})`);
+      continue;
+    }
+    for (const entry of packData?.entries ?? []) {
+      if (!entry || typeof entry !== 'object' || entry.status !== 'published_slip') continue;
+      const slug = String(entry.slug ?? '');
+      const caseNumber = `Case ${entry.slip_number}`;
+      out.push({
+        fullPath,
+        fileName: `${fileName}#${slug}`,
+        packFileName: fileName,
+        slug,
+        citationLedger: {
+          schema_version: '3.0',
+          ledger_id: slug,
+          case_number: caseNumber,
+          target_id: entry.target_id,
+          headword: entry.headword,
+          citations: Array.isArray(entry.citations) ? entry.citations : [],
+        },
+        claimLedger: {
+          schema_version: '1.0',
+          claim_ledger_id: slug,
+          case_slug: slug,
+          case_number: caseNumber,
+          target_id: entry.target_id,
+          headword: entry.headword,
+          updated_at: entry.updated_at,
+          summary_note: entry.sense_gloss ?? null,
+          claims: Array.isArray(entry.claims) ? entry.claims : [],
+        },
+      });
+    }
+  }
+  return out;
+}
+
 export function computeAllFingerprints(options = {}) {
   const rootDir = path.resolve(options.rootDir ?? DEFAULT_ROOT);
   const publicDir = path.resolve(options.publicDir ?? path.join(rootDir, 'public'));
@@ -921,6 +972,15 @@ export function computeAllFingerprints(options = {}) {
       for (const c of d.claims ?? []) {
         if (c && typeof c.id === 'string') claimById.set(c.id, c);
       }
+    }
+  }
+
+  for (const vp of loadVirtualSlipPacks(publicDir)) {
+    for (const c of vp.citationLedger.citations) {
+      if (c && typeof c.id === 'string') citationById.set(c.id, c);
+    }
+    for (const clm of vp.claimLedger.claims) {
+      if (clm && typeof clm.id === 'string') claimById.set(clm.id, clm);
     }
   }
 
@@ -1037,10 +1097,31 @@ export function stampClaimLedgerFingerprints(targetPaths, options = {}) {
     }
   }
 
+  for (const vp of loadVirtualSlipPacks(publicDir)) {
+    for (const c of vp.citationLedger.citations) {
+      if (c && typeof c.id === 'string') citationById.set(c.id, c);
+    }
+  }
   const claimById = new Map();
   for (const data of filesToLoad.values()) {
-    for (const c of data.claims ?? []) {
-      if (c && typeof c.id === 'string') claimById.set(c.id, c);
+    if (Array.isArray(data?.entries)) {
+      for (const entry of data.entries) {
+        for (const cit of entry?.citations ?? []) {
+          if (cit && typeof cit.id === 'string') citationById.set(cit.id, cit);
+        }
+        for (const clm of entry?.claims ?? []) {
+          if (clm && typeof clm.id === 'string') claimById.set(clm.id, clm);
+        }
+      }
+    } else {
+      for (const c of data.claims ?? []) {
+        if (c && typeof c.id === 'string') claimById.set(c.id, c);
+      }
+    }
+  }
+  for (const vp of loadVirtualSlipPacks(publicDir)) {
+    for (const clm of vp.claimLedger.claims) {
+      if (clm && typeof clm.id === 'string' && !claimById.has(clm.id)) claimById.set(clm.id, clm);
     }
   }
 
@@ -1055,10 +1136,9 @@ export function stampClaimLedgerFingerprints(targetPaths, options = {}) {
     contentFpCache: new Map(),
   };
 
-  let stampedClaims = 0;
-  for (const fp of resolvedTargets) {
-    const data = filesToLoad.get(fp);
-    for (const c of data.claims ?? []) {
+  function stampClaimArray(claimsArr) {
+    let cnt = 0;
+    for (const c of claimsArr ?? []) {
       const digest = computeClaimContentFingerprint(c, ctx);
       c.content_fingerprint = digest;
       if (Array.isArray(c.revision_history) && c.revision_history.length > 0) {
@@ -1069,7 +1149,20 @@ export function stampClaimLedgerFingerprints(targetPaths, options = {}) {
           c.revision_history[c.revision_history.length - 1].content_fingerprint = digest;
         }
       }
-      stampedClaims += 1;
+      cnt += 1;
+    }
+    return cnt;
+  }
+
+  let stampedClaims = 0;
+  for (const fp of resolvedTargets) {
+    const data = filesToLoad.get(fp);
+    if (Array.isArray(data?.entries)) {
+      for (const entry of data.entries) {
+        stampedClaims += stampClaimArray(entry.claims);
+      }
+    } else {
+      stampedClaims += stampClaimArray(data.claims);
     }
     fs.writeFileSync(fp, JSON.stringify(data, null, 2) + '\n', 'utf-8');
   }
@@ -1165,10 +1258,20 @@ export function validateClaims(options = {}) {
     }
   }
 
+  const virtualSlipPacks = loadVirtualSlipPacks(publicDir, errors);
+  for (const vp of virtualSlipPacks) {
+    if (!citationLedgersBySlug.has(vp.slug)) {
+      citationLedgersBySlug.set(vp.slug, vp.citationLedger);
+    }
+    for (const c of vp.citationLedger.citations) {
+      if (c && typeof c.id === 'string') citationById.set(c.id, c);
+    }
+  }
+
   const targetFileSet =
     explicitFiles.length > 0 ? new Set(explicitFiles) : new Set(allClaimFilesMap.keys());
 
-  if (allClaimFilesMap.size === 0) {
+  if (allClaimFilesMap.size === 0 && virtualSlipPacks.length === 0) {
     if (!allowEmpty) {
       errors.push(
         `No claim ledgers found in ${path.relative(rootDir, claimsDir) || claimsDir} (pass --allow-empty before extraction)`
@@ -1207,7 +1310,12 @@ export function validateClaims(options = {}) {
       continue;
     }
 
-    parsedLedgers.push({ fullPath, fileName, data, isTarget });
+    if (Array.isArray(data?.entries)) {
+      // Explicit --file pointing at a slip pack; virtualSlipPacks handles published_slip entries below
+      continue;
+    }
+
+    parsedLedgers.push({ fullPath, fileName, data, isTarget, isSlipPack: false });
 
     if (Array.isArray(data?.claims)) {
       for (const clm of data.claims) {
@@ -1237,8 +1345,43 @@ export function validateClaims(options = {}) {
     }
   }
 
+  for (const vp of virtualSlipPacks) {
+    const isTarget = explicitFiles.length === 0 || targetFileSet.has(vp.fullPath);
+    parsedLedgers.push({
+      fullPath: vp.fullPath,
+      fileName: vp.fileName,
+      data: vp.claimLedger,
+      isTarget,
+      isSlipPack: true,
+    });
+    for (const clm of vp.claimLedger.claims) {
+      if (!clm || typeof clm !== 'object') continue;
+      const cid = String(clm.id ?? '');
+      if (cid) {
+        if (claimById.has(cid)) {
+          errors.push(
+            `${vp.fileName}: Duplicate global claim ID '${cid}' (already defined in ${claimSourceFile.get(cid)})`
+          );
+        } else {
+          claimById.set(cid, clm);
+          claimSourceFile.set(cid, vp.fileName);
+        }
+      }
+      const cslug = String(clm.slug ?? '');
+      if (cslug) {
+        if (claimSlugSeen.has(cslug)) {
+          errors.push(
+            `${vp.fileName}: Duplicate global claim slug '${cslug}' (already defined in ${claimSlugSeen.get(cslug)})`
+          );
+        } else {
+          claimSlugSeen.set(cslug, vp.fileName);
+        }
+      }
+    }
+  }
+
   if (requireAllCases) {
-    const loadedSlugs = new Set(parsedLedgers.map((l) => path.basename(l.fileName, '.json')));
+    const loadedSlugs = new Set(parsedLedgers.filter((l) => !l.isSlipPack).map((l) => path.basename(l.fileName, '.json')));
     for (const cSlug of publishedCaseSlugs) {
       if (!loadedSlugs.has(cSlug)) {
         errors.push(`Missing required claim ledger public/claims/${cSlug}.json for published case '${cSlug}'`);
@@ -1262,7 +1405,7 @@ export function validateClaims(options = {}) {
   let totalReviews = 0;
   let staleReviews = 0;
 
-  for (const { fileName, data, isTarget } of parsedLedgers) {
+  for (const { fileName, data, isTarget, isSlipPack } of parsedLedgers) {
     if (!isTarget) continue;
 
     if (!data || typeof data !== 'object' || Array.isArray(data)) {
@@ -1279,7 +1422,7 @@ export function validateClaims(options = {}) {
     }
     if (!isNonEmptyString(data.claim_ledger_id) || !SLUG_RE.test(data.claim_ledger_id)) {
       errors.push(`${fileName}: Invalid claim_ledger_id '${data.claim_ledger_id}'`);
-    } else if (data.claim_ledger_id !== expectedStem) {
+    } else if (!isSlipPack && data.claim_ledger_id !== expectedStem) {
       errors.push(
         `${fileName}: claim_ledger_id '${data.claim_ledger_id}' must match filename stem '${expectedStem}'`
       );
@@ -2003,7 +2146,8 @@ export function validateClaims(options = {}) {
     errors,
     warnings,
     stats: {
-      claimLedgers: parsedLedgers.filter((l) => l.isTarget).length,
+      claimLedgers: parsedLedgers.filter((l) => l.isTarget && !l.isSlipPack).length,
+      slipLedgers: parsedLedgers.filter((l) => l.isTarget && l.isSlipPack).length,
       totalLoadedLedgers: parsedLedgers.length,
       publishedCases: publishedCaseSlugs.length,
       totalClaims,

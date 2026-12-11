@@ -280,6 +280,55 @@ def build_review_provenance_summary(
         "cases": case_summaries,
         "claims": sorted(claim_provenance_entries, key=lambda item: item["id"]),
     }
+    slips_packs_dir = pub_dir / "slips" / "packs"
+    slip_pack_summaries = []
+    if slips_packs_dir.exists():
+        for pf in sorted(slips_packs_dir.glob("pack-*.json")):
+            pdata = json.loads(pf.read_text(encoding="utf-8"))
+            pub_entries = [e for e in (pdata.get("entries") or []) if isinstance(e, dict) and e.get("status") == "published_slip"]
+            slip_pack_summaries.append({
+                "pack_id": pdata.get("pack_id"),
+                "pack_sha256": sha256_file(pf),
+                "published_slips": len(pub_entries),
+            })
+            for entry in pub_entries:
+                eslug = str(entry.get("slug") or "")
+                for clm in entry.get("claims") or []:
+                    cid = str(clm.get("id") or "")
+                    live_fp = content_fps.get(cid, str(clm.get("content_fingerprint") or ""))
+                    live_ev_map = ev_fps.get(cid, {})
+                    live_ev_json = validate_claims.canonical_json(live_ev_map)
+                    rev_summaries = []
+                    for rev in clm.get("reviews") or []:
+                        if not isinstance(rev, dict):
+                            continue
+                        mfp = str(rev.get("material_fingerprint_at_review") or "")
+                        efp_map = rev.get("evidence_fingerprints_at_review")
+                        efp_json = validate_claims.canonical_json(efp_map) if isinstance(efp_map, dict) else ""
+                        stale_flag = mfp != live_fp or efp_json != live_ev_json
+                        rev_summaries.append({
+                            "review_id": rev.get("review_id"),
+                            "reviewer_id": rev.get("reviewer_id"),
+                            "reviewer_kind": rev.get("reviewer_kind"),
+                            "model_version": rev.get("model_version"),
+                            "review_date": rev.get("review_date"),
+                            "recommendation": rev.get("recommendation"),
+                            "material_fingerprint_at_review": mfp,
+                            "is_stale": stale_flag,
+                        })
+                    provenance["claims"].append({
+                        "id": cid,
+                        "case_slug": eslug,
+                        "type": str(clm.get("type") or ""),
+                        "assessment": str(clm.get("assessment") or ""),
+                        "lifecycle_status": str(clm.get("lifecycle_status") or "active"),
+                        "review_status": str(clm.get("review_status") or "unreviewed"),
+                        "revision": clm.get("revision"),
+                        "content_fingerprint": live_fp,
+                        "reviews": rev_summaries,
+                    })
+        provenance["claims"].sort(key=lambda item: item["id"])
+        provenance["slip_packs"] = slip_pack_summaries
     return provenance, per_case_claim_counts
 
 
@@ -344,6 +393,12 @@ def main(argv: list[str] | None = None) -> int:
         include_files.append((cf, f"claims/{cf.name}"))
     for sf in schema_files:
         include_files.append((sf, f"schemas/{sf.name}"))
+    slips_dir = root / "public" / "slips"
+    if (slips_dir / "catalog.min.json").exists():
+        include_files.append((slips_dir / "catalog.min.json", "slips/catalog.min.json"))
+    if (slips_dir / "packs").exists():
+        for pf in sorted((slips_dir / "packs").glob("pack-*.json")):
+            include_files.append((pf, f"slips/packs/{pf.name}"))
     if claim_arch_doc.exists():
         include_files.append((claim_arch_doc, "docs/claim-architecture.md"))
     include_files.append((provenance_path, "provenance/review-provenance.json"))

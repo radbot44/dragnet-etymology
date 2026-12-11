@@ -108,6 +108,35 @@ chronologyTimeline:
     source: 'Admiralty Handbook of Wireless Telegraphy, Vol. II (London: HMSO, Section N, para. 63)'
     note: 'OED Sense 2 electronics baseline: 50-ohm potentiometer across valve heater circuit canceling anti-phase AC mains hum.'
     certId: 'CERT-10500-413'
+featuredScanIds:
+  - 'CERT-10500-301'
+  - 'CERT-10500-304'
+  - 'CERT-10500-305'
+  - 'CERT-10500-105'
+  - 'CERT-10500-108'
+  - 'CERT-10500-109'
+  - 'CERT-10500-202'
+  - 'CERT-10500-112'
+  - 'CERT-10500-401'
+  - 'CERT-10500-407'
+  - 'CERT-10500-412'
+rejectedLeadIds:
+  - 'CERT-10500-101'
+  - 'CERT-10500-102'
+  - 'CERT-10500-104'
+  - 'CERT-10500-209'
+  - 'CERT-10500-210'
+  - 'CERT-10500-211'
+  - 'CERT-10500-212'
+openQuestions:
+  - 'Do unindexed 1885–1893 central Illinois, Iowa, or southern Wisconsin county weeklies preserve any pre-August 1893 primary-scan witnesses of humdinger, hum-dinger, or hum dinger?'
+  - 'Can archival records of Livingston, Montana''s July 1933 Golden Jubilee identify the exact job printer or newspaper shop that produced the miniature Linotype Ionic No. 5 souvenir leaflet spliced onto the June 4, 1883 Daily Enterprise microfilm reel?'
+reuseKit:
+  wikipediaPrimaryRef: '<ref name="CantonRegister1893Humdinger">{{cite news |title=It Was a Muley Bull. |newspaper=Canton Weekly Register |location=Canton, Illinois |date=August 3, 1893 |page=5 |url=https://www.loc.gov/resource/sn93055723/1893-08-03/ed-1/?sp=5}}</ref>'
+  wikipediaGuidance: 'Note that the earliest primary-scan-verified attestation is the August 3, 1893 Canton Weekly Register (Canton, Illinois, p. 5, col. 3: "in every sense of the word a ''humdinger''"), twelve years before the OED''s 1905 Dialect Notes baseline, and caution that the widely cited June 4, 1883 Livingston Daily Enterprise and August 25, 1898 Yakima Herald citations are twentieth-century microfilm splices (c. July 1933 Golden Jubilee souvenir reset in post-1925 Linotype Ionic No. 5, and October 1921 Elks bulletin The Wapiti Clarion, respectively).'
+  wiktionaryQuote: '#* ''''1893'''' August 3, “It Was a Muley Bull.”, in ''''Canton Weekly Register'''', Canton, Illinois, page 5, column 3: "This animal was in every sense of the word a “''''humdinger''''” and it was imposssble to keep him still long enough to read the warrant to him."'
+  adsLDispatch: 'Primary-scan forensic inspection falsifies both published pre-1896 baselines for humdinger—proving that the nominal June 4, 1883 Livingston Daily Enterprise is a miniature 1920x2424 px c. July 1933 Golden Jubilee souvenir reset in post-1925 Linotype Ionic No. 5 and Green''s August 25, 1898 Yakima Herald quote sits on a spliced October 1921 Elks bulletin (The Wapiti Clarion)—while recovering a new earliest verified attestation in the Canton Weekly Register (Canton, IL, Aug. 3, 1893, p. 5/3: "in every sense of the word a ''humdinger''", -12y vs. OED 1905; -2y 8m 4d vs. Shapiro''s Apr. 7, 1896 Rockford citation) and antedating colloquial hummer to Aug. 1, 1876 (NY Herald, p. 2/6, -31y vs. OED 1907).'
+  oedSlipSummary: 'Three primary-scan OED revision packages prepared: humdinger, n. Sense 1 (Aug. 3, 1893 Canton Weekly Register, -12y vs. OED 1905, plus 1902–1904 regional spine and forensic debunking of the 1883/1898 microfilm splices), humdinger, adj. (June 5, 1911 Durango Semi-Weekly Herald prenominal modifier), and hummer, n. (Aug. 1, 1876 NY Herald & May 10, 1883 New Haven Journal and Courier, -31y vs. OED 1907).'
 ---
 
 ## 1. Prior-Art Calibration and the Collapse of Two Microfilm Baselines (`CLM-10500-002`, `CLM-10500-003`, `CLM-10500-004`)

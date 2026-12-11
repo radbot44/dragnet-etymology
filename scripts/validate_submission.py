@@ -8,6 +8,8 @@ without PyYAML (such as fresh Windows Python installations).
 """
 from __future__ import annotations
 import json
+import shutil
+import subprocess
 import re
 import sys
 from pathlib import Path
@@ -398,6 +400,19 @@ def main() -> int:
     if not claim_res["ok"]:
         for ce in claim_res["errors"]:
             all_errors.append(f"[claims] {ce}")
+
+    slips_dir = PUBLIC_DIR / "slips" / "packs"
+    node_bin = shutil.which("node")
+    if slips_dir.exists() and any(slips_dir.glob("*.json")) and node_bin:
+        sproc = subprocess.run(
+            [node_bin, str(SCRIPTS_DIR / "validate-slips.mjs"), "--root", str(ROOT)],
+            capture_output=True,
+            text=True,
+        )
+        if sproc.returncode != 0:
+            for line in (sproc.stderr or sproc.stdout).splitlines():
+                if line.strip():
+                    all_errors.append(f"[slips] {line.strip()}")
 
     if all_errors:
         print(f"VALIDATION FAILED with {len(all_errors)} error(s):", file=sys.stderr)
