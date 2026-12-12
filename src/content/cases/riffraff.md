@@ -117,6 +117,21 @@ chronologyTimeline:
     source: "Blackwood's (Jan. 1835, pp. 99, 138); Judd (1850); The Liberator (July 23, 1858); Crockett (1905); Salaman (1920)"
     note: 'Recovers three unrecorded OED3 derivatives, remediates SND''s 1834 date, and postdates †riffle-raffle by 72 calendar years.'
     certId: 'CERT-11500-023'
+featuredScanIds:
+  - 'CERT-11500-009'
+  - 'CERT-11500-011'
+  - 'CERT-11500-012'
+  - 'CERT-11500-013'
+  - 'CERT-11500-014'
+  - 'CERT-11500-015'
+rejectedLeadIds:
+  - 'CERT-11500-026'
+reuseKit:
+  wikipediaPrimaryRef: '<ref>{{cite book |last=Langley |first=Thomas |title=An Abridgement of the Notable Worke of Polidore Vergile |location=London |publisher=Richarde Grafton |date=April 16, 1546 |chapter=Book VIII |url=https://archive.org/details/bim_early-english-books-1475-1640_an-abridgement-of-the-n_thomas-langley_1546/page/n309/mode/1up |quote=But al this riffe raffe filled not so muche the popes cofers in seuen yeres as his annates did in one.}}</ref>'
+  wikipediaGuidance: 'Cite Nicole Bozon''s Contes moralisés in Friar William Herebert''s c. 1320–1330 Hereford manuscript (BL Add. MS 46919, omitting conjunction e in "ryf raf") alongside Gregory''s Chronicle (c1475), Thomas Langley''s April 16, 1546 Polidore Vergile (Sense †1c), Henry Peacham''s 1577 Garden of Eloquence (†riff-raff, n.2), H. I.''s 1577 translation of Bullinger (riff-raff, adj.), and William Charke''s 1583 Answeare for the Time (Sense 1d).'
+  wiktionaryQuote: '* ''''''1546'''''' April 16, Thomas Langley, ''''An Abridgement of the Notable Worke of Polidore Vergile'''', London: Richarde Grafton, [https://archive.org/details/bim_early-english-books-1475-1640_an-abridgement-of-the-n_thomas-langley_1546/page/n309/mode/1up Book VIII]: But al this ''''''riffe raffe'''''' filled not so muche the popes cofers in seuen yeres as his annates did in one.'
+  adsLDispatch: 'Riffraff primary-scan audit & OED antedatings (Case 11500): (1) Friar William Herebert''s c. 1320–1330 BL Add. MS 46919 of Bozon''s Contes moralisés (§101) already reads uncoordinated Anglo-Norman "ryf raf" (omitting e); (2) Thomas Langley''s Apr. 16, 1546 Polidore Vergile ("al this riffe raffe") antedates OED Sense †1c (1570 Foxe) by 24 calendar years; (3) Henry Peacham''s 1577 Garden of Eloquence ("rifraffe" under Onomatopeia) antedates OED3 †riff-raff, n.2 (1582) by 5 calendar years; (4) H. I.''s 1577 Bullinger ("riffe raffe and refuse geere") and Rider 1589 antedate riff-raff, adj. (?1608/1612) by 31–35 calendar years; (5) W. Charke''s 1583 Answeare ("euerie riffe raffe") antedates Sense 1d (1602) by 19 calendar years; (6) S. R. Crockett (1905) postdates †riffle-raffle by 72 years, alongside unrecorded riff-raffery (Jan. 1835), riffraffism (July 23, 1858), and riff-raffish (1920).'
+  oedSlipSummary: 'riff-raff, n.1 Sense †1c (OED 1570): antedate 24 calendar years to Apr. 16, 1546 T. Langley Polidore Vergile Bk. VIII ("al this riffe raffe", CERT-11500-011); †riff-raff, n.2 (OED 1582): antedate 5 years to 1577 H. Peacham Garden of Eloquence sig. C.iiij.r ("rifraffe", CERT-11500-012); riff-raff, adj. (OED ?1608/1612): antedate 31/35 years to 1577 Bullinger tr. H. I. p. 287 ("riffe raffe and refuse geere", CERT-11500-013) & 1589 Rider cols. 1229–1230 (CERT-11500-015); Sense 1d (OED 1602): antedate 19 years to 1583 Charke fol. 81r ("euerie riffe raffe", CERT-11500-014); †riffle-raffle, n. (OED 1668–1833): postdate 72 years to 1905 Crockett p. 131 (CERT-11500-024); add unrecorded riff-raffery (Jan. 1835), riffraffism (23 July 1858), and riff-raffish (1920).'
 ---
 
 ## Executive Synthesis {#executive-synthesis}
