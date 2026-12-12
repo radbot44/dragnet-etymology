@@ -126,6 +126,24 @@ featuredScanIds:
   - 'CERT-11100-115'
   - 'CERT-11100-401'
   - 'CERT-11100-406'
+rejectedLeadIds:
+  - 'CERT-11100-406'
+  - 'CERT-11100-407'
+  - 'CERT-11100-408'
+  - 'CERT-11100-409'
+  - 'CERT-11100-410'
+  - 'CERT-11100-411'
+  - 'CERT-11100-412'
+  - 'CERT-11100-413'
+  - 'CERT-11100-414'
+  - 'CERT-11100-415'
+  - 'CERT-11100-416'
+reuseKit:
+  wikipediaPrimaryRef: '<ref>{{cite news |title=New Weekly Releases: Ida Cox 12540—Mojo Hand Blues |newspaper=The Pittsburgh Courier |location=Pittsburgh, PA |volume=18 |issue=45 |date=November 5, 1927 |page=Second Section, p. 2, cols. 5–6 |url=https://archive.org/details/per_pittsburgh-courier_pittsburgh-courier_1927-11-05/page/n13/mode/1up |quote=IDA COX / 12540—Mojo Hand Blues / 75c Alphonsia Blues}}</ref>'
+  wikipediaGuidance: 'Cite Henri Gaden (Le Poular, Tome II, 1914, p. 131, moţţude neddo), F. W. Taylor (A Fulani-Hausa Vocabulary, 1927, p. 107, mocha), and Lorenzo Dow Turner (1949, p. 198, Gullah moco) for the Fulfulde ritual origin of mojo, n.1; The Pittsburgh Courier (November 5, 1927, p. 2) for mojo hand; J. H. Warner in American Speech (February 1938, p. 6) for mojo, v.; and Frances Locock''s 1871 translation of Pégot-Ogier (I:316) and Paul Pierce (1907, p. 26) for culinary mojo.'
+  wiktionaryQuote: '* ''''''1927'''''' November 5, Goldman & Wolf advertisement, in ''''The Pittsburgh Courier'''', volume XVIII, number 45, Pittsburgh, Pa., [https://archive.org/details/per_pittsburgh-courier_pittsburgh-courier_1927-11-05/page/n13/mode/1up Second Section, page 2, columns 5–6]: IDA COX / 12540—''''''Mojo Hand'''''' Blues / 75c Alphonsia Blues'
+  adsLDispatch: 'Mojo primary-scan audit & OED Online antedatings (Case 11100): (1) mojo hand, n. antedated 7 months and 16 days vs. OED 1928 (June 21, 1928 copyright deposit E 694759) to The Pittsburgh Courier (Nov. 5, 1927, Sec. 2, p. 2/5–6, Ida Cox Paramount 12540 "Mojo Hand Blues"; corroborated Nov. 26 and Dec. 10, 1927); (2) mojo, v. antedated 12 calendar years vs. OED 1950 to J. H. Warner in American Speech 13.1 (Feb. 1938, p. 6, "mojo, v. To hoodwink, or to get the best of one"), bridged by Puckett 1926 ("to work mojo"); (3) culinary mojo, n.3 antedated 112 calendar years vs. OED 1983 to 1871 (Locock tr. Pégot-Ogier, Fortunate Isles I:316, Canarian mojo) and 76 calendar years in Cuban usage to 1907 (P. Pierce, Breakfasts and Teas, p. 26); (4) pre-1931 Pulaar/Fulfulde primary lexicons (Gaden 1914 moţţude, Taylor 1927 mocha, Guiraudon 1894 -oʻo) ground Gullah moco < Fula moco''o.'
+  oedSlipSummary: 'mojo hand, n. (OED 1928–): antedate 7m 16d to Nov. 5, 1927 Pittsburgh Courier Sec. 2, 2/5–6 ("12540—Mojo Hand Blues", CERT-11100-115); mojo, v. (OED 1950–): antedate 12 calendar years to Feb. 1938 American Speech 13:1, p. 6 ("mojo, v. To hoodwink, or to get the best of one", CERT-11100-216); mojo, n.3 (OED 1983–): antedate 112 calendar years to 1871 Locock tr. Pégot-Ogier Fortunate Isles I:316 (Canarian mojo, CERT-11100-401) and 76 calendar years to 1907 P. Pierce Breakfasts and Teas p. 26 (Cuban mojo, CERT-11100-402); mojo, n.1 etymology: add pre-1931 Pulaar/Fulfulde primary attestations (Gaden 1914:131 moţţude, Taylor 1927:107 mocha, Guiraudon 1894:44 -oʻo).'
 ---
 
 ## 1. Lexicographical Scope and the Five-Entry *Mojo* Paradigm
