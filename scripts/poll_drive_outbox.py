@@ -855,11 +855,18 @@ def process_local_bundle(
         if jtype == "lock_pass2":
             rid = str(job["run_id"])
             agent = str(job.get("agent_name") or "gemini-scheduled-redteam")
-            cslug = str(job.get("case_slug") or "").strip().lower() or None
+            cslug = str(job.get("case_slug") or job.get("slug") or "").strip().lower() or None
+            if not cslug:
+                m_rid = re.match(r"^RUN-\d+-([a-z0-9-]+)$", rid, re.IGNORECASE)
+                if m_rid:
+                    cslug = m_rid.group(1).lower()
             tid_opt = str(job.get("target_id") or "").strip().upper() or None
             if cslug or tid_opt:
                 brief_chk = _try_get_brief_for_slug_or_id(mcp, cslug, tid_opt, "lck_chk")
                 cur_run = (brief_chk or {}).get("latest_run") or {}
+                auth_rid = str(cur_run.get("run_id") or "").strip()
+                if auth_rid:
+                    rid = auth_rid
                 if str(cur_run.get("run_id") or "") == rid and str(cur_run.get("status") or "") == "AUDITING_REDTEAM":
                     return {"ok": True, "locked": cur_run, "already_locked": True}
             res = mcp.call_tool(
@@ -875,7 +882,24 @@ def process_local_bundle(
                 pr_args["agent_name"] = str(job["agent_name"])
             if job.get("pr_title"):
                 pr_args["pr_title"] = str(job["pr_title"])
-            pr_res = mcp.call_tool("open_case_pull_request", pr_args, "pr_ticket")
+            try:
+                pr_res = mcp.call_tool("open_case_pull_request", pr_args, "pr_ticket")
+            except Exception as exc:
+                if "not found" not in str(exc).lower():
+                    raise
+                cslug = str(job.get("case_slug") or job.get("slug") or "").strip().lower() or None
+                if not cslug:
+                    m_rid = re.match(r"^RUN-\d+-([a-z0-9-]+)$", rid, re.IGNORECASE)
+                    if m_rid:
+                        cslug = m_rid.group(1).lower()
+                tid_opt = str(job.get("target_id") or "").strip().upper() or None
+                brief_chk = _try_get_brief_for_slug_or_id(mcp, cslug, tid_opt, "pr_chk")
+                auth_rid = str(((brief_chk or {}).get("latest_run") or {}).get("run_id") or "").strip()
+                if not auth_rid or auth_rid == rid:
+                    raise
+                rid = auth_rid
+                pr_args["run_id"] = rid
+                pr_res = mcp.call_tool("open_case_pull_request", pr_args, "pr_ticket_retry")
             return {"ok": True, "run_id": rid, "next_status": "PR_OPENED", "pull_request": pr_res}
         raise ValueError(f"Unsupported JSON ticket job_type: {jtype}")
 
@@ -1022,6 +1046,9 @@ def process_local_bundle(
         elif t_status == "CLAIMING_DISCOVERY":
             run_id = str(latest_run["run_id"])
             auth_block = int(latest_run["block_number"])
+            prop_owner = str(latest_run.get("proposer_agent") or "").strip()
+            if prop_owner and prop_owner != agent_name:
+                agent_name = prop_owner
         else:
             raise RuntimeError(f"Target {auth_target_id or case_slug} status is '{t_status}', cannot ingest Pass 1.")
     elif stage == "pass2":
