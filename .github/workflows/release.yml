@@ -20,6 +20,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: dragnet-release
+  cancel-in-progress: false
+
 jobs:
   validate-build-and-release:
     name: Validate, Build & Cut Versioned Dataset Release
@@ -85,6 +89,7 @@ jobs:
         env:
           INPUT_TAG: ${{ inputs.custom_tag }}
         run: |
+          git fetch --tags --force origin
           python3 - << 'PY'
           import json, os, subprocess
           from pathlib import Path
