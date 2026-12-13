@@ -1,0 +1,19 @@
+# Case 11100 (`TGT-041`: *mojo*, `RUN-11100-mojo`) — Pass 2 Blind Adversarial Red-Team Audit Report
+
+- **Reviewer Identity**: `gemini-redteam-11100` (4-batch isolated zero-egress Blind Red-Team Judge: `11100-RT1` through `11100-RT4`, distinct from Pass 1 `gemini-interactive-proposer`)
+- **Total Audited Citations**: `58 / 58` (`18 CONFIRMED`, `40 REMEDIATED_AND_CONFIRMED`, `0 REJECTED`; `41` promoted to `agent_verified` positive/contextual records, `6` verified `externally_recognized` modern dictionary baselines, and `11` verified `agent_verified` `rejected_lead` Trap A–C shields)
+- **Independent Proof Plate Reconstruction**: `47 / 47` pre-1931 `2400x1650` RGB WebP proof plates rebuilt directly from raw archival page scans (`0 / 47` SHA-256 overlaps with Pass 1); `11 / 11` post-1930 items strictly enforce `scan.hosted_path = null` (`post_1930_external_link_only`).
+- **Claim Review Closure**: `10 / 10` active claims (`CLM-11100-001` through `CLM-11100-010`) stamped and verified at `review_status: "independently_agent_reviewed"` (`REV-11100-001-01` through `REV-11100-010-01`, `0` stale fingerprints).
+
+## Major Blind Paleographic (Trap B) & Bibliographical (Trap A) Remediations
+
+1. **Five Off-by-One Archival Leaf & Issue-Frame URLs Caught and Corrected**:
+   - `CERT-11100-108` (*St. Louis Post-Dispatch*, Oct. 24, 1923): Remediated `/page/n26/mode/1up` (p. 27 boys' clothing ads) to `/page/n27/mode/1up` (true p. 28, col. 5 courtroom report `"$85 Mojo Bag"`).
+   - `CERT-11100-409` (*The National Republican*, June 22, 1878): Remediated NDNP frame `?sp=2` (editorial sheet) to `?sp=3` (true p. 3, col. 1 `"some trouble"` [OCR: `"Jomo trouble"`]).
+   - `CERT-11100-403` (Laguardia, *Cuentos hispanoamericanos*, 1920): Remediated `/page/n248/mode/1up` (p. 225) to `/page/n247/mode/1up` (true p. 224 glossary `"el mojo, Amer., gravy, sauce."`).
+   - `CERT-11100-411` (Blackstone, *Commentaries*, 1800, Bk. II, star-paged 419n.): Remediated `/page/n509/mode/1up` to `/page/n508/mode/1up` (true footnote quoting Coke's `"quodam modo"`).
+   - `CERT-11100-412` (*Catalogue of St. John's College*): Caught both a 5-fascicle Trap A bound-volume misdating (`1913–1914` -> third bound fascicle **`1915–1916`**, title leaf `n210`, vs. `1800` IA/GDELT catalog default) and an off-by-one leaf pointer (`n247` -> `n246`, true p. 37 rotated landscape schedule grid `MONDAY`).
+2. **Colonial West African Diacritics & 18th-Century Quarto Typography Restored (`11100-RT3`)**:
+   - Restored Gaden's sub-hooked implosive `ḑ` in `pl. dabarēḑi` and plain short `(g̃o)` (`CERT-11100-302`), Taylor's Clarendon space-before-semicolon tabular alignment (`CERT-11100-304`), Guiraudon's spiritus asper glottal-hiatus `ʻ` (`t'afroʻo`, `-oʻo`) and printed French chapter hierarchy (`CERT-11100-306`), Reichardt's Lepsius caron `ǰ` (`layāǰi`) and open-mid vowel underdots (`Lẹ̄bi`, `-ọ̄wo`, `CERT-11100-307`, `CERT-11100-308`), C. C. Jones's true chapter number (`Sketch LX. SPERITS.` rather than `Sketch LVII`, `CERT-11100-310`), and thirteen 18th-century long-`s` (`ſ`) glyphs plus quarto gathering signatures (`Yy2v` and `H2v`) across `[Long] 1774` (`CERT-11100-315`) and `Edwards 1794` (`CERT-11100-316`).
+3. **Newspaper Section Resets, Gutter Column Counts & Letterpress Typography (`11100-RT1`, `11100-RT2`, `11100-RT4`)**:
+   - Corrected Puckett's (1926) Chapter I title (`Practical and Emotional Backgrounds`), List of Illustrations page (`p. [xv]`), gathering signature `25`, and page-turn completions (`CERT-11100-110..113`); fixed `Second Section, p. 2, cols. 3–4` on Dec. 18, 1926 *Pittsburgh Courier* (`CERT-11100-207`); removed interpolated `"to"` (`"write us"`) on Dec. 10, 1927 *Paramount Book of Blues* (`CERT-11100-211`); restored printed em-dashes on Nov. 5, 1927 `12540—Mojo Hand Blues` (`CERT-11100-115`); and corrected Feb. 17, 1932 *Electric Refrigeration News* pagination to `p. 17, col. 5` (`CERT-11100-404`).
