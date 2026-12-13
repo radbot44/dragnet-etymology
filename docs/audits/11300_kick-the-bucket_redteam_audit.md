@@ -1,0 +1,38 @@
+# Pass 2 Blind Adversarial Red-Team Forensic Audit Report — Case 11300 (`kick the bucket`, `TGT-045`)
+
+- **Run ID & Target**: `RUN-11300-kick-the-bucket` (`TGT-045` · Headword: **`kick the bucket`** · Block `11300`)
+- **Strict Agent Isolation**: `proposer_agent = "gemini-proposer-11300"` != `redteam_agent = "gemini-redteam-11300"`
+- **Blind Protocol Verification**: All 4 Pass 2 Red-Team subagents (`11307a..11307d`) operated exclusively from the prose-stripped, scan-stripped blind brief `11303_kick-the-bucket_blind_redteam_brief.json` (`0` Pass 1 analytical notes, `0` Pass 1 WebP hashes or crops exposed), independently re-fetching every title leaf, issue masthead, gathering signature, and target column from Internet Archive and Library of Congress Chronicling America IIIF endpoints.
+- **Final Verdict**: **`STAGE_B_PACK_READY` — `64/64` (`100.0%`) `agent_verified` Schema v3.0 citations · `54/54` zero-overlap rebuilt `2400x1650` RGB WebP proof plates (`0` SHA-256 collisions vs. Pass 1; all `<= 5 MB`) · `10/10` post-1930 external reference records (`scan.hosted_path = null`) · `10/10` `independently_agent_reviewed` Schema v1.0 claims (`CLM-11300-001..010` / `REV-11300-001-01..010-01`) · `0` validator errors.**
+
+## 1. Shard-by-Shard Blind Red-Team Audit Summary
+
+| Shard | Certificate Range | Records | Rebuilt WebPs | Pass 1 SHA-256 Overlap | Key Forensic Remediations Applied by `gemini-redteam-11300` |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **`11307a` (RT1)** | `CERT-11300-101..116` | `16` | `11` | `0 / 11` | Restored exact OED3 Dec. 2026 modification & `[...]` ellipses (`101–103`); fixed *Sailor's Letters* section header & italics (`106`); refined Aug. 1775 *London Mag.* line count to `p. 409, col. 1, ll. 1–8, sig. [3F3r]` (`107`); plated both pp. 201 & 202 of May 1780 *London Mag.* (`108`); restored Grose 1785 1st ed. compositor foul-case `breches` and `ſpirituoes` (`110`); fixedUTF-8 corruption in `115`; verified Feb. 1826 *Blackwood's* `p. 163` (`116`). |
+| **`11307b` (RT2)** | `CERT-11300-201..216` | `16` | `12` | `0 / 12` | Verified `catalog_year: 1787` vs. `masthead_year: 1790` on *American Museum* Vol. VII (`205`) & Feb. 17, 1790 *Gazette of the U.S.* attribution header (`206`); restored medial long-`ſ` `"And ſend"` on Litchfield 1793 *American Poems* p. 233 (`207`); fixed Chronicling America dirty-OCR `"I'am"` -> printed `"I am"` on Oct. 8, 1811 *Kentucky Gazette* (`209`); restored printed single quotes on Aug. 28, 1858 Marysville *Daily National Democrat* (`213`); **remediated column number from `col. 4` to `p. 2, col. 5`** on Aug. 23, 1860 *Litchfield Enquirer* (`214`); verified `"begins"` (not GDoS `"begans"`) on Sims 1891 `bucket-kicker` (`216`). |
+| **`11307c` (RT3)** | `CERT-11300-301..316` | `16` | `16` | `0 / 16` | Verified gathering `G` signatures on Levins 1570 `sig. G3v` (`301`); proved EEBO microfilm provenance of original 1600 *2 Henry IV* Q1 STC 22288 (`302`); verified `0x` `*Buquet` on Cotgrave 1611 `sig. N2r` (`303`); inspected both leaves `n254–n255` (`pp. 41–42`) of Forby 1830 (`307`); enforced `masthead_date_verified: false` on undated Cassell 1st ed. of Brewer `[1870]` (`311`); preserved mixed Antiqua/Fraktur on Hoppe 1871 (`312`); **removed spurious column-break comma** in Ingleby May 21, 1904 *N&Q* p. 412 (`"after killing, he fastens"`, `316`). |
+| **`11307d` (RT4)** | `CERT-11300-401..416` | `16` | `15` | `0 / 15` | Verified Florio 1598 (`p. 96`) & 1611 (`p. 137, sig. M3r`) `"to kicke the winde"` (`402–403`); verified Feb. 1794 *Town and Country Mag.* p. 67 minimal pair (`404`); verified `0x` `"bucket"` in 1893 *Catholic Dictionary* p. 393 (`408`); corrected 1841 Dibdin 2nd-ed. title metadata (`410`); confirmed Trap A/B/C rejections `411–416` and **remediated printed pagination on Landon `[c. 1883]` *Wit and Humor of the Age* (`413`) from `p. 138` to printed `p. 133` (`leaf n143`)**. |
+| **Total** | **`CERT-11300-101..416`** | **`64`** | **`54`** | **`0 / 54`** | **`23` `attestation`, `29` `contextual_evidence`, `6` `hypothesis`, `6` `rejected_lead` — `0` schema or lint errors.** |
+
+## 2. Cryptographic Claim Review Verification (`CLM-11300-001..010`)
+
+All ten Schema v1.0 claims in `public/claims/kick-the-bucket.json` were stamped with canonical three-layer SHA-256 digests (`dragnet-claim-v1`, `dragnet-citation-material-v1`, and R2 scan SHA-256 manifests) and independently audited by `gemini-redteam-11300` (`REV-11300-001-01` through `REV-11300-010-01`, `review_status: "independently_agent_reviewed"`, `0` stale reviews):
+
+- **`CLM-11300-001` (`attestation`, `supported`, `REV-11300-001-01`)**: Upholds August 1775 *London Magazine* baseline (`0` years headword antedating claimed) and diplomatic restorations (`CHAPTER THE THIRD`, `glad that I had not kicked the bucket ;`, `turn'd`).
+- **`CLM-11300-002` (`negative_evidence`, `supported`, `REV-11300-002-01`)**: Upholds `0x` pre-August-1775 negative ceiling across Thompson `1761–1773`, *London Magazine* `Jan. 1774–July 1775`, Florio `1598/1611`, and EEBO/ECCO controls.
+- **`CLM-11300-003` (`semantic`, `supported`, `REV-11300-003-01`)**: Upholds `1780–1826` British vessel-noun syntax (`'kicking of a bucket'` 1793; `'doom'd to kick it'` 1812), February 1794 natural-death vs. hanging contrast, 1823 Jon Bee debut of `"One Bolsover"`, and 17-year tightening on Stewart's *Man-of-War's-Man* (`Feb. 1826`).
+- **`CLM-11300-004` (`antedating`, `supported`, `REV-11300-004-01`)**: Upholds **52-year-and-9-month** U.S. print antedating via Samuel Joseph Smith's *"Eulogium on Rum"* (`January 1790` *American Museum* & `February 17, 1790` *Gazette of the United States* vs. *Green's* `October 21, 1842` Boston baseline).
+- **`CLM-11300-005` (`transmission`, `supported`, `REV-11300-005-01`)**: Upholds `1809–1929` U.S. diffusion, September 5, 1834 inanimate newspaper demise (*Arkansas Advocate*), `1891` `bucket-kicker` diplomatic fix, and `1960/1965` vs. `2006` `bucket list` homograph separation.
+- **`CLM-11300-006` (`source_relationship`, `supported`, `REV-11300-006-01`)**: Upholds sixteen-witness `1570–1904` two-branch stemma proving the `1860` Taylor / `[1870]` Brewer / `1888` *OED1* beam/gambrel conflation.
+- **`CLM-11300-007` (`rebuttal`, `supported`, `REV-11300-007-01`)**: Upholds chronological, dialectological, and anatomical refutation of the Norfolk slaughterhouse pig-gambrel hypothesis (`Ingleby May 21, 1904`: `"after killing"`).
+- **`CLM-11300-008` (`rebuttal`, `supported`, `REV-11300-008-01`)**: Upholds refutation of Catholic holy-water bucket (`1893`), milking-cow (`1904`), and West Indian `Kickeraboo` (`1811–1889`) origin stories.
+- **`CLM-11300-009` (`derivation`, `partially_supported`, `REV-11300-009-01`)**: Upholds anchoring in ordinary vessel `bucket, n.1` while maintaining `partially_supported` boundary between upturned hanging-pail kicking and terminal pail-upsetting.
+- **`CLM-11300-010` (`source_relationship`, `supported`, `REV-11300-010-01`)**: Upholds quarantine of all six plated Trap A–C `rejected_lead` certificates (`CERT-11300-411..416`).
+
+## 3. Repository Validator Gate Results
+
+- `validate_claims.py`: `CLAIM_SCHEMA_AND_GRAPH_CHECKS_PASSED (1/97 case claim ledgers, 10 claims [10 active], 10 reviews [0 stale])`
+- `record_claim_review.py --verify-fingerprints`: `REVIEW_FINGERPRINTS_VERIFIED (97 claim ledger(s), 990 claims, 1059 review(s))`
+- `validate_submission.py`: `STRUCTURAL_AND_SCHEMA_CHECKS_PASSED (97 case files, 6232 ledger citations, 990 claims across 97 claim ledgers, 5444 pre-1931 scans verified)`
+- `node scripts/validate-site.mjs`: `STRUCTURAL_AND_SCHEMA_CHECKS_PASSED (97 case files, 6232 ledger citations, 990 claims across 97 claim ledgers, 5444 case scans + 24 published slips verified)`
