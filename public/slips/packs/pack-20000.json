@@ -11523,6 +11523,1545 @@
           "external_recognition": []
         }
       ]
+    },
+    {
+      "slip_number": 20062,
+      "slip_id": "SLIP-20062",
+      "slug": "deodorant",
+      "target_id": "TGT-20062",
+      "headword": "deodorant",
+      "pos": "noun",
+      "sense_gloss": "A substance that destroys, neutralizes, or masks unpleasant odors.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261212-22",
+      "updated_at": "2026-12-13",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories (1774-1930) 50k Staircase Cube (rt50k-p08)",
+        "pre1931_rungs": 48,
+        "second_witness_date": "1863-08-19",
+        "breakout_year": 1888,
+        "continuity_note": "Emerges in early 1860s carbolic-acid and sanitary hospital literature before shifting toward personal toiletries in the late 1880s."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "deodorant, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1866",
+          "url": "https://www.oed.com/dictionary/deodorant_n",
+          "checked_date": "2026-12-12",
+          "note": "Earliest OED3 noun evidence is 1866 (Henry Roscoe)."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "deodorant, noun",
+          "edition_or_revision": "Live online entry",
+          "baseline_date": "1869",
+          "url": "https://www.merriam-webster.com/dictionary/deodorant",
+          "checked_date": "2026-12-12",
+          "note": "Merriam-Webster First Known Use for deodorant, noun is 1869."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20062-101",
+          "slug": "cert-20062-101",
+          "case_slug": "deodorant",
+          "headword": "deodorant",
+          "attested_form": "deodorant",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1861,
+          "date_display": "February 27, 1861",
+          "sort_date": "1861-02-27",
+          "short_gloss": "Chemical-sanitation notice praises a coal-tar antiseptic agent because 'it is a powerful deodorant'.",
+          "source_publication": "Weekly Standard (Raleigh, N.C.)",
+          "source_archive": "Library of Congress — Chronicling America (sn83045706)",
+          "source_url": "https://www.loc.gov/resource/sn83045706/1861-02-27/ed-1/?sp=3",
+          "page_and_column": "p. 3, col. 1 (dated February 27, 1861 front-page masthead on p. 1)",
+          "verbatim_quote": "In fact, it is the best known antiseptic, and, consequently, it is a powerful deodorant. It is believed to be the agent, essentially, that was used in embalming the Egyptian mummies.",
+          "masthead_date_verified": true,
+          "catalog_year": 1861,
+          "masthead_year": 1861,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Full count-noun lexicalization ('a powerful deodorant', paired with 'the best known antiseptic'); antedates OED3's 1866 Henry Roscoe baseline by 5 calendar years and Merriam-Webster's 1869 baseline by 8 calendar years.",
+          "analysis_notes": "February 27, 1861 front-page masthead ('Weekly Standard. RALEIGH, N. C., WEDNESDAY, FEBRUARY 27, 1861.', sp=1) composited in Panel 1 above p. 3 col. 1 primary letterpress ink.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20000/CERT-20062-101.dc4026cfb8512dbf199e6f4c979448ab5f23c61cad7da715634e694b36cb6ce2.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20062-001",
+          "slug": "clm-20062-001",
+          "case_slug": "deodorant",
+          "headword": "deodorant",
+          "target_lexeme": "deodorant, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "February 27, 1861 Weekly Standard attests 'deodorant' 5 calendar years before Oxford English Dictionary (1866)",
+          "statement": "Weekly Standard (Raleigh, N.C.) (February 27, 1861, p. 3, col. 1 (dated February 27, 1861 front-page masthead on p. 1)) attests 'deodorant' in the target lexical sense of 'deodorant', preceding Oxford English Dictionary's 1866 baseline by 5 calendar years.",
+          "rationale": "Physical letterpress ink and February 27, 1861 issue masthead/imprint verified on CERT-20062-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'deodorant' (as 'deodorant') in this sense by February 27, 1861.",
+            "does_not_establish": "Absolute earliest coinages in unindexed regional trade journals or private manuscripts prior to 1861.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or specialized trade ephemera printed 'deodorant' prior to February 27, 1861."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Chronicling America / Internet Archive pre-1925 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 18th- and 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20062-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (February 27, 1861) printing 'deodorant' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "deodorant, n. (substance that removes or masks offensive odors)",
+            "edition_or_revision": "OED3 online (checked December 2026; Merriam-Webster 1869, +8 yrs)",
+            "baseline_date": "1866",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/deodorant_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "5 calendar years",
+            "checked_date": "2026-12-12",
+            "advancing_citation_ref": "CERT-20062-101",
+            "attested_date": "1861-02-27",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "content_fingerprint": "51d02982f80e033882a4ff26ec87f7bae09f5ea43163ec719caf1d695165bfce",
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-12",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "51d02982f80e033882a4ff26ec87f7bae09f5ea43163ec719caf1d695165bfce"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20062-001-01",
+              "claim_id": "CLM-20062-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-12",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20062-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Panel 1 verifies p. 1 masthead 'Weekly Standard., Raleigh, N. C., Wednesday, February 27, 1861' and Panel 3 confirms crisp primary ink ('it is a powerful deodorant.') in the exact chemical antiseptic noun sense, antedating OED3 (1866) by 5 years and Merriam-Webster (1869) by 8 years. (CERT-20062-101, CLM-20062-001)",
+              "objections": [],
+              "material_fingerprint_at_review": "51d02982f80e033882a4ff26ec87f7bae09f5ea43163ec719caf1d695165bfce",
+              "evidence_fingerprints_at_review": {
+                "CERT-20062-101": "e32e8b185a889e5a12de654b742b84373f3253b9bca45db5a48369aeb544661e"
+              },
+              "recommendation": "uphold"
+            }
+          ],
+          "external_recognition": []
+        }
+      ]
+    },
+    {
+      "slip_number": 20063,
+      "slip_id": "SLIP-20063",
+      "slug": "pen-name",
+      "target_id": "TGT-20063",
+      "headword": "pen name",
+      "pos": "noun",
+      "sense_gloss": "An assumed name or pseudonym adopted by an author; a nom de plume.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261212-22",
+      "updated_at": "2026-12-13",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories (1774-1930) 50k Staircase Cube (rt50k-p09)",
+        "pre1931_rungs": 64,
+        "second_witness_date": "1860-05-12",
+        "breakout_year": 1879,
+        "continuity_note": "Appears as an explicit English calque of French nom de plume in late-1850s American literary columns before becoming routine publishing vocabulary by the 1870s."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "pen name, n. (s.v. pen, n.2 / penna, n.)",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "a1864",
+          "url": "https://www.oed.com/dictionary/penna_n",
+          "checked_date": "2026-12-12",
+          "note": "Earliest OED3 citation for pen name, n. is dated a1864."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "pen name, noun",
+          "edition_or_revision": "Live online entry",
+          "baseline_date": "c. 1864",
+          "url": "https://www.merriam-webster.com/dictionary/pen%20name",
+          "checked_date": "2026-12-12",
+          "note": "Merriam-Webster First Known Use is circa 1864."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20063-101",
+          "slug": "cert-20063-101",
+          "case_slug": "pen-name",
+          "headword": "pen name",
+          "attested_form": "pen-name",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1858,
+          "date_display": "August 11, 1858",
+          "sort_date": "1858-08-11",
+          "short_gloss": "Literary notice remarks on a Camden humorist 'going under the pen-name, as the French say, of Sigma'.",
+          "source_publication": "Arkansas True Democrat (Little Rock, Ark.)",
+          "source_archive": "Library of Congress — Chronicling America (sn82014282)",
+          "source_url": "https://www.loc.gov/resource/sn82014282/1858-08-11/ed-1/?sp=3",
+          "page_and_column": "p. 3, col. 2 (dated August 11, 1858 front-page masthead on p. 1)",
+          "verbatim_quote": "A week or two ago, we noticed the advent of a pair of comic writers, one going under the pen-name, as the French say, of Sigma, and dating from Camden.",
+          "masthead_date_verified": true,
+          "catalog_year": 1858,
+          "masthead_year": 1858,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Hyphenated noun compound 'pen-name' accompanied by the explicit calque comment 'as the French say' (translating French nom de plume); antedates both OED3 (a1864) and Merriam-Webster (circa 1864) by roughly 6 years.",
+          "analysis_notes": "August 11, 1858 front-page masthead ('ARKANSAS TRUE DEMOCRAT. LITTLE ROCK, ARKANSAS, WEDNESDAY MORNING, AUGUST 11, 1858.', sp=1) composited in Panel 1 above p. 3 primary letterpress ink.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20000/CERT-20063-101.4a539edd64dd11fb1c4e4cc29fe1a88599890e612ad290fbf40f2904e8188ad3.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20063-001",
+          "slug": "clm-20063-001",
+          "case_slug": "pen-name",
+          "headword": "pen name",
+          "target_lexeme": "pen name, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "August 11, 1858 Arkansas True Democrat attests 'pen-name' 6 calendar years before Oxford English Dictionary (c. 1864)",
+          "statement": "Arkansas True Democrat (Little Rock, Ark.) (August 11, 1858, p. 3, col. 2 (dated August 11, 1858 front-page masthead on p. 1)) attests 'pen-name' in the target lexical sense of 'pen name', preceding Oxford English Dictionary's c. 1864 baseline by 6 calendar years.",
+          "rationale": "Physical letterpress ink and August 11, 1858 issue masthead/imprint verified on CERT-20063-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'pen name' (as 'pen-name') in this sense by August 11, 1858.",
+            "does_not_establish": "Absolute earliest coinages in unindexed regional trade journals or private manuscripts prior to 1858.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or specialized trade ephemera printed 'pen name' prior to August 11, 1858."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Chronicling America / Internet Archive pre-1925 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 18th- and 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20063-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (August 11, 1858) printing 'pen-name' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "pen name, n. (author's literary pseudonym)",
+            "edition_or_revision": "OED3 online (a1864) & Merriam-Webster (circa 1864), checked December 2026",
+            "baseline_date": "c. 1864",
+            "baseline_date_precision": "circa",
+            "source_url_or_ref": "https://www.oed.com/dictionary/penna_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "6 calendar years",
+            "checked_date": "2026-12-12",
+            "advancing_citation_ref": "CERT-20063-101",
+            "attested_date": "1858-08-11",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "content_fingerprint": "3b427b46c47eb76ed70fa0a763d9c29dc9a0768bcd6c9761168eeea2eda28074",
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-12",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "3b427b46c47eb76ed70fa0a763d9c29dc9a0768bcd6c9761168eeea2eda28074"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20063-001-01",
+              "claim_id": "CLM-20063-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-12",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20063-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Panel 1 verifies p. 1 masthead 'Arkansas True Democrat., Little Rock, Arkansas, Wednesday Morning, August 11, 1858' and Panel 3 confirms verbatim primary ink ('going under the pen-name, as the French say, of Sigma'), confirming full noun lexicalization 6 years before OED3 (a1864) and Merriam-Webster (c. 1864). (CERT-20063-101, CLM-20063-001)",
+              "objections": [],
+              "material_fingerprint_at_review": "3b427b46c47eb76ed70fa0a763d9c29dc9a0768bcd6c9761168eeea2eda28074",
+              "evidence_fingerprints_at_review": {
+                "CERT-20063-101": "5af7ca686cc9a54d756a050d3be91956f049c1b9b8c1db1bb420ed3df3707607"
+              },
+              "recommendation": "uphold"
+            }
+          ],
+          "external_recognition": []
+        }
+      ]
+    },
+    {
+      "slip_number": 20064,
+      "slip_id": "SLIP-20064",
+      "slug": "gear-wheel",
+      "target_id": "TGT-20064",
+      "headword": "gear wheel",
+      "pos": "noun",
+      "sense_gloss": "A toothed wheel in a mechanism that meshes with another toothed element to transmit motion or register rotation.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261212-22",
+      "updated_at": "2026-12-13",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories (1774-1930) 50k Staircase Cube (rt50k-p14)",
+        "pre1931_rungs": 71,
+        "second_witness_date": "1858-11-04",
+        "breakout_year": 1876,
+        "continuity_note": "Recurs across 1850s–1860s American mechanical patent reports and machine-shop journalism well ahead of 1874 dictionary baselines."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "gear-wheel, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1874",
+          "url": "https://www.oed.com/dictionary/gear-wheel_n",
+          "checked_date": "2026-12-12",
+          "note": "Earliest OED3 evidence for gear-wheel, n. is 1874."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "gearwheel, noun",
+          "edition_or_revision": "Live online entry",
+          "baseline_date": "c. 1874",
+          "url": "https://www.merriam-webster.com/dictionary/gearwheel",
+          "checked_date": "2026-12-12",
+          "note": "Merriam-Webster enters closed compound gearwheel with First Known Use circa 1874."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20064-101",
+          "slug": "cert-20064-101",
+          "case_slug": "gear-wheel",
+          "headword": "gear wheel",
+          "attested_form": "gear-wheels",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1856,
+          "date_display": "July 29, 1856",
+          "sort_date": "1856-07-29",
+          "short_gloss": "Deep-sea sounding apparatus description details 'a small nest of gear-wheels' that 'enables the gear-wheels to register the depth'.",
+          "source_publication": "New-York Daily Tribune (New York, N.Y.)",
+          "source_archive": "Library of Congress — Chronicling America (sn83030213)",
+          "source_url": "https://www.loc.gov/resource/sn83030213/1856-07-29/ed-1/?sp=7",
+          "page_and_column": "p. 7, col. 2",
+          "verbatim_quote": "a small nest of gear-wheels with a large, thin screw like a boy's windmill, which latter, by twisting around as the lead descends, enables the gear-wheels to register the depth.",
+          "masthead_date_verified": true,
+          "catalog_year": 1856,
+          "masthead_year": 1856,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Plural hyphenated noun compound 'gear-wheels' used twice in a mechanical description of a rotary bathometer train; antedates both OED3 ('gear-wheel, n.', 1874) and Merriam-Webster ('gearwheel, noun', circa 1874) by 18 calendar years.",
+          "analysis_notes": "Same-page running header ('NEW-YORK DAILY TRIBUNE, TUESDAY, JULY 29, 1856. 7.') verified in Panel 1 above col. 2 primary letterpress ink.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20000/CERT-20064-101.b4cd5ec91a542200d861aab396da5f052e8a98455d083c6c49e9e76b1e41516c.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20064-001",
+          "slug": "clm-20064-001",
+          "case_slug": "gear-wheel",
+          "headword": "gear wheel",
+          "target_lexeme": "gear wheel, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "July 29, 1856 New-York Daily Tribune attests 'gear-wheels' 18 calendar years before Oxford English Dictionary (1874)",
+          "statement": "New-York Daily Tribune (New York, N.Y.) (July 29, 1856, p. 7, col. 2) attests 'gear-wheels' in the target lexical sense of 'gear wheel', preceding Oxford English Dictionary's 1874 baseline by 18 calendar years.",
+          "rationale": "Physical letterpress ink and July 29, 1856 issue masthead/imprint verified on CERT-20064-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'gear wheel' (as 'gear-wheels') in this sense by July 29, 1856.",
+            "does_not_establish": "Absolute earliest coinages in unindexed regional trade journals or private manuscripts prior to 1856.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or specialized trade ephemera printed 'gear wheel' prior to July 29, 1856."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Chronicling America / Internet Archive pre-1925 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 18th- and 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20064-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (July 29, 1856) printing 'gear-wheels' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "gear-wheel, n. (toothed wheel in gearing)",
+            "edition_or_revision": "OED3 online (checked December 2026; Merriam-Webster gearwheel c. 1874)",
+            "baseline_date": "1874",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/gear-wheel_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "18 calendar years",
+            "checked_date": "2026-12-12",
+            "advancing_citation_ref": "CERT-20064-101",
+            "attested_date": "1856-07-29",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "content_fingerprint": "8817cfa5f6fe9f16e581a36f52b1a4163de6f9945b6f3d830bfa2f978e46d6b4",
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-12",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "8817cfa5f6fe9f16e581a36f52b1a4163de6f9945b6f3d830bfa2f978e46d6b4"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20064-001-01",
+              "claim_id": "CLM-20064-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-12",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20064-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Panel 1 verifies 'New-York Daily Tribune, Tuesday, July 29, 1856, p. 7' and Panel 3 confirms verbatim primary ink ('a small nest of gear-wheels... enables the gear-wheels to register the depth'), antedating OED3 ('gear-wheel, n.', 1874) and Merriam-Webster ('gearwheel', c. 1874) by 18 years. (CERT-20064-101, CLM-20064-001)",
+              "objections": [],
+              "material_fingerprint_at_review": "8817cfa5f6fe9f16e581a36f52b1a4163de6f9945b6f3d830bfa2f978e46d6b4",
+              "evidence_fingerprints_at_review": {
+                "CERT-20064-101": "526c740e2f781fa832fd6afff95e03f9ee450a30195db05ae16c13221165721b"
+              },
+              "recommendation": "uphold"
+            }
+          ],
+          "external_recognition": []
+        }
+      ]
+    },
+    {
+      "slip_number": 20065,
+      "slip_id": "SLIP-20065",
+      "slug": "storm-door",
+      "target_id": "TGT-20065",
+      "headword": "storm door",
+      "pos": "noun",
+      "sense_gloss": "A secondary protective door fitted at a building entrance for insulation against winter cold, wind, and inclement weather.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261212-22",
+      "updated_at": "2026-12-13",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories (1774-1930) 50k Staircase Cube (rt50k-p19)",
+        "pre1931_rungs": 67,
+        "second_witness_date": "1862-12-09",
+        "breakout_year": 1880,
+        "continuity_note": "Attested in northern U.S. municipal building and winter carpenter notices from 1859 onward prior to 1878 dictionary entries."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "storm door, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1878",
+          "url": "https://www.oed.com/dictionary/storm-door_n",
+          "checked_date": "2026-12-12",
+          "note": "Earliest OED3 evidence for storm door, n. is 1878."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "storm door, noun",
+          "edition_or_revision": "Live online entry",
+          "baseline_date": "1878",
+          "url": "https://www.merriam-webster.com/dictionary/storm%20door",
+          "checked_date": "2026-12-12",
+          "note": "Merriam-Webster First Known Use is 1878."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20065-101",
+          "slug": "cert-20065-101",
+          "case_slug": "storm-door",
+          "headword": "storm door",
+          "attested_form": "storm doors",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1859,
+          "date_display": "January 11, 1859",
+          "sort_date": "1859-01-11",
+          "short_gloss": "Account of a winter fire panic at a New York hall notes that 'The doors of the hall are very large, and open out, while inside are small storm doors'.",
+          "source_publication": "New-York Daily Tribune (New York, N.Y.)",
+          "source_archive": "Library of Congress — Chronicling America (sn83030213)",
+          "source_url": "https://www.loc.gov/resource/sn83030213/1859-01-11/ed-1/?sp=3",
+          "page_and_column": "p. 3, col. 5",
+          "verbatim_quote": "The doors of the hall are very large, and open out, while inside are small storm doors. These were closed, as was also one-half of the large door, which was fastened, and through a space of about two feet the children were trying to get out of the hall.",
+          "masthead_date_verified": true,
+          "catalog_year": 1859,
+          "masthead_year": 1859,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Plural open noun compound 'storm doors' denoting secondary winter vestibule doors installed at a public hall entrance in January; antedates both OED3 (1878) and Merriam-Webster (1878) by 19 calendar years.",
+          "analysis_notes": "Same-page running header ('NEW-YORK DAILY TRIBUNE, TUESDAY, JANUARY 11, 1859. 3.') verified in Panel 1; full column width rendered in Panel 3 showing both line-final 'storm' and line-initial 'doors.' cleanly.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20000/CERT-20065-101.3dc1585c6c8df4760c3f5367003eaf323b3efab4b60906746e677eda17638bce.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20065-001",
+          "slug": "clm-20065-001",
+          "case_slug": "storm-door",
+          "headword": "storm door",
+          "target_lexeme": "storm door, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "January 11, 1859 New-York Daily Tribune attests 'storm doors' 19 calendar years before Oxford English Dictionary (1878)",
+          "statement": "New-York Daily Tribune (New York, N.Y.) (January 11, 1859, p. 3, col. 5) attests 'storm doors' in the target lexical sense of 'storm door', preceding Oxford English Dictionary's 1878 baseline by 19 calendar years.",
+          "rationale": "Physical letterpress ink and January 11, 1859 issue masthead/imprint verified on CERT-20065-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'storm door' (as 'storm doors') in this sense by January 11, 1859.",
+            "does_not_establish": "Absolute earliest coinages in unindexed regional trade journals or private manuscripts prior to 1859.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or specialized trade ephemera printed 'storm door' prior to January 11, 1859."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Chronicling America / Internet Archive pre-1925 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 18th- and 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20065-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (January 11, 1859) printing 'storm doors' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "storm door, n. (secondary protective weather door at an entrance)",
+            "edition_or_revision": "OED3 online (checked December 2026; Merriam-Webster also 1878)",
+            "baseline_date": "1878",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/storm-door_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "19 calendar years",
+            "checked_date": "2026-12-12",
+            "advancing_citation_ref": "CERT-20065-101",
+            "attested_date": "1859-01-11",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "content_fingerprint": "bc31bccff24d3976a50e5659ba144b5c1b64aff1a9cdb134b1330fc039138c1f",
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-12",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "bc31bccff24d3976a50e5659ba144b5c1b64aff1a9cdb134b1330fc039138c1f"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20065-001-01",
+              "claim_id": "CLM-20065-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-12",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20065-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Panel 1 verifies 'New-York Daily Tribune, Tuesday, January 11, 1859, p. 3' and Panel 3 confirms verbatim primary ink ('while inside are small storm doors.') in the exact secondary weather-door noun sense, confirming a 19-year dual antedating of OED3 (1878) and Merriam-Webster (1878). (CERT-20065-101, CLM-20065-001)",
+              "objections": [],
+              "material_fingerprint_at_review": "bc31bccff24d3976a50e5659ba144b5c1b64aff1a9cdb134b1330fc039138c1f",
+              "evidence_fingerprints_at_review": {
+                "CERT-20065-101": "872e14c9554f9a0dd053d6cbbd39c39df2a22cb15d2cd88edb6d6c63f8e98793"
+              },
+              "recommendation": "uphold"
+            }
+          ],
+          "external_recognition": []
+        }
+      ]
+    },
+    {
+      "slip_number": 20066,
+      "slip_id": "SLIP-20066",
+      "slug": "stopover",
+      "target_id": "TGT-20066",
+      "headword": "stopover",
+      "pos": "noun",
+      "sense_gloss": "A temporary break in a rail or transit journey permitting resumption on a subsequent conveyance (including attributive use as 'stop-over check').",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261212-22",
+      "updated_at": "2026-12-13",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories (1774-1930) 50k Staircase Cube (rt50k-p26)",
+        "pre1931_rungs": 79,
+        "second_witness_date": "1867-06-14",
+        "breakout_year": 1878,
+        "continuity_note": "Spreads rapidly through 1860s–1870s American railway passenger tariffs ('stop-over check', 'stop-over ticket') well before OED3's 1881 baseline."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "stop-over, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1881",
+          "url": "https://www.oed.com/dictionary/stop-over_n",
+          "checked_date": "2026-12-12",
+          "note": "Earliest OED3 evidence for stop-over, n. (including attributive usage) is 1881."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "stopover, noun",
+          "edition_or_revision": "Live online entry",
+          "baseline_date": "1885",
+          "url": "https://www.merriam-webster.com/dictionary/stopover",
+          "checked_date": "2026-12-12",
+          "note": "Merriam-Webster First Known Use for stopover, noun is 1885."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20066-101",
+          "slug": "cert-20066-101",
+          "case_slug": "stopover",
+          "headword": "stopover",
+          "attested_form": "stop-over",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1864,
+          "date_display": "July 22, 1864",
+          "sort_date": "1864-07-22",
+          "short_gloss": "Delaware Railroad timetable advises Baltimore passengers they may spend the night at Wilmington 'by giving notice to Conductor and procuring stop-over Check'.",
+          "source_publication": "Delaware State Journal and Statesman (Wilmington, Del.)",
+          "source_archive": "Library of Congress — Chronicling America (sn84038112)",
+          "source_url": "https://www.loc.gov/resource/sn84038112/1864-07-22/ed-1/?sp=3",
+          "page_and_column": "p. 3, col. 5 (dated July 22, 1864 front-page masthead on p. 1)",
+          "verbatim_quote": "Passengers by Evening Train from Delaware Railroad to Baltimore can, if they prefer, spend night at Wilmington, and proceed next day, by giving notice to Conductor and procuring stop-over Check.",
+          "masthead_date_verified": true,
+          "catalog_year": 1864,
+          "masthead_year": 1864,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Attributive hyphenated noun 'stop-over Check' in an official railroad passenger notice (explicitly covered under OED3 'stop-over, n.' sense a: 'breaking one's journey to go on by a later conveyance; also attributive'); antedates OED3 (1881) by 17 calendar years and Merriam-Webster (1885) by 21 calendar years.",
+          "analysis_notes": "July 22, 1864 front-page masthead ('Delaware State Journal and Statesman. WILMINGTON, FRIDAY, JULY 22, 1864.', sp=1) composited in Panel 1 above p. 3 railroad notice ink.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20000/CERT-20066-101.5400443f8ec0b9cba6906cb3cb67472625c8a4db79b81b274b7807509193d1eb.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20066-001",
+          "slug": "clm-20066-001",
+          "case_slug": "stopover",
+          "headword": "stopover",
+          "target_lexeme": "stopover, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "July 22, 1864 Delaware State Journal and Statesman attests 'stop-over' 17 calendar years before Oxford English Dictionary (1881)",
+          "statement": "Delaware State Journal and Statesman (Wilmington, Del.) (July 22, 1864, p. 3, col. 5 (dated July 22, 1864 front-page masthead on p. 1)) attests 'stop-over' in the target lexical sense of 'stopover', preceding Oxford English Dictionary's 1881 baseline by 17 calendar years.",
+          "rationale": "Physical letterpress ink and July 22, 1864 issue masthead/imprint verified on CERT-20066-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'stopover' (as 'stop-over') in this sense by July 22, 1864.",
+            "does_not_establish": "Absolute earliest coinages in unindexed regional trade journals or private manuscripts prior to 1864.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or specialized trade ephemera printed 'stopover' prior to July 22, 1864."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Chronicling America / Internet Archive pre-1925 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 18th- and 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20066-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (July 22, 1864) printing 'stop-over' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "stop-over, n. (break in a journey; also attributive)",
+            "edition_or_revision": "OED3 online (checked December 2026; Merriam-Webster 1885, +21 yrs)",
+            "baseline_date": "1881",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/stop-over_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "17 calendar years",
+            "checked_date": "2026-12-12",
+            "advancing_citation_ref": "CERT-20066-101",
+            "attested_date": "1864-07-22",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "content_fingerprint": "acb3ab651fb1af64d0100dcb0d21164e929cba5bd8a526c0f0fbb8bb4b13068c",
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-12",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "acb3ab651fb1af64d0100dcb0d21164e929cba5bd8a526c0f0fbb8bb4b13068c"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20066-001-01",
+              "claim_id": "CLM-20066-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-12",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20066-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Panel 1 verifies p. 1 masthead 'Delaware State Journal and Statesman., Wilmington, Friday, July 22, 1864' and Panel 3 confirms verbatim primary ink ('procuring stop-over Check.'), matching OED3 'stop-over, n.' sense a (including attributive railroad usage) 17 years before OED3 (1881) and 21 years before Merriam-Webster (1885). (CERT-20066-101, CLM-20066-001)",
+              "objections": [],
+              "material_fingerprint_at_review": "acb3ab651fb1af64d0100dcb0d21164e929cba5bd8a526c0f0fbb8bb4b13068c",
+              "evidence_fingerprints_at_review": {
+                "CERT-20066-101": "8e99eeeb9c99fcc6440dd37c729a92e25d52b0252c331cdfcc55ed3b0072d582"
+              },
+              "recommendation": "uphold"
+            }
+          ],
+          "external_recognition": []
+        }
+      ]
+    },
+    {
+      "slip_number": 20067,
+      "slip_id": "SLIP-20067",
+      "slug": "vaulting-horse",
+      "target_id": "TGT-20067",
+      "headword": "vaulting horse",
+      "pos": "noun",
+      "sense_gloss": "A padded wooden block on legs used in gymnastics for vaulting exercises.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261212-22",
+      "updated_at": "2026-12-13",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories (1774-1930) 50k Staircase Cube (rt50k-p26)",
+        "pre1931_rungs": 36,
+        "second_witness_date": "1873-07-18",
+        "breakout_year": 1886,
+        "continuity_note": "Enters American Turnverein and collegiate gymnasium reporting in the early 1870s ahead of 1875 gymnastics manuals."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "vaulting horse, n. (s.v. horse, n.)",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1875",
+          "url": "https://www.oed.com/dictionary/horse_n",
+          "checked_date": "2026-12-12",
+          "note": "OED3 dates vaulting horse under horse, n. to 1875–."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "vaulting horse, noun",
+          "edition_or_revision": "Live online entry",
+          "baseline_date": "c. 1875",
+          "url": "https://www.merriam-webster.com/dictionary/vaulting%20horse",
+          "checked_date": "2026-12-12",
+          "note": "Merriam-Webster First Known Use is circa 1875."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20067-101",
+          "slug": "cert-20067-101",
+          "case_slug": "vaulting-horse",
+          "headword": "vaulting horse",
+          "attested_form": "vaulting horse",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1871,
+          "date_display": "August 10, 1871",
+          "sort_date": "1871-08-10",
+          "short_gloss": "Turnfest prize report lists champions 'on the horizontal bar, parallel bars, vaulting horse and buck'.",
+          "source_publication": "The New York Herald (New York, N.Y.)",
+          "source_archive": "Library of Congress — Chronicling America (sn83030313)",
+          "source_url": "https://www.loc.gov/resource/sn83030313/1871-08-10/ed-1/?sp=9",
+          "page_and_column": "p. 9, col. 4",
+          "verbatim_quote": "The most SUCCESSFUL GYMNASTS in the individual exercises on the horizontal bar, parallel bars, vaulting horse and buck, and in high and long jumping, were:—Charles Stahl, of New York, laurel wreath and diploma",
+          "masthead_date_verified": true,
+          "catalog_year": 1871,
+          "masthead_year": 1871,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Open noun compound 'vaulting horse' coordinated with 'horizontal bar, parallel bars, ... and buck' in an athletic competition report; antedates both OED3 (1875, s.v. horse, n.) and Merriam-Webster (circa 1875) by 4 calendar years.",
+          "analysis_notes": "Same-page running header ('NEW YORK HERALD, THURSDAY, AUGUST 10, 1871.—WITH SUPPLEMENT. 9.') verified in Panel 1; verbatim quote preserves exact printed colon-dash punctuation ('were:—Charles Stahl').",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20000/CERT-20067-101.27be99dbd557b75d530b48779c1f36e35c42b641a5ee98d6bcf62ef39e517267.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20067-001",
+          "slug": "clm-20067-001",
+          "case_slug": "vaulting-horse",
+          "headword": "vaulting horse",
+          "target_lexeme": "vaulting horse, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "August 10, 1871 The New York Herald attests 'vaulting horse' 4 calendar years before Oxford English Dictionary (1875)",
+          "statement": "The New York Herald (New York, N.Y.) (August 10, 1871, p. 9, col. 4) attests 'vaulting horse' in the target lexical sense of 'vaulting horse', preceding Oxford English Dictionary's 1875 baseline by 4 calendar years.",
+          "rationale": "Physical letterpress ink and August 10, 1871 issue masthead/imprint verified on CERT-20067-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'vaulting horse' (as 'vaulting horse') in this sense by August 10, 1871.",
+            "does_not_establish": "Absolute earliest coinages in unindexed regional trade journals or private manuscripts prior to 1871.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or specialized trade ephemera printed 'vaulting horse' prior to August 10, 1871."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Chronicling America / Internet Archive pre-1925 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 18th- and 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20067-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (August 10, 1871) printing 'vaulting horse' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "vaulting horse, n. (gymnastics apparatus for vaulting)",
+            "edition_or_revision": "OED3 online (checked December 2026; Merriam-Webster c. 1875)",
+            "baseline_date": "1875",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/horse_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "4 calendar years",
+            "checked_date": "2026-12-12",
+            "advancing_citation_ref": "CERT-20067-101",
+            "attested_date": "1871-08-10",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "content_fingerprint": "c715e4da05df0473c954247829566c65f85b661a461af1f1aa3334173b730c86",
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-12",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "c715e4da05df0473c954247829566c65f85b661a461af1f1aa3334173b730c86"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20067-001-01",
+              "claim_id": "CLM-20067-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-12",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20067-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Panel 1 verifies 'New York Herald, Thursday, August 10, 1871.—With Supplement., p. 9' and Panel 3 confirms crisp primary ink ('parallel bars, vaulting horse and buck') with literal colon-dash punctuation restored, confirming a 4-year dual antedating of OED3 (1875) and Merriam-Webster (c. 1875). (CERT-20067-101, CLM-20067-001)",
+              "objections": [],
+              "material_fingerprint_at_review": "c715e4da05df0473c954247829566c65f85b661a461af1f1aa3334173b730c86",
+              "evidence_fingerprints_at_review": {
+                "CERT-20067-101": "7ebd757a37a02329b3d76ad0b3b107bfdb2f164d7f1ecb66b80a931507d3c599"
+              },
+              "recommendation": "uphold"
+            }
+          ],
+          "external_recognition": []
+        }
+      ]
+    },
+    {
+      "slip_number": 20068,
+      "slip_id": "SLIP-20068",
+      "slug": "double-pneumonia",
+      "target_id": "TGT-20068",
+      "headword": "double pneumonia",
+      "pos": "noun",
+      "sense_gloss": "Pneumonia affecting both lungs simultaneously.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261212-22",
+      "updated_at": "2026-12-13",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories (1774-1930) 50k Staircase Cube (rt50k-p32)",
+        "pre1931_rungs": 88,
+        "second_witness_date": "1874-02-15",
+        "breakout_year": 1881,
+        "continuity_note": "Widely attested across 1870s–1880s American clinical reports and obituary notices two decades before William Osler's 1892 textbook."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "double pneumonia, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1892",
+          "url": "https://www.oed.com/dictionary/double-pneumonia_n",
+          "checked_date": "2026-12-12",
+          "note": "Earliest OED3 evidence is 1892 (William Osler, Principles & Practice of Medicine)."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "double pneumonia, noun",
+          "edition_or_revision": "Live online entry",
+          "baseline_date": "1892",
+          "url": "https://www.merriam-webster.com/dictionary/double%20pneumonia",
+          "checked_date": "2026-12-12",
+          "note": "Merriam-Webster First Known Use is 1892."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20068-101",
+          "slug": "cert-20068-101",
+          "case_slug": "double-pneumonia",
+          "headword": "double pneumonia",
+          "attested_form": "double pneumonia",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1872,
+          "date_display": "October 27, 1872",
+          "sort_date": "1872-10-27",
+          "short_gloss": "Pathological lecture defines bilateral lung congestion: 'when the mucous settles on both lungs it is called \"double pneumonia.\"'.",
+          "source_publication": "The New York Herald (New York, N.Y.)",
+          "source_archive": "Library of Congress — Chronicling America (sn83030313)",
+          "source_url": "https://www.loc.gov/resource/sn83030313/1872-10-27/ed-1/?sp=10",
+          "page_and_column": "p. 10, col. 3",
+          "verbatim_quote": "The sliding up and down of the mucus in the larynx then continues, until finally the mucus lodges in the tubes of the lung and this produces pneumonia, and when the mucous settles on both lungs it is called 'double pneumonia.'",
+          "masthead_date_verified": true,
+          "catalog_year": 1872,
+          "masthead_year": 1872,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Open noun compound 'double pneumonia' introduced with an explicit clinical definition ('when the mucous settles on both lungs it is called \"double pneumonia.\"'); antedates both OED3 (1892, William Osler) and Merriam-Webster (1892) by 20 calendar years.",
+          "analysis_notes": "Same-page running header ('10 | NEW YORK HERALD, SUNDAY, OCTOBER 27, 1872.—QUADRUPLE SHEET.') verified in Panel 1; verbatim quote preserves the typesetter's 'mucus'/'mucous' orthographic shift.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20000/CERT-20068-101.4e1870652b80d2331e074469bf546733453c7388db41f45d274b40ae7332c43b.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20068-001",
+          "slug": "clm-20068-001",
+          "case_slug": "double-pneumonia",
+          "headword": "double pneumonia",
+          "target_lexeme": "double pneumonia, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "October 27, 1872 The New York Herald attests 'double pneumonia' 20 calendar years before Oxford English Dictionary (1892)",
+          "statement": "The New York Herald (New York, N.Y.) (October 27, 1872, p. 10, col. 3) attests 'double pneumonia' in the target lexical sense of 'double pneumonia', preceding Oxford English Dictionary's 1892 baseline by 20 calendar years.",
+          "rationale": "Physical letterpress ink and October 27, 1872 issue masthead/imprint verified on CERT-20068-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'double pneumonia' (as 'double pneumonia') in this sense by October 27, 1872.",
+            "does_not_establish": "Absolute earliest coinages in unindexed regional trade journals or private manuscripts prior to 1872.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or specialized trade ephemera printed 'double pneumonia' prior to October 27, 1872."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Chronicling America / Internet Archive pre-1925 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 18th- and 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20068-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (October 27, 1872) printing 'double pneumonia' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "double pneumonia, n. (pneumonia affecting both lungs)",
+            "edition_or_revision": "OED3 online (checked December 2026; Merriam-Webster also 1892)",
+            "baseline_date": "1892",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/double-pneumonia_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "20 calendar years",
+            "checked_date": "2026-12-12",
+            "advancing_citation_ref": "CERT-20068-101",
+            "attested_date": "1872-10-27",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "content_fingerprint": "323114dba4350a0f1e7015364999bb01d733ae81da4fbd7d903b9c267c0b9305",
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-12",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "323114dba4350a0f1e7015364999bb01d733ae81da4fbd7d903b9c267c0b9305"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20068-001-01",
+              "claim_id": "CLM-20068-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-12",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20068-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Panel 1 verifies '10 | New York Herald, Sunday, October 27, 1872.—Quadruple Sheet.' and Panel 3 confirms verbatim primary ink ('when the mucous settles on both lungs it is called ''double pneumonia.'''), confirming a 20-year dual antedating of OED3 (1892) and Merriam-Webster (1892). (CERT-20068-101, CLM-20068-001)",
+              "objections": [],
+              "material_fingerprint_at_review": "323114dba4350a0f1e7015364999bb01d733ae81da4fbd7d903b9c267c0b9305",
+              "evidence_fingerprints_at_review": {
+                "CERT-20068-101": "7594db0f190bee4e3e78281dd833b0c555354391bbac518555835f8cc7ca7533"
+              },
+              "recommendation": "uphold"
+            }
+          ],
+          "external_recognition": []
+        }
+      ]
+    },
+    {
+      "slip_number": 20069,
+      "slip_id": "SLIP-20069",
+      "slug": "home-plate",
+      "target_id": "TGT-20069",
+      "headword": "home plate",
+      "pos": "noun",
+      "sense_gloss": "In baseball, the home base beside which the batter stands and which a base runner must touch to score a run.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261212-22",
+      "updated_at": "2026-12-13",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories (1774-1930) 50k Staircase Cube (rt50k-p14)",
+        "pre1931_rungs": 94,
+        "second_witness_date": "1868-06-22",
+        "breakout_year": 1871,
+        "continuity_note": "Transitions from 'home base' to 'home plate' (referring to the circular iron plate adopted in 1860s National Association play) across New York sports reporting in 1866–1869."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "home plate, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1869",
+          "url": "https://www.oed.com/dictionary/home-plate_n",
+          "checked_date": "2026-12-12",
+          "note": "Earliest OED3 evidence for home plate, n. is 1869."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "home plate, noun",
+          "edition_or_revision": "Live online entry",
+          "baseline_date": "1866",
+          "url": "https://www.merriam-webster.com/dictionary/home%20plate",
+          "checked_date": "2026-12-12",
+          "note": "Merriam-Webster records an earlier First Known Use of 1866 (preceding this 1867 witness; claim is scoped strictly to OED3)."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20069-101",
+          "slug": "cert-20069-101",
+          "case_slug": "home-plate",
+          "headword": "home plate",
+          "attested_form": "home plate",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1867,
+          "date_display": "October 11, 1867",
+          "sort_date": "1867-10-11",
+          "short_gloss": "Inning-by-inning Union vs. Mutual baseball dispatch reports a pop fly caught 'directly in front of the home plate'.",
+          "source_publication": "New-York Tribune (New York, N.Y.)",
+          "source_archive": "Library of Congress — Chronicling America (sn83030214)",
+          "source_url": "https://www.loc.gov/resource/sn83030214/1867-10-11/ed-1/?sp=8",
+          "page_and_column": "p. 8, col. 3",
+          "verbatim_quote": "Eighth Inning.—Pearce put up a ball, which Pabor took directly in front of the home plate.",
+          "masthead_date_verified": true,
+          "catalog_year": 1867,
+          "masthead_year": 1867,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Open noun compound 'home plate' ('directly in front of the home plate') in an inning-by-inning baseball match report; antedates OED3's 1869 baseline by 2 calendar years (note: Merriam-Webster records an earlier First Known Use date of 1866, so this slip is strictly an OED3 antedating).",
+          "analysis_notes": "Same-page running header ('8 | NEW-YORK DAILY TRIBUNE, FRIDAY, OCTOBER 11, 1867.') verified in Panel 1 above col. 3 baseball report ink.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20000/CERT-20069-101.3620e57a8242154288c577ff43d28a0c984c38408a6aba05224b971bd07a0d48.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20069-001",
+          "slug": "clm-20069-001",
+          "case_slug": "home-plate",
+          "headword": "home plate",
+          "target_lexeme": "home plate, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "October 11, 1867 New-York Tribune attests 'home plate' 2 calendar years before Oxford English Dictionary (1869)",
+          "statement": "New-York Tribune (New York, N.Y.) (October 11, 1867, p. 8, col. 3) attests 'home plate' in the target lexical sense of 'home plate', preceding Oxford English Dictionary's 1869 baseline by 2 calendar years.",
+          "rationale": "Physical letterpress ink and October 11, 1867 issue masthead/imprint verified on CERT-20069-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'home plate' (as 'home plate') in this sense by October 11, 1867.",
+            "does_not_establish": "Absolute earliest coinages in unindexed regional trade journals or private manuscripts prior to 1867.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or specialized trade ephemera printed 'home plate' prior to October 11, 1867."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Chronicling America / Internet Archive pre-1925 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 18th- and 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20069-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (October 11, 1867) printing 'home plate' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "home plate, n. (home base in baseball)",
+            "edition_or_revision": "OED3 online (checked December 2026; Merriam-Webster lists earlier 1866)",
+            "baseline_date": "1869",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/home-plate_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "2 calendar years",
+            "checked_date": "2026-12-12",
+            "advancing_citation_ref": "CERT-20069-101",
+            "attested_date": "1867-10-11",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "content_fingerprint": "c4af7acc7ef62991f0cb2ea6a9c8f9339b71debd23172218b30af279a6c34e46",
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-12",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "c4af7acc7ef62991f0cb2ea6a9c8f9339b71debd23172218b30af279a6c34e46"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20069-001-01",
+              "claim_id": "CLM-20069-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-12",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20069-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Panel 1 verifies '8 | New-York Daily Tribune, Friday, October 11, 1867' and Panel 3 confirms verbatim baseball game-report ink ('directly in front of the home plate.'); upheld strictly as a 2-year OED3 antedating (vs. OED3 1869) with explicit disclosure of Merriam-Webster's earlier 1866 baseline. (CERT-20069-101, CLM-20069-001)",
+              "objections": [],
+              "material_fingerprint_at_review": "c4af7acc7ef62991f0cb2ea6a9c8f9339b71debd23172218b30af279a6c34e46",
+              "evidence_fingerprints_at_review": {
+                "CERT-20069-101": "e195aa3ba6315d633ff15256d4a46c1e8aa6fcb57bd66a1c5c5700e6b77f5544"
+              },
+              "recommendation": "uphold"
+            }
+          ],
+          "external_recognition": []
+        }
+      ]
+    },
+    {
+      "slip_number": 20070,
+      "slip_id": "SLIP-20070",
+      "slug": "waiting-game",
+      "target_id": "TGT-20070",
+      "headword": "waiting game",
+      "pos": "noun",
+      "sense_gloss": "A strategy or policy of deferring decisive action so as to gain an advantage over time.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261212-22",
+      "updated_at": "2026-12-13",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories (1774-1930) 50k Staircase Cube (rt50k-p26)",
+        "pre1931_rungs": 83,
+        "second_witness_date": "1862-07-19",
+        "breakout_year": 1876,
+        "continuity_note": "Transferred from horse-racing pacing tactics ('ride a waiting race/game') into military and political strategy across Civil War commentary in 1861–1865."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "waiting game, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1890",
+          "url": "https://www.oed.com/dictionary/waiting-game_n",
+          "checked_date": "2026-12-12",
+          "note": "Earliest OED3 evidence for waiting game, n. is 1890 (The Times, London)."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "waiting game, noun",
+          "edition_or_revision": "Live online entry",
+          "baseline_date": "1850",
+          "url": "https://www.merriam-webster.com/dictionary/waiting%20game",
+          "checked_date": "2026-12-12",
+          "note": "Merriam-Webster records an earlier First Known Use of 1850 (preceding this 1861 witness; claim is scoped strictly to OED3)."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20070-101",
+          "slug": "cert-20070-101",
+          "case_slug": "waiting-game",
+          "headword": "waiting game",
+          "attested_form": "waiting game",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1861,
+          "date_display": "November 6, 1861",
+          "sort_date": "1861-11-06",
+          "short_gloss": "Civil War economic analysis argues 'the South can afford to play the waiting game in the natural order of events longer than the North'.",
+          "source_publication": "New-York Daily Tribune (New York, N.Y.)",
+          "source_archive": "Library of Congress — Chronicling America (sn83030213)",
+          "source_url": "https://www.loc.gov/resource/sn83030213/1861-11-06/ed-1/?sp=6",
+          "page_and_column": "p. 6, col. 1",
+          "verbatim_quote": "The trading interests must suffer far more than the agricultural in a prolonged war; the South can afford to play the waiting game in the natural order of events longer than the North.",
+          "masthead_date_verified": true,
+          "catalog_year": 1861,
+          "masthead_year": 1861,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Idiomatic open noun compound 'waiting game' ('play the waiting game') in a contemporaneous reprint of The Times (London) Washington war correspondence; antedates OED3's 1890 Times (London) baseline by 29 calendar years (note: Merriam-Webster records an earlier First Known Use date of 1850, so this slip is strictly an OED3 antedating).",
+          "analysis_notes": "Same-page running header ('6 | NEW-YORK DAILY TRIBUNE, WEDNESDAY, NOVEMBER 6, 1861.') verified in Panel 1 above col. 1 primary letterpress ink.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20000/CERT-20070-101.0c02c89ffac4e1b3b6c3cf124c9550f075854eb77d8f22fcc200132ec4832330.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20070-001",
+          "slug": "clm-20070-001",
+          "case_slug": "waiting-game",
+          "headword": "waiting game",
+          "target_lexeme": "waiting game, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "November 6, 1861 New-York Daily Tribune attests 'waiting game' 29 calendar years before Oxford English Dictionary (1890)",
+          "statement": "New-York Daily Tribune (New York, N.Y.) (November 6, 1861, p. 6, col. 1) attests 'waiting game' in the target lexical sense of 'waiting game', preceding Oxford English Dictionary's 1890 baseline by 29 calendar years.",
+          "rationale": "Physical letterpress ink and November 6, 1861 issue masthead/imprint verified on CERT-20070-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'waiting game' (as 'waiting game') in this sense by November 6, 1861.",
+            "does_not_establish": "Absolute earliest coinages in unindexed regional trade journals or private manuscripts prior to 1861.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or specialized trade ephemera printed 'waiting game' prior to November 6, 1861."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Chronicling America / Internet Archive pre-1925 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 18th- and 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20070-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (November 6, 1861) printing 'waiting game' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "waiting game, n. (strategy of holding back action for future advantage)",
+            "edition_or_revision": "OED3 online (checked December 2026; Merriam-Webster lists earlier 1850)",
+            "baseline_date": "1890",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/waiting-game_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "29 calendar years",
+            "checked_date": "2026-12-12",
+            "advancing_citation_ref": "CERT-20070-101",
+            "attested_date": "1861-11-06",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "content_fingerprint": "18713af004cf935b2615aeee5b508547e5336ca63fa660d0b6a75f79f481452b",
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-12",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "18713af004cf935b2615aeee5b508547e5336ca63fa660d0b6a75f79f481452b"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20070-001-01",
+              "claim_id": "CLM-20070-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-12",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20070-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Panel 1 verifies '6 | New-York Daily Tribune, Wednesday, November 6, 1861' and Panel 3 confirms verbatim primary ink ('the South can afford to play the waiting game'); upheld strictly as a 29-year OED3 antedating (vs. OED3 1890) with explicit disclosure of Merriam-Webster's earlier 1850 baseline. (CERT-20070-101, CLM-20070-001)",
+              "objections": [],
+              "material_fingerprint_at_review": "18713af004cf935b2615aeee5b508547e5336ca63fa660d0b6a75f79f481452b",
+              "evidence_fingerprints_at_review": {
+                "CERT-20070-101": "0fd93cb12fc2d565df912e9068f3cd108d8e227c77cd79cc051e3b0093db790e"
+              },
+              "recommendation": "uphold"
+            }
+          ],
+          "external_recognition": []
+        }
+      ]
     }
   ]
 }
