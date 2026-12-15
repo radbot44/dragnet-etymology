@@ -7763,6 +7763,1527 @@
           "content_fingerprint": "2a794be5db3106286fbe88ad25cba110f67e738f8f763b0134439a123d5f2f4c"
         }
       ]
+    },
+    {
+      "slip_number": 20146,
+      "slip_id": "SLIP-20146",
+      "slug": "speedometer",
+      "target_id": "TGT-20146",
+      "headword": "speedometer",
+      "pos": "noun",
+      "sense_gloss": "An instrument for indicating or measuring the speed or velocity of a vehicle or machine.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-03",
+      "updated_at": "2026-12-15",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p64)",
+        "pre1931_rungs": 27,
+        "second_witness_date": "1870-11-19",
+        "breakout_year": 1904,
+        "continuity_note": "Verified across pre-1931 serials starting May 1858 (second witness 1870-11-19; breakout c. 1904) prior to OED3 (1904)."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "speedometer, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1904",
+          "url": "https://www.oed.com/dictionary/speedometer_n",
+          "checked_date": "2026-12-15",
+          "note": "OED3 dates speedometer, n. from 1904 (The Times, London)."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "speedometer, noun",
+          "edition_or_revision": "Live online entry (checked December 2026)",
+          "baseline_date": "1903",
+          "url": "https://www.merriam-webster.com/dictionary/speedometer",
+          "checked_date": "2026-12-15",
+          "note": "Merriam-Webster lists First Known Use 1903."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20146-101",
+          "slug": "cert-20146-101",
+          "case_slug": "speedometer",
+          "headword": "speedometer",
+          "attested_form": "speedometer",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1858,
+          "date_display": "May 1858",
+          "sort_date": "1858-05-01",
+          "short_gloss": "The Valley Farmer, Vol. 10, No. 5 (May 1858) attests 'speedometer' in context, advancing OED3 (1904) by 46 calendar years.",
+          "source_publication": "The Valley Farmer, Vol. 10, No. 5 (May 1858)",
+          "source_archive": "Internet Archive — Serials in Microform (sim_colmans-rural-world_1858-05_10_5)",
+          "source_url": "https://archive.org/details/sim_colmans-rural-world_1858-05_10_5/page/n7/mode/1up",
+          "page_and_column": "p. 142 (leaf 7), col. 2",
+          "verbatim_quote": "“Dynamometers, an instrument for measure ing side draft, a speedometer, a measuring tape, one hundred feet long, two two-foot rules",
+          "masthead_date_verified": true,
+          "catalog_year": 1858,
+          "masthead_year": 1858,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'speedometer' matching target noun sense, advancing OED3 (1904) by 46 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (May 1858) verified in Panel 1; full leaf 7 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20146-101.ac84e2bd4028acd834a17e5c2766d0ac40047261c8ef5bf24fd21362fa4ed80b.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20146-001",
+          "slug": "clm-20146-001",
+          "case_slug": "speedometer",
+          "headword": "speedometer",
+          "target_lexeme": "speedometer, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "May 1858 witness attests 'speedometer' (46 calendar years before OED3 1904)",
+          "statement": "The Valley Farmer, Vol. 10, No. 5 (May 1858) (p. 142 (leaf 7), col. 2) attests 'speedometer' in the target lexical sense of 'speedometer', preceding Oxford English Dictionary's 1904 baseline by 46 calendar years.",
+          "rationale": "Physical letterpress ink and May 1858 issue masthead/imprint verified on CERT-20146-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'speedometer' (as 'speedometer') in this sense by May 1858.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1858.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'speedometer' prior to May 1858."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20146-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (May 1858) printing 'speedometer' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "speedometer, n. (An instrument for indicating or measuring the speed or velocity of a vehicle or machine.)",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1904",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/speedometer_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "46 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20146-101",
+            "attested_date": "1858-05",
+            "attested_date_precision": "month",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "5af2c71e4ca534b14593bb7afc7f2caf66dfa4f0fea4aef09bda38a3ba511215"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20146-001-01",
+              "claim_id": "CLM-20146-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20146-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: PASS across Traps A-D after removing unprinted line-break hyphen in 'measure ing'; May 1858 Valley Farmer masthead (Vol. 10, No. 5) verified in Panel 1 and countable instrument noun verified in Panel 3. (CERT-20146-101, CLM-20146-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "5af2c71e4ca534b14593bb7afc7f2caf66dfa4f0fea4aef09bda38a3ba511215",
+              "evidence_fingerprints_at_review": {
+                "CERT-20146-101": "9637fba311a446710fb00ed6c3fd65259989e60105a12594b923c0108ebccf2a"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "5af2c71e4ca534b14593bb7afc7f2caf66dfa4f0fea4aef09bda38a3ba511215"
+        }
+      ]
+    },
+    {
+      "slip_number": 20147,
+      "slip_id": "SLIP-20147",
+      "slug": "sympathy-strike",
+      "target_id": "TGT-20147",
+      "headword": "sympathy strike",
+      "pos": "noun",
+      "sense_gloss": "A labor strike undertaken by workers who have no direct grievance against their own employer in solidarity with another group of striking workers.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-03",
+      "updated_at": "2026-12-15",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p66)",
+        "pre1931_rungs": 34,
+        "second_witness_date": "1894-07-02",
+        "breakout_year": 1902,
+        "continuity_note": "Verified across pre-1931 serials starting July 16, 1892 (second witness 1894-07-02; breakout c. 1902) prior to OED3 (1937)."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "sympathy strike, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1937",
+          "url": "https://www.oed.com/dictionary/sympathy_n",
+          "checked_date": "2026-12-15",
+          "note": "OED3 dates sympathy strike, n. (under sympathy, n.) from 1937."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "sympathy strike, noun",
+          "edition_or_revision": "Live online entry (checked December 2026)",
+          "baseline_date": "1912",
+          "url": "https://www.merriam-webster.com/dictionary/sympathy%20strike",
+          "checked_date": "2026-12-15",
+          "note": "Merriam-Webster lists First Known Use 1912."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20147-101",
+          "slug": "cert-20147-101",
+          "case_slug": "sympathy-strike",
+          "headword": "sympathy strike",
+          "attested_form": "sympathy strike",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1892,
+          "date_display": "July 16, 1892",
+          "sort_date": "1892-07-16",
+          "short_gloss": "The Chicago Daily Tribune, Vol. LI, No. 198 (July 16, 1892) attests 'sympathy strike' in context, advancing OED3 (1937) by 45 calendar years.",
+          "source_publication": "The Chicago Daily Tribune, Vol. LI, No. 198 (July 16, 1892)",
+          "source_archive": "Internet Archive — Periodicals (per_chicago-daily-tribune_the-chicago-daily-tribun_1892-07-16_51_198)",
+          "source_url": "https://archive.org/details/per_chicago-daily-tribune_the-chicago-daily-tribun_1892-07-16_51_198/page/n5/mode/1up",
+          "page_and_column": "p. 6 (leaf 5), col. 2",
+          "verbatim_quote": "There will be no sympathy strike at Braddock or Duquesne. Although 2,500 men are employed in the Edgar Thomson steel works, owned by Carnegie, Phipps & Co., not one of them will quit work.",
+          "masthead_date_verified": true,
+          "catalog_year": 1892,
+          "masthead_year": 1892,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'sympathy strike' matching target noun sense, advancing OED3 (1937) by 45 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (July 16, 1892) verified in Panel 1; full leaf 5 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20147-101.343d2215ab85ec77332841251ae5acd6c7de6ea31f291d04fa204ac6cd2f796a.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20147-001",
+          "slug": "clm-20147-001",
+          "case_slug": "sympathy-strike",
+          "headword": "sympathy strike",
+          "target_lexeme": "sympathy strike, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "July 16, 1892 witness attests 'sympathy strike' (45 calendar years before OED3 1937)",
+          "statement": "The Chicago Daily Tribune, Vol. LI, No. 198 (July 16, 1892) (p. 6 (leaf 5), col. 2) attests 'sympathy strike' in the target lexical sense of 'sympathy strike', preceding Oxford English Dictionary's 1937 baseline by 45 calendar years.",
+          "rationale": "Physical letterpress ink and July 16, 1892 issue masthead/imprint verified on CERT-20147-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'sympathy strike' (as 'sympathy strike') in this sense by July 16, 1892.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1892.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'sympathy strike' prior to July 16, 1892."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20147-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (July 16, 1892) printing 'sympathy strike' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "sympathy strike, n. (A labor strike undertaken by workers who have no direct grievance against their own employer in solidarity with another group of striking workers.)",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1937",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/sympathy_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "45 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20147-101",
+            "attested_date": "1892-07-16",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "5e414f02fae00cc0203bd43d94fb0c6aaf87ba0758870316bb7daa595922c56d"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20147-001-01",
+              "claim_id": "CLM-20147-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20147-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Unconditional PASS across Traps A-D; July 16, 1892 Chicago Daily Tribune masthead and p. 6 running header verified, Homestead-era labor solidarity sense verified in Panel 3. (CERT-20147-101, CLM-20147-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "5e414f02fae00cc0203bd43d94fb0c6aaf87ba0758870316bb7daa595922c56d",
+              "evidence_fingerprints_at_review": {
+                "CERT-20147-101": "cbb53d4cb27dbfe713d8dc2da51c47096a57cfddd97b40a2665fa45c48cde886"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "5e414f02fae00cc0203bd43d94fb0c6aaf87ba0758870316bb7daa595922c56d"
+        }
+      ]
+    },
+    {
+      "slip_number": 20148,
+      "slip_id": "SLIP-20148",
+      "slug": "demineralize",
+      "target_id": "TGT-20148",
+      "headword": "demineralize",
+      "pos": "verb",
+      "sense_gloss": "To deprive of mineral matter, salts, or mineralizing constituents.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-03",
+      "updated_at": "2026-12-15",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p60)",
+        "pre1931_rungs": 19,
+        "second_witness_date": "1901-03-30",
+        "breakout_year": 1918,
+        "continuity_note": "Verified across pre-1931 serials starting November 8, 1890 (second witness 1901-03-30; breakout c. 1918) prior to OED3 (1934)."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "demineralize, v.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1934",
+          "url": "https://www.oed.com/dictionary/demineralize_v",
+          "checked_date": "2026-12-15",
+          "note": "OED3 dates demineralize, v. from 1934 (Webster's New International Dictionary)."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "demineralize, verb",
+          "edition_or_revision": "Live online entry (checked December 2026)",
+          "baseline_date": "1903",
+          "url": "https://www.merriam-webster.com/dictionary/demineralization",
+          "checked_date": "2026-12-15",
+          "note": "Merriam-Webster lists First Known Use 1903 under demineralization."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20148-101",
+          "slug": "cert-20148-101",
+          "case_slug": "demineralize",
+          "headword": "demineralize",
+          "attested_form": "demineralized",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1890,
+          "date_display": "November 8, 1890",
+          "sort_date": "1890-11-08",
+          "short_gloss": "The Engineering and Mining Journal, Vol. L, No. 19 (November 8, 1890) attests 'demineralized' in context, advancing OED3 (1934) by 44 calendar years.",
+          "source_publication": "The Engineering and Mining Journal, Vol. L, No. 19 (November 8, 1890)",
+          "source_archive": "Internet Archive — Serials in Microform (sim_engineering-and-mining-journal_1890-11-08_50_19)",
+          "source_url": "https://archive.org/details/sim_engineering-and-mining-journal_1890-11-08_50_19/page/n4/mode/1up",
+          "page_and_column": "p. 543 (leaf 4), col. 2",
+          "verbatim_quote": "from which the metal is obtained in a free state, with or without the addition of carbons, or, in other words, completely demineralized.",
+          "masthead_date_verified": true,
+          "catalog_year": 1890,
+          "masthead_year": 1890,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'demineralized' matching target verb sense, advancing OED3 (1934) by 44 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (November 8, 1890) verified in Panel 1; full leaf 4 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20148-101.3bd970c590ca3019b8ec16ebc9b9d82b1ebadfa038c424e49189a2af4a3e6614.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20148-001",
+          "slug": "clm-20148-001",
+          "case_slug": "demineralize",
+          "headword": "demineralize",
+          "target_lexeme": "demineralize, v.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "November 8, 1890 witness attests 'demineralize' (44 calendar years before OED3 1934)",
+          "statement": "The Engineering and Mining Journal, Vol. L, No. 19 (November 8, 1890) (p. 543 (leaf 4), col. 2) attests 'demineralized' in the target lexical sense of 'demineralize', preceding Oxford English Dictionary's 1934 baseline by 44 calendar years.",
+          "rationale": "Physical letterpress ink and November 8, 1890 issue masthead/imprint verified on CERT-20148-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'demineralize' (as 'demineralized') in this sense by November 8, 1890.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1890.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'demineralize' prior to November 8, 1890."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20148-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (November 8, 1890) printing 'demineralized' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "demineralize, v. (To deprive of mineral matter, salts, or mineralizing constituents.)",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1934",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/demineralize_v",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "44 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20148-101",
+            "attested_date": "1890-11-08",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "c6a42306a961dbbcde5e22fa43c5b3ac5e191a45f9c28dab9816fd748bc49edd"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20148-001-01",
+              "claim_id": "CLM-20148-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20148-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: PASS across Traps A-D after leftward Panel 3 re-crop preserving full Column 2 margins and verbatim plural 'carbons,'; Nov. 8, 1890 masthead and metallurgical sense verified. (CERT-20148-101, CLM-20148-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "c6a42306a961dbbcde5e22fa43c5b3ac5e191a45f9c28dab9816fd748bc49edd",
+              "evidence_fingerprints_at_review": {
+                "CERT-20148-101": "7e3f04210651d10ea28cf6051d17cb11ab8de1a02bca44eefb4dbeaff4f14bc2"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "c6a42306a961dbbcde5e22fa43c5b3ac5e191a45f9c28dab9816fd748bc49edd"
+        }
+      ]
+    },
+    {
+      "slip_number": 20149,
+      "slip_id": "SLIP-20149",
+      "slug": "dependability",
+      "target_id": "TGT-20149",
+      "headword": "dependability",
+      "pos": "noun",
+      "sense_gloss": "The quality or character of being dependable; reliability or trustworthiness.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-03",
+      "updated_at": "2026-12-15",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p62)",
+        "pre1931_rungs": 28,
+        "second_witness_date": "1888-04-14",
+        "breakout_year": 1901,
+        "continuity_note": "Verified across pre-1931 serials starting June 21, 1862 (second witness 1888-04-14; breakout c. 1901) prior to OED3 (1901)."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "dependability, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1901",
+          "url": "https://www.oed.com/dictionary/dependability_n",
+          "checked_date": "2026-12-15",
+          "note": "OED3 dates dependability, n. from 1901 (Frank Bullen)."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20149-101",
+          "slug": "cert-20149-101",
+          "case_slug": "dependability",
+          "headword": "dependability",
+          "attested_form": "dependability",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1862,
+          "date_display": "June 21, 1862",
+          "sort_date": "1862-06-21",
+          "short_gloss": "The Builder, Vol. XX, No. 1011 (June 21, 1862) attests 'dependability' in context, advancing OED3 (1901) by 39 calendar years.",
+          "source_publication": "The Builder, Vol. XX, No. 1011 (June 21, 1862)",
+          "source_archive": "Internet Archive — Serials in Microform (sim_building-uk_1862-06-21_20_1011)",
+          "source_url": "https://archive.org/details/sim_building-uk_1862-06-21_20_1011/page/n14/mode/1up",
+          "page_and_column": "p. 447 (leaf 14), col. 2",
+          "verbatim_quote": "SIR:—The strength and dependability of Bath stone as a building material are a matter of sufficient importance to excuse my mentioning the following facts",
+          "masthead_date_verified": true,
+          "catalog_year": 1862,
+          "masthead_year": 1862,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'dependability' matching target noun sense, advancing OED3 (1901) by 39 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (June 21, 1862) verified in Panel 1; full leaf 14 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20149-101.fcd118b0740c606d6e49ac345f48b98df92128a3e8afa8c9ed16693d5a55ead8.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20149-001",
+          "slug": "clm-20149-001",
+          "case_slug": "dependability",
+          "headword": "dependability",
+          "target_lexeme": "dependability, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "June 21, 1862 witness attests 'dependability' (39 calendar years before OED3 1901)",
+          "statement": "The Builder, Vol. XX, No. 1011 (June 21, 1862) (p. 447 (leaf 14), col. 2) attests 'dependability' in the target lexical sense of 'dependability', preceding Oxford English Dictionary's 1901 baseline by 39 calendar years.",
+          "rationale": "Physical letterpress ink and June 21, 1862 issue masthead/imprint verified on CERT-20149-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'dependability' (as 'dependability') in this sense by June 21, 1862.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1862.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'dependability' prior to June 21, 1862."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20149-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (June 21, 1862) printing 'dependability' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "dependability, n. (The quality or character of being dependable; reliability or trustworthiness.)",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1901",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/dependability_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "39 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20149-101",
+            "attested_date": "1862-06-21",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "d553650b8258df3667b22931b5e760e13d1063bd0bc50b276338b01342be5fe9"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20149-001-01",
+              "claim_id": "CLM-20149-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20149-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Unconditional PASS across Traps A-D; June 21, 1862 Builder masthead and p. 447 header verified in Panels 1-2, crisp primary-ink abstract noun verified in Panel 3. (CERT-20149-101, CLM-20149-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "d553650b8258df3667b22931b5e760e13d1063bd0bc50b276338b01342be5fe9",
+              "evidence_fingerprints_at_review": {
+                "CERT-20149-101": "8bf67a3e72f52f216362a34c333af95fcebe1168c9694ce3d5a37788311aa50a"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "d553650b8258df3667b22931b5e760e13d1063bd0bc50b276338b01342be5fe9"
+        }
+      ]
+    },
+    {
+      "slip_number": 20150,
+      "slip_id": "SLIP-20150",
+      "slug": "dill-pickle",
+      "target_id": "TGT-20150",
+      "headword": "dill pickle",
+      "pos": "noun",
+      "sense_gloss": "A cucumber pickled in brine or vinegar seasoned with dill.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-03",
+      "updated_at": "2026-12-15",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p64)",
+        "pre1931_rungs": 33,
+        "second_witness_date": "1887-10-19",
+        "breakout_year": 1898,
+        "continuity_note": "Verified across pre-1931 serials starting November 8, 1883 (second witness 1887-10-19; breakout c. 1898) prior to OED3 (1904)."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "dill pickle, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1904",
+          "url": "https://www.oed.com/dictionary/dill-pickle_n",
+          "checked_date": "2026-12-15",
+          "note": "OED3 dates dill pickle, n. from 1904 (O. Henry)."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "dill pickle, noun",
+          "edition_or_revision": "Live online entry (checked December 2026)",
+          "baseline_date": "1904",
+          "url": "https://www.merriam-webster.com/dictionary/dill%20pickle",
+          "checked_date": "2026-12-15",
+          "note": "Merriam-Webster lists First Known Use 1904."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20150-101",
+          "slug": "cert-20150-101",
+          "case_slug": "dill-pickle",
+          "headword": "dill pickle",
+          "attested_form": "dill pickles",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1883,
+          "date_display": "November 8, 1883",
+          "sort_date": "1883-11-08",
+          "short_gloss": "The Atlanta Constitution, Vol. XVI (November 8, 1883) attests 'dill pickles' in context, advancing OED3 (1904) by 21 calendar years.",
+          "source_publication": "The Atlanta Constitution, Vol. XVI (November 8, 1883)",
+          "source_archive": "Internet Archive — Periodicals (per_atlanta-constitution_1883-11-08_16)",
+          "source_url": "https://archive.org/details/per_atlanta-constitution_1883-11-08_16/page/n7/mode/1up",
+          "page_and_column": "p. 8 (leaf 7), col. 2",
+          "verbatim_quote": "Hamburg eels pickled, goose meat in gele, sliced tomatoes, olives, Hamburg dill pickles, Swiss cheese, Renthier cheese (Swedish)",
+          "masthead_date_verified": true,
+          "catalog_year": 1883,
+          "masthead_year": 1883,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'dill pickles' matching target noun sense, advancing OED3 (1904) by 21 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (November 8, 1883) verified in Panel 1; full leaf 7 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20150-101.6d4e2531b55234f4e53796c25907e5134937366a2a65ab21699fe83f1cddf1aa.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20150-001",
+          "slug": "clm-20150-001",
+          "case_slug": "dill-pickle",
+          "headword": "dill pickle",
+          "target_lexeme": "dill pickle, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "November 8, 1883 witness attests 'dill pickle' (21 calendar years before OED3 1904)",
+          "statement": "The Atlanta Constitution, Vol. XVI (November 8, 1883) (p. 8 (leaf 7), col. 2) attests 'dill pickles' in the target lexical sense of 'dill pickle', preceding Oxford English Dictionary's 1904 baseline by 21 calendar years.",
+          "rationale": "Physical letterpress ink and November 8, 1883 issue masthead/imprint verified on CERT-20150-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'dill pickle' (as 'dill pickles') in this sense by November 8, 1883.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1883.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'dill pickle' prior to November 8, 1883."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20150-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (November 8, 1883) printing 'dill pickles' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "dill pickle, n. (A cucumber pickled in brine or vinegar seasoned with dill.)",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1904",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/dill-pickle_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "21 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20150-101",
+            "attested_date": "1883-11-08",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "c44fbbbb420be7fc7a8428946bef4df46e7b0587375def9f5c4a5f5fd02441db"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20150-001-01",
+              "claim_id": "CLM-20150-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20150-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: PASS across Traps A-D on uncoordinated single-line Nov. 8, 1883 witness ('Hamburg dill pickles'); Nov. 8, 1883 Atlanta Constitution masthead and p. 8 running header verified. (CERT-20150-101, CLM-20150-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "c44fbbbb420be7fc7a8428946bef4df46e7b0587375def9f5c4a5f5fd02441db",
+              "evidence_fingerprints_at_review": {
+                "CERT-20150-101": "ee78a01b8695e9f30af018e4fa0c180368d224912aea1dfd53b9510cabc80ba7"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "c44fbbbb420be7fc7a8428946bef4df46e7b0587375def9f5c4a5f5fd02441db"
+        }
+      ]
+    },
+    {
+      "slip_number": 20151,
+      "slip_id": "SLIP-20151",
+      "slug": "backfield",
+      "target_id": "TGT-20151",
+      "headword": "backfield",
+      "pos": "noun",
+      "sense_gloss": "In American football, the offensive or defensive players positioned behind the line of scrimmage (or the area they occupy).",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-03",
+      "updated_at": "2026-12-15",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p67)",
+        "pre1931_rungs": 38,
+        "second_witness_date": "1896-09-17",
+        "breakout_year": 1898,
+        "continuity_note": "Verified across pre-1931 serials starting September 17, 1894 (second witness 1896-09-17; breakout c. 1898) prior to OED3 (1911)."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "backfield, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1911",
+          "url": "https://www.oed.com/dictionary/back-fill_v",
+          "checked_date": "2026-12-15",
+          "note": "OED3 dates backfield, n. from 1911."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "backfield, noun",
+          "edition_or_revision": "Live online entry (checked December 2026)",
+          "baseline_date": "1897",
+          "url": "https://www.merriam-webster.com/dictionary/backfield",
+          "checked_date": "2026-12-15",
+          "note": "Merriam-Webster lists First Known Use 1897."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20151-101",
+          "slug": "cert-20151-101",
+          "case_slug": "backfield",
+          "headword": "backfield",
+          "attested_form": "backfield",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1894,
+          "date_display": "September 17, 1894",
+          "sort_date": "1894-09-17",
+          "short_gloss": "The Chicago Daily Tribune, Vol. LIII, No. 260 (September 17, 1894) attests 'backfield' in context, advancing OED3 (1911) by 17 calendar years.",
+          "source_publication": "The Chicago Daily Tribune, Vol. LIII, No. 260 (September 17, 1894)",
+          "source_archive": "Internet Archive — Periodicals (per_chicago-daily-tribune_the-chicago-daily-tribun_1894-09-17_53_260)",
+          "source_url": "https://archive.org/details/per_chicago-daily-tribune_the-chicago-daily-tribun_1894-09-17_53_260/page/n10/mode/1up",
+          "page_and_column": "p. 11 (leaf 10), col. 3",
+          "verbatim_quote": "It will permit Knipe to do his full share of running while making room for Gilbert, Osgood, and Brooke in the backfield.",
+          "masthead_date_verified": true,
+          "catalog_year": 1894,
+          "masthead_year": 1894,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'backfield' matching target noun sense, advancing OED3 (1911) by 17 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (September 17, 1894) verified in Panel 1; full leaf 10 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20151-101.7598af7077c53b97255b9bd860a54dbe912df56438cc44e14a626484a3324645.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20151-001",
+          "slug": "clm-20151-001",
+          "case_slug": "backfield",
+          "headword": "backfield",
+          "target_lexeme": "backfield, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "September 17, 1894 witness attests 'backfield' (17 calendar years before OED3 1911)",
+          "statement": "The Chicago Daily Tribune, Vol. LIII, No. 260 (September 17, 1894) (p. 11 (leaf 10), col. 3) attests 'backfield' in the target lexical sense of 'backfield', preceding Oxford English Dictionary's 1911 baseline by 17 calendar years.",
+          "rationale": "Physical letterpress ink and September 17, 1894 issue masthead/imprint verified on CERT-20151-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'backfield' (as 'backfield') in this sense by September 17, 1894.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1894.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'backfield' prior to September 17, 1894."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20151-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (September 17, 1894) printing 'backfield' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "backfield, n. (In American football, the offensive or defensive players positioned behind the line of scrimmage (or the area they occupy).)",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1911",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/back-fill_v",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "17 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20151-101",
+            "attested_date": "1894-09-17",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "f3e7e1b32ce2bd58dbc90e41c6332c82c7cd82c2f524c3e3d5bfc86630eaa789"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20151-001-01",
+              "claim_id": "CLM-20151-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20151-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Unconditional PASS across Traps A-D; Sept. 17, 1894 Chicago Daily Tribune masthead and p. 11 header verified, closed-compound collegiate football backfield sense verified in Panel 3. (CERT-20151-101, CLM-20151-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "f3e7e1b32ce2bd58dbc90e41c6332c82c7cd82c2f524c3e3d5bfc86630eaa789",
+              "evidence_fingerprints_at_review": {
+                "CERT-20151-101": "e4df352ccd9b4f49272b14dc3761f8e4c512a063096076ba8c787dc93b372e1a"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "f3e7e1b32ce2bd58dbc90e41c6332c82c7cd82c2f524c3e3d5bfc86630eaa789"
+        }
+      ]
+    },
+    {
+      "slip_number": 20152,
+      "slip_id": "SLIP-20152",
+      "slug": "talcum-powder",
+      "target_id": "TGT-20152",
+      "headword": "talcum powder",
+      "pos": "noun",
+      "sense_gloss": "A fine cosmetic or toilet powder made from purified talc, often perfumed.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-03",
+      "updated_at": "2026-12-15",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p61)",
+        "pre1931_rungs": 31,
+        "second_witness_date": "1891-06-12",
+        "breakout_year": 1895,
+        "continuity_note": "Verified across pre-1931 serials starting August 26, 1888 (second witness 1891-06-12; breakout c. 1895) prior to OED3 (1901)."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "talcum powder, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1901",
+          "url": "https://www.oed.com/dictionary/talcum_v",
+          "checked_date": "2026-12-15",
+          "note": "OED3 dates talcum powder, n. (under talcum, n.) from 1901."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "talcum powder, noun",
+          "edition_or_revision": "Live online entry (checked December 2026)",
+          "baseline_date": "c. 1890",
+          "url": "https://www.merriam-webster.com/dictionary/talcum%20powder",
+          "checked_date": "2026-12-15",
+          "note": "Merriam-Webster lists First Known Use circa 1890."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20152-101",
+          "slug": "cert-20152-101",
+          "case_slug": "talcum-powder",
+          "headword": "talcum powder",
+          "attested_form": "Talcum Powder",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1888,
+          "date_display": "August 26, 1888",
+          "sort_date": "1888-08-26",
+          "short_gloss": "The Atlanta Constitution, Vol. XXI (August 26, 1888) attests 'Talcum Powder' in context, advancing OED3 (1901) by 13 calendar years.",
+          "source_publication": "The Atlanta Constitution, Vol. XXI (August 26, 1888)",
+          "source_archive": "Internet Archive — Periodicals (per_atlanta-constitution_1888-08-26_21)",
+          "source_url": "https://archive.org/details/per_atlanta-constitution_1888-08-26_21/page/n9/mode/1up",
+          "page_and_column": "p. 10 (leaf 9), col. 5",
+          "verbatim_quote": "Kilmer's Medicines (agency obtained). Talcum Powder, plain and perfumed. Boracine. Pemble's Medicated Soap.",
+          "masthead_date_verified": true,
+          "catalog_year": 1888,
+          "masthead_year": 1888,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'Talcum Powder' matching target noun sense, advancing OED3 (1901) by 13 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (August 26, 1888) verified in Panel 1; full leaf 9 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20152-101.a05211ea2d983224db20d67f6b224914490c9a3f1bb87759ba9b4b4057d304e1.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20152-001",
+          "slug": "clm-20152-001",
+          "case_slug": "talcum-powder",
+          "headword": "talcum powder",
+          "target_lexeme": "talcum powder, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "August 26, 1888 witness attests 'talcum powder' (13 calendar years before OED3 1901)",
+          "statement": "The Atlanta Constitution, Vol. XXI (August 26, 1888) (p. 10 (leaf 9), col. 5) attests 'Talcum Powder' in the target lexical sense of 'talcum powder', preceding Oxford English Dictionary's 1901 baseline by 13 calendar years.",
+          "rationale": "Physical letterpress ink and August 26, 1888 issue masthead/imprint verified on CERT-20152-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'talcum powder' (as 'Talcum Powder') in this sense by August 26, 1888.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1888.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'talcum powder' prior to August 26, 1888."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20152-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (August 26, 1888) printing 'Talcum Powder' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "talcum powder, n. (A fine cosmetic or toilet powder made from purified talc, often perfumed.)",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1901",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/talcum_v",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "13 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20152-101",
+            "attested_date": "1888-08-26",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "92899d65cfce2787b8392c18d87f81d3643fa0a8c83802169614ea58776a3443"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20152-001-01",
+              "claim_id": "CLM-20152-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20152-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: PASS across Traps A-D after aligning line-terminal periods ('perfumed. Boracine.') to printed ink; Aug. 26, 1888 Atlanta Constitution masthead and pharmacy listing verified. (CERT-20152-101, CLM-20152-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "92899d65cfce2787b8392c18d87f81d3643fa0a8c83802169614ea58776a3443",
+              "evidence_fingerprints_at_review": {
+                "CERT-20152-101": "42c415f055b26567bf10bde6bc02844f9daa78f673f0a257bb0bfed4f381afd3"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "92899d65cfce2787b8392c18d87f81d3643fa0a8c83802169614ea58776a3443"
+        }
+      ]
+    },
+    {
+      "slip_number": 20153,
+      "slip_id": "SLIP-20153",
+      "slug": "pencil-pusher",
+      "target_id": "TGT-20153",
+      "headword": "pencil pusher",
+      "pos": "noun",
+      "sense_gloss": "A newspaper reporter, writer, or clerical worker who writes continuously with a pencil.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-03",
+      "updated_at": "2026-12-15",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p64)",
+        "pre1931_rungs": 22,
+        "second_witness_date": "1878-12-14",
+        "breakout_year": 1885,
+        "continuity_note": "Verified across pre-1931 serials starting September 1876 (second witness 1878-12-14; breakout c. 1885) prior to OED3 (1881)."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "pencil pusher, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1881",
+          "url": "https://www.oed.com/dictionary/pencil-pusher_n",
+          "checked_date": "2026-12-15",
+          "note": "OED3 dates pencil pusher, n. from 1881 (Harvard Lampoon)."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "pencil pusher, noun",
+          "edition_or_revision": "Live online entry (checked December 2026)",
+          "baseline_date": "1881",
+          "url": "https://www.merriam-webster.com/dictionary/pencil%20pusher",
+          "checked_date": "2026-12-15",
+          "note": "Merriam-Webster lists First Known Use 1881."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20153-101",
+          "slug": "cert-20153-101",
+          "case_slug": "pencil-pusher",
+          "headword": "pencil pusher",
+          "attested_form": "pencil pusher",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1876,
+          "date_display": "September 1876",
+          "sort_date": "1876-09-01",
+          "short_gloss": "Ballou's Monthly Magazine, Vol. XLIV, No. 3 (September 1876) attests 'pencil pusher' in context, advancing OED3 (1881) by 5 calendar years.",
+          "source_publication": "Ballou's Monthly Magazine, Vol. XLIV, No. 3 (September 1876)",
+          "source_archive": "Internet Archive — Serials in Microform (sim_ballous-monthly-magazine_1876-09_44_3)",
+          "source_url": "https://archive.org/details/sim_ballous-monthly-magazine_1876-09_44_3/page/n91/mode/1up",
+          "page_and_column": "p. 293 (leaf 91), col. 1",
+          "verbatim_quote": "My first experience as a pencil pusher I will never forget. The day when I entered upon the duties of a reporter for the Powalma News was an eventful one for me.",
+          "masthead_date_verified": true,
+          "catalog_year": 1876,
+          "masthead_year": 1876,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'pencil pusher' matching target noun sense, advancing OED3 (1881) by 5 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (September 1876) verified in Panel 1; full leaf 91 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20153-101.2e70b97ee080cb8eb13135d02d8a2d25336420e53febdd5560bc2981f0bc2e10.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20153-001",
+          "slug": "clm-20153-001",
+          "case_slug": "pencil-pusher",
+          "headword": "pencil pusher",
+          "target_lexeme": "pencil pusher, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "September 1876 witness attests 'pencil pusher' (5 calendar years before OED3 1881)",
+          "statement": "Ballou's Monthly Magazine, Vol. XLIV, No. 3 (September 1876) (p. 293 (leaf 91), col. 1) attests 'pencil pusher' in the target lexical sense of 'pencil pusher', preceding Oxford English Dictionary's 1881 baseline by 5 calendar years.",
+          "rationale": "Physical letterpress ink and September 1876 issue masthead/imprint verified on CERT-20153-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'pencil pusher' (as 'pencil pusher') in this sense by September 1876.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1876.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'pencil pusher' prior to September 1876."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20153-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (September 1876) printing 'pencil pusher' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "pencil pusher, n. (A newspaper reporter, writer, or clerical worker who writes continuously with a pencil.)",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1881",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/pencil-pusher_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "5 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20153-101",
+            "attested_date": "1876-09",
+            "attested_date_precision": "month",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "e8527705d28295f9e54adb83f513bb0ad5c959e7fe145a383326f265a973c52e"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20153-001-01",
+              "claim_id": "CLM-20153-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20153-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Unconditional PASS across Traps A-D; Sept. 1876 Ballou's Monthly Magazine masthead (Vol. XLIV, No. 3) verified in Panel 1, journalistic sense verified in Panel 3. (CERT-20153-101, CLM-20153-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "e8527705d28295f9e54adb83f513bb0ad5c959e7fe145a383326f265a973c52e",
+              "evidence_fingerprints_at_review": {
+                "CERT-20153-101": "d8f1168fc473db1eb806d7ae93093bff77b49d26775a674c7bd2e047ef984c3e"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "e8527705d28295f9e54adb83f513bb0ad5c959e7fe145a383326f265a973c52e"
+        }
+      ]
+    },
+    {
+      "slip_number": 20154,
+      "slip_id": "SLIP-20154",
+      "slug": "duckpin",
+      "target_id": "TGT-20154",
+      "headword": "duckpin",
+      "pos": "noun",
+      "sense_gloss": "A small bowling pin shorter and squatter than a tenpin, or the bowling game played using such pins.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-03",
+      "updated_at": "2026-12-15",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p64)",
+        "pre1931_rungs": 19,
+        "second_witness_date": "1907-02-14",
+        "breakout_year": 1910,
+        "continuity_note": "Verified across pre-1931 serials starting April 6, 1906 (second witness 1907-02-14; breakout c. 1910) prior to Merriam-Webster (c. 1911)."
+      },
+      "prior_art_baselines": {
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "duckpin, noun",
+          "edition_or_revision": "Live online entry (checked December 2026)",
+          "baseline_date": "c. 1911",
+          "url": "https://www.merriam-webster.com/dictionary/duckpin",
+          "checked_date": "2026-12-15",
+          "note": "Merriam-Webster lists First Known Use circa 1911."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20154-101",
+          "slug": "cert-20154-101",
+          "case_slug": "duckpin",
+          "headword": "duckpin",
+          "attested_form": "Duckpin",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1906,
+          "date_display": "April 6, 1906",
+          "sort_date": "1906-04-06",
+          "short_gloss": "The Pittsburgh Gazette, Vol. 120, No. 245 (April 6, 1906) attests 'Duckpin' in context, advancing Merriam-Webster (c. 1911) by approximately 5 years.",
+          "source_publication": "The Pittsburgh Gazette, Vol. 120, No. 245 (April 6, 1906)",
+          "source_archive": "Internet Archive — Periodicals (per_nklx0pmya3cc_the-pittsburgh-gazette_1906-04-06)",
+          "source_url": "https://archive.org/details/per_nklx0pmya3cc_the-pittsburgh-gazette_1906-04-06/page/n10/mode/1up",
+          "page_and_column": "p. 11 (leaf 10), col. 4",
+          "verbatim_quote": "In a postponed match in the Allegheny County Duckpin league on the Arlington alleys last night the Arlingtons took all three games from the Casinos.",
+          "masthead_date_verified": true,
+          "catalog_year": 1906,
+          "masthead_year": 1906,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'Duckpin' matching target noun sense, advancing Merriam-Webster (c. 1911) by approximately 5 years.",
+          "analysis_notes": "Dated issue masthead/imprint (April 6, 1906) verified in Panel 1; full leaf 10 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20154-101.18d8a466d3bd514e93eca517c01137ad847e646676c016217e325c4c9946c188.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20154-001",
+          "slug": "clm-20154-001",
+          "case_slug": "duckpin",
+          "headword": "duckpin",
+          "target_lexeme": "duckpin, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "April 6, 1906 witness attests 'duckpin' (approximately 5 years before Merriam-Webster c. 1911)",
+          "statement": "The Pittsburgh Gazette, Vol. 120, No. 245 (April 6, 1906) (p. 11 (leaf 10), col. 4) attests 'Duckpin' in the target lexical sense of 'duckpin', preceding Merriam-Webster.com Dictionary's c. 1911 baseline by approximately 5 years.",
+          "rationale": "Physical letterpress ink and April 6, 1906 issue masthead/imprint verified on CERT-20154-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'duckpin' (as 'Duckpin') in this sense by April 6, 1906.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1906.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'duckpin' prior to April 6, 1906."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20154-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (April 6, 1906) printing 'Duckpin' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Merriam-Webster.com Dictionary",
+            "entry_and_sense": "duckpin, noun (A small bowling pin shorter and squatter than a tenpin, or the bowling game played using such pins.)",
+            "edition_or_revision": "Merriam-Webster Online (checked December 2026)",
+            "baseline_date": "c. 1911",
+            "baseline_date_precision": "circa",
+            "source_url_or_ref": "https://www.merriam-webster.com/dictionary/duckpin",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "approximately 5 years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20154-101",
+            "attested_date": "1906-04-06",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "7ac6436585a4ba86feeec351cb003947be0fea83d121bd991dbebf89b53453b6"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20154-001-01",
+              "claim_id": "CLM-20154-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20154-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Unconditional PASS across Traps A-D; April 6, 1906 Pittsburgh Gazette masthead and p. 11 sports header verified, bowling-alley duckpin match scores (80s-125) verified in Panel 3. (CERT-20154-101, CLM-20154-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "7ac6436585a4ba86feeec351cb003947be0fea83d121bd991dbebf89b53453b6",
+              "evidence_fingerprints_at_review": {
+                "CERT-20154-101": "d4be7f3d6d40d9c20193f6ed5f34388b52e141e88f5cbfb9ff753b4343eb8bd4"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "7ac6436585a4ba86feeec351cb003947be0fea83d121bd991dbebf89b53453b6"
+        }
+      ]
     }
   ]
 }
