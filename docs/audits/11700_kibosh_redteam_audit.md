@@ -1,0 +1,41 @@
+# DRAgNEt Pass 2 Blind Adversarial Red-Team Audit Report — Case 11700: `kibosh` (`TGT-056`, `RUN-11700-kibosh`)
+
+- **Run ID & Block**: `RUN-11700-kibosh` (`Block 11700`, `TGT-056`, headword: `kibosh`)
+- **Proposer Agent**: `gemini-scheduled-proposer`
+- **Red-Team Judge**: `gemini-scheduled-redteam` (3 independent zero-egress blind subagents, 17 certificates each, auditing all 51 certificates from the stripped blind brief prior to unblinding)
+- **Advancement Decision**: `STAGE_B_PACK_READY` (`open_draft_pr: true`)
+- **Audited Ledger Totals**: `51 / 51` `agent_verified` Schema v3.0 records (`27` `attestation`, `20` `contextual_evidence`, `4` `rejected_lead`) paired 1-to-1 with `51 / 51` pre-1931 `2400x1650` RGB 3-panel R2 WebP proof plates (`0` defective plates)
+- **Claim Ledger & Independent Reviews**: `10 / 10` active v1.0 claims (`CLM-11700-001` through `CLM-11700-010`) stamped with `REV-11700-001-01` through `REV-11700-010-01` (`100%` `independently_agent_reviewed`, `0` errors across `validate_claims.py`, `record_claim_review.py --verify-fingerprints`, `validate_submission.py`, and `validate-site.mjs`)
+
+## 1. Blind vs. Unblinded Reconciliation & Adversarial Catches
+
+All three blind Red-Team batches inspected every hosted R2 proof plate at native pixel resolution from `blind_brief.json` before `dossier_markdown` was unblinded. Comparing blind verdicts against Pass 1's dossier confirms 100% convergence on all principal chronological, syntactic, and etymological findings while catching **11 primary-ink and masthead-numeral discrepancies**:
+
+1. **Trap A Old-Style Masthead Numeral Correction (`CERT-11700-104`, Batch 1)**: Pass 1 had adjusted Chronicling America's `1882-07-30` issue date on *The Arkansaw Traveler* (Vol. 1, No. 9, p. 6, col. 4) to `1882-07-29`. Magnified blind inspection of the front-page masthead (`sp=1`) proved that the old-style descending `3` + baseline `0` print **`LITTLE ROCK, ARK., JULY 30, 1882.`** (matching the paper's initial Sunday schedule eight weeks after Vol. 1, No. 1 on Sunday, June 4, 1882). Restored to `1882-07-30` (`July 30, 1882`).
+2. **Trap B Fabricated Trailing-Line Catch (`CERT-11700-206`, Batch 2)**: In E. J. Milliken's March 15, 1879 *Punch* poem `"'Arry on Niggers"` (p. 113, col. 2), Pass 1 accurately transcribed the target line `"He's off with the 17th Lancers to kibosh the festive Zulu."` but appended two hallucinated trailing lines (`"We'd a lush at the Ship, Greenwich..."`). Blind 1:1 inspection replaced them with the actual printed couplet on p. 113, col. 2 (`"I've bin doing the friendly ta-ta! and we had just the 'ighest old spree— Which the way the B. P. has stood treat to them chaps wos a caution to see."`).
+3. **Nine Diplomatic Letterpress & Orthographic Patches (`CERT-11700-101`, `106`, `107`, `203`, `205`, `210`, `301`, `304`, `305`, `411`)**:
+   - `CERT-11700-101` (*Litchfield Enquirer*, Oct. 26, 1865): Removed unprinted comma after `sais I` (`'Chiff! Chuff! Kybosk, Krap!' sais I in Turkish`).
+   - `CERT-11700-106` (*Arizona Sentinel*, Aug. 8, 1885): Corrected OCR digit `5,000` to printed `3,000 Yaquis`.
+   - `CERT-11700-107` (*Arkansaw Traveler*, Nov. 7, 1885): Restored printed hyphen in `old-fashioned aromatic eggs`.
+   - `CERT-11700-203` (*Punch*, Nov. 10, 1860): Removed unprinted closing quotation mark at mid-paragraph sentence break after `Riyal Highness.`
+   - `CERT-11700-205` (*Punch*, Nov. 21, 1863): Completed sentence across col. 2 turn with small-caps `NAPOLEON'S`.
+   - `CERT-11700-210` (*Punch* Christmas Supplement, Dec. 1893): Corrected `LIKES BY A LOGICALLY-MINDED MAN.` and `tickles!` to printed `LINES BY A LOGICALLY-MINDED MAN.` and `tickles;`.
+   - `CERT-11700-301` (Bailey, *Universal Etymological English Dictionary*, 1721): Removed unprinted `"or"` between braced `CABOSED, CABOSHED,`.
+   - `CERT-11700-304` (Morier, *Ayesha*, 1834): Extended Caterina's speech to its printed closing quotation mark (`"...O man?""`).
+   - `CERT-11700-305` (Lane, *Modern Egyptians*, 1836): Restored Lane's 1836 post-vocalic stress-prime spelling `koorba'g` in place of modernized `koorbág`.
+   - `CERT-11700-411` (Leckie, *Foreign Affairs*, 1808): Preserved 1808 printer typo `"succeeeded"` [sic] alongside falsification of dirty-OCR `"ikafohb"` (`"IN the former"`).
+
+## 2. Surviving vs. Falsified Claims Summary
+
+| Claim ID | Review ID | Verdict | Summary of Blindly Verified Primary-Scan Finding |
+| :--- | :--- | :--- | :--- |
+| `CLM-11700-001` | `REV-11700-001-01` | **Upheld (`supported`)** | **15y 3m 22d Transitive Verb Antedating**: *Punch* Vol. 45 (`Nov. 21, 1863`, p. 205, `CERT-11700-205`, `"they weren't kiboshed"`) antedates Green's `kibosh, v.` (`Mar. 15, 1879`, `CERT-11700-206`), Green's `kiboshed` (`Feb. 22, 1896`, by 32y 3m), and OED3 (`1880s`, by 21+ years). |
+| `CLM-11700-002` | `REV-11700-002-01` | **Upheld (`supported`)** | **Statutory Trap A Refutation of "ca. 1830" *Penal Servitude!***: 1834 Poor Law Act (`"Union"`, `CERT-11700-401`), 1853 Penal Servitude Act (`"Penal Servitude"` + UK `"ticket of leave"`, `CERT-11700-402`), Nov. 22, 1862 *Punch* (`CERT-11700-403`), and July 13, 1863 Garrotters Act (`CERT-11700-404`) bound composition to **1853–1863** (reprinted NY 1870, `CERT-11700-405`). |
+| `CLM-11700-003` | `REV-11700-003-01` | **Upheld (`supported`)** | **Refutation of Post-1834 Disappearance of `put on the kibosh`**: Attested continuously in Hotten (`1860`, `1864`; `CERT-11700-306`..`307`), 1870 songster (`CERT-11700-405`), and *Omaha Daily Bee* prizefight reports (`Oct. 13, 1889` & `June 8, 1890`, `"Put on the kibosh!"`, `CERT-11700-111`..`112`). |
+| `CLM-11700-004` | `REV-11700-004-01` | **Upheld (`supported`)** | **Pre-1836 Corpus Hygiene & Serial Misdate Calibration**: Falsifies 1808 Leckie OCR ghost `"ikafohb"` (`CERT-11700-411`) and 1835 Ojibwe primer `"ki bozh"` (`CERT-11700-412`); resolves 10 IA serial-start catalog dates (`1841` *Punch*, `1849` *N&Q*, `1890` Farmer & Henley Vol. IV) and corrects Farmer & Henley `1856` p. 139 to printed p. 159 (`CERT-11700-202`). |
+| `CLM-11700-005` | `REV-11700-005-01` | **Upheld (`supported`)** | **11-Year US Newspaper Antedating**: *The New York Herald* (`Nov. 7, 1878`, p. 3, col. 4, `CERT-11700-102`, `"put the kibosh on Tammany"`) advances Green's 1889 *New York World* US newspaper baseline by 11 years, followed by 1880–1887 AR/WY/AZ diffusion (`CERT-11700-103`..`110`). |
+| `CLM-11700-006` | `REV-11700-006-01` | **Upheld (`supported`)** | **2y 3m 29d Antedating of `grand kibosh`**: *The Los Angeles Herald* (`Jan. 22, 1891`, p. 4, col. 2, `CERT-11700-113`, `"putting the grand 'kybosh' on the business"`) advances Green's May 20, 1893 *Arizona Weekly Citizen* baseline. |
+| `CLM-11700-007` | `REV-11700-007-01` | **Upheld (`supported`)** | **Non-Rhotic London *Courbash* / *Kurbash* Whip Derivation**: Supported by pre-1834 London `Korbadj` (`1819`, `CERT-11700-302`) and `-sh` `courbash` (`1829`, `CERT-11700-303`), French-Sheldon's 1892 `"Hamidi's kibosh (rhinoceros-hide stick)"` (`CERT-11700-209`), and Ratcliffe's 1901 `"giving a hiding"` (`CERT-11700-314`). |
+| `CLM-11700-008` | `REV-11700-008-01` | **Upheld (`supported`)** | **1839 Origin of Dickens's `kye-bosk` Ghost Variant**: Chapman & Hall's 1839 1-vol. reset (`CERT-11700-201`, p. 78) misread final `h` as `k` from 1835/1836 `kye-bosh`, echoed in Artemus Ward's Oct. 26, 1865 `"Kybosk"` (`CERT-11700-101`). |
+| `CLM-11700-009` | `REV-11700-009-01` | **Upheld (`supported`)** | **14-Year Sense 3 `proper kibosh` Antedating & Polysemy Stratigraphy**: *National Tribune* ex *Boston Times* (`Sept. 23, 1882`, p. 4, col. 6, `CERT-11700-105`) advances Farmer & Henley (`1896`, `CERT-11700-312`); separates 1834 Turkish *bosh* leading to 1860 `'nonsense'` (`CERT-11700-304`, `306`) and 1864 East End `'1s. 6d.'` cant (`CERT-11700-307`). |
+| `CLM-11700-010` | `REV-11700-010-01` | **Upheld (`supported`)** | **Falsification of 6 Rival Folk/Workshop Etymologies**: Primary scans falsify Irish `*caip bháis` (Dinneen 1904, `CERT-11700-413`), Chinook Jargon (Gibbs 1863, `CERT-11700-414`), heraldic `caboshed` (Bailey 1721, `CERT-11700-301`), Yiddish `chai-bosh` `'18d.'` (Davis 1901, `CERT-11700-313`), Portland cement (Hems 1901, `CERT-11700-314`), and 1891 East African `Kibosho` (`CERT-11700-114`). |
