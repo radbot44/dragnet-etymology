@@ -3,7 +3,7 @@
   "pack_id": "pack-20100",
   "block_start": 20100,
   "block_end": 20199,
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-16",
   "summary_note": "DRAgNEt Reverse Trawl block-sharded slip pack (20100..20199).",
   "entries": [
     {
@@ -10947,6 +10947,1806 @@
           ],
           "external_recognition": [],
           "content_fingerprint": "3367b1e714e64d847d06b1e02f582557314e7d3274b60b397696b778d2245cbd"
+        }
+      ]
+    },
+    {
+      "slip_number": 20165,
+      "slip_id": "SLIP-20165",
+      "slug": "mystery-novel",
+      "target_id": "TGT-20165",
+      "headword": "mystery novel",
+      "pos": "noun",
+      "sense_gloss": "A novel whose plot centers on a mystery, crime, or detective investigation.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-18",
+      "updated_at": "2026-12-16",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p22)",
+        "pre1931_rungs": 34,
+        "second_witness_date": "1897-07-14",
+        "breakout_year": 1908,
+        "continuity_note": "Verified across pre-1931 serials starting April 3, 1897 (second witness 1897-07-14; breakout c. 1908) prior to OED3 (1967)."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "mystery novel, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1967",
+          "url": "https://www.oed.com/dictionary/mystery-novel_n",
+          "checked_date": "2026-12-15",
+          "note": "OED3 dates mystery novel, n. from 1967 (Films in Review)."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20165-101",
+          "slug": "cert-20165-101",
+          "case_slug": "mystery-novel",
+          "headword": "mystery novel",
+          "attested_form": "mystery novels",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1897,
+          "date_display": "April 3, 1897",
+          "sort_date": "1897-04-03",
+          "short_gloss": "The American: A National Journal, Vol. XXVI, No. 661 (April 3, 1897) attests 'mystery novels' in context, advancing OED3 (1967) by 70 calendar years.",
+          "source_publication": "The American: A National Journal, Vol. XXVI, No. 661 (April 3, 1897)",
+          "source_archive": "Internet Archive — Serials in Microform (sim_american-a-national-journal_1897-04-03_26_661)",
+          "source_url": "https://archive.org/details/sim_american-a-national-journal_1897-04-03_26_661/page/n12/mode/1up",
+          "page_and_column": "p. 221 (leaf 12), col. 2",
+          "verbatim_quote": "Mrs. Charles Rohlfs has a goodly string of mystery novels to her better-known name. Her special forte is the police mystery, as fixed by her famous \"Leavenworth Case.\"",
+          "masthead_date_verified": true,
+          "catalog_year": 1897,
+          "masthead_year": 1897,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'mystery novels' matching target noun sense, advancing OED3 (1967) by 70 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (April 3, 1897) verified in Panel 1; full leaf 12 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20165-101.0340aefab34bb600c7f9ed2ec22d17fd3e7d4b5cbad0861766b257cf75bbe341.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20165-001",
+          "slug": "clm-20165-001",
+          "case_slug": "mystery-novel",
+          "headword": "mystery novel",
+          "target_lexeme": "mystery novel, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "April 3, 1897 witness attests 'mystery novel' (70 calendar years before OED3 1967)",
+          "statement": "The American: A National Journal, Vol. XXVI, No. 661 (April 3, 1897) (p. 221 (leaf 12), col. 2) attests 'mystery novels' in the target lexical sense of 'mystery novel', preceding Oxford English Dictionary's 1967 baseline by 70 calendar years.",
+          "rationale": "Physical letterpress ink and April 3, 1897 issue masthead/imprint verified on CERT-20165-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'mystery novel' (as 'mystery novels') in this sense by April 3, 1897.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1897.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'mystery novel' prior to April 3, 1897."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20165-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (April 3, 1897) printing 'mystery novels' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "mystery novel, n. (A novel whose plot centers on a mystery, crime, or detective investigation.)",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1967",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/mystery-novel_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "70 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20165-101",
+            "attested_date": "1897-04-03",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "7b385c6ecadd2bc83c5ab5339ced0cdd428026613d2a9bacde3eac3cf66eb172"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20165-001-01",
+              "claim_id": "CLM-20165-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20165-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: PASS across Traps A-D after widening Panel 3 leftward to capture full column 2 margins; April 3, 1897 masthead and p. 221 header verified, detective-fiction genre sense ('string of mystery novels') verified. (CERT-20165-101, CLM-20165-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "7b385c6ecadd2bc83c5ab5339ced0cdd428026613d2a9bacde3eac3cf66eb172",
+              "evidence_fingerprints_at_review": {
+                "CERT-20165-101": "fbab431aabe929010a41347c8d8c7eb66a61bf99284a1f9c8167f84f54aa2224"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "7b385c6ecadd2bc83c5ab5339ced0cdd428026613d2a9bacde3eac3cf66eb172"
+        }
+      ]
+    },
+    {
+      "slip_number": 20166,
+      "slip_id": "SLIP-20166",
+      "slug": "eye-contact",
+      "target_id": "TGT-20166",
+      "headword": "eye contact",
+      "pos": "noun",
+      "sense_gloss": "Visual contact made when two people look directly into each other's eyes.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-18",
+      "updated_at": "2026-12-16",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p23)",
+        "pre1931_rungs": 19,
+        "second_witness_date": "1902-07-01",
+        "breakout_year": 1928,
+        "continuity_note": "Verified across pre-1931 serials starting May 18, 1884 (second witness 1902-07-01; breakout c. 1928) prior to OED3 (1942)."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "eye contact, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1942",
+          "url": "https://www.oed.com/dictionary/eye-contact_n",
+          "checked_date": "2026-12-15",
+          "note": "OED3 dates eye contact, n. from 1942 (English Journal)."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "eye contact, noun",
+          "edition_or_revision": "Live online entry (checked December 2026)",
+          "baseline_date": "1942",
+          "url": "https://www.merriam-webster.com/dictionary/eye%20contact",
+          "checked_date": "2026-12-15",
+          "note": "Merriam-Webster lists First Known Use 1942."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20166-101",
+          "slug": "cert-20166-101",
+          "case_slug": "eye-contact",
+          "headword": "eye contact",
+          "attested_form": "eye contact",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1884,
+          "date_display": "May 18, 1884",
+          "sort_date": "1884-05-18",
+          "short_gloss": "The New-York Times, Vol. XXXIII, No. 10,203 (May 18, 1884) attests 'eye contact' in context, advancing OED3 (1942) by 58 calendar years.",
+          "source_publication": "The New-York Times, Vol. XXXIII, No. 10,203 (May 18, 1884)",
+          "source_archive": "Internet Archive — Serials in Microform (sim_new-york-times_1884-05-18_33_10203)",
+          "source_url": "https://archive.org/details/sim_new-york-times_1884-05-18_33_10203/page/n12/mode/1up",
+          "page_and_column": "p. 13 (leaf 12), col. 1",
+          "verbatim_quote": "One Monday morning in golden September, after the pair had experienced a remarkably severe eye contact on the Lord's Day before, Marvin mounted his horse and, clad in the garments of the day before, left his men harvesting a field and leisurely proceeded toward the house of Miss Betsy",
+          "masthead_date_verified": true,
+          "catalog_year": 1884,
+          "masthead_year": 1884,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'eye contact' matching target noun sense, advancing OED3 (1942) by 58 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (May 18, 1884) verified in Panel 1; full leaf 12 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20166-101.9ae7c65b634bd76927f83cc7c3e6d400af57dd5214b761b582f96e258be951d3.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20166-001",
+          "slug": "clm-20166-001",
+          "case_slug": "eye-contact",
+          "headword": "eye contact",
+          "target_lexeme": "eye contact, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "May 18, 1884 witness attests 'eye contact' (58 calendar years before OED3 1942)",
+          "statement": "The New-York Times, Vol. XXXIII, No. 10,203 (May 18, 1884) (p. 13 (leaf 12), col. 1) attests 'eye contact' in the target lexical sense of 'eye contact', preceding Oxford English Dictionary's 1942 baseline by 58 calendar years.",
+          "rationale": "Physical letterpress ink and May 18, 1884 issue masthead/imprint verified on CERT-20166-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'eye contact' (as 'eye contact') in this sense by May 18, 1884.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1884.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'eye contact' prior to May 18, 1884."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20166-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (May 18, 1884) printing 'eye contact' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "eye contact, n. (Visual contact made when two people look directly into each other's eyes.)",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1942",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/eye-contact_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "58 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20166-101",
+            "attested_date": "1884-05-18",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "d052e2b8025a6b08b109904b58f2287dff6fb10a57330f660c7fe7a3782c2b49"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20166-001-01",
+              "claim_id": "CLM-20166-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20166-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Unconditional PASS across Traps A-D; May 18, 1884 New-York Times masthead and p. 13 running header verified, interpersonal visual gaze sense ('Their eyes had met... experienced a remarkably severe eye contact') verified. (CERT-20166-101, CLM-20166-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "d052e2b8025a6b08b109904b58f2287dff6fb10a57330f660c7fe7a3782c2b49",
+              "evidence_fingerprints_at_review": {
+                "CERT-20166-101": "588fd0e10349ee3dd463c288b9dd7d31d0a6a73cd394d3798a9c7094fd5013da"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "d052e2b8025a6b08b109904b58f2287dff6fb10a57330f660c7fe7a3782c2b49"
+        }
+      ]
+    },
+    {
+      "slip_number": 20167,
+      "slip_id": "SLIP-20167",
+      "slug": "light-industry",
+      "target_id": "TGT-20167",
+      "headword": "light industry",
+      "pos": "noun",
+      "sense_gloss": "Manufacturing or industrial activity producing smaller consumer or specialized goods, as opposed to heavy industry.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-18",
+      "updated_at": "2026-12-16",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p21)",
+        "pre1931_rungs": 28,
+        "second_witness_date": "1885-04-16",
+        "breakout_year": 1905,
+        "continuity_note": "Verified across pre-1931 serials starting July 21, 1881 (second witness 1885-04-16; breakout c. 1905) prior to OED3 (1916)."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "light industry, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1916",
+          "url": "https://www.oed.com/dictionary/light-industry_n",
+          "checked_date": "2026-12-15",
+          "note": "OED3 dates light industry, n. from 1916."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20167-101",
+          "slug": "cert-20167-101",
+          "case_slug": "light-industry",
+          "headword": "light industry",
+          "attested_form": "light industries",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1881,
+          "date_display": "July 21, 1881",
+          "sort_date": "1881-07-21",
+          "short_gloss": "The Iron Age, Vol. XXVIII, No. 3 (July 21, 1881) attests 'light industries' in context, advancing OED3 (1916) by 35 calendar years.",
+          "source_publication": "The Iron Age, Vol. XXVIII, No. 3 (July 21, 1881)",
+          "source_archive": "Internet Archive — Serials in Microform (sim_chiltons-iron-age_1881-07-21_28_3)",
+          "source_url": "https://archive.org/details/sim_chiltons-iron-age_1881-07-21_28_3/page/n0/mode/1up",
+          "page_and_column": "p. 1 (leaf 0), col. 3",
+          "verbatim_quote": "Eventually it was determined to classify the respective industries in the following order: Class A, machinists and light industries in the textile machine trade; class B, engineers, tool makers, locomotive builders, boiler makers, founders, millwrights, &c.",
+          "masthead_date_verified": true,
+          "catalog_year": 1881,
+          "masthead_year": 1881,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'light industries' matching target noun sense, advancing OED3 (1916) by 35 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (July 21, 1881) verified in Panel 1; full leaf 0 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20167-101.3a538a53825ff7e34dc4e026a42e8ba8dce6e0084c47478d230587b8dbda17b0.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20167-001",
+          "slug": "clm-20167-001",
+          "case_slug": "light-industry",
+          "headword": "light industry",
+          "target_lexeme": "light industry, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "July 21, 1881 witness attests 'light industry' (35 calendar years before OED3 1916)",
+          "statement": "The Iron Age, Vol. XXVIII, No. 3 (July 21, 1881) (p. 1 (leaf 0), col. 3) attests 'light industries' in the target lexical sense of 'light industry', preceding Oxford English Dictionary's 1916 baseline by 35 calendar years.",
+          "rationale": "Physical letterpress ink and July 21, 1881 issue masthead/imprint verified on CERT-20167-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'light industry' (as 'light industries') in this sense by July 21, 1881.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1881.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'light industry' prior to July 21, 1881."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20167-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (July 21, 1881) printing 'light industries' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "light industry, n. (Manufacturing or industrial activity producing smaller consumer or specialized goods, as opposed to heavy industry.)",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1916",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/light-industry_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "35 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20167-101",
+            "attested_date": "1881-07-21",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "1d970d0b470657f95f50b56d7c5e9554f58c6d8a51aab83e5aee636769fc149e"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20167-001-01",
+              "claim_id": "CLM-20167-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20167-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Unconditional PASS across Traps A-D; July 21, 1881 Iron Age front-page masthead verified in Panel 1, industrial classification sense contrasted against locomotive/boiler makers and founders verified in Panel 3. (CERT-20167-101, CLM-20167-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "1d970d0b470657f95f50b56d7c5e9554f58c6d8a51aab83e5aee636769fc149e",
+              "evidence_fingerprints_at_review": {
+                "CERT-20167-101": "5f8c41776d77c02953e6d65052d46f26ed30d1d498f57c1ac868bfb66722de59"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "1d970d0b470657f95f50b56d7c5e9554f58c6d8a51aab83e5aee636769fc149e"
+        }
+      ]
+    },
+    {
+      "slip_number": 20168,
+      "slip_id": "SLIP-20168",
+      "slug": "coin-purse",
+      "target_id": "TGT-20168",
+      "headword": "coin-purse",
+      "pos": "noun",
+      "sense_gloss": "A small purse or pouch designed for holding coins.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-18",
+      "updated_at": "2026-12-16",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p24)",
+        "pre1931_rungs": 41,
+        "second_witness_date": "1878-10-31",
+        "breakout_year": 1888,
+        "continuity_note": "Verified across pre-1931 serials starting December 7, 1877 (second witness 1878-10-31; breakout c. 1888) prior to OED3 (1908)."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "coin-purse, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1908",
+          "url": "https://www.oed.com/dictionary/coin-purse_n",
+          "checked_date": "2026-12-15",
+          "note": "OED3 dates coin-purse, n. from 1908 (Sears, Roebuck Catalogue)."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20168-101",
+          "slug": "cert-20168-101",
+          "case_slug": "coin-purse",
+          "headword": "coin-purse",
+          "attested_form": "Coin Purses",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1877,
+          "date_display": "December 7, 1877",
+          "sort_date": "1877-12-07",
+          "short_gloss": "The Chicago Daily Tribune, Vol. XXXII (December 7, 1877) attests 'Coin Purses' in context, advancing OED3 (1908) by 31 calendar years.",
+          "source_publication": "The Chicago Daily Tribune, Vol. XXXII (December 7, 1877)",
+          "source_archive": "Internet Archive — Periodicals (per_chicago-daily-tribune_the-chicago-daily-tribun_1877-12-07_32)",
+          "source_url": "https://archive.org/details/per_chicago-daily-tribune_the-chicago-daily-tribun_1877-12-07_32/page/n4/mode/1up",
+          "page_and_column": "p. 5 (leaf 4), col. 7",
+          "verbatim_quote": "Filigree Silver, Blue Steel, Painted, Porcelain and Jet Jewelry; Russian Pocket Books; Coin Purses; Metal, Silk and Velvet Belts; Fancy Willow Ware; Trimmed Baskets",
+          "masthead_date_verified": true,
+          "catalog_year": 1877,
+          "masthead_year": 1877,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'Coin Purses' matching target noun sense, advancing OED3 (1908) by 31 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (December 7, 1877) verified in Panel 1; full leaf 4 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20168-101.ea5bc13b90de948f8e596b1e72175fd5db480aa473b83c3ca3d2b7ded9fc2ef2.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20168-001",
+          "slug": "clm-20168-001",
+          "case_slug": "coin-purse",
+          "headword": "coin-purse",
+          "target_lexeme": "coin-purse, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "December 7, 1877 witness attests 'coin-purse' (31 calendar years before OED3 1908)",
+          "statement": "The Chicago Daily Tribune, Vol. XXXII (December 7, 1877) (p. 5 (leaf 4), col. 7) attests 'Coin Purses' in the target lexical sense of 'coin-purse', preceding Oxford English Dictionary's 1908 baseline by 31 calendar years.",
+          "rationale": "Physical letterpress ink and December 7, 1877 issue masthead/imprint verified on CERT-20168-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'coin-purse' (as 'Coin Purses') in this sense by December 7, 1877.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1877.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'coin-purse' prior to December 7, 1877."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20168-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (December 7, 1877) printing 'Coin Purses' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "coin-purse, n. (A small purse or pouch designed for holding coins.)",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1908",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/coin-purse_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "31 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20168-101",
+            "attested_date": "1877-12-07",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "679c533560637a7dd2bf6182d4b20032d3529f7bc555916c0f6b4ab0b24bee92"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20168-001-01",
+              "claim_id": "CLM-20168-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20168-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Unconditional PASS across Traps A-D; Dec. 7, 1877 Chicago Daily Tribune masthead and p. 5 running header verified, retail leather-goods sense paired with pocketbooks verified in Panel 3. (CERT-20168-101, CLM-20168-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "679c533560637a7dd2bf6182d4b20032d3529f7bc555916c0f6b4ab0b24bee92",
+              "evidence_fingerprints_at_review": {
+                "CERT-20168-101": "98386bd2e5f8ce093f5ba584f15eedf9de8f3df1ecc7c1f3b1fb8dc7e719e7a1"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "679c533560637a7dd2bf6182d4b20032d3529f7bc555916c0f6b4ab0b24bee92"
+        }
+      ]
+    },
+    {
+      "slip_number": 20169,
+      "slip_id": "SLIP-20169",
+      "slug": "luggage-rack",
+      "target_id": "TGT-20169",
+      "headword": "luggage-rack",
+      "pos": "noun",
+      "sense_gloss": "A rack or shelf in a railway carriage or vehicle for holding passengers' luggage.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-18",
+      "updated_at": "2026-12-16",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p21)",
+        "pre1931_rungs": 26,
+        "second_witness_date": "1895-03-22",
+        "breakout_year": 1898,
+        "continuity_note": "Verified across pre-1931 serials starting December 24, 1881 (second witness 1895-03-22; breakout c. 1898) prior to OED3 (1905)."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "luggage-rack, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1905",
+          "url": "https://www.oed.com/dictionary/rack_n4",
+          "checked_date": "2026-12-15",
+          "note": "OED3 dates luggage-rack, n. (under rack, n.4) from 1905."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20169-101",
+          "slug": "cert-20169-101",
+          "case_slug": "luggage-rack",
+          "headword": "luggage-rack",
+          "attested_form": "luggage-racks",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1881,
+          "date_display": "December 24, 1881",
+          "sort_date": "1881-12-24",
+          "short_gloss": "The Illustrated London News, Vol. LXXIX, No. 2225 (December 24, 1881) attests 'luggage-racks' in context, advancing OED3 (1905) by 24 calendar years.",
+          "source_publication": "The Illustrated London News, Vol. LXXIX, No. 2225 (December 24, 1881)",
+          "source_archive": "Internet Archive — Serials in Microform (sim_illustrated-london-news_1881-12-24_79_2225)",
+          "source_url": "https://archive.org/details/sim_illustrated-london-news_1881-12-24_79_2225/page/n11/mode/1up",
+          "page_and_column": "p. 622 (leaf 11), col. 2",
+          "verbatim_quote": "The cushioned seat with arms complete— / The comfort of the hot foot-warmers— / The padded backs and luggage-racks, / Are proofs that trains are good reformers.",
+          "masthead_date_verified": true,
+          "catalog_year": 1881,
+          "masthead_year": 1881,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'luggage-racks' matching target noun sense, advancing OED3 (1905) by 24 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (December 24, 1881) verified in Panel 1; full leaf 11 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20169-101.48c2dff725dbbc74986e119fe0901acaef9f4fcbc2b8178518ba37374d7a6cd3.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20169-001",
+          "slug": "clm-20169-001",
+          "case_slug": "luggage-rack",
+          "headword": "luggage-rack",
+          "target_lexeme": "luggage-rack, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "December 24, 1881 witness attests 'luggage-rack' (24 calendar years before OED3 1905)",
+          "statement": "The Illustrated London News, Vol. LXXIX, No. 2225 (December 24, 1881) (p. 622 (leaf 11), col. 2) attests 'luggage-racks' in the target lexical sense of 'luggage-rack', preceding Oxford English Dictionary's 1905 baseline by 24 calendar years.",
+          "rationale": "Physical letterpress ink and December 24, 1881 issue masthead/imprint verified on CERT-20169-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'luggage-rack' (as 'luggage-racks') in this sense by December 24, 1881.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1881.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'luggage-rack' prior to December 24, 1881."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20169-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (December 24, 1881) printing 'luggage-racks' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "luggage-rack, n. (A rack or shelf in a railway carriage or vehicle for holding passengers' luggage.)",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1905",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/rack_n4",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "24 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20169-101",
+            "attested_date": "1881-12-24",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "1761f0f91b65ccae0458a85110d825ae83f99de0ac886aa0c5049c33373610a1"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20169-001-01",
+              "claim_id": "CLM-20169-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20169-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Unconditional PASS across Traps A-D; Dec. 24, 1881 Illustrated London News masthead and p. 622 header verified, railway-carriage compartment rack sense verified in Panel 3. (CERT-20169-101, CLM-20169-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "1761f0f91b65ccae0458a85110d825ae83f99de0ac886aa0c5049c33373610a1",
+              "evidence_fingerprints_at_review": {
+                "CERT-20169-101": "9d8bd3dffacdb19b1ccb85827a11ddad6d112a6a6d4b7d38733e3eb2a16e9065"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "1761f0f91b65ccae0458a85110d825ae83f99de0ac886aa0c5049c33373610a1"
+        }
+      ]
+    },
+    {
+      "slip_number": 20170,
+      "slip_id": "SLIP-20170",
+      "slug": "jam-packed",
+      "target_id": "TGT-20170",
+      "headword": "jam-packed",
+      "pos": "adj",
+      "sense_gloss": "Tightly packed or completely filled to capacity.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-18",
+      "updated_at": "2026-12-16",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p24)",
+        "pre1931_rungs": 22,
+        "second_witness_date": "1903-12-20",
+        "breakout_year": 1914,
+        "continuity_note": "Verified across pre-1931 serials starting February 1901 (second witness 1903-12-20; breakout c. 1914) prior to Merriam-Webster (1924)."
+      },
+      "prior_art_baselines": {
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "jam-pack / jam-packed, adj.",
+          "edition_or_revision": "Live online entry (checked December 2026)",
+          "baseline_date": "1924",
+          "url": "https://www.merriam-webster.com/dictionary/jam-pack",
+          "checked_date": "2026-12-15",
+          "note": "Merriam-Webster lists First Known Use 1924 for jam-pack (and jam-packed)."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20170-101",
+          "slug": "cert-20170-101",
+          "case_slug": "jam-packed",
+          "headword": "jam-packed",
+          "attested_form": "jam-packed",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1901,
+          "date_display": "February 1901",
+          "sort_date": "1901-02-01",
+          "short_gloss": "McClure's Magazine, Vol. XVI, No. 4 (February 1901) attests 'jam-packed' in context, advancing Merriam-Webster (1924) by 23 calendar years.",
+          "source_publication": "McClure's Magazine, Vol. XVI, No. 4 (February 1901)",
+          "source_archive": "Internet Archive — Serials in Microform (sim_new-mcclures-magazine_1901-02_16_4)",
+          "source_url": "https://archive.org/details/sim_new-mcclures-magazine_1901-02_16_4/page/n7/mode/1up",
+          "page_and_column": "p. 294 (leaf 7), col. 2",
+          "verbatim_quote": "\"Ho!\" rejoins William, \"you ain't like a princess! You don't look like the ones you tell about, anyway! Why\"—as she glares at him over the apron—\"your hair's red, red! An' your eyes are kind o' green, they are! An' you're just jam-packed full o' freckles! I guess I know well enough how they look, and you ain't like 'em!\"",
+          "masthead_date_verified": true,
+          "catalog_year": 1901,
+          "masthead_year": 1901,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'jam-packed' matching target adj sense, advancing Merriam-Webster (1924) by 23 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (February 1901) verified in Panel 1; full leaf 7 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20170-101.479d28132a495df14a56aeab225245ca038fb9758f64454c8916eb384cb5907a.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20170-001",
+          "slug": "clm-20170-001",
+          "case_slug": "jam-packed",
+          "headword": "jam-packed",
+          "target_lexeme": "jam-packed, adj.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "February 1901 witness attests 'jam-packed' (23 calendar years before Merriam-Webster 1924)",
+          "statement": "McClure's Magazine, Vol. XVI, No. 4 (February 1901) (p. 294 (leaf 7), col. 2) attests 'jam-packed' in the target lexical sense of 'jam-packed', preceding Merriam-Webster.com Dictionary's 1924 baseline by 23 calendar years.",
+          "rationale": "Physical letterpress ink and February 1901 issue masthead/imprint verified on CERT-20170-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'jam-packed' (as 'jam-packed') in this sense by February 1901.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1901.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'jam-packed' prior to February 1901."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20170-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (February 1901) printing 'jam-packed' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Merriam-Webster.com Dictionary",
+            "entry_and_sense": "jam-pack / jam-packed, adj. (Tightly packed or completely filled to capacity.)",
+            "edition_or_revision": "Merriam-Webster Online (checked December 2026)",
+            "baseline_date": "1924",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.merriam-webster.com/dictionary/jam-pack",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "23 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20170-101",
+            "attested_date": "1901-02",
+            "attested_date_precision": "month",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "f875c81769d879fbb1586539eb1a3bb95266f45582559eac15346a5a1afb0997"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20170-001-01",
+              "claim_id": "CLM-20170-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20170-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: PASS across Traps A-D after placing leaf 4 title header (McClure's Magazine, Vol. XVI, February, 1901, No. 4) in Panel 1, widening Panel 3 leftward, and matching closing dialogue quote verbatim. (CERT-20170-101, CLM-20170-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "f875c81769d879fbb1586539eb1a3bb95266f45582559eac15346a5a1afb0997",
+              "evidence_fingerprints_at_review": {
+                "CERT-20170-101": "5f8c30cc877c07373061e0736516dfecbd56444d9ffea483248b8aa8e43aab93"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "f875c81769d879fbb1586539eb1a3bb95266f45582559eac15346a5a1afb0997"
+        }
+      ]
+    },
+    {
+      "slip_number": 20171,
+      "slip_id": "SLIP-20171",
+      "slug": "dill-weed",
+      "target_id": "TGT-20171",
+      "headword": "dill weed",
+      "pos": "noun",
+      "sense_gloss": "The aromatic leaves and stems of the dill plant (Anethum graveolens), used as a culinary herb or flavoring in pickling.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-18",
+      "updated_at": "2026-12-16",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p21)",
+        "pre1931_rungs": 18,
+        "second_witness_date": "1911-06-08",
+        "breakout_year": 1922,
+        "continuity_note": "Verified across pre-1931 serials starting July 2, 1910 (second witness 1911-06-08; breakout c. 1922) prior to Merriam-Webster (1933)."
+      },
+      "prior_art_baselines": {
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "dill weed, noun",
+          "edition_or_revision": "Live online entry (checked December 2026)",
+          "baseline_date": "1933",
+          "url": "https://www.merriam-webster.com/dictionary/dill%20weed",
+          "checked_date": "2026-12-15",
+          "note": "Merriam-Webster lists First Known Use 1933 for culinary dill weed (Anethum graveolens)."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20171-101",
+          "slug": "cert-20171-101",
+          "case_slug": "dill-weed",
+          "headword": "dill weed",
+          "attested_form": "dill weed",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1910,
+          "date_display": "July 2, 1910",
+          "sort_date": "1910-07-02",
+          "short_gloss": "The Traffic World and Traffic Bulletin, Vol. VI, No. 1 (July 2, 1910) attests 'dill weed' in context, advancing Merriam-Webster (1933) by 23 calendar years.",
+          "source_publication": "The Traffic World and Traffic Bulletin, Vol. VI, No. 1 (July 2, 1910)",
+          "source_archive": "Internet Archive — Serials in Microform (sim_traffic-world_1910-07-02_6_1)",
+          "source_url": "https://archive.org/details/sim_traffic-world_1910-07-02_6_1/page/n34/mode/1up",
+          "page_and_column": "p. 33 (leaf 34), col. 2",
+          "verbatim_quote": "Pickles, n. o. s., including capers, catsup, cauliflower, chili sauce, chutney, cucumber, dill weed, horseradish, India relish, kraut, mangoes, mustard (prepared), olive oil, olives, onions, pepper sauce, pickled peppers, salad oil, table sauce, n. o. s.",
+          "masthead_date_verified": true,
+          "catalog_year": 1910,
+          "masthead_year": 1910,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'dill weed' matching target noun sense, advancing Merriam-Webster (1933) by 23 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (July 2, 1910) verified in Panel 1; full leaf 34 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20171-101.74d0bddf11cb549bae0683d966ede724d33ecb42ab5d27be60aec5776ee83dad.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20171-001",
+          "slug": "clm-20171-001",
+          "case_slug": "dill-weed",
+          "headword": "dill weed",
+          "target_lexeme": "dill weed, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "July 2, 1910 witness attests 'dill weed' (23 calendar years before Merriam-Webster 1933)",
+          "statement": "The Traffic World and Traffic Bulletin, Vol. VI, No. 1 (July 2, 1910) (p. 33 (leaf 34), col. 2) attests 'dill weed' in the target lexical sense of 'dill weed', preceding Merriam-Webster.com Dictionary's 1933 baseline by 23 calendar years.",
+          "rationale": "Physical letterpress ink and July 2, 1910 issue masthead/imprint verified on CERT-20171-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'dill weed' (as 'dill weed') in this sense by July 2, 1910.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1910.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'dill weed' prior to July 2, 1910."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20171-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (July 2, 1910) printing 'dill weed' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Merriam-Webster.com Dictionary",
+            "entry_and_sense": "dill weed, noun (The aromatic leaves and stems of the dill plant (Anethum graveolens), used as a culinary herb or flavoring in pickling.)",
+            "edition_or_revision": "Merriam-Webster Online (checked December 2026)",
+            "baseline_date": "1933",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.merriam-webster.com/dictionary/dill%20weed",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "23 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20171-101",
+            "attested_date": "1910-07-02",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "dfae6bfcb92afde8d649baf5bcd19e1d5b46132163d707468a38ca3ec5a78422"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20171-001-01",
+              "claim_id": "CLM-20171-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20171-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Unconditional PASS across Traps A-D; July 2, 1910 Traffic World masthead and p. 33 running header verified, culinary pickling-herb sense (listed under Pickles alongside cucumber, horseradish, and kraut) verified. (CERT-20171-101, CLM-20171-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "dfae6bfcb92afde8d649baf5bcd19e1d5b46132163d707468a38ca3ec5a78422",
+              "evidence_fingerprints_at_review": {
+                "CERT-20171-101": "50c671de5f72ec6bb6e2b0a4736b9df13e4d249cb35df3289c1c9f64d1cb3d90"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "dfae6bfcb92afde8d649baf5bcd19e1d5b46132163d707468a38ca3ec5a78422"
+        }
+      ]
+    },
+    {
+      "slip_number": 20172,
+      "slip_id": "SLIP-20172",
+      "slug": "wading-pool",
+      "target_id": "TGT-20172",
+      "headword": "wading pool",
+      "pos": "noun",
+      "sense_gloss": "A shallow artificial pool in a park or playground for children to wade and play in.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-18",
+      "updated_at": "2026-12-16",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p24)",
+        "pre1931_rungs": 25,
+        "second_witness_date": "1901-10-10",
+        "breakout_year": 1909,
+        "continuity_note": "Verified across pre-1931 serials starting February 1901 (second witness 1901-10-10; breakout c. 1909) prior to Merriam-Webster (1921)."
+      },
+      "prior_art_baselines": {
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "wading pool, noun",
+          "edition_or_revision": "Live online entry (checked December 2026)",
+          "baseline_date": "1921",
+          "url": "https://www.merriam-webster.com/dictionary/wading%20pool",
+          "checked_date": "2026-12-15",
+          "note": "Merriam-Webster lists First Known Use 1921."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20172-101",
+          "slug": "cert-20172-101",
+          "case_slug": "wading-pool",
+          "headword": "wading pool",
+          "attested_form": "wading pool",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1901,
+          "date_display": "February 1901",
+          "sort_date": "1901-02-01",
+          "short_gloss": "The Charities Review, Vol. X, No. 12 (February 1901) attests 'wading pool' in context, advancing Merriam-Webster (1921) by 20 calendar years.",
+          "source_publication": "The Charities Review, Vol. X, No. 12 (February 1901)",
+          "source_archive": "Internet Archive — Serials in Microform (sim_charities-review_1901-02_10_12)",
+          "source_url": "https://archive.org/details/sim_charities-review_1901-02_10_12/page/n46/mode/1up",
+          "page_and_column": "p. 599 (leaf 46), col. 2",
+          "verbatim_quote": "In Buffalo there is in one of the parks a space of ground about a pond where children wade, sail boats, and play in the sand and gravel on the banks; there is a \"wading pool\" at Worcester; and I suppose toy boat sailing is always allowed in park ponds, as it is in five in Boston.",
+          "masthead_date_verified": true,
+          "catalog_year": 1901,
+          "masthead_year": 1901,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'wading pool' matching target noun sense, advancing Merriam-Webster (1921) by 20 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (February 1901) verified in Panel 1; full leaf 46 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20172-101.7e5b6bd041baadc66c754d5d42949c402661d523f8025381404cee3116c01b6f.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20172-001",
+          "slug": "clm-20172-001",
+          "case_slug": "wading-pool",
+          "headword": "wading pool",
+          "target_lexeme": "wading pool, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "February 1901 witness attests 'wading pool' (20 calendar years before Merriam-Webster 1921)",
+          "statement": "The Charities Review, Vol. X, No. 12 (February 1901) (p. 599 (leaf 46), col. 2) attests 'wading pool' in the target lexical sense of 'wading pool', preceding Merriam-Webster.com Dictionary's 1921 baseline by 20 calendar years.",
+          "rationale": "Physical letterpress ink and February 1901 issue masthead/imprint verified on CERT-20172-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'wading pool' (as 'wading pool') in this sense by February 1901.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1901.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'wading pool' prior to February 1901."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20172-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (February 1901) printing 'wading pool' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Merriam-Webster.com Dictionary",
+            "entry_and_sense": "wading pool, noun (A shallow artificial pool in a park or playground for children to wade and play in.)",
+            "edition_or_revision": "Merriam-Webster Online (checked December 2026)",
+            "baseline_date": "1921",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.merriam-webster.com/dictionary/wading%20pool",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "20 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20172-101",
+            "attested_date": "1901-02",
+            "attested_date_precision": "month",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "a35274024f30aea6d4ed099f00757cc6b3c4f6537dede3ad4c4dadf12a1ada0c"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20172-001-01",
+              "claim_id": "CLM-20172-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20172-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Unconditional PASS across Traps A-D; February 1901 Charities Review masthead (Vol. X, No. 12) verified in Panel 1, municipal playground wading-pool sense verified in Panel 3. (CERT-20172-101, CLM-20172-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "a35274024f30aea6d4ed099f00757cc6b3c4f6537dede3ad4c4dadf12a1ada0c",
+              "evidence_fingerprints_at_review": {
+                "CERT-20172-101": "6aa75d06316c4e8dd4eeb47b94314772b985854ab50d4f9bae798d7380b816ce"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "a35274024f30aea6d4ed099f00757cc6b3c4f6537dede3ad4c4dadf12a1ada0c"
+        }
+      ]
+    },
+    {
+      "slip_number": 20173,
+      "slip_id": "SLIP-20173",
+      "slug": "ride-herd",
+      "target_id": "TGT-20173",
+      "headword": "ride herd",
+      "pos": "phrase",
+      "sense_gloss": "To keep watch over, manage, or exercise close supervision or control over (originally cattle, and by extension people or things).",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-18",
+      "updated_at": "2026-12-16",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p21)",
+        "pre1931_rungs": 21,
+        "second_witness_date": "1896-04-19",
+        "breakout_year": 1901,
+        "continuity_note": "Verified across pre-1931 serials starting June 30, 1895 (second witness 1896-04-19; breakout c. 1901) prior to OED3 (1903)."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "to ride herd on, phr.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1903",
+          "url": "https://www.oed.com/dictionary/herd_n1",
+          "checked_date": "2026-12-15",
+          "note": "OED3 dates to ride herd on (also over) from 1903."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20173-101",
+          "slug": "cert-20173-101",
+          "case_slug": "ride-herd",
+          "headword": "ride herd",
+          "attested_form": "ride herd on",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1895,
+          "date_display": "June 30, 1895",
+          "sort_date": "1895-06-30",
+          "short_gloss": "The New-York Times, Vol. XLIV, No. 13,683 (June 30, 1895) attests 'ride herd on' in context, advancing OED3 (1903) by 8 calendar years.",
+          "source_publication": "The New-York Times, Vol. XLIV, No. 13,683 (June 30, 1895)",
+          "source_archive": "Internet Archive — Serials in Microform (sim_new-york-times_1895-06-30_44_13683)",
+          "source_url": "https://archive.org/details/sim_new-york-times_1895-06-30_44_13683/page/n25/mode/1up",
+          "page_and_column": "p. 26 (leaf 25), col. 7",
+          "verbatim_quote": "\"Somebody'll have to ride herd on this yere foundlin' all night, I reckon,\" says Boggs to Jack when he's bringin' him things.",
+          "masthead_date_verified": true,
+          "catalog_year": 1895,
+          "masthead_year": 1895,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'ride herd on' matching target phrase sense, advancing OED3 (1903) by 8 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (June 30, 1895) verified in Panel 1; full leaf 25 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20173-101.c336799eb4075a905190e82c0b3a31069ea1a9316ac1a1cc67a955a58c666efd.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20173-001",
+          "slug": "clm-20173-001",
+          "case_slug": "ride-herd",
+          "headword": "ride herd",
+          "target_lexeme": "ride herd, phr.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "June 30, 1895 witness attests 'ride herd' (8 calendar years before OED3 1903)",
+          "statement": "The New-York Times, Vol. XLIV, No. 13,683 (June 30, 1895) (p. 26 (leaf 25), col. 7) attests 'ride herd on' in the target lexical sense of 'ride herd', preceding Oxford English Dictionary's 1903 baseline by 8 calendar years.",
+          "rationale": "Physical letterpress ink and June 30, 1895 issue masthead/imprint verified on CERT-20173-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'ride herd' (as 'ride herd on') in this sense by June 30, 1895.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1895.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'ride herd' prior to June 30, 1895."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20173-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (June 30, 1895) printing 'ride herd on' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "to ride herd on, phr. (To keep watch over, manage, or exercise close supervision or control over (originally cattle, and by extension people or things).)",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1903",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/herd_n1",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "8 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20173-101",
+            "attested_date": "1895-06-30",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "c6b7bd3cc4a9b04bba07b767bf1021abda9c337739f0bb7bc84e4f12824048ec"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20173-001-01",
+              "claim_id": "CLM-20173-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20173-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Unconditional PASS across Traps A-D; June 30, 1895 New-York Times masthead and p. 26 running header verified, transferred supervisory sense ('ride herd on this yere foundlin'') in Alfred Henry Lewis's Wolfville story verified. (CERT-20173-101, CLM-20173-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "c6b7bd3cc4a9b04bba07b767bf1021abda9c337739f0bb7bc84e4f12824048ec",
+              "evidence_fingerprints_at_review": {
+                "CERT-20173-101": "66e7487d39ce42ab94a528ff2795547c2d711d4e51b57bd3799c1a7bc730f7fc"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "c6b7bd3cc4a9b04bba07b767bf1021abda9c337739f0bb7bc84e4f12824048ec"
+        }
+      ]
+    },
+    {
+      "slip_number": 20174,
+      "slip_id": "SLIP-20174",
+      "slug": "front-burner",
+      "target_id": "TGT-20174",
+      "headword": "front burner",
+      "pos": "noun",
+      "sense_gloss": "A burner located at the front of a cooking stove or range.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-18",
+      "updated_at": "2026-12-16",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p21)",
+        "pre1931_rungs": 17,
+        "second_witness_date": "1892-05-14",
+        "breakout_year": 1895,
+        "continuity_note": "Verified across pre-1931 serials starting December 19, 1889 (second witness 1892-05-14; breakout c. 1895) prior to OED3 (1896)."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "front burner, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1896",
+          "url": "https://www.oed.com/dictionary/front-burner_n",
+          "checked_date": "2026-12-15",
+          "note": "OED3 dates front burner, n. from 1896 (Stoves & Hardware Reporter)."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20174-101",
+          "slug": "cert-20174-101",
+          "case_slug": "front-burner",
+          "headword": "front burner",
+          "attested_form": "front burners",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1889,
+          "date_display": "December 19, 1889",
+          "sort_date": "1889-12-19",
+          "short_gloss": "The Iron Trade Review, Vol. XXII, No. 51 (December 19, 1889) attests 'front burners' in context, advancing OED3 (1896) by 7 calendar years.",
+          "source_publication": "The Iron Trade Review, Vol. XXII, No. 51 (December 19, 1889)",
+          "source_archive": "Internet Archive — Serials in Microform (sim_industry-week_1889-12-19_22_51)",
+          "source_url": "https://archive.org/details/sim_industry-week_1889-12-19_22_51/page/n5/mode/1up",
+          "page_and_column": "p. 6 (leaf 5), col. 2",
+          "verbatim_quote": "In Fig. 3 is shown the Volunteer, a four-burner range with wrought steel frame and single-generator burners. The two front burners are of the single-generator type, and from them the two rear burners are supplied with vapor.",
+          "masthead_date_verified": true,
+          "catalog_year": 1889,
+          "masthead_year": 1889,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of 'front burners' matching target noun sense, advancing OED3 (1896) by 7 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (December 19, 1889) verified in Panel 1; full leaf 5 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20174-101.954433766e6ecd29b785e477217882454db798d6af331974f32d5ddf2e46bb4d.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20174-001",
+          "slug": "clm-20174-001",
+          "case_slug": "front-burner",
+          "headword": "front burner",
+          "target_lexeme": "front burner, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "December 19, 1889 witness attests 'front burner' (7 calendar years before OED3 1896)",
+          "statement": "The Iron Trade Review, Vol. XXII, No. 51 (December 19, 1889) (p. 6 (leaf 5), col. 2) attests 'front burners' in the target lexical sense of 'front burner', preceding Oxford English Dictionary's 1896 baseline by 7 calendar years.",
+          "rationale": "Physical letterpress ink and December 19, 1889 issue masthead/imprint verified on CERT-20174-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'front burner' (as 'front burners') in this sense by December 19, 1889.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1889.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'front burner' prior to December 19, 1889."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20174-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (December 19, 1889) printing 'front burners' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "front burner, n. (A burner located at the front of a cooking stove or range.)",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1896",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/front-burner_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "7 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20174-101",
+            "attested_date": "1889-12-19",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "33a40e87c4b94daed99769991b9082323bdc2648504f8f7202983cb9dbde5d14"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20174-001-01",
+              "claim_id": "CLM-20174-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20174-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: PASS across Traps A-D after widening Panel 3 leftward to capture full column 2 margins and matching 'single-generator type' hyphenation verbatim; Dec. 19, 1889 masthead and cooking-range burner sense verified. (CERT-20174-101, CLM-20174-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "33a40e87c4b94daed99769991b9082323bdc2648504f8f7202983cb9dbde5d14",
+              "evidence_fingerprints_at_review": {
+                "CERT-20174-101": "97506949db9774f2083ce28af8019d7c32210928d4a451bc1c271007719f88ac"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "33a40e87c4b94daed99769991b9082323bdc2648504f8f7202983cb9dbde5d14"
+        }
+      ]
+    },
+    {
+      "slip_number": 20175,
+      "slip_id": "SLIP-20175",
+      "slug": "dry-cell",
+      "target_id": "TGT-20175",
+      "headword": "dry cell",
+      "pos": "noun",
+      "sense_gloss": "An electric primary battery cell whose electrolyte is immobilized in a paste or absorbent material rather than a free liquid.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261215-18",
+      "updated_at": "2026-12-16",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories & IA pre-1905 Reverse Trawl 50k Staircase Cube (rt50k-p23)",
+        "pre1931_rungs": 19,
+        "second_witness_date": "1888-09-07",
+        "breakout_year": 1891,
+        "continuity_note": "Verified across pre-1931 serials starting October 27, 1887 (second witness 1888-09-07; breakout c. 1891) prior to OED3 (1893)."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "dry cell, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1893",
+          "url": "https://www.oed.com/dictionary/dry-cell_n",
+          "checked_date": "2026-12-15",
+          "note": "OED3 dates dry cell, n. from 1893 (P. Benjamin)."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "dry cell, noun",
+          "edition_or_revision": "Live online entry (checked December 2026)",
+          "baseline_date": "1893",
+          "url": "https://www.merriam-webster.com/dictionary/dry%20cell",
+          "checked_date": "2026-12-15",
+          "note": "Merriam-Webster lists First Known Use 1893."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20175-101",
+          "slug": "cert-20175-101",
+          "case_slug": "dry-cell",
+          "headword": "dry cell",
+          "attested_form": "\"dry\" cell",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-redteam",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1887,
+          "date_display": "October 27, 1887",
+          "sort_date": "1887-10-27",
+          "short_gloss": "The Boston Medical and Surgical Journal, Vol. CXVII (October 27, 1887) attests '\"dry\" cell' in context, advancing OED3 (1893) by 6 calendar years.",
+          "source_publication": "The Boston Medical and Surgical Journal, Vol. CXVII (October 27, 1887)",
+          "source_archive": "Internet Archive — Periodicals (per_the-boston-medical-and-surgical-journal_the-boston-medical-and-surgi_july-december-1887_117)",
+          "source_url": "https://archive.org/details/per_the-boston-medical-and-surgical-journal_the-boston-medical-and-surgi_july-december-1887_117/page/n415/mode/1up",
+          "page_and_column": "p. 400 (leaf 415), col. 2",
+          "verbatim_quote": "Stein's \"dry\" cell has a force of 1.08 volts. The bichromate cell, which is probably the one most often used, as it is the cell of most of the portable batteries, is particularly objectionable as a unit of measure, for its strength is very variable.",
+          "masthead_date_verified": true,
+          "catalog_year": 1887,
+          "masthead_year": 1887,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of '\"dry\" cell' matching target noun sense, advancing OED3 (1893) by 6 calendar years.",
+          "analysis_notes": "Dated issue masthead/imprint (October 27, 1887) verified in Panel 1; full leaf 415 and unclipped primary-ink zoom verified in Panels 2-3.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20100/CERT-20175-101.b2a324b215408504a588f66f5ae855642c7ac5295ad2a73b4d31a03ad323ee13.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20175-001",
+          "slug": "clm-20175-001",
+          "case_slug": "dry-cell",
+          "headword": "dry cell",
+          "target_lexeme": "dry cell, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "October 27, 1887 witness attests 'dry cell' (6 calendar years before OED3 1893)",
+          "statement": "The Boston Medical and Surgical Journal, Vol. CXVII (October 27, 1887) (p. 400 (leaf 415), col. 2) attests '\"dry\" cell' in the target lexical sense of 'dry cell', preceding Oxford English Dictionary's 1893 baseline by 6 calendar years.",
+          "rationale": "Physical letterpress ink and October 27, 1887 issue masthead/imprint verified on CERT-20175-101; matches exact lexical sense and part of speech.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'dry cell' (as '\"dry\" cell') in this sense by October 27, 1887.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to 1887.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or trade catalogues printed 'dry cell' prior to October 27, 1887."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Internet Archive pre-1931 serials, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers, patent serials, and trade catalogues prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20175-101",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (October 27, 1887) printing '\"dry\" cell' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "dry cell, n. (An electric primary battery cell whose electrolyte is immobilized in a paste or absorbent material rather than a free liquid.)",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1893",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/dry-cell_n",
+            "comparison_kind": "earlier_same_sense",
+            "computed_advance_display": "6 calendar years",
+            "checked_date": "2026-12-15",
+            "advancing_citation_ref": "CERT-20175-101",
+            "attested_date": "1887-10-27",
+            "attested_date_precision": "day",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-15",
+              "author": "gemini-reverse-trawl-50k",
+              "summary": "Initial corpus-first Reverse Trawl slip claim anchored to primary-ink archival scan.",
+              "content_fingerprint": "49c85f0ade0b0434ebb8724d9091e5811a1b3b68893fe28263c6db27aa373961"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20175-001-01",
+              "claim_id": "CLM-20175-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-15",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20175-101"
+              ],
+              "findings": "Independent Pass-2 blind Red-Team audit: Unconditional PASS across Traps A-D; Oct. 27, 1887 self-dated running header on p. 400 verified in Panel 1, electrochemical battery sense ('Stein's \"dry\" cell has a force of 1.08 volts') verified in Panel 3. (CERT-20175-101, CLM-20175-001)",
+              "objections": [],
+              "recommendation": "uphold",
+              "material_fingerprint_at_review": "49c85f0ade0b0434ebb8724d9091e5811a1b3b68893fe28263c6db27aa373961",
+              "evidence_fingerprints_at_review": {
+                "CERT-20175-101": "15ce364499a824bbac810178b0b8514855223340ae35e5b51cf397842bded0ff"
+              }
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "49c85f0ade0b0434ebb8724d9091e5811a1b3b68893fe28263c6db27aa373961"
         }
       ]
     }
