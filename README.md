@@ -9,6 +9,11 @@ DRAgNEt is an open-access historical lexicography database and working-paper ser
 1. **Primary-Source Citation Ledgers (`public/ledgers/*.json`, schema `3.0`):** Verbatim diplomatic transcriptions, printed masthead audits, rights-cleared pre-1931 WebP scans, and rejected OCR/misdate leads (`CERT-*`).
 2. **Claim-Level Evidence Graphs (`public/claims/*.json`, schema `1.0`):** Atomic documentary and interpretive propositions (`CLM-*`, validated against [`schemas/claim-ledger.schema.json`](./schemas/claim-ledger.schema.json) and specified in [`docs/claim-architecture.md`](./docs/claim-architecture.md)) linked via directed `evidence` edges, precision-bounded antedating baselines, negative-evidence denominators, and SHA-256-fingerprinted review provenance.
 
+## Public feeds
+
+- [RSS](https://dragnet.tch.one/rss.xml) contains published Case Files, including full articles.
+- [Stats JSON](https://dragnet.tch.one/stats.json) is a small, cross-origin-readable feed for site widgets. It is rebuilt with the site and exposes `schemaVersion` (currently `1`), `stats`, and `latestCases`. Counts use the same published collections and counters as the homepage; `publishedSlips` excludes staged and withdrawn slips. `latestCases` includes up to three published Case Files, newest first by publication date (not last edited), with `title`, `summary`, absolute `url`, and an ISO 8601 `publishedAt`.
+
 ## One-Command Monograph, Citation & Claim Ingestion
 
 Add or upgrade a completed monograph, citation ledger, claim ledger, and pre-1931 archival scans with zero external Python packages required:
