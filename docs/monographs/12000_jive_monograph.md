@@ -1,5 +1,7 @@
 # Case 12000 Monograph: *jive* (`TGT-108`)
 
+**Editorial chronology correction (December 18, 2026).** Stephen Goranson [reported earlier evidence in 2020](https://listserv.linguistlist.org/pipermail/ads-l/2020-October/158325.html). The original *Inter-State Tattler* scans verify the verb on [August 10, 1924, p. 12, col. 2](https://dangerouspress.org/papers/inter-state-tattler/1924-08-10?page=12) (CERT-12000-107) and the noun on [March 27, 1925, p. 4, col. 5](https://dangerouspress.org/papers/inter-state-tattler/1925-03-27?page=4) (CERT-12000-108). These are not new antedatings by DRAgNEt. Fred Shapiro’s reported September 1924 noun and Goranson’s March 13, 1925 lead still need original-scan verification. The source for Merriam-Webster’s 1924 noun date has not been established here.
+
 ## 1. Scope and Baseline Calibration
 
 **jive** (noun, verb, and later adjective) enters the documented American English record in the mid-to-late 1920s within African-American urban vernacular centered in Chicago and Harlem, denoting deceptive or playful patter, romantic flattery, and (by the 1930s) swing music, dance, hipster argot, and marijuana.
@@ -9,7 +11,6 @@ Prior to this two-pass audit, the DRAgNEt target brief carried a **1928** baseli
 - **Oxford English Dictionary (rev. March 2024, mod. Sept. 2026)** and **Green's Dictionary of Slang** (`CERT-12000-401`, `403`) anchor the noun to **May 14, 1926** via Frankie "Half-Pint" Jaxon's OKeh 8359 recording *Hannah Fell in Love with My Piano* (`CERT-12000-201`, matrix `9690-A`, St. Louis, MO: *"I can't stand that kind of a jive!"*).
 - **OED `jive, v.`** (`CERT-12000-402`) anchors the verb to **1928** via Louis Armstrong & His Hot Five's *Don't Jive Me* (`CERT-12000-202`).
 - **Merriam-Webster** (`CERT-12000-407`) lists **1924** for the noun with no public primary quotation, contradicting its own *"late 1920s"* prose note and its 2025 Wordplay feature (`CERT-12000-408`, **1925**, also uncited).
-- An October 2020 ADS-L thread (`CERT-12000-415`) points to paywalled *Inter-State Tattler* citations from August 10, 1924 (verb *"jive ole Baltimore"*) and 1925 in Readex's *America's Historical Newspapers*, which remain inaccessible for open primary-scan verification.
 
 ## 2. Primary-Scan 1928–1930 Print Record and Trap A Corrections
 
@@ -31,4 +32,4 @@ Pre-1931 English slang and dialect dictionaries—Farmer & Henley (`CERT-12000-3
 
 From its 1926–1928 core of deceptive/playful talk and romantic flattery, **jive** expanded in the 1930s through Cab Calloway (*The Era*, March 1934, `CERT-12000-406`; *Hepster's Dictionary*, 1938/1944, `CERT-12000-411`, `412`) and Dan Burley (*Original Handbook of Harlem Jive*, 1944, `CERT-12000-413`) into musical improvisation, swing/dance, Harlem argot, and marijuana slang (1936), later yielding `jivey` (1940/1943), `jive` = "agree" (1943, blending with `jibe`), `jive-ass` (1958, `CERT-12000-417`), and `jive turkey` (1966, `CERT-12000-416`).
 
-Because major 1918–1927 African-American newspapers (*Chicago Defender*, *Pittsburgh Courier*, *Baltimore Afro-American*, *Inter-State Tattler*) remain behind commercial paywalls, future institutional microfilm inspection of 1920–1925 Black press columns represents the sole decisive avenue for resolving whether **jive** surfaced in print before May 1926.
+Because major 1918–1927 African-American newspapers (*Chicago Defender*, *Pittsburgh Courier*, *Baltimore Afro-American*) remain behind commercial paywalls, future institutional microfilm inspection of 1920–1925 Black press columns represents the sole decisive avenue for resolving whether **jive** surfaced in print before May 1926.

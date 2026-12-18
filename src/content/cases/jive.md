@@ -1,6 +1,6 @@
 ---
-title: 'Jive: Primary-Scan 1928 Print Verification, Trap A Release Splits, and the Wolof vs. Gibe Etymological Boundary'
-subtitle: 'A two-pass primary-scan investigation verifying 1928–1930 U.S. Copyright Office registrations and ten first-edition plates from Rudolph Fisher''s The Walls of Jericho (1928), catching a thirteen-year Trap A release split on Louis Armstrong''s Don''t Jive Me (recorded 1928, issued 1941), auditing Kobès''s 1923 Wolof <ḌEV> against English gibe/jibe, and testing unverified 1924–1925 leads (Case 12000).'
+title: 'Jive: Early Newspaper Evidence, Recording Dates, and an Uncertain Origin'
+subtitle: 'The Inter-State Tattler records the verb in 1924 and the noun in 1925. Later recordings and books document its spread, not its first use.'
 headword: 'jive'
 relatedForms:
   - 'jiver'
@@ -15,7 +15,7 @@ targetId: 'TGT-108'
 caseNumber: 'Case 12000'
 ledgerSlug: 'jive'
 publicationStatus: 'working_paper'
-publicationStatusNote: 'Open working paper; all 53 citation records and 25 pre-1931 composite R2 WebP scans verified via independent four-batch blind Pass 2 Red-Team inspection and calibrated against OED Online (rev. March 2024, mod. Sept. 2026), Green''s Dictionary of Slang, Etymonline, Merriam-Webster, Cab Calloway (1934/1944), Dan Burley (1944), David Dalby (1972), and John McWhorter (2005).'
+publicationStatusNote: 'Working paper; early newspaper dates verified against the linked scans and credited to Stephen Goranson.'
 pubDate: '2026-12-17'
 updatedDate: '2026-12-17'
 author: 'Joshua Callahan'
@@ -43,7 +43,7 @@ earliestKnownAttestation:
   url: 'https://www.discogs.com/release/7630554-Frankie-Half-Pint-Jaxon-Complete-Recorded-Works-In-Chronological-Order-Volume-1-14-May-1926-To-22-Ju'
   certId: 'CERT-12000-201'
 earliestNewDiscovery:
-  label: 'Earliest verified primary-scan print witnesses & 13-year Trap A verb correction (July 16, 1928)'
+  label: 'Additional 1928 printed evidence and a recording/release distinction'
   summaryLabel: 'July 16, 1928 U.S. Copyright Office <Don''t jive me> + 10 first-edition plates from Fisher''s Walls of Jericho (1928)'
   summaryNote: 'Secures contemporaneous 1928 federal print attestation of Lill Hardin''s "Don''t jive me" (July 16, 1928) and ten verified Knopf first-edition plates of Rudolph Fisher''s The Walls of Jericho (1928)—preceding the actual Sept. 19, 1941 commercial release of Louis Armstrong''s unissued 1928 recording by thirteen years.'
   form: 'Don''t jive me / jivin'' / jives / jiver'
@@ -55,12 +55,12 @@ earliestNewDiscovery:
   archiveUrl: 'https://archive.org/details/catalogofcopyrig233libr/page/749/mode/1up'
   certId: 'CERT-12000-206'
 establishedFacts:
-  - 'Frankie "Half-Pint" Jaxon''s May 14, 1926 St. Louis recording Hannah Fell in Love with My Piano (OKeh 8359, matrix 9690-A, advertised July 24, 1926) remains the earliest verifiable witness of the noun jive ("I can''t stand that kind of a jive!", CERT-12000-201), two years ahead of the DRAgNEt target-brief 1928 baseline.'
+  - 'Frankie Jaxon’s 1926 recording is an early sound witness, not the earliest noun witness (CERT-12000-201).'
   - 'Louis Armstrong & His Hot Five recorded Don''t Jive Me on June 28, 1928 (OKeh matrix W400966-C), but the track went unissued until September 19, 1941 on Columbia 36376 (CERT-12000-202); contemporaneous 1928 print attestation is instead secured by Lill Hardin''s July 16, 1928 U.S. Copyright Office entry (CERT-12000-206) and Rudolph Fisher''s 1928 Knopf first edition of The Walls of Jericho (CERT-12000-210 through CERT-12000-219).'
   - 'Ten verified first-edition plates from Fisher''s The Walls of Jericho (1928) establish printed noun, transitive/intransitive/reciprocal verb (jivin'', jives), and agent-noun (jiver) forms alongside a two-sense glossary definition centering on romantic flattery and deceit (pp. 301–302).'
   - 'Aloïse Kobès''s 1923 Dictionnaire volof-français (p. 78, col. 1, CERT-12000-301) verifies palatal Wolof ḌEV ("parler de quelqu''un en son absence… médire, calomnier, détracter, diffamer") on physical ink, correcting Internet Archive OCR DEY, while ruling out dental look-alikes DÉV and DÉR (CERT-12000-302, CERT-12000-303).'
   - 'Pre-1931 English slang and dialect lexicons (Farmer & Henley 1893–1896, Century Dictionary 1895, Wright 1902; CERT-12000-305 through CERT-12000-309) verify semantic adjacency in English gibe/jibe ("taunt, scoff, chaff with malice") and later convergence with U.S. colloquial jibe ("agree", CERT-12000-418), while excluding cant GYBE and archaic gyves ("fetters", CERT-12000-310).'
-  - 'Merriam-Webster''s 1924 noun date (CERT-12000-407) lacks any public primary quotation and conflicts with its own 2025 Wordplay note (1925, CERT-12000-408); an October 2020 ADS-L thread pointing to paywalled 1924–1925 Inter-State Tattler items cannot be verified in open primary scans (CERT-12000-415).'
+  - 'The Inter-State Tattler prints the verb in August 1924 and the noun in March 1925 (CERT-12000-107, CERT-12000-108; previously reported by Stephen Goranson).'
 originHypothesis:
   label: 'Uncertain origin: competing Wolof ḍev/jëw survival and English gibe/jibe alteration hypotheses both lack a pre-1926 primary transmission bridge'
   summary: 'Both leading etymological proposals rest on partial evidence: Kobès (1923) confirms the Wolof palatal verb ḌEV in form and semantics, yet no pre-1931 Senegambian-to-AAVE transmission print exists and modern creolist scholarship (McWhorter 2005) challenges Wolof-substrate survival on demographic and comparative Creole grounds. Conversely, English gibe/jibe supplies direct semantic adjacency and later 1943 convergence, but no pre-1931 primary source records an intermediate /b/ > /v/ phonological shift.'
@@ -113,11 +113,11 @@ chronologyTimeline:
     certId: 'CERT-12000-411'
 ---
 
-## 1. Baseline Calibration and the Unverified 1924–1925 Frontier
+## 1. Early Newspaper Evidence and Dictionary Baselines
 
 Modern historical dictionaries agree that **jive** emerges in African-American urban vernacular during the 1920s, yet they disagree by up to four years on its earliest anchor. Oxford English Dictionary Online (revised March 2024, `CERT-12000-401`) and Green's Dictionary of Slang (`CERT-12000-403`) both place the earliest noun witness at **May 14, 1926**, in Frankie "Half-Pint" Jaxon's St. Louis recording *Hannah Fell in Love with My Piano* (`CERT-12000-201`, OKeh 8359, matrix `9690-A`: *"Well, you'll never do nothing like that to me! I can't stand that kind of a jive!"*). By contrast, Merriam-Webster's live entry (`CERT-12000-407`) prints **1924** for the noun without supplying a primary quotation, contradicting both its own prose note (*"entered our language in the late 1920s"*) and its 2025 Wordplay feature (`CERT-12000-408`), which places **jive** at **1925**—again without a quotation.
 
-Blind Red-Team inspection of an October 2020 American Dialect Society mailing-list thread (`CERT-12000-415`) clarified the likely background of these unprinted dates: while James Landau's post (`158335.html`) is a humorous tangent on utterance-final *"though"*, earlier posts in the same thread by Stephen Goranson cite *Inter-State Tattler* (New York) snippets from August 10, 1924 (verb *"doesn't want to jive ole Baltimore"*) and 1925 via Readex's paywalled *America's Historical Newspapers*. Because neither those paywalled issues nor the 1918–1927 *Chicago Defender*, *Pittsburgh Courier*, and *Baltimore Afro-American* are indexed in open public-domain newspaper corpora, the 1924–1925 leads cannot be promoted on primary scans and remain honestly bounded as open archival targets. Meanwhile, open sweeps of *American Stories* (77.9 million articles) and Chronicling America yielded only Trap B dirty-OCR illusions—such as the October 24, 1918 *Norwich Bulletin* (`CERT-12000-104`, OCR `"sixtv-jive"` for printed `"sixty-five million people"`), the October 22, 1924 *China Mail* (`CERT-12000-105`, OCR `"Jive"` for `"live"`), and a 1921 seed catalog matched solely via a modern user tag (`CERT-12000-106`).
+Stephen Goranson [reported earlier evidence in 2020](https://listserv.linguistlist.org/pipermail/ads-l/2020-October/158325.html). The original *Inter-State Tattler* scans verify the verb on [August 10, 1924, p. 12, col. 2](https://dangerouspress.org/papers/inter-state-tattler/1924-08-10?page=12) (CERT-12000-107) and the noun on [March 27, 1925, p. 4, col. 5](https://dangerouspress.org/papers/inter-state-tattler/1925-03-27?page=4) (CERT-12000-108). These are not new antedatings by DRAgNEt. Fred Shapiro’s reported September 1924 noun and Goranson’s March 13, 1925 lead still need original-scan verification. The source for Merriam-Webster’s 1924 noun date has not been established here.
 
 ## 2. Primary-Scan 1928–1930 Print Record and Trap A Release-Date Splits
 

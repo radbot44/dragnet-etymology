@@ -1,5 +1,7 @@
 # DRAgNEt Pass 2 Blind Red-Team Audit Report: *jive* (`TGT-108`, Case 12000)
 
+**Editorial chronology correction (December 18, 2026).** Stephen Goranson [reported earlier evidence in 2020](https://listserv.linguistlist.org/pipermail/ads-l/2020-October/158325.html). The original *Inter-State Tattler* scans verify the verb on [August 10, 1924, p. 12, col. 2](https://dangerouspress.org/papers/inter-state-tattler/1924-08-10?page=12) (CERT-12000-107) and the noun on [March 27, 1925, p. 4, col. 5](https://dangerouspress.org/papers/inter-state-tattler/1925-03-27?page=4) (CERT-12000-108). These are not new antedatings by DRAgNEt. Fred Shapiro’s reported September 1924 noun and Goranson’s March 13, 1925 lead still need original-scan verification. The source for Merriam-Webster’s 1924 noun date has not been established here.
+
 **Run ID:** `RUN-12000-jive`  
 **Target:** `TGT-108` (`jive`, provisional/assigned block `12000`)  
 **Audit Date:** December 17, 2026  
@@ -24,9 +26,9 @@ All 53 Pass 1 candidate certificates (`CERT-12000-104`–`106`, `201`–`220`, `
    - `CERT-12000-210`, `211`, `215`, `216`, `217`: Restored exact printed middle dots (`·`), quotation marks, and dialogue breaks.
    - `CERT-12000-301` (Kobès 1923, p. 78, col. 1): Fixed two ink-level errors against the scan: `détracteur` → printed infinitive **`détracter`**, and `ḌEVKĀT` → **`ḌEVKĂT`** (printed breve over `A`).
    - `CERT-12000-309` (*Century Dictionary* 1895, p. 3232): Restored printed `[Colloq., U. S.]` and `(jīb)`.
-4. **Trap D — Post-1930 Baseline Corrections & Unverified 1924/1925 Claims:**
+4. **Trap D — Dictionary baselines and early newspaper sources:**
    - `CERT-12000-407` & `408` (Merriam-Webster): Confirmed M-W prints `1924` for the noun without any public primary quotation, contradicting both its own *"late 1920s"* note and its 2025 Wordplay feature (`1925`, also uncited; fixed spliced `"1926"` snippet in `408`).
-   - `CERT-12000-415` (ADS-L `158335.html`): **Reclassified to `rejected_lead`**. James Landau's Oct. 16, 2020 post is a humorous tangent on *"though"* vs. *"d'oh"*. Stephen Goranson's earlier posts in the thread (`158318`, `158319` Aug. 10, 1924 verb *"doesn't want to jive ole Baltimore"*, `158325`) cite *Inter-State Tattler* behind Readex's paywalled *America's Historical Newspapers*, unverifiable on open scans.
+   - `CERT-12000-415` (ADS-L `158335.html`): **Reclassified to `rejected_lead`**. James Landau's Oct. 16, 2020 post is a humorous tangent on *"though"* vs. *"d'oh"*. Stephen Goranson's earlier posts in the thread (`158318`, `158319` Aug. 10, 1924 verb *"doesn't want to jive ole Baltimore"*, `158325`) cite *Inter-State Tattler*. The earlier review did not locate open scans; the editorial correction above links the now-verified issues.
    - `CERT-12000-402` (OED `jive, v.`): Fixed Pass 1 typo `2004` → `2026` (rev. Mar. 2024, mod. Sept. 2026).
    - `CERT-12000-409` (Dictionary.com): Updated year `2012` → `2023` (Random House Unabridged origin block).
    - `CERT-12000-414` (Gold 1964 *A Jazz Lexicon*): Corrected IA OCR `"to taint"` → printed **`"to taunt"`**, and attributed the 1921 Chicago *jibe → jive* claim to Dan Burley (1944).
@@ -35,4 +37,3 @@ All 53 Pass 1 candidate certificates (`CERT-12000-104`–`106`, `201`–`220`, `
 
 - **Wolof `ḍev` / `jëw` / `jèw`:** Primary 1923 missionary lexicon ink (`CERT-12000-301`) confirms the form and semantics (*"parler de quelqu'un en son absence… médire, calomnier"*), but zero pre-1931 transatlantic transmission bridge exists in print, and modern creolist scholarship (`CERT-12000-420`, McWhorter 2005) challenges Dalby's (1972) Wolof-substrate model on demographic and comparative Creole grounds.
 - **English `gibe` / `jibe`:** Pre-1931 lexicons (`CERT-12000-305`, `307`, `308`, `309`) verify strong semantic adjacency ("taunt, scoff, chaff with malice") and later convergence with U.S. colloquial `jibe` ("agree", `CERT-12000-418`, 1943), while ruling out cant `GYBE` (`306`) and archaic `gyves` (`310`). However, no pre-1931 primary witness documents an intermediate `/b/ > /v/` phonological shift.
-- **Conclusion:** **Origin remains genuinely uncertain** (`origin_uncertain` / disputed), with the earliest open primary-scan print attestations firmly anchored in **1928** (*CCE* Music July 16, 1928; Rudolph Fisher's *The Walls of Jericho*, 1928) following Frankie Jaxon's May 14, 1926 recorded noun witness (*Hannah Fell in Love with My Piano*, OKeh 8359).

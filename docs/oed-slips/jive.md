@@ -1,5 +1,7 @@
 # Calibrated OED Submission Slips: *jive* (Case 12000, `TGT-108`)
 
+**Editorial chronology correction (December 18, 2026).** Stephen Goranson [reported earlier evidence in 2020](https://listserv.linguistlist.org/pipermail/ads-l/2020-October/158325.html). The original *Inter-State Tattler* scans verify the verb on [August 10, 1924, p. 12, col. 2](https://dangerouspress.org/papers/inter-state-tattler/1924-08-10?page=12) (CERT-12000-107) and the noun on [March 27, 1925, p. 4, col. 5](https://dangerouspress.org/papers/inter-state-tattler/1925-03-27?page=4) (CERT-12000-108). These are not new antedatings by DRAgNEt. Fred Shapiro’s reported September 1924 noun and Goranson’s March 13, 1925 lead still need original-scan verification. The source for Merriam-Webster’s 1924 noun date has not been established here.
+
 **Calibration Note (December 17, 2026):** This audit **does not** claim a net-new open-access antedating of OED Online's earliest noun baseline (**May 14, 1926**, Frankie "Half-Pint" Jaxon, *Hannah Fell in Love with My Piano*, OKeh 8359). Instead, Pass 2 blind Red-Team verification submits **two bibliographic / chronological refinement slips** for OED's `jive, v.` (1928) entry and documents an unresolved paywalled 1924–1925 lead.
 
 ## Slip 1 — Bibliographic Correction (Trap A Release-Date Split): `jive, v.` (1928 vs. 1941)

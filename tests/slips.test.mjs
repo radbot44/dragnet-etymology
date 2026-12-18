@@ -100,8 +100,23 @@ test('Worker Edge SSR renders /slips/<slug>/, /citations/cert-20xxx/, and /claim
   );
   assert.equal(apiResp.status, 200);
   const apiJson = await apiResp.json();
-  assert.ok(apiJson.matched >= 4);
-  assert.equal(apiJson.slips[0].slug, 'sweet-talk');
+  assert.ok(apiJson.matched > 0);
+  assert.equal(apiJson.slips.length, Math.min(apiJson.matched, 50));
+  for (const [i, slip] of apiJson.slips.entries()) {
+    assert.ok(slip.oed_yrs > 0 && slip.best_yrs >= 20, `Unexpected match: ${slip.slug}`);
+    if (i > 0) assert.ok(apiJson.slips[i - 1].best_yrs >= slip.best_yrs, 'Largest advances should come first');
+  }
+
+  // Look up a known slip by citation, without assuming it leads the growing catalog.
+  const knownResp = await worker.fetch(
+    new Request('https://dragnet.tch.one/api/v1/slips?q=CERT-20010-101&authority=oed&min_years=20'),
+    env,
+    {}
+  );
+  assert.equal(knownResp.status, 200);
+  const known = await knownResp.json();
+  assert.equal(known.matched, 1);
+  assert.deepEqual(known.slips.map((slip) => slip.slug), ['sweet-talk']);
 
   // 6. Unknown slip returns 404
   const nfResp = await worker.fetch(new Request('https://dragnet.tch.one/slips/nonexistent-ghost-word/'), env, {});
