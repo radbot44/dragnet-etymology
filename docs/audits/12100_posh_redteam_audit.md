@@ -1,9 +1,9 @@
 # DRAgNEt Pass 2 Blind Red-Team Audit Report: *posh* (`TGT-143`, Case 12100)
 
-**Run ID:** `RUN-12100-posh`  
-**Target:** `TGT-143` (`posh`, assigned block `12100`)  
-**Audit Date:** December 18, 2026  
-**Reviewer:** `gemini-scheduled-redteam` (4 independent zero-egress blind audit batches)  
+**Run ID:** `RUN-12100-posh`
+**Target:** `TGT-143` (`posh`, assigned block `12100`)
+**Audit Date:** December 18, 2026
+**Reviewer:** `gemini-scheduled-redteam` (4 independent zero-egress blind audit batches)
 **Final Status:** `STAGE_B_PACK_READY` (Draft PR eligible)
 
 ## 1. Blind Audit Summary
@@ -22,7 +22,7 @@ All 65 Pass 1 candidate certificates (`CERT-12100-101`–`114`, `201`–`216`, `
 1. **Critical Post-1930 Facsimile Copyright Purge & First-Edition Replacement (`CERT-12100-313`, Fallon 1879):**
    - Pass 1 rendered `CERT-12100-313.webp` from Digital Library of India scan `in.ernet.dli.2015.69123` (cataloged as `1879`), whose physical title-page verso (`n4`) prints `BHARTI BHANDAR / ALLAHABAD ... © Publisher / Second Edition 1984`. Blind Batch 3 purged that 1984 reprint and rebuilt `CERT-12100-313.webp` from the authentic **1879** Medical Hall Press / E. J. Lazarus & Co., Banāras first-edition scan at Bayerische Staatsbibliothek (`bsb11334522`, p. 374, scan `00416`).
 2. **Wodehouse 1901/1903/1923 Textual Crux Resolved on Primary Pre-1931 Ink (`CERT-12100-210`):**
-   - Pass 1 cited Project Gutenberg e-text `#6980` (`hosted_path: null`) reading `"quite the most posh thing of the sort in Cambridge"` under `1903`. Blind Batch 2 located A. & C. Black's pre-1931 book scan (`talesofstaustins00wodeuoft`, **1923** reprint of the Nov. 1903 1st ed., p. 37), rendered `CERT-12100-210.webp`, and proved that the authentic pre-1931 setting prints **`push`** (revised from `"stylish"` in *Public School Magazine*, Aug. 1901, p. 152), with `"posh"` entering only via post-1930 editorial emendation. Re-dated to the scanned `1923` imprint (`catalog_year: 1903`) and reclassified to `rejected_lead`.
+The inspected 1923 Wodehouse printing reads “push”; the Project Gutenberg text reads “posh.” Dave Wilton previously reported “stylish” in the 1901 serial and “push” in 1903, and Merriam-Webster’s account credits Richard Usborne with a later Penguin change. The 1923 scan does not itself establish the first-edition wording or date the variant.
 3. **Severe 24-Year Edition Misdate & Second-Hand Quote Misattribution (`CERT-12100-419`, Partridge *DSUE*):**
    - Pass 1 dated `in.ernet.dli.2015.460523` to `1937` and pasted a quote lifted second-hand from Green's Dictionary of Slang (including Green's `"J.P. Mayer"` typo for **J. Peter Maher**, 1985, pp. 64–65). Blind Batch 4 inspected the physical title page (`Routledge & Kegan Paul Ltd`, post-1947) and Contents (`Preface to the Fifth Edition`), re-dating the scan to **1961** (5th ed., Vol. I, p. 651, col. 2) and restoring Partridge's actual printed etymology (`"Ex posh, n., 2; or possibly a corruption of Scottish tosh"`).
 4. **Hotten Title-Page Imprint Fixes (`CERT-12100-307` & `308`) & Broken Multi-Part URL Fix (`CERT-12100-312`):**
@@ -34,5 +34,5 @@ All 65 Pass 1 candidate certificates (`CERT-12100-101`–`114`, `201`–`216`, `
 
 ## 3. Verified Antedatings & Etymological Synthesis
 
-- **35-Year Antedating of OED3 `poshed-up, adj.` (`1955` → `January 21, 1920`) & 10-Year Antedating of Green's `posh (up), v.` (`1930` → `January 21, 1920`):** *The Bemidji Daily Pioneer* (Jan. 21, 1920, p. 7, col. 2, `CERT-12100-104`, reprinting *The Manchester Guardian*) attests a Willesden, London magistrate's court witness using `"all poshed up"` alongside `"Poshed up"`, `"poshing up"`, and `"for to 'posh up' is to make oneself look smart"`—advancing OED3's 1955 *Times* baseline for `poshed-up, adj.` (`CERT-12100-408`) by **35 years**, Green's Oct. 29, 1921 *Notes and Queries* baseline for `all poshed up` (`CERT-12100-105`, `410`) by **1 year, 9 months, and 8 days**, and Green's 1930 Brophy & Partridge baseline for `posh (up), v.` (`CERT-12100-216`, `410`, `420`) by **10 years**.
-- **Etymological Verdict:** Monetary `posh, n.¹` ('halfpenny, small coin, money', attested continuously 1830–1902) derives securely from **Anglo-Romani `posh` ('half')** via monetary compounds (`poshero`, `Posh-hórri`, `Posh-koórona`), with Rev. Walter Whiter's 1787–1800 East Anglian manuscript (`CERT-12100-304`, `315`) proving that back-vowel rounding `/a/ > /ɒ/` in Anglo-Romani `posh` preceded the July 8, 1830 Old Bailey debut by at least thirty years. For modern adjectival `posh, adj.` (1914 Regular Army cavalry slang), the P&O `"Port Out, Starboard Home"` acronym myth (first attested Aug. 5, 1932) and the putative 1903 Wodehouse `"posh"` reading (physically `"push"`) are decisively falsified, while competition between internal English slang evolution (`'money'` 1830 → society `'dandy'` 1890 → cavalry `'smart, superior'` 1914), British Indian Army contact with Urdu/Persian `safaid-posh`, and Cockney/military syncopation of `polished` remains bounded and explicitly unresolved.
+In the [January 21, 1920 Bemidji Daily Pioneer](https://www.loc.gov/resource/sn86063381/1920-01-21/ed-1/?sp=7), p. 7, col. 2, “Language Enriched by War” credits the Manchester Guardian. A witness described a man as “all poshed up”; the article discusses “poshing up” for parades and glosses “posh up” as making oneself look smart. [Garson O’Toole](https://listserv.linguistlist.org/pipermail/ads-l/2011-September/112396.html) reported the same syndicated text in the November 29, 1919 Kansas City Star in 2011 and noted OED verb evidence from August 1919. The Bemidji scan independently documents the reprint, not the first known occurrence. The predicative wording does not by itself establish the later attributive adjective sense. Notes and Queries (October 29, 1921, p. 347, col. 1, CERT-12100-105) separately records the gloss “Dressed up for a special occasion.”
+The monetary noun and the modern adjective must be treated separately. Romani posh “half,” related coin terms and recorded monetary cant support a likely connection for the noun. No primary witness establishes how the adjective arose.

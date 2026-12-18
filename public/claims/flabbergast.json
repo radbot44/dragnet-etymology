@@ -1,0 +1,897 @@
+{
+  "schema_version": "1.0",
+  "claim_ledger_id": "flabbergast",
+  "case_slug": "flabbergast",
+  "case_number": "Case 11900",
+  "target_id": "TGT-062",
+  "headword": "flabbergast",
+  "updated_at": "2026-12-16",
+  "summary_note": "Claim ledger for Case 11900 (flabbergast): verifies August 1772 Town and Country Magazine as the original London periodical witness reprinted in the 1773 Annual Register (OED baseline), confirms 1784 Loyola and 1785 Grose, corrects the 1823 'Sussex' county slip to Edward Moor's Suffolk Words and Phrases, documents 1822-1900 British dialect/literary and US newspaper diffusion, and falsifies Bailey 1735 'flabber' (Trap B long-s slabber) and Sewel 1735 'flappen + geest'.",
+  "claims": [
+    {
+      "id": "CLM-11900-001",
+      "slug": "clm-11900-001",
+      "case_slug": "flabbergast",
+      "headword": "flabbergast",
+      "target_lexeme": "flabbergast",
+      "case_section": "August 1772 Town and Country Magazine antedates the 1773 Annual Register imprint",
+      "short_label": "August 1772 periodical witness predates 1773 Annual Register",
+      "statement": "The Town and Country Magazine (Vol. 4, August 1772, p. 407, col. 1) prints 'Now we are flabbergasted and bored from morning to night—in the senate, at Cox's museum, at Ranelagh, and even at church,' establishing the original London periodical source reprinted in The Annual Register for 1772 (published 1773, p. 191).",
+      "rationale": "Verify the page and distinguish the August 1772 magazine from the 1773 reprint. A Way with Words identified the August issue before this audit.",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 10,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "The August 1772 issue of The Town and Country Magazine prints 'flabbergasted' before the 1773 Annual Register imprint cited by the OED.",
+        "does_not_establish": "It does not establish pre-1772 manuscript or print coinage of flabbergast.",
+        "remaining_uncertainty": "The pseudonymous essayist 'Observator' remains unidentified."
+      },
+      "limitations": [
+        "Does not establish pre-1772 print or manuscript usage."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-11900-101",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Title page 'For AUGUST, 1772' and p. 407 col. 1 ink 'flabbergaſted' verified on primary scan.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-201",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "1773 Annual Register reprint of the same 'Observator' essay on p. 191, col. 1.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-401",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED Online lists 1773 Annual Register 1772 as earliest evidence for flabbergast, v.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary Online (OED)",
+        "entry_and_sense": "flabbergast, v. (1773 Annual Register for 1772, p. 191)",
+        "edition_or_revision": "OED Online entry (consulted December 2026)",
+        "baseline_date": "1773",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://www.oed.com/dictionary/flabbergast_v",
+        "checked_date": "2026-12-16",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-11900-101",
+        "attested_date": "1772-08",
+        "attested_date_precision": "month",
+        "computed_advance_display": "1 calendar year ahead of the 1773 Annual Register imprint",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "16f390fedc1758257ba28d6cd2c29be83620e9ff4a0f2e9c3d9539237608dabb",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-16",
+          "author": "DRAgNEt editorial draft",
+          "summary": "Initial claim and evidence boundaries.",
+          "content_fingerprint": "9cc11b79bfbf1071dc51a1ef69c579e31f08c1edaa5b184b86107ded7d785e66"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-18",
+          "author": "DRAgNEt editorial review",
+          "summary": "Corrected claim wording or source metadata; prior review preserved for the old revision.",
+          "content_fingerprint": "16f390fedc1758257ba28d6cd2c29be83620e9ff4a0f2e9c3d9539237608dabb"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-11900-001-01",
+          "claim_id": "CLM-11900-001",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-16",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-11900-101",
+            "CERT-11900-201",
+            "CERT-11900-401"
+          ],
+          "findings": "Blind-first Pass 2 Red-Team audit (2026-12-16): verified primary archival scans, masthead/title-page dates (Traps A-D), verbatim ink transcriptions, and OED/Etymonline baselines for CLM-11900-001.",
+          "objections": [],
+          "material_fingerprint_at_review": "9cc11b79bfbf1071dc51a1ef69c579e31f08c1edaa5b184b86107ded7d785e66",
+          "evidence_fingerprints_at_review": {
+            "CERT-11900-101": "503639e214c49ffcf25da37981e0066761c0bff17c408b7b5275fedd2872f1d6",
+            "CERT-11900-201": "e4d436580fb4e8d480ad90edd6699844f8b86c0641ccf69abdd027a3dff7f65a",
+            "CERT-11900-401": "a97fd4320ccfc9185ced4f32496811b026d5a1e8a13e36c895d8d70256a6a263"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-11900-002",
+      "slug": "clm-11900-002",
+      "case_slug": "flabbergast",
+      "headword": "flabbergast",
+      "target_lexeme": "flabbergasted",
+      "case_section": "1784 Loyola and 1785 Grose establish early participial adjective and slang dictionary entry",
+      "short_label": "1784 Loyola and 1785 Grose verified",
+      "statement": "Loyola. A Novel. (1784, p. 151) verifies OED's earliest participial adjective witness ('so flabbergasted, that I owned the deception'), and Francis Grose's Classical Dictionary of the Vulgar Tongue (1785, leaf n84) supplies the earliest slang dictionary entry ('FLABAGASTED, confounded').",
+      "rationale": "Confirm the 1784-1785 bridge from fashionable 1772 periodical cant into London fiction and cant lexicography.",
+      "type": "attestation",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 20,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Both the 1784 novel and 1785 Grose dictionary entries are verified on primary scans.",
+        "does_not_establish": "Grose's 'FLABAGASTED' spelling does not prove an independent etymology separate from flabbergast.",
+        "remaining_uncertainty": "Authorship of Loyola. A Novel. (1784) remains anonymous."
+      },
+      "limitations": [
+        "1811 Lexicon Balatronicum and 1823 Egan Grose plates were off-leaf and quarantined as rejected_lead."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-11900-103",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1784 Loyola p. 151 ink 'flabbergaſted' verified on primary scan.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-301",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1785 Grose Classical Dictionary leaf n84 ink 'FLABAGASTED, confounded.' verified.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-402",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED Online baseline for flabbergasted, adj. (1784 Loyola).",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "96daa3fd0ad0f86b9a2cc2c59b322f9ce1ff7912488ee0f4c478a91f2bbe7515",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-16",
+          "author": "DRAgNEt editorial draft",
+          "summary": "Initial claim and evidence boundaries.",
+          "content_fingerprint": "96daa3fd0ad0f86b9a2cc2c59b322f9ce1ff7912488ee0f4c478a91f2bbe7515"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-11900-002-01",
+          "claim_id": "CLM-11900-002",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-16",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-11900-103",
+            "CERT-11900-301",
+            "CERT-11900-402"
+          ],
+          "findings": "Blind-first Pass 2 Red-Team audit (2026-12-16): verified primary archival scans, masthead/title-page dates (Traps A-D), verbatim ink transcriptions, and OED/Etymonline baselines for CLM-11900-002.",
+          "objections": [],
+          "material_fingerprint_at_review": "96daa3fd0ad0f86b9a2cc2c59b322f9ce1ff7912488ee0f4c478a91f2bbe7515",
+          "evidence_fingerprints_at_review": {
+            "CERT-11900-103": "9c14bf0fb34ff532ac05ea0ae3b46af546aaaf212101b48391877e2084e79452",
+            "CERT-11900-301": "6f0aa579ac90137291e4c6fe9df66751579ccf20696eda63a7430f594f64a61b",
+            "CERT-11900-402": "20042d4c700e4928e63ddaf779b44be680f91d4dd929761ce1f8e483a7bc546c"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-11900-003",
+      "slug": "clm-11900-003",
+      "case_slug": "flabbergast",
+      "headword": "flabbergast",
+      "target_lexeme": "Flabber-gasted",
+      "case_section": "1823 dialect record is Suffolk (Moor), correcting the Sussex slip",
+      "short_label": "1823 dialect record is Suffolk, not Sussex",
+      "statement": "Edward Moor's Suffolk Words and Phrases (1823, p. 127, leaf n156) records 'FLABBER-GASTED. Astonished—confused.—\"I'm wholly flabbergasted.\"', demonstrating that the 1823 dialect witness belongs to Suffolk (East Anglia) rather than Sussex.",
+      "rationale": "Correct the secondary 'Sussex' county attribution repeated in modern summaries.",
+      "type": "source_relationship",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 30,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Moor's 1823 glossary documents Suffolk usage of flabbergasted on p. 127.",
+        "does_not_establish": "It does not prove flabbergast originated in Suffolk rather than entering East Anglia from London cant.",
+        "remaining_uncertainty": "Whether an independent pre-1823 Sussex glossary ever recorded the word."
+      },
+      "limitations": [
+        "Does not preclude unrecorded oral use in southern English counties."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-11900-302",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Primary scan of Moor (1823) p. 127 (leaf n156) verified.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-404",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Etymonline baseline summary.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "6b9e616f8f2b68a87fb1e4c3fc07923db349fedc0563a002088b78d4445f7a34",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-16",
+          "author": "DRAgNEt editorial draft",
+          "summary": "Initial claim and evidence boundaries.",
+          "content_fingerprint": "3185be4c8e55d9e02b08c8b647cc7d8cf3add1b498518311b37b6ef46bb9e2ac"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-18",
+          "author": "DRAgNEt editorial review",
+          "summary": "Corrected claim wording or source metadata; prior review preserved for the old revision.",
+          "content_fingerprint": "6b9e616f8f2b68a87fb1e4c3fc07923db349fedc0563a002088b78d4445f7a34"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-11900-003-01",
+          "claim_id": "CLM-11900-003",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-16",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-11900-302",
+            "CERT-11900-404"
+          ],
+          "findings": "Blind-first Pass 2 Red-Team audit (2026-12-16): verified primary archival scans, masthead/title-page dates (Traps A-D), verbatim ink transcriptions, and OED/Etymonline baselines for CLM-11900-003.",
+          "objections": [],
+          "material_fingerprint_at_review": "3185be4c8e55d9e02b08c8b647cc7d8cf3add1b498518311b37b6ef46bb9e2ac",
+          "evidence_fingerprints_at_review": {
+            "CERT-11900-302": "601fe191547ac28ec381267f85e02156e00d249e9bf20a74e33b8a2b81a5107a",
+            "CERT-11900-404": "e214601074c7b0a186aeccb4734bf15a37f198d7d95fc278fc94c54f3c0d9573"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-11900-004",
+      "slug": "clm-11900-004",
+      "case_slug": "flabbergast",
+      "headword": "flabbergast",
+      "target_lexeme": "flabbergast / flappergasted / flabbergastation",
+      "case_section": "1822-1923 British literary, sporting slang, and regional dialect expansion",
+      "short_label": "1822-1923 British literary and dialect expansion",
+      "statement": "Between 1822 and 1923, flabbergast expanded across British sporting slang (Jon Bee 1823, 1825), jocular and literary prose (New Monthly Magazine 1822 'flabber-de-gasky'd', Barham 1838/1842, Hood 1846/1861, Surtees 1854 'flabbergaster', Punch 1856 'flabbergastation', Trollope 1858/1859), and regional dialect glossaries (Brockett 1825/1829 'flapper-ghasted', Baker 1854, Wright EDD 'flobbergrast', 'flabbergash', 'flambergast').",
+      "rationale": "Document the verified morphological and dialectal radiation of the word family across 19th-century Britain.",
+      "type": "attestation",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 40,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Verified morphological variants and regional dialect forms from 1822 through Wright's EDD (1900/1923).",
+        "does_not_establish": "Regional dialect variants like flapper-ghasted (1825) do not predate the 1772 London form.",
+        "remaining_uncertainty": "Whether flapper-ghasted represents folk-etymological reanalysis or an older northern blend."
+      },
+      "limitations": [
+        "CERT-11900-215 (Trollope 1859) reads double-b 'flabbergasted' in physical ink rather than single-b."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-11900-203",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1822 New Monthly Magazine 'flabber-de-gasky'd' verified.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-206",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1825 Jon Bee Sportsman's Slang p. 94 verified.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-303",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1825 Brockett FLAPPER-GHASTED verified.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-211",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1854 Surtees Handley Cross 'flabbergaster' verified.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-212",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1856 Punch 'flabbergastation' verified.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-215",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1859 Trollope The Bertrams p. 126 verified (double-b 'flabbergasted').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-306",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1854 Baker Northamptonshire FLABBERGASTED or FLAPPERGASTED verified.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-310",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Wright EDD flobbergrast verified.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "46331b05fa9d4d9be560c811e35a77c5b53daca3ee803a72b1851dff5693170f",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-16",
+          "author": "DRAgNEt editorial draft",
+          "summary": "Initial claim and evidence boundaries.",
+          "content_fingerprint": "46331b05fa9d4d9be560c811e35a77c5b53daca3ee803a72b1851dff5693170f"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-11900-004-01",
+          "claim_id": "CLM-11900-004",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-16",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-11900-203",
+            "CERT-11900-206",
+            "CERT-11900-303",
+            "CERT-11900-211",
+            "CERT-11900-212",
+            "CERT-11900-215",
+            "CERT-11900-306",
+            "CERT-11900-310"
+          ],
+          "findings": "Blind-first Pass 2 Red-Team audit (2026-12-16): verified primary archival scans, masthead/title-page dates (Traps A-D), verbatim ink transcriptions, and OED/Etymonline baselines for CLM-11900-004.",
+          "objections": [],
+          "material_fingerprint_at_review": "46331b05fa9d4d9be560c811e35a77c5b53daca3ee803a72b1851dff5693170f",
+          "evidence_fingerprints_at_review": {
+            "CERT-11900-203": "816b9d7c1d763641b4a891421944f805a1d8811c8b913e168f024ce92671f427",
+            "CERT-11900-206": "ef06f265e194eb84e9ecf3273d274e057af676da8f0ee201af1e6057c896b477",
+            "CERT-11900-211": "f692b526aa4c058d4587111882ad602bdf725d9f50313d7e08d8865019b2d67e",
+            "CERT-11900-212": "288be76e6984fdbcf090f3cfa4ad67825a2efc3e8b0dc84575f336c3b1d16d63",
+            "CERT-11900-215": "15acbec72fd5c3acbf846f6d25da2f6613ce67514839a9648cff6cfb2459f280",
+            "CERT-11900-303": "d4a185b1682c542cd9da9e9d72c0917ca6934685a5eef74d14863fea917f1b48",
+            "CERT-11900-306": "a4cbdb814f4ab319de666c74252695552600b650adf3e2514bc77de3c2d7d94d",
+            "CERT-11900-310": "81b31c11751e38d70550a7705ee149eef4722280b9d5c8c42a72582f1f245fb3"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-11900-005",
+      "slug": "clm-11900-005",
+      "case_slug": "flabbergast",
+      "headword": "flabbergast",
+      "target_lexeme": "flabbergasted",
+      "case_section": "1859-1900 American newspaper diffusion across Chronicling America",
+      "short_label": "1859-1900 US newspaper diffusion verified",
+      "statement": "Thirteen Library of Congress Chronicling America newspaper issues from October 21, 1859 (The Van Buren Press, Arkansas) and December 21, 1861 (Weekly Trinity Journal, California) through January 6, 1900 (The St. Johns Herald, Arizona) verify widespread nineteenth-century American print adoption of flabbergast and flabbergasted.",
+      "rationale": "Establish masthead-verified US print diffusion across South, West, Midwest, and Northeast newspapers.",
+      "type": "transmission",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 50,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Masthead-verified US newspaper attestations spanning 1859-1900 across seven states/territories.",
+        "does_not_establish": "It does not establish American coinage; the word was already established in London print by 1772.",
+        "remaining_uncertainty": "Earlier pre-1859 US newspaper reprints of British fiction may exist in unindexed weeklies."
+      },
+      "limitations": [
+        "Sampled from Chronicling America; not an exhaustive census of all US dailies."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-11900-108",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Oct. 21, 1859 The Van Buren Press masthead and ink verified.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-109",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Dec. 21, 1861 Weekly Trinity Journal masthead and ink verified.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-110",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "June 12, 1868 New-York Tribune masthead and ink verified.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-118",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "April 19, 1899 The Saint Paul Globe finite verb 'to flabbergast' verified.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-120",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Jan. 6, 1900 The St. Johns Herald masthead and ink verified.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "bc3a86e5cd571a86e72dc351ae2556cb93a7f10d58b9608001e81c60f1d342eb",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-16",
+          "author": "DRAgNEt editorial draft",
+          "summary": "Initial claim and evidence boundaries.",
+          "content_fingerprint": "bc3a86e5cd571a86e72dc351ae2556cb93a7f10d58b9608001e81c60f1d342eb"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-11900-005-01",
+          "claim_id": "CLM-11900-005",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-16",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-11900-108",
+            "CERT-11900-109",
+            "CERT-11900-110",
+            "CERT-11900-118",
+            "CERT-11900-120"
+          ],
+          "findings": "Blind-first Pass 2 Red-Team audit (2026-12-16): verified primary archival scans, masthead/title-page dates (Traps A-D), verbatim ink transcriptions, and OED/Etymonline baselines for CLM-11900-005.",
+          "objections": [],
+          "material_fingerprint_at_review": "bc3a86e5cd571a86e72dc351ae2556cb93a7f10d58b9608001e81c60f1d342eb",
+          "evidence_fingerprints_at_review": {
+            "CERT-11900-108": "9ba1540834ca94da8df4df253670bf87833e67b3f90ce0c224f37c036e4bd6f8",
+            "CERT-11900-109": "def726b95a7e6d0a6566262e5e78cfd6cc3f8c2c6bfbea2246b91cdf4ecc9cb9",
+            "CERT-11900-110": "f7c76b683e29623aededc570109220eaec8b52325506e58a113e1dcbb1844a7e",
+            "CERT-11900-118": "dc3adf81f216b30b93df4c1e5317ed1b19c2e2fd1e7643c72aac5514867d6cfa",
+            "CERT-11900-120": "923763f38c93429ee0871654c3cfe608eb22b6867f1bc1763e3189e39ac4ffce"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-11900-006",
+      "slug": "clm-11900-006",
+      "case_slug": "flabbergast",
+      "headword": "flabbergast",
+      "target_lexeme": "flabber / flappen + geest",
+      "case_section": "Falsification of Bailey 1735 'flabber' (long-s slabber) and Sewel 1735 Dutch 'flappen + geest'",
+      "short_label": "Bailey 1735 'flabber' is long-s slabber; Sewel 1735 unattested",
+      "statement": "Blind paleographic inspection falsifies Nathan Bailey's 1735 'flabber' donor lead (CERT-11900-316) as a long-s (ſ -> f) misreading of 'to ſlabber' ('slabber', to drool), and falsifies Willem Sewel's 1735 'flappen + geest' lead (CERT-11900-319) as absent from the cited leaf.",
+      "rationale": "Quarantine false pre-1772 donor-element citations under Traps A and B.",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 60,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Bailey (1735, leaf n284) prints 'to ſlabber' (no f-crossbar) and Sewel (1735, leaf n197) prints neither 'flappen' nor 'geest'.",
+        "does_not_establish": "It does not disprove English expressive compounding (flabby/flap + aghast) as a broader hypothesis.",
+        "remaining_uncertainty": "None regarding the physical ink on Bailey leaf n284 and Sewel leaf n197."
+      },
+      "limitations": [
+        "Applies specifically to the two falsified 1735 donor plates."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-11900-316",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Primary scan shows long-s 'ſlabber' (= slabber), not 'flabber'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-319",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Primary scan of Sewel leaf n197 shows 'FLABBY' and 'to FLAP', not 'flappen + geest'.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "1b711989322bcc2f36d98b48e953acaa0055bbe76bb5d1e3f6cbaca2b5c2ce70",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-16",
+          "author": "DRAgNEt editorial draft",
+          "summary": "Initial claim and evidence boundaries.",
+          "content_fingerprint": "1b711989322bcc2f36d98b48e953acaa0055bbe76bb5d1e3f6cbaca2b5c2ce70"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-11900-006-01",
+          "claim_id": "CLM-11900-006",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-16",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-11900-316",
+            "CERT-11900-319"
+          ],
+          "findings": "Blind-first Pass 2 Red-Team audit (2026-12-16): verified primary archival scans, masthead/title-page dates (Traps A-D), verbatim ink transcriptions, and OED/Etymonline baselines for CLM-11900-006.",
+          "objections": [],
+          "material_fingerprint_at_review": "1b711989322bcc2f36d98b48e953acaa0055bbe76bb5d1e3f6cbaca2b5c2ce70",
+          "evidence_fingerprints_at_review": {
+            "CERT-11900-316": "0ffb86e21e8892da5d37a56779f023366e1dc9851509379b8aa70ef57b512061",
+            "CERT-11900-319": "bdde469715d520f2398dabec4a17d8cd89e44e8098ea113a9320ae2ea54eb1f1"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-11900-007",
+      "slug": "clm-11900-007",
+      "case_slug": "flabbergast",
+      "headword": "flabbergast",
+      "target_lexeme": "flabbergast",
+      "case_section": "Origin remains uncertain; English expressive blend (flabby / flap + aghast) vs. Scots flabrigast",
+      "short_label": "Origin uncertain; English blend vs. Scots flabrigast",
+      "statement": "With 1735 'flabber' falsified, flabbergast remains of uncertain origin: an English jocular blend of flabby or flap + aghast is the strongest semantic model (supported by dialectal flapper-ghasted from 1825), while Scots flabrigast ('to gasconade', 1825 Jamieson Supplement) postdates 1772 by 53 years and cannot be the donor.",
+      "rationale": "Align etymological synthesis with verified chronology and falsification of 'flabber'.",
+      "type": "derivation",
+      "assessment": "inconclusive",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 70,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Chronological exclusion of Scots flabrigast (1825) and late-19th-century flapper ('panicking person'), and absence of any verified standalone pre-1772 donor compound.",
+        "does_not_establish": "It does not prove whether flabbergast was coined ex nihilo as 1772 Macaroni/London cant or adapted from an unrecorded oral blend.",
+        "remaining_uncertainty": "Origin remains genuinely uncertain pending pre-August 1772 manuscript or print evidence."
+      },
+      "limitations": [
+        "No pre-1772 attestation of the compound has been found."
+      ],
+      "resolution_criteria": [
+        "Discovery of a pre-August 1772 English or dialectal compound bridging flap/flabby + aghast."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-11900-314",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Skeat 1898 FLABBY (citing Bailey 1731).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-315",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Bailey 1735 FLAP.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-317",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Skeat 1898 AGHAST.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-304",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Jamieson 1879/1825 FLABRIGAST postdates 1772 by 53 years.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-405",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Quinion 2000 ruling out late-19th-c. flapper.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "1d30e488a95dd28393e6b4da3e8d1dcabd0592a1fb6bcbcb198ccdbee687e8bc",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-16",
+          "author": "DRAgNEt editorial draft",
+          "summary": "Initial claim and evidence boundaries.",
+          "content_fingerprint": "1d30e488a95dd28393e6b4da3e8d1dcabd0592a1fb6bcbcb198ccdbee687e8bc"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-11900-007-01",
+          "claim_id": "CLM-11900-007",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-16",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-11900-314",
+            "CERT-11900-315",
+            "CERT-11900-317",
+            "CERT-11900-304",
+            "CERT-11900-405"
+          ],
+          "findings": "Blind-first Pass 2 Red-Team audit (2026-12-16): verified primary archival scans, masthead/title-page dates (Traps A-D), verbatim ink transcriptions, and OED/Etymonline baselines for CLM-11900-007.",
+          "objections": [],
+          "material_fingerprint_at_review": "1d30e488a95dd28393e6b4da3e8d1dcabd0592a1fb6bcbcb198ccdbee687e8bc",
+          "evidence_fingerprints_at_review": {
+            "CERT-11900-304": "e075c4eda0083b736efd049c4102b009ff7e5cd61610bbff26dd37efb7a92ff5",
+            "CERT-11900-314": "e39742c768ca1ca56f891ba97b7d08c41cd509e0f4bffd6bcc8edd430d82f911",
+            "CERT-11900-315": "fcaac360c42834183b7a73cacf2b484fd2eba664a7034a0ff2eeb87740ece5cb",
+            "CERT-11900-317": "324ef7c07676d443da2df0ed595f257530463bb61833a76146145ea38b55a480",
+            "CERT-11900-405": "54cf69a75b6f544d13b2122d17b88d9842f9496a17172493ff9c915689395487"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-11900-008",
+      "slug": "clm-11900-008",
+      "case_slug": "flabbergast",
+      "headword": "flabbergast",
+      "target_lexeme": "flabbergast",
+      "case_section": "Pre-August 1772 archival boundary",
+      "short_label": "No verified English print witness before August 1772",
+      "statement": "Targeted pre-cutoff searches across 1650-July 1772 English periodicals, books, and dictionaries yielded zero verified witnesses of flabbergast or flabbergasted prior to The Town and Country Magazine (August 1772).",
+      "rationale": "Document the negative-evidence boundary separating the August 1772 debut from earlier 18th-century corpora.",
+      "type": "negative_evidence",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 80,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Absence of verified print attestations in searched pre-August 1772 English corpora.",
+        "does_not_establish": "It cannot rule out unindexed 1750-1772 private letters or provincial newspapers.",
+        "remaining_uncertainty": "Private correspondence or un-OCR'd London dailies from 1770-July 1772."
+      },
+      "limitations": [
+        "Limited to digitized open-access 18th-century collections."
+      ],
+      "resolution_criteria": [
+        "Any dated English letter, diary, or newspaper issue prior to August 1772 printing flabbergast."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-11900-101",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "August 1772 Town and Country Magazine explicitly introduces 'flabbergasted' alongside 'bored' as a new modish word.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-11900-316",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Falsified 1735 'flabber' false positive removed.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": {
+        "corpus_identity": "Internet Archive 18th-century books and periodicals (1650-1772), Chronicling America, and DRAgNEt BigQuery Historical Corpora",
+        "search_period": "1650-01-01 to 1772-07-31",
+        "search_method": "Keyword, phonetic, and dirty-OCR regex queries across open digitized periodicals and dictionaries",
+        "corpus_coverage": "Open-access digitized 18th-century books and periodicals",
+        "query_terms": [
+          "flabbergast",
+          "flabbergasted",
+          "flabagasted",
+          "flabergast"
+        ],
+        "search_date": "2026-12-16",
+        "known_limitations": [
+          "Paywalled Burney Collection newspapers and unindexed 1750-1772 private letters/diaries not exhaustively searched."
+        ],
+        "qualifying_results_count": 0
+      },
+      "content_fingerprint": "52483de493ce1f22992b675042d8fe2328618715af6ab9b4a38262b177d22d73",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-16",
+          "author": "DRAgNEt editorial draft",
+          "summary": "Initial claim and evidence boundaries.",
+          "content_fingerprint": "f6c7effa32baef0f6e60b6ec0eae26c1e4a6502bfec8428d49d21dba0d34594b"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-18",
+          "author": "DRAgNEt editorial review",
+          "summary": "Corrected claim wording or source metadata; prior review preserved for the old revision.",
+          "content_fingerprint": "52483de493ce1f22992b675042d8fe2328618715af6ab9b4a38262b177d22d73"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-11900-008-01",
+          "claim_id": "CLM-11900-008",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-scheduled-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-16",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-11900-101",
+            "CERT-11900-316"
+          ],
+          "findings": "Blind-first Pass 2 Red-Team audit (2026-12-16): verified primary archival scans, masthead/title-page dates (Traps A-D), verbatim ink transcriptions, and OED/Etymonline baselines for CLM-11900-008.",
+          "objections": [],
+          "material_fingerprint_at_review": "f6c7effa32baef0f6e60b6ec0eae26c1e4a6502bfec8428d49d21dba0d34594b",
+          "evidence_fingerprints_at_review": {
+            "CERT-11900-101": "503639e214c49ffcf25da37981e0066761c0bff17c408b7b5275fedd2872f1d6",
+            "CERT-11900-316": "0ffb86e21e8892da5d37a56779f023366e1dc9851509379b8aa70ef57b512061"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    }
+  ]
+}
