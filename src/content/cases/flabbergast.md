@@ -13,7 +13,7 @@ updatedDate: '2026-12-16'
 author: 'Joshua Callahan'
 authorCitation: 'Callahan, Joshua'
 keywords: ['flabbergast', 'eighteenth-century slang', 'etymology', 'historical lexicography', 'antedating', 'Town and Country Magazine']
-priorArtSummary: 'OED Online opens flabbergast, v. at 1773 in The Annual Register for 1772 (p. 191) and flabbergasted, adj. at 1784 in Loyola. A Novel., while Etymonline notes the 1772 vogue-word article and repeats a 1823 Sussex attribution. Blind primary-scan verification recovers the original August 1772 Town and Country Magazine printing reprinted by The Annual Register, confirms 1784 Loyola and 1785 Grose, corrects the 1823 dialect witness to Edward Moor''s Suffolk Words and Phrases, and falsifies Nathan Bailey''s 1735 flabber as a long-s misreading of slabber.'
+priorArtSummary: 'OED Online opens flabbergast, v. at 1773 in The Annual Register for 1772 (p. 191) and flabbergasted, adj. at 1784 in Loyola. A Novel., while Etymonline notes the 1772 vogue-word article and repeats a 1823 Sussex attribution. A Way with Words previously identified the issue; primary-scan verification confirms the August 1772 Town and Country Magazine printing reprinted by The Annual Register, confirms 1784 Loyola and 1785 Grose, corrects the 1823 dialect witness to Edward Moor''s Suffolk Words and Phrases, and falsifies Nathan Bailey''s 1735 flabber as a long-s misreading of slabber.'
 earliestKnownAttestation:
   label: 'Dictionary headword baseline (OED Online)'
   form: 'flabbergasted'
@@ -24,7 +24,7 @@ earliestKnownAttestation:
   url: 'https://www.oed.com/dictionary/flabbergast_v'
   certId: 'CERT-11900-201'
 earliestNewDiscovery:
-  label: 'Earliest verified print witness (-5 months vs. 1773 Annual Register imprint)'
+  label: 'Earliest verified print witness'
   summaryLabel: 'Original August 1772 periodical source'
   summaryNote: 'Verifies the August 1772 Town and Country Magazine essay ("On New Words" by Observator) reprinted by The Annual Register in 1773.'
   form: 'flabbergasted'
@@ -32,7 +32,7 @@ earliestNewDiscovery:
   year: 1772
   source: 'The Town and Country Magazine; or, Universal Repository of Knowledge, Instruction, and Entertainment, Vol. 4, p. 407, col. 1'
   location: 'London, England; Internet Archive'
-  antedatingSummary: '5 months earlier than the 1773 Annual Register imprint cited by the OED'
+  antedatingSummary: 'August 1772, before the 1773 Annual Register imprint cited by the OED'
   archiveUrl: 'https://archive.org/details/sim_town-and-country-magazine-or-universal-repository_1772-08_4/page/n16/mode/1up'
   certId: 'CERT-11900-101'
 establishedFacts:
@@ -100,12 +100,14 @@ reuseKit:
 
 ## 1. The August 1772 Periodical Source Behind the 1773 *Annual Register*
 
-*OED Online* (CERT-11900-401) opens *flabbergast*, v. at **1773** in *The Annual Register, or a View of the History, Politics, and Literature, for the Year 1772* (p. 191, col. 1, CERT-11900-201), which prints `"Observator"`'s satirical essay `"On New Words"`. Primary scan inspection of *The Town and Country Magazine* (**Vol. 4, August 1772**, [p. 407, col. 1](https://archive.org/details/sim_town-and-country-magazine-or-universal-repository_1772-08_4/page/n16/mode/1up), CERT-11900-101) verifies the original monthly London printing (`"Now we are flabbergasted and bored from morning to night—in the senate, at Cox's museum, at Ranelagh, and even at church"`), establishing the exact **August 1772** debut **5 months** ahead of the 1773 *Annual Register* imprint (CLM-11900-001).
+[A Way with Words](https://waywordradio.org/flabbergasted-origin-unknown/) identified the August 1772 magazine issue before this audit. This case verifies the page and the reprint; it does not claim discovery of the magazine witness. The scan used for the reprint is the Dublin corrected edition (1773), not the London impression. See its [title page](https://archive.org/details/s25id13210850/page/n5/mode/1up) and [p. 191](https://archive.org/details/s25id13210850/page/n497/mode/1up).
+
+*OED Online* (CERT-11900-401) opens *flabbergast*, v. at **1773** in *The Annual Register, or a View of the History, Politics, and Literature, for the Year 1772* (p. 191, col. 1, CERT-11900-201), which prints `"Observator"`'s satirical essay `"On New Words"`. Primary scan inspection of *The Town and Country Magazine* (**Vol. 4, August 1772**, [p. 407, col. 1](https://archive.org/details/sim_town-and-country-magazine-or-universal-repository_1772-08_4/page/n16/mode/1up), CERT-11900-101) verifies the original monthly London printing (`"Now we are flabbergasted and bored from morning to night—in the senate, at Cox's museum, at Ranelagh, and even at church"`), confirming an **August 1772** witness before the 1773 *Annual Register* imprint (CLM-11900-001).
 
 ## 2. Early Fiction, Slang Lexicography, and the 1823 Suffolk Correction
 
 - **1784–1785 Fiction and Cant Lexicography (CLM-11900-002):** *Loyola. A Novel.* (**1784**, [p. 151](https://archive.org/details/bim_eighteenth-century_loyola-a-novel_1784/page/n152/mode/1up), CERT-11900-103) verifies *OED*'s earliest participial adjective witness (`"even so flabbergasted, that I owned the deception"`), followed in **1785** by Francis Grose's *A Classical Dictionary of the Vulgar Tongue* ([leaf n84](https://archive.org/details/grosevulgartongue/page/n84/mode/2up), CERT-11900-301, `"FLABAGASTED, confounded"`).
-- **1823 Suffolk Correction (CLM-11900-003):** Modern summaries occasionally describe an 1823 dialect record from Sussex. Primary verification of Edward Moor's *Suffolk Words and Phrases* (**1823**, [p. 127](https://archive.org/details/suffolkwordsand00moorgoog/page/n155/mode/2up), CERT-11900-302) confirms the 1823 glossary witness is **Suffolk** (East Anglia): `"FLABBER-GASTED. Astonished—confused.—'I'm wholly flabbergasted.'"`
+- **1823 Suffolk Correction (CLM-11900-003):** Modern summaries occasionally describe an 1823 dialect record from Sussex. Primary verification of Edward Moor's *Suffolk Words and Phrases* (**1823**, [p. 127](https://archive.org/details/suffolkwordsand00moorgoog/page/n156/mode/2up), CERT-11900-302) confirms the 1823 glossary witness is **Suffolk** (East Anglia): `"FLABBER-GASTED. Astonished—confused.—'I'm wholly flabbergasted.'"`
 
 ## 3. Nineteenth-Century British Expansion and American Diffusion
 
@@ -120,4 +122,4 @@ Blind paleographic inspection falsified two Pass 1 donor leads (CLM-11900-006):
 - **Nathan Bailey (1735, leaf n284, CERT-11900-316):** The claimed verb `"flabber"` under `"To DRI'BBLE"` is a Trap B long-s (`ſ` → `f`) misreading of **`to ſlabber`** (*slabber*, `'to drool'`), with no crossbar on the initial `ſ`.
 - **Willem Sewel (1735, leaf n197, CERT-11900-319):** The claimed Dutch compound `"flappen + geest"` does not appear on the cited page (`p. 176`, which prints `FLABBY` and `to FLAP`).
 
-With 1735 *flabber* removed, the origin of *flabbergast* remains **uncertain** (CLM-11900-007). An English expressive blend of *flabby* or *flap* + *aghast* (paralleled by North Country *flapper-ghasted* from 1825) remains the strongest semantic model, while Scots *flabrigast* (`'to gasconade'`, Jamieson **1825** Supplement, CERT-11900-304) postdates 1772 by **53 years** and cannot be the donor. Targeted pre-cutoff searches across 1650–July 1772 English corpora yielded zero verified witnesses prior to August 1772 (CLM-11900-008).
+With 1735 *flabber* removed, the origin of *flabbergast* remains **uncertain** (CLM-11900-007). An English expressive blend of *flabby* or *flap* + *aghast* (paralleled by North Country *flapper-ghasted* from 1825) remains the strongest semantic model, while Scots *flabrigast* (`'to gasconade'`, Jamieson **1825** Supplement, CERT-11900-304) is recorded 53 years later; no evidence establishes it as a donor. Targeted pre-cutoff searches across 1650–July 1772 English corpora yielded zero verified witnesses prior to August 1772 (CLM-11900-008).

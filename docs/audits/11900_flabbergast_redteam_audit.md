@@ -18,3 +18,5 @@
 - **Falsified (`CERT-11900-319`):** Willem Sewel (1735, leaf n197, p. 176) prints `FLABBY` and `to FLAP`; neither `flappen` nor `geest` appears.
 - **Falsified off-leaf/cropped plates (`CERT-11900-104`, `106`, `107`):** Hosted plates captured adjacent leaves or gutter crops (`FLY` in 1811 *Lexicon Balatronicum*; `FLE` in 1823 Egan's *Grose*; p. 80 in 1825 *Sportsman's Slang* — superseded by verified p. 94 in `CERT-11900-206`).
 - **Retired Duplicate Editions (5):** `CERT-11900-102` (superseded by `201`), `105` and `205` (superseded by `302`), `202` (superseded by `103`), and `320` (superseded by `304`).
+
+[A Way with Words](https://waywordradio.org/flabbergasted-origin-unknown/) identified the August 1772 magazine issue before this audit. This case verifies the page and the reprint; it does not claim discovery of the magazine witness. The inspected Annual Register copy is the Dublin corrected edition (1773).
