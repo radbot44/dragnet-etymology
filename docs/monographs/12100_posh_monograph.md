@@ -2,7 +2,7 @@
 
 **Author:** Joshua Callahan (`DRAgNEt Historical Lexicography Lab`, Case 12100, `TGT-143`)
 **Date:** December 18, 2026
-**Corpus & Evidence Base:** 65 `agent_verified` Schema v3.0 citations; 45 pre-1931 composite `2400x1650` RGB WebP proof plates; 9 SHA-256 fingerprinted and independently reviewed claims (`CLM-12100-001` through `CLM-12100-009`).
+**Corpus & Evidence Base:** The citation and claim ledgers list sources and show the review status of each current revision.
 
 ## Abstract
 
@@ -16,11 +16,11 @@ The earliest verified English lexical stratum of *posh* belongs unambiguously to
 
 > `"he said he had not pawned it, but sold it, but he had not got the posh (which means money) yet... I asked if he was going to give me any thing to drink; he said, 'Don't I tell you I have not got the posh yet?' ... Cross-examined. Q. You understand what posh means very well? A. Yes; I live with my parents;"` (`CERT-12100-203`)
 
-Defense counsel's pointed cross-examination—treating familiarity with *posh* as an index of underworld association—shows that the noun was already established oral London flash in summer 1830. Over the next seven decades, primary scans document uninterrupted circulation across British and transatlantic cant:
+Defense counsel's pointed cross-examination—treating familiarity with *posh* as an index of underworld association—shows that the noun was already established oral London flash in summer 1830. Over the next seven decades, primary scans document use at intervals across British and transatlantic cant:
 
 - **"Ducange Anglicus", *The Vulgar Tongue* (2nd ed., 1859, pp. 26 & 52, `CERT-12100-305`, `CERT-12100-306`):** Enters `*POSH—a stiver, lowest piece of money` (marked with the asterisk siglum denoting retention from H. Brandon's 1839 cant glossary) and prints the flash ballad `"The Leary Man"` (1st ed. 1857, p. 41; 2nd ed. 1859, p. 52: `"Put up with no kieboshery, / But look well after poshery"`).
 - **John Camden Hotten, *The Slang Dictionary* (1865 ed., p. 204, `CERT-12100-307`; 1869 Large Paper ed., p. 204, `CERT-12100-308`):** Records both specific and general monetary senses (`"POSH, a halfpenny, or trifling coin. Also a generic term for money"`), notably without any `'dandy'` or `'stylish'` sense.
-- **Mid- and Late-Victorian Old Bailey & Street Witnesses (`CERT-12100-204`, `101`, `208`, `209`):** Henry Cadney's counterfeiting trial on **September 20, 1869** (`"Has Joe got any posh on him?—I said he had got a few shillings in his pocket"`, `CERT-12100-204`), a *Baltimore Sun* criminal-slang feature reprinted in Richmond's *Daily Dispatch* on **November 1, 1882** (`"'posh,' a small piece of coin;"`, Supplement p. 1, col. 4, `CERT-12100-101`), Montagu Williams's *Round London* (**1892**, p. 42: `"That sort of patter I was just speaking of is the thing to get the posh"`, `CERT-12100-208`), and the **February 6, 1893** Old Bailey trial of John James (`"it was not about the posh (that is a slang term for money)"`, p. 481, `CERT-12100-209`) prove continuous spoken currency down to Farmer and Henley's *Slang and Its Analogues* (Vol. V, **1902**, p. 261, `CERT-12100-310`).
+- **Mid- and Late-Victorian Old Bailey & Street Witnesses (`CERT-12100-204`, `101`, `208`, `209`):** Henry Cadney's counterfeiting trial on **September 20, 1869** (`"Has Joe got any posh on him?—I said he had got a few shillings in his pocket"`, `CERT-12100-204`), a *Baltimore Sun* criminal-slang feature reprinted in Richmond's *Daily Dispatch* on **November 1, 1882** (`"'posh,' a small piece of coin;"`, Supplement p. 1, col. 4, `CERT-12100-101`), Montagu Williams's *Round London* (**1892**, p. 42: `"That sort of patter I was just speaking of is the thing to get the posh"`, `CERT-12100-208`), and the **February 6, 1893** Old Bailey trial of John James (`"it was not about the posh (that is a slang term for money)"`, p. 481, `CERT-12100-209`) provide other dated examples, alongside Farmer and Henley's *Slang and Its Analogues* (Vol. V, **1902**, p. 261, `CERT-12100-310`).
 
 The 1908 editor printed vocabulary attributed to Whiter, including posh meaning half (pp. 164 and 170). She traced the material through Norwood’s papers and could not establish whether Johnson had the original or a copy. The spelling does not prove a historical vowel or a pre-1800 reading from an original manuscript.
 
@@ -36,9 +36,9 @@ The inspected 1923 Wodehouse printing reads “push”; the Project Gutenberg te
 
 The earliest verified unambiguous print witness of adjectival **`posh`** therefore stands in E. Charles Vivian's *The British Army from Within* (London: Hodder & Stoughton, **1914**, p. 86, `CERT-12100-212`), which describes pre-war Regular Army cavalrymen spending their pay on tailored `"posh" clothing` (`"'posh' being a term used to designate superior clothing, or articles of attire other than those issued by and strictly conforming to the regulations"`). Within a year of mobilization, Capt. W. H. L. Watson's *Adventures of a Despatch Rider* (**1915**, pp. 216–217, `CERT-12100-213`) recorded both nominalized class-pretension *posh* (`"a useless striving after gentlemanly culture"`) and the derived adjective **`poshy`** (`"a 'poshy' voice"`), before Arthur Ferrier's famous Royal Air Force cartoon in *Punch* (**September 25, 1918**, Vol. 155, p. 204, `CERT-12100-103`, `214`: `"Oh, yes, Mater, we had a posh time of it down there... It's slang for 'swish'!"`) broadcast the officer-mess adjective to civilian Britain and serialized romance fiction carried it into American newspapers (Ruby M. Ayres, *Omaha Daily Bee*, **February 21, 1922**, `CERT-12100-107`).
 
-## 3. Antedating *Poshed-Up* (`1920` vs. OED `1955`) and *Posh Up* (`1920` vs. Green `1930`)
+## 3. Early Newspaper Uses of Posh Up
 
-Rapid post-Armistice demobilization generated the participial adjective **`poshed-up`** and phrasal verb **`posh up`**, yielding two significant dictionary antedatings (`CLM-12100-003`, `CLM-12100-004`). Whereas OED3 (`poshed-up, adj.`, modified July 2023, `CERT-12100-408`) cites a **1955** issue of *The Times* as its earliest evidence—and *Green's Dictionary of Slang* (`CERT-12100-410`) dates `all poshed up` to October 29, 1921 (*Notes and Queries*) and verbal `posh (up)` to May/July 1930 (Brophy & Partridge, `CERT-12100-216`, `420`)—full-page Chronicling America newsprint inspection recovers a *Manchester Guardian* article reprinted in *The Bemidji Daily Pioneer* on **January 21, 1920** (p. 7, col. 2, `CERT-12100-104`):
+The January 1920 Bemidji reprint corroborates previously reported wording. It is not a new earliest occurrence: Garson O’Toole reported the November 1919 reprint and noted a separate August 1919 verb witness.
 
 
 
