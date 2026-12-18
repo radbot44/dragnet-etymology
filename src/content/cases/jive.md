@@ -66,6 +66,16 @@ originHypothesis:
   summary: 'Both leading etymological proposals rest on partial evidence: Kobès (1923) confirms the Wolof palatal verb ḌEV in form and semantics, yet no pre-1931 Senegambian-to-AAVE transmission print exists and modern creolist scholarship (McWhorter 2005) challenges Wolof-substrate survival on demographic and comparative Creole grounds. Conversely, English gibe/jibe supplies direct semantic adjacency and later 1943 convergence, but no pre-1931 primary source records an intermediate /b/ > /v/ phonological shift.'
   boundaryNote: 'Open-access pre-1928 corpora (Chronicling America, American Stories) do not index the major 1918–1927 African-American weeklies (Chicago Defender, Pittsburgh Courier, Baltimore Afro-American, Inter-State Tattler). Institutional microfilm inspection of those papers is required to test whether jive appeared in print before May 1926.'
 chronologyTimeline:
+  - date: 'August 10, 1924'
+    form: 'jive (verb)'
+    source: 'The Inter-State Tattler, p. 12, col. 2'
+    note: 'Scan-confirmed verb; previously reported by Stephen Goranson.'
+    certId: 'CERT-12000-107'
+  - date: 'March 27, 1925'
+    form: 'jive (noun)'
+    source: 'The Inter-State Tattler, p. 4, col. 5'
+    note: 'Scan-confirmed noun; previously reported by Stephen Goranson.'
+    certId: 'CERT-12000-108'
   - date: '1893–1896'
     form: 'gibe / jibe'
     source: 'Farmer & Henley, Slang and Its Analogues, Vol. III (p. 139) & Vol. IV (p. 48)'
@@ -84,12 +94,12 @@ chronologyTimeline:
   - date: 'May 14, 1926'
     form: 'jive (n.)'
     source: 'Frankie "Half-Pint" Jaxon, Hannah Fell in Love with My Piano (OKeh 8359, matrix 9690-A)'
-    note: 'Earliest verified noun attestation ("I can''t stand that kind of a jive!"); advertised in the Chicago Defender July 24, 1926.'
+    note: 'Early sound-recording witness to the noun ("I can''t stand that kind of a jive!"); advertised in the Chicago Defender July 24, 1926.'
     certId: 'CERT-12000-201'
   - date: 'July 16, 1928'
     form: 'Don''t jive me'
     source: 'Catalogue of Copyright Entries, Part 3: Musical Compositions, N.S. Vol. 23, No. 7, p. 749, entry 14132'
-    note: 'Earliest verified primary-scan print registration of the verb jive (Lill Hardin, E 696270, Chicago); Armstrong''s June 28, 1928 recording went unissued until Sept. 19, 1941.'
+    note: 'Contemporary federal print registration using the verb jive (Lill Hardin, E 696270, Chicago); Armstrong''s June 28, 1928 recording went unissued until Sept. 19, 1941.'
     certId: 'CERT-12000-206'
   - date: '1928'
     form: 'jive / jivin'' / jives / jiver'
@@ -111,6 +121,17 @@ chronologyTimeline:
     source: 'Cab Calloway (The Era, March 1934; Hepster''s Dictionary, 1938/1944) & Dan Burley (1944)'
     note: 'Codifies the semantic expansion from musical improvisation and teasing into swing, Harlem argot, and hipster vernacular.'
     certId: 'CERT-12000-411'
+featuredScanIds: ['CERT-12000-206', 'CERT-12000-207', 'CERT-12000-218']
+rejectedLeadIds: ['CERT-12000-104', 'CERT-12000-105', 'CERT-12000-106']
+openQuestions:
+  - 'Can the reported September 1924 noun citation and March 13, 1925 lead be verified in their original scans?'
+  - 'Can early evidence distinguish the proposed Wolof connection from an English development?'
+reuseKit:
+  wikipediaPrimaryRef: '<ref>{{cite news |newspaper=The Inter-State Tattler |date=August 10, 1924 |page=12 |url=https://dangerouspress.org/papers/inter-state-tattler/1924-08-10?page=12}}</ref>'
+  wikipediaGuidance: 'Credit Stephen Goranson for reporting the early examples. Distinguish the 1924 verb and the 1925 noun from the later recorded and literary witnesses.'
+  wiktionaryQuote: '1925 March 27, The Inter-State Tattler, p. 4, col. 5: “fall for your jive.”'
+  adsLDispatch: 'The linked original Inter-State Tattler scans corroborate Stephen Goranson’s earlier reports of the 1924 verb and the 1925 noun.'
+  oedSlipSummary: 'Early newspaper evidence: August 10, 1924 verb and March 27, 1925 noun, both previously reported by Stephen Goranson.'
 ---
 
 ## 1. Early Newspaper Evidence and Dictionary Baselines
