@@ -1,6 +1,8 @@
 # Case 11800 (`RUN-11800-hunky-dory`, `TGT-058`): *hunky-dory* — Pass 2 Blind Adversarial Red-Team Audit Report
 
-## 1. Audit Summary & Final Determination
+> Editorial note (December 18, 2026): This is the original audit. Revised claims are not covered by its approval; see the current case and claim ledger.
+
+## 1. Historical audit summary
 
 - **Run ID / Target**: `RUN-11800-hunky-dory` (`TGT-058`, headword `hunky-dory`, Block `11800`, `urban_immigrant_slang`).
 - **Reviewer Separation**: Proposer `gemini-scheduled-proposer` vs. Blind Red-Team Judge `gemini-scheduled-redteam`.
