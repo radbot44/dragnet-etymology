@@ -1,15 +1,15 @@
-# Pass 2 Blind Red-Team Audit Report: dingbat (TGT-069, Block 12500)
+# Pass 2 Blind Red-Team Audit Report: dingbat (TGT-069, Block 12400)
 
-- **Target:** `TGT-069` (`dingbat`, slug `dingbat`, block `12500`)
+- **Target:** `TGT-069` (`dingbat`, slug `dingbat`, block `12400`)
 - **Proposer:** `gemini-proposer` (4 separate shard ZIPs, 17 citations, 6 WebP proof plates)
-- **Red-Team Judge:** `gemini-redteam` (true blind inspection completed prior to reading `12500_dingbat_candidate_dossier.md`)
+- **Red-Team Judge:** `gemini-redteam` (true blind inspection completed prior to reading `12400_dingbat_candidate_dossier.md`)
 - **Verdict Status:** `STAGE_B_PACK_READY` (with transparent crop/reprint/unplated caveats)
 
 ## Summary Table
 
 | Cert ID | Date | Record Type | Pass 2 Verdict | Key Trap / Finding |
 | :--- | :--- | :--- | :--- | :--- |
-| `CERT-12400-101` | 1853-03-02 | `attestation` | **Uphold (`agent_verified`, `mdv=true`)** | Trap A reprint provenance: *Washington Telegraph* reprints *Carlisle Democrat* ("A Printer's Declaration"). Antedates 1858 by 5y 2m 11d; later than OED 1848 *Spirit of Jefferson*. |
+| `CERT-12400-101` | 1853-03-02 | `attestation` | **Uphold (`agent_verified`, `mdv=true`)** | Trap A reprint provenance: *Washington Telegraph* reprints *Carlisle Democrat* ("A Printer's Declaration"). Antedates 1858 by 5y 2m 11d; later than Quinion’s 1848 *Spirit of Jefferson*. |
 | `CERT-12400-104` | 1856-06-07 | `attestation` | **Uphold (`agent_verified`, `mdv=true`)** | Gold Country reprint (*Volcano Weekly Ledger*) with minor wording variants. |
 | `CERT-12400-105` | 1865-01-28 | `attestation` | **Uphold (`agent_verified`, `mdv=true`)** | Trap A dual-date: *Placer Herald* Jan. 28, 1865 prints Morris Island letter dated Dec. 5, 1864; explicit gloss `"our name for greenbacks"`. |
 | `CERT-12400-103` | 1866-04-07 | `attestation` | **Uphold (`agent_verified`, `mdv=true`)** | Quote diplomatically tightened to zoomed crop (`watch and ding bats`); ornament phrase sits below crop. |
