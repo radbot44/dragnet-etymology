@@ -1,0 +1,3 @@
+# Son of a Gun (TGT-159 / Case 12300)
+
+A blind two-pass audit anchors *son of a gun* in Queen Anne London print (*The British Apollo*, July 7–9, 1708, primary scan verified) supporting the January 27–31, 1705 *Observator* baseline. Admiral W. H. Smyth's 1867 naval broadside birth story is refuted chronologically. Mid-to-late-19th-century American newspapers preserve explicit land-military glosses (1853, 1874) alongside syntactic bleaching into comic verse (1858), adverbial intensifiers (1875), animal modifiers (1878, Florence, Ariz.), and sheriff notices (1888, corrected to $25). Proper-noun horse names (1893 *Sun*) are isolated as Trap C controls.

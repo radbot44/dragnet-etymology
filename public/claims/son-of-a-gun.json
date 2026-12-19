@@ -1,0 +1,372 @@
+{
+  "schema_version": "1.0",
+  "claim_ledger_id": "son-of-a-gun",
+  "case_slug": "son-of-a-gun",
+  "case_number": "Case 12300",
+  "target_id": "TGT-159",
+  "headword": "son of a gun",
+  "updated_at": "2026-12-19",
+  "summary_note": "Blind Pass 2 Red-Team audit confirming Queen Anne London 1705-1708 origin over Smyth's 1867 naval myth, verifying 19th-century land-military glosses and syntactic bleaching, applying Trap A/B ink and masthead corrections, and isolating Trap C proper-name controls.",
+  "claims": [
+    {
+      "id": "CLM-12300-001",
+      "slug": "clm-12300-001",
+      "case_slug": "son-of-a-gun",
+      "headword": "son of a gun",
+      "target_lexeme": "son of a gun, n.",
+      "case_section": "Section 1: Early 18th-century London print origin and refutation of Smyth (1867)",
+      "short_label": "1705-1708 Queen Anne London print predates Smyth (1867) naval myth",
+      "statement": "Primary-scan verification of The British Apollo (Vol. 1, Iss. 43, July 7-9, 1708, p. 3, col. 2) alongside the secondary-cited baseline in The Observator (Vol. 3, No. 83, Jan. 27-31, 1705, p. 1) establishes 'son of a gun' in early 18th-century London print, refuting Admiral W. H. Smyth's 1867 naval gun-deck birth legend by 159 years (primary scan) and 162 years (baseline).",
+      "rationale": "Chronological precedence rules out a late-19th-century Royal Navy etymological story as the documentary source of an idiom already rhyming with 'son' and 'bamboozle' in Queen Anne London.",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 10,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "The phrase appeared in London print by July 7-9, 1708 (verified primary ink) and is cited in The Observator in Jan. 27-31, 1705, predating Smyth (1867).",
+        "does_not_establish": "An antedating earlier than Jan. 27-31, 1705, or primary-scan inspection of the paywalled Burney Collection Observator leaf.",
+        "remaining_uncertainty": "The Burney Collection Observator scan remains pending institutional access."
+      },
+      "limitations": [
+        "CERT-12300-110 rests on a secondary transcription via Wordorigins.org pending primary Burney scan inspection."
+      ],
+      "resolution_criteria": [
+        "Inspect the primary Burney Newspapers Collection scan of The Observator Vol. 3, No. 83 (Jan. 27-31, 1705)."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-12300-101",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verified p. 3 physical ink ('You'r a Son of a Gun') and p. 1 masthead ('From Wednesday July 7th. to Friday July 9th. 1708.')."
+        },
+        {
+          "ref": "CERT-12300-110",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Establishes the Jan. 27-31, 1705 Observator baseline via Wordorigins.org."
+        },
+        {
+          "ref": "CERT-12300-111",
+          "relationship": "contradicts",
+          "directness": "direct",
+          "reason": "Smyth's 1867 Sailor's Word-Book folk etymology is chronologically falsified by 1705-1708 London print."
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12300-001-01",
+          "claim_id": "CLM-12300-001",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12300-101",
+            "CERT-12300-110",
+            "CERT-12300-111"
+          ],
+          "findings": "Verified p. 3 physical ink of The British Apollo (July 7-9, 1708) and p. 1 masthead via Vigrid. Refutes Smyth (1867) naval myth by 159 years on primary ink and 162 years on the 1705 Observator baseline.",
+          "objections": [],
+          "material_fingerprint_at_review": "bbc40dd28d3dd64494696b023736c51ea83f5593e9c528f998cde5aabae91b55",
+          "evidence_fingerprints_at_review": {
+            "CERT-12300-101": "5f0d127ecf713394943fa285bd8ad4413d2df4d2dab50e72f79fcd9cdaa191f9",
+            "CERT-12300-110": "3977e82dc3b1fd9c4b261d330cfa135b80b21fb60d302bb7575ec0a50ee21f09",
+            "CERT-12300-111": "5dbc282633b0c284aed44704f6393a70cf1bd6ed59087072085acc7a8b53f8dd"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "content_fingerprint": "bbc40dd28d3dd64494696b023736c51ea83f5593e9c528f998cde5aabae91b55",
+      "external_recognition": [],
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "gemini-proposer",
+          "summary": "Initial candidate claim derived from Pass 1 discovery dossier.",
+          "content_fingerprint": "bbc40dd28d3dd64494696b023736c51ea83f5593e9c528f998cde5aabae91b55"
+        }
+      ]
+    },
+    {
+      "id": "CLM-12300-002",
+      "slug": "clm-12300-002",
+      "case_slug": "son-of-a-gun",
+      "headword": "son of a gun",
+      "target_lexeme": "son of a gun, n.",
+      "case_section": "Section 2: Mid-19th-century land-military semantic hinges",
+      "short_label": "1853 and 1874 American print links phrase to 'soldier' / 'child of the army'",
+      "statement": "Verified 19th-century American newspaper scans preserve explicit land-military glosses connecting 'son of a gun' to soldiers rather than shipboard births: The Weekly Placer Herald (Jan. 22, 1853, p. 4) prints an Arab guide's reply 'I am not a soldier', and Wilmington Journal (Feb. 6, 1874, p. 1) glosses the phrase directly as 'a child of the army—a son of a gun'.",
+      "rationale": "Both witnesses underwent Trap B diplomatic ink corrections during Pass 2 blind verification ('traveler'/'soldier' in 1853; restored article 'a ' in 'a child of the army' in 1874).",
+      "type": "semantic",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 20,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "19th-century American readers and editors associated the idiom playfully and politically with soldiers and armies.",
+        "does_not_establish": "That the phrase originated solely from land-army camp followers rather than euphemistic rhyming slang.",
+        "remaining_uncertainty": "CERT-12300-102 p. 4 lacks a printed running date strip in the page crop; issue date derives from NDNP metadata."
+      },
+      "limitations": [
+        "Mid-19th-century puns illustrate perceived motivation rather than original 1705 coinage."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-12300-102",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Diplomatic ink corrected to single-l 'traveler' and 'soldier' ('a son of a gun'—'I am not a soldier')."
+        },
+        {
+          "ref": "CERT-12300-105",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "P. 1 masthead verified (Feb. 6, 1874); physical ink reads 'He is a child of the army—a son of a gun.'"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12300-002-01",
+          "claim_id": "CLM-12300-002",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12300-102",
+            "CERT-12300-105"
+          ],
+          "findings": "Trap B diplomatic ink verified on CERT-12300-102 (single-l 'traveler', 'soldier') and CERT-12300-105 (p. 1 masthead Feb. 6, 1874; restored 'a ' in 'a child of the army').",
+          "objections": [],
+          "material_fingerprint_at_review": "bee07c0608606aa8ccbb24619a66138beb6d14d5d62dd05ce00c0f4011bcb897",
+          "evidence_fingerprints_at_review": {
+            "CERT-12300-102": "9b6a23819a1cb467bd5054579efe21dcf9c7326f7f61edd51082d388a3dde4b3",
+            "CERT-12300-105": "dd18734f5bb545c564f737922fed124f2a1e6b329a28d545fcd41669490597d8"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "content_fingerprint": "bee07c0608606aa8ccbb24619a66138beb6d14d5d62dd05ce00c0f4011bcb897",
+      "external_recognition": [],
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "gemini-proposer",
+          "summary": "Initial candidate claim derived from Pass 1 discovery dossier.",
+          "content_fingerprint": "bee07c0608606aa8ccbb24619a66138beb6d14d5d62dd05ce00c0f4011bcb897"
+        }
+      ]
+    },
+    {
+      "id": "CLM-12300-003",
+      "slug": "clm-12300-003",
+      "case_slug": "son-of-a-gun",
+      "headword": "son of a gun",
+      "target_lexeme": "son of a gun, n. & adv.",
+      "case_section": "Section 3: Syntactic bleaching and expressive expansion (1858-1912)",
+      "short_label": "1858-1912 scans document comic, adverbial, animal, and sheriff-notice uses",
+      "statement": "Primary-scan American witnesses from 1858 through 1888—supplemented by two Vigrid-recovered 1912 pages—document the idiom's bleaching into comic verse (1858), Civil War-era playful epithet (1861), adverbial simile intensifier (1875), non-human expressive modifier for a mule (1878, Florence, Ariz. masthead corrected), and a sheriff's reward notice (1888, physical ink corrected to 'that I want' and '$25').",
+      "rationale": "Pass 2 blind inspection caught two substantive metadata/ink defects in Pass 1: the Arizona Citizen masthead place ('Florence, Pinal County, Arizona' rather than Tucson) and the Telegram-Herald reward ('I want' / '$25' rather than 'want' / '$50').",
+      "type": "attestation",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 30,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Broad syntactic and register expansion of 'son of a gun' across US regional print between 1858 and 1888, with 1912 Vigrid page recoveries.",
+        "does_not_establish": "Any pre-1705 attestation or complete 3-panel WebP staging for the 1912 Vigrid recoveries.",
+        "remaining_uncertainty": "CERT-12300-112 and CERT-12300-113 are externally linked after Vigrid recovery pending full 3-panel plate rendering."
+      },
+      "limitations": [
+        "CERT-12300-112 and CERT-12300-113 have masthead OCR confirmation via Vigrid without local WebP plates."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-12300-103",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Oct. 9, 1858 Shasta Courier comic verse scan verified."
+        },
+        {
+          "ref": "CERT-12300-104",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Oct. 3, 1861 Daily National Democrat playful epithet scan verified."
+        },
+        {
+          "ref": "CERT-12300-106",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "July 13, 1875 Van Buren Press p. 1 masthead verified ('cry like son Of a gun')."
+        },
+        {
+          "ref": "CERT-12300-107",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Mar. 22, 1878 Arizona Citizen p. 1 masthead verified (corrected to Florence, Pinal County, Ariz.)."
+        },
+        {
+          "ref": "CERT-12300-108",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Nov. 22, 1888 Telegram-Herald p. 1 masthead and ink verified ('that I want, and I will give $25')."
+        },
+        {
+          "ref": "CERT-12300-112",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Mar. 3, 1912 New-York Tribune recovered via Vigrid (masthead OCR verified)."
+        },
+        {
+          "ref": "CERT-12300-113",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Mar. 14, 1912 Nome Daily Nugget recovered via Vigrid (masthead OCR verified)."
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12300-003-01",
+          "claim_id": "CLM-12300-003",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12300-103",
+            "CERT-12300-104",
+            "CERT-12300-106",
+            "CERT-12300-107",
+            "CERT-12300-108",
+            "CERT-12300-112",
+            "CERT-12300-113"
+          ],
+          "findings": "Verified 1858-1888 proof plates, correcting Trap A masthead place on CERT-12300-107 to Florence, Pinal County, Ariz. and Trap B ink on CERT-12300-108 to 'that I want' / '$25'. Recovered 1912 CERT-12300-112 and CERT-12300-113 via Vigrid. Also fixed four diplomatic ink errors on CERT-12300-106 (\"Stubbs told me to cry like a son of a gun... and I did.\").",
+          "objections": [],
+          "material_fingerprint_at_review": "0a1f389e4a634bb06abcabc8fcb5893595ed268fa461ccf0f70dd5a0f8c0b76e",
+          "evidence_fingerprints_at_review": {
+            "CERT-12300-103": "e3fb3092ee18286a5730f2cc95ca50a4ea4d822886caf35e4ade48859a0fb072",
+            "CERT-12300-104": "6b2bace7f7ac2ca64499769c6a686e7a72033a386ae6362df0f17b7f4a922def",
+            "CERT-12300-106": "1bda415ef35a6ea0a0c5d3b1ce703e57b7f03899e6d47c86d77b5f466010cd62",
+            "CERT-12300-107": "29cf8920bae32f154d425cde5e52748a870fe108087f6f1df7c8fafd61af4c48",
+            "CERT-12300-108": "eb42dacb8954626cbbc79dd064e4b85c2afb34db987976e46eacccf916745955",
+            "CERT-12300-112": "18a6c4bd023c40643a13fd357bb9d3cfec279fb1cdcee9e3b0dbabb340c37501",
+            "CERT-12300-113": "aaf4e2e08ba759942ff56afaf5b9683e16688f9d54dd5fd3abcfb7de45c35ffe"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "content_fingerprint": "0a1f389e4a634bb06abcabc8fcb5893595ed268fa461ccf0f70dd5a0f8c0b76e",
+      "external_recognition": [],
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "gemini-proposer",
+          "summary": "Initial candidate claim derived from Pass 1 discovery dossier.",
+          "content_fingerprint": "0a1f389e4a634bb06abcabc8fcb5893595ed268fa461ccf0f70dd5a0f8c0b76e"
+        }
+      ]
+    },
+    {
+      "id": "CLM-12300-004",
+      "slug": "clm-12300-004",
+      "case_slug": "son-of-a-gun",
+      "headword": "son of a gun",
+      "target_lexeme": "Son of a Gun (proper noun)",
+      "case_section": "Section 4: Trap C proper-noun homograph exclusion",
+      "short_label": "1893 racehorse 'Son of a Gun' excluded as Trap C proper-name control",
+      "statement": "The Sun (New York, N.Y., Feb. 11, 1893, p. 8) mentions 'the Duke of Beaufort's colt Son of a Gun', which is retained strictly as a Trap C proper-noun homograph control (contextual_evidence) and excluded from idiomatic lexical evidence counts.",
+      "rationale": "Proper names derived from existing idioms must be separated from primary lexical attestations to avoid polluting corpus frequency or sense timelines.",
+      "type": "source_relationship",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 40,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "The Feb. 11, 1893 Sun reference names a thoroughbred colt rather than an idiomatic lexical use.",
+        "does_not_establish": "Any new sense or antedating for the idiom.",
+        "remaining_uncertainty": "None regarding proper-noun status."
+      },
+      "limitations": [],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-12300-109",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "P. 8 masthead verified (Feb. 11, 1893); proper-noun homograph control reclassified to contextual_evidence."
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12300-004-01",
+          "claim_id": "CLM-12300-004",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "structural"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12300-109"
+          ],
+          "findings": "Verified p. 8 masthead (Feb. 11, 1893) of The Sun. Proper-noun colt reference 'Son of a Gun' cleanly isolated as Trap C contextual_evidence control.",
+          "objections": [],
+          "material_fingerprint_at_review": "2863b04898901fc31f6cd052d840d8319574589f79bff6cb4df042ff38ddc732",
+          "evidence_fingerprints_at_review": {
+            "CERT-12300-109": "9ff762163e297145e8e7b41e1125df76aa3c4d58f6c4b5c634b51f58ffc10d53"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "content_fingerprint": "2863b04898901fc31f6cd052d840d8319574589f79bff6cb4df042ff38ddc732",
+      "external_recognition": [],
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "gemini-proposer",
+          "summary": "Initial candidate claim derived from Pass 1 discovery dossier.",
+          "content_fingerprint": "2863b04898901fc31f6cd052d840d8319574589f79bff6cb4df042ff38ddc732"
+        }
+      ]
+    }
+  ]
+}
