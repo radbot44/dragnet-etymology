@@ -1,0 +1,463 @@
+{
+  "schema_version": "1.0",
+  "claim_ledger_id": "devil-to-pay",
+  "case_slug": "devil-to-pay",
+  "case_number": "Case 12500",
+  "target_id": "TGT-160",
+  "headword": "devil to pay",
+  "updated_at": "2026-12-19",
+  "summary_note": "The undated broadside cannot predate 23 September 1729. The 1703 baseline stands, and the nautical evidence does not settle the origin.",
+  "claims": [
+    {
+      "id": "CLM-12500-001",
+      "slug": "clm-12500-001",
+      "case_slug": "devil-to-pay",
+      "headword": "devil to pay",
+      "target_lexeme": "devil to pay, phr.",
+      "case_section": "1. Trap A Audit of the Undated Kensington Broadside",
+      "short_label": "Kensington broadside: after 23 September 1729",
+      "statement": "The story strongly identifies Sir Thomas Colby; the undated printing cannot predate his death on 23 September 1729.",
+      "rationale": "The story strongly identifies Sir Thomas Colby; the undated printing cannot predate his death on 23 September 1729.",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 10,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "The story strongly identifies Sir Thomas Colby; the undated printing cannot predate his death on 23 September 1729.",
+        "does_not_establish": "This is a lower bound, not the publication date.",
+        "remaining_uncertainty": "This is a lower bound, not the publication date."
+      },
+      "limitations": [
+        "Exact day of broadside publication after 23 September 1729 remains undetermined."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-12500-001",
+          "relationship": "contradicts",
+          "directness": "direct",
+          "reason": "Undated colophon plate; internal text names Sir Thomos C--y of Kensington dying intestate with £200,000.",
+          "witness_note": null
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12500-001-01",
+          "claim_id": "CLM-12500-001",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12500-001"
+          ],
+          "findings": "Blind visual inspection of CERT-12500-001 confirms no printed year in colophon ('London: Printed for Nathanel West, near Shoreditch'). Text identifies 'Sir Thomos C--y' of Kensington dying without a will leaving £200,000, matching Sir Thomas Colby, 1st Baronet (d. 23 September 1729). Wing/EEBO [?1700] date is a 29-year catalog misdate; claim redating and rejection upheld.",
+          "objections": [],
+          "material_fingerprint_at_review": "b0159eeef635be2f07a8a059ff7001ad61083ecd0519bb9cf9ce422f4a376e81",
+          "evidence_fingerprints_at_review": {
+            "CERT-12500-001": "f355e88b19f16c86d4d95c88a8708a3d0caaae11deac6f0517e33fd84be7fe2e"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "content_fingerprint": "99890d65cac20db09377a00c9c241d680fdf974b1f9d61cc5f9cef32abed0503",
+      "external_recognition": [],
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial draft",
+          "summary": "Initial Pass 2 claim synthesis and blind-audited evidence boundaries.",
+          "content_fingerprint": "b0159eeef635be2f07a8a059ff7001ad61083ecd0519bb9cf9ce422f4a376e81"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Narrow evidentiary claims after independent source checks; preserve prior reviews.",
+          "content_fingerprint": "99890d65cac20db09377a00c9c241d680fdf974b1f9d61cc5f9cef32abed0503"
+        }
+      ]
+    },
+    {
+      "id": "CLM-12500-002",
+      "slug": "clm-12500-002",
+      "case_slug": "devil-to-pay",
+      "headword": "devil to pay",
+      "target_lexeme": "devil to pay, phr.",
+      "case_section": "2. Baseline Verification (1703)",
+      "short_label": "1703 print baseline",
+      "statement": "The reported 1703 passages contain a literal reckoning with Satan on p. 124 and figurative tavern debt on p. 138, which compares drinkers to sailors without using the caulking sense.",
+      "rationale": "The reported 1703 passages contain a literal reckoning with Satan on p. 124 and figurative tavern debt on p. 138, which compares drinkers to sailors without using the caulking sense.",
+      "type": "attestation",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 20,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "The reported 1703 passages contain a literal reckoning with Satan on p. 124 and figurative tavern debt on p. 138, which compares drinkers to sailors without using the caulking sense.",
+        "does_not_establish": "The plate verifies the imprint, not the quoted body text.",
+        "remaining_uncertainty": "The plate verifies the imprint, not the quoted body text."
+      },
+      "limitations": [
+        "Body pages pp. 124 and 138 could not be pulled live during Pass 2 because Vigrid returned HTTP 502."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-12500-002",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Title-page plate confirms 1703 London imprint; cached OCR attests both pp. 124 and 138.",
+          "witness_note": null
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12500-002-01",
+          "claim_id": "CLM-12500-002",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12500-002"
+          ],
+          "findings": "Title-page physical ink of CERT-12500-002 reads 'London, Printed in the Year, 1703.' Vigrid cached OCR confirms both 'have the Devil to pay one time or other' and 'had the Devil to pay with empty Pockets' with zero nautical imagery. Retains 1703 as earliest verified print baseline pending future retrieval of body pages pp. 124/138.",
+          "objections": [],
+          "material_fingerprint_at_review": "2caff05bc696bff8777e64fb6c7f05acb010e1fbfc36ba4a56b7e651c3e6e948",
+          "evidence_fingerprints_at_review": {
+            "CERT-12500-002": "58d25df478949cace2e447b326d99c77f81c5c5515e4de1ab99cef50d247fdd7"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "content_fingerprint": "56f5fd57ecbe7561673e60d53bb018c53d79691e752ddade2ead4b478e187752",
+      "external_recognition": [],
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial draft",
+          "summary": "Initial Pass 2 claim synthesis and blind-audited evidence boundaries.",
+          "content_fingerprint": "2caff05bc696bff8777e64fb6c7f05acb010e1fbfc36ba4a56b7e651c3e6e948"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Narrow evidentiary claims after independent source checks; preserve prior reviews.",
+          "content_fingerprint": "56f5fd57ecbe7561673e60d53bb018c53d79691e752ddade2ead4b478e187752"
+        }
+      ]
+    },
+    {
+      "id": "CLM-12500-003",
+      "slug": "clm-12500-003",
+      "case_slug": "devil-to-pay",
+      "headword": "devil to pay",
+      "target_lexeme": "devil, n. (alleged hull seam)",
+      "case_section": "3. What the Nautical Sources Show",
+      "short_label": "Later nautical explanations do not settle origin",
+      "statement": "The 1867 phrase entry names a seam while standalone DEVIL gives priming. The earlier 1783 Lemon entry describes the devil as a personage pitching the sides.",
+      "rationale": "The 1867 phrase entry names a seam while standalone DEVIL gives priming. The earlier 1783 Lemon entry describes the devil as a personage pitching the sides.",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": false,
+      "sort_order": 30,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "The 1867 phrase entry names a seam while standalone DEVIL gives priming. The earlier 1783 Lemon entry describes the devil as a personage pitching the sides.",
+        "does_not_establish": "This does not determine the origin of the phrase or establish that the seam name was never independently used.",
+        "remaining_uncertainty": "This does not determine the origin of the phrase or establish that the seam name was never independently used."
+      },
+      "limitations": [],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-12500-005",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "The page describes the seam under the phrase and priming under standalone DEVIL.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12500-007",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Corrected diplomatic ink quote from April 3, 1844 North-Carolina Standard confirms humorous double-meaning pun.",
+          "witness_note": null
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12500-003-01",
+          "claim_id": "CLM-12500-003",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12500-005",
+            "CERT-12500-007"
+          ],
+          "findings": "Blind plate inspection of Smyth & Belcher (1867) p. 245 (CERT-12500-005) confirms running header 'DETACHMENT — DEW-POINT 245' and standalone DEVIL entry defining only gunpowder priming, while the idiom entry hedges 'why only caulkers can tell'. Paired with CERT-12500-007 (1844 humorous 'pecuniary liability' gloss), Trap D folk-etymology rebuttal is upheld.",
+          "objections": [],
+          "material_fingerprint_at_review": "6c74803a564adb6aba5b049997b43d8f7e0fc2705ffd4b741fa987d41c61b8d9",
+          "evidence_fingerprints_at_review": {
+            "CERT-12500-005": "f3edbea4a2c8e149a2f775e2e6b21b1490ac8e722da70b41c2d1a1fa7b86e4bb",
+            "CERT-12500-007": "e48cf4dfce3a67606654b79fd6b5843993c657cb3e986eb42f3ed7ff00d347ea"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "content_fingerprint": "0ee242ce63e5a6c59735987bf499c172464dda6a8e904083ee10f85060ddf882",
+      "external_recognition": [],
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial draft",
+          "summary": "Initial Pass 2 claim synthesis and blind-audited evidence boundaries.",
+          "content_fingerprint": "6c74803a564adb6aba5b049997b43d8f7e0fc2705ffd4b741fa987d41c61b8d9"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Narrow evidentiary claims after independent source checks; preserve prior reviews.",
+          "content_fingerprint": "0ee242ce63e5a6c59735987bf499c172464dda6a8e904083ee10f85060ddf882"
+        }
+      ]
+    },
+    {
+      "id": "CLM-12500-004",
+      "slug": "clm-12500-004",
+      "case_slug": "devil-to-pay",
+      "headword": "devil to pay",
+      "target_lexeme": "devil to pay, phr.",
+      "case_section": "4. Augustan Pamphlet and Stage Diffusion (1727–1731)",
+      "short_label": "Use in pamphlets and on stage in 1727–1731",
+      "statement": "The phrase appears in a London political pamphlet title and a stage comedy in 1727–1731, before the 1783 nautical account cited here.",
+      "rationale": "The phrase appears in a London political pamphlet title and a stage comedy in 1727–1731, before the 1783 nautical account cited here.",
+      "type": "historical_context",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": false,
+      "sort_order": 40,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "The phrase appears in a London political pamphlet title and a stage comedy in 1727–1731, before the 1783 nautical account cited here.",
+        "does_not_establish": "These records do not establish when the longer nautical use began.",
+        "remaining_uncertainty": "These records do not establish when the longer nautical use began."
+      },
+      "limitations": [
+        "Title-page leaf n1 for CERT-12500-004 should replace the frontispiece engraving on a future plate refresh."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-12500-003",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Imprint MDCCXXVII and title-phrase 'The Devil to pay at St. James's' verified in ink.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12500-004",
+          "relationship": "supports",
+          "directness": "indirect",
+          "reason": "Frontispiece plate confirmed; cached OCR supplies 1731 title page and running headers.",
+          "witness_note": null
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12500-004-01",
+          "claim_id": "CLM-12500-004",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12500-003",
+            "CERT-12500-004"
+          ],
+          "findings": "CERT-12500-003 imprint ink verified as MDCCXXVII (1727), referencing 'The Devil to pay at St. James's'. CERT-12500-004 plate shows frontispiece engraving n0 (title-page swap deferred), with Vigrid OCR confirming Coffey & Mottley 1731 title page. Pre-nautical political/theatrical productivity upheld.",
+          "objections": [],
+          "material_fingerprint_at_review": "6928776303640b9c1489dc59cc3ba4c0ca23484c2322912acb4a43f6c25f9040",
+          "evidence_fingerprints_at_review": {
+            "CERT-12500-003": "73b03481942af496380216b428729a4a2d31a8adc73555986ecd54438a8f181b",
+            "CERT-12500-004": "f9786fb0d660015cf2a935247935d61039c0f3156feac9eeecbfa0c529f4757a"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "content_fingerprint": "8073aa7f849385c73e1b2929c2dcf1d973fe9347d670ec49f98e4f141794ac98",
+      "external_recognition": [],
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial draft",
+          "summary": "Initial Pass 2 claim synthesis and blind-audited evidence boundaries.",
+          "content_fingerprint": "6928776303640b9c1489dc59cc3ba4c0ca23484c2322912acb4a43f6c25f9040"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Narrow evidentiary claims after independent source checks; preserve prior reviews.",
+          "content_fingerprint": "8073aa7f849385c73e1b2929c2dcf1d973fe9347d670ec49f98e4f141794ac98"
+        }
+      ]
+    },
+    {
+      "id": "CLM-12500-005",
+      "slug": "clm-12500-005",
+      "case_slug": "devil-to-pay",
+      "headword": "devil to pay",
+      "target_lexeme": "þe deuil to pay / printer's devil",
+      "case_section": "5. Pre-1703 Middle English Precursor & American Folk Etymologies",
+      "short_label": "MS Douce 104 (c. 1427) uses ambiguous ME payen; 1834 printer's-devil anecdote rejected",
+      "statement": "The c. 1427 macaronic verse in MS Douce 104 ('þan her to serue þe deuil to pay') cannot be treated as a secure antedating of the Modern English idiom because Middle English payen commonly meant 'to please or satisfy'. Separately, the 1834 Arkansas Advocate 'printer's devil' origin story is a rejected folk etymology, while the July 13, 1826 Wilmingtonian attests an early American 'no pitch hot' pairing pending physical LoC scan retrieval.",
+      "rationale": "Preserves the syntactic-hinge distinction for MS Douce 104 and records BigQuery american_stories OCR confirmation for both 1826 and 1834 newspapers.",
+      "type": "semantic",
+      "assessment": "inconclusive",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 50,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Why MS Douce 104 is quarantined as contextual evidence and why the 1834 printing-office story is rejected.",
+        "does_not_establish": "Does not prove or disprove indirect semantic continuity between ME 'serue þe deuil to pay' and 1703 'have the Devil to pay'.",
+        "remaining_uncertainty": "Physical LoC scans for CERT-12500-008 (1826) and CERT-12500-009 (1834) remain deferred due to LoC HTTP 403/503 and Vigrid HTTP 502."
+      },
+      "limitations": [
+        "CERT-12500-006 is a 1939 CDL-restricted edition (external link only).",
+        "Physical scans for CERT-12500-008 and CERT-12500-009 remain deferred."
+      ],
+      "resolution_criteria": [
+        "Retrieval of physical Library of Congress page scans for The Wilmingtonian (July 13, 1826) confirming diplomatic ink for the 'no pitch hot' pairing.",
+        "Paleographic and lexical survey of pre-1700 Middle and Early Modern English corpora showing whether 'devil to pay' appears unambiguously in a debt/penalty sense prior to 1703."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-12500-006",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "1939 Carleton Brown edition of c. 1427 MS Douce 104, fol. 112v.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12500-008",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "BigQuery american_stories OCR hit at 1826-07-13; LoC scan deferred.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12500-009",
+          "relationship": "contradicts",
+          "directness": "indirect",
+          "reason": "BigQuery american_stories OCR confirms humorous printer's-devil folk etymology.",
+          "witness_note": null
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12500-005-01",
+          "claim_id": "CLM-12500-005",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12500-006",
+            "CERT-12500-008",
+            "CERT-12500-009"
+          ],
+          "findings": "CERT-12500-006 (1939 ed. of c. 1427 MS Douce 104) stays link-only (in-copyright) and ambiguous under ME payen ('please/satisfy'). CERT-12500-009 (1834 Arkansas Advocate) is properly rejected as printer's-devil folk etymology. CERT-12500-008 (1826 Wilmingtonian) retains contextual status from BigQuery american_stories pending live LoC scan retrieval.",
+          "objections": [],
+          "material_fingerprint_at_review": "e0ae6cdf95fdd3f157f2ce20315b5a54431f2d4d92faa77d666cc48de5b46ee0",
+          "evidence_fingerprints_at_review": {
+            "CERT-12500-006": "1fea21de8727625cb1626298d7a5af196ca056c6714542d07ab8cb25174c68f4",
+            "CERT-12500-008": "589c805f0c2505750b8f29be835b9702ed859b4054daf3685e1a80f8875b21f1",
+            "CERT-12500-009": "e6004e0cae66e3d2fb01e6e858f0154bc9b870dd58a22424881e5ed2e42c121f"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "content_fingerprint": "e0ae6cdf95fdd3f157f2ce20315b5a54431f2d4d92faa77d666cc48de5b46ee0",
+      "external_recognition": [],
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial draft",
+          "summary": "Initial Pass 2 claim synthesis and blind-audited evidence boundaries.",
+          "content_fingerprint": "e0ae6cdf95fdd3f157f2ce20315b5a54431f2d4d92faa77d666cc48de5b46ee0"
+        }
+      ]
+    }
+  ]
+}
