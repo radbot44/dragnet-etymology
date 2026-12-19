@@ -14,10 +14,10 @@ on:
         required: false
         default: '40'
       requeue_failed:
-        description: 'Move non-terminal items from failed/ back to outbox before polling'
+        description: 'Also requeue permanent failures; leave off for normal polling'
         required: false
         type: boolean
-        default: true
+        default: false
 
 concurrency:
   group: dragnet-drive-outbox-ingester
@@ -72,7 +72,7 @@ jobs:
           extra_flags=()
           if [ -n "$BUNDLE_NAME" ]; then
             extra_flags+=(--bundle-name "$BUNDLE_NAME")
-          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$REQUEUE_FAILED" != "false" ]; then
+          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$REQUEUE_FAILED" = "true" ]; then
             extra_flags+=(--requeue-failed)
           fi
           python3 scripts/poll_drive_outbox.py --max-jobs "$MAX_JOBS" --repo-dir "$GITHUB_WORKSPACE" "${extra_flags[@]}"
