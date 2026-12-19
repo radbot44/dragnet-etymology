@@ -4,7 +4,7 @@
 
 The Kensington broadside is undated. Its account of Sir Thomas Colby’s death cannot predate 23 September 1729 and does not antedate the 1703 citation.
 
-The submitted 1703 plate shows the imprint rather than the quoted body text. [Lemon (1783)](https://archive.org/stream/englishetymolog00lemogoog/englishetymolog00lemogoog_djvu.txt) records the longer expression as sailors’ speech. Smyth and Belcher (1867) record a seam interpretation within the phrase but do not settle its origin.
+The 1703 title-page plate establishes the imprint; separate plates now show the passages on pp. 124 and 138. [Lemon (1783)](https://archive.org/stream/englishetymolog00lemogoog/englishetymolog00lemogoog_djvu.txt) records the longer expression as sailors’ speech. Smyth and Belcher (1867) record a seam interpretation within the phrase but do not settle its origin.
 
 ## Chronological Synthesis
 
@@ -20,4 +20,4 @@ The submitted 1703 plate shows the imprint rather than the quoted body text. [Le
 
 ## Editorial correction
 
-Colby’s death on 23 September 1729 is a lower bound for the undated broadside, not its exact date. The 1703 plate verifies the imprint, not the quoted body text. The 1867 phrase entry documents a seam interpretation, not its origin; the headword omission cannot disprove independent seam usage. See the revised Case File for Lemon (1783).
+Colby’s death on 23 September 1729 is a lower bound for the undated broadside, not its exact date. The title-page plate verifies the imprint, and the two body-page plates verify the quotations separately. The 1867 phrase entry documents a seam interpretation, not its origin; the headword omission cannot disprove independent seam usage. See the revised Case File for Lemon (1783).

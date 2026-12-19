@@ -104,6 +104,8 @@ chronologyTimeline:
     certId: 'CERT-12500-005'
 featuredScanIds:
   - 'CERT-12500-002'
+  - 'CERT-12500-002A'
+  - 'CERT-12500-002B'
   - 'CERT-12500-001'
   - 'CERT-12500-005'
   - 'CERT-12500-007'
@@ -112,13 +114,11 @@ rejectedLeadIds:
   - 'CERT-12500-005'
   - 'CERT-12500-009'
 openQuestions:
-  - 'Pull cropped physical ink plates of pp. 124 and 138 of the 1703 Letters from the Dead to the Living once Vigrid returns online.'
-  - 'Retry LoC scans for CERT-12500-008 (The Wilmingtonian, July 13, 1826) and CERT-12500-009 (The Arkansas Advocate, Oct. 10, 1834).'
-  - 'Swap frontispiece plate (n0) for title-page leaf (n1) on CERT-12500-004 (1731 opera).'
+  - 'Verify the July 13, 1826 Wilmingtonian OCR lead (CERT-12500-008) against the original scan.'
 reuseKit:
   wikipediaPrimaryRef: '<ref>{{cite book |title=A Continuation or Second Part of the Letters from the Dead to the Living |year=1703 |location=London |pages=124, 138 |url=https://archive.org/details/bim_eighteenth-century_a-continuation-or-second_1703}}</ref>'
   wikipediaGuidance: 'Treat the Kensington broadside as undated, no earlier than September 1729; do not infer origin from the absence of a separate 1867 headword sense.'
-  wiktionaryQuote: 'See the 1703 baseline in the citation ledger; the current proof plate is of the title page, not the quoted body text.'
+  wiktionaryQuote: 'See the 1703 title page and printed passages on pp. 124 and 138 in the citation ledger.'
   adsLDispatch: 'The Kensington broadside cannot predate Colby’s death in 1729. The older 1703 dictionary citation is not antedated here.'
   oedSlipSummary: 'No antedating claimed. The Kensington broadside cannot support the older conjectural catalog date.'
 ---
@@ -131,16 +131,16 @@ The broadside describes a Kensington resident, “Sir Thomos C--y,” who had re
 
 ## 2. Baseline Verification (1703)
 
-The 1703 London edition remains the standard early Modern English print citation. [Dave Wilton](https://www.wordorigins.org/big-list-entries/devil-to-pay) gives a literal reckoning with Satan on p. 124 and a figurative tavern reckoning, with a simile about sailors, on p. 138. The quoted body passages are supported here by prior scholarship and OCR; the plate verifies the imprint, not the body text.
+The 1703 London edition remains the standard early Modern English print citation. [Dave Wilton](https://www.wordorigins.org/big-list-entries/devil-to-pay) gives a literal reckoning with Satan on p. 124 and a figurative tavern reckoning, with a simile about sailors, on p. 138. The title plate (CERT-12500-002) verifies the imprint; separate original-print plates show p. 124 (CERT-12500-002A) and p. 138 (CERT-12500-002B).
 
 ## 3. What the Nautical Sources Show
 
 George William Lemon’s [English Etymology (1783), under PAY the ship’s sides](https://archive.org/stream/englishetymolog00lemogoog/englishetymolog00lemogoog_djvu.txt), records the longer form with “no pitch hot” as common among sailors, and interprets the devil as a personage pitching the ship’s sides. [Pascal Tréguer](https://wordhistories.net/2017/09/28/devil-to-pay-origin/) previously discussed this evidence. The 1867 Sailor’s Word-Book instead names a seam in its phrase entry, although standalone DEVIL on the same page gives only a kind of gunpowder priming. The earlier non-caulking uses favor later nautical wordplay, but the sources do not establish the original coinage or rule out separate use of the seam name.
 
-On `CERT-12500-007` (*The North-Carolina Standard*, Raleigh, NC, April 3, 1844, p. 1), blind reading of the physical column ink restores Gansevoort Melville's exact mock-genteel paraphrase omitting words skipped in Pass 1: *"There is no pitch hot, and the devil to pay." In plain English, "There is a pecuniary liability due to the old gentleman, and no bituminous matter, of the proper temperature, wherewith to liquidate the obligation."*
+The *North-Carolina Standard* reprinted Gansevoort Melville’s mock-genteel paraphrase on April 3, 1844 (`CERT-12500-007`):
 
-## 4. Deferred Retries & Caveats
+> If one of these exquisites wished to express the idea contained in the home-spun adage, "There is no pitch hot, and the devil to pay," he would say, "There is a pecuniary liability due to the old gentleman, and no bituminous matter, of the proper temperature, wherewith to liquidate the obligation."
 
-- **CERT-12500-002 (1703)**: Pull physical body-page plates of pp. 124 and 138 once Vigrid returns online (HTTP 502 during Pass 2).
-- **CERT-12500-004 (1731)**: Replace engraved frontispiece (`n0`) with printed title-page leaf (`n1`) to verify `MDCCXXXI` in plate ink.
-- **CERT-12500-008 (1826-07-13)** & **CERT-12500-009 (1834-10-10)**: BigQuery `american_stories` confirmed both OCR rows; physical LoC scans remain deferred after HTTP 403/503 and Vigrid HTTP 502.
+## 4. Later Witnesses and the Remaining Scan Lead
+
+The 1731 opera’s printed title leaf carries the MDCCXXXI imprint (CERT-12500-004). An October 10, 1834 *Arkansas Advocate* plate shows the opening of a printer’s-devil origin story (CERT-12500-009), which documents the explanation’s circulation, not the phrase’s origin. The July 13, 1826 *Wilmingtonian* (CERT-12500-008) remains an OCR lead.
