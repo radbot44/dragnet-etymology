@@ -102,12 +102,13 @@
       "catalog_year": 1853,
       "masthead_year": 1853,
       "linguistic_note": "Money/small-coin sense framed inside quotation marks in a mock 'Printer's Declaration' reprinted from the Carlisle (Pa.) Democrat.",
-      "analysis_notes": "Blind Red-Team upheld: masthead reads 'WASHINGTON, ARKANSAS, WEDNESDAY, MARCH 2, 1853.' Trap A reprint provenance verified on left column strip: 'A Printer's Declaration' reprints Gen. Boyer's piece from the Carlisle (Pa.) Democrat; earliest witness in the surviving reprint chain ahead of 1856 Volcano Weekly Ledger and 1858 Freeman's Champion, though later than OED's July 25, 1848 Spirit of Jefferson monetary baseline.",
+      "analysis_notes": "Blind Red-Team upheld: masthead reads 'WASHINGTON, ARKANSAS, WEDNESDAY, MARCH 2, 1853.' Trap A reprint provenance verified on left column strip: 'A Printer's Declaration' reprints Gen. Boyer's piece from the Carlisle (Pa.) Democrat; earliest witness in the surviving reprint chain ahead of 1856 Volcano Weekly Ledger and 1858 Freeman's Champion, though later than Michael Quinion’s July 25, 1848 Spirit of Jefferson monetary baseline.",
       "scan": {
         "hosted_path": "/scans/dingbat/CERT-12400-101.3196a49b7026c7ff3c40c6313a35cfdad84b4f90b1bfa9f467cf372ffdbd69be.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1853; US public domain."
-      }
+      },
+      "stemma_cluster_id": "stemma-12400-carlisle-printers-declaration"
     },
     {
       "id": "CERT-12400-104",
@@ -140,7 +141,8 @@
         "hosted_path": "/scans/dingbat/CERT-12400-104.a4f6963a5a4f03df0dbcf18dea23e344a2a8a3cdd9cb54ef886b716862165c5c.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1856; US public domain."
-      }
+      },
+      "stemma_cluster_id": "stemma-12400-carlisle-printers-declaration"
     },
     {
       "id": "CERT-12400-102",
@@ -228,15 +230,15 @@
       "source_publication": "Shasta Courier (Shasta, Cal.)",
       "source_url": "https://www.loc.gov/resource/sn82015099/1866-04-07/ed-1/?sp=2",
       "source_archive": "Library of Congress / Chronicling America",
-      "page_and_column": "p. 2, col. 2",
-      "verbatim_quote": "At the grand \"reception\" of the 1st of April wedding party, given at the Empire Hotel on Monday evening last, Captain Kidd was presented with the watch and ding bats worn by the groom on the occasion of the wedding. ... Sir:—I have the honor to present this valuable watch and ding bats to Captain Kidd, the bell wether of Shasta.",
+      "page_and_column": "p. 2, col. 3",
+      "verbatim_quote": "At the grand \"reception\" of the 1st of April wedding party, given at the Empire Hotel on Monday evening last, Captain Kidd was presented with the watch and ding bats worn by the groom on the occasion of the wedding. ... Sir:—I have the honor to present this valuable watch and ding bats to Captain Kidd, the bell wether of Shasta. ... whereupon he became the recipient of the valuable ornaments.",
       "masthead_date_verified": true,
       "catalog_year": 1866,
       "masthead_year": 1866,
       "linguistic_note": "The spoof groups ding bats with a watch, but does not identify the objects or establish a typographic connection.",
-      "analysis_notes": "The visible plate confirms the expression “watch and ding bats” in a mock wedding.",
+      "analysis_notes": "The expanded crop shows both “valuable watch and ding bats” and “whereupon he became the recipient of the valuable ornaments.” The passage does not identify the objects or connect this use to typography.",
       "scan": {
-        "hosted_path": "/scans/dingbat/CERT-12400-103.77d2277a763750ab68afb9e56fbab486ee862593d80c32fe9a10d2c17442bf8f.webp",
+        "hosted_path": "/scans/dingbat/CERT-12400-103.0d474e48995cb5e51ba32befa6dd3798b4bdff8fb12463f75254673faf528ce2.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1866; US public domain."
       }
@@ -498,9 +500,42 @@
       "catalog_year": 1899,
       "masthead_year": 1899,
       "linguistic_note": "The text explicitly glosses one use as a headache, without establishing intoxication or a hangover.",
-      "analysis_notes": "Blind Red-Team upheld with crop caveat: zoomed ink for 'Elasticity of English.' (credited to N. Y. Commercial Advertiser) is crisp and verified verbatim; however, the top proof-plate strip cropped above the newspaper's title masthead, so publication identity and date 1899-07-21 rely on the LOC IIIF resource identifier (sn84022980/1899-07-21/ed-1/?sp=4).",
+      "analysis_notes": "The page-four crop shows the reprinted article and headache gloss. The front-page masthead from the same issue (CERT-12400-202A) establishes the newspaper and July 21, 1899 date.",
       "scan": {
         "hosted_path": "/scans/dingbat/CERT-12400-202.222b8236bb0349efd6e0f09bd7258e461bcd53ccbc4ad0c4868d2a1321cb8ddf.webp",
+        "rights_status": "us_public_domain_pre_1931",
+        "rights_note": "Published 1899; US public domain."
+      }
+    },
+    {
+      "id": "CERT-12400-202A",
+      "slug": "cert-12400-202a",
+      "case_slug": "dingbat",
+      "headword": "dingbat",
+      "attested_form": "THE MONTICELLONIAN (July 21, 1899 masthead)",
+      "record_type": "contextual_evidence",
+      "record_subtype": "issue_masthead",
+      "verification_level": "agent_verified",
+      "verified_by_agent": "chatgpt-dingbat-primary-review",
+      "human_verified_by": null,
+      "human_verified_date": null,
+      "external_recognition": null,
+      "publication_year": 1899,
+      "sort_date": "1899-07-21",
+      "date_display": "July 21, 1899",
+      "short_gloss": "Issue masthead and date anchor for page 4",
+      "source_publication": "The Monticellonian (Monticello, Ark.)",
+      "source_url": "https://www.loc.gov/resource/sn84022980/1899-07-21/ed-1/?sp=1",
+      "source_archive": "Library of Congress / Chronicling America",
+      "page_and_column": "p. 1 masthead (Vol. XXX, No. 30; issue date anchor for p. 4 CERT-12400-202)",
+      "verbatim_quote": "THE MONTICELLONIAN. PRICE, $1.00 A YEAR. MONTICELLO, ARKANSAS, FRIDAY, JULY 21, 1899. VOL. XXX.—NO. 30.",
+      "masthead_date_verified": true,
+      "catalog_year": 1899,
+      "masthead_year": 1899,
+      "linguistic_note": "Issue identity and date only; not a separate lexical attestation.",
+      "analysis_notes": "Front-page masthead corroborates the same issue as the page-four article in CERT-12400-202.",
+      "scan": {
+        "hosted_path": "/scans/dingbat/CERT-12400-202A.039f05dbf19b61bbd75bc8ac7507ae9ee50e2169a105cc667942b144982a64db.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1899; US public domain."
       }

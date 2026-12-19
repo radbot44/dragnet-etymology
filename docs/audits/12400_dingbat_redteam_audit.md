@@ -33,3 +33,5 @@
 - `candidate_hits_cache` (1750–1930, 43 hits): confirmed 1811 & 1823 Grose *Ding Bot* entries; remaining pre-1853 hits were OCR word-breaks (`sending bat`, `finding bat`, `ding but`, `cling but`).
 - `american_stories` (1830–1860, 30 hits): zero genuine pre-1853 attestations (all 30 were OCR word-break false positives such as `bedding bath`, `including bath`, `Riding BATS`).
 - Phonetic check: `score_phonetics_and_variants("dingbat", "ding bot")` confirms skeleton `TNPT`, edit distance `0`, chronological gap `+27` years, yet semantic continuity remains unproved.
+
+**Plate update:** The enlarged CERT-12400-103 crop shows “valuable ornaments” without identifying the objects. New CERT-12400-202A independently supplies the front-page date for the page-four Monticellonian quotation; earlier notes refer to the original cropped plate.

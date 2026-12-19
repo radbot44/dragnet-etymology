@@ -29,3 +29,7 @@
 ## Editorial correction
 
 Colby’s death on 23 September 1729 is a lower bound for the undated broadside, not its exact date. The 1703 plate verifies the imprint, not the quoted body text. The 1867 phrase entry documents a seam interpretation, not its origin; the headword omission cannot disprove independent seam usage. See the revised Case File for Lemon (1783).
+
+### Follow-up on the proof plates
+
+The 1844 reprint introduces its paraphrase with “he would say,” not “In plain English,” as previously reported. The 1703 body-page plates, 1731 title leaf and 1834 Arkansas Advocate plate resolve those scan gaps. The 1826 Wilmingtonian remains an OCR lead.

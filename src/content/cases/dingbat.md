@@ -49,8 +49,8 @@ earliestNewDiscovery:
 establishedFacts:
   - 'Washington Telegraph (March 2, 1853, p. 1, col. 2, CERT-12400-101) reprints Gen. Boyer''s "A Printer''s Declaration" from the Carlisle (Pa.) Democrat with verbatim "first continental ''dingbat''", reprinted again in Volcano Weekly Ledger (June 7, 1856, CERT-12400-104).'
   - 'The Placer Herald (January 28, 1865, p. 2, col. 3, CERT-12400-105) prints a Morris Island, S.C. letter dated December 5, 1864 explicitly glossing "ding bats" as "our name for greenbacks".'
-  - 'Shasta Courier (April 7, 1866, p. 2, col. 2, CERT-12400-103) prints "watch and ding bats" in a wedding spoof, apparently describing accessories or trinkets without specifying what they were.'
-  - 'The Monticellonian (July 21, 1899, p. 4, col. 5, CERT-12400-202, from N. Y. Commercial Advertiser) verifies "horrible case of the ''ding-bats''" for headache (with top masthead strip cropped in the Pass 1 proof plate).'
+  - 'Shasta Courier (April 7, 1866, p. 2, col. 3, CERT-12400-103) prints "watch and ding bats" in a wedding spoof, apparently describing accessories or trinkets without specifying what they were.'
+  - 'The Monticellonian (July 21, 1899, p. 4, col. 5, CERT-12400-202, from N. Y. Commercial Advertiser) verifies "horrible case of the ''ding-bats''" for headache (date corroborated by the front-page masthead, CERT-12400-202A).'
   - 'Three Trap B/C false positives (CERT-12400-401 fictional name Ding Bat, CERT-12400-402 surname Mr. Dingbat, CERT-12400-404 column-wrap Spal-ding Bat) are formally excluded as rejected_lead.'
 originHypothesis:
   label: 'Origin unresolved'
@@ -74,7 +74,7 @@ chronologyTimeline:
     certId: 'CERT-12400-105'
   - date: 'Apr. 7, 1866'
     form: 'ding bats'
-    source: 'Shasta Courier (Shasta, Cal., p. 2, col. 2)'
+    source: 'Shasta Courier (Shasta, Cal., p. 2, col. 3)'
     note: 'Apparently accessories or trinkets in a wedding spoof ("watch and ding bats").'
     certId: 'CERT-12400-103'
   - date: 'Jan. 12, 1895'
@@ -94,6 +94,7 @@ featuredScanIds:
   - 'CERT-12400-103'
   - 'CERT-12400-201'
   - 'CERT-12400-202'
+  - 'CERT-12400-202A'
 rejectedLeadIds:
   - 'CERT-12400-301'
   - 'CERT-12400-302'
@@ -112,11 +113,13 @@ reuseKit:
 
 # Dingbat: Tracing the 1853–1899 American Print-Trade, Currency, Ornament, and Malaise Branches
 
-This Case 12400 study audits seventeen nineteenth- and early-twentieth-century citations for *dingbat* (`TGT-069`), anchored by six primary-scan proof plates verified blindly under DRAgNEt's two-pass Red-Team protocol. While the *Oxford English Dictionary* baseline remains July 19, 1838 (*Boston Morning Post*, mixed alcoholic drink) and the earliest reported monetary citation remains July 25, 1848 (*Spirit of Jefferson*), the verified proof plates establish a crisp semantic branching timeline across nineteenth-century American print:
+The initial two-pass audit covered seventeen citation records and six proof plates. This edition adds one issue-date anchor and replaces the Shasta crop with a wider view. While the *Oxford English Dictionary* baseline remains July 19, 1838 (*Boston Morning Post*, mixed alcoholic drink) and the earliest reported monetary citation remains July 25, 1848 (*Spirit of Jefferson*), the verified proof plates establish a crisp semantic branching timeline across nineteenth-century American print:
 
 1. **Print-Trade Monetary Reprint Chain (`CLM-12400-001`):** On March 2, 1853, the *Washington Telegraph* (Washington, Ark., Vol. XIII, No. 9, p. 1, col. 2, `CERT-12400-101`) reprinted Gen. Boyer's mock "A Printer's Declaration" from the *Carlisle (Pa.) Democrat*: *"They have refused time and again to pay us the first continental 'dingbat,' although repeatedly called upon to do so."* Three years later, California's *Volcano Weekly Ledger* (June 7, 1856, Vol. 1, No. 33, p. 1, col. 3, `CERT-12400-104`) reprinted the same declaration, confirming national print-trade circulation ahead of the unplated May 13, 1858 *Freeman's Champion* auction lead (`CERT-12400-102`).
 2. **Civil War Greenbacks Gloss (`CLM-12400-002`):** *The Placer Herald* (Auburn, Cal., January 28, 1865, p. 2, col. 3, `CERT-12400-105`) published a Union soldier's letter from Morris Island, S.C. dated December 5, 1864 containing an explicit parenthetical definition: *"hope to make some 'ding bats,' (our name for greenbacks)."*
-3. **Ornament / Trinket Sense (`CLM-12400-003`):** The *Shasta Courier* (Shasta, Cal., April 7, 1866, p. 2, col. 2, `CERT-12400-103`) records *"the watch and ding bats worn by the groom"* in a mock wedding reception, without identifying the objects or establishing a link to the typographic sense.
+3. **Ornament / Trinket Sense (`CLM-12400-003`):** The *Shasta Courier* (Shasta, Cal., April 7, 1866, p. 2, col. 3, `CERT-12400-103`) records *"the watch and ding bats worn by the groom"* in a mock wedding reception, without identifying the objects or establishing a link to the typographic sense. The expanded crop also calls them “valuable ornaments.”
 4. **Headache / Malaise Sense (`CLM-12400-004`):** *The Monticellonian* (Monticello, Ark., July 21, 1899, p. 4, col. 5, `CERT-12400-202`, reprinting *N. Y. Commercial Advertiser*) documents *"a horrible case of the 'ding-bats'"*, explicitly glossed as a headache, alongside 1895 New Haven regional commentary (`CERT-12400-201`).
 5. **OCR false lead (CLM-12400-005):** The original [1811 page](https://archive.org/details/lexiconbalatron00clargoog/page/n76) and [1823 page](https://archive.org/details/grosesclassical00grosgoog/page/n114) read *Ding Boy*, a term for a rogue or bully. The apparent donor *Ding Bot* is an OCR error (CERT-12400-301, CERT-12400-302), not a witness to *dingbat*.
 6. **Negative Controls (`CLM-12400-006`):** Fictional name *Ding Bat* (`CERT-12400-401`), humorous surname *Mr. Dingbat* (`CERT-12400-402`), and line-break sporting-goods ad *Spal-ding Bat* (`CERT-12400-404`) are formally rejected.
+
+The companion plate CERT-12400-202A shows the front-page masthead of the July 21, 1899 Monticellonian issue. It dates the page-four headache witness, rather than supplying another occurrence. The 1853 Washington and 1856 Volcano texts are grouped as witnesses of the same Carlisle declaration; no direct copying between those two surviving printings has been established.
