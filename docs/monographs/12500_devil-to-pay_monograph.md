@@ -2,9 +2,9 @@
 
 ## Executive Conclusion
 
-Blind Pass 2 Red-Team adjudication of `TGT-160` (*devil to pay*) **refutes** the sole pre-1703 candidate antedating (`CERT-12500-001`, Wing `[?1700]`) by identifying the broadside's subject—`"Sir Thomos C--y"` of Kensington, dying intestate and leaving £200,000—as **Sir Thomas Colby, 1st Baronet (c. 1670–23 September 1729)**. The undated broadside therefore postdates 23 September 1729 and represents a 29-year catalog misdating.
+The Kensington broadside is undated. Its account of Sir Thomas Colby’s death cannot predate 23 September 1729 and does not antedate the 1703 citation.
 
-The **1703 baseline** (*A Continuation or Second Part of the Letters from the Dead to the Living*, `CERT-12500-002`) stands intact. The popular nautical "devil seam" origin myth (`CERT-12500-005`, Smyth & Belcher 1867, p. 245) is refuted on its own page, where standalone `DEVIL.` defines only gunpowder priming.
+The submitted 1703 plate shows the imprint rather than the quoted body text. [Lemon (1783)](https://archive.org/stream/englishetymolog00lemogoog/englishetymolog00lemogoog_djvu.txt) records the longer expression as sailors’ speech. Smyth and Belcher (1867) record a seam interpretation within the phrase but do not settle its origin.
 
 ## Chronological Synthesis
 
@@ -16,4 +16,8 @@ The **1703 baseline** (*A Continuation or Second Part of the Letters from the De
 - **1826-07-13** (`CERT-12500-008`): *The Wilmingtonian* — early U.S. `"no pitch hot"` pun (OCR confirmed; LoC scan deferred).
 - **1834-10-10** (`CERT-12500-009`): *The Arkansas Advocate* — rejected `"printer's devil"` folk etymology.
 - **1844-04-03** (`CERT-12500-007`): *The North-Carolina Standard* — corrected diplomatic ink quote of Gansevoort Melville's mock-genteel pun.
-- **1867** (`CERT-12500-005`): Smyth & Belcher, *The Sailor's Word-Book*, p. 245 — falsified hull-seam folk etymology.
+- **1867** (`CERT-12500-005`): Smyth & Belcher, *The Sailor's Word-Book*, p. 245 — later seam explanation under the phrase entry.
+
+## Editorial correction
+
+Colby’s death on 23 September 1729 is a lower bound for the undated broadside, not its exact date. The 1703 plate verifies the imprint, not the quoted body text. The 1867 phrase entry documents a seam interpretation, not its origin; the headword omission cannot disprove independent seam usage. See the revised Case File for Lemon (1783).

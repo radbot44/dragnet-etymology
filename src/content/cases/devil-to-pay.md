@@ -1,6 +1,6 @@
 ---
-title: 'Devil to Pay: Falsifying the [?1700] Kensington Broadside Misdate (Actually 1729) and Refuting the Nautical "Devil Seam" Myth'
-subtitle: 'Pass 2 blind Red-Team audit of TGT-160 (Case 12500) redates Wing''s [?1700] broadside The Devil to pay at Kensington to post-23 September 1729 via Sir Thomas Colby''s intestacy, upholds the 1703 Letters from the Dead to the Living baseline, and documents the missing standalone seam sense on p. 245 of Smyth & Belcher (1867).'
+title: 'Devil to Pay: The Kensington Broadside and the Nautical Story'
+subtitle: 'The undated Kensington broadside cannot predate Sir Thomas Colby’s death in September 1729. The 1703 print baseline stands, and later maritime sources document a longer form.'
 headword: 'devil to pay'
 relatedForms:
   - 'the devil to pay'
@@ -26,7 +26,7 @@ keywords:
   - 'nautical slang'
   - 'Sailor''s Word-Book'
   - 'Letters from the Dead to the Living'
-priorArtSummary: 'OED Online (devil, n., rev. June 2017), Wordorigins.org (Dave Wilton, 2020), and World Wide Words (Michael Quinion, 1999) anchor the fixed Modern English idiom the devil to pay at 1703 (A Continuation or Second Part of the Letters from the Dead to the Living, pp. 124 and 138) and reject the ship-hull "devil seam" origin myth popularized by W. H. Smyth & E. Belcher (1867).'
+priorArtSummary: 'The OED and Dave Wilton cite the 1703 Letters from the Dead to the Living. Michael Quinion and Pascal Tréguer discuss the evidence for the nautical explanation.'
 earliestKnownAttestation:
   label: '1703 Baseline (Letters from the Dead to the Living)'
   form: 'have the Devil to pay'
@@ -37,8 +37,8 @@ earliestKnownAttestation:
   url: 'https://archive.org/details/bim_eighteenth-century_a-continuation-or-second_1703/page/n0'
   certId: 'CERT-12500-002'
 earliestNewDiscovery:
-  label: 'Trap A Kill on [?1700] Kensington Broadside (Redated to 1729)'
-  summaryLabel: 'No net new antedating survived; Wing [?1700] broadside redated +29 years to post-23 Sept. 1729'
+  label: 'Kensington Broadside: After 23 September 1729'
+  summaryLabel: 'The undated broadside postdates 23 September 1729; no antedating'
   summaryNote: 'Pass 2 blind Red-Team audit falsified the sole pre-1703 candidate lead (CERT-12500-001, Wing [?1700]) by identifying "Sir Thomos C--y" of Kensington (intestate, £200,000) as Sir Thomas Colby, 1st Baronet (d. 23 September 1729). The 1703 baseline holds intact.'
   form: 'have the Devil to pay'
   dateDisplay: '1703'
@@ -50,7 +50,7 @@ earliestNewDiscovery:
   certId: 'CERT-12500-002'
 establishedFacts:
   - 'The undated broadside The Devil to pay at Kensington (CERT-12500-001), cataloged [?1700] in Wing/EEBO, refers to Sir Thomas Colby, 1st Baronet (d. 23 September 1729), and was printed in or after September 1729.'
-  - 'A Continuation or Second Part of the Letters from the Dead to the Living (London, 1703, CERT-12500-002) remains the earliest verified Modern English witness of the fixed idiom.'
+  - 'A Continuation or Second Part of the Letters from the Dead to the Living (London, 1703, CERT-12500-002) remains the standard early Modern English print citation.'
   - 'Smyth & Belcher (1867, p. 245, CERT-12500-005) omit any hull-seam sense from standalone DEVIL immediately above the phrase entry.'
 originHypothesis:
   label: 'Financial or religious reckoning; later nautical use'
@@ -100,7 +100,7 @@ chronologyTimeline:
   - date: '1867'
     form: 'DEVIL TO PAY AND NO PITCH HOT'
     source: 'The Sailor''s Word-Book: An Alphabetical Digest of Nautical Terms (W. H. Smyth & E. Belcher)'
-    note: 'Documents the falsified "devil seam" myth; standalone DEVIL lacks any seam sense.'
+    note: 'Names a seam in the phrase entry, but not under standalone DEVIL.'
     certId: 'CERT-12500-005'
 featuredScanIds:
   - 'CERT-12500-002'
@@ -127,15 +127,15 @@ reuseKit:
 
 Pass 1 flagged `CERT-12500-001` (*The Devil to pay at Kensington; OR, The Misers Ghost hovering over his Pelf*, Wing `[?1700]`) as a three-year pre-baseline candidate because the physical colophon carries no printed year (`London: Printed for Nathanel West, near Shoreditch.`).
 
-Blind Red-Team inspection of the title text (`"Sir Thomos C--y's House in Kensington, who lately dyed without a Will, and left Two Hundred Thousand Pounds to be Scrambled for"`) uniquely identifies **Sir Thomas Colby, 1st Baronet (c. 1670 – 23 September 1729)**, MP for Rochester and Navy Commissioner, whose unsigned will and £200,000 estate triggered a celebrated intestacy dispute in late 1729. Rather than antedating the 1703 baseline by three years, Wing's `[?1700]` is a **29-year catalog misdating**. `CERT-12500-001` is therefore demoted to `rejected_lead`.
+The broadside describes a Kensington resident, “Sir Thomos C--y,” who had recently died intestate and left £200,000. [Orchard’s transcription of the memorial](https://upload.wikimedia.org/wikipedia/commons/4/42/A_new_select_collection_of_epitaphs_and_remarkable_monumental_inscriptions_%28IA_newselectcollect00orch%29.pdf#page=39) dates Sir Thomas Colby’s death to 23 September 1729 and reproduces William King’s account of the estate. That is a lower bound for the undated broadside, not its exact printing date.
 
 ## 2. Baseline Verification (1703)
 
-With the Kensington broadside redated to 1729, *A Continuation or Second Part of the Letters from the Dead to the Living* (`CERT-12500-002`) stands as the earliest verified Modern English witness of the fixed idiom `"have the Devil to pay"`. The proof plate confirms the physical title-page imprint `London, Printed in the Year, 1703.`, and Vigrid's cached OCR independently confirms both p. 124 and p. 138 occurrences. Because the Vigrid retrieval tunnel returned HTTP 502 during Pass 2, cropped body-page plates of pp. 124 and 138 are noted for a follow-up refresh.
+The 1703 London edition remains the standard early Modern English print citation. [Dave Wilton](https://www.wordorigins.org/big-list-entries/devil-to-pay) gives a literal reckoning with Satan on p. 124 and a figurative tavern reckoning, with a simile about sailors, on p. 138. The quoted body passages are supported here by prior scholarship and OCR; the plate verifies the imprint, not the body text.
 
-## 3. Falsification of the Nautical "Devil Seam" Hypothesis
+## 3. What the Nautical Sources Show
 
-Direct inspection of *The Sailor's Word-Book* (W. H. Smyth & E. Belcher, 1867, p. 245, `CERT-12500-005`) exposes the classic folk etymology from the inside: the standalone `DEVIL.` entry directly above reads solely *"A sort of priming made by damping and bruising gunpowder"*, with zero hull-seam definition, and the phrase entry explicitly hedges *"why only caulkers can tell"*.
+George William Lemon’s [English Etymology (1783), under PAY the ship’s sides](https://archive.org/stream/englishetymolog00lemogoog/englishetymolog00lemogoog_djvu.txt), records the longer form with “no pitch hot” as common among sailors, and interprets the devil as a personage pitching the ship’s sides. [Pascal Tréguer](https://wordhistories.net/2017/09/28/devil-to-pay-origin/) previously discussed this evidence. The 1867 Sailor’s Word-Book instead names a seam in its phrase entry, although standalone DEVIL on the same page gives only a kind of gunpowder priming. The earlier non-caulking uses favor later nautical wordplay, but the sources do not establish the original coinage or rule out separate use of the seam name.
 
 On `CERT-12500-007` (*The North-Carolina Standard*, Raleigh, NC, April 3, 1844, p. 1), blind reading of the physical column ink restores Gansevoort Melville's exact mock-genteel paraphrase omitting words skipped in Pass 1: *"There is no pitch hot, and the devil to pay." In plain English, "There is a pecuniary liability due to the old gentleman, and no bituminous matter, of the proper temperature, wherewith to liquidate the obligation."*
 

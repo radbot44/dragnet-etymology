@@ -25,3 +25,7 @@
 - Zero outbound VM POST/PUT/PATCH calls; zero mutating MCP calls; zero `memory_save` calls.
 - Pre-1931 rights gate enforced: 6 public-domain WebP plates in isolated shard `public/data/r2-scan-manifests/devil-to-pay.json`; shared `r2-scan-manifest.json` kept `{}`.
 - Post-1930 `CERT-12500-006` set to `scan.hosted_path: null`.
+
+## Editorial correction
+
+Colby’s death on 23 September 1729 is a lower bound for the undated broadside, not its exact date. The 1703 plate verifies the imprint, not the quoted body text. The 1867 phrase entry documents a seam interpretation, not its origin; the headword omission cannot disprove independent seam usage. See the revised Case File for Lemon (1783).
