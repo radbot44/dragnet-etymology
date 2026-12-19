@@ -35,7 +35,6 @@ earliestKnownAttestation:
   source: 'Boston Morning Post (July 19, 1838); cf. Spirit of Jefferson (July 25, 1848)'
   citedIn: 'OED Online (dingbat, n.); Green''s Dictionary of Slang; World Wide Words'
   url: 'https://www.oed.com/dictionary/dingbat_n'
-  certId: 'CERT-12400-101'
 earliestNewDiscovery:
   label: 'Verified 1853 Print-Trade Monetary Reprint Chain & 1865–1899 Sense Branches (No Net New Headword Antedating vs. 1838)'
   summaryLabel: 'Mar. 2, 1853 Washington Telegraph (reprinting Carlisle Democrat), Jan. 28, 1865 Placer Herald (greenbacks), Apr. 7, 1866 Shasta Courier (ornaments), Jul. 21, 1899 Monticellonian (headache)'
