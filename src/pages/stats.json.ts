@@ -22,6 +22,7 @@ export const GET: APIRoute = async ({ site }) => {
       activeClaims: claims.activeClaims,
     },
     latestCases: cases.slice(0, 3).map(({ id, data }) => ({
+      label: data.headword,
       title: data.title,
       summary: data.subtitle,
       url: new URL(`/cases/${id}/`, base).href,
