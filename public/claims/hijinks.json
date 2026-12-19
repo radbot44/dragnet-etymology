@@ -1,0 +1,1144 @@
+{
+  "schema_version": "1.0",
+  "claim_ledger_id": "hijinks",
+  "case_slug": "hijinks",
+  "case_number": "Case 12800",
+  "target_id": "TGT-101",
+  "headword": "hijinks",
+  "updated_at": "2026-12-19",
+  "summary_note": "Previously reported seventeenth-century dice-game attestations, Ramsay’s rules, a previously cited 1828 merriment witness, and later US spelling and event evidence. Origin and direction of borrowing are unresolved.",
+  "claims": [
+    {
+      "id": "CLM-12800-001",
+      "slug": "clm-12800-001",
+      "case_slug": "hijinks",
+      "headword": "hijinks",
+      "target_lexeme": "jink, n.1 (Sense 3a: High Jinks / Hey-jinks, tavern dice-forfeit game)",
+      "case_section": "1. The English Print and Scots Manuscript Evidence",
+      "short_label": "1680 and 1683 dice-game citations",
+      "statement": "The previously reported 1680 and 1683 English dice-game citations date 19 and 16 calendar years before the OED’s 1699 dice-game citation.",
+      "rationale": "The previously reported 1680 and 1683 English dice-game citations date 19 and 16 calendar years before the OED’s 1699 dice-game citation.",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 10,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "The previously reported 1680 and 1683 English dice-game citations date 19 and 16 calendar years before the OED’s 1699 dice-game citation.",
+        "does_not_establish": "This is a comparison to the OED’s same-sense entry, not a discovery claim or a comparison to the simplex verb.",
+        "remaining_uncertainty": "This is a comparison to the OED’s same-sense entry, not a discovery claim or a comparison to the simplex verb."
+      },
+      "limitations": [
+        "This is a comparison to the OED’s same-sense entry, not a discovery claim or a comparison to the simplex verb."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-12800-101",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1680 London first edition of John Speed's Batt upon Batt, p. [4]: 'play at high Jinks with Dice'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-102",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1683 Oxford first edition of White Kennett's Witt against Wisdom, p. [22]: 'the throwing Hey-jinks, the filling of bumpers'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-301",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED's [1699] baseline headword in B. E., Gent., Canting Crew, leaf n85: 'Highjinks, a Play at Dice who Drinks'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-309",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Merriam-Webster Wordplay (Dec. 8, 2026) calibrating M-W's file baseline at 1683.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-311",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Live OED Online jink, n.1 baseline metadata confirming 1699 B. E. as OED's earliest recorded witness.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary Online",
+        "entry_and_sense": "jink, n.1 (Sense 3a: High Jinks, drinking-party dice game)",
+        "edition_or_revision": "OED Online (unrevised OED1 Vol. V Pt. 2, 1901 entry; checked December 2026)",
+        "baseline_date": "1699",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://www.oed.com/dictionary/jink_n1",
+        "checked_date": "2026-12-19",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-12800-101",
+        "attested_date": "1680",
+        "attested_date_precision": "year",
+        "computed_advance_display": "19 calendar years earlier than OED 1699 (35 calendar years earlier than the 1715 target-board baseline; 3 calendar years earlier than Merriam-Webster 1683)",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "1cc0dce850f6dfcb78e1263214f3afe07986453be374805998df0ef228960f79",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "carbon-proposer",
+          "summary": "Initial Pass 2 verified v1.0 claim extraction for Case 12800.",
+          "content_fingerprint": "f527e96bc22aa1b86f19217d0ef59b01355274fe480a43b8391e3919841e74d7"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Align claims and section references to the documented evidence; retain earlier reviews.",
+          "content_fingerprint": "1cc0dce850f6dfcb78e1263214f3afe07986453be374805998df0ef228960f79"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12800-001-01",
+          "claim_id": "CLM-12800-001",
+          "claim_revision": 1,
+          "reviewer_id": "carbon-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12800-101",
+            "CERT-12800-102",
+            "CERT-12800-301",
+            "CERT-12800-309",
+            "CERT-12800-311"
+          ],
+          "findings": "Blind Pass 2 primary-scan audit verified 1680 Speed Batt upon Batt p. [4] ('play at high Jinks with Dice', CERT-12800-101) and 1683 Kennett Witt against Wisdom p. [22] ('the throwing Hey-jinks', CERT-12800-102) in physical facsimile against OED's [1699] B. E. baseline (CERT-12800-301, CERT-12800-311) and M-W's 1683 Wordplay baseline (CERT-12800-309), confirming a 19-year OED antedating and 35-year board advance.",
+          "objections": [],
+          "material_fingerprint_at_review": "f527e96bc22aa1b86f19217d0ef59b01355274fe480a43b8391e3919841e74d7",
+          "evidence_fingerprints_at_review": {
+            "CERT-12800-101": "77c35bc34b170965981b777a00ad5814adf66c177c0042cdbd3d1cd777abb50d",
+            "CERT-12800-102": "a1f980f9553b1cea58ac34d96eabce37c281c6d0e1b196fca0838f2ba187f25f",
+            "CERT-12800-301": "c29a0eaf87d17c658bd51e814ed634c3db0e82683e447335a9416331eb211808",
+            "CERT-12800-309": "df6f4cfa6f20cade1360e118dcf0101167a7edf95309bf13b6168f43e10dfd8f",
+            "CERT-12800-311": "fe729a8d4b693836af932f8b4a3cd48e8a255523cbdaf9223733ef512574e439"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-12800-002",
+      "slug": "clm-12800-002",
+      "case_slug": "hijinks",
+      "headword": "hijinks",
+      "target_lexeme": "high jinks, n. (regional priority: southern England 1680–1699 vs. Lowland Scots 1700–1728)",
+      "case_section": "1. The English Print and Scots Manuscript Evidence",
+      "short_label": "Earlier English print witnesses",
+      "statement": "The cited English printed game-name witnesses predate the cited Scots records beginning with Foulis’s 1700 manuscript, published in 1894.",
+      "rationale": "The cited English printed game-name witnesses predate the cited Scots records beginning with Foulis’s 1700 manuscript, published in 1894.",
+      "type": "source_relationship",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 20,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "The cited English printed game-name witnesses predate the cited Scots records beginning with Foulis’s 1700 manuscript, published in 1894.",
+        "does_not_establish": "This does not establish where the game or its name originated. The SND’s statement about English borrowing is in the later merriment sense.",
+        "remaining_uncertainty": "This does not establish where the game or its name originated. The SND’s statement about English borrowing is in the later merriment sense."
+      },
+      "limitations": [
+        "This does not establish where the game or its name originated. The SND’s statement about English borrowing is in the later merriment sense."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-12800-101",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1680 London/Southampton witness ('high Jinks with Dice') predates earliest Scots MS by 20 years.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-102",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1683 Oxford witness ('throwing Hey-jinks') predates earliest Scots MS by 17 years.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-301",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "[1699] London Canting Crew ('Highjinks') carries neither a Scots nor a cant ('c.') tag.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-302",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "1725 London New Canting Dictionary carries forward B. E.'s English dicing definition.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-303",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "1788 London Grose 2nd ed. attests English dicing-sharper transfer of 'High Jinks'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-201",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "1894 SHS edition of Sir John Foulis's Edinburgh Account Book ('13 Jan. 1700: lost at Hoy jinks'), earliest Scots MS record.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-202",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "1718 Allan Ramsay Edinburgh pamphlet ('at Hy-jinks'), earliest verified surviving Scots printed text.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-203",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "1720 Allan Ramsay Edinburgh print attesting Scots verbal 'Jinkin'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-205",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "1728 Allan Ramsay Vol. II attesting simplex Scots plural noun 'Jinks' ('agile dodges/turns').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-206",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "1787 Robert Burns Edinburgh Poems attesting Scots 'jinkin'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-306",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "1893 Farmer & Henley Vol. III p. 311 explaining the secondary '1690' round-date slip for [1699] B. E.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-307",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Comparator; does not establish origin.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-308",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "The SND borrowing note occurs under the later merriment sense, not explicitly under the original game. Earlier English prints of the dice-game name do not settle this question.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-310",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Etymonline summary repeating '1690s' drinking-party games and 1715 Scots jink.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "b8a6fdb827f6d4722cb86936c78fe8bee454e0f49ad6ff4d8ed018887cc8f2a2",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "carbon-proposer",
+          "summary": "Initial Pass 2 verified v1.0 claim extraction for Case 12800.",
+          "content_fingerprint": "cf8fcfb0bcf53d146ea7536775012277c682b71ccd0af736f684dca8ed5cd488"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Align claims and section references to the documented evidence; retain earlier reviews.",
+          "content_fingerprint": "b8a6fdb827f6d4722cb86936c78fe8bee454e0f49ad6ff4d8ed018887cc8f2a2"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12800-002-01",
+          "claim_id": "CLM-12800-002",
+          "claim_revision": 1,
+          "reviewer_id": "carbon-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12800-101",
+            "CERT-12800-102",
+            "CERT-12800-301",
+            "CERT-12800-302",
+            "CERT-12800-303",
+            "CERT-12800-201",
+            "CERT-12800-202",
+            "CERT-12800-203",
+            "CERT-12800-205",
+            "CERT-12800-206",
+            "CERT-12800-306",
+            "CERT-12800-307",
+            "CERT-12800-308",
+            "CERT-12800-310"
+          ],
+          "findings": "Blind Pass 2 verified southern English imprints from 1680 London/Southampton, 1683 Oxford, and [1699] London (reclassified to contextual_evidence as a dictionary entry) alongside 1725/1788 English lexicons and 1700–1787 Scots witnesses, confirming chronological refutation of SND's Scots-to-English initial borrowing claim.",
+          "objections": [],
+          "material_fingerprint_at_review": "cf8fcfb0bcf53d146ea7536775012277c682b71ccd0af736f684dca8ed5cd488",
+          "evidence_fingerprints_at_review": {
+            "CERT-12800-101": "77c35bc34b170965981b777a00ad5814adf66c177c0042cdbd3d1cd777abb50d",
+            "CERT-12800-102": "a1f980f9553b1cea58ac34d96eabce37c281c6d0e1b196fca0838f2ba187f25f",
+            "CERT-12800-201": "2061d40716da5d1fcd1af5b7636e8bcc54852d832f9c29862f72010fd823e889",
+            "CERT-12800-202": "9abc05ac03c2582ca7574d37bc7106a748b253f787f143ef70a8c90e02575a08",
+            "CERT-12800-203": "4bf7e023569d1fcacd4b5de62fc03e833a01eeae3c2df0df89f37f2e407da3b4",
+            "CERT-12800-205": "c03a46a3eeb68103fb946f3f58a26f09356caebaac11948c18dba24a96cf4e2a",
+            "CERT-12800-206": "072e225630797f8d9f81881565f891c6996bfb514a5de388d4abc70841800059",
+            "CERT-12800-301": "c29a0eaf87d17c658bd51e814ed634c3db0e82683e447335a9416331eb211808",
+            "CERT-12800-302": "b2c1be140aaee90b8029b7e89248834dfc851f8075973a31cbca4797ef1be7e3",
+            "CERT-12800-303": "a822c2988178570627bec325542ce60e31fdbd0e0cf587c7c48ea2c60327ccd4",
+            "CERT-12800-306": "d0eb57e84645dcf3cc6e43c23e4ac0e7d04fa92a8fefdd0e636983f9cca5d604",
+            "CERT-12800-307": "1703ac3e0cff1359a99d95c7cceb8e13a7c6f9cefe1858c17ac0797fc35e687d",
+            "CERT-12800-308": "25bd290277d1544b3b5be664c3861101229c9ca0eaa8935473362f0ecb385c89",
+            "CERT-12800-310": "9ada9755704f568757a5cfff02b8f6cac72007654c4122d2943e32bc6085efbf"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-12800-003",
+      "slug": "clm-12800-003",
+      "case_slug": "hijinks",
+      "headword": "hijinks",
+      "target_lexeme": "Hey-jinks / Hoy jinks / Hy-jinks -> high Jinks (interjectional game call + expressive jink)",
+      "case_section": "2. Ramsay’s Rules and the Dicer’s Call",
+      "short_label": "Ramsay documents a spoken call",
+      "statement": "In Ramsay’s 1721 account the caster must cry Hy-jinks before throwing the dice.",
+      "rationale": "In Ramsay’s 1721 account the caster must cry Hy-jinks before throwing the dice.",
+      "type": "source_relationship",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 30,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "In Ramsay’s 1721 account the caster must cry Hy-jinks before throwing the dice.",
+        "does_not_establish": "The different spellings are compatible with an interjectional reading but do not establish the name’s origin, which spelling came first in speech, or the simplex root.",
+        "remaining_uncertainty": "The different spellings are compatible with an interjectional reading but do not establish the name’s origin, which spelling came first in speech, or the simplex root."
+      },
+      "limitations": [
+        "The different spellings are compatible with an interjectional reading but do not establish the name’s origin, which spelling came first in speech, or the simplex root."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-12800-204",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1721 Allan Ramsay Poems p. 18 footnote codifying Article (4): 'after crying Hy-jinks, he throws them out ... forget to cry Hy-jinks'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-102",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "A spelling witness or etymological comparator; it does not establish origin.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-201",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "A spelling witness or etymological comparator; it does not establish origin.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-202",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "A spelling witness or etymological comparator; it does not establish origin.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-101",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "A spelling witness or etymological comparator; it does not establish origin.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-301",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "A spelling witness or etymological comparator; it does not establish origin.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-304",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "A spelling witness or etymological comparator; it does not establish origin.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-203",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "A spelling witness or etymological comparator; it does not establish origin.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-205",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "A spelling witness or etymological comparator; it does not establish origin.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-206",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "A spelling witness or etymological comparator; it does not establish origin.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-305",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "A spelling witness or etymological comparator; it does not establish origin.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-307",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "A spelling witness or etymological comparator; it does not establish origin.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "47a0936dce4932e8ef43755f4107a6922990e1751f4d90f03abf489f0fb506f3",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "carbon-proposer",
+          "summary": "Initial Pass 2 verified v1.0 claim extraction for Case 12800.",
+          "content_fingerprint": "c28cd6b49207cf7d2617574cad45ddf541e9f1228639fff219928d8364df4359"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Align claims and section references to the documented evidence; retain earlier reviews.",
+          "content_fingerprint": "47a0936dce4932e8ef43755f4107a6922990e1751f4d90f03abf489f0fb506f3"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12800-003-01",
+          "claim_id": "CLM-12800-003",
+          "claim_revision": 1,
+          "reviewer_id": "carbon-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12800-204",
+            "CERT-12800-102",
+            "CERT-12800-201",
+            "CERT-12800-202",
+            "CERT-12800-101",
+            "CERT-12800-301",
+            "CERT-12800-304",
+            "CERT-12800-203",
+            "CERT-12800-205",
+            "CERT-12800-206",
+            "CERT-12800-305",
+            "CERT-12800-307"
+          ],
+          "findings": "Blind Pass 2 verified Allan Ramsay's 1721 Ruddiman quarto footnote on p. 18 (CERT-12800-204, Article 4: 'Cry Hy-jinks') and audited exact diplomatic ink on Jamieson 1808 (CERT-12800-305) and Murray OED1 1901 (CERT-12800-307), upholding the performative vocal-call derivation and bounded expressive-stem analysis.",
+          "objections": [],
+          "material_fingerprint_at_review": "c28cd6b49207cf7d2617574cad45ddf541e9f1228639fff219928d8364df4359",
+          "evidence_fingerprints_at_review": {
+            "CERT-12800-101": "77c35bc34b170965981b777a00ad5814adf66c177c0042cdbd3d1cd777abb50d",
+            "CERT-12800-102": "a1f980f9553b1cea58ac34d96eabce37c281c6d0e1b196fca0838f2ba187f25f",
+            "CERT-12800-201": "2061d40716da5d1fcd1af5b7636e8bcc54852d832f9c29862f72010fd823e889",
+            "CERT-12800-202": "9abc05ac03c2582ca7574d37bc7106a748b253f787f143ef70a8c90e02575a08",
+            "CERT-12800-203": "4bf7e023569d1fcacd4b5de62fc03e833a01eeae3c2df0df89f37f2e407da3b4",
+            "CERT-12800-204": "ef04ab37fc8fb264088d87ccf13fe33fb48cbf0882ceacf27d1127a33f88b174",
+            "CERT-12800-205": "c03a46a3eeb68103fb946f3f58a26f09356caebaac11948c18dba24a96cf4e2a",
+            "CERT-12800-206": "072e225630797f8d9f81881565f891c6996bfb514a5de388d4abc70841800059",
+            "CERT-12800-301": "c29a0eaf87d17c658bd51e814ed634c3db0e82683e447335a9416331eb211808",
+            "CERT-12800-304": "f458fc46d0df4f32aed549ad02c509d80591ba76720977ec7d65dedd2cbf4dc4",
+            "CERT-12800-305": "ecd336e4f17a861b7b60fdfbb6d835ca4c152d4b5de069c0b48ceb3de62ca5c4",
+            "CERT-12800-307": "1703ac3e0cff1359a99d95c7cceb8e13a7c6f9cefe1858c17ac0797fc35e687d"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-12800-004",
+      "slug": "clm-12800-004",
+      "case_slug": "hijinks",
+      "headword": "hijinks",
+      "target_lexeme": "high jinks, n. / jink, n.1 Sense 3b ('lively or boisterous sport; free or unrestrained merry-making')",
+      "case_section": "3. Literary Use and General Merriment",
+      "short_label": "1828 example of merriment outside dice play",
+      "statement": "The December 1828 Blackwood’s passage uses High Jinks in a comic mishap, 14 calendar years before the OED’s dated 1842 example.",
+      "rationale": "The December 1828 Blackwood’s passage uses High Jinks in a comic mishap, 14 calendar years before the OED’s dated 1842 example.",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 40,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "The December 1828 Blackwood’s passage uses High Jinks in a comic mishap, 14 calendar years before the OED’s dated 1842 example.",
+        "does_not_establish": "This passage was previously cited by Wiktionary. Merriam-Webster reports 1825 without giving the quotation. Scott’s role in the transition is not established.",
+        "remaining_uncertainty": "This passage was previously cited by Wiktionary. Merriam-Webster reports 1825 without giving the quotation. Scott’s role in the transition is not established."
+      },
+      "limitations": [
+        "This passage was previously cited by Wiktionary. Merriam-Webster reports 1825 without giving the quotation. Scott’s role in the transition is not established."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-12800-208",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "December 1828 Blackwood's Edinburgh Magazine p. 690: 'SHEPHERD. High Jinks! High Jinks! High Jinks!' for chaotic banquet uproar.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-207",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Scott describes the game as an old pastime; his portrayal does not establish actual extinction or revival.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-304",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "1808 Jamieson confirming the dicing pastime was already archaic before Scott's 1815 revival.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-401",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "1852 Bentley edition of R. H. Barham's Ingoldsby Legends Third Series p. 243 ('All play at \"High Jinks\" and keep up the ball'), verifying OED1's 1842 text.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-307",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Comparator; does not establish origin.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-311",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Live OED Online cross-referencing high jinks, n. (a1845–) to jink, n.1.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-309",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "Merriam-Webster noting an unquoted 1825 Sense 2 date.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary Online",
+        "entry_and_sense": "jink, n.1 Sense 3b & high jinks, n. ('Lively or boisterous sport; romping games or fun; free or unrestrained merry-making')",
+        "edition_or_revision": "OED1 Vol. V Pt. 2 (1901, citing 1842 Barham) & live OED Online s.v. high jinks, n. (a1845–, checked December 2026)",
+        "baseline_date": "1842",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "https://www.oed.com/dictionary/jink_n1",
+        "checked_date": "2026-12-19",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-12800-208",
+        "attested_date": "1828-12",
+        "attested_date_precision": "month",
+        "computed_advance_display": "14 calendar years earlier than OED1's 1842 Barham baseline (16 to 17 calendar years earlier than OED Online's a1845 Hood cross-reference)",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "2485baee41addeb33f5713df9430d29a3a3ab48d862d63b10eb3127fa13bcfbe",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "carbon-proposer",
+          "summary": "Initial Pass 2 verified v1.0 claim extraction for Case 12800.",
+          "content_fingerprint": "cade681d4791f619d3fd38dd3cf7772b6478b57e4b3f064d38813bfeabec437e"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Align claims and section references to the documented evidence; retain earlier reviews.",
+          "content_fingerprint": "2485baee41addeb33f5713df9430d29a3a3ab48d862d63b10eb3127fa13bcfbe"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12800-004-01",
+          "claim_id": "CLM-12800-004",
+          "claim_revision": 1,
+          "reviewer_id": "carbon-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12800-208",
+            "CERT-12800-207",
+            "CERT-12800-304",
+            "CERT-12800-401",
+            "CERT-12800-307",
+            "CERT-12800-311",
+            "CERT-12800-309"
+          ],
+          "findings": "Blind Pass 2 verified December 1828 Blackwood's Edinburgh Magazine Vol. 24 No. 146 p. 690 ('SHEPHERD. High Jinks! High Jinks! High Jinks!', CERT-12800-208), 1815 Scott Guy Mannering 1st ed. (CERT-12800-207), and 1852 Bentley Ingoldsby Legends (CERT-12800-401), confirming a 14-year OED Sense 3b antedating.",
+          "objections": [],
+          "material_fingerprint_at_review": "cade681d4791f619d3fd38dd3cf7772b6478b57e4b3f064d38813bfeabec437e",
+          "evidence_fingerprints_at_review": {
+            "CERT-12800-207": "8c47ec8f59014676840a35a4b5dad6444090fa7ebf1b7f6f57319ec3eeb688f5",
+            "CERT-12800-208": "14a61497a12b759c06b9d888f23a3a30927fb78cb4523357cc029b13e5103fb1",
+            "CERT-12800-304": "f458fc46d0df4f32aed549ad02c509d80591ba76720977ec7d65dedd2cbf4dc4",
+            "CERT-12800-307": "1703ac3e0cff1359a99d95c7cceb8e13a7c6f9cefe1858c17ac0797fc35e687d",
+            "CERT-12800-309": "df6f4cfa6f20cade1360e118dcf0101167a7edf95309bf13b6168f43e10dfd8f",
+            "CERT-12800-311": "fe729a8d4b693836af932f8b4a3cd48e8a255523cbdaf9223733ef512574e439",
+            "CERT-12800-401": "9fced90d2a0da8469925670f0f09d1b6ac8c8725a88f13e96a1399ddca09eacf"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-12800-005",
+      "slug": "clm-12800-005",
+      "case_slug": "hijinks",
+      "headword": "hijinks",
+      "target_lexeme": "high jinks, n. (19th-century US newsprint & financial-press diffusion, 1861–1887)",
+      "case_section": "3. Literary Use and General Merriment",
+      "short_label": "Mid-nineteenth-century American diffusion across military, municipal-court, and Wall Street journalism (1861–1887)",
+      "statement": "Between 1861 and 1876, open-spaced 'high jinks' naturalized across American regional and metropolitan newspapers—moving from Union army-camp correspondence (Dec. 17, 1861, CERT-12800-103) and Reconstruction New Orleans police-court and society columns (Feb. 19, 1866 & Dec. 6, 1868, CERT-12800-104, CERT-12800-105) into Wall Street railroad-speculation reporting in the New York Herald (Dec. 11, 1875 & Oct. 13, 1876, CERT-12800-106, CERT-12800-107).",
+      "rationale": "Five masthead-verified Chronicling America newspaper plates document full syntactic versatility in US English—prepositional ('at high jinks', 1861), attributive ('on the high jinks style', 1866), nominalized social-class series (1868), and financial-market metaphor ('high jinks in Lake Shore', 1875–1876)—while an 1887 Connecticut literary column (CERT-12800-403) confirms continuing American recognition of Scott's Guy Mannering source.",
+      "type": "transmission",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": false,
+      "sort_order": 50,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Broad geographic and register diffusion of open-spaced 'high jinks' across Massachusetts, Louisiana, New York, and Connecticut newsprint from 1861 to 1887.",
+        "does_not_establish": "First absolute appearance of 'high jinks' in American print prior to 1861.",
+        "remaining_uncertainty": "None across the five masthead-verified 1861–1876 newspaper attestations and 1887 metalinguistic witness."
+      },
+      "limitations": [
+        "Tracks representative mid-century US newspaper register expansion rather than claiming pre-1861 American first use."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-12800-103",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Dec. 17, 1861 Worcester Daily Spy p. 1, col. 1 (reprinting Theodore Winthrop): 'already at high jinks on Zero's Christmas present'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-104",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Feb. 19, 1866 New Orleans Daily Crescent p. 1, col. 4: 'going it on the high jinks style'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-105",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Dec. 6, 1868 The New Orleans Crescent p. 6, col. 3: 'bon ton—beau monde—high jinks—and hooppy cockleorums'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-106",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Dec. 11, 1875 New York Herald p. 9, col. 2: 'yesterday's high jinks in Lake Shore'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-107",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Oct. 13, 1876 New York Herald p. 9, col. 1: 'exceptional high jinks on its own account'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-403",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Aug. 4, 1887 Stafford Springs Press p. 4, col. 1 identifying Counsellor Pleydell's High Jinks in Scott's Guy Mannering.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "1d472a7ab8473661bf76ab97b341cb18a705e0aad35af26a364b823f97fdf961",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "carbon-proposer",
+          "summary": "Initial Pass 2 verified v1.0 claim extraction for Case 12800.",
+          "content_fingerprint": "1d472a7ab8473661bf76ab97b341cb18a705e0aad35af26a364b823f97fdf961"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Align claims and section references to the documented evidence; retain earlier reviews.",
+          "content_fingerprint": "1d472a7ab8473661bf76ab97b341cb18a705e0aad35af26a364b823f97fdf961"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12800-005-01",
+          "claim_id": "CLM-12800-005",
+          "claim_revision": 1,
+          "reviewer_id": "carbon-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12800-103",
+            "CERT-12800-104",
+            "CERT-12800-105",
+            "CERT-12800-106",
+            "CERT-12800-107",
+            "CERT-12800-403"
+          ],
+          "findings": "Blind Pass 2 verified all five 1861–1876 US newspaper plates and 1887 literary note, applying col. 4 correction on Feb. 19, 1866 New Orleans Daily Crescent (CERT-12800-104) and re-centered col. 3 WebP zoom crop on Dec. 6, 1868 New Orleans Crescent (CERT-12800-105).",
+          "objections": [],
+          "material_fingerprint_at_review": "1d472a7ab8473661bf76ab97b341cb18a705e0aad35af26a364b823f97fdf961",
+          "evidence_fingerprints_at_review": {
+            "CERT-12800-103": "d2b070fc46d55927e50ad68a063cd90eb66c7467ae60bdf8865a91136643d559",
+            "CERT-12800-104": "82dfc3bf00e73a56b5256868bb6d5fd24c54dfad40bdd5f1bf19ab4599eb6de4",
+            "CERT-12800-105": "0dd52d4f18dd2c4f54ee920cde87bde3807dc47bfd32c0709d888a507ba25648",
+            "CERT-12800-106": "38fca8c02ee613c27e0740d5d722060a890bda29847be2c8aeec8aa118329332",
+            "CERT-12800-107": "2035d1275bd0073f736634e54929bbbeb20c729072e7914597bea4a480c41c55",
+            "CERT-12800-403": "745dd8a5b3a7910ee989e73a95236077bb8d69f1004a0360ec264002ea4ae563"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-12800-006",
+      "slug": "clm-12800-006",
+      "case_slug": "hijinks",
+      "headword": "hijinks",
+      "target_lexeme": "high-jinks / a highjinks (Pacific Coast club count-noun reanalysis, 1889–1908)",
+      "case_section": "4. California and Arizona Event and Spelling Evidence",
+      "short_label": "California reports document singular event usage",
+      "statement": "California reports use high-jinks for a Bohemian Club event and a highjinks for different yacht-club and bar-association events in 1896 and 1897.",
+      "rationale": "California reports use high-jinks for a Bohemian Club event and a highjinks for different yacht-club and bar-association events in 1896 and 1897.",
+      "type": "source_relationship",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 60,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "California reports use high-jinks for a Bohemian Club event and a highjinks for different yacht-club and bar-association events in 1896 and 1897.",
+        "does_not_establish": "The examples cannot establish that the Bohemian Club originated or transmitted the usage.",
+        "remaining_uncertainty": "The examples cannot establish that the Bohemian Club originated or transmitted the usage."
+      },
+      "limitations": [
+        "The examples cannot establish that the Bohemian Club originated or transmitted the usage."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-12800-408",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Garnett documents the Bohemian Club’s Midsummer High Jinks, not the source of the other events’ wording or syntax.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-404",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "July 26, 1889 Los Angeles Daily Herald p. 3, col. 2: Bohemian Club departs 'to celebrate its midsummer high-jinks'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-406",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Apr. 11, 1896 San Francisco Call p. 10, col. 4: Pacific Yacht Club meets 'to arrange for a highjinks and regatta'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-407",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Jan. 25, 1897 San Francisco Call p. 4, col. 5: Santa Clara bar association 'held a highjinks at the Imperial Hotel'.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "eeafd2068ab49af368a0d464d7e69873c2207793cc2cf4ac8f2ca89507c82c1b",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "carbon-proposer",
+          "summary": "Initial Pass 2 verified v1.0 claim extraction for Case 12800.",
+          "content_fingerprint": "a533a2b838044b48323966a21ba3a79a85c6fb6477b48a665a57cdf4610b6352"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Align claims and section references to the documented evidence; retain earlier reviews.",
+          "content_fingerprint": "eeafd2068ab49af368a0d464d7e69873c2207793cc2cf4ac8f2ca89507c82c1b"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12800-006-01",
+          "claim_id": "CLM-12800-006",
+          "claim_revision": 1,
+          "reviewer_id": "carbon-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12800-408",
+            "CERT-12800-404",
+            "CERT-12800-406",
+            "CERT-12800-407"
+          ],
+          "findings": "Blind Pass 2 verified 1889 Los Angeles Daily Herald ('midsummer high-jinks', CERT-12800-404), 1896 and 1897 San Francisco Call count-noun 'a highjinks' plates (CERT-12800-406, CERT-12800-407), and exact diplomatic ink on Preface p. [ix] (leaf n14) of Garnett's 1908 Bohemian Jinks treatise (CERT-12800-408).",
+          "objections": [],
+          "material_fingerprint_at_review": "a533a2b838044b48323966a21ba3a79a85c6fb6477b48a665a57cdf4610b6352",
+          "evidence_fingerprints_at_review": {
+            "CERT-12800-404": "788112a3315849996d3abfe73aae4d2ddb6e8418fabd24cd04f433e280229df8",
+            "CERT-12800-406": "f72a2d283b284798b7b342853490c8c6d9f775cf359af86b3db6cc2225d35fef",
+            "CERT-12800-407": "e4dfd09ba38e443e0b113def1b7584b839d6f2348d9647377b459fc15af2cdae",
+            "CERT-12800-408": "d8151a76b900b1103bd2a7c9d33550521796a510a016bd0eb00aa59c8ff6a3b0"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-12800-007",
+      "slug": "clm-12800-007",
+      "case_slug": "hijinks",
+      "headword": "hijinks",
+      "target_lexeme": "hi-jinks, n. (1902) & hijinks, n. (1927)",
+      "case_section": "4. California and Arizona Event and Spelling Evidence",
+      "short_label": "1902 and 1927 common-noun spellings",
+      "statement": "The cited 1902 Arizona newspaper prints hi-jinks, and the cited 1927 California newspaper prints hijinks.",
+      "rationale": "The cited 1902 Arizona newspaper prints hi-jinks, and the cited 1927 California newspaper prints hijinks.",
+      "type": "attestation",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 70,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "The cited 1902 Arizona newspaper prints hi-jinks, and the cited 1927 California newspaper prints hijinks.",
+        "does_not_establish": "The 1927 retrospective does not prove 1907 usage or a line of transmission.",
+        "remaining_uncertainty": "The 1927 retrospective does not prove 1907 usage or a line of transmission."
+      },
+      "limitations": [
+        "The 1927 retrospective does not prove 1907 usage or a line of transmission."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-12800-409",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Dec. 31, 1902 Arizona Weekly Journal-Miner p. 2, col. 4 (with sp=1 masthead verified): 'the occasion being an Eagle \"hi-jinks\"'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-410",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "July 21, 1927 Imperial Valley Press p. 2, col. 2: 'leave for San Francisco to attend the hijinks of the Bohemian Club'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CLM-12800-006",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Different examples of institutional event usage, not a proven transmission chain.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "67a59bf7c3cc391602105a18b1d7ac27ed18c29ebd5671da9104991d792695d3",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "carbon-proposer",
+          "summary": "Initial Pass 2 verified v1.0 claim extraction for Case 12800.",
+          "content_fingerprint": "be0f7e874985087d35ad5b87b7cf3026f9d4ca74d3ef19eead011cc26a7030a5"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Align claims and section references to the documented evidence; retain earlier reviews.",
+          "content_fingerprint": "67a59bf7c3cc391602105a18b1d7ac27ed18c29ebd5671da9104991d792695d3"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12800-007-01",
+          "claim_id": "CLM-12800-007",
+          "claim_revision": 1,
+          "reviewer_id": "carbon-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12800-409",
+            "CERT-12800-410",
+            "CLM-12800-006"
+          ],
+          "findings": "Blind Pass 2 verified Dec. 31, 1902 Arizona Weekly Journal-Miner 'an Eagle \"hi-jinks\"' across front-page sp=1 masthead and sp=2 col. 4 ink (CERT-12800-409), and confirmed strict 1927 physical masthead dating on July 21, 1927 Imperial Valley Press 'the hijinks of the Bohemian Club' (CERT-12800-410).",
+          "objections": [],
+          "material_fingerprint_at_review": "be0f7e874985087d35ad5b87b7cf3026f9d4ca74d3ef19eead011cc26a7030a5",
+          "evidence_fingerprints_at_review": {
+            "CERT-12800-409": "370a0042f2562e22feaf9335c55cc45a02cb981ed045c6e768c004c33b221b96",
+            "CERT-12800-410": "b7b806983d987fef00df764142580291496c9dd14e1ebcef37c73bb01cb605c8",
+            "CLM-12800-006": "a533a2b838044b48323966a21ba3a79a85c6fb6477b48a665a57cdf4610b6352"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-12800-008",
+      "slug": "clm-12800-008",
+      "case_slug": "hijinks",
+      "headword": "hijinks",
+      "target_lexeme": "Trap A reprint, Trap B page-pointer, and Trap C proper-noun exclusions",
+      "case_section": "5. Blind Red-Team Audit and Falsified Archival Traps (Traps A, B, and C)",
+      "short_label": "Quarantine of miscatalogued 1815 Nelson reprint, 1865 page-pointer miss, and 1876/1895 proper-name homographs",
+      "statement": "Primary-scan Red-Team audit excludes four false-positive leads from chronological and orthographic claims: an undated twentieth-century Thomas Nelson and Sons Ltd. Guy Mannering reprint catalogued as '1815' (CERT-12800-209, Trap A), an off-by-one October 27, 1865 Daily National Republican sp=1 corpus pointer containing zero target tokens (CERT-12800-108, Trap B), and two nineteenth-century comic proper names—'Duke of Highjinks' (Oct. 12, 1876, CERT-12800-402, Trap C) and 'Hijinks' / 'Mrs. Hijinks' (Jan. 18, 1895, CERT-12800-405, Trap C).",
+      "rationale": "Inspection of title leaf n6 of guymannering0000sirw_y4k7 proves post-1915 'Thomas Nelson and Sons Ltd' corporate styling; full-page OCR and visual inspection of Oct. 27, 1865 Daily National Republican sp=1 confirms zero tokens on p. 1; and syntactic inspection of the 1876 burlesque title and 1895 joke charactonym prevents proper nouns from falsifying the common-noun coalescence timeline.",
+      "type": "source_relationship",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 80,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Exclusion of CERT-12800-209 (Trap A), CERT-12800-108 (Trap B), and CERT-12800-402 / CERT-12800-405 (Trap C) as non-qualifying common-noun witnesses.",
+        "does_not_establish": "Absence of genuine 1815 Guy Mannering or 1865 US newspaper witnesses elsewhere (independently secured in CERT-12800-207 and CERT-12800-103..105).",
+        "remaining_uncertainty": "None across the four inspected rejected leads."
+      },
+      "limitations": [
+        "Withholds scan hosting on CERT-12800-209 under the Pre-1931 Scan Rights Gate because the physical Nelson Classics 'Ltd' imprint is an undated 20th-century printing."
+      ],
+      "resolution_criteria": [],
+      "evidence": [
+        {
+          "ref": "CERT-12800-209",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Title leaf n6 ('THOMAS NELSON AND SONS LTD') proving 20th-century reprint miscatalogued as 1815 (Trap A).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-108",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Oct. 27, 1865 Daily National Republican sp=1 full-page scan proving 0 occurrences on p. 1 (Trap B page-offset pointer).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-402",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Oct. 12, 1876 New York Herald p. 7, col. 4 ('the Duke of Highjinks'), capitalized burlesque title (Trap C).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12800-405",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Jan. 18, 1895 Waterbury Evening Democrat p. 7, col. 2 ('Hijinks' / 'Mrs. Hijinks'), capitalized joke charactonym (Trap C).",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "209f6c738e3162cc5552244890ad579dab50a372fb61414f4af0eb0a21238415",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "carbon-proposer",
+          "summary": "Initial Pass 2 verified v1.0 claim extraction for Case 12800.",
+          "content_fingerprint": "209f6c738e3162cc5552244890ad579dab50a372fb61414f4af0eb0a21238415"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12800-008-01",
+          "claim_id": "CLM-12800-008",
+          "claim_revision": 1,
+          "reviewer_id": "carbon-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3.1-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "structural",
+            "transcription",
+            "archival",
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12800-209",
+            "CERT-12800-108",
+            "CERT-12800-402",
+            "CERT-12800-405"
+          ],
+          "findings": "Blind Pass 2 independently confirmed all four Trap A/B/C exclusions: post-1915 Thomas Nelson and Sons Ltd. reprint miscatalogued as 1815 (CERT-12800-209), Oct. 27, 1865 Daily National Republican sp=1 zero-token page-pointer offset (CERT-12800-108), 1876 'Duke of Highjinks' title (CERT-12800-402), and 1895 'Mrs. Hijinks' charactonym (CERT-12800-405).",
+          "objections": [],
+          "material_fingerprint_at_review": "209f6c738e3162cc5552244890ad579dab50a372fb61414f4af0eb0a21238415",
+          "evidence_fingerprints_at_review": {
+            "CERT-12800-108": "c467e3580d09fc364b8887623e4ec92f8fc961bc3788cf3cbffb67964df2b8fb",
+            "CERT-12800-209": "5171974fe1cc1b82f3e12206c6243ad7c0e82a7a8bdaed5ddfcb64a443da6691",
+            "CERT-12800-402": "e4c67f89a8df5d24d01976fd66097f7307740dcc1fab8f818f467f4dd3427ba0",
+            "CERT-12800-405": "47653999231299d23401bd8f5eb09f47aaab67fbe56fe48d233debba8d3f1d0a"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "external_recognition": []
+    }
+  ]
+}
