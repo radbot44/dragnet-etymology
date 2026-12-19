@@ -2,8 +2,8 @@
 
 - **Target ID & Headword**: `TGT-101` — `hijinks` (category `dialect_shift`, initial board status `origin_unknown`, board baseline `1715`)
 - **Run / Block**: `RUN-12800-hijinks` (`CERT-12800-101` .. `CERT-12800-410`, `CLM-12800-001` .. `CLM-12800-008`)
-- **Pass 1 Proposer Agent**: `carbon-proposer` (4 non-overlapping discovery shards: `c_b4ae56b75c7a9134`, `c_7f9250f9b1b06c53`, `c_125c4529249c1ef4`, `c_cb975e10737e063a`)
-- **Pass 2 Blind Red-Team Auditor**: `carbon-redteam` (2 fresh blind subagents given stripped candidate JSONs and WebP plates with all Pass 1 prose/dossier commentary withheld: `c_38b62a73c4a2aa96` on `CERT-12800-101..209` and `c_f4d28be1a528919a` on `CERT-12800-301..410`)
+- **Pass 1 Proposer Agent**: `carbon-proposer` (four non-overlapping discovery shards)
+- **Pass 2 Blind Red-Team Auditor**: `carbon-redteam` (2 fresh blind subagents given stripped candidate JSONs and WebP plates with all Pass 1 prose/dossier commentary withheld: one reviewed `CERT-12800-101..209` and the other reviewed `CERT-12800-301..410`)
 - **Final Recommendation**: **`STAGE_B_PACK_READY`** (`best_verified_year: 1680` — **35-year antedating** vs. `1715` DRAgNEt board baseline; **19-year antedating** vs. live OED Online `1699` `jink, n.1` baseline; **14-year antedating** vs. OED `1842` Sense 3b baseline; **0 errors** across all four repository validators)
 
 ## 1. Executive Summary of Surviving vs. Falsified Evidence
