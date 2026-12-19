@@ -438,6 +438,17 @@ function resolveCanonicalOrigin(url: URL, env: Env): string {
   return (env.SITE_ORIGIN || `${url.protocol}//${url.host}`).replace(/\/+$/, '');
 }
 
+// Keep the pre-move issuer working on its original host. Only these configured
+// origins may serve OAuth; never turn an arbitrary request host into an issuer.
+const LEGACY_SERVICE_ORIGIN = 'https://dragnet.tch.one';
+
+function resolveServiceOrigin(url: URL, env: Env): string | null {
+  const siteOrigin = env.SITE_ORIGIN?.replace(/\/+$/, '');
+  if (url.origin === LEGACY_SERVICE_ORIGIN) return LEGACY_SERVICE_ORIGIN;
+  if (siteOrigin && url.origin === siteOrigin) return siteOrigin;
+  return null;
+}
+
 function base64UrlEncodeBytes(bytes: Uint8Array): string {
   let bin = '';
   for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
@@ -537,7 +548,7 @@ async function checkBearerAuth(request: Request, env: Env, url?: URL): Promise<R
     );
   }
   const reqUrl = url || new URL(request.url);
-  const origin = resolveCanonicalOrigin(reqUrl, env);
+  const origin = resolveServiceOrigin(reqUrl, env);
 
   // 1. Optional capability path `/mcp/<DRAGNET_API_KEY>` for clients using "No authentication"
   if (reqUrl.pathname.startsWith('/mcp/')) {
@@ -556,13 +567,13 @@ async function checkBearerAuth(request: Request, env: Env, url?: URL): Promise<R
       return null;
     }
     const jwt = await verifyOAuthJwt(token, configured);
-    if (jwt && jwt.token_use === 'access' && jwt.iss === origin) {
+    if (origin && jwt && jwt.token_use === 'access' && jwt.iss === origin && jwt.aud === `${origin}/mcp`) {
       return null;
     }
   }
 
   return jsonResponse({ error: 'Unauthorized: valid Bearer token or OAuth 2.1 authorization required.' }, 401, {
-    'WWW-Authenticate': buildWwwAuthenticateHeader(origin),
+    'WWW-Authenticate': origin ? buildWwwAuthenticateHeader(origin) : 'Bearer',
   });
 }
 
@@ -2840,7 +2851,7 @@ async function handleRestApi(request: Request, url: URL, env: Env): Promise<Resp
     return new Response(null, { status: 204, headers: corsHeaders() });
   }
   const sub = url.pathname.replace(/^\/api\/v1\/?/, '');
-  const origin = env.SITE_ORIGIN || `${url.protocol}//${url.host}`;
+  const origin = resolveServiceOrigin(url, env) || LEGACY_SERVICE_ORIGIN;
 
   try {
     if (request.method === 'GET' && (sub === 'health' || sub === '')) {
@@ -3121,7 +3132,9 @@ async function handleOAuthAndDiscovery(request: Request, url: URL, env: Env): Pr
   if (request.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: corsHeaders() });
   }
-  const origin = resolveCanonicalOrigin(url, env);
+  const origin = resolveServiceOrigin(url, env);
+  if (!origin) return jsonResponse({ error: 'Not Found' }, 404);
+  const audience = `${origin}/mcp`;
   const configured = (env.DRAGNET_API_KEY || '').trim();
 
   if (request.method === 'GET' && url.pathname.startsWith('/.well-known/oauth-protected-resource')) {
@@ -3181,8 +3194,11 @@ async function handleOAuthAndDiscovery(request: Request, url: URL, env: Env): Pr
       const state = url.searchParams.get('state') || '';
       const codeChallenge = url.searchParams.get('code_challenge') || '';
       const codeChallengeMethod = url.searchParams.get('code_challenge_method') || 'S256';
-      const resource = url.searchParams.get('resource') || `${origin}/mcp`;
+      const resource = url.searchParams.get('resource') || audience;
 
+      if (resource !== audience) {
+        return jsonResponse({ error: 'invalid_target', error_description: 'Resource must match this host’s MCP endpoint.' }, 400);
+      }
       if (!clientId || !redirectUri || !isAllowedOAuthRedirectUri(redirectUri)) {
         return jsonResponse({ error: 'invalid_request', error_description: 'Missing client_id or unapproved redirect_uri.' }, 400);
       }
@@ -3213,10 +3229,13 @@ async function handleOAuthAndDiscovery(request: Request, url: URL, env: Env): Pr
       const state = String(form.get('state') || '');
       const codeChallenge = String(form.get('code_challenge') || '');
       const codeChallengeMethod = String(form.get('code_challenge_method') || 'S256');
-      const resource = String(form.get('resource') || `${origin}/mcp`);
+      const resource = String(form.get('resource') || audience);
       const decision = String(form.get('decision') || '');
       const apiKey = String(form.get('api_key') || '').trim();
 
+      if (resource !== audience) {
+        return jsonResponse({ error: 'invalid_target', error_description: 'Resource must match this host’s MCP endpoint.' }, 400);
+      }
       if (!clientId || !redirectUri || !isAllowedOAuthRedirectUri(redirectUri)) {
         return jsonResponse({ error: 'invalid_request', error_description: 'Invalid redirect_uri or client_id.' }, 400);
       }
@@ -3307,13 +3326,15 @@ async function handleOAuthAndDiscovery(request: Request, url: URL, env: Env): Pr
         return jsonResponse({ error: 'invalid_grant', error_description: 'PKCE S256 verification failed.' }, 400, { 'Cache-Control': 'no-store' });
       }
 
-      const aud = params.resource || claims.resource || `${origin}/mcp`;
+      if (claims.resource !== audience || (params.resource && params.resource !== audience)) {
+        return jsonResponse({ error: 'invalid_target', error_description: 'Resource must match this host’s MCP endpoint.' }, 400, { 'Cache-Control': 'no-store' });
+      }
       const scope = String(claims.scope || SUPPORTED_OAUTH_SCOPES.join(' '));
       const accessToken = await signOAuthJwt(
         {
           token_use: 'access',
           iss: origin,
-          aud,
+          aud: audience,
           sub: COORDINATOR_PROFILE.id,
           client_id: claims.client_id,
           scope,
@@ -3326,7 +3347,7 @@ async function handleOAuthAndDiscovery(request: Request, url: URL, env: Env): Pr
         {
           token_use: 'refresh',
           iss: origin,
-          aud,
+          aud: audience,
           sub: COORDINATOR_PROFILE.id,
           client_id: claims.client_id,
           scope,
@@ -3354,13 +3375,15 @@ async function handleOAuthAndDiscovery(request: Request, url: URL, env: Env): Pr
       if (!claims || claims.token_use !== 'refresh' || claims.iss !== origin) {
         return jsonResponse({ error: 'invalid_grant', error_description: 'Refresh token is invalid or expired.' }, 400, { 'Cache-Control': 'no-store' });
       }
-      const aud = params.resource || claims.aud || `${origin}/mcp`;
+      if (claims.aud !== audience || (params.resource && params.resource !== audience)) {
+        return jsonResponse({ error: 'invalid_target', error_description: 'Resource must match this host’s MCP endpoint.' }, 400, { 'Cache-Control': 'no-store' });
+      }
       const scope = String(claims.scope || SUPPORTED_OAUTH_SCOPES.join(' '));
       const accessToken = await signOAuthJwt(
         {
           token_use: 'access',
           iss: origin,
-          aud,
+          aud: audience,
           sub: COORDINATOR_PROFILE.id,
           client_id: claims.client_id,
           scope,
@@ -3373,7 +3396,7 @@ async function handleOAuthAndDiscovery(request: Request, url: URL, env: Env): Pr
         {
           token_use: 'refresh',
           iss: origin,
-          aud,
+          aud: audience,
           sub: COORDINATOR_PROFILE.id,
           client_id: claims.client_id,
           scope,

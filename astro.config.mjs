@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import { validateSite } from './scripts/validate-site.mjs';
 
 // Update SITE_URL via environment variable or edit directly once your Cloudflare domain is live.
-const siteUrl = process.env.SITE_URL || 'https://dragnet.tch.one';
+const siteUrl = process.env.SITE_URL || 'https://dragnet.callahan.here';
 
 function dragnetBuildGate() {
   return {

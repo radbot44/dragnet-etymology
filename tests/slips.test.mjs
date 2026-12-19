@@ -62,26 +62,27 @@ test('slip packs, virtual claim ledgers, R2 scan manifests, and site build gate 
 
 test('Worker Edge SSR renders /slips/<slug>/, /citations/cert-20xxx/, and /claims/clm-20xxx/ with zero static HTML files', async () => {
   const ASSETS = makeStaticAssetsFetcher();
-  const env = { ASSETS, SITE_ORIGIN: 'https://dragnet.tch.one' };
+  const env = { ASSETS, SITE_ORIGIN: 'https://dragnet.callahan.here' };
 
   // 1. /slips/sweet-talk/ permalink
-  const slipResp = await worker.fetch(new Request('https://dragnet.tch.one/slips/sweet-talk/'), env, {});
+  const slipResp = await worker.fetch(new Request('https://dragnet.callahan.here/slips/sweet-talk/'), env, {});
   assert.equal(slipResp.status, 200);
   const slipHtml = await slipResp.text();
+  assert.match(slipHtml, /<link rel="canonical" href="https:\/\/dragnet\.callahan\.here\/slips\/sweet-talk\/"/);
   assert.ok(slipHtml.includes('SLIP-20010'));
   assert.ok(slipHtml.includes('80 calendar years'));
   assert.ok(slipHtml.includes('The Evening Argus'));
   assert.ok(slipHtml.includes('Box 1 (Word or phrase): sweet talk, noun'));
 
   // 2. /citations/cert-20009-101/ child citation permalink (O(1) pack-20000 resolution)
-  const certResp = await worker.fetch(new Request('https://dragnet.tch.one/citations/cert-20009-101/'), env, {});
+  const certResp = await worker.fetch(new Request('https://dragnet.callahan.here/citations/cert-20009-101/'), env, {});
   assert.equal(certResp.status, 200);
   const certHtml = await certResp.text();
   assert.ok(certHtml.includes('househusbands'));
   assert.ok(certHtml.includes('San Andreas Independent'));
 
   // 3. /claims/clm-20000-001/ child claim permalink (O(1) pack-20000 resolution)
-  const clmResp = await worker.fetch(new Request('https://dragnet.tch.one/claims/clm-20000-001/'), env, {});
+  const clmResp = await worker.fetch(new Request('https://dragnet.callahan.here/claims/clm-20000-001/'), env, {});
   assert.equal(clmResp.status, 200);
   const clmHtml = await clmResp.text();
   assert.ok(clmHtml.includes('CLM-20000-001'));
@@ -89,12 +90,12 @@ test('Worker Edge SSR renders /slips/<slug>/, /citations/cert-20xxx/, and /claim
   assert.ok(clmHtml.includes('REV-20000-001-01'));
 
   // 4. Case citations < 20000 pass straight through to static ASSETS without interception
-  const caseCertResp = await worker.fetch(new Request('https://dragnet.tch.one/citations/cert-10800-107/'), env, {});
+  const caseCertResp = await worker.fetch(new Request('https://dragnet.callahan.here/citations/cert-10800-107/'), env, {});
   assert.equal(await caseCertResp.text(), 'Static asset passthrough: /citations/cert-10800-107/');
 
   // 5. Public REST endpoint GET /api/v1/slips?authority=oed&min_years=20
   const apiResp = await worker.fetch(
-    new Request('https://dragnet.tch.one/api/v1/slips?authority=oed&min_years=20'),
+    new Request('https://dragnet.callahan.here/api/v1/slips?authority=oed&min_years=20'),
     env,
     {}
   );
@@ -109,7 +110,7 @@ test('Worker Edge SSR renders /slips/<slug>/, /citations/cert-20xxx/, and /claim
 
   // Look up a known slip by citation, without assuming it leads the growing catalog.
   const knownResp = await worker.fetch(
-    new Request('https://dragnet.tch.one/api/v1/slips?q=CERT-20010-101&authority=oed&min_years=20'),
+    new Request('https://dragnet.callahan.here/api/v1/slips?q=CERT-20010-101&authority=oed&min_years=20'),
     env,
     {}
   );
@@ -119,7 +120,7 @@ test('Worker Edge SSR renders /slips/<slug>/, /citations/cert-20xxx/, and /claim
   assert.deepEqual(known.slips.map((slip) => slip.slug), ['sweet-talk']);
 
   // 6. Unknown slip returns 404
-  const nfResp = await worker.fetch(new Request('https://dragnet.tch.one/slips/nonexistent-ghost-word/'), env, {});
+  const nfResp = await worker.fetch(new Request('https://dragnet.callahan.here/slips/nonexistent-ghost-word/'), env, {});
   assert.equal(nfResp.status, 404);
 });
 

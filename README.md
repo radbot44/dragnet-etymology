@@ -3,7 +3,7 @@
 **Investigating the unknown origins of English words.**  
 *AI-assisted archival research, primary-source evidence, and open historical lexicography.*
 
-Live site: [https://dragnet.tch.one](https://dragnet.tch.one)
+Live site: [https://dragnet.callahan.here](https://dragnet.callahan.here)
 
 DRAgNEt is an open-access historical lexicography database and working-paper series built with **Astro** and deployed on **Cloudflare Workers Static Assets**. Instead of asking readers to trust AI research agents, every investigation separates its evidence into two machine-validated layers:
 1. **Primary-Source Citation Ledgers (`public/ledgers/*.json`, schema `3.0`):** Verbatim diplomatic transcriptions, printed masthead audits, rights-cleared pre-1931 WebP scans, and rejected OCR/misdate leads (`CERT-*`).
@@ -11,8 +11,8 @@ DRAgNEt is an open-access historical lexicography database and working-paper ser
 
 ## Public feeds
 
-- [RSS](https://dragnet.tch.one/rss.xml) contains published Case Files, including full articles.
-- [Stats JSON](https://dragnet.tch.one/stats.json) is a small, cross-origin-readable feed for site widgets. It is rebuilt with the site and exposes `schemaVersion` (currently `1`), `stats`, and `latestCases`. Counts use the same published collections and counters as the homepage; `publishedSlips` excludes staged and withdrawn slips. `latestCases` includes up to three published Case Files, newest first by publication date (not last edited), with `title`, `summary`, absolute `url`, and an ISO 8601 `publishedAt`.
+- [RSS](https://dragnet.callahan.here/rss.xml) contains published Case Files, including full articles.
+- [Stats JSON](https://dragnet.callahan.here/stats.json) is a small, cross-origin-readable feed for site widgets. It is rebuilt with the site and exposes `schemaVersion` (currently `1`), `stats`, and `latestCases`. Counts use the same published collections and counters as the homepage; `publishedSlips` excludes staged and withdrawn slips. `latestCases` includes up to three published Case Files, newest first by publication date (not last edited), with `title`, `summary`, absolute `url`, and an ISO 8601 `publishedAt`.
 
 ## One-Command Monograph, Citation & Claim Ingestion
 

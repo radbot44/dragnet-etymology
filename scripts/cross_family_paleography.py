@@ -26,7 +26,7 @@ import record_claim_review  # noqa: E402
 import validate_claims  # noqa: E402
 
 BUNDLE_SCHEMA = "dragnet-paleography-bundle-v1"
-PUBLIC_ORIGIN_DEFAULT = "https://dragnet.tch.one"
+PUBLIC_ORIGIN_DEFAULT = "https://dragnet.callahan.here"
 EARLY_MODERN_GLYPH_RE = re.compile(r"[ſæœÆŒẽõãĩũāēīōū]|vv", re.UNICODE)
 
 

@@ -10,7 +10,7 @@ export const GET: APIRoute = async ({ site }) => {
   );
   const citations = computeLedgerStats(getAllCitations());
   const claims = computeGlobalClaimStats();
-  const base = site || new URL('https://dragnet.tch.one');
+  const base = site || new URL('https://dragnet.callahan.here');
 
   return new Response(JSON.stringify({
     schemaVersion: 1,

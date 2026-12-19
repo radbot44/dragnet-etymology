@@ -1,6 +1,6 @@
 # AGENTS.md — DRAgNEt Repository Runbook for AI & Human Collaborators
 
-This repository powers **DRAgNEt** (**Deep Research Agent Network for Etymology**) at [https://dragnet.tch.one](https://dragnet.tch.one) (`https://github.com/radbot44/dragnet-etymology`). Every AI agent or contributor modifying Case Files, JSON citation ledgers (`v3.0`), JSON claim ledgers (`v1.0`), scans, or scripts in this repository must follow these rules.
+This repository powers **DRAgNEt** (**Deep Research Agent Network for Etymology**) at [https://dragnet.callahan.here](https://dragnet.callahan.here) (`https://github.com/radbot44/dragnet-etymology`). Every AI agent or contributor modifying Case Files, JSON citation ledgers (`v3.0`), JSON claim ledgers (`v1.0`), scans, or scripts in this repository must follow these rules.
 
 ## 1. Plain-English User Commands & How to Execute Them
 
@@ -87,5 +87,5 @@ This repository powers **DRAgNEt** (**Deep Research Agent Network for Etymology*
 ## 3. Automated Deployment & Releases
 
 - **Node.js Runtime:** Astro 5 requires Node.js `>= 18.20.8` (use Node.js 22 LTS locally and in CI).
-- **Cloudflare Workers Static Assets (`https://dragnet.tch.one`):** Connected via Cloudflare Workers Builds (`wrangler.jsonc` serving `./dist`). Pushing to `main` automatically runs `astro build` and deploys globally.
+- **Cloudflare Workers Static Assets (`https://dragnet.callahan.here`):** Connected via Cloudflare Workers Builds (`wrangler.jsonc` serving `./dist`). Pushing to `main` automatically runs `astro build` and deploys globally.
 - **Automated GitHub Releases (`.github/workflows/release.yml`):** Any push to `main` touching `public/ledgers/**`, `public/claims/**`, `schemas/**`, `src/content/cases/**`, or `package.json` runs the full Python and Node.js validation suites, packages `dragnet-ledgers-vX.Y.Z.zip` (`ledgers/*.json`, `claims/*.json`, `schemas/claim-ledger.schema.json`, `docs/claim-architecture.md`, `provenance/review-provenance.json`, `data/open-questions.json`, `CITATION.cff`) + `review-provenance.json` + `SHA256SUMS.txt` + live release notes via `scripts/package_release_assets.py`, and publishes a versioned GitHub Release.
