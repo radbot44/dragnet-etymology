@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0",
+  "claim_ledger_id": "dingbat",
+  "case_slug": "dingbat",
+  "case_number": "Case 12400",
+  "target_id": "TGT-069",
+  "headword": "dingbat",
+  "updated_at": "2026-12-19",
+  "summary_note": "Blind Pass 2 Red-Team claim ledger for TGT-069 (dingbat): 6 active claims covering the 1853/1856 print-trade monetary reprint chain, 1865 Civil War greenbacks gloss, 1866 Shasta Courier ornament/trinket sense, 1899 headache/malaise attestation, 1811/1823 British cant ding bot rival-hypothesis boundary, and Trap B/C exclusions.",
+  "claims": [
+    {
+      "id": "CLM-12400-001",
+      "slug": "clm-12400-001",
+      "case_slug": "dingbat",
+      "headword": "dingbat",
+      "target_lexeme": "dingbat, n. (monetary sense: smallest unit of coin / money)",
+      "case_section": "1. Print-Trade Monetary Reprint Chain (1853–1856)",
+      "short_label": "March 2, 1853 Washington Telegraph print-trade monetary witness (reprinting Carlisle Democrat)",
+      "statement": "Primary proof-plate inspection of the Washington Telegraph (Washington, Ark., Vol. XIII, No. 9, March 2, 1853, p. 1, col. 2) verifies the phrase 'the first continental \"dingbat\"' inside a reprinted mock 'Printer's Declaration' originally from the Carlisle (Pa.) Democrat, antedating the May 13, 1858 Freeman's Champion auction citation by 5 years, 2 months, and 11 days, and reprinted in California's Volcano Weekly Ledger on June 7, 1856. This does not antedate the overall OED headword baseline (July 19, 1838, Boston Morning Post) or the earliest reported monetary sense (July 25, 1848, Spirit of Jefferson).",
+      "rationale": "Physical masthead and zoomed letterpress ink on CERT-12400-101 (1853-03-02) and CERT-12400-104 (1856-06-07) independently confirm both issues and expose the Carlisle Democrat reprint chain; CERT-12400-102 (1858-05-13) remains an unplated contextual marker pending LOC scan retry.",
+      "type": "attestation",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 10,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Establishes verified 1853 print-trade diffusion of the monetary sense ('first continental \"dingbat\"') without claiming priority over the 1838 tavern-drink or 1848 Spirit of Jefferson baselines.",
+        "does_not_establish": "Any unverified pre-1838 headword or pre-1848 monetary priority over established OED/World Wide Words baselines.",
+        "remaining_uncertainty": "The originating Carlisle (Pa.) Democrat issue has not yet been located or photographed on an NDNP scan; CERT-12400-102 (1858) lacks a Pass 1/Pass 2 proof plate."
+      },
+      "limitations": [
+        "The originating Carlisle (Pa.) Democrat issue has not yet been located or photographed on an NDNP scan; CERT-12400-102 (1858) lacks a Pass 1/Pass 2 proof plate."
+      ],
+      "resolution_criteria": [
+        "Locating and scanning the originating pre-March 1853 Carlisle Democrat issue and rendering a proof plate for CERT-12400-102 would tighten the reprint stemma."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-12400-101",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verified masthead (March 2, 1853) and verbatim ink: 'They have refused time and again to pay us the first continental \"dingbat,\" although repeatedly called upon to do so.'",
+          "witness_note": "Reprint of Gen. Boyer's 'A Printer's Declaration' from the Carlisle (Pa.) Democrat."
+        },
+        {
+          "ref": "CERT-12400-104",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verified Gold Country reprint (June 7, 1856) demonstrating national print-trade circulation with minor punctuation variants.",
+          "witness_note": "Volcano Weekly Ledger, Vol. 1, No. 33, p. 1, col. 3."
+        },
+        {
+          "ref": "CERT-12400-102",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Unplated May 13, 1858 Freeman's Champion money-sense lead retained at verification_level='discovered'.",
+          "witness_note": "Pending LOC IIIF scan availability."
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 claim synthesis following blind Pass 2 Red-Team primary-scan verification.",
+          "content_fingerprint": "c4ad598595dde1965d5c51d281aada2f355c801310d8e5b0a8ab6fcf53717d0a"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12400-001-01",
+          "claim_id": "CLM-12400-001",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12400-101",
+            "CERT-12400-104",
+            "CERT-12400-102"
+          ],
+          "findings": "Upheld CLM-12400-001 after blind proof-plate verification of CERT-12400-101 (March 2, 1853 Washington Telegraph reprinting Carlisle Democrat) and CERT-12400-104 (June 7, 1856 Volcano Weekly Ledger); confirmed no overclaim over OED 1838 or 1848 Spirit of Jefferson baselines.",
+          "objections": [],
+          "material_fingerprint_at_review": "c4ad598595dde1965d5c51d281aada2f355c801310d8e5b0a8ab6fcf53717d0a",
+          "evidence_fingerprints_at_review": {
+            "CERT-12400-101": "adc114b506a2277c603967dc902fbabf00425f2b3a10a2e89aa0f4d5f3d2e2ed",
+            "CERT-12400-102": "aef73ca4b78aa6f0e1f8422e68e8c42fb3e61869d7613216fa477e888bc28d42",
+            "CERT-12400-104": "d12861d20eff35376f44ced19db6fc1f5b20d84edfadea0597d84bb043313da9"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "content_fingerprint": "c4ad598595dde1965d5c51d281aada2f355c801310d8e5b0a8ab6fcf53717d0a"
+    },
+    {
+      "id": "CLM-12400-002",
+      "slug": "clm-12400-002",
+      "case_slug": "dingbat",
+      "headword": "dingbat",
+      "target_lexeme": "ding bat, n. (Civil War greenbacks / paper currency)",
+      "case_section": "2. Civil War Currency Gloss (1864–1865)",
+      "short_label": "January 28, 1865 Placer Herald explicit 'greenbacks' gloss (letter dated Dec. 5, 1864)",
+      "statement": "The Placer Herald (Auburn, Cal., January 28, 1865, p. 2, col. 3) publishes a Union soldier's letter from Morris Island, South Carolina (internally dated December 5, 1864) supplying an explicit parenthetical definition equating 'ding bats' with paper currency: 'hope to make some \"ding bats,\" (our name for greenbacks).'",
+      "rationale": "Blind inspection of CERT-12400-105 confirms both the Auburn masthead date ('JANUARY 28th, 1865') and the Morris Island letter dateline ('Dec. 5, 1864'), separating publication date from composition date per Trap A.",
+      "type": "semantic",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 20,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Explicitly documents Union military slang equivalence between 'ding bats' and 'greenbacks' by December 1864 / January 1865.",
+        "does_not_establish": "Any unverified pre-1838 headword or pre-1848 monetary priority over established OED/World Wide Words baselines.",
+        "remaining_uncertainty": "Single newspaper witness of this correspondence; original manuscript letter not inspected."
+      },
+      "limitations": [
+        "Single newspaper witness of this correspondence; original manuscript letter not inspected."
+      ],
+      "resolution_criteria": [
+        "Verify against surviving manuscript correspondence if archived."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-12400-105",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verified masthead (Jan. 28, 1865), internal dateline (Dec. 5, 1864), and verbatim greenbacks gloss.",
+          "witness_note": "Two-word open spelling 'ding bats'."
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 claim synthesis following blind Pass 2 Red-Team primary-scan verification.",
+          "content_fingerprint": "957e7fc61007cc47e4b5218f52cea91dcd2a1be3da47879a7a793cbe789b8147"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12400-002-01",
+          "claim_id": "CLM-12400-002",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12400-105"
+          ],
+          "findings": "Upheld CLM-12400-002 after blind inspection of CERT-12400-105 confirming both Auburn masthead (Jan. 28, 1865) and Morris Island internal letter dateline (Dec. 5, 1864) with explicit greenbacks gloss.",
+          "objections": [],
+          "material_fingerprint_at_review": "957e7fc61007cc47e4b5218f52cea91dcd2a1be3da47879a7a793cbe789b8147",
+          "evidence_fingerprints_at_review": {
+            "CERT-12400-105": "714736fa95c5da5d8330effc246338ae8241c59f23e0790f25aa1e92a9f28ebe"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "content_fingerprint": "957e7fc61007cc47e4b5218f52cea91dcd2a1be3da47879a7a793cbe789b8147"
+    },
+    {
+      "id": "CLM-12400-003",
+      "slug": "clm-12400-003",
+      "case_slug": "dingbat",
+      "headword": "dingbat",
+      "target_lexeme": "ding bats, n. (decorative ornaments / watch-chain trinkets)",
+      "case_section": "3. Early Ornament / Trinket Sense (1866)",
+      "short_label": "April 7, 1866 Shasta Courier 'watch and ding bats' ornament witness",
+      "statement": "The Shasta Courier (Shasta, Cal., April 7, 1866, p. 2, col. 2) records two-word 'ding bats' for decorative watch-chain ornaments or trinkets presented in a mock wedding ceremony ('Captain Kidd was presented with the watch and ding bats worn by the groom on the occasion of the wedding'), preceding turn-of-the-century typographical 'dingbat' ornament usage (1903–1912) by more than three decades.",
+      "rationale": "Blind inspection of CERT-12400-103 verifies the April 7, 1866 masthead and zoomed column text verbatim; quote tightened strictly to ink visible inside the zoomed crop.",
+      "type": "semantic",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 30,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Establishes ornamental/appurtenance sense of 'ding bats' in 1866 California print.",
+        "does_not_establish": "Any unverified pre-1838 headword or pre-1848 monetary priority over established OED/World Wide Words baselines.",
+        "remaining_uncertainty": "The follow-up phrase 'valuable ornaments' lies below the zoomed proof-plate crop window; CERT-12400-204 (1904 'china dingbat') remains unplated."
+      },
+      "limitations": [
+        "The follow-up phrase 'valuable ornaments' lies below the zoomed proof-plate crop window; CERT-12400-204 (1904 'china dingbat') remains unplated."
+      ],
+      "resolution_criteria": [
+        "Re-render CERT-12400-103 with a slightly taller crop and fetch a proof plate for CERT-12400-204."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-12400-103",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verified masthead (April 7, 1866) and zoomed ink: 'valuable watch and ding bats'.",
+          "witness_note": "Quote trimmed to visible proof-plate crop."
+        },
+        {
+          "ref": "CERT-12400-204",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Unplated 1904 'china dingbat' lead retained at verification_level='discovered'.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 claim synthesis following blind Pass 2 Red-Team primary-scan verification.",
+          "content_fingerprint": "f890282f3bca29257715892aa256f3c1fb92c73dd16df17a8e6bf4e9bcc8a466"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12400-003-01",
+          "claim_id": "CLM-12400-003",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12400-103",
+            "CERT-12400-204"
+          ],
+          "findings": "Upheld CLM-12400-003 after blind inspection of CERT-12400-103 (April 7, 1866 Shasta Courier) with quote diplomatically tightened strictly to visible zoomed plate ink.",
+          "objections": [],
+          "material_fingerprint_at_review": "f890282f3bca29257715892aa256f3c1fb92c73dd16df17a8e6bf4e9bcc8a466",
+          "evidence_fingerprints_at_review": {
+            "CERT-12400-103": "86186b77923bbd0d482351c3f6eb5ea15cf50318c5fff2ecd16ca71605d63eec",
+            "CERT-12400-204": "594d720c9f877563e3e7081ee300de72ec69d554076bfa5db54c821d4a0b212b"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "content_fingerprint": "f890282f3bca29257715892aa256f3c1fb92c73dd16df17a8e6bf4e9bcc8a466"
+    },
+    {
+      "id": "CLM-12400-004",
+      "slug": "clm-12400-004",
+      "case_slug": "dingbat",
+      "headword": "dingbat",
+      "target_lexeme": "ding-bats, n. (headache, hangover, nervous malaise)",
+      "case_section": "4. Late-Nineteenth-Century Polysemy & Malaise Sense (1895–1899)",
+      "short_label": "July 21, 1899 Monticellonian 'horrible case of the \"ding-bats\"' (from N.Y. Commercial Advertiser)",
+      "statement": "Under the heading 'Elasticity of English.' (credited to N. Y. Commercial Advertiser), The Monticellonian (Monticello, Ark., July 21, 1899, p. 4, col. 5) attests hyphenated 'ding-bats' for a headache or hangover malaise, paired with explicit contemporary glossing ('One meant that his head ached').",
+      "rationale": "Blind inspection of CERT-12400-202 verifies the zoomed text verbatim, and CERT-12400-201 (Jan. 12, 1895 New Haven Morning Journal and Courier) documents concurrent regional polysemy ('doughnuts and snowballs', 'spanking').",
+      "type": "semantic",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 40,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Confirms late-1890s malaise/headache sense in reprinted New York newspaper humor.",
+        "does_not_establish": "Any unverified pre-1838 headword or pre-1848 monetary priority over established OED/World Wide Words baselines.",
+        "remaining_uncertainty": "The top strip of proof plate CERT-12400-202 cropped above the newspaper's title masthead; exact date relies on LOC IIIF URI sn84022980/1899-07-21/ed-1/?sp=4."
+      },
+      "limitations": [
+        "The top strip of proof plate CERT-12400-202 cropped above the newspaper's title masthead; exact date relies on LOC IIIF URI sn84022980/1899-07-21/ed-1/?sp=4."
+      ],
+      "resolution_criteria": [
+        "Re-render CERT-12400-202 with full masthead capture and locate the earlier N. Y. Commercial Advertiser original."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-12400-202",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verified zoomed ink for 'horrible case of the \"ding-bats\"' and gloss 'his head ached'.",
+          "witness_note": "Top masthead strip cropped in Pass 1 plate."
+        },
+        {
+          "ref": "CERT-12400-201",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Verified Jan. 12, 1895 New Haven meta-commentary on regional 'dingbats' polysemy.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 claim synthesis following blind Pass 2 Red-Team primary-scan verification.",
+          "content_fingerprint": "28237c61e9d727eaf98e1da0e905328c03ef8bd7c53720c6257cca3c9466e854"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12400-004-01",
+          "claim_id": "CLM-12400-004",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12400-202",
+            "CERT-12400-201"
+          ],
+          "findings": "Upheld CLM-12400-004 after blind inspection of CERT-12400-202 (July 21, 1899 Monticellonian reprinting N. Y. Commercial Advertiser) and CERT-12400-201 (Jan. 12, 1895 New Haven); masthead crop caveat documented transparently.",
+          "objections": [],
+          "material_fingerprint_at_review": "28237c61e9d727eaf98e1da0e905328c03ef8bd7c53720c6257cca3c9466e854",
+          "evidence_fingerprints_at_review": {
+            "CERT-12400-201": "eae844f710946664ed82437313dbd21a504811122a44aa3e74a5d58abc5fc857",
+            "CERT-12400-202": "533f93aa81a5608388903d12c9a421d823862f689e36217411c04d33e94168a3"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "content_fingerprint": "28237c61e9d727eaf98e1da0e905328c03ef8bd7c53720c6257cca3c9466e854"
+    },
+    {
+      "id": "CLM-12400-005",
+      "slug": "clm-12400-005",
+      "case_slug": "dingbat",
+      "headword": "dingbat",
+      "target_lexeme": "dingbat < ? British cant 'Ding Bot' (1811)",
+      "case_section": "5. Donor & Rival Hypothesis Evaluation",
+      "short_label": "British cant 'Ding Bot' (1811/1823) remains inconclusive due to unbridged semantic gap",
+      "statement": "Although British cant 'Ding Bot' ('A rogue, a hector, a bully, or sharper', Lexicon Balatronicum 1811, reprinted 1823) matches dingbat's exact consonant skeleton (TNPT, edit distance 0) with 27-year chronological priority over the 1838 American baseline, direct etymological descent remains inconclusive because no intermediary source bridges human-agent 'rogue/bully' to American mixed drink (1838), money (1848–1865), or trinkets (1866).",
+      "rationale": "BigQuery candidate_hits_cache corroborates both 1811/1823 Grose entries and phonetic scoring confirms TNPT similarity 1.0, yet semantic continuity is unverified relative to native American compounding (ding 'strike, hurl' + bat 'lump, brickbat, piece').",
+      "type": "derivation",
+      "assessment": "inconclusive",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 50,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Records formal similarity without asserting derivation.",
+        "does_not_establish": "Any unverified pre-1838 headword or pre-1848 monetary priority over established OED/World Wide Words baselines.",
+        "remaining_uncertainty": "Internet Archive page plates for 1811 and 1823 Grose editions have not yet been rendered."
+      },
+      "limitations": [
+        "Internet Archive page plates for 1811 and 1823 Grose editions have not yet been rendered."
+      ],
+      "resolution_criteria": [
+        "Finding a documented 1811–1838 transatlantic bridge shifting 'ding bot' (person) to drink/object would elevate the hypothesis."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-12400-301",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "1811 Lexicon Balatronicum 'Ding Bot' entry confirmed in BigQuery candidate_hits_cache.",
+          "witness_note": "No proof plate yet; retained at verification_level='discovered'."
+        },
+        {
+          "ref": "CERT-12400-302",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "1823 Grose's Classical Dictionary reprint of 'Ding Bot' confirmed in BigQuery candidate_hits_cache.",
+          "witness_note": "No proof plate yet; retained at verification_level='discovered'."
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 claim synthesis following blind Pass 2 Red-Team primary-scan verification.",
+          "content_fingerprint": "6a7a1aa642d63c8957fa90463dad88098fbc390a586d2e105607b138bf461c36"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12400-005-01",
+          "claim_id": "CLM-12400-005",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "baseline",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12400-301",
+            "CERT-12400-302"
+          ],
+          "findings": "Upheld CLM-12400-005 inconclusive derivation boundary: BigQuery candidate_hits_cache corroborates 1811/1823 Grose Ding Bot (TNPT, edit distance 0), but semantic bridge to 1838 drink/money remains unproved.",
+          "objections": [],
+          "material_fingerprint_at_review": "6a7a1aa642d63c8957fa90463dad88098fbc390a586d2e105607b138bf461c36",
+          "evidence_fingerprints_at_review": {
+            "CERT-12400-301": "a855b1ec5507d23153b05f324d3a457ff41090db16486eb46c6928ea8944255c",
+            "CERT-12400-302": "7fa2fa33d753e53049456d287b1d1a8dcc223178c93da28734a08f70136b8024"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "content_fingerprint": "6a7a1aa642d63c8957fa90463dad88098fbc390a586d2e105607b138bf461c36"
+    },
+    {
+      "id": "CLM-12400-006",
+      "slug": "clm-12400-006",
+      "case_slug": "dingbat",
+      "headword": "dingbat",
+      "target_lexeme": "dingbat (Trap B/C negative controls)",
+      "case_section": "6. Trap A–D Disambiguation & Negative Controls",
+      "short_label": "Trap B/C exclusion of fictional names ('Ding Bat', 'Mr. Dingbat') and 'Spal-ding Bat'",
+      "statement": "Three candidate hits matching dirty-OCR or exact token queries are formally excluded as non-attestations: 'Ding Bat' (July 13, 1871, comedic fictional given name, Trap C), 'Mr. Dingbat' (January 27, 1890, humorous surname, Trap C), and 'Boys Spal-ding Bat' (June 17, 1904, column-wrap split of sporting-goods brand Spalding Bat, Trap B/C).",
+      "rationale": "Excluding proper-noun homographs and hyphenated line-break brand names prevents false-positive contamination of the dingbat chronology.",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 60,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Covers the three Trap B/C false-positive candidates audited in Shard D.",
+        "does_not_establish": "Any unverified pre-1838 headword or pre-1848 monetary priority over established OED/World Wide Words baselines.",
+        "remaining_uncertainty": "Pre-1853 American Stories scans yielded 30 additional OCR word-break false positives (e.g., 'sending bat', 'finding bat', 'bedding bath', 'Riding BATS')."
+      },
+      "limitations": [
+        "Pre-1853 American Stories scans yielded 30 additional OCR word-break false positives (e.g., 'sending bat', 'finding bat', 'bedding bath', 'Riding BATS')."
+      ],
+      "resolution_criteria": [
+        "Closed upon ledger recording."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-12400-401",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Comedic fictional given name 'Ding Bat' (Trap C exclusion).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12400-402",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Humorous surname 'Mr. Dingbat' (Trap C exclusion).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12400-404",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Line-break brand split 'Spal-ding Bat' (Trap B/C exclusion).",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 claim synthesis following blind Pass 2 Red-Team primary-scan verification.",
+          "content_fingerprint": "f60ca601a41b0710dca1b343e81d732a1882f2a7bf7f429c272413c1e1b3fc00"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12400-006-01",
+          "claim_id": "CLM-12400-006",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "structural",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12400-401",
+            "CERT-12400-402",
+            "CERT-12400-404"
+          ],
+          "findings": "Upheld CLM-12400-006 Trap B/C negative-control exclusions (CERT-12400-401 Ding Bat, CERT-12400-402 Mr. Dingbat, CERT-12400-404 Spal-ding Bat).",
+          "objections": [],
+          "material_fingerprint_at_review": "f60ca601a41b0710dca1b343e81d732a1882f2a7bf7f429c272413c1e1b3fc00",
+          "evidence_fingerprints_at_review": {
+            "CERT-12400-401": "5e840ae65b01af8a4e33deb65f828759146298915b4728407aa5e137f456e963",
+            "CERT-12400-402": "c24c9e64d093a482af1992487828ec8f5fcf41e61938cf7701923d1deda11a1d",
+            "CERT-12400-404": "8224bea57bda51bed1a54b6da7cbc110730b201eebbe72a88e70bc4351118b40"
+          },
+          "recommendation": "uphold"
+        }
+      ],
+      "content_fingerprint": "f60ca601a41b0710dca1b343e81d732a1882f2a7bf7f429c272413c1e1b3fc00"
+    }
+  ]
+}
