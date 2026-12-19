@@ -113,6 +113,23 @@ chronologyTimeline:
   source: 'The Imperial Valley Press (El Centro, Calif.), p. 2, col. 2'
   note: 'Pre-1931 scan-verified lowercase solid modern spelling ("to attend the hijinks of the Bohemian Club").'
   certId: 'CERT-12800-410'
+
+featuredScanIds:
+- 'CERT-12800-101'
+- 'CERT-12800-102'
+- 'CERT-12800-204'
+- 'CERT-12800-208'
+rejectedLeadIds:
+- 'CERT-12800-108'
+- 'CERT-12800-209'
+- 'CERT-12800-402'
+- 'CERT-12800-405'
+reuseKit:
+  wikipediaPrimaryRef: '<ref>{{cite book |last=Speed |first=John |title=Batt upon Batt |year=1680 |url=https://archive.org/details/case_6a_158_no_40/page/n3/mode/1up}}</ref>'
+  wikipediaGuidance: 'The surviving 1680 English print witness antedates the OED dice-game citation. It does not settle the geographical origin of the game or its name.'
+  wiktionaryQuote: '1680, John Speed, Batt upon Batt: Our Batt can dance, play at high Jinks with Dice.'
+  adsLDispatch: 'The Newberry copy confirms the 1680 dice-game witness previously noted by Gary Martin. Ramsay later describes the rules.'
+  oedSlipSummary: '1680 and 1683 dice-game uses predate the OED 1699 citation. A previously noted 1828 merriment use predates the OED 1842 example.'
 ---
 
 ## 1. Prior-Art Calibration and the 1680–1699 Southern English Dice-Game Hearth
