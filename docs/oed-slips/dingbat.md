@@ -1,4 +1,4 @@
-# OED Calibration & Slips Report: dingbat (TGT-069, Block 12500)
+# OED Calibration & Slips Report: dingbat (TGT-069, Block 12400)
 
 - **Headword Baseline (OED):** July 19, 1838 (*Boston Morning Post*, mixed alcoholic drink). **Net new earliest headword antedating: NONE.**
 - **Monetary Sense Baseline (prior art):** July 25, 1848 (*Spirit of Jefferson*, Charlestown, Va.). The March 2, 1853 *Washington Telegraph* (`CERT-12400-101`, reprinting *Carlisle Democrat*) is **not** an OED earliest monetary antedating and is therefore **not** appended to `810_oed_submissions_volume_2_wave8_plus.md`.

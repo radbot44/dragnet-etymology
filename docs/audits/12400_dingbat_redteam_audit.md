@@ -1,5 +1,7 @@
 # Pass 2 Blind Red-Team Audit Report: dingbat (TGT-069, Block 12400)
 
+**Editorial correction:** The original [1811 page](https://archive.org/details/lexiconbalatron00clargoog/page/n76) and [1823 page](https://archive.org/details/grosesclassical00grosgoog/page/n114) read *Ding Boy*, a term for a rogue or bully. The apparent donor *Ding Bot* is an OCR error (CERT-12400-301, CERT-12400-302), not a witness to *dingbat*. In the historical audit below, the donor verdict is superseded. The 1866 spoof does not identify a specific watch-chain ornament; the 1899 witness is glossed as a headache.
+
 - **Target:** `TGT-069` (`dingbat`, slug `dingbat`, block `12400`)
 - **Proposer:** `gemini-proposer` (4 separate shard ZIPs, 17 citations, 6 WebP proof plates)
 - **Red-Team Judge:** `gemini-redteam` (true blind inspection completed prior to reading `12400_dingbat_candidate_dossier.md`)
