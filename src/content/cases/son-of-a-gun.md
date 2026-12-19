@@ -1,5 +1,5 @@
 ---
-title: 'Son of a Gun: Queen Anne London Print (1705–1708), Refutation of Smyth''s 1867 Naval Legend, and 19th-Century Semantic Bleaching'
+title: 'Son of a Gun: A 1690 Gun Pun, Queen Anne London Print, and Later American Uses'
 subtitle: 'A blind two-pass primary-scan audit verifying The British Apollo''s July 7–9, 1708 rhyme, correcting Trap A/B masthead and ink defects in 1853–1888 American newspaper witnesses, and isolating Trap C racehorse controls (Case 12300).'
 headword: 'son of a gun'
 relatedForms:
@@ -24,7 +24,7 @@ keywords:
   - 'folk etymology'
   - 'historical lexicography'
   - 'military slang'
-priorArtSummary: 'Wordorigins.org documents The Observator (Vol. 3, No. 83, Jan. 27–31, 1705, p. 1) and The British Apollo (Vol. 1, Iss. 43, July 7–9, 1708, p. 3) predating Admiral W. H. Smyth''s 1867 naval gun-deck birth legend by 162 and 159 years respectively. No antedating earlier than January 27–31, 1705 is claimed.'
+priorArtSummary: 'Wiktionary previously cited a 1690 literary dialect pun directed at a gun. Dave Wilton cites human-directed uses in the Observator (Jan. 27–31, 1705, year normalized) and British Apollo (July 7–9, 1708). These uses precede Smyth’s published story, but the origin remains open.'
 earliestKnownAttestation:
   label: 'Earliest Known Baseline'
   form: 'Son of a Gun'
@@ -35,28 +35,33 @@ earliestKnownAttestation:
   url: 'https://www.wordorigins.org/big-list-entries/son-of-a-gun'
   certId: 'CERT-12300-110'
 earliestNewDiscovery:
-  label: 'Earliest Primary-Scan Verified Witness'
+  label: 'Early human-directed use verified in this audit'
   summaryLabel: 'Baseline Retained (No Antedating Claimed)'
   summaryNote: 'Primary-scan verification anchors the idiom in July 1708 London print, 159 years before Smyth (1867).'
   form: 'Son of a Gun'
   dateDisplay: 'July 7–9, 1708'
   year: 1708
-  source: 'The British Apollo (Vol. 1, Iss. 43, p. 3, col. 2)'
+  source: 'The British Apollo (Vol. 1, Iss. 43, third scanned page (n2), col. 2)'
   location: 'London, England'
-  antedatingSummary: 'Confirms baseline window; refutes Smyth (1867) naval folk etymology by 159 years on verified primary ink.'
+  antedatingSummary: 'No new antedating of the human-directed epithet is claimed.'
   archiveUrl: 'https://archive.org/details/sim_british-apollo-or-curious-amusements-for-the-ingenious_1708-07-09_1_43/page/n2/mode/1up'
   certId: 'CERT-12300-101'
 establishedFacts:
-  - 'The British Apollo (Vol. 1, Iss. 43, July 7–9, 1708, p. 3, col. 2) prints "You''r a Son of a Gun, / Made up with Bamboosle" in verified physical ink with p. 1 masthead confirmed.'
-  - 'Admiral W. H. Smyth''s 1867 Sailor''s Word-Book gun-deck birth story is chronologically refuted by 1705–1708 London print.'
-  - 'Mid-19th-century American print preserves land-military glosses: "I am not a soldier" (1853) and "a child of the army—a son of a gun" (1874).'
+  - 'The British Apollo (Vol. 1, Iss. 43, July 7–9, 1708, third scanned page (n2), col. 2) prints "You''r a Son of a Gun, / Made up with Bamboosle" in verified physical ink with masthead on n0 confirmed.'
+  - 'Smyth’s 1867 story was published long after the early uses; it does not establish their origin.'
+  - 'Mid-19th-century American print includes two plays on military associations: "I am not a soldier" (1853) and "a child of the army—a son of a gun" (1874).'
   - 'Pass 2 blind verification caught three Trap A/B errors in Pass 1: Florence (not Tucson) on the 1878 Arizona Citizen masthead, "traveler"/"soldier" on the 1853 Weekly Placer Herald, and "that I want, and I will give $25" (not "want"/"$50") on the 1888 Telegram-Herald.'
 originHypothesis:
-  label: 'Disputed (Euphemistic Rhyming Substitute / Soldier''s Bastard)'
-  summary: 'Most consistent with early 18th-century London euphemistic rhyming slang substituting for "son of a whore" or "son of a bitch," reinforced by military slang for a soldier''s bastard child rather than shipboard gun-decks.'
-  boundaryNote: 'No pre-1705 print attestation was recovered in pre-cutoff sweeps; the Burney Collection Observator leaf remains paywalled pending primary inspection.'
+  label: 'Origin unresolved'
+  summary: 'Early sources show wordplay with stronger insults and later military associations. None independently establishes a particular origin.'
+  boundaryNote: 'The 1690 firearm-directed joke is not a human epithet. The Observator is cited from Wilton’s transcription; its masthead has not been independently inspected in this audit.'
 chronologyTimeline:
-  - date: '1705-01-31'
+  - date: '1690'
+    form: 'Shon of a Gun'
+    source: 'Teagueland Jests, Part II, p. 138'
+    note: 'Previously reported literary-dialect pun directed at a misfiring firearm, not a human target.'
+    certId: 'CERT-12300-117'
+  - date: 'Jan. 27–31, 1705 (year normalized)'
     form: 'Son of a Gun'
     source: 'The Observator (Vol. 3, No. 83)'
     note: 'External baseline reference via Wordorigins.org.'
@@ -71,10 +76,10 @@ chronologyTimeline:
     source: 'The Weekly Placer Herald (Auburn, Calif.)'
     note: 'Ink-corrected soldier pun ("traveler", "soldier").'
     certId: 'CERT-12300-102'
-  - date: '1867-01-01'
+  - date: '1867'
     form: 'Son of a gun'
     source: 'The Sailor''s Word-Book (W. H. Smyth)'
-    note: 'Rejected folk-etymology legend (Trap D).'
+    note: 'Later published origin story; not evidence of how the expression began.'
     certId: 'CERT-12300-111'
   - date: '1874-02-06'
     form: 'son of a gun'
@@ -108,11 +113,19 @@ openQuestions:
   - 'Obtain primary-scan verification of the Burney Newspapers Collection leaf for The Observator Vol. 3, No. 83 (Jan. 27–31, 1705).'
   - 'Retry Vigrid retrieval for CERT-12300-115 (Weekly Calaveras Chronicle, April 20, 1867, p. 4) after backend timeout.'
   - 'Stage 3-panel WebP proof plates for recovered 1912 pages CERT-12300-112 and CERT-12300-113.'
+reuseKit:
+  wikipediaPrimaryRef: '<ref>{{cite magazine |magazine=The British Apollo |date=July 7–9, 1708 |issue=43}}</ref>'
+  wikipediaGuidance: 'Keep the 1690 joke directed at a firearm separate from the subsequent human epithet. Later stories do not establish origin.'
+  wiktionaryQuote: 'See the 1690 contextual pun and the 1708 British Apollo reading in the ledger.'
+  adsLDispatch: 'No new human-epithet antedating. A previously reported 1690 firearm-directed pun is included for context.'
+  oedSlipSummary: 'No new human-epithet antedating; 1708 is a scan-verified witness in this audit.'
 ---
 
 ## Executive Summary
 
-Blind Pass 2 Red-Team verification confirms that *son of a gun* was established in Queen Anne London print by July 7–9, 1708 (*The British Apollo*, Vol. 1, Iss. 43, p. 3, col. 2; primary scan verified alongside p. 1 masthead), supporting the secondary-cited January 27–31, 1705 baseline in *The Observator*. No pre-1705 attestation was recovered, so **no antedating is claimed**. Admiral W. H. Smyth's 1867 *Sailor's Word-Book* tale of boys born beneath naval broadside guns is rejected as Trap D folk etymology (159 years later than the verified 1708 primary scan; 162 years later than the 1705 baseline).
+In [*Teagueland Jests*, Part II, p. 138](https://archive.org/details/bim_early-english-books-1641-1700_teagueland-jests-or-bog_1690/page/n149) (CERT-12300-117), Teague first calls his misfiring gun a *Shon of a Bitch*, then throws it away and calls it a *damn’d Shon of a Gun*. The title leaf dates the edition to 1690. Wiktionary previously cited the passage; it is a comic address to a gun rather than an early human-directed epithet.
+
+Dave Wilton cites the human-directed *Son of a Gun* in *The Observator* for January 27–31, 1705 (year normalized). This audit did not independently inspect that masthead. The staged plate for July 7–9, 1708 *British Apollo* contains another human-directed use (CERT-12300-101); the pinpoint in our ledger is from this scan, not from Wilton. These sources predate Smyth’s 1867 report but cannot disprove an earlier practice or establish where the expression originated. The 1853 and 1874 reports are examples of military wordplay, not dictionary-style definitions or evidence for a military derivation.
 
 ## Pass 2 Trap A–D Audit Findings
 

@@ -24,3 +24,5 @@
 - `python3 scripts/validate_claim_history.py origin/main` -> `EXIT 0`
 - `python3 scripts/validate_submission.py --case son-of-a-gun` -> `EXIT 0`
 - `node scripts/validate-site.mjs` -> `EXIT 0`
+
+**Editorial qualification:** The previously cited 1690 firearm-directed joke is distinct from the 1705–1708 human-directed witnesses. The early printing dates predate Smyth’s printed report but cannot rule out an earlier practice. The two American military references are uses in context, not evidence of a derivation.
