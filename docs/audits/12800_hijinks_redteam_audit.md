@@ -1,5 +1,7 @@
 # DRAgNEt Pass 2 Blind Red-Team Audit Report — Case 12800: `hijinks` (`TGT-101`)
 
+**Editorial correction:** The Case File and OED slips correct the 1680 imprint and quotation, the 1683 quotation and the 1828 reading. They also withdraw claims that English print priority disproves Scots borrowing or that Ramsay’s spoken call establishes the name’s origin. The prior audit below is retained as a historical record.
+
 - **Target ID & Headword**: `TGT-101` — `hijinks` (category `dialect_shift`, initial board status `origin_unknown`, board baseline `1715`)
 - **Run / Block**: `RUN-12800-hijinks` (`CERT-12800-101` .. `CERT-12800-410`, `CLM-12800-001` .. `CLM-12800-008`)
 - **Pass 1 Proposer Agent**: `carbon-proposer` (four non-overlapping discovery shards)
