@@ -5,6 +5,10 @@ on:
     - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
+      bundle_name:
+        description: 'Process only this exact pending filename, without requeueing failures'
+        required: false
+        type: string
       max_jobs:
         description: 'Maximum outbox items to process in this run'
         required: false
@@ -60,12 +64,15 @@ jobs:
           pip install --quiet google-api-python-client google-auth requests Pillow
 
       - name: Poll Drive outbox and sync monograph & /slips bundles
+        env:
+          BUNDLE_NAME: ${{ inputs.bundle_name }}
+          MAX_JOBS: ${{ inputs.max_jobs || '40' }}
+          REQUEUE_FAILED: ${{ inputs.requeue_failed }}
         run: |
-          EXTRA_FLAGS=""
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.requeue_failed }}" != "false" ]; then
-            EXTRA_FLAGS="--requeue-failed"
+          extra_flags=()
+          if [ -n "$BUNDLE_NAME" ]; then
+            extra_flags+=(--bundle-name "$BUNDLE_NAME")
+          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$REQUEUE_FAILED" != "false" ]; then
+            extra_flags+=(--requeue-failed)
           fi
-          python3 scripts/poll_drive_outbox.py \
-            --max-jobs "${{ inputs.max_jobs || '40' }}" \
-            --repo-dir "${GITHUB_WORKSPACE}" \
-            ${EXTRA_FLAGS}
+          python3 scripts/poll_drive_outbox.py --max-jobs "$MAX_JOBS" --repo-dir "$GITHUB_WORKSPACE" "${extra_flags[@]}"

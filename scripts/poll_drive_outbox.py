@@ -820,6 +820,16 @@ def _try_get_brief_for_slug_or_id(
     return brief
 
 
+def normalize_bundle_stage(job_type: str) -> str:
+    if job_type in {"pass1", "pass1_discovery", "pass1_discovery_bundle", "proposer"}:
+        return "pass1"
+    if job_type in {"pass2", "pass2_redteam", "pass2_audit_bundle", "redteam"}:
+        return "pass2"
+    if job_type == "slip_pack":
+        return job_type
+    raise ValueError(f"Unsupported ZIP bundle job_type: {job_type}")
+
+
 def process_local_bundle(
     local_file: Path,
     mcp: McpBatchClient,
@@ -907,7 +917,7 @@ def process_local_bundle(
         zf.extractall(work_dir)
 
     job = json.loads((work_dir / "outbox_job.json").read_text(encoding="utf-8"))
-    stage = str(job["job_type"])
+    stage = normalize_bundle_stage(str(job["job_type"]))
     if stage == "slip_pack":
         if not repo_dir:
             raise ValueError("slip_pack ingestion requires --repo-dir pointing to dragnet-etymology checkout.")
@@ -1262,7 +1272,7 @@ def parse_outbox_filename_meta(name: str) -> Tuple[Optional[str], int, int]:
         return m_lock.group(1).lower(), 2, 0
 
     m_p2 = re.search(
-        r"pass2__(?:RUN-\d+-)?([a-z0-9-]+?)(?:__(part(\d+)|final(?:_v\d+)?))?\.dragnet\.zip$",
+        r"pass2__(?:RUN-\d+-|TGT-[0-9]{3}__)?([a-z0-9-]+?)(?:__(part(\d+)|final(?:_v\d+)?))?\.dragnet\.zip$",
         name,
         re.IGNORECASE,
     )
@@ -1420,11 +1430,19 @@ def requeue_recoverable_failed_items(
     return requeued
 
 
+def select_outbox_bundle(items: List[Dict[str, Any]], name: str) -> List[Dict[str, Any]]:
+    matches = [item for item in items if item.get("name") == name]
+    if len(matches) != 1:
+        raise ValueError(f"Expected exactly one pending outbox item named {name!r}; found {len(matches)}.")
+    return matches
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Poll Google Drive dragnet_outbox and ingest into MCP")
     ap.add_argument("--max-jobs", type=int, default=40)
     ap.add_argument("--repo-dir", default=".")
     ap.add_argument("--requeue-failed", action="store_true", help="Requeue non-terminal items from failed/ before polling")
+    ap.add_argument("--bundle-name", help="Process only this exact pending filename; do not requeue failures")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()
 
@@ -1471,6 +1489,24 @@ def main() -> int:
         assert parse_outbox_filename_meta("05_lock_pass2__RUN-6600-hornswoggle.outbox.json") == ("hornswoggle", 2, 0)
         assert parse_outbox_filename_meta("09_pass2__RUN-6600-hornswoggle__final.dragnet.zip") == ("hornswoggle", 3, 999)
         assert parse_outbox_filename_meta("slippack__rt50k_wave2.slippack.zip") == ("slippack-rt50k_wave2", 5, 0)
+        assert parse_outbox_filename_meta("09_pass2__TGT-159__son-of-a-gun__part2.dragnet.zip") == ("son-of-a-gun", 3, 2)
+        name = "pass2__TGT-159__son-of-a-gun__final_v2.dragnet.zip"
+        assert parse_outbox_filename_meta(name) == ("son-of-a-gun", 3, 999)
+        assert parse_outbox_filename_meta("pass2__OTHER__son-of-a-gun__final.dragnet.zip") == (None, 9, 999)
+        for alias in ("pass1", "pass1_discovery", "pass1_discovery_bundle", "proposer"):
+            assert normalize_bundle_stage(alias) == "pass1"
+        for alias in ("pass2", "pass2_redteam", "pass2_audit_bundle", "redteam"):
+            assert normalize_bundle_stage(alias) == "pass2"
+        assert normalize_bundle_stage("slip_pack") == "slip_pack"
+        item = {"name": name}
+        assert select_outbox_bundle([{"name": name + ".bak"}, item], name) == [item]
+        for invalid in ([], [item, item]):
+            try:
+                select_outbox_bundle(invalid, name)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("Scoped polling must fail closed on missing or duplicate filenames")
         print("POLLER_V2_5_SELF_TEST_PASSED (Multi-volume R2 SHA-256 sync + R2 retry + circuit breaker)")
         return 0
 
@@ -1488,9 +1524,12 @@ def main() -> int:
     mcp = McpBatchClient(mcp_url, mcp_key)
 
     append_step_summary("### DRAgNEt Google Drive Outbox Ingest Summary\n")
-    requeue_recoverable_failed_items(drive, mcp, failed_id, outbox_id, auto_only=not args.requeue_failed)
+    if not args.bundle_name:
+        requeue_recoverable_failed_items(drive, mcp, failed_id, outbox_id, auto_only=not args.requeue_failed)
 
     candidates = list_drive_folder_items(drive, outbox_id)
+    if args.bundle_name:
+        candidates = select_outbox_bundle(candidates, args.bundle_name)
     if not candidates:
         print("Outbox empty (0 pending .dragnet.zip or .outbox.json items).", flush=True)
         return 0
