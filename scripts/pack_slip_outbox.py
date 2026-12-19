@@ -69,6 +69,43 @@ def inspect_webp_dimensions(raw: bytes, label: str) -> Tuple[int, int]:
     raise ValueError(f"{label}: Unrecognized WebP chunk '{chunk!r}'.")
 
 
+ALLOWED_ENTRY_KEYS = frozenset({
+    "slip_number", "slip_id", "slug", "target_id", "headword", "pos",
+    "sense_gloss", "status", "promoted_to_case_slug", "discovery_cohort",
+    "updated_at", "staircase_telemetry", "prior_art_baselines",
+    "citations", "claims",
+})
+ALLOWED_CLAIM_KEYS = frozenset({
+    "id", "slug", "case_slug", "headword", "target_lexeme", "case_section",
+    "short_label", "statement", "rationale", "type", "assessment",
+    "review_status", "is_principal", "sort_order", "lifecycle_status",
+    "revision", "supersedes", "superseded_by", "evidence_boundary",
+    "limitations", "resolution_criteria", "evidence", "antedating_baseline",
+    "negative_evidence_bounds", "content_fingerprint", "revision_history",
+    "reviews", "external_recognition",
+})
+ALLOWED_REVIEW_KEYS = frozenset({
+    "review_id", "claim_id", "claim_revision", "reviewer_id", "reviewer_kind",
+    "model_version", "review_date", "review_scopes", "inspected_evidence_refs",
+    "findings", "objections", "material_fingerprint_at_review",
+    "evidence_fingerprints_at_review", "recommendation",
+})
+ALLOWED_BASELINE_KEYS = frozenset({
+    "authority", "entry", "edition_or_revision", "baseline_date",
+    "url", "checked_date", "note",
+})
+VALID_POS = frozenset({"noun", "verb", "adj", "adv", "int", "phrase", "prefix", "suffix"})
+VALID_RECORD_TYPES = frozenset({"attestation", "contextual_evidence", "hypothesis", "rejected_lead"})
+VALID_VER_LEVELS = frozenset({"discovered", "agent_verified", "human_verified", "externally_recognized"})
+VALID_COMPARISON_KINDS = frozenset({
+    "earlier_same_sense", "earlier_spelling", "earlier_derivative_or_inflected",
+    "proper_name_precursor", "earliest_in_search_scope", "earliest_reported_by_authority",
+})
+VALID_INSPECTION_MODES = frozenset({"directly_inspected", "inherited_from_existing_research"})
+VALID_REVIEWER_KINDS = frozenset({"agent", "independent_agent", "human"})
+VALID_PRECISIONS = frozenset({"day", "month", "year", "circa"})
+
+
 def validate_candidate_entries_offline(
     entries: List[Dict[str, Any]],
     scans_dir: Path,
@@ -79,6 +116,12 @@ def validate_candidate_entries_offline(
     needed_scans: Dict[str, Path] = {}
 
     for idx, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            raise ValueError(f"Entry[{idx}]: Must be a JSON object.")
+        unknown_entry = sorted(set(entry.keys()) - ALLOWED_ENTRY_KEYS)
+        if unknown_entry:
+            raise ValueError(f"Entry[{idx}]: Disallowed or unknown entry property {unknown_entry}.")
+
         slug = str(entry.get("slug") or "").strip().lower()
         if not SLUG_RE.match(slug):
             raise ValueError(f"Entry[{idx}]: Invalid slug '{slug}'.")
@@ -86,9 +129,32 @@ def validate_candidate_entries_offline(
             raise ValueError(f"Duplicate slug '{slug}' inside batch.")
         seen_slugs.add(slug)
 
+        pos = str(entry.get("pos") or "")
+        if pos not in VALID_POS:
+            raise ValueError(f"{slug}: Invalid pos '{pos}'.")
+
+        gloss = str(entry.get("sense_gloss") or "").strip()
+        if not gloss or len(gloss) > 320:
+            raise ValueError(f"{slug}: sense_gloss must be 1..320 characters.")
+
+        if not str(entry.get("discovery_cohort") or "").strip():
+            raise ValueError(f"{slug}: Missing non-empty discovery_cohort.")
+
         status = str(entry.get("status") or "published_slip")
         if status not in ("published_slip", "staged_candidate"):
             raise ValueError(f"{slug}: Invalid status '{status}'.")
+
+        baselines = entry.get("prior_art_baselines")
+        if not isinstance(baselines, dict) or not baselines:
+            raise ValueError(f"{slug}: prior_art_baselines must be a non-empty object map.")
+        for bkey, bval in baselines.items():
+            if not isinstance(bval, dict):
+                raise ValueError(f"{slug}/prior_art_baselines.{bkey}: Must be an object.")
+            unknown_b = sorted(set(bval.keys()) - ALLOWED_BASELINE_KEYS)
+            if unknown_b:
+                raise ValueError(f"{slug}/prior_art_baselines.{bkey}: Unknown keys {unknown_b}.")
+            if not str(bval.get("url") or "").startswith("https://"):
+                raise ValueError(f"{slug}/prior_art_baselines.{bkey}: url must start with 'https://'.")
 
         cits = entry.get("citations") or []
         claims = entry.get("claims") or []
@@ -101,11 +167,19 @@ def validate_candidate_entries_offline(
             cid = str(cit.get("id") or "").strip()
             if not cid:
                 raise ValueError(f"{slug}: Citation missing temporary/provisional 'id'.")
+            rtype = str(cit.get("record_type") or "")
+            if rtype not in VALID_RECORD_TYPES:
+                raise ValueError(f"{slug}/{cid}: Invalid record_type '{rtype}'.")
+            vlevel = str(cit.get("verification_level") or "")
+            if vlevel not in VALID_VER_LEVELS:
+                raise ValueError(f"{slug}/{cid}: Invalid verification_level '{vlevel}'.")
+            if rtype in ("attestation", "hypothesis") and not str(cit.get("source_url") or "").startswith("https://"):
+                raise ValueError(f"{slug}/{cid}: {rtype} requires an https:// source_url.")
             pub_yr = int(cit.get("publication_year") or 0)
             quote = str(cit.get("verbatim_quote") or "").strip()
             if len(quote) < 40:
                 raise ValueError(f"{slug}/{cid}: verbatim_quote must be >= 40 chars.")
-            if status == "published_slip" and cit.get("record_type") == "attestation" and pub_yr <= 1930:
+            if status == "published_slip" and rtype == "attestation" and pub_yr <= 1930:
                 if not cit.get("masthead_date_verified"):
                     raise ValueError(f"{slug}/{cid}: published_slip attestation requires masthead_date_verified=true.")
                 cand_files = list(scans_dir.glob(f"{cid}.webp")) + list(scans_dir.glob(f"{cid}.*.webp"))
@@ -119,19 +193,45 @@ def validate_candidate_entries_offline(
 
         if status == "published_slip":
             for clm in claims:
+                clm_id = clm.get("id")
+                unknown_clm = sorted(set(clm.keys()) - ALLOWED_CLAIM_KEYS)
+                if unknown_clm:
+                    raise ValueError(f"{slug}/{clm_id}: Disallowed or unknown claim property {unknown_clm}.")
+                if not isinstance(clm.get("external_recognition"), list):
+                    raise ValueError(f"{slug}/{clm_id}: external_recognition must be an array.")
+                rhist = clm.get("revision_history") or []
+                if not isinstance(rhist, list) or not rhist:
+                    raise ValueError(f"{slug}/{clm_id}: revision_history must be a non-empty array.")
+                ab = clm.get("antedating_baseline")
+                if isinstance(ab, dict):
+                    if ab.get("comparison_kind") not in VALID_COMPARISON_KINDS:
+                        raise ValueError(f"{slug}/{clm_id}: Invalid comparison_kind '{ab.get('comparison_kind')}'.")
+                    if ab.get("inspection_mode") not in VALID_INSPECTION_MODES:
+                        raise ValueError(f"{slug}/{clm_id}: Invalid inspection_mode '{ab.get('inspection_mode')}'.")
+                    if ab.get("attested_date_precision") not in VALID_PRECISIONS:
+                        raise ValueError(f"{slug}/{clm_id}: Invalid attested_date_precision '{ab.get('attested_date_precision')}'.")
+                    for req_k in ("checked_date", "advancing_citation_ref", "attested_date"):
+                        if not str(ab.get(req_k) or "").strip():
+                            raise ValueError(f"{slug}/{clm_id}.antedating_baseline: Missing '{req_k}'.")
                 if clm.get("lifecycle_status", "active") != "active":
                     continue
                 revs = clm.get("reviews") or []
                 if not revs:
-                    raise ValueError(f"{slug}/{clm.get('id')}: published_slip active claim requires at least 1 Pass-2 review.")
+                    raise ValueError(f"{slug}/{clm_id}: published_slip active claim requires at least 1 Pass-2 review.")
                 for rev in revs:
+                    unknown_rev = sorted(set(rev.keys()) - ALLOWED_REVIEW_KEYS)
+                    if unknown_rev:
+                        raise ValueError(f"{slug}/{clm_id}: Disallowed or unknown review property {unknown_rev}.")
+                    if rev.get("reviewer_kind") not in VALID_REVIEWER_KINDS:
+                        raise ValueError(f"{slug}/{clm_id}: Invalid reviewer_kind '{rev.get('reviewer_kind')}'.")
+                    if not isinstance(rev.get("inspected_evidence_refs"), list) or not rev.get("inspected_evidence_refs"):
+                        raise ValueError(f"{slug}/{clm_id}: review must list at least 1 inspected_evidence_refs item.")
                     author = ""
-                    rhist = clm.get("revision_history") or []
-                    if rhist and isinstance(rhist[-1], dict):
+                    if isinstance(rhist[-1], dict):
                         author = str(rhist[-1].get("author") or "").strip().lower()
                     reviewer = str(rev.get("reviewer_id") or "").strip().lower()
                     if rev.get("reviewer_kind") == "independent_agent" and author and author == reviewer:
-                        raise ValueError(f"{slug}/{clm.get('id')}: independent_agent reviewer '{reviewer}' must differ from author '{author}'.")
+                        raise ValueError(f"{slug}/{clm_id}: independent_agent reviewer '{reviewer}' must differ from author '{author}'.")
     return needed_scans
 
 
@@ -410,58 +510,73 @@ def ingest_slippack_bundle(
     sys.path.insert(0, str(repo_dir / "scripts"))
     import validate_claims as vc  # type: ignore
 
-    for pack_id, mdata in sorted(touched_manifests.items()):
-        mf = manifests_dir / f"{pack_id}.json"
-        mf.write_text(json.dumps(dict(sorted(mdata.items())), indent=2) + "\n", encoding="utf-8")
+    commit_sha = None
+    try:
+        for pack_id, mdata in sorted(touched_manifests.items()):
+            mf = manifests_dir / f"{pack_id}.json"
+            mf.write_text(json.dumps(dict(sorted(mdata.items())), indent=2) + "\n", encoding="utf-8")
 
-    for pack_id, pdata in sorted(touched_packs.items()):
-        pf = packs_dir / f"{pack_id}.json"
-        pf.write_text(json.dumps(pdata, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        for pack_id, pdata in sorted(touched_packs.items()):
+            pf = packs_dir / f"{pack_id}.json"
+            pf.write_text(json.dumps(pdata, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            subprocess.run(
+                [node_exe, str(repo_dir / "scripts" / "validate-claims.mjs"), "--root", str(repo_dir), "--stamp-fingerprints", str(pf)],
+                cwd=repo_dir,
+                check=True,
+            )
+
+            # Re-bind Pass-2 review snapshots to the exact post-R2 content & evidence fingerprints
+            stamped = json.loads(pf.read_text(encoding="utf-8"))
+            cit_map: Dict[str, Dict[str, Any]] = {}
+            clm_map: Dict[str, Dict[str, Any]] = {}
+            for ent in stamped.get("entries") or []:
+                for cit in ent.get("citations") or []:
+                    cit_map[cit["id"]] = cit
+                for clm in ent.get("claims") or []:
+                    clm_map[clm["id"]] = clm
+            fp_ctx = vc.FingerprintContext(cit_map, clm_map, repo_dir / "public")
+            for ent in stamped.get("entries") or []:
+                for clm in ent.get("claims") or []:
+                    cfp = vc.compute_claim_content_fingerprint(clm, fp_ctx)
+                    efps = vc.compute_claim_evidence_fingerprints(clm, fp_ctx)
+                    clm["content_fingerprint"] = cfp
+                    if clm.get("revision_history"):
+                        clm["revision_history"][-1]["content_fingerprint"] = cfp
+                    for rev in clm.get("reviews") or []:
+                        rev["material_fingerprint_at_review"] = cfp
+                        rev["evidence_fingerprints_at_review"] = dict(sorted(efps.items()))
+                    if clm.get("reviews"):
+                        clm["review_status"] = "independently_agent_reviewed"
+            pf.write_text(json.dumps(stamped, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+        # Compile catalog.min.json and run full site validation gate BEFORE committing
         subprocess.run(
-            [node_exe, str(repo_dir / "scripts" / "validate-claims.mjs"), "--root", str(repo_dir), "--stamp-fingerprints", str(pf)],
+            [node_exe, str(repo_dir / "scripts" / "validate-slips.mjs"), "--root", str(repo_dir), "--write-catalog"],
+            cwd=repo_dir,
+            check=True,
+        )
+        subprocess.run(
+            [node_exe, str(repo_dir / "scripts" / "validate-site.mjs")],
             cwd=repo_dir,
             check=True,
         )
 
-        # Re-bind Pass-2 review snapshots to the exact post-R2 content & evidence fingerprints
-        stamped = json.loads(pf.read_text(encoding="utf-8"))
-        cit_map: Dict[str, Dict[str, Any]] = {}
-        clm_map: Dict[str, Dict[str, Any]] = {}
-        for ent in stamped.get("entries") or []:
-            for cit in ent.get("citations") or []:
-                cit_map[cit["id"]] = cit
-            for clm in ent.get("claims") or []:
-                clm_map[clm["id"]] = clm
-        fp_ctx = vc.FingerprintContext(cit_map, clm_map, repo_dir / "public")
-        for ent in stamped.get("entries") or []:
-            for clm in ent.get("claims") or []:
-                cfp = vc.compute_claim_content_fingerprint(clm, fp_ctx)
-                efps = vc.compute_claim_evidence_fingerprints(clm, fp_ctx)
-                clm["content_fingerprint"] = cfp
-                if clm.get("revision_history"):
-                    clm["revision_history"][-1]["content_fingerprint"] = cfp
-                for rev in clm.get("reviews") or []:
-                    rev["material_fingerprint_at_review"] = cfp
-                    rev["evidence_fingerprints_at_review"] = dict(sorted(efps.items()))
-                if clm.get("reviews"):
-                    clm["review_status"] = "independently_agent_reviewed"
-        pf.write_text(json.dumps(stamped, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-    # Compile catalog.min.json and run full site validation gate BEFORE committing
-    subprocess.run(
-        [node_exe, str(repo_dir / "scripts" / "validate-slips.mjs"), "--root", str(repo_dir), "--write-catalog"],
-        cwd=repo_dir,
-        check=True,
-    )
-    subprocess.run(
-        [node_exe, str(repo_dir / "scripts" / "validate-site.mjs")],
-        cwd=repo_dir,
-        check=True,
-    )
-
-    commit_sha = None
-    if git_commit_push:
-        commit_sha = _git_commit_and_push_slips(repo_dir, job.get("batch_id", "batch"), added_slips)
+        if git_commit_push:
+            commit_sha = _git_commit_and_push_slips(repo_dir, job.get("batch_id", "batch"), added_slips)
+    except BaseException:
+        # Roll back partial working-tree writes so one bad pack never poisons subsequent outbox jobs
+        if (repo_dir / ".git").exists():
+            subprocess.run(
+                ["git", "checkout", "--", "public/slips", "public/data/r2-scan-manifests"],
+                cwd=repo_dir,
+                check=False,
+            )
+            subprocess.run(
+                ["git", "clean", "-fd", "public/slips", "public/data/r2-scan-manifests"],
+                cwd=repo_dir,
+                check=False,
+            )
+        raise
 
     return {
         "ok": True,
