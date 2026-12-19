@@ -13,6 +13,7 @@ DRAgNEt is an open-access historical lexicography database and working-paper ser
 
 - [RSS](https://dragnet.callahan.here/rss.xml) contains published Case Files, including full articles.
 - [Stats JSON](https://dragnet.callahan.here/stats.json) is a small, cross-origin-readable feed for site widgets. It is rebuilt with the site and exposes `schemaVersion` (currently `1`), `stats`, and `latestCases`. Counts use the same published collections and counters as the homepage; `publishedSlips` excludes staged and withdrawn slips. `latestCases` includes up to three published Case Files, newest first by publication date (not last edited), with `label` (the case’s headword), `title` (the full Case File title), `summary`, absolute `url`, and an ISO 8601 `publishedAt`.
+- [Cases index JSON](https://dragnet.callahan.here/cases-index.json) is a compact, cross-origin-readable catalog of every published Case File. Rebuilt with the site, it exposes `{ schemaVersion: 1, cases }`. Each entry has `label` (the case’s headword), `title`, absolute `url`, and ISO 8601 `publishedAt`. Entries are newest first by publication date, with the case slug breaking same-date ties. Unlike `latestCases` in the stats feed, the index is not limited to three entries and omits summaries.
 
 ## One-Command Monograph, Citation & Claim Ingestion
 
