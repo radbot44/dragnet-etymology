@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({ site }) => {
   const claims = getAllClaims({ includeNonActive: false });
   const citations = getAllCitations();
   const slips = getAllPublishedSlipRows();
-  const base = site || new URL('https://dragnet.tch.one');
+  const base = site || new URL('https://dragnet.callahan.here');
   const urls = [
     new URL('/', base).toString(),
     new URL('/slips/', base).toString(),

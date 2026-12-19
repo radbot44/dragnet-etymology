@@ -56,6 +56,8 @@ git push
 
 ## 4. Connect Any AI Model
 
+The public site is at `https://dragnet.callahan.here`. Keep existing integrations pointed at the legacy URLs below. Each hostname advertises its own OAuth issuer and MCP resource; use the same hostname for discovery, authorization, and MCP requests.
+
 | Client | Endpoint / Config | Auth |
 | :--- | :--- | :--- |
 | **ChatGPT (Plus / Personal)** | Create a Custom GPT → **Actions** → **Import from URL**: `https://dragnet.tch.one/api/v1/openapi.json` | Authentication: **API Key** → **Bearer** → `<DRAGNET_API_KEY>` |

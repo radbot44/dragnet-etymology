@@ -50,7 +50,7 @@ def extract_site_url(root: Path) -> str:
                 end = txt.find(q, idx + 1)
                 if end != -1:
                     return txt[idx + 1 : end].rstrip("/")
-    return "https://dragnet.tch.one"
+    return "https://dragnet.callahan.here"
 
 
 def _read_package_version(root: Path) -> str:
