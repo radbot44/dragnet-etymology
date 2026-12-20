@@ -7,6 +7,8 @@
 - **Audit Date**: `2026-12-19`
 - **Final Verdict**: **PROMOTE TO `STAGE_B_PACK_READY` (`0` validator errors; net-new 11-year OED3 antedating of `rowdyism, n.` certified on primary ink)**
 
+> Editorial update: The 1827 citation stands. The current case and claim ledger distinguish the shared 1821 poem from an unproven direct copying route, treat the etymology as unresolved rather than disproving alternatives, and limit the negative search result to qualifying pre-1814 uses. The Pass 2 report below records the original review, not a fresh review of the later claim revisions.
+
 ---
 
 ## 1. Blind Audit Methodology & Protocol Compliance

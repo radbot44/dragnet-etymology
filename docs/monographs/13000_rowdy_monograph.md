@@ -3,7 +3,10 @@
 **DRAgNEt Research Monograph — Case 13000 (`TGT-116`, `RUN-13000-rowdy`)**  
 **Date**: December 19, 2026  
 **Author**: Joshua Callahan  
-**Verification Tier**: Blind Two-Pass Primary-Scan Audit (`43` Schema v3.0 citations, `36` pre-1931 `2400x1650` WebP proof plates, `8/8` `independently_agent_reviewed` Claim Architecture v1.0 propositions)
+**Verification:** Historical Pass 2 archival audit; see the current claim ledger for editorial revisions and review status.
+
+
+> The current [case file](../../src/content/cases/rowdy.md) and [claim ledger](../../public/claims/rowdy.json) supersede this dossier where it infers a direct 1821 copying route, a proven etymological connection, or an absence of later tokens in the OCR corpus. The 1827 antedating survives.
 
 ---
 
