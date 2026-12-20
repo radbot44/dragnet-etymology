@@ -15,23 +15,86 @@ import {
 import {
   getLedgerBySlug,
   computeLedgerStats,
+  VERIFICATION_LABELS,
 } from '../../lib/ledgers';
 
 export async function getStaticPaths() {
   const cases = await getCollection('cases');
+  const articles = await getCollection('articles');
+  const articleByCase = new Map(articles.map((a) => [a.data.caseSlug, a]));
   return cases.map((entry) => ({
     params: { id: entry.id },
-    props: { entry },
+    props: {
+      entry,
+      articleEntry: articleByCase.get(entry.id) ?? null,
+    },
   }));
 }
 
-const { entry } = Astro.props;
+const { entry, articleEntry } = Astro.props;
 const { Content, headings } = await render(entry);
+const renderedArticle = articleEntry ? await render(articleEntry) : null;
+const ArticleContent = renderedArticle?.Content ?? null;
+const hasArticle = Boolean(articleEntry && ArticleContent);
+const ad = articleEntry?.data ?? null;
+
 const articleHeadings = headings.filter(({ depth }) => depth <= 3);
 const d = entry.data;
 const ledger = getLedgerBySlug(d.ledgerSlug);
 const stats = computeLedgerStats(ledger.citations);
 const byId = new Map(ledger.citations.map((c) => [c.id, c]));
+
+const heroCert = ad?.heroCertId ? byId.get(ad.heroCertId) ?? null : null;
+const articleFeaturedCerts = (ad?.featuredCertIds ?? [])
+  .map((id) => byId.get(id))
+  .filter((c): c is NonNullable<typeof c> => Boolean(c && c.scan.hosted_path));
+
+// Build compact citation lookup map for interactive inline ink previews inside Article View
+const articleInlineLookup: Record<
+  string,
+  {
+    id: string;
+    slug: string;
+    form: string;
+    date: string;
+    source: string;
+    locus: string;
+    gloss: string;
+    quote: string;
+    ver: string;
+    scan: string | null;
+    archiveUrl: string;
+  }
+> = {};
+if (hasArticle && articleEntry) {
+  const certSlugMatches = (articleEntry.body || '').match(/\/citations\/(cert-\d{3,}-\d{3}[a-z]?)\//gi) ?? [];
+  const referencedIds = new Set<string>([
+    ...(ad?.heroCertId ? [ad.heroCertId] : []),
+    ...(ad?.featuredCertIds ?? []),
+    ...(ad?.atAGlanceStrip.map((s) => s.certId).filter((x): x is string => Boolean(x)) ?? []),
+    ...(ad?.mythsTested.map((m) => m.certId) ?? []),
+    ...certSlugMatches.map((m) =>
+      m.replace(/^\/citations\//i, '').replace(/\/$/, '').toUpperCase()
+    ),
+  ]);
+  for (const cid of referencedIds) {
+    const c = byId.get(cid);
+    if (!c) continue;
+    articleInlineLookup[c.slug] = {
+      id: c.id,
+      slug: c.slug,
+      form: c.attested_form,
+      date: c.date_display,
+      source: c.source_publication.split('[')[0].split('(')[0].trim(),
+      locus: c.page_and_column || '',
+      gloss: c.short_gloss,
+      quote: c.verbatim_quote.length > 260 ? `${c.verbatim_quote.slice(0, 257)}…` : c.verbatim_quote,
+      ver: VERIFICATION_LABELS[c.verification_level] || c.verification_level,
+      scan: c.scan?.hosted_path ?? null,
+      archiveUrl: c.source_url,
+    };
+  }
+}
 
 const caseHasClaims = hasClaimLedger(d.ledgerSlug);
 const caseClaims = getClaimsForCase(d.ledgerSlug, { includeNonActive: false });
@@ -117,14 +180,16 @@ const statusLabels: Record<string, string> = {
   published_article: 'Published Research',
   dictionary_submitted: 'Submitted to Historical Dictionaries',
 };
+
+const defaultViewMode = hasArticle ? 'article' : 'full';
 ---
 
 <BaseLayout
-  title={`${d.title} | ${SITE_ACRONYM}`}
-  description={d.subtitle}
+  title={`${ad ? `${d.headword}: ${ad.title}` : d.title} | ${SITE_ACRONYM}`}
+  description={ad ? ad.deck : d.subtitle}
   isArticle={true}
   pubDate={d.pubDate}
-  updatedDate={d.updatedDate}
+  updatedDate={ad?.updatedDate ?? d.updatedDate}
   author={d.author}
   authorCitation={d.authorCitation}
   authorOrcid={d.authorOrcid}
@@ -132,9 +197,253 @@ const statusLabels: Record<string, string> = {
   keywords={d.keywords}
   journalDoi={d.journalDoi}
   pdfUrl={d.pdfUrl}
-  ogImage={featuredScans[0]?.scan.hosted_path || undefined}
+  ogImage={heroCert?.scan.hosted_path || featuredScans[0]?.scan.hosted_path || undefined}
 >
-  <article id="case-article-root" style="padding: 2rem 0 3rem;">
+  <article
+    id="case-article-root"
+    class={hasArticle ? 'is-article-view' : undefined}
+    data-default-view={defaultViewMode}
+    data-has-article={hasArticle ? 'true' : 'false'}
+    style="padding: 2rem 0 3rem;"
+  >
+    {(hasArticle || dictionarySlips.length > 0) && (
+      <div class="view-mode-bar" role="region" aria-label="Reading mode">
+        <div style="font-size: 0.85rem; color: var(--ink-muted);">
+          <strong>Reading Mode:</strong>{' '}
+          {hasArticle
+            ? 'Read the plain-English archival story, inspect the full forensic monograph, or copy dictionary slips.'
+            : 'Switch between the full working paper and condensed dictionary-revision slips.'}
+        </div>
+        <div class="view-mode-toggle" role="group" aria-label="Select case view">
+          {hasArticle && (
+            <button
+              type="button"
+              class="view-mode-btn"
+              data-set-case-view="article"
+              aria-pressed={defaultViewMode === 'article' ? 'true' : 'false'}
+            >
+              Article
+            </button>
+          )}
+          <button
+            type="button"
+            class="view-mode-btn"
+            data-set-case-view="full"
+            aria-pressed={defaultViewMode === 'full' ? 'true' : 'false'}
+          >
+            {hasArticle ? 'Forensic Monograph' : 'Full Working Paper'}
+          </button>
+          {dictionarySlips.length > 0 && (
+            <button type="button" class="view-mode-btn" data-set-case-view="slips" aria-pressed="false">
+              Lexicographer Slips ({dictionarySlips.length})
+            </button>
+          )}
+        </div>
+      </div>
+    )}
+
+    {hasArticle && ad && ArticleContent && (
+      <section id="reader-article" class="reader-article-panel" aria-label={`Article on ${d.headword}`}>
+        <header class="reader-article-header">
+          <div class="reader-article-kicker">
+            <span>Word Story · {d.caseNumber} · Headword: <strong>{d.headword}</strong></span>
+            <span class="badge">{ad.readingMinutes} min read</span>
+            <span class="badge badge-ver-agent_verified">
+              {stats.totalEvaluated} audited citations · {stats.hostedScans} pre-1931 scans
+            </span>
+          </div>
+          <h2 class="reader-article-title">{ad.title}</h2>
+          <p class="reader-article-deck">{ad.deck}</p>
+          <div class="reader-article-byline">
+            <span>By <strong>{ad.author}</strong></span>
+            <span>·</span>
+            <time datetime={ad.pubDate.toISOString()}>
+              Updated {(ad.updatedDate ?? ad.pubDate).toISOString().slice(0, 10)}
+            </time>
+            <span>·</span>
+            <span>Hover or tap any underlined source in the text to preview archival ink</span>
+          </div>
+        </header>
+
+        <div class="at-a-glance-strip" role="region" aria-label="Chronological milestones at a glance">
+          <div class="at-a-glance-label">Archival Trajectory at a Glance</div>
+          <ol class="at-a-glance-track">
+            {ad.atAGlanceStrip.map((step) => {
+              const stepCert = step.certId ? byId.get(step.certId) ?? null : null;
+              return (
+                <li class={`at-a-glance-step${step.isBaseline ? ' is-baseline' : ''}`}>
+                  <div class="at-a-glance-year">
+                    {stepCert ? (
+                      <a href={`/citations/${stepCert.slug}/`} data-inline-cert={stepCert.slug}>
+                        {step.year}
+                      </a>
+                    ) : (
+                      step.year
+                    )}
+                  </div>
+                  <div class="at-a-glance-title">{step.label}</div>
+                  <div class="at-a-glance-detail">{step.detail}</div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        {heroCert && heroCert.scan?.hosted_path && (
+          <figure class="reader-hero-plate">
+            <a
+              href={heroCert.scan.hosted_path}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="reader-hero-img-link"
+            >
+              <img
+                src={heroCert.scan.hosted_path}
+                alt={`Three-panel archival proof plate for ${d.headword}: ${heroCert.date_display} in ${heroCert.source_publication}`}
+                loading="eager"
+              />
+            </a>
+            <figcaption class="reader-hero-caption">
+              <div>
+                <strong>Lead Archival Witness ({heroCert.date_display}):</strong>{' '}
+                {heroCert.source_publication.split('[')[0].trim()}
+                {heroCert.page_and_column ? `, ${heroCert.page_and_column}` : ''} —{' '}
+                <em>“{heroCert.short_gloss}”</em>
+              </div>
+              <div class="reader-hero-links">
+                <a href={`/citations/${heroCert.slug}/`}>Citation record →</a>
+                <span>·</span>
+                <a href={heroCert.scan.hosted_path} target="_blank" rel="noopener noreferrer">
+                  Full 2400×1650 plate ↗
+                </a>
+                <span>·</span>
+                <a href={heroCert.source_url} target="_blank" rel="noopener noreferrer">
+                  Original archive ↗
+                </a>
+              </div>
+            </figcaption>
+          </figure>
+        )}
+
+        <div class="reader-article-prose article-prose">
+          <ArticleContent />
+        </div>
+
+        {articleFeaturedCerts.length > 0 && (
+          <section class="reader-witness-section" aria-label="Selected primary-source proof plates">
+            <div class="reader-section-head">
+              <h3>Selected Archival Ink from This Story</h3>
+              <button type="button" class="reader-link-btn" data-jump-case-view="full" data-jump-target="#primary-scans">
+                View all {stats.hostedScans} scans in Monograph →
+              </button>
+            </div>
+            <div class="reader-witness-grid">
+              {articleFeaturedCerts.map((c) => (
+                <figure class="reader-witness-card">
+                  <a href={c.scan.hosted_path!} target="_blank" rel="noopener noreferrer" class="reader-witness-img">
+                    <img
+                      src={c.scan.hosted_path!}
+                      alt={`Archival proof scan: ${c.attested_form} (${c.date_display})`}
+                      loading="lazy"
+                    />
+                  </a>
+                  <figcaption class="reader-witness-body">
+                    <div class="reader-witness-date">{c.date_display}</div>
+                    <div class="reader-witness-source">{c.source_publication.split('[')[0].split('(')[0].trim()}</div>
+                    <p class="reader-witness-gloss">{c.short_gloss}</p>
+                    <div class="reader-witness-actions">
+                      <a href={`/citations/${c.slug}/`}>Citation record</a>
+                      <span>·</span>
+                      <a href={c.scan.hosted_path!} target="_blank" rel="noopener noreferrer">Full scan ↗</a>
+                    </div>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {ad.mythsTested.length > 0 && (
+          <details class="myths-drawer" open>
+            <summary class="myths-drawer-summary">
+              <span>Myths &amp; Archival Ghosts Tested ({ad.mythsTested.length})</span>
+              <span class="myths-drawer-hint">Folk etymologies, dirty-OCR hallucinations &amp; misdated catalog ghosts</span>
+            </summary>
+            <div class="myths-grid">
+              {ad.mythsTested.map((m) => {
+                const mCert = byId.get(m.certId);
+                return (
+                  <div class="myth-card">
+                    <div class="myth-verdict">{m.verdict}</div>
+                    <h4 class="myth-title">{m.title}</h4>
+                    <p class="myth-summary">{m.summary}</p>
+                    {mCert && (
+                      <div class="myth-links">
+                        <a href={`/citations/${mCert.slug}/`} data-inline-cert={mCert.slug}>
+                          Inspect forensic ruling ({mCert.date_display}) →
+                        </a>
+                        {mCert.scan?.hosted_path && (
+                          <>
+                            <span>·</span>
+                            <a href={mCert.scan.hosted_path} target="_blank" rel="noopener noreferrer">
+                              Proof plate ↗
+                            </a>
+                          </>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </details>
+        )}
+
+        <div class="reader-handoff-bar">
+          <div>
+            <strong>Inspect the Underlying Forensic Apparatus</strong>
+            <p>
+              Every date and quotation in this article is backed by {claimStats.activeClaims} SHA-256 fingerprinted
+              claims, {stats.totalEvaluated} audited citation records, and {stats.hostedScans} pre-1931 proof plates.
+            </p>
+          </div>
+          <div class="reader-handoff-actions">
+            <button type="button" class="copy-btn" data-set-case-view="full">
+              Open Forensic Monograph →
+            </button>
+            {dictionarySlips.length > 0 && (
+              <button type="button" class="slip-copy-btn" data-set-case-view="slips">
+                Lexicographer Slips ({dictionarySlips.length})
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div id="inline-cert-popover" class="inline-cert-popover" role="dialog" aria-label="Archival citation preview" hidden>
+          <div class="inline-cert-pop-head">
+            <span id="icp-meta" class="inline-cert-pop-meta"></span>
+            <button type="button" id="icp-close" class="inline-cert-pop-close" aria-label="Close preview">✕</button>
+          </div>
+          <div id="icp-source" class="inline-cert-pop-source"></div>
+          <blockquote id="icp-quote" class="inline-cert-pop-quote"></blockquote>
+          <a id="icp-img-wrap" href="#" target="_blank" rel="noopener noreferrer" class="inline-cert-pop-img" hidden>
+            <img id="icp-img" src="" alt="Archival scan preview" loading="lazy" />
+          </a>
+          <div class="inline-cert-pop-links">
+            <a id="icp-record" href="#">Full citation record →</a>
+            <span>·</span>
+            <a id="icp-archive" href="#" target="_blank" rel="noopener noreferrer">Original archive ↗</a>
+          </div>
+        </div>
+
+        <script
+          type="application/json"
+          id="article-inline-cert-data"
+          set:html={JSON.stringify(articleInlineLookup)}
+        />
+      </section>
+    )}
+
     <div class="overview-layout case-overview">
     <header class="page-intro">
       <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.45rem;">
@@ -246,22 +555,6 @@ const statusLabels: Record<string, string> = {
     </div>
 
     </div>
-
-    {dictionarySlips.length > 0 && (
-      <div class="view-mode-bar" role="region" aria-label="Reading mode">
-        <div style="font-size: 0.85rem; color: var(--ink-muted);">
-          <strong>Reading Mode:</strong> Switch between the full working paper and condensed dictionary-revision slips.
-        </div>
-        <div class="view-mode-toggle" role="group" aria-label="Select case view">
-          <button type="button" class="view-mode-btn" data-set-case-view="full" aria-pressed="true">
-            Full Working Paper
-          </button>
-          <button type="button" class="view-mode-btn" data-set-case-view="slips" aria-pressed="false">
-            Lexicographer Slip View ({dictionarySlips.length} {dictionarySlips.length === 1 ? 'slip' : 'slips'})
-          </button>
-        </div>
-      </div>
-    )}
 
     {dictionarySlips.length > 0 && (
       <section id="lexicographer-slips" class="lexicographer-slips-panel split-section" aria-label="Lexicographer submission slips">
@@ -680,46 +973,200 @@ const statusLabels: Record<string, string> = {
     (() => {
       const root = document.getElementById('case-article-root');
       if (!root) return;
+      const hasArticle = root.getAttribute('data-has-article') === 'true';
+      const defaultView = root.getAttribute('data-default-view') || (hasArticle ? 'article' : 'full');
       const buttons = Array.from(root.querySelectorAll('[data-set-case-view]'));
-      if (buttons.length > 0) {
-        const setMode = (mode, pushUrl) => {
-          const isSlips = mode === 'slips';
-          root.classList.toggle('is-slip-view', isSlips);
-          for (const btn of buttons) {
-            btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-case-view') === mode));
-          }
-          if (pushUrl && window.history && window.history.replaceState) {
-            const url = new URL(window.location.href);
-            if (isSlips) url.searchParams.set('view', 'slips');
-            else url.searchParams.delete('view');
-            window.history.replaceState({}, '', url.toString());
-          }
-        };
-        const params = new URLSearchParams(window.location.search);
-        if (params.get('view') === 'slips' || window.location.hash === '#lexicographer-slips') {
-          setMode('slips', false);
+
+      const MONOGRAPH_HASHES = new Set([
+        '#evidence-summary',
+        '#principal-claims',
+        '#timeline',
+        '#primary-scans',
+        '#research',
+        '#rejected-leads',
+        '#case-open-questions',
+      ]);
+
+      const setMode = (rawMode, pushUrl) => {
+        let mode = rawMode;
+        if (mode === 'monograph') mode = 'full';
+        if (mode === 'article' && !hasArticle) mode = 'full';
+        if (mode !== 'article' && mode !== 'slips') mode = 'full';
+
+        root.classList.toggle('is-article-view', mode === 'article');
+        root.classList.toggle('is-slip-view', mode === 'slips');
+
+        for (const btn of buttons) {
+          btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-case-view') === mode));
         }
+
+        const popover = document.getElementById('inline-cert-popover');
+        if (popover && mode !== 'article') popover.hidden = true;
+
+        if (pushUrl && window.history && window.history.replaceState) {
+          const url = new URL(window.location.href);
+          if (mode === defaultView) {
+            url.searchParams.delete('view');
+          } else if (mode === 'full') {
+            url.searchParams.set('view', 'monograph');
+          } else {
+            url.searchParams.set('view', mode);
+          }
+          window.history.replaceState({}, '', url.toString());
+        }
+      };
+
+      if (buttons.length > 0) {
+        const params = new URLSearchParams(window.location.search);
+        const qView = params.get('view');
+        const hash = window.location.hash;
+
+        if (qView === 'slips' || hash === '#lexicographer-slips') {
+          setMode('slips', false);
+        } else if (
+          qView === 'monograph' ||
+          qView === 'full' ||
+          MONOGRAPH_HASHES.has(hash) ||
+          (hash && /^#\d+-/.test(hash))
+        ) {
+          setMode('full', false);
+        } else if (qView === 'article' && hasArticle) {
+          setMode('article', false);
+        } else {
+          setMode(defaultView, false);
+        }
+
         for (const btn of buttons) {
           btn.addEventListener('click', () => {
-            setMode(btn.getAttribute('data-set-case-view') || 'full', true);
+            setMode(btn.getAttribute('data-set-case-view') || defaultView, true);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           });
         }
+
+        for (const jumpBtn of Array.from(root.querySelectorAll('[data-jump-case-view]'))) {
+          jumpBtn.addEventListener('click', () => {
+            const targetMode = jumpBtn.getAttribute('data-jump-case-view') || 'full';
+            const targetHash = jumpBtn.getAttribute('data-jump-target') || '';
+            setMode(targetMode, true);
+            if (targetHash) {
+              const el = document.querySelector(targetHash);
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+        }
+      }
+
+      // Interactive Inline Archival Ink Preview inside Article View
+      const dataEl = document.getElementById('article-inline-cert-data');
+      const popover = document.getElementById('inline-cert-popover');
+      if (dataEl && popover) {
+        let certLookup = {};
+        try {
+          certLookup = JSON.parse(dataEl.textContent || '{}');
+        } catch {
+          certLookup = {};
+        }
+
+        const metaEl = document.getElementById('icp-meta');
+        const sourceEl = document.getElementById('icp-source');
+        const quoteEl = document.getElementById('icp-quote');
+        const imgWrap = document.getElementById('icp-img-wrap');
+        const imgEl = document.getElementById('icp-img');
+        const recLink = document.getElementById('icp-record');
+        const arcLink = document.getElementById('icp-archive');
+        const closeBtn = document.getElementById('icp-close');
+
+        const articlePanel = document.getElementById('reader-article');
+        const links = articlePanel
+          ? Array.from(articlePanel.querySelectorAll('a[href^="/citations/cert-"]'))
+          : [];
+
+        const showPopover = (anchor, item) => {
+          if (!metaEl || !sourceEl || !quoteEl || !recLink || !arcLink) return;
+          metaEl.textContent = `${item.date} · “${item.form}” · ${item.ver}`;
+          sourceEl.textContent = item.locus ? `${item.source} (${item.locus})` : item.source;
+          quoteEl.textContent = item.quote;
+          recLink.setAttribute('href', `/citations/${item.slug}/`);
+          arcLink.setAttribute('href', item.archiveUrl);
+          if (imgWrap && imgEl) {
+            if (item.scan) {
+              imgEl.setAttribute('src', item.scan);
+              imgWrap.setAttribute('href', item.scan);
+              imgWrap.hidden = false;
+            } else {
+              imgWrap.hidden = true;
+            }
+          }
+          popover.hidden = false;
+          const rect = anchor.getBoundingClientRect();
+          const top = Math.min(window.innerHeight - 320, Math.max(16, rect.bottom + 8));
+          const left = Math.min(window.innerWidth - 360, Math.max(12, rect.left));
+          popover.style.top = `${top}px`;
+          popover.style.left = `${left}px`;
+        };
+
+        for (const a of links) {
+          const href = a.getAttribute('href') || '';
+          const m = href.match(/\/citations\/(cert-\d{3,}-\d{3}[a-z]?)\//i);
+          if (!m) continue;
+          const slug = m[1].toLowerCase();
+          const item = certLookup[slug];
+          if (!item) continue;
+          a.classList.add('article-ink-link');
+          a.addEventListener('mouseenter', () => {
+            if (window.matchMedia('(hover: hover)').matches) showPopover(a, item);
+          });
+          a.addEventListener('click', (ev) => {
+            if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+            if (popover.hidden || recLink?.getAttribute('href') !== `/citations/${item.slug}/`) {
+              ev.preventDefault();
+              showPopover(a, item);
+            }
+          });
+        }
+
+        closeBtn?.addEventListener('click', () => {
+          popover.hidden = true;
+        });
+        document.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Escape') popover.hidden = true;
+        });
+        document.addEventListener('click', (ev) => {
+          if (!popover.hidden && ev.target instanceof Node && !popover.contains(ev.target)) {
+            const clickedInk = ev.target instanceof Element && ev.target.closest('.article-ink-link');
+            if (!clickedInk) popover.hidden = true;
+          }
+        });
       }
 
       for (const copyBtn of Array.from(root.querySelectorAll('[data-copy-slip]'))) {
         copyBtn.addEventListener('click', async () => {
           const text = copyBtn.getAttribute('data-copy-slip') || '';
-          if (!text || !navigator.clipboard) return;
+          if (!text) return;
           const orig = copyBtn.textContent;
+          let copied = false;
           try {
-            await navigator.clipboard.writeText(text);
-            copyBtn.textContent = 'Copied slip ✓';
-            setTimeout(() => {
-              copyBtn.textContent = orig;
-            }, 1800);
-          } catch {
-            copyBtn.textContent = 'Copy failed';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+              copied = true;
+            }
+          } catch {}
+          if (!copied) {
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              copied = document.execCommand('copy');
+              document.body.removeChild(ta);
+            } catch {}
           }
+          copyBtn.textContent = copied ? 'Copied slip ✓' : 'Copy failed';
+          setTimeout(() => {
+            copyBtn.textContent = orig;
+          }, 1800);
         });
       }
     })();
