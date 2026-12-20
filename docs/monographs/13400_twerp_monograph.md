@@ -1,5 +1,8 @@
 # Case 13400 Monograph — `twerp` (`TGT-152`)
 
+> **Editorial correction:** The case file and claim ledger supersede stronger conclusions in this working record. The pigeon term is a separate sense, not a demonstrated source of the dictionary date; the original Neild letter was not checked. Neither the early U.S. record nor the checked dialect slots establishes the origin or rules out earlier oral use. The 1930 examples are two settings of the same serial, not proof of direct copying.
+
+
 **Title**: *Twerp: The Phantom 1874 Antwerp-Pigeon Mirage, the T. W. Earp Oxford Myth, and Early Twentieth-Century American Campus Emergence*  
 **Author**: Joshua Callahan (`Callahan, Joshua`)  
 **Date**: 2026-12-19  
@@ -51,7 +54,7 @@ Second, full-text inspection of the *Australian National Dictionary Centre Newsl
 
 Crucially, the 1989 newsletter never prints the sentence, spelling, or manuscript reading from Melbourne physician James Edward Neild's 1874 private letter—where handwritten nineteenth-century cursives such as *twerp* vs. *twirp*, *werp*, *twit*, or proper names routinely require paleographical verification—and neither the *Australian National Dictionary* nor the *Oxford English Dictionary*'s comprehensive September 2026 revision (`CERT-13400-101`) admitted the unverified report. Coupled with the total silence of Hotten (1874, `CERT-13400-202`) and Barrère & Leland's colonial slang survey (1890, `CERT-13400-203`), the `1874` baseline fails DRAgNEt's primary-evidence threshold on every axis (`CLM-13400-002`).
 
-## 4. Refutation of the Thomas Wade Earp ('T. W. Earp') Oxford Eponym Legend and the '1916' Airman's Song Book Retro-Date
+## 4. Evaluating the Thomas Wade Earp ('T. W. Earp') Oxford Eponym Legend and the '1916' Airman's Song Book Retro-Date
 
 In popular British lexicography, *twerp* has long been explained as an Oxford undergraduate pun on **Thomas Wade Earp** (born August 26, 1892; matriculated at Exeter College, Oxford, in Michaelmas Term 1911; President of the Oxford Union in Michaelmas Term 1919; remained in Oxford until 1920; died 1958). Primary leaf collation of Earp's own wartime Oxford poetry chapbook *Contacts and Other Poems* (`'Adventurers All'` Series, No. IV; Oxford: B. H. Blackwell, Broad St., 1916, title recto leaf `n5` and p. 6 dedication leaf `n8`, `CERT-13400-210`) confirms that he published prominently in Oxford under his initials `BY T. W. EARP` one year before the 1917 Virginia *Corks & Curls* attestation.
 
@@ -78,7 +81,7 @@ Notice the sociolinguistic nuance of Starr's April 1930 dialogue: writing as an 
 
 By contrast, adjectival `twerpy, adj.` exhibits **zero** genuine pre-1931 attestations (`CLM-13400-006`). Every pre-1931 candidate hit in BigQuery `american_stories` and Chronicling America resolves on physical page inspection to broken newsprint `"twenty"`—exemplified by the June 17, 1909 *Gold Leaf* (Henderson, North Carolina, Vol. XXVIII, No. 26, p. [1], col. 6, `CERT-13400-406`), where an ink blot across the `nt` ligature in `"For twenty years Dr. Shoop has constantly warned people not to take cough mixtures"` produced the OCR mirage `"For twerpy years"`. OED Online's newly published September 2026 baseline of **1933** (*Chickasha Daily Express*, `CERT-13400-102`) thus stands intact.
 
-## 6. Articulatory Phonetic Evaluation (`TWLP`), Refutation of Regional Dialect and `twit + chirp` Theories, and Quarantine of Archival Traps
+## 6. Articulatory Phonetic Evaluation (`TWLP`), Testing Regional Dialect and `twit + chirp` Theories, and Quarantine of Archival Traps
 
 Evaluating `twerp` (`/twɜːrp/`, rhotic consonantal skeleton `TWLP`) across candidate Germanic, Celtic, Romance, and English dialectal donors clarifies why OED Online (`CERT-13400-101`), Merriam-Webster (`CERT-13400-104`), Green (`CERT-13400-103`), and Liberman (`CERT-13400-108`) retain `"origin unknown"` while narrowing the plausible morphological space (`CLM-13400-007`):
 

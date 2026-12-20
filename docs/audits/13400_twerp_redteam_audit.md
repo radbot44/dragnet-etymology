@@ -1,5 +1,8 @@
 # Pass 2 Independent Blind Red-Team Audit Report — Case 13400 (`twerp`, TGT-152)
 
+> **Editorial correction:** The case file and claim ledger supersede stronger conclusions in this working record. The pigeon term is a separate sense, not a demonstrated source of the dictionary date; the original Neild letter was not checked. Neither the early U.S. record nor the checked dialect slots establishes the origin or rules out earlier oral use. The 1930 examples are two settings of the same serial, not proof of direct copying.
+
+
 - **Target**: `TGT-152` (`twerp`, category: `vernacular_slang`, seeded baseline_year: `1874`, run: `RUN-13400-twerp`)
 - **Proposer Agent**: `gemini-proposer-13400` (4 parallel discovery lanes + uncapped BigQuery `candidate_hits_cache` and `american_stories` 1774–1930 sweeps)
 - **Independent Blind Red-Team Reviewer**: `gemini-redteam-13400` (`gemini-redteam-13400 != gemini-proposer-13400`, executed across two disjoint blind subagent batches)
