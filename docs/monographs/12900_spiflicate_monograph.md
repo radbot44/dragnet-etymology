@@ -1,31 +1,38 @@
-# Archival Etymology Monograph — Case 12900 (`TGT-125`: *spiflicate*)
+# Spiflicate: archival conclusions (Case 12900)
 
-**Author**: Joshua Callahan  
-**Date**: December 19, 2026  
-**Target**: `TGT-125` (`spiflicate`, category: `underworld_and_cant`, status: `origin_unknown`)  
-**Audited Corpus**: 23 Schema v3.0 citations (`CERT-12900-101` through `CERT-12900-406`), 19 pre-1931 `2400x1650` RGB WebP proof plates, 7 independently agent-reviewed Claim Architecture v1.0 claims (`CLM-12900-001` through `CLM-12900-007`).
+See the [edited case](../../src/content/cases/spiflicate.md) and its [citation ledger](../../public/ledgers/spiflicate.json). The 1749 query locates OED’s existing evidence; the 1823 Jon Bee noun is an earlier form than the 1839 Dickens variant, already reported and not necessarily the same sense. The 1837 notice is a possible intoxication example, not a confirmed sense antedating. The origin remains unresolved.
 
-## Executive Findings
+The preliminary audit is preserved in the [Pass 2 report](../audits/12900_spiflicate_redteam_audit.md).
 
-1. **Open-Scan Recovery of the December 1749 Baseline (`CERT-12900-101`) & Falsification of *Tom Jones* (`CERT-12900-401`)**: Visual and full-text collation proves that Henry Fielding's *The History of Tom Jones, a Foundling* (1749) contains zero instances of *spiflicate* across all six volumes (18 books). OED's 1749 opening witness (`CERT-12900-403`) is physically recovered on page 563, column 2 of *The Gentleman's Magazine, and Historical Chronicle*, Vol. XIX (December 1749, `CERT-12900-101`), where OCR had corrupted long-`s` italic *ſpifflicated?* into `fpifSicated?` and `{pitflicated?`. Physical ink reveals a two-line correspondent query (`Mr Sq——o. Notts. / Whence the term ſpifflicated?`), establishing double-`f` participial morphology and a Nottinghamshire geographical link (`CLM-12900-001`).
-2. **Net New 68-Year, 9-Month OED (and 16-Year, 26-Day GDoS) Antedating of `spiflicated, adj.` ('Drunk, Intoxicated') (`CERT-12900-201`)**: Portsmouth's *The New Hampshire Gazette* (Tuesday, June 27, 1837, Vol. LXXXII, No. 32, p. 3, col. 3, crediting the *Fall River Patriot*) prints a Skowhegan, Maine marital notice reporting that Nancy Dobbs was `"in the habit of getting 'spiflicated'"` and `"came home from a quilting 'exceedingly spiflicated,' and got into the wrong end of the bed, and kicked his teeth out before morning"` (`CLM-12900-002`). This advances OED Online's April 1906 O. Henry baseline (`CERT-12900-304`, `CERT-12900-404`) by 68 years and 9 months, Etymonline's 1882 date by 45 calendar years, and *Green's Dictionary of Slang*'s July 23, 1853 *Newcastle Guardian* benchmark (`CERT-12900-406`) by 16 years and 26 days.
-3. **16-Year Open-Scan OED Antedating of `spiflication, n.` (`CERT-12900-202`) vs. 1839 Dickens `smifligation` (`CERT-12900-203`)**: Primary-scan verification of John Badcock's ('Jon Bee') *Slang* (1823, p. 163, `CERT-12900-202`) confirms standard `spiflication` 16 calendar years ahead of OED Online's 1839 Dickens baseline (`CERT-12900-405`), where *Nicholas Nickleby* (p. 262, `CERT-12900-203`) actually prints Cockney `smifligation`, while capturing the semantic split between Jon Bee's thieves'-cant sense ('betraying a rogue', linked to `spill`) and later 'thrashing/annihilation' (`CERT-12900-204`, `CLM-12900-003`).
-4. **Trap C Reclassification of the 1854 *Daily Evening Star* Dialogue (`CERT-12900-402`)**: Full-column inspection of Washington's *Daily Evening Star* (June 28, 1854, p. 3, col. 2) demonstrates that `"Oh! I'm spifflicated!"` refers to oppressive 90-degree summer heat before any drink is consumed, falsifying its inclusion under `'drunk'` in *Green's Dictionary of Slang* (`CLM-12900-007`).
+## 1. The December 1749 query
 
-## Sense-by-Sense Prior-Art & Discovery Matrix
+The OED’s 1749 verb-family citation is from [*The Gentleman’s Magazine*, p. 563, col. 2](https://archive.org/details/s2492id1330001/page/n613/mode/1up) (CERT-12900-101, CERT-12900-403), not Fielding’s *Tom Jones*. The studied *Tom Jones* texts returned no hits for the tested spellings; that is a bounded search, not proof about every copy or spelling (CERT-12900-401, CLM-12900-001).
 
-| Lexeme & Sense | OED Online Baseline | Specialist Slang Prior Art (GDoS / Etymonline) | DRAgNEt Verified Primary Scan | Net Advance vs. OED |
-| :--- | :--- | :--- | :--- | :--- |
-| `spiflicate, v.` ('confound, thrash, destroy') | **1749** (*Gentleman's Mag.*, `CERT-12900-403`) | **1785** Grose (GDoS); **1749** (Etymonline) | **Dec. 1749** *Gentleman's Mag.* XIX:563 (`ſpifflicated`, `CERT-12900-101`) | Baseline calibrated on open scan (`Tom Jones` falsified) |
-| `spiflicated, adj.` ('overcome, ruined; disheveled') | Under `spiflicate, v.` | **1818** Moore ('overcome'); **1838** Haliburton ('unkempt') | **1818** Moore p. 107 (`CERT-12900-105`); **1838** Haliburton p. 141 (`CERT-12900-107`) | Open-scan verified |
-| `spiflicated, adj.` ('drunk, intoxicated') | **1906** (O. Henry, *Four Million*, `CERT-12900-404`) | **July 23, 1853** *Newcastle Guardian* (GDoS `CERT-12900-406`); **1882** (Etymonline) | **June 27, 1837** *New Hampshire Gazette* p. 3 (`CERT-12900-201`) | **68 years, 9 months** (and **16 years, 26 days** vs. GDoS) |
-| `spiflication, n.` ('betrayal; thrashing, destruction') | **1839** (Dickens, *Nicholas Nickleby* [`smifligation`], `CERT-12900-405`) | **1823** Jon Bee (GDoS) | **1823** Jon Bee, *Slang*, p. 163 (`spiflication`, `CERT-12900-202`) | **16 calendar years** (open-scan verified; cant sense distinguished) |
+> Whence the term *ſpifflicated*?
 
-## Phonological & Morphological Donor Evaluation
+The “Notts.” label on the line above associates the correspondence with Nottinghamshire. The query shows that the double-f participial form was in print by December 1749, but gives no meaning, birthplace, or evidence of how widely it was used. No answer was found in the issues searched.
 
-Articulatory consonant-skeleton contact analysis (`spiflicate` -> `SPLST`) and chronological collation evaluate the four principal hypotheses proposed since 1823 (`CLM-12900-005`, `CLM-12900-006`):
+## 2. June 27, 1837: an intoxication candidate
 
-- **Mock-Latinate `-icate` Expressive Verbification (`complicate` / `suffocate` template)**: High structural alignment (80%–83% consonant-skeleton similarity on the `-licate` / `-ocate` coda) and prosodic confirmation via Moore's 1818 `fated` / `spiflicated` rhyme (`CERT-12900-105`) and *Bentley's Miscellany*'s 1837 mock-prefixed `exspiflicated`. Explains the trisyllabic verbal suffixation without explaining the expressive `spif(f)-` / `smif-` root.
-- **Associative Blend of `stifle` (c. 1375) + `suffocate` (1526) (`CERT-12900-303`)**: First conjectured by John Camden Hotten in 1864 after retroactively inserting `"or stifle"` into his 1860 definition (`CERT-12900-302`). Semantically coherent with Grose's 1785 `'confound, silence, or dumb-found'` (`CERT-12900-102`), but lacks pre-1749 intermediate spellings such as `*stiflicate`.
-- **Thieves'-Cant Association with `spill` ('betray, overturn', `CERT-12900-202`)**: Explicitly invoked by Jon Bee in 1823 (`"to spiflicate a thief is to spill him"`), but absent from B. E. Gent.'s c. 1699 *Canting Crew* (`CERT-12900-301`), where `Spill` means only `'a little Money'`, and unattested in Grose 1785 (`CERT-12900-102`). Best interpreted as secondary nineteenth-century cant folk-association.
-- **Alleged Derivation from Dialectal `spiff` ('dandy, spruce; drapers' commission')**: Chronologically refuted (`CLM-12900-005`). `spiflicate` (`1749`) predates `spiffy` (1848/1852), Northamptonshire `spiff` (1854), Scottish `spiffed` (1860, `CERT-12900-302`), and drapers' `spiffs` (1859/1860) by a century.
+The dated issue and column of [the June 27, 1837 *New Hampshire Gazette*, p. 3](https://www.loc.gov/resource/sn83025588/1837-06-27/ed-1/?sp=3) show a comic marital notice reprinted with a credit to the *Fall River Patriot*. Nancy Dobbs is said to have come home from a quilting “exceedingly spiflicated” and got into the wrong end of the bed (CERT-12900-201, CLM-12900-002). Intoxication is plausible, but the notice names no alcohol and does not explicitly resolve the sense. The Massachusetts source issue has not been located.
+
+The reported OED benchmark is O. Henry in 1906, for whom the reference to saloons makes the reading clearer (CERT-12900-304, CERT-12900-404). Green’s benchmark is the July 23, 1853 *Newcastle Guardian* (CERT-12900-406), not inspected directly here. The Gazette would precede both if the proposed meaning holds. Do not submit it as an unqualified sense antedating.
+
+## 3. Jon Bee’s 1823 noun and Dickens’s 1839 variant
+
+[Jon Bee (John Badcock), *Slang*, printed p. 163](https://archive.org/details/slangadictionar00badcgoog/page/n168/mode/1up) prints “A man is deserving of spiflication who cannot hold his tongue” (CERT-12900-202, CLM-12900-003). The adjacent definition associates the verb with betraying a thief. The already-reported 1823 spelling precedes the OED’s 1839 Dickens citation by 16 calendar years; Dickens prints *smifligate* and *smifligation* in an episode about threatened violence (CERT-12900-203, CERT-12900-405). These are not necessarily examples of the same sense. The 1860 *Liberator* supplies a later American *spiflication* in comic rhetoric (CERT-12900-204).
+
+## 4. Dated contexts, not a proven sequence of senses
+
+Grose glosses the verb as confounding, silencing or dumbfounding (1785 and 1788, CERT-12900-102/103). Pasquin pairs it with mock battering (1796, CERT-12900-104); Moore pairs it with general ruin (1818, CERT-12900-105). Wight applies it to a hat (1827, CERT-12900-106), Haliburton to dishevelled hair (1838, CERT-12900-107), and the Holly Springs and Idaho newspapers use it in comic argument and a skunk story, respectively (CERT-12900-108/109, CLM-12900-004). Both spellings occur; these dated examples do not date the beginnings of their senses.
+
+## 5. What the negative evidence and dictionary glosses show
+
+The examined SP leaf in B. E. Gent.’s undated cant dictionary (usually dated c. 1699) moves from *Spider’s-web* to *Spill* without an entry for the word (CERT-12900-301, CLM-12900-005). That does not rule out earlier cant use. The 1749 witness precedes the nineteenth-century *spiff* and *spiffy* records cited here, but this date order does not rule out an older unrecorded form.
+
+Hotten’s 1860 gloss is not an etymology (CERT-12900-302). His 1864 edition changes the gloss and conjectures *stifle* or *suffocate* (CERT-12900-303); the changes do not establish his motivation. Jon Bee’s gloss with *spill* is likewise not proof of descent (CLM-12900-006). Moore’s rhyme with *fated* supports an ending in *-ated*, not a unique historical pronunciation, suffix history, or root.
+
+## 6. The 1854 Washington dialogue
+
+On [June 28, 1854, *Daily Evening Star*, p. 3, col. 2](https://www.loc.gov/resource/sn83045461/1854-06-28/ed-1/?sp=3), the speakers complain about the heat, consider a drink, and decide against it (CERT-12900-402, CLM-12900-007). The expanded context supports a heat-weariness reading and does not securely establish that they are drunk. The scene does not exclude what may have happened before it opens. Separately, the intoxication gloss in Hotten's 1860 page belongs to **SPIFFED**, not **SPIFLICATE** (CERT-12900-302).
+

@@ -1,5 +1,7 @@
 # Blind Pass 2 Red-Team Paleography & Masthead Audit Report — Case 12900 (`TGT-125`: *spiflicate*)
 
+> Historical Pass 2 record. This report preserves that review as performed. For current conclusions and corrected locators, see the [edited case](../../src/content/cases/spiflicate.md): the 1837 sense remains a candidate, the 1854 reading is not exclusive, and the 1749 and 1823 image locators are n613 and n168 respectively.
+
 - **Target**: `TGT-125` (`spiflicate`, provisional block `13100`)
 - **Pass 1 Discovery Architecture**: 4 parallel disjoint subagent lanes (Lane A: Periodicals & BigQuery; Lane B: 18th-c. Cant & Literary Archives; Lane C: Orthographic/OCR Variants & Phonetic Skeletons; Lane D: Dictionary Baselines, Myths & Trap A–D Controls), merged into a 23-citation Pass 1 candidate dossier.
 - **Pass 2 Blind Red-Team Judge**: `gemini-redteam` (inspected stripped citation metadata and raw archival page images independently BEFORE any Pass 1 narrative commentary).
