@@ -28,7 +28,7 @@ keywords:
   - 'Medina Ohio'
   - 'John Russell Bartlett'
   - 'The Daily Colonist'
-  - 'semantic inversion'
+  - 'semantic change'
   - 'American slang'
   - 'historical lexicography'
 priorArtSummary: 'OED Online and Green’s Dictionary of Slang anchor verbal mosey in 1829 (with OED’s June 2026 modification noting 1829 Richmond newsprint alongside the December 30, 1829 Virginia Literary Museum glossary), whereas Thornton’s 1912 American Glossary opened at December 2, 1836. For the deverbal count noun mosey (“a wander or walk around”), OED Online, HDAS, and Green’s Dictionary of Slang all open at the December 24, 1960 Saturday Evening Post.'
@@ -59,9 +59,9 @@ establishedFacts:
   - 'U.S. Congressional Serial Set H.R. Doc. No. 170 (March 31, 1842, pp. 15, 18) lists Moses Wright for Medina, Ohio on June 3, 1829 and Uriah H. Peak on July 24; both entries name Rufus Ferry or Ferris in the Removed column.'
   - 'Bounded dirty-OCR sweeps of pre-1829 American Stories newspapers (1770–1828) return zero genuine motion-verb tokens; candidate matches resolve on physical letterpress to Moggy M‘Gilpin (1804), Dr. Mosely (1826), and John Moseley (April 9, 1829).'
 originHypothesis:
-  label: 'Origin unresolved between 1829 proper-name eponymy and unrecorded regional dialect'
-  summary: 'Spanish vamos / vamoose aphesis is chronologically and phonologically excluded because Ohio/Kentucky mosey (1829) precedes American English vamos (1834) and Mexican War vamoose (1840s). Ultimate origin remains poised between Jacksonian proper-name eponymy (Mosey < Moses, centered on the June–July 1829 Medina, Ohio postmaster Moses Wright affair) and British West Midlands dialectal mose about, which lacks pre-1902 print witnesses in Wright’s English Dialect Dictionary.'
-  boundaryNote: 'H.R. Doc. No. 170 proves that Moses Wright’s aborted June–July 1829 Medina appointment was historical rather than mythical, but until the July 1829 Ohio/Virginia exchange squibs are inspected on unencumbered microfilm, federal registers alone cannot prove whether journalists coined the verb from his name or punned on preexisting frontier slang.'
+  label: 'Origin unresolved'
+  summary: 'The print evidence does not establish a link to Moses Wright, British dialect mose about, or Spanish vamos. The 1829 verb predates the American vamos and vamoose examples examined here, but not necessarily earlier spoken contact.'
+  boundaryNote: 'The federal register records Wright’s appointment; it does not show he took office or connect him to the origin of the verb. The July 1829 newspaper reports remain to be inspected.'
 chronologyTimeline:
   - date: '1804-08-06'
     form: 'Moggy M‘Gilpin [OCR: Mcsey]'
