@@ -6,7 +6,7 @@
   "target_id": "TGT-112",
   "headword": "lummox",
   "updated_at": "2026-12-19",
-  "summary_note": "Nine claim-level propositions covering Case 13100 (lummox): zero-hit pre-1825 negative ceiling confirming Robert Forby's ante-1825 [1830] East Anglian baseline, resolution of the Edward Moor (1823 LUMMUCKEN) attribution conflation and 1839 Holloway / 1847 Halliwell title-page calibrations, 1-year first-edition tightening of Epes Sargent's 1842 Manhattan novel witness (lum-mocks), 1848–1901 U.S. newsprint diffusion and Mark Twain's 1889–1893 lummux -> lummox standardization, 47-calendar-year antedating of unrecorded OED derivative lummoxy, adj. (February 4, 1906 New-York Daily Tribune vs. Green's 1953 baseline), primary-scan recovery of unrecorded OED intransitive verb lummox, v. (1909–1924), bounded regional lummock + -s > lummocks / lummox morphological synthesis, refutation of the loam / dumb ox / 1904 'Hood Lummix' folk myths, and quarantine of seven 1776–1932 Trap A/B/C false positives.",
+  "summary_note": "Bounded documentary findings: Forby noun baseline, cited glossary copies, dated American variants, 1906 adjective relative to Green, and early verbal examples. Origin remains uncertain.",
   "claims": [
     {
       "id": "CLM-13100-001",
@@ -15,25 +15,25 @@
       "headword": "lummox",
       "target_lexeme": "lummox, n. ('an ungainly, heavy, clumsy, or stupid person')",
       "case_section": "2. The Pre-1825 Negative Ceiling and East Anglian Lexicographical Emergence (1674–1902)",
-      "short_label": "Zero-hit pre-1825 negative ceiling confirming Robert Forby's ante-1825 [1830] East Anglian baseline",
-      "statement": "Systematic alphabetical collation of pre-1825 British dialect and cant lexicons—John Ray (1674, p. 31, CERT-13100-201), Francis Grose's Classical Dictionary of the Vulgar Tongue (1785, sig. [S1r], CERT-13100-202) and Provincial Glossary (1811, CERT-13100-203), and Edward Moor's Suffolk Words and Phrases (1823, p. 217, CERT-13100-204)—together with full-text sweeps of Chronicling America (1770–1824) and BigQuery american_stories and candidate_hits_cache (1774–1825) yield zero genuine pre-1825 occurrences of lummox, confirming Rev. Robert Forby's posthumous 1830 Vocabulary of East Anglia (Vol. II, p. 201, CERT-13100-207; author died late 1825, CERT-13100-206) as the earliest verified English attestation at zero net headword years antedated.",
-      "rationale": "Primary leaf inspection across four foundational pre-1825 word-books (CERT-13100-201..204) and primary-scan falsification of every pre-1825 OCR/catalog false positive (CERT-13100-401..403, CERT-13100-407) bound the printed emergence of lummox to Forby's pre-December 1825 Norfolk-Suffolk collection (CERT-13100-206, CERT-13100-207), matching OED Online (CERT-13100-101) and Merriam-Webster (CERT-13100-104).",
+      "short_label": "Forby remains the noun baseline",
+      "statement": "The selected earlier dictionaries and indexed-newspaper searches yielded no qualifying example earlier than the Forby record followed by the OED. The glossary was printed posthumously in 1830.",
+      "rationale": "Negative results are limited to the sampled sources, their coverage and OCR. No new noun antedating.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Zero genuine pre-1825 attestations of lummox across surveyed 1674–1823 British regional and cant lexicons and open-access 1770–1824 newspaper and book corpora, upholding Forby's ante-1825 [1830] baseline.",
-        "does_not_establish": "Absence of lummox from unrecorded eighteenth- or early-nineteenth-century East Anglian oral speech or unindexed private Norfolk/Suffolk correspondence.",
-        "remaining_uncertainty": "Undigitized late-Georgian East Anglian provincial newspapers or private county word-lists prior to December 1825 could preserve an antecedent manuscript or local print token."
+        "establishes": "The selected earlier dictionaries and indexed-newspaper searches yielded no qualifying example earlier than the Forby record followed by the OED. The glossary was printed posthumously in 1830.",
+        "does_not_establish": "No exhaustive claim about pre-1825 English use.",
+        "remaining_uncertainty": "Negative results are limited to the sampled sources, their coverage and OCR. No new noun antedating."
       },
       "limitations": [
-        "Negative bounds apply strictly to digitized open-access newspaper archives and the collated 1674–1823 printed lexicon sequence."
+        "No exhaustive claim about pre-1825 English use."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -83,7 +83,7 @@
           "ref": "CERT-13100-101",
           "relationship": "qualifies",
           "directness": "indirect",
-          "reason": "Records OED Online's a1825 (Robert Forby) baseline for lummox, n.",
+          "reason": "The OED’s noun baseline and uncertain origin; not a census of all derivative entries.",
           "witness_note": null
         },
         {
@@ -110,9 +110,10 @@
           "lummock"
         ],
         "search_method": "Alphabetical L-section leaf collation on primary glossary scans combined with RE2 dirty-OCR regex and Chronicling America full-text API sweeps",
-        "corpus_coverage": "Complete L-sections of surveyed 1674–1828 printed glossaries plus 100% of indexed pre-1825 american_stories, candidate_hits_cache, and Chronicling America pages",
+        "corpus_coverage": "Relevant loci of selected glossaries and indexed rows queried in the named newspaper corpora; not exhaustive print or speech coverage.",
         "known_limitations": [
-          "Paywalled British Newspaper Archive provincial weeklies (1780–1825) and uncatalogued East Anglian manuscript notebooks lie outside open-access full-text sweeps."
+          "Paywalled British Newspaper Archive provincial weeklies (1780–1825) and uncatalogued East Anglian manuscript notebooks lie outside open-access full-text sweeps.",
+          "OCR, search coverage, missing editions and the difference between a related form and the personal noun limit negative results."
         ],
         "qualifying_results_count": 0
       },
@@ -124,6 +125,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 negative-evidence claim synthesis after two-batch blind Red-Team primary-scan audit.",
           "content_fingerprint": "a52adfb89afc712f21376cc07481e0d3c4eca7d74a4a2722623e25445601acce"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Qualify edition, first-use, or origin wording to match source evidence.",
+          "content_fingerprint": "0d9615b1cd36c1a10572b766c6a5c5fc569723b028efbd3723b0ec0b8714a354"
         }
       ],
       "reviews": [
@@ -168,7 +176,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "a52adfb89afc712f21376cc07481e0d3c4eca7d74a4a2722623e25445601acce"
+      "content_fingerprint": "0d9615b1cd36c1a10572b766c6a5c5fc569723b028efbd3723b0ec0b8714a354"
     },
     {
       "id": "CLM-13100-002",
@@ -177,27 +185,29 @@
       "headword": "lummox",
       "target_lexeme": "lummox, n. & lummucken, adj./adv.",
       "case_section": "2. The Pre-1825 Negative Ceiling and East Anglian Lexicographical Emergence (1674–1902)",
-      "short_label": "Resolution of Edward Moor (1823 LUMMUCKEN) vs. Robert Forby (1830 LUMMOX) conflation and 1839/1847 imprint calibrations",
-      "statement": "Primary-scan collation resolves the bibliographical conflation attributing lummox to '1825, Edward Moor / Forby' by proving that Edward Moor's Suffolk Words and Phrases (1823, p. 217, CERT-13100-204) contains zero tokens of lummox—recording instead the unsibilated Suffolk precursor LUMMUCKEN / Lummacken—while calibrating William Holloway's General Dictionary of Provincialisms from Green's '1838' citation (CERT-13100-103) to its physical 1839 Lewes title page (CERT-13100-208) and J. O. Halliwell's Dictionary of Archaic and Provincial Words, Vol. II, from its 1846 set catalog date to physical MDCCCXLVII (1847, CERT-13100-209).",
-      "rationale": "Direct inspection of title leaves and target glossary columns across Moor (1823, CERT-13100-204), Forby Vol. I–II (1830, CERT-13100-206..207), Holloway (1839, leaf n5, CERT-13100-208), and Halliwell Vol. II (1847, leaf n6, CERT-13100-209) eliminates three persistent dating and attribution errors in secondary slang and target bibliographies.",
+      "short_label": "Separate the dated glossary copies",
+      "statement": "Moor (1823) records LUMMUCKEN and Lummacken at the cited locus. The inspected Holloway copy is dated 1839, and Halliwell volume II is dated 1847. The 1839 Holloway copy does not contradict the separate 1838 imprint cited by Green.",
+      "rationale": "Physical title leaves date individual copies or volumes. An independently catalogued British Library Holloway copy is dated 1838 (Google Books D19gAAAAcAAJ).",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Exact imprint dates and lexical contents of Moor (1823: LUMMUCKEN only), Forby (1830 [comp. a1825]: LUMMOX), Holloway (1839: LUMMOX), and Halliwell Vol. II (1847: LUMMACK / LUMMAKIN / LUMMOX).",
-        "does_not_establish": "Whether an earlier 1838 subscription sheet of Holloway circulated privately prior to Baxter and Son's 1839 Lewes title-page issue.",
-        "remaining_uncertainty": "A librarian ownership stamp on the Preface of the digitized Holloway copy suggests late-1838 printing of preliminary sheets ahead of the 1839 title-page imprint."
+        "establishes": "Moor (1823) records LUMMUCKEN and Lummacken at the cited locus. The inspected Holloway copy is dated 1839, and Halliwell volume II is dated 1847. The 1839 Holloway copy does not contradict the separate 1838 imprint cited by Green.",
+        "does_not_establish": "No claim that Green’s 1838 date is an error; compare its page 105 directly.",
+        "remaining_uncertainty": "Physical title leaves date individual copies or volumes. An independently catalogued British Library Holloway copy is dated 1838 (Google Books D19gAAAAcAAJ)."
       },
       "limitations": [
-        "Calibrates printed title-page publication dates rather than pre-publication printer sheet dates."
+        "No claim that Green’s 1838 date is an error; compare its page 105 directly."
       ],
-      "resolution_criteria": [],
+      "resolution_criteria": [
+        "Compare page 105 in the 1838 and 1839 imprints."
+      ],
       "evidence": [
         {
           "ref": "CERT-13100-204",
@@ -224,7 +234,7 @@
           "ref": "CERT-13100-208",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies 'LEWES. 1839.' on Holloway's physical title leaf n5.",
+          "reason": "The scanned copy is dated 1839 and reports Holloway’s comparison with lump. This does not date another imprint.",
           "witness_note": null
         },
         {
@@ -238,7 +248,7 @@
           "ref": "CERT-13100-103",
           "relationship": "qualifies",
           "directness": "indirect",
-          "reason": "Records Green's Dictionary of Slang citing Holloway under 1838.",
+          "reason": "External dictionary comparison and bibliography, not proof of first use or priority.",
           "witness_note": null
         }
       ],
@@ -252,6 +262,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 bibliographical calibration claim verified by blind Red-Team title-leaf audit.",
           "content_fingerprint": "610e6c606b53b08000e44dc7174f233f38560ccaa684cec628fd24aad258bd29"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Qualify edition, first-use, or origin wording to match source evidence.",
+          "content_fingerprint": "5a429b976e99f75ad980df006e70f121248d13fa615fafc22cc33452db31884d"
         }
       ],
       "reviews": [
@@ -292,7 +309,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "610e6c606b53b08000e44dc7174f233f38560ccaa684cec628fd24aad258bd29"
+      "content_fingerprint": "5a429b976e99f75ad980df006e70f121248d13fa615fafc22cc33452db31884d"
     },
     {
       "id": "CLM-13100-003",
@@ -301,40 +318,42 @@
       "headword": "lummox",
       "target_lexeme": "lummox, n. (U.S. colloquial usage, form lum-mocks)",
       "case_section": "3. Transatlantic Transfer, Antebellum Newsprint Diffusion, and Twain's Orthographic Shift (1837–1901)",
-      "short_label": "1842 first-edition tightening of Epes Sargent's Manhattan novel witness lum-mocks (-1 year vs. Green's 1843 book date)",
-      "statement": "Primary inspection of the Harper and Brothers editio princeps of Epes Sargent's What's to Be Done? Or, The Will and the Way (1842 title leaf n12 and 1842 copyright leaf n13, p. 22, leaf n31: '\"Don’t I know how that lum-mocks, Sam Stuggs, makes his money... Learn them ? In our alley, to be sure !\"', CERT-13100-302) tightens Green's Dictionary of Slang's 1843 book citation (CERT-13100-103) by 1 calendar year and establishes the earliest open-scan North American common-noun attestation of lummox, preceded in New England print by the June 6 / 8, 1837 Providence comic charactonym LORENZO X LUMMAX (CERT-13100-301).",
-      "rationale": "Both title leaf n12 ('NEW-YORK: HARPER AND BROTHERS, 82 CLIFF-ST. 1842.') and Southern District of New-York copyright leaf n13 ('in the year 1842') on CERT-13100-302 verify 1842 publication, while CERT-13100-301 supplies contextual proof of New England awareness in June 1837 without overclaiming a proper charactonym as a common noun.",
+      "short_label": "An 1842 copy of Sargent",
+      "statement": "The inspected Harper copy of Epes Sargent’s What's to Be Done? bears 1842 and contains the noun on page 22, one calendar year earlier than Green’s citation date. The 1837 charactonym and Green’s unverified 1841 nickname citation are not common-noun attestations.",
+      "rationale": "The 1842 copy supplies an earlier dating of the cited passage than Green’s 1843 date. Some bibliography reports 1841; this audit did not locate a dated 1841 copy of the passage.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "1842 first-edition publication of Epes Sargent's common-noun witness lum-mocks (1 calendar year earlier than Green's 1843 book date) and earliest verified open-scan U.S. common-noun usage.",
-        "does_not_establish": "Antedating of OED's a1825 British baseline (CERT-13100-101) or falsification of Green's unpaginated September 12, 1841 New York Sunday Flash nickname citation ('Lummux Frank', CERT-13100-103), which remains unlocated in open digital archives.",
-        "remaining_uncertainty": "Surviving physical runs of the September 12, 1841 New York Sunday Flash at the American Antiquarian Society or New-York Historical Society may confirm whether 'Lummux Frank' functioned as a nickname or common noun one year before Sargent."
+        "establishes": "The inspected Harper copy of Epes Sargent’s What's to Be Done? bears 1842 and contains the noun on page 22, one calendar year earlier than Green’s citation date. The 1837 charactonym and Green’s unverified 1841 nickname citation are not common-noun attestations.",
+        "does_not_establish": "Neither the first printing nor the earliest American common noun is established.",
+        "remaining_uncertainty": "The 1842 copy supplies an earlier dating of the cited passage than Green’s 1843 date. Some bibliography reports 1841; this audit did not locate a dated 1841 copy of the passage."
       },
       "limitations": [
-        "Advances Green's 1843 Sargent book date by 1 calendar year; Green also lists an unlocated 1841 New York Sunday Flash nickname token ('Lummux Frank')."
+        "Neither the first printing nor the earliest American common noun is established."
       ],
-      "resolution_criteria": [],
+      "resolution_criteria": [
+        "Locate and inspect a dated 1841 copy and the Sunday Flash item."
+      ],
       "evidence": [
         {
           "ref": "CERT-13100-302",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies 1842 Harper & Brothers title and copyright leaves alongside p. 22 'that lum-mocks, Sam Stuggs'.",
+          "reason": "The passage in the dated 1842 copy documents the noun. The printed line-break hyphen cannot demonstrate segmentation.",
           "witness_note": null
         },
         {
           "ref": "CERT-13100-301",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Verifies June 6/8, 1837 Providence patent-pill charactonym 'LORENZO X LUMMAX'.",
+          "reason": "Comic name only, not common-noun evidence.",
           "witness_note": null
         },
         {
@@ -348,14 +367,14 @@
           "ref": "CERT-13100-103",
           "relationship": "qualifies",
           "directness": "indirect",
-          "reason": "Records Green's Dictionary of Slang dating Sargent's What's to Be Done? to 1843 alongside unlocated 1841 Sunday Flash.",
+          "reason": "External dictionary comparison and bibliography, not proof of first use or priority.",
           "witness_note": null
         },
         {
           "ref": "CERT-13100-101",
           "relationship": "qualifies",
           "directness": "indirect",
-          "reason": "Records OED Online's a1825 overall headword baseline.",
+          "reason": "The OED’s noun baseline and uncertain origin; not a census of all derivative entries.",
           "witness_note": null
         }
       ],
@@ -383,6 +402,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 first-edition tightening claim verified on 1842 title and copyright leaves.",
           "content_fingerprint": "06e9ff432891fc7e880488f1e5bbe877e5e1fa97b8f9f9a8edb11cdd13ac3272"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Qualify edition, first-use, or origin wording to match source evidence.",
+          "content_fingerprint": "17c8fbd5fff38f66fa39540f3e3f2b040f8f677580cff7ac11cbddeba09753f5"
         }
       ],
       "reviews": [
@@ -421,7 +447,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "06e9ff432891fc7e880488f1e5bbe877e5e1fa97b8f9f9a8edb11cdd13ac3272"
+      "content_fingerprint": "17c8fbd5fff38f66fa39540f3e3f2b040f8f677580cff7ac11cbddeba09753f5"
     },
     {
       "id": "CLM-13100-004",
@@ -430,25 +456,25 @@
       "headword": "lummox",
       "target_lexeme": "lummox, n. (U.S. variants lummux, lummix, lummax, canonical lummox, and plural lummoxes)",
       "case_section": "3. Transatlantic Transfer, Antebellum Newsprint Diffusion, and Twain's Orthographic Shift (1837–1901)",
-      "short_label": "1848–1901 U.S. newsprint diffusion, Mark Twain's 1889–1893 lummux -> lummox shift, and syllabic plural lummoxes",
-      "statement": "Primary newspaper and book scans trace American common-noun diffusion from the March 30, 1848 Arkansas State Gazette reprint of the Boston Bee ('Why, yew pesky great lummux yew', CERT-13100-304)—circulating despite total absence from Bartlett's 1848 Dictionary of Americanisms (p. 217, CERT-13100-305)—across unstressed vowel variants lummix (June 17, 1849 New York Sunday Dispatch, CERT-13100-306; August 12, 1858 Monmouth Weekly Herald, CERT-13100-307) and lummax (June 16, 1874 Van Buren Press, CERT-13100-308) to Mark Twain's four-year orthographic transition from 1889 lummux (Connecticut Yankee, p. 382, CERT-13100-309) to December 1893 canonical -ox lummox (Pudd'nhead Wilson in The Century Magazine, p. 235, CERT-13100-310) and regular -es plural lummoxes (November 16, 1901 Washington Bee, CERT-13100-311).",
-      "rationale": "Full masthead and column verification across CERT-13100-304 through CERT-13100-311 documents both the geographic spread (Boston/New Hampshire, Manhattan, New Jersey, Arkansas, Washington, D.C.) and the phonological reanalysis of historical plural-sibilant -ocks into an indivisible singular stem -ox taking plural -es.",
+      "short_label": "American newspaper and book examples",
+      "statement": "Dated examples show lummux, lummix, lummax and lummox across nineteenth-century American publications, and lummoxes in 1901. The 1848 Arkansas State Gazette is a reprint of the Boston Bee story.",
+      "rationale": "The sample documents variation and ordinary plural formation. Twain’s 1889 and 1893 printed forms differ; this does not show who chose either spelling.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Verified open-scan U.S. newsprint chronology from March 30, 1848 onward, late-nineteenth-century convergence on -ox in Twain (1889 -> Dec. 1893), and syllabic plural lummoxes by November 16, 1901.",
-        "does_not_establish": "Exact issue date of the upstream early-1848 Boston Bee printing of 'Mike Glander's Courtship' reprinted in Little Rock on March 30, 1848.",
-        "remaining_uncertainty": "Non-digitized 1847 or early-1848 Boston Bee microfilm reels likely preserve the upstream New England newspaper setting a few weeks prior to March 30, 1848."
+        "establishes": "Dated examples show lummux, lummix, lummax and lummox across nineteenth-century American publications, and lummoxes in 1901. The 1848 Arkansas State Gazette is a reprint of the Boston Bee story.",
+        "does_not_establish": "No national spelling-convergence date, original Boston publication date or route of transmission.",
+        "remaining_uncertainty": "The sample documents variation and ordinary plural formation. Twain’s 1889 and 1893 printed forms differ; this does not show who chose either spelling."
       },
       "limitations": [
-        "Tracks open-scan U.S. orthographic and morphological stabilization rather than overall headword priority."
+        "No national spelling-convergence date, original Boston publication date or route of transmission."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -463,7 +489,7 @@
           "ref": "CERT-13100-305",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Verifies 0x lummox on p. 217 of Bartlett's 1848 Dictionary of Americanisms.",
+          "reason": "One checked page of the 1848 glossary, not proof of omission from another edition.",
           "witness_note": null
         },
         {
@@ -519,6 +545,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 American diffusion and orthographic standardization claim verified by blind Red-Team audit.",
           "content_fingerprint": "4190e28986d2939d4d16232b1a15497c0701b18c0ace45a3c38fe0bebb020cb2"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Qualify edition, first-use, or origin wording to match source evidence.",
+          "content_fingerprint": "fb97658e3c6c062b6e0c7fb8506175cd320b580df507f74b8c81a8c3376833fd"
         }
       ],
       "reviews": [
@@ -563,7 +596,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "4190e28986d2939d4d16232b1a15497c0701b18c0ace45a3c38fe0bebb020cb2"
+      "content_fingerprint": "fb97658e3c6c062b6e0c7fb8506175cd320b580df507f74b8c81a8c3376833fd"
     },
     {
       "id": "CLM-13100-005",
@@ -572,25 +605,25 @@
       "headword": "lummox",
       "target_lexeme": "lummoxy, adj. ('clumsy, bulky, ungainly, loutish')",
       "case_section": "4. Unrecorded OED Derivatives: `lummoxy, adj.` (1906, -47 Years vs. Green) and `lummox, v.` (1909–1924)",
-      "short_label": "February 4, 1906 New-York Daily Tribune antedating of lummoxy, adj. (-47 calendar years vs. Green's 1953 baseline; unrecorded in OED)",
-      "statement": "Primary broadsheet verification of the Sunday New-York Daily Tribune (Vol. LXV, No. 21,630, February 4, 1906, Part IV ['Woman's Realm'], p. [4] [sp=46], col. 2: '\"But my cat grew up into a big, lummoxy kind of beast,\" he continued; \"coarse and sandy, but amiable beyond belief.\"', CERT-13100-314)—corroborated with a human referent in Washington's The Evening Star (No. 17,694, March 6, 1909, Part 2, p. 2 [sp=20], col. 3: 'my cousins, two lummoxy boys and two solemn girls', CERT-13100-315)—antedates Green's Dictionary of Slang's 1953 baseline for lummoxy, adj. (Saul Bellow, Adventures of Augie March, p. 9, CERT-13100-103) by 47 calendar years and establishes an adjectival derivative currently unrecorded as a lemma in OED Online (CERT-13100-101).",
-      "rationale": "Full issue masthead (sp=1), Part IV supplement page collation (sp=43..46), and native-resolution physical ink inspection of CERT-13100-314 and CERT-13100-315 verify unambiguous attributive adjectival syntax ('a big, lummoxy kind of beast'; 'two lummoxy boys'), calibrated directly against OED Online's nearby-entries index (CERT-13100-101) and Green's 1953 derivative record (CERT-13100-103).",
+      "short_label": "Lummoxy in 1906 and 1909",
+      "statement": "The New-York Daily Tribune prints adjectival lummoxy on February 4, 1906 (CERT-13100-314), 47 calendar years earlier than Green’s 1953 Bellow example. The Evening Star corroborates the adjective in 1909 with a human referent (CERT-13100-315).",
+      "rationale": "A comparison against one cited dictionary example, not a first-ever attestation.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Attributive adjectival lummoxy, adj. in American metropolitan newsprint by February 4, 1906 (47 calendar years ahead of Green's 1953 baseline) and human-referent usage by March 6, 1909.",
-        "does_not_establish": "Antedating of the base substantive lummox, n. (a1825 [1830], CERT-13100-207).",
-        "remaining_uncertainty": "Late-nineteenth-century regional weeklies or British provincial dialogue sketches not indexed in american_stories could yield a pre-1906 coinages of lummoxy."
+        "establishes": "The New-York Daily Tribune prints adjectival lummoxy on February 4, 1906 (CERT-13100-314), 47 calendar years earlier than Green’s 1953 Bellow example. The Evening Star corroborates the adjective in 1909 with a human referent (CERT-13100-315).",
+        "does_not_establish": "No claim of novelty, complete dictionary coverage or first use.",
+        "remaining_uncertainty": "A comparison against one cited dictionary example, not a first-ever attestation."
       },
       "limitations": [
-        "Applies specifically to the -y adjectival derivative lummoxy, adj. (unentered in OED Online; dated 1953 in Green's Dictionary of Slang), not to the base noun lummox, n."
+        "No claim of novelty, complete dictionary coverage or first use."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -612,14 +645,14 @@
           "ref": "CERT-13100-103",
           "relationship": "qualifies",
           "directness": "indirect",
-          "reason": "Records Green's Dictionary of Slang's 1953 Saul Bellow baseline for derivative lummoxy, adj.",
+          "reason": "External dictionary comparison and bibliography, not proof of first use or priority.",
           "witness_note": null
         },
         {
           "ref": "CERT-13100-101",
           "relationship": "qualifies",
           "directness": "indirect",
-          "reason": "Demonstrates via OED Online's nearby-entries window (lumme..lummox, n...lummy) that lummoxy, adj. is unrecorded in OED.",
+          "reason": "The OED’s noun baseline and uncertain origin; not a census of all derivative entries.",
           "witness_note": null
         }
       ],
@@ -647,6 +680,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 47-year derivative antedating claim verified via blind Red-Team broadsheet audit.",
           "content_fingerprint": "354aca2144b9ed97a1596ecbc56ea7d18bf4383c2caaae5b07d7ba2d716c2aea"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Qualify edition, first-use, or origin wording to match source evidence.",
+          "content_fingerprint": "2e6fbaf4c793363685cc28f2f458b8aac38979995b0391332fd766139b107aa6"
         }
       ],
       "reviews": [
@@ -683,7 +723,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "354aca2144b9ed97a1596ecbc56ea7d18bf4383c2caaae5b07d7ba2d716c2aea"
+      "content_fingerprint": "2e6fbaf4c793363685cc28f2f458b8aac38979995b0391332fd766139b107aa6"
     },
     {
       "id": "CLM-13100-006",
@@ -692,25 +732,25 @@
       "headword": "lummox",
       "target_lexeme": "lummox, v. (intransitive: 'to slump, stumble, or lumber clumsily about')",
       "case_section": "4. Unrecorded OED Derivatives: `lummoxy, adj.` (1906, -47 Years vs. Green) and `lummox, v.` (1909–1924)",
-      "short_label": "Primary-scan recovery of unrecorded OED intransitive verb lummox, v. across 1909, 1910, and 1924 inflections",
-      "statement": "Primary newspaper and book scans establish the complete pre-1931 inflectional paradigm of denominal intransitive lummox, v.—currently unrecorded as a verb lemma in OED Online (CERT-13100-101), Green's Dictionary of Slang (CERT-13100-103), and Merriam-Webster (CERT-13100-104)—across finite phrasal lummox down in Washington's The Sunday Star (April 25, 1909, Part 5, p. 4 [sp=60], col. 7: 'those other two clubs’ll lummox down now', CERT-13100-316), present participle lummoxing in Wallace Irwin's The Teddysee (1910, p. 79: 'These monstrous near-Men lummoxing about?', CERT-13100-317), and preterite lummoxed in Westbrook Pegler's syndicated boxing dispatch (The Birmingham Age-Herald, December 20, 1924, p. 14 [sp=13], col. 2: 'as he lummoxed around the ring after the bout was over', CERT-13100-318).",
-      "rationale": "Blind Red-Team physical-ink verification of CERT-13100-316, CERT-13100-317, and CERT-13100-318 confirms verbal morphosyntax (modal contraction 'clubs’ll lummox down', participial modifier 'lummoxing about', temporal clause 'as he lummoxed around the ring') across three independent early-twentieth-century American authors.",
+      "short_label": "Three early uses of the verb",
+      "statement": "Dated sources print lummox down (1909), lummoxing (1910), and lummoxed (1924).",
+      "rationale": "The three witnesses support verbal usage with related contextual meanings.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Pre-1931 American print currency and full inflectional productivity (infinitive, -ing participle, -ed preterite) of intransitive lummox, v. from April 25, 1909 through December 20, 1924.",
-        "does_not_establish": "Transitive verbal usage of lummox, v. or exact magazine issue date of Wallace Irwin's upstream Saturday Evening Post serialization prior to B. W. Huebsch's 1910 book copyright.",
-        "remaining_uncertainty": "Collation of 1909–1910 Saturday Evening Post issues may tighten Irwin's 'lummoxing about' by several months within 1909 or 1910."
+        "establishes": "Dated sources print lummox down (1909), lummoxing (1910), and lummoxed (1924).",
+        "does_not_establish": "No complete inflectional paradigm, origin of the verb, or first-ever use.",
+        "remaining_uncertainty": "The three witnesses support verbal usage with related contextual meanings."
       },
       "limitations": [
-        "Documents an unentered OED verbal conversion starting in 1909 rather than antedating the 1825/1830 nominal baseline."
+        "No complete inflectional paradigm, origin of the verb, or first-ever use."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -739,14 +779,14 @@
           "ref": "CERT-13100-101",
           "relationship": "qualifies",
           "directness": "indirect",
-          "reason": "Confirms absence of lummox, v. from OED Online's alphabetical lemma index.",
+          "reason": "The OED’s noun baseline and uncertain origin; not a census of all derivative entries.",
           "witness_note": null
         },
         {
           "ref": "CERT-13100-103",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "Confirms absence of verbal lummox from Green's Dictionary of Slang.",
+          "reason": "External dictionary comparison and bibliography, not proof of first use or priority.",
           "witness_note": null
         },
         {
@@ -767,6 +807,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 verbal paradigm claim verified across 1909, 1910, and 1924 primary scans.",
           "content_fingerprint": "8035882e7f52ca5a2c29535653956b71b7f329b0dff022770f7507d917a424e8"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Qualify edition, first-use, or origin wording to match source evidence.",
+          "content_fingerprint": "b26f18344825c058e57626bdcbfc45b58faff5b7a7a2c9e96a7a162f89ad2d65"
         }
       ],
       "reviews": [
@@ -807,7 +854,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "8035882e7f52ca5a2c29535653956b71b7f329b0dff022770f7507d917a424e8"
+      "content_fingerprint": "b26f18344825c058e57626bdcbfc45b58faff5b7a7a2c9e96a7a162f89ad2d65"
     },
     {
       "id": "CLM-13100-007",
@@ -816,28 +863,28 @@
       "headword": "lummox",
       "target_lexeme": "lummox, n. [< regional English lummock / lommock + expressive personal-noun -s]",
       "case_section": "5. Morphological Synthesis and Refutation of Folk Etymologies and Archival Traps",
-      "short_label": "Bounded endogenous British regional derivation: lummock / lommock ('heavy lump; move clumsily') + expressive -s > lummocks / lummox",
-      "statement": "Comparative regional and phonological evidence supports deriving lummox (/ˈlʌməks/) endogenously within provincial British English via expressive personal-noun sibilant suffixation (-ock + -s -> -ocks / -ox) on the East Anglian and Midland stem lummock ~ lommock ~ lummuck- ('heavy lump; large awkward fellow; to tumble or move heavily'), attested in Moor's 1823 Suffolk LUMMUCKEN / Lummacken (CERT-13100-204), Carr's 1828 Craven LUMMAKIN (CERT-13100-205), Holloway's 1839 [Lump.] derivation (CERT-13100-208), Halliwell's 1847 LUMMACK / LUMMAKIN / LUMMOX triad (CERT-13100-209), Thomas Wright's 1857 Leicestershire LUMMOCK ('A lump', CERT-13100-210), Joseph Wright's 1902 EDD LOMMOCK synthesis ('gen. in form Lommocks or Lommox', CERT-13100-211), s-mobile slummock (1760– / 1790–, CERT-13100-102, CERT-13100-312), Sargent's 1842 hyphenation lum-mocks (CERT-13100-302), and parallel flummock -> flummocks / flummox (CERT-13100-106).",
-      "rationale": "The regional -ock/-ucken/-akin paradigm accounts simultaneously for phonology (exact velar-plus-sibilant coda /əks/), transparent early -ocks/-ox orthographic alternation, Midland 'lump -> clumsy person' semantics, and s-mobile slummock, while leaving pre-1823 root formation from the Middle English lump / lumber cluster appropriately bounded as partially_supported.",
+      "short_label": "A plausible regional comparison",
+      "statement": "The dialectal forms lummucken, lummakin, lummock and lommocks make a regional word-family relationship plausible.",
+      "rationale": "The records support resemblance in meaning and form, not the inference of a particular sibilant suffix or direction of descent.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Direct internal British dialectal relationship connecting lummox / lummocks to East Anglian and Midland lummock / lommock / lummucken and parallel s-mobile slummock.",
-        "does_not_establish": "Exact pre-1823 chronological priority of unsibilated substantive lummock ('a lump', first printed 1848/1857 in Leicestershire) ahead of Moor's 1823 LUMMUCKEN and Forby's a1825 LUMMOX.",
-        "remaining_uncertainty": "Whether regional lummock arose via labial-nasal assimilation (*lump-ock > lummock) or directly from an onomatopoeic/sound-symbolic lum- ('heavy fall, thump') base alongside Continental Germanic lummel / Lümmel cognates."
+        "establishes": "The dialectal forms lummucken, lummakin, lummock and lommocks make a regional word-family relationship plausible.",
+        "does_not_establish": "No demonstrated chronology of suffixation, direct descent or transatlantic transmission. A line-break hyphen is not morphological evidence.",
+        "remaining_uncertainty": "The records support resemblance in meaning and form, not the inference of a particular sibilant suffix or direction of descent."
       },
       "limitations": [
-        "Unsibilated Leicestershire nominal LUMMOCK ('A lump') enters printed glossaries after Forby (1830), though s-mobile slummock (1760–) and Moor's Suffolk LUMMUCKEN (1823) precede 1825."
+        "No demonstrated chronology of suffixation, direct descent or transatlantic transmission. A line-break hyphen is not morphological evidence."
       ],
       "resolution_criteria": [
-        "Recovery of pre-1823 East Anglian or Midland manuscript or court-roll attestations of unsibilated lummock / lommock or *lumpock bridging Middle English lump and 1823–1825 lummucken / lummox."
+        "Identify dated intermediate forms and evidence for the direction of descent."
       ],
       "evidence": [
         {
@@ -858,7 +905,7 @@
           "ref": "CERT-13100-208",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Records Holloway's 1839 alignment of LUMMOX with Lump / Lumpish.",
+          "reason": "The scanned copy is dated 1839 and reports Holloway’s comparison with lump. This does not date another imprint.",
           "witness_note": null
         },
         {
@@ -886,7 +933,7 @@
           "ref": "CERT-13100-302",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Preserves morphologically transparent hyphenation 'lum-mocks' in Sargent's 1842 New York novel.",
+          "reason": "The passage in the dated 1842 copy documents the noun. The printed line-break hyphen cannot demonstrate segmentation.",
           "witness_note": null
         },
         {
@@ -928,6 +975,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 bounded morphological derivation claim after blind Red-Team primary-scan verification.",
           "content_fingerprint": "915b16bc03cd06008c534e797ccd493e93901a784ea6116bf21a4375343cd3f6"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Qualify edition, first-use, or origin wording to match source evidence.",
+          "content_fingerprint": "4894e1c167aab666b07405f61aa946a1221e80387e1283a414d3ec5c5138f187"
         }
       ],
       "reviews": [
@@ -978,7 +1032,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "915b16bc03cd06008c534e797ccd493e93901a784ea6116bf21a4375343cd3f6"
+      "content_fingerprint": "4894e1c167aab666b07405f61aa946a1221e80387e1283a414d3ec5c5138f187"
     },
     {
       "id": "CLM-13100-008",
@@ -987,25 +1041,25 @@
       "headword": "lummox",
       "target_lexeme": "lummox, n. (folk-etymological conjectures: loam, dumb ox + lumbering, and 'Hood Lummix')",
       "case_section": "5. Morphological Synthesis and Refutation of Folk Etymologies and Archival Traps",
-      "short_label": "Refutation of Forby's 1830 loam guess, the modern dumb ox + lumbering folk blend, and the 1904 'Hood Lummix' eponym myth",
-      "statement": "Phonological, morphological, and chronological evidence refutes Robert Forby's 1830 speculative derivation from loam ('as if made of loam or unctuous earth', CERT-13100-207, critiqued in Holloway 1839, CERT-13100-208) and the modern popular blend dumb ox + lumbering (recorded conjecturally in CERT-13100-105), while exposing the July 20, 1904 San Francisco Call narrative deriving hoodlum from an alleged 1872 Redwood City rowdy named 'Hood Lummix' (CERT-13100-313) as a retrospective charactonymic newspaper myth.",
-      "rationale": "Neither long-vowel loam nor bovine ox can generate the pre-existing regional -ucken/-akin/-ock/-ocks paradigm (CERT-13100-204, CERT-13100-210, CERT-13100-211) or the regular plural lummoxes (CERT-13100-311), and the 1904 'Hood Lummix' tale postdates documented 1870s hoodlum coinages by over three decades while transparently exploiting colloquial lummix ('Clumsy, big-footed') as a fictional surname.",
+      "short_label": "Earlier evidence does not resolve the origin",
+      "statement": "Forby gives a loam comparison, Holloway compares lump, another account suggests a blend involving dumb ox, and a 1904 story proposes a Hood Lummix origin for hoodlum.",
+      "rationale": "These are records of competing explanations or retrospective stories. None supplies an independently demonstrated derivation.",
       "type": "rebuttal",
-      "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "assessment": "partially_supported",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Incompatibility of the loam and dumb ox + lumbering conjectures with primary regional stem morphology, and fictional charactonymic status of the 1904 'Hood Lummix' story.",
-        "does_not_establish": "Complete absence of secondary folk-etymological reinforcement by lumbering or dumb ox among twentieth-century American speakers.",
-        "remaining_uncertainty": "Popular association with lumbering may have secondarily encouraged intransitive motion uses such as lummoxing about (1910)."
+        "establishes": "Forby gives a loam comparison, Holloway compares lump, another account suggests a blend involving dumb ox, and a 1904 story proposes a Hood Lummix origin for hoodlum.",
+        "does_not_establish": "Neither phonological resemblance nor later reported anecdotes prove or categorically exclude each proposed origin.",
+        "remaining_uncertainty": "These are records of competing explanations or retrospective stories. None supplies an independently demonstrated derivation."
       },
       "limitations": [
-        "Addresses etymological origin claims rather than secondary synchronic folk associations in later American speech."
+        "Neither phonological resemblance nor later reported anecdotes prove or categorically exclude each proposed origin."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -1020,7 +1074,7 @@
           "ref": "CERT-13100-208",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Records Holloway's 1839 refutation of Forby's Loam conjecture in favor of Lump / Lumpish.",
+          "reason": "The scanned copy is dated 1839 and reports Holloway’s comparison with lump. This does not date another imprint.",
           "witness_note": null
         },
         {
@@ -1069,6 +1123,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 folk-etymology rebuttal claim verified by blind Red-Team primary-scan audit.",
           "content_fingerprint": "f3c58a3a3ad3a7dc1da6962e80a9a9ae3a72e43d0598b989e1d77bd2e8c78d7a"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Qualify edition, first-use, or origin wording to match source evidence.",
+          "content_fingerprint": "129cbba8828bd97670eb150e079e31996aade9dc852aaf2eaf890a7105dadc64"
         }
       ],
       "reviews": [
@@ -1111,7 +1172,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "f3c58a3a3ad3a7dc1da6962e80a9a9ae3a72e43d0598b989e1d77bd2e8c78d7a"
+      "content_fingerprint": "129cbba8828bd97670eb150e079e31996aade9dc852aaf2eaf890a7105dadc64"
     },
     {
       "id": "CLM-13100-009",

@@ -1,5 +1,7 @@
 # Pass 2 Independent Blind Red-Team Audit Report — Case 13100 (`lummox`, TGT-112)
 
+> **Later editorial correction (December 19, 2026):** This is the historical Pass 2 report, not the current conclusion. The 1839 Holloway copy does not disprove a separate 1838 imprint; the 1842 Sargent copy is not established as the first printing; the noun baseline and derivative comparisons are bounded by the search. See the current case and claim-ledger revisions.
+
 - **Target**: `TGT-112` (`lummox`, category: `dialect_shift`, baseline_year: `1825`, run: `RUN-13100-lummox`)
 - **Proposer Agent**: `gemini-proposer-12900` (4 parallel discovery lanes + BigQuery `american_stories` 1774–1930 sweep)
 - **Independent Blind Red-Team Reviewer**: `gemini-redteam-12900` (`gemini-redteam-12900 != gemini-proposer-12900`)
