@@ -1,10 +1,28 @@
 ---
 import type { PreviewCitation } from '../lib/citationPreview';
+import { VERIFICATION_LABELS, type CitationRecord } from '../lib/ledgers';
 
 interface Props {
-  citations: Record<string, PreviewCitation>;
+  citations: CitationRecord[];
 }
 const { citations } = Astro.props;
+// One compact entry per case record, shared by every occurrence in both views.
+const lookup: Record<string, PreviewCitation> = {};
+for (const c of citations) {
+  lookup[c.slug] = {
+    id: c.id,
+    slug: c.slug,
+    form: c.attested_form,
+    date: c.date_display,
+    source: c.source_publication,
+    locus: c.page_and_column || '',
+    permalink: new URL(`/citations/${c.slug}/`, Astro.site).href,
+    quote: c.verbatim_quote.length > 260 ? `${c.verbatim_quote.slice(0, 257)}…` : c.verbatim_quote,
+    ver: VERIFICATION_LABELS[c.verification_level] || c.verification_level,
+    scan: c.scan?.hosted_path ?? null,
+    archiveUrl: c.source_url,
+  };
+}
 ---
 
 <dialog id="inline-cert-popover" class="inline-cert-popover" aria-label="Archival citation preview">
@@ -40,12 +58,12 @@ const { citations } = Astro.props;
       <a id="icp-archive" href="#" target="_blank" rel="noopener noreferrer">Original archive ↗</a>
     </div>
   </div>
-  <nav class="inline-cert-nav" aria-label="Browse article citations">
+  <nav class="inline-cert-nav" aria-label="Browse citations">
     <button type="button" id="icp-prev">← Previous</button>
     <span id="icp-count" aria-live="polite"></span>
     <button type="button" id="icp-next">Next →</button>
   </nav>
 </dialog>
 
-<script type="application/json" id="article-inline-cert-data" set:html={JSON.stringify(citations).replace(/</g, '\\u003c')} />
+<script type="application/json" id="inline-cert-data" set:html={JSON.stringify(lookup).replace(/</g, '\\u003c')} />
 <script src="./inlineCitationPreview.ts"></script>

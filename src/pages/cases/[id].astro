@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
 import InlineCitationPreview from '../../components/InlineCitationPreview.astro';
-import type { PreviewCitation } from '../../lib/citationPreview';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ClaimBadges from '../../components/ClaimBadges.astro';
 import ProofPlateGallery from '../../components/ProofPlateGallery.astro';
@@ -15,9 +14,9 @@ import {
   isDocumentaryClaimType,
 } from '../../lib/claims';
 import {
+  getCitationById,
   getLedgerBySlug,
   computeLedgerStats,
-  VERIFICATION_LABELS,
 } from '../../lib/ledgers';
 
 export async function getStaticPaths() {
@@ -34,7 +33,7 @@ export async function getStaticPaths() {
 }
 
 const { entry, articleEntry } = Astro.props;
-const { Content, headings } = await render(entry);
+const { Content, headings, remarkPluginFrontmatter } = await render(entry);
 const renderedArticle = articleEntry ? await render(articleEntry) : null;
 const ArticleContent = renderedArticle?.Content ?? null;
 const hasArticle = Boolean(articleEntry && ArticleContent);
@@ -46,42 +45,23 @@ const ledger = getLedgerBySlug(d.ledgerSlug);
 const stats = computeLedgerStats(ledger.citations);
 const byId = new Map(ledger.citations.map((c) => [c.id, c]));
 
+// Resolve the rendered links, including range endpoints and cross-case records,
+// against the same ledgers that supply the permanent citation pages.
+const previewRecords = new Map(ledger.citations.map((c) => [c.slug, c]));
+for (const slug of [
+  ...remarkPluginFrontmatter.inlineCitationSlugs,
+  ...(renderedArticle?.remarkPluginFrontmatter.inlineCitationSlugs ?? []),
+]) {
+  if (previewRecords.has(slug)) continue;
+  const record = getCitationById(slug.toUpperCase());
+  if (!record || record.slug !== slug) throw new Error(`Unresolved citation ${slug} in ${entry.id}`);
+  previewRecords.set(slug, record);
+}
+
 const heroCert = ad?.heroCertId ? byId.get(ad.heroCertId) ?? null : null;
 const articleFeaturedCerts = (ad?.featuredCertIds ?? [])
   .map((id) => byId.get(id))
   .filter((c): c is NonNullable<typeof c> => Boolean(c && c.scan.hosted_path));
-
-// Build compact citation lookup map for interactive inline ink previews inside Article View
-const articleInlineLookup: Record<string, PreviewCitation> = {};
-if (hasArticle && articleEntry) {
-  const certSlugMatches = (articleEntry.body || '').match(/\/citations\/(cert-\d{3,}-\d{3}[a-z]?)\//gi) ?? [];
-  const referencedIds = new Set<string>([
-    ...(ad?.heroCertId ? [ad.heroCertId] : []),
-    ...(ad?.featuredCertIds ?? []),
-    ...(ad?.atAGlanceStrip.map((s) => s.certId).filter((x): x is string => Boolean(x)) ?? []),
-    ...(ad?.mythsTested.map((m) => m.certId) ?? []),
-    ...certSlugMatches.map((m) =>
-      m.replace(/^\/citations\//i, '').replace(/\/$/, '').toUpperCase()
-    ),
-  ]);
-  for (const cid of referencedIds) {
-    const c = byId.get(cid);
-    if (!c) continue;
-    articleInlineLookup[c.slug] = {
-      id: c.id,
-      slug: c.slug,
-      form: c.attested_form,
-      date: c.date_display,
-      source: c.source_publication,
-      locus: c.page_and_column || '',
-      permalink: new URL(`/citations/${c.slug}/`, Astro.site).href,
-      quote: c.verbatim_quote.length > 260 ? `${c.verbatim_quote.slice(0, 257)}…` : c.verbatim_quote,
-      ver: VERIFICATION_LABELS[c.verification_level] || c.verification_level,
-      scan: c.scan?.hosted_path ?? null,
-      archiveUrl: c.source_url,
-    };
-  }
-}
 
 const caseHasClaims = hasClaimLedger(d.ledgerSlug);
 const caseClaims = getClaimsForCase(d.ledgerSlug, { includeNonActive: false });
@@ -224,7 +204,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
     )}
 
     {hasArticle && ad && ArticleContent && (
-      <section id="reader-article" class="reader-article-panel" aria-label={`Article on ${d.headword}`}>
+      <section id="reader-article" data-citation-scope="article" class="reader-article-panel" aria-label={`Article on ${d.headword}`}>
         <header class="reader-article-header">
           <div class="reader-article-kicker">
             <span>Word Story · {d.caseNumber} · Headword: <strong>{d.headword}</strong></span>
@@ -293,7 +273,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
                 <em>“{heroCert.short_gloss}”</em>
               </div>
               <div class="reader-hero-links">
-                <a href={`/citations/${heroCert.slug}/`}>Citation record →</a>
+                <a href={`/citations/${heroCert.slug}/`} data-inline-cert={heroCert.slug}>Citation record →</a>
                 <span>·</span>
                 <a href={heroCert.scan.hosted_path} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
                   Zoom scan
@@ -307,7 +287,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
           </figure>
         )}
 
-        <div class="reader-article-prose article-prose">
+        <div class="reader-article-prose article-prose" data-citation-prose>
           <ArticleContent />
         </div>
 
@@ -334,7 +314,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
                     <div class="reader-witness-source">{c.source_publication.split('[')[0].split('(')[0].trim()}</div>
                     <p class="reader-witness-gloss">{c.short_gloss}</p>
                     <div class="reader-witness-actions">
-                      <a href={`/citations/${c.slug}/`}>Citation record</a>
+                      <a href={`/citations/${c.slug}/`} data-inline-cert={c.slug}>Citation record</a>
                       <span>·</span>
                       <a href={c.scan.hosted_path!} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">Zoom scan</a>
                     </div>
@@ -400,12 +380,10 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
             )}
           </div>
         </div>
-
-        <InlineCitationPreview citations={articleInlineLookup} />
       </section>
     )}
 
-    <section id="research" class="reading-spread" aria-label="Monograph">
+    <section id="research" data-citation-scope="monograph" class="reading-spread" aria-label="Monograph">
       <header class="paper-header">
         <div class="paper-kicker">
           <span>{d.caseNumber} · {d.headword}</span>
@@ -446,7 +424,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
         </nav>
       </details>
 
-      <div class="reading-column monograph"><Content /></div>
+      <div class="reading-column monograph" data-citation-prose><Content /></div>
     </section>
 
     {dictionarySlips.length > 0 && (
@@ -588,7 +566,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
       </section>
     )}
 
-    <section id="evidence-summary" class="split-section">
+    <section id="evidence-summary" data-citation-scope="monograph" class="split-section">
       <div class="paper-links">
         <h2>Evidence summary</h2>
         <a href="#research">Back to monograph ↑</a>
@@ -636,7 +614,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
           <div class="stat-label">{d.earliestNewDiscovery.label ?? 'Earliest Newly Uncovered Evidence'}</div>
           <div class="stat-value">{d.earliestNewDiscovery.dateDisplay}</div>
           <div class="stat-sub">
-            <a href={`/citations/${d.earliestNewDiscovery.certId.toLowerCase()}/`}>{d.earliestNewDiscovery.source}</a>
+            <a href={`/citations/${d.earliestNewDiscovery.certId.toLowerCase()}/`} data-inline-cert={d.earliestNewDiscovery.certId.toLowerCase()}>{d.earliestNewDiscovery.source}</a>
           </div>
         </div>
         <div class="stat-card">
@@ -693,7 +671,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
         {d.chronologyTimeline.map((item) => (
           <li class="timeline-item">
             <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); font-weight: 700;">
-              {item.date} · <a href={`/citations/${item.certId.toLowerCase()}/`}>{item.certId}</a>
+              {item.date} · <a href={`/citations/${item.certId.toLowerCase()}/`} data-inline-cert={item.certId.toLowerCase()}>{item.certId}</a>
             </div>
             <div style="font-weight: 700; margin: 0.1rem 0;">
               “{item.form}” — <span style="font-weight: 400; color: var(--ink-muted);">{item.source}</span>
@@ -841,7 +819,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
       externalAttestations={externalAttestations}
     />
 
-    <section class="split-section" id="rejected-leads">
+    <section class="split-section" id="rejected-leads" data-citation-scope="monograph">
 
       <h2>Rejected Leads (OCR Errors, Misdated Volumes &amp; Uncorroborated Claims)</h2>
       <p style="font-size: 0.92rem; color: var(--ink-muted);">
@@ -863,7 +841,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
             {rejectedLeads.map((r) => (
               <tr role="row">
                 <td role="cell" style="font-family: var(--font-mono); font-size: 0.8rem; white-space: nowrap;"><span class="mobile-label" aria-hidden="true">Record</span>
-                  <a href={`/citations/${r.slug}/`}>{r.id}</a>
+                  <a href={`/citations/${r.slug}/`} data-inline-cert={r.slug}>{r.id}</a>
                 </td>
                 <td role="cell"><span class="mobile-label" aria-hidden="true">Apparent lead</span>
                   <strong>{r.attested_form}</strong> ({r.date_display})
@@ -908,6 +886,8 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
     </section>
   </article>
 
+  <InlineCitationPreview citations={[...previewRecords.values()]} />
+
   <script is:inline>
     (() => {
       const root = document.getElementById('case-article-root');
@@ -938,7 +918,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
           btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-case-view') === mode));
         }
 
-        if (mode !== 'article') document.getElementById('inline-cert-popover')?.close();
+        document.getElementById('inline-cert-popover')?.close();
 
         if (pushUrl && window.history && window.history.replaceState) {
           const url = new URL(window.location.href);

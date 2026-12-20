@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { validateSite } from './scripts/validate-site.mjs';
+import rehypeCitations from './src/lib/rehypeCitations.mjs';
 
 // Update SITE_URL via environment variable or edit directly once your Cloudflare domain is live.
 const siteUrl = process.env.SITE_URL || 'https://dragnet.callahan.here';
@@ -34,6 +35,7 @@ export default defineConfig({
   },
   integrations: [dragnetBuildGate()],
   markdown: {
+    rehypePlugins: [rehypeCitations],
     shikiConfig: {
       theme: 'github-dark',
     },

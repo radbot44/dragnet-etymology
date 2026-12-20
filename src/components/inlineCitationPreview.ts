@@ -1,7 +1,7 @@
 import { formatCitation, readingOrder, type PreviewCitation } from '../lib/citationPreview';
 
 const preview = document.querySelector<HTMLDialogElement>('#inline-cert-popover');
-const data = document.getElementById('article-inline-cert-data');
+const data = document.getElementById('inline-cert-data');
 if (preview && data) initPreview(preview, JSON.parse(data.textContent || '{}'));
 
 function initPreview(dialog: HTMLDialogElement, citations: Record<string, PreviewCitation>) {
@@ -24,16 +24,9 @@ function initPreview(dialog: HTMLDialogElement, citations: Record<string, Previe
   const count = dialog.querySelector('#icp-count')!;
   const useModal = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 640px)');
 
-  const links = new Map<HTMLAnchorElement, PreviewCitation>();
-  document.querySelectorAll<HTMLAnchorElement>('#reader-article a[href^="/citations/cert-"]').forEach((link) => {
-    const item = citations[link.pathname.split('/')[2].toLowerCase()];
-    if (item) links.set(link, item);
-  });
-  const prose = Array.from(links).filter(([link]) => link.closest('.reader-article-prose'));
-  const order = readingOrder(prose.map(([, item]) => item), [...links.values()]);
-
   // Browsing inside the modal must not change the original focus/scroll target.
   let trigger: HTMLAnchorElement | null = null;
+  let order: PreviewCitation[] = [];
   let index = 0;
   let linkLine = 0;
   let frame = 0;
@@ -147,7 +140,7 @@ function initPreview(dialog: HTMLDialogElement, citations: Record<string, Previe
     render(item);
   }
 
-  function show(link: HTMLAnchorElement, item: PreviewCitation, event: MouseEvent, modal: boolean) {
+  function show(link: HTMLAnchorElement, item: PreviewCitation, sequence: PreviewCitation[], event: MouseEvent, modal: boolean) {
     keepOpen();
     if (dialog.open && modal !== dialog.matches(':modal')) {
       dialog.close();
@@ -155,6 +148,7 @@ function initPreview(dialog: HTMLDialogElement, citations: Record<string, Previe
     }
     trigger?.setAttribute('aria-expanded', 'false');
     trigger = link;
+    order = sequence;
     trigger.setAttribute('aria-expanded', 'true');
     render(item);
     dialog.removeAttribute('style');
@@ -174,14 +168,13 @@ function initPreview(dialog: HTMLDialogElement, citations: Record<string, Previe
     dialog.classList.add('is-visible');
   }
 
-  for (const [link, item] of links) {
-    link.classList.add('article-ink-link');
+  function bind(link: HTMLAnchorElement, item: PreviewCitation, sequence: PreviewCitation[]) {
     link.setAttribute('aria-haspopup', 'dialog');
     link.setAttribute('aria-controls', dialog.id);
     link.setAttribute('aria-expanded', 'false');
     link.addEventListener('pointerenter', (ev) => {
       if (!pinned() && !openViewer() && ev.pointerType !== 'touch' && !useModal.matches) {
-        show(link, item, ev, false);
+        show(link, item, sequence, ev, false);
       }
     });
     link.addEventListener('pointerleave', () => {
@@ -192,8 +185,24 @@ function initPreview(dialog: HTMLDialogElement, citations: Record<string, Previe
       const modal = useModal.matches || ('pointerType' in ev && ev.pointerType === 'touch');
       if (!modal && ev.detail && trigger === link && dialog.open) return;
       ev.preventDefault();
-      show(link, item, ev, modal);
+      show(link, item, sequence, ev, modal);
     });
+  }
+
+  // A reading mode can span several sections. Keep its first mentions and
+  // supplemental records together without including links from a hidden mode.
+  const scopes = new Map<string, Map<HTMLAnchorElement, PreviewCitation>>();
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-inline-cert]')) {
+    const scope = link.closest<HTMLElement>('[data-citation-scope]')?.dataset.citationScope;
+    const item = citations[link.dataset.inlineCert!];
+    if (!scope || !item) continue;
+    if (!scopes.has(scope)) scopes.set(scope, new Map());
+    scopes.get(scope)!.set(link, item);
+  }
+  for (const links of scopes.values()) {
+    const prose = [...links].filter(([link]) => link.closest('[data-citation-prose]'));
+    const sequence = readingOrder(prose.map(([, item]) => item), [...links.values()]);
+    for (const [link, item] of links) bind(link, item, sequence);
   }
 
   pin.addEventListener('click', (ev) => {
@@ -226,7 +235,8 @@ function initPreview(dialog: HTMLDialogElement, citations: Record<string, Previe
     }
   });
 
-  window.addEventListener('scroll', followLink, { passive: true });
+  // Monograph tables can also scroll independently of the page.
+  window.addEventListener('scroll', followLink, { passive: true, capture: true });
   window.addEventListener('resize', followLink);
   useModal.addEventListener('change', () => {
     if (dialog.open && !pinned()) openViewer()?.close();

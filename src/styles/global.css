@@ -1667,14 +1667,14 @@ article.is-article-view #rejected-leads {
   margin-bottom: 0;
 }
 
-.article-ink-link {
+a[data-inline-cert] {
   text-decoration-style: dotted;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
 }
 
-.article-ink-link:hover,
-.article-ink-link[aria-expanded="true"] {
+a[data-inline-cert]:hover,
+a[data-inline-cert][aria-expanded="true"] {
   text-decoration-style: solid;
   background: var(--accent-soft);
   border-radius: 3px;
