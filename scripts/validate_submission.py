@@ -5,7 +5,7 @@ validate_submission.py (DRAgNEt v3 + Claim Architecture v1.0 + Article View v4.3
 Automated structural, cross-reference, rights-boundary, reprint-stemma, claim-graph,
 article-hygiene, and sanitization validator.
 Uses PyYAML when installed and falls back cleanly to pure Python 3 stdlib on machines
-without PyYAML (such as fresh Windows Python installations).
+without PyYAML (such as fresh Windows or bare CI Python installations).
 """
 from __future__ import annotations
 import json
@@ -64,6 +64,18 @@ def extract_frontmatter_fallback(fm_text: str) -> dict[str, Any]:
                 out[key] = []
                 continue
             current_list_key = None
+            if val.startswith("[") and val.endswith("]"):
+                inner = val[1:-1].strip()
+                items: list[str] = []
+                if inner:
+                    for part in inner.split(","):
+                        p = part.strip()
+                        if (p.startswith("'") and p.endswith("'")) or (p.startswith('"') and p.endswith('"')):
+                            p = p[1:-1].replace("''", "'")
+                        if p:
+                            items.append(p)
+                out[key] = items
+                continue
             if (val.startswith("'") and val.endswith("'")) or (val.startswith('"') and val.endswith('"')):
                 val = val[1:-1].replace("''", "'")
             out[key] = val
@@ -269,21 +281,21 @@ def validate_case_file(
     md_path: Path,
     ledger_map: dict[str, set[str]],
     open_targets_by_id: dict[str, dict[str, Any]] | None = None,
-    global_claim_status_by_id: dict[str, tuple[str, str, str]] | None = None,
-) -> tuple[str, list[str]]:
+    global_claim_status_by_id: dict[str, tuple[str, ...]] | None = None,
+) -> list[str]:
     errors: list[str] = []
     raw = md_path.read_text(encoding="utf-8")
     if not raw.startswith("---"):
-        return "", [f"{md_path.name}: Missing YAML frontmatter"]
+        return [f"{md_path.name}: Missing YAML frontmatter"]
     parts = raw.split("---", 2)
     if len(parts) < 3:
-        return "", [f"{md_path.name}: Unclosed YAML frontmatter"]
+        return [f"{md_path.name}: Unclosed YAML frontmatter"]
 
     if yaml is not None:
         try:
             fm = yaml.safe_load(parts[1]) or {}
         except Exception as exc:
-            return "", [f"{md_path.name}: Invalid YAML frontmatter: {exc}"]
+            return [f"{md_path.name}: Invalid YAML frontmatter: {exc}"]
     else:
         fm = extract_frontmatter_fallback(parts[1])
 
@@ -291,7 +303,7 @@ def validate_case_file(
     ledger_slug = str(fm.get("ledgerSlug") or "")
     if ledger_slug not in ledger_map:
         errors.append(f"{md_path.name}: ledgerSlug {ledger_slug!r} has no matching public/ledgers/{ledger_slug}.json")
-        return "", errors
+        return errors
 
     target_id = str(fm.get("targetId") or "")
     if not target_id:
@@ -328,19 +340,19 @@ def validate_case_file(
             meta = global_claim_status_by_id.get(clm_id)
             if meta is None:
                 errors.append(f"{md_path.name}: References claim '{clm_id}' which is absent from public/claims/*.json")
-            elif meta[2] != "active":
+            elif meta[-1] != "active":
                 errors.append(
-                    f"{md_path.name}: References non-active claim '{clm_id}' (lifecycle_status={meta[2]!r} in {meta[0]})"
+                    f"{md_path.name}: References non-active claim '{clm_id}' (lifecycle_status={meta[-1]!r} in {meta[0]})"
                 )
 
-    return ledger_slug, errors
+    return errors
 
 
 def validate_article_file(
     md_path: Path,
     case_ledger_by_slug: dict[str, str],
     ledger_records_by_slug: dict[str, dict[str, dict[str, Any]]],
-    global_claim_status_by_id: dict[str, tuple[str, str, str]] | None = None,
+    global_claim_status_by_id: dict[str, tuple[str, ...]] | None = None,
 ) -> list[str]:
     label = f"articles/{md_path.name}"
     errors: list[str] = []
@@ -436,10 +448,13 @@ def validate_article_file(
             meta = global_claim_status_by_id.get(str(clm_id))
             if meta is None:
                 errors.append(f"{label}: claimRefs entry '{clm_id}' is absent from public/claims/*.json")
-            elif meta[1] != case_slug:
-                errors.append(f"{label}: claimRefs entry '{clm_id}' belongs to '{meta[1]}', not '{case_slug}'")
-            elif meta[2] != "active":
-                errors.append(f"{label}: claimRefs entry '{clm_id}' is not active (lifecycle_status={meta[2]!r})")
+            else:
+                clm_case_slug = meta[1] if len(meta) >= 3 else Path(meta[0]).stem
+                clm_lifecycle = meta[-1]
+                if clm_case_slug != case_slug:
+                    errors.append(f"{label}: claimRefs entry '{clm_id}' belongs to '{clm_case_slug}', not '{case_slug}'")
+                elif clm_lifecycle != "active":
+                    errors.append(f"{label}: claimRefs entry '{clm_id}' is not active (lifecycle_status={clm_lifecycle!r})")
 
     return errors
 
@@ -484,7 +499,7 @@ def main() -> int:
         all_errors.append(f"Citation reprint_of cycle detected: {' -> '.join(cyc)}")
 
     claim_files = sorted(CLAIMS_DIR.glob("*.json")) if CLAIMS_DIR.exists() else []
-    global_claim_status_by_id: dict[str, tuple[str, str, str]] | None = {} if claim_files else None
+    global_claim_status_by_id: dict[str, tuple[str, ...]] | None = {} if claim_files else None
     for clm_f in claim_files:
         try:
             cd = json.loads(clm_f.read_text(encoding="utf-8"))
@@ -511,15 +526,16 @@ def main() -> int:
     seen_target_ids: dict[str, str] = {}
     case_ledger_by_slug: dict[str, str] = {}
     for cf in case_files:
-        l_slug, c_errs = validate_case_file(cf, ledger_map, open_targets_by_id, global_claim_status_by_id)
-        if l_slug:
-            case_ledger_by_slug[cf.stem] = l_slug
+        c_errs = validate_case_file(cf, ledger_map, open_targets_by_id, global_claim_status_by_id)
         all_errors.extend(c_errs)
         raw_cf = cf.read_text(encoding="utf-8")
         if raw_cf.startswith("---"):
             pts = raw_cf.split("---", 2)
             if len(pts) >= 3:
                 fm_cf = (yaml.safe_load(pts[1]) or {}) if yaml is not None else extract_frontmatter_fallback(pts[1])
+                l_slug = str(fm_cf.get("ledgerSlug") or "")
+                if l_slug in ledger_map:
+                    case_ledger_by_slug[cf.stem] = l_slug
                 tid_cf = str(fm_cf.get("targetId") or "")
                 if tid_cf:
                     prev_cf = seen_target_ids.get(tid_cf)
