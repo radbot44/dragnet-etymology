@@ -1,6 +1,5 @@
 ---
 import type { PreviewCitation } from '../lib/citationPreview';
-import ScanViewer from './ScanViewer.astro';
 
 interface Props {
   citations: Record<string, PreviewCitation>;
@@ -32,7 +31,7 @@ const { citations } = Astro.props;
       <textarea readonly rows="4"></textarea>
     </label>
     <blockquote id="icp-quote" class="inline-cert-pop-quote"></blockquote>
-    <button type="button" id="icp-img-wrap" class="inline-cert-pop-img" aria-haspopup="dialog" hidden>
+    <button type="button" id="icp-img-wrap" class="inline-cert-pop-img" data-scan-viewer aria-haspopup="dialog" hidden>
       <img id="icp-img" alt="" />
       <span>Zoom scan</span>
     </button>
@@ -48,6 +47,5 @@ const { citations } = Astro.props;
   </nav>
 </dialog>
 
-<ScanViewer />
 <script type="application/json" id="article-inline-cert-data" set:html={JSON.stringify(citations).replace(/</g, '\\u003c')} />
 <script src="./inlineCitationPreview.ts"></script>

@@ -132,7 +132,7 @@ const headwords = Array.from(new Set(citations.map((c) => c.headword))).sort((a,
               <td class="citation-scan" role="cell" data-label="Scan">
                 <span class="mobile-label" aria-hidden="true">Scan</span>
                 {c.scan.hosted_path ? (
-                  <a href={`/citations/${c.slug}/#scan`} aria-label={`View scan for ${c.id}`}>View scan</a>
+                  <a href={`/citations/${c.slug}/#scan`} data-scan-viewer={c.scan.hosted_path} aria-haspopup="dialog" aria-label={`View scan for ${c.id}`}>View scan</a>
                 ) : (
                   <a href={c.source_url} target="_blank" rel="noopener noreferrer" aria-label={`Open archive for ${c.id} (new tab)`}>Archive ↗</a>
                 )}

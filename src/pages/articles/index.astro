@@ -75,10 +75,12 @@ const cards = articles
           </div>
 
           {heroScan && (
-            <a href={`/cases/${caseEntry.id}/`} class="article-feature-plate">
-              <img src={heroScan} alt={`Archival proof scan for ${art.data.headword}`} loading="lazy" />
-              <span class="article-feature-plate-cap">{heroCaption}</span>
-            </a>
+            <div class="article-feature-plate">
+              <a href={heroScan} aria-haspopup="dialog">
+                <img src={heroScan} alt={`Archival proof scan for ${art.data.headword}`} loading="lazy" />
+              </a>
+              <a href={`/cases/${caseEntry.id}/`} class="article-feature-plate-cap">{heroCaption}</a>
+            </div>
           )}
         </article>
       ))}

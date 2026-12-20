@@ -280,6 +280,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
           <figure class="reader-hero-plate">
             <a
               href={heroCert.scan.hosted_path}
+              aria-haspopup="dialog"
               target="_blank"
               rel="noopener noreferrer"
               class="reader-hero-img-link"
@@ -300,8 +301,8 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
               <div class="reader-hero-links">
                 <a href={`/citations/${heroCert.slug}/`}>Citation record →</a>
                 <span>·</span>
-                <a href={heroCert.scan.hosted_path} target="_blank" rel="noopener noreferrer">
-                  Full 2400×1650 plate ↗
+                <a href={heroCert.scan.hosted_path} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
+                  Zoom scan
                 </a>
                 <span>·</span>
                 <a href={heroCert.source_url} target="_blank" rel="noopener noreferrer">
@@ -327,7 +328,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
             <div class="reader-witness-grid">
               {articleFeaturedCerts.map((c) => (
                 <figure class="reader-witness-card">
-                  <a href={c.scan.hosted_path!} target="_blank" rel="noopener noreferrer" class="reader-witness-img">
+                  <a href={c.scan.hosted_path!} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer" class="reader-witness-img">
                     <img
                       src={c.scan.hosted_path!}
                       alt={`Archival proof scan: ${c.attested_form} (${c.date_display})`}
@@ -341,7 +342,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
                     <div class="reader-witness-actions">
                       <a href={`/citations/${c.slug}/`}>Citation record</a>
                       <span>·</span>
-                      <a href={c.scan.hosted_path!} target="_blank" rel="noopener noreferrer">Full scan ↗</a>
+                      <a href={c.scan.hosted_path!} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">Zoom scan</a>
                     </div>
                   </figcaption>
                 </figure>
@@ -372,8 +373,8 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
                         {mCert.scan?.hosted_path && (
                           <>
                             <span>·</span>
-                            <a href={mCert.scan.hosted_path} target="_blank" rel="noopener noreferrer">
-                              Proof plate ↗
+                            <a href={mCert.scan.hosted_path} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
+                              Zoom scan
                             </a>
                           </>
                         )}
@@ -634,7 +635,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
 
                   <div>
                     {witness?.scan?.hosted_path ? (
-                      <a href={witness.scan.hosted_path} target="_blank" rel="noopener noreferrer" style="display: block;">
+                      <a href={witness.scan.hosted_path} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer" style="display: block;">
                         <img
                           src={witness.scan.hosted_path}
                           alt={`Proof plate for ${witness.id} (${witness.attested_form}, ${witness.date_display})`}

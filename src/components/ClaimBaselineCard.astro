@@ -119,7 +119,7 @@ const baselineIsUrl = Boolean(antedatingBaseline?.source_url_or_ref?.startsWith(
               <dt style="color: var(--ink-muted);">Primary Scan</dt>
               <dd>
                 {advancingCitation.scan.hosted_path ? (
-                  <a href={`/citations/${advancingCitation.slug}/#scan`}>Inspect hosted public-domain scan →</a>
+                  <a href={`/citations/${advancingCitation.slug}/#scan`} data-scan-viewer={advancingCitation.scan.hosted_path} aria-haspopup="dialog">Inspect hosted public-domain scan</a>
                 ) : (
                   <a href={advancingCitation.source_url} target="_blank" rel="noopener noreferrer">
                     Inspect at {advancingCitation.source_archive} ↗

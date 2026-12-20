@@ -83,7 +83,9 @@ const verifyIssueUrl = `${SITE_GITHUB_URL}/issues/new?title=${encodeURIComponent
     <p style="font-size: 1.05rem; color: var(--ink-muted); margin: 0 0 1.35rem;">{c.short_gloss}</p>
 
     <nav class="jump-links" aria-label="On this record">
-      <a href="#scan">{c.scan.hosted_path ? 'View scan' : 'Find at the archive'}</a>
+      <a href="#scan" data-scan-viewer={c.scan.hosted_path} aria-haspopup={c.scan.hosted_path ? 'dialog' : undefined}>
+        {c.scan.hosted_path ? 'View scan' : 'Find at the archive'}
+      </a>
       <a href="#transcription">Read transcription</a>
       <a href="#claims-using-evidence">Claims using this evidence ({backlinks.length})</a>
     </nav>
@@ -202,7 +204,7 @@ const verifyIssueUrl = `${SITE_GITHUB_URL}/issues/new?title=${encodeURIComponent
     <h2 id="scan">Primary-Source Scan</h2>
     {c.scan.hosted_path ? (
       <figure style="margin: 1rem 0; border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem; background: var(--surface);">
-        <a href={c.scan.hosted_path} target="_blank" rel="noopener noreferrer">
+        <a href={c.scan.hosted_path} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
           <img
             src={c.scan.hosted_path}
             alt={`Primary-source scan for ${c.id} (${c.attested_form}, ${c.date_display})`}
@@ -213,7 +215,7 @@ const verifyIssueUrl = `${SITE_GITHUB_URL}/issues/new?title=${encodeURIComponent
         <figcaption style="font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.6rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
           <span>{c.scan.rights_note}</span>
           <span>
-            <a href={c.scan.hosted_path} target="_blank" rel="noopener noreferrer">Open full-resolution image ↗</a> ·{' '}
+            <a href={c.scan.hosted_path} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">Zoom scan</a> ·{' '}
             <a href={c.source_url} target="_blank" rel="noopener noreferrer">Verify at host archive ↗</a>
           </span>
         </figcaption>

@@ -371,20 +371,6 @@ a:hover {
   font-weight: 600;
 }
 
-dialog.plate-modal {
-  max-width: min(94vw, 1180px);
-  max-height: 92vh;
-  border: 2px solid var(--ink);
-  border-radius: 8px;
-  padding: 1rem;
-  background: var(--surface);
-  color: var(--ink);
-}
-
-dialog.plate-modal::backdrop {
-  background: rgba(15, 13, 11, 0.82);
-}
-
 .modal-header {
   display: flex;
   justify-content: space-between;
@@ -1909,7 +1895,7 @@ article.is-article-view #rejected-leads {
   pointer-events: none;
 }
 
-html:has(.inline-cert-popover:modal, #icp-viewer:modal) {
+html:has(.inline-cert-popover:modal) {
   overflow: hidden;
 }
 
@@ -2135,6 +2121,7 @@ html:has(.inline-cert-popover:modal, #icp-viewer:modal) {
 
 .article-feature-plate-cap {
   display: block;
+  text-decoration: none;
   padding: 0.5rem 0.75rem;
   background: var(--surface-alt);
   color: var(--ink-muted);

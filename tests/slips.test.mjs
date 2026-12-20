@@ -81,6 +81,15 @@ test('Worker Edge SSR renders /slips/<slug>/, /citations/cert-20xxx/, and /claim
   assert.ok(certHtml.includes('househusbands'));
   assert.ok(certHtml.includes('San Andreas Independent'));
 
+  // These pages bypass the Astro layout but must use the same viewer and
+  // keep the WebP link usable without JavaScript.
+  for (const html of [slipHtml, certHtml]) {
+    assert.match(html, /<script type="module" src="\/scan-viewer\.js">/);
+    assert.match(html, /<link rel="stylesheet" href="\/scan-viewer\.css"/);
+    assert.match(html, /<a class="plate-link" href="(\/scans\/[^"]+\.webp)" aria-haspopup="dialog"[^>]*>\s*<img src="\1"/);
+    assert.doesNotMatch(html, /<a href="https?:[^"]+" aria-haspopup="dialog"/);
+  }
+
   // 3. /claims/clm-20000-001/ child claim permalink (O(1) pack-20000 resolution)
   const clmResp = await worker.fetch(new Request('https://dragnet.callahan.here/claims/clm-20000-001/'), env, {});
   assert.equal(clmResp.status, 200);

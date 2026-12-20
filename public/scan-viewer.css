@@ -1,0 +1,59 @@
+main a[href^="/scans/"], main a[data-scan-viewer] { cursor: zoom-in; }
+html:has(.plate-modal:modal) { overflow: hidden; }
+
+dialog.plate-modal {
+  width: 96vw;
+  max-width: 96vw;
+  height: 92dvh;
+  max-height: 92dvh;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.plate-modal::backdrop { background: rgba(15, 13, 11, 0.82); }
+.plate-modal[open] { display: flex; flex-direction: column; }
+
+.scan-tools, .scan-tools div { display: flex; align-items: center; }
+.scan-tools {
+  justify-content: space-between;
+  gap: 0.25rem;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.plate-modal button {
+  min-width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+  border-radius: 5px;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 1.15rem;
+}
+.plate-modal #scan-fit { font-size: 0.9rem; }
+.plate-modal button:disabled { opacity: 0.45; cursor: default; }
+.plate-modal button:enabled:hover { background: var(--accent-soft); }
+
+.scan-window {
+  position: relative;
+  overflow: auto;
+  flex: 1;
+  background: var(--ink);
+  color: var(--surface);
+  overscroll-behavior: contain;
+}
+.scan-canvas {
+  display: grid;
+  place-items: center;
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
+}
+.plate-modal span:empty { display: none; }
+.plate-modal img { max-width: none; user-select: none; cursor: zoom-in; }
+.plate-modal img.magnified { cursor: grab; }
+.plate-modal img.magnified:active { cursor: grabbing; }

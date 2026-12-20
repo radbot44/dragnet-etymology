@@ -5,7 +5,7 @@ const data = document.getElementById('article-inline-cert-data');
 if (preview && data) initPreview(preview, JSON.parse(data.textContent || '{}'));
 
 function initPreview(dialog: HTMLDialogElement, citations: Record<string, PreviewCitation>) {
-  const viewer = document.querySelector<HTMLDialogElement>('#icp-viewer')!;
+  const openViewer = () => document.querySelector<HTMLDialogElement>('#scan-viewer[open]');
   const pin = dialog.querySelector<HTMLButtonElement>('#icp-pin')!;
   const copy = dialog.querySelector<HTMLButtonElement>('#icp-copy')!;
   const copyLabel = copy.querySelector('span')!;
@@ -40,7 +40,7 @@ function initPreview(dialog: HTMLDialogElement, citations: Record<string, Previe
   let closeTimer = 0;
   let copyTimer = 0;
   const pinned = () => dialog.classList.contains('is-pinned');
-  const anchored = () => dialog.open && !dialog.matches(':modal') && !pinned() && !viewer.open;
+  const anchored = () => dialog.open && !dialog.matches(':modal') && !pinned() && !openViewer();
 
   function keepOpen() {
     clearTimeout(closeTimer);
@@ -65,7 +65,7 @@ function initPreview(dialog: HTMLDialogElement, citations: Record<string, Previe
 
   async function dismiss() {
     keepOpen();
-    if (!dialog.open || !dialog.classList.contains('is-visible') || viewer.open) return;
+    if (!dialog.open || !dialog.classList.contains('is-visible') || openViewer()) return;
     // Closing a native dialog immediately would cut off its exit transition.
     dialog.classList.remove('is-visible');
     await Promise.allSettled(dialog.getAnimations().map((animation) => animation.finished));
@@ -180,7 +180,7 @@ function initPreview(dialog: HTMLDialogElement, citations: Record<string, Previe
     link.setAttribute('aria-controls', dialog.id);
     link.setAttribute('aria-expanded', 'false');
     link.addEventListener('pointerenter', (ev) => {
-      if (!pinned() && !viewer.open && ev.pointerType !== 'touch' && !useModal.matches) {
+      if (!pinned() && !openViewer() && ev.pointerType !== 'touch' && !useModal.matches) {
         show(link, item, ev, false);
       }
     });
@@ -229,7 +229,7 @@ function initPreview(dialog: HTMLDialogElement, citations: Record<string, Previe
   window.addEventListener('scroll', followLink, { passive: true });
   window.addEventListener('resize', followLink);
   useModal.addEventListener('change', () => {
-    if (viewer.open) viewer.close();
+    if (dialog.open && !pinned()) openViewer()?.close();
     dismiss();
   });
   dialog.addEventListener('pointerenter', keepOpen);
@@ -250,7 +250,7 @@ function initPreview(dialog: HTMLDialogElement, citations: Record<string, Previe
     if (ev.key === 'Escape' && !dialog.matches(':modal')) dismiss();
   });
   document.addEventListener('click', (ev) => {
-    if (!dialog.open || pinned() || viewer.open || !(ev.target instanceof Node) || trigger?.contains(ev.target)) return;
+    if (!dialog.open || pinned() || openViewer() || !(ev.target instanceof Node) || trigger?.contains(ev.target)) return;
     if (ev.target === dialog) {
       const rect = dialog.getBoundingClientRect();
       if (ev.clientX < rect.left || ev.clientX > rect.right ||

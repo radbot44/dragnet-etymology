@@ -122,6 +122,8 @@ function renderShellHtml(opts: {
   <meta name="citation_journal_title" content="DRAgNEt — Deep Research Agent Network for Etymology" />
   <meta name="citation_public_url" content="${esc(opts.canonicalUrl)}" />
   <meta name="keywords" content="${esc(opts.keywords.join(', '))}" />
+  <link rel="stylesheet" href="/scan-viewer.css" />
+  <script type="module" src="/scan-viewer.js"></script>
   <style>
     :root {
       --bg: #f8f5ee; --surface: #fffdf9; --surface-alt: #f0eadc; --ink: #1b1916;
@@ -259,7 +261,7 @@ function renderSlipEntryPage(entry: Record<string, any>, packId: string, canonic
                   <a href="/citations/${esc(c.slug)}/"><strong>${esc(c.id)}</strong></a> · ${esc(c.date_display)} · <span class="tag">${esc(c.record_type)}</span> · <span class="tag">${esc(c.verification_level)}</span>
                 </div>
                 <div><strong>${esc(c.source_publication)}</strong> (${esc(c.page_and_column)}) — “${esc(c.verbatim_quote)}”</div>
-                <div style="margin-top: 0.35rem; font-size: 0.84rem;"><a href="${esc(c.source_url)}" target="_blank" rel="noopener noreferrer">Open archival source ↗</a>${c.scan?.hosted_path ? ` · <a href="${esc(c.scan.hosted_path)}" target="_blank" rel="noopener noreferrer">Open R2 proof plate ↗</a>` : ''}</div>
+                <div style="margin-top: 0.35rem; font-size: 0.84rem;"><a href="${esc(c.source_url)}" target="_blank" rel="noopener noreferrer">Open archival source ↗</a>${c.scan?.hosted_path ? ` · <a href="${esc(c.scan.hosted_path)}" aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">Zoom scan</a>` : ''}</div>
               </div>`
             )
             .join('')}
@@ -285,12 +287,12 @@ function renderSlipEntryPage(entry: Record<string, any>, packId: string, canonic
         <div class="kicker" style="margin-bottom: 0.5rem;">3-Panel Pre-1931 Archival Proof Plate (${esc(primaryCit.id)})</div>
         ${
           primaryCit.scan?.hosted_path
-            ? `<a class="plate-link" href="${esc(primaryCit.scan.hosted_path)}" target="_blank" rel="noopener noreferrer">
+            ? `<a class="plate-link" href="${esc(primaryCit.scan.hosted_path)}" aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
                  <img src="${esc(primaryCit.scan.hosted_path)}" alt="3-panel archival proof plate for ${esc(entry.headword)} (${esc(primaryCit.date_display)})" />
                </a>
                <div style="font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.45rem; display: flex; justify-content: space-between; flex-wrap: wrap;">
                  <span>2400×1650 RGB WebP · Printed masthead + column context + zoomed letterpress</span>
-                 <a href="${esc(primaryCit.scan.hosted_path)}" target="_blank" rel="noopener noreferrer">Open full resolution ↗</a>
+                 <a href="${esc(primaryCit.scan.hosted_path)}" aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">Zoom scan</a>
                </div>`
             : `<p><a href="${esc(primaryCit.source_url)}" target="_blank" rel="noopener noreferrer">Open original archival page scan ↗</a></p>`
         }
@@ -368,7 +370,7 @@ function renderSlipChildCitationPage(
         <div class="kicker" style="margin-bottom: 0.5rem;">Archival Proof Plate</div>
         ${
           cit.scan?.hosted_path
-            ? `<a class="plate-link" href="${esc(cit.scan.hosted_path)}" target="_blank" rel="noopener noreferrer"><img src="${esc(cit.scan.hosted_path)}" alt="Proof plate for ${esc(cit.id)}" /></a>`
+            ? `<a class="plate-link" href="${esc(cit.scan.hosted_path)}" aria-haspopup="dialog" target="_blank" rel="noopener noreferrer"><img src="${esc(cit.scan.hosted_path)}" alt="Proof plate for ${esc(cit.id)}" /></a>`
             : `<p><a href="${esc(cit.source_url)}" target="_blank" rel="noopener noreferrer">Open original archival scan ↗</a></p>`
         }
       </div>

@@ -94,7 +94,7 @@ const {
                   {cit && (
                     <div style="font-family: var(--font-sans); font-size: 0.77rem; margin-top: 0.25rem;">
                       {cit.scan.hosted_path ? (
-                        <a href={`/citations/${cit.slug}/#scan`}>View scan →</a>
+                        <a href={`/citations/${cit.slug}/#scan`} data-scan-viewer={cit.scan.hosted_path} aria-haspopup="dialog">View scan</a>
                       ) : (
                         <a href={cit.source_url} target="_blank" rel="noopener noreferrer">Archive ↗</a>
                       )}
