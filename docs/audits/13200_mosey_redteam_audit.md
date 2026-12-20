@@ -1,8 +1,8 @@
 # Blind Pass 2 Red-Team Audit Report — Case 13200: *mosey* (`TGT-149`)
 
 - **Run ID**: `RUN-13200-mosey` | **Block**: `13200` | **Case Slug**: `mosey` | **Target**: `TGT-149`
-- **Proposer Agent**: `gemini-proposer` (4 disjoint parallel discovery lanes: `c_0fe7624c7a4aa8c4`, `c_ef8c67270dd29cb5`, `c_2cdbb5b9dae0fe82`, `c_81d1c5e1f379c476`)
-- **Independent Blind Red-Team Judge**: `Agent 13200-RT` (`c_9f118f755cb67796`, `blind_audit=True` — inspected stripped `blind_pass2_packet.json` and all 22 `2400x1650` RGB WebP letterpress plates + raw scans prior to viewing Pass 1 synthesis prose)
+- **Proposer Agent**: `gemini-proposer` (four parallel discovery lanes)
+- **Independent Blind Red-Team Judge**: `Agent 13200-RT` (`blind_audit=True` — inspected stripped `blind_pass2_packet.json` and all 22 `2400x1650` RGB WebP letterpress plates + raw scans prior to viewing Pass 1 synthesis prose)
 - **Next Pipeline Status**: `STAGE_B_PACK_READY` (`open_draft_pr=True` via Google Drive `dragnet_outbox`)
 - **Audit Summary**: **25/25** Schema v3.0 citations audited (`10` `attestation`, `9` `contextual_evidence`, `2` `hypothesis`, `4` `rejected_lead`); **22/22** pre-1931 `2400x1650` RGB WebP proof plates (`<= 5 MB` each; `5.11 MB` combined) rebuilt and verified; **3/3** post-1930 dictionary references (`CERT-13200-405..407`) verified with `scan.hosted_path = null`; **10/10** Blind Pass 2 paleographic & column-locator remediations applied; **7/7** Claim Architecture v1.0 claims (`CLM-13200-001`..`007`) cryptographically stamped `independently_agent_reviewed` (`REV-13200-001-01`..`007-01`) with **0 errors** across `validate_claims.py --verify-fingerprints`, `validate_submission.py`, and `validate-site.mjs`.
 
@@ -45,7 +45,7 @@
 All seven active claims in `public/claims/mosey.json` were independently reviewed and cryptographically signed via `record_claim_review.py`:
 - **`CLM-13200-001`** (`attestation`, `supported`, `REV-13200-001-01`): Upholds Dec. 30, 1829 *Virginia Literary Museum* Vol. 1, No. 29, p. 459, col. 1 open-scan baseline (`*Mosey. “To move off. Kentucky.`).
 - **`CLM-13200-002`** (`antedating`, `supported`, `REV-13200-002-01`): Upholds Oct. 30, 1921 *The Daily Colonist* p. 21, col. 1 count-noun antedating (`take a mosey round`, `-39 years, 1 month, and 24 days` vs. Dec. 24, 1960 OED/HDAS/GDoS).
-- **`CLM-13200-003`** (`historical_context`, `supported`, `REV-13200-003-01`): Upholds March 31, 1842 *H.R. Doc. No. 170* federal proof of Moses Wright's June 3 & July 24, 1829 Medina, Ohio postmaster turnover while bounding embezzlement vs. non-qualification.
+- **`CLM-13200-003`** (`historical_context`, `supported`, `REV-13200-003-01`): Upholds March 31, 1842 *H.R. Doc. No. 170* federal documentation of the June and July Medina appointments, not Wright’s qualification or the theft allegation.
 - **`CLM-13200-004`** (`semantic`, `supported`, `REV-13200-004-01`): Upholds three-stage 1829–1903 semantic inversion across 9 primary scans (`CERT-13200-101`..`109`).
 - **`CLM-13200-005`** (`rebuttal`, `supported`, `REV-13200-005-01`): Upholds chronological, geographical, and phonological rebuttal of Spanish *vamos* / *vamoose* aphesis.
 - **`CLM-13200-006`** (`derivation`, `inconclusive`, `REV-13200-006-01`): Upholds calibrated `inconclusive` verdict between 1829 Moses/Mosey proper-name eponymy and unattested early British Midlands *mose about*.
