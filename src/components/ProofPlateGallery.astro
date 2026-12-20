@@ -10,7 +10,7 @@ interface Props {
 const { featuredScans, additionalScans, externalAttestations } = Astro.props;
 ---
 
-<section id="primary-scans" data-citation-scope="monograph" class="split-section" style="margin: 2.2rem 0;">
+<section id="primary-scans" data-reference-scope="monograph" class="split-section" style="margin: 2.2rem 0;">
   <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem;">
     <h2 style="font-family: var(--font-serif); font-size: 1.5rem; margin: 0;">
       Primary-Source Scans ({featuredScans.length + additionalScans.length} Public-Domain Scans Hosted)
@@ -31,7 +31,7 @@ const { featuredScans, additionalScans, externalAttestations } = Astro.props;
         </a>
         <figcaption style="padding: 0.85rem 1rem; font-size: 0.86rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1;">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem;">
-            <a href={`/citations/${c.slug}/`} data-inline-cert={c.slug} style="font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;">{c.id}</a>
+            <a href={`/citations/${c.slug}/`} data-inline-ref={c.slug} style="font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;">{c.id}</a>
             <span class={`badge badge-ver-${c.verification_level}`}>{VERIFICATION_LABELS[c.verification_level]}</span>
           </div>
           <div style="font-weight: 700;">{c.date_display} — {c.source_publication.split('(')[0].trim()}</div>
@@ -66,7 +66,7 @@ const { featuredScans, additionalScans, externalAttestations } = Astro.props;
               />
             </a>
             <div style="font-family: var(--font-mono); font-size: 0.73rem; color: var(--accent);">
-              <a href={`/citations/${c.slug}/`} data-inline-cert={c.slug}>{c.id}</a> · {c.date_display}
+              <a href={`/citations/${c.slug}/`} data-inline-ref={c.slug}>{c.id}</a> · {c.date_display}
             </div>
             <div style="font-weight: 600; margin: 0.15rem 0;">{c.attested_form} — {c.short_gloss}</div>
             <div style="font-size: 0.77rem;">
@@ -86,7 +86,7 @@ const { featuredScans, additionalScans, externalAttestations } = Astro.props;
       {externalAttestations.map((c, idx) => (
         <>
           {idx > 0 && ' · '}
-          <a href={`/citations/${c.slug}/`} data-inline-cert={c.slug}>{c.id} ({c.date_display})</a> [
+          <a href={`/citations/${c.slug}/`} data-inline-ref={c.slug}>{c.id} ({c.date_display})</a> [
           <a href={c.source_url} target="_blank" rel="noopener noreferrer">viewer ↗</a>]
         </>
       ))}

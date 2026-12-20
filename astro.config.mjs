@@ -1,6 +1,14 @@
 import { defineConfig } from 'astro/config';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { validateSite } from './scripts/validate-site.mjs';
-import rehypeCitations from './src/lib/rehypeCitations.mjs';
+import rehypeReferences from './src/lib/rehypeReferences.mjs';
+
+// Astro caches rendered Markdown by serialized config. A plugin function
+// alone doesn't invalidate existing pages when its reference grammar changes.
+const referenceVersion = createHash('sha256')
+  .update(readFileSync(new URL('./src/lib/rehypeReferences.mjs', import.meta.url)))
+  .digest('hex');
 
 // Update SITE_URL via environment variable or edit directly once your Cloudflare domain is live.
 const siteUrl = process.env.SITE_URL || 'https://dragnet.callahan.here';
@@ -35,7 +43,7 @@ export default defineConfig({
   },
   integrations: [dragnetBuildGate()],
   markdown: {
-    rehypePlugins: [rehypeCitations],
+    rehypePlugins: [[rehypeReferences, { version: referenceVersion }]],
     shikiConfig: {
       theme: 'github-dark',
     },

@@ -1,0 +1,88 @@
+---
+import type { PreviewReference } from '../lib/referencePreview';
+import type { HydratedClaimRecord } from '../lib/claims';
+import { VERIFICATION_LABELS, type CitationRecord } from '../lib/ledgers';
+import ClaimPreview from './ClaimPreview.astro';
+
+interface Props {
+  citations: Map<string, CitationRecord>;
+  claims: Map<string, HydratedClaimRecord>;
+}
+const { citations, claims } = Astro.props;
+// One compact entry per case record, shared by every occurrence in both views.
+const lookup: Record<string, PreviewReference> = {};
+for (const claim of claims.values()) {
+  lookup[claim.slug] = {
+    kind: 'claim',
+    id: claim.id,
+    slug: claim.slug,
+    label: claim.short_label,
+    permalink: new URL(`/claims/${claim.slug}/`, Astro.site).href,
+  };
+}
+for (const c of citations.values()) {
+  lookup[c.slug] = {
+    kind: 'citation',
+    id: c.id,
+    slug: c.slug,
+    form: c.attested_form,
+    date: c.date_display,
+    source: c.source_publication,
+    locus: c.page_and_column || '',
+    permalink: new URL(`/citations/${c.slug}/`, Astro.site).href,
+    quote: c.verbatim_quote.length > 260 ? `${c.verbatim_quote.slice(0, 257)}…` : c.verbatim_quote,
+    ver: VERIFICATION_LABELS[c.verification_level] || c.verification_level,
+    scan: c.scan?.hosted_path ?? null,
+    archiveUrl: c.source_url,
+  };
+}
+---
+
+{[...claims.values()].map(claim => <ClaimPreview {claim} {citations} />)}
+
+<dialog id="inline-ref-popover" class="inline-ref-popover" aria-label="Reference preview">
+  <div class="inline-ref-tools">
+    <button type="button" id="irp-back" hidden>← Back to claim</button>
+    <button type="button" id="irp-pin" aria-pressed="false" title="Keep this reference visible while reading">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 3h10M9 3l-1 9-3 3h14l-3-3-1-9M12 15v6" />
+      </svg>
+      <span>Pin</span>
+    </button>
+    <button type="button" id="irp-copy" aria-live="polite">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="8" y="8" width="13" height="13" rx="2" /><path d="M16 5V3H3v13h2" />
+      </svg>
+      <span>Copy citation</span>
+    </button>
+    <button type="button" id="irp-close" aria-label="Close preview">✕</button>
+  </div>
+  <div class="inline-ref-body">
+    <label id="irp-manual" hidden>
+      Select and copy this reference
+      <textarea readonly rows="4"></textarea>
+    </label>
+    <div id="irp-claim" hidden></div>
+    <div id="irp-citation">
+      <div id="irp-meta" class="inline-ref-pop-meta" aria-live="polite"></div>
+      <div id="irp-source" class="inline-ref-pop-source"></div>
+      <blockquote id="irp-quote" class="inline-ref-pop-quote"></blockquote>
+      <button type="button" id="irp-img-wrap" class="inline-ref-pop-img" data-scan-viewer aria-haspopup="dialog" hidden>
+        <img id="irp-img" alt="" />
+        <span>Zoom scan</span>
+      </button>
+      <div class="inline-ref-pop-links">
+        <a id="irp-record" href="#">Full citation record →</a>
+        <a id="irp-archive" href="#" target="_blank" rel="noopener noreferrer">Original archive ↗</a>
+      </div>
+    </div>
+  </div>
+  <nav class="inline-ref-nav" aria-label="Browse references">
+    <button type="button" id="irp-prev">← Previous</button>
+    <span id="irp-count" aria-live="polite"></span>
+    <button type="button" id="irp-next">Next →</button>
+  </nav>
+</dialog>
+
+<script type="application/json" id="inline-ref-data" set:html={JSON.stringify(lookup).replace(/</g, '\\u003c')} />
+<script src="./inlineReferencePreview.ts"></script>

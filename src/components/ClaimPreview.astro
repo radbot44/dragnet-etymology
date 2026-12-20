@@ -1,0 +1,131 @@
+---
+import ClaimBadges from './ClaimBadges.astro';
+import ClaimPreviewSources from './ClaimPreviewSources.astro';
+import {
+  CLAIM_TYPE_METADATA,
+  EVIDENCE_RELATIONSHIP_LABELS,
+  type ClaimType,
+  type DatePrecision,
+  type HydratedClaimRecord,
+} from '../lib/claims';
+import type { CitationRecord } from '../lib/ledgers';
+
+interface Props {
+  claim: HydratedClaimRecord;
+  citations: Map<string, CitationRecord>;
+}
+const { claim, citations } = Astro.props;
+const { antedating_baseline: baseline, negative_evidence_bounds: bounds, evidence_boundary: boundary } = claim;
+const href = `/claims/${claim.slug}/`;
+const evidenceSection = claim.evidence.some(e => e.relationship === 'supports')
+  ? 'supporting-evidence' : 'qualifying-evidence';
+const sources = claim.evidence.filter(e => e.ref.startsWith('CERT-'));
+const dependencies = claim.evidence.filter(e => e.ref.startsWith('CLM-'));
+const lead = sources.find(e => e.ref === baseline?.advancing_citation_ref)
+  ?? sources.find(e => e.relationship === 'supports') ?? sources[0];
+const witness = lead && citations.get(lead.ref.toLowerCase());
+const ordered = lead ? [lead, ...sources.filter(e => e !== lead)] : [];
+const detailLabels: Partial<Record<ClaimType, string>> = {
+  derivation: 'Proposed origin',
+  rebuttal: 'Proposal under review',
+  source_relationship: 'How the sources are related',
+  transmission: 'Proposed route',
+  phonological: 'Sound correspondence',
+  historical_context: 'Historical context',
+  semantic: 'Meaning and usage',
+};
+const detail = detailLabels[claim.type];
+function date(value: string, precision: DatePrecision) {
+  if (precision === 'circa') return /^c\./i.test(value) ? value : `c. ${value}`;
+  if (precision === 'year') return value;
+  return new Date(value).toLocaleDateString('en-US', {
+    year: 'numeric', month: 'short', day: precision === 'day' ? 'numeric' : undefined, timeZone: 'UTC',
+  });
+}
+---
+
+<template id={`preview-${claim.slug}`}>
+  <div class="claim-preview">
+    <div class="inline-ref-pop-meta">{claim.id} · {CLAIM_TYPE_METADATA[claim.type].shortLabel}</div>
+    <h3>{claim.short_label}</h3>
+    <ClaimBadges
+      type={claim.type} assessment={claim.assessment} reviewStatus={claim.review_status}
+      hasStaleReviews={claim.has_stale_reviews} lifecycleStatus={claim.lifecycle_status}
+      showKind={false} showType={false}
+    />
+
+    {baseline && (
+      <div class="comparison">
+        <strong>Advance · {baseline.computed_advance_display}</strong>
+        <div>{date(baseline.baseline_date, baseline.baseline_date_precision)} → {date(baseline.attested_date, baseline.attested_date_precision)}</div>
+        <span>{baseline.authority} · {baseline.entry_and_sense}</span>
+      </div>
+    )}
+    {claim.type === 'attestation' && witness && (
+      <div class="comparison">
+        <strong>“{witness.attested_form}” · {witness.date_display}</strong>
+        <div>{witness.source_publication}</div>
+      </div>
+    )}
+    {bounds && (
+      <details>
+        <summary>Search scope and limits · {bounds.search_period}</summary>
+        <p>{bounds.corpus_identity}</p>
+        {bounds.known_limitations.map(limit => <p>{limit}</p>)}
+      </details>
+    )}
+    {detail && (
+      <details>
+        <summary>{detail}</summary>
+        <p>{claim.statement}</p>
+        {(claim.type === 'rebuttal' || claim.type === 'source_relationship') && <p>{claim.rationale}</p>}
+      </details>
+    )}
+
+    <div class="inline-ref-pop-links">
+      <a href={href}>Full claim record →</a>
+      <a href={`${href}#${evidenceSection}`}>All evidence ({claim.evidence.length}) →</a>
+    </div>
+    <div class="witnesses">
+      <ClaimPreviewSources edges={ordered.slice(0, 2)} {citations} />
+      {ordered.length > 2 && (
+        <details>
+          <summary>More sources ({ordered.length - 2})</summary>
+          <ClaimPreviewSources edges={ordered.slice(2)} {citations} />
+        </details>
+      )}
+    </div>
+
+    <h4>What the evidence establishes</h4>
+    <p>{boundary.establishes}</p>
+    <h4>What it doesn’t establish</h4>
+    <p>{boundary.does_not_establish}</p>
+    {boundary.remaining_uncertainty && (
+      <details open={claim.type === 'derivation'}>
+        <summary>Remaining uncertainty</summary>
+        <p>{boundary.remaining_uncertainty}</p>
+      </details>
+    )}
+    {dependencies.map(edge => (
+      <div>{EVIDENCE_RELATIONSHIP_LABELS[edge.relationship]} <a href={`/claims/${edge.ref.toLowerCase()}/`}>{edge.ref} →</a></div>
+    ))}
+  </div>
+</template>
+
+<style>
+  .claim-preview { font-size: 0.84rem; line-height: 1.45; }
+  h3 { font: 700 1.08rem/1.22 var(--font-serif); margin: 0.35rem 0 0.55rem; }
+  h4 { margin: 0.85rem 0 0.15rem; color: var(--claim-ink); }
+  p { margin: 0 0 0.45rem; }
+  .comparison {
+    margin: 0.65rem 0 0;
+    padding: 0.45rem 0.65rem;
+    background: #eff3f6;
+    border-left: 3px solid var(--claim-ink);
+  }
+  .comparison span { font-size: 0.77rem; color: var(--ink-muted); }
+  .inline-ref-pop-meta, .inline-ref-pop-links a, summary { color: var(--claim-ink); }
+  .inline-ref-pop-links { margin: 0.7rem 0 0.45rem; }
+  summary { font-weight: 600; cursor: pointer; padding-block: 0.45rem; }
+  .witnesses { border-block: 1px solid var(--border); }
+</style>

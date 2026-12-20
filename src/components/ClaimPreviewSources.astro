@@ -1,0 +1,27 @@
+---
+import { EVIDENCE_RELATIONSHIP_LABELS, type EvidenceLink } from '../lib/claims';
+import type { CitationRecord } from '../lib/ledgers';
+
+interface Props {
+  edges: EvidenceLink[];
+  citations: Map<string, CitationRecord>;
+}
+const { edges, citations } = Astro.props;
+---
+{edges.map(edge => {
+  const source = citations.get(edge.ref.toLowerCase())!;
+  return (
+    <a href={`/citations/${source.slug}/`} data-witness={source.slug}>
+      <span><b>{source.id}</b> · {EVIDENCE_RELATIONSHIP_LABELS[edge.relationship]}</span>
+      <span class="imprint">{source.date_display} · {source.source_publication}</span>
+    </a>
+  );
+})}
+
+<style>
+  a { display: block; padding-block: 0.45rem; text-decoration: none; }
+  a + a { border-top: 1px solid var(--border); }
+  a:hover { background: var(--bg); }
+  b { font: 700 0.76rem var(--font-mono); text-decoration: underline dotted; }
+  .imprint { display: block; font-size: 0.8rem; color: var(--ink-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+</style>
