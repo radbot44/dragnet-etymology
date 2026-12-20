@@ -50,7 +50,7 @@ earliestKnownAttestation:
   year: 1825
   source: 'Rev. Robert Forby, The Vocabulary of East Anglia, Vol. II (London: Printed by and for J. B. Nichols and Son, 1830), p. 201'
   citedIn: 'Oxford English Dictionary Online (a1825 [1830], R. Forby); Merriam-Webster (circa 1825); Online Etymology Dictionary (1825)'
-  url: 'https://archive.org/details/vocabularyeasta01forbgoog/page/n85/mode/1up'
+  url: 'https://archive.org/details/vocabularyeasta01forbgoog/page/n86/mode/1up'
   certId: 'CERT-13100-207'
 earliestNewDiscovery:
   label: 'Lummoxy in a 1906 New York newspaper'
