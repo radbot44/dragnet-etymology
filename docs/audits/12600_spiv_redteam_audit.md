@@ -1,5 +1,7 @@
 # DRAgNEt Pass 2 Blind Red-Team Audit Report — `TGT-090` (`spiv`, Case 12600)
 
+> **Historical report, retained for provenance.** The [current Case File](../../src/content/cases/spiv.md) and revised ledgers supersede this report’s origin, exact 1929 month, printed antedating, and Socialist Standard byline assertions. The 1919 Burke text is corroborated by an alternate UK copy at n76; Hansard has earlier Commons noun uses in March, June and July 1947. The November 17 verb dates the speech, not an independently dated printing. The historical submission recommendation below is superseded.
+
 - **Run ID**: `RUN-12600-spiv` (`provisional_block: 12700`, `case_slug: spiv`)
 - **Proposer Agent**: `carbon-proposer` | **Independent Blind Red-Team Judge**: `carbon-redteam` (`carbon-redteam != carbon-proposer`)
 - **Audit Date**: `2026-12-19` | **Next Pipeline Status**: `STAGE_B_PACK_READY` (`--open-draft-pr`)

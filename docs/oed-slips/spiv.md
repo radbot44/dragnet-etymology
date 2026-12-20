@@ -1,10 +1,5 @@
-# OED Portal Submission Slip — Case 12600 (`spiv`, `TGT-090`)
+# OED reference note — Case 12600 (spiv)
 
-### Slip 1 — `spiv, v.` (17 November 1947 — 1-Day Primary Parliamentary Antedating & Verbatim First-Person Recovery vs. OED 18 November 1947 *The Times*)
+[Official Hansard](https://api.parliament.uk/historic-hansard/commons/1947/nov/17/excess-profits-tax#column_907) records “a land fit for bookies to spiv in” in Lieut.-Commander Gurney Braithwaite’s November 17, 1947 speech (vol. 444, col. 907; CERT-12600-411, CLM-12600-003).
 
-- **Primary Archive Verification:** https://api.parliament.uk/historic-hansard/commons/1947/nov/17/excess-profits-tax (`CERT-12600-411`, `CLM-12600-003`)
-- **Box 1 (Word or phrase):** spiv, v. (intransitive: 'to act as or live like a spiv')
-- **Box 2 (Year of quotation):** 1947 (17 November)
-- **Box 3 (Full text of quotation):** Instead of the brave new Britain for which these people voted, all we have left is a land fit for bookies to spiv in.
-- **Box 4 (Bibliographical details):** Lieut.-Commander Gurney Braithwaite (M.P. for Holderness), 'Excess Profits Tax', *Parliamentary Debates (Hansard): House of Commons Official Report*, Fifth Series, Vol. 444, Monday, 17 November 1947, cols. 906–907.
-- **Box 5 (Any other information):** Antedates OED Online `spiv, v.` (first published 1986; currently opening at 18 November 1947, *The Times*, p. 2, col. 4, 'Instead of that brave new Britain all they had left was a land fit for bookies to spiv in') and *Green's Dictionary of Slang* by 1 day, recovering the exact primary first-person Parliamentary speech that *The Times* summarized in indirect third-person discourse the following morning. Companion etymological note for `spiv, n.` (1929–, 'of unknown origin'): Thomas Burke's *Nights in Town: A London Autobiography* (1st ed., London: George Allen & Unwin, 1915, p. 335: 'Spiv. Bagster, of Westminster, that gay farceur') and *Out and About: A Note-Book of London in War-Time* (1st ed., London: George Allen & Unwin, 1919, p. 71: 'Spiv Bagster') supply open-scan pre-1920 London book witnesses of Henry 'Spiv' Bagster's sobriquet, while Wright's *English Dialect Dictionary* (Vol. V, 1904, p. [662], s.v. `SPIFFIN(G`) documents East Midlands (Nottinghamshire) labiodental voicing in `spiving` alongside Hotten's personal count noun `Spiff, a well-dressed man, a "swell"` (1874, p. 303).
+**Do not submit as an earlier-in-print antedating.** The speech date precedes the November 18 Times report of the same utterance, but the first relevant printed daily Hansard was not dated or inspected. The 1915 and 1919 Burke scans attest the nickname, not the common noun. The 1929 noun is already cited by the dictionaries.
