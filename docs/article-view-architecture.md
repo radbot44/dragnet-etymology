@@ -36,3 +36,15 @@ The **Article View (`src/content/articles/<slug>.md`)** adds a parallel, plain-E
    node --test tests/articles.test.mjs
    npm run build
    ```
+
+## 5. Zero-Zip Automated Publishing (Hub MCP & 5-Minute Drive Outbox)
+
+Once deployed, plain-English Word Stories never require manual `.zip` downloads:
+
+1. **Hub MCP (`dragnet.tch.one/mcp`) & REST API (`/api/v1/articles/*`)**:
+   - `get_article_brief` (`GET /api/v1/articles/{caseSlug}/brief`): Compiles the closed-world Pass 4 Editorial Brief (`active_claims`, `verified_attestations` with `/citations/cert-.../` links and R2 proof scan paths, `verified_contextual_and_hypotheses`, `verified_rejected_leads`, and hygiene rules) from static assets or GitHub `main`.
+   - `publish_articles` (`POST /api/v1/articles/publish`): Validates 1..25 `src/content/articles/<slug>.md` files against the live `public/ledgers/<slug>.json` and `public/claims/<slug>.json` on `main` before touching Git, then either opens a GitHub Pull Request (`mode: "pr"`, default) or fast-forwards `main` (`mode: "commit"`).
+   - `open_case_pull_request`: Accepts optional `article_markdown` to bundle `src/content/articles/<slug>.md` directly inside a Pass 2 Case PR.
+2. **Google Drive Outbox (`scripts/poll_drive_outbox.py` + `scripts/pack_article_outbox.py`)**:
+   - Drop either a single raw `<slug>.article.md` file or a batch `articlepack__<batch_id>.articlepack.zip` archive into the configured `dragnet_outbox` folder.
+   - Within 5 minutes, GitHub Actions pulls `main`, runs `validate_submission.py` and `validate-site.mjs` (rolling back on any error), commits `src/content/articles/<slug>.md`, pushes straight to `main` (or opens a PR if `mode: "pr"`), and moves the outbox item to `processed/`.

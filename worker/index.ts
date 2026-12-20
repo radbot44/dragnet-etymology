@@ -23,6 +23,15 @@ import {
   isRetrievalTool,
   proxyRetrievalArtifact,
 } from './archival-retrieval.ts';
+import {
+  ARTICLE_TOOLS,
+  buildArticleOpenApiPaths,
+  dispatchArticleTool,
+  isArticleTool,
+  opGetArticleBrief,
+  opPublishArticles,
+  validateArticleMarkdown,
+} from './articles-mcp.ts';
 
 export interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
@@ -1691,7 +1700,7 @@ async function githubApi(env: Env, endpoint: string, init: RequestInit = {}) {
 
 async function opOpenCasePullRequest(
   env: Env,
-  params: { run_id: string; agent_name?: string; pr_title?: string; draft?: boolean }
+  params: { run_id: string; agent_name?: string; pr_title?: string; draft?: boolean; article_markdown?: string }
 ) {
   const run = await env.DB.prepare('SELECT * FROM runs WHERE run_id = ? LIMIT 1')
     .bind(params.run_id)
@@ -1744,6 +1753,32 @@ async function opOpenCasePullRequest(
 
   const knownIds = new Set(citeRows.results.map((r) => r.id));
   const lintErrors = validateCaseMarkdown(caseMd, slug, knownIds);
+  const articleMd = typeof params.article_markdown === 'string' ? params.article_markdown.trim() : '';
+  if (articleMd) {
+    const recMap = new Map<string, any>();
+    for (const row of citeRows.results) {
+      const parsed = JSON.parse(row.record_json || '{}');
+      recMap.set(row.id, {
+        ...parsed,
+        id: row.id,
+        scan: parsed.scan || (row.scan_hosted_path ? { hosted_path: row.scan_hosted_path } : null),
+      });
+    }
+    const activeClaims = new Set<string>();
+    if (run.claims_json) {
+      try {
+        const parsedClaims = JSON.parse(String(run.claims_json));
+        for (const clm of parsedClaims.claims || []) {
+          if (clm && typeof clm.id === 'string' && clm.lifecycle_status === 'active') {
+            activeClaims.add(clm.id);
+          }
+        }
+      } catch {
+        // Defer malformed claims JSON reporting to downstream claim validator
+      }
+    }
+    lintErrors.push(...validateArticleMarkdown(articleMd, slug, recMap, activeClaims));
+  }
   if (lintErrors.length > 0) {
     throw new Error(`Pre-PR validation failed:\n- ${lintErrors.join('\n- ')}`);
   }
@@ -1914,6 +1949,12 @@ async function opOpenCasePullRequest(
       content: rawClaims.endsWith('\n') ? rawClaims : `${rawClaims}\n`,
     });
   }
+  if (articleMd) {
+    filesToCommit.push({
+      path: `src/content/articles/${slug}.md`,
+      content: articleMd.endsWith('\n') ? articleMd : `${articleMd}\n`,
+    });
+  }
 
   const treeEntries = [];
   for (const f of filesToCommit) {
@@ -2035,6 +2076,7 @@ const WRITE_SECURITY_META = { securitySchemes: [{ type: 'oauth2', scopes: ['drag
 const MCP_TOOLS = [
   ...ASSIGNMENT_TOOLS,
   ...RETRIEVAL_TOOLS,
+  ...ARTICLE_TOOLS,
   {
     name: 'get_profile',
     description:
@@ -2243,6 +2285,10 @@ const MCP_TOOLS = [
         agent_name: { type: 'string', description: 'Optional reviewer agent_name matching redteam_agent.' },
         pr_title: { type: 'string' },
         draft: { type: 'boolean', description: 'Open as a GitHub Draft PR (default true so coordinator controls merge).' },
+        article_markdown: {
+          type: 'string',
+          description: 'Optional plain-English Word Story Markdown (src/content/articles/{slug}.md) to validate and include in the Case PR.',
+        },
       },
     },
   },
@@ -2272,6 +2318,7 @@ const COORDINATOR_PROFILE = {
 
 async function dispatchToolCall(name: string, args: Record<string, any>, env: Env): Promise<unknown> {
   if (ASSIGNMENT_TOOLS.some(tool => tool.name === name)) return dispatchAssignmentTool(name, args, env);
+  if (isArticleTool(name)) return dispatchArticleTool(name, args, env);
   switch (name) {
     case 'get_profile':
       return COORDINATOR_PROFILE;
@@ -2841,6 +2888,7 @@ function buildOpenApiSpec(origin: string) {
           responses: { '200': { description: 'Matching citations' } },
         },
       },
+      ...buildArticleOpenApiPaths(),
       ...buildRetrievalOpenApiPaths(),
     },
   };
@@ -2923,6 +2971,10 @@ async function handleRestApi(request: Request, url: URL, env: Env): Promise<Resp
     if (request.method === 'GET' && sub === 'slips') {
       return jsonResponse(await handleSlipsRestQuery(url, env));
     }
+    if (request.method === 'GET' && /^articles\/[^/]+\/brief$/.test(sub)) {
+      const slugKey = decodeURIComponent(sub.slice('articles/'.length, -'/brief'.length)).trim();
+      return jsonResponse(await opGetArticleBrief(env, slugKey));
+    }
     if (request.method === 'GET' && sub === 'search') {
       return jsonResponse(
         await opSearchCorpus(env, {
@@ -2982,6 +3034,7 @@ async function handleRestApi(request: Request, url: URL, env: Env): Promise<Resp
       if (sub === 'citations/upsert') return jsonResponse(await opUpsertCitations(env, body as any));
       if (sub === 'runs/advance') return jsonResponse(await opSaveRunArtifactsAndAdvance(env, body as any));
       if (sub === 'runs/open-pr') return jsonResponse(await opOpenCasePullRequest(env, body as any));
+      if (sub === 'articles/publish') return jsonResponse(await opPublishArticles(env, body as any));
     }
 
     return jsonResponse({ error: `Unknown endpoint: ${request.method} ${url.pathname}` }, 404);
