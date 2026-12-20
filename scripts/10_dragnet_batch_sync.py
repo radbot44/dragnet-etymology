@@ -35,6 +35,11 @@ import zipfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
+try:
+    import yaml  # type: ignore
+except ImportError:
+    yaml = None
+
 GOOGLE_AGENT_UA = (
     "Mozilla/5.0 (compatible; Google-Agent; "
     "+https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
@@ -405,14 +410,71 @@ def fetch_audit_brief_readonly(
 
 VALID_RECORD_TYPES = {"attestation", "contextual_evidence", "hypothesis", "rejected_lead"}
 VALID_VER_LEVELS = {"discovered", "agent_verified", "human_verified", "externally_recognized"}
-CERT_ID_EXACT_RE = re.compile(r"^CERT-\d{3,}-\d{3}[A-Za-z]?$")
-CERT_ID_FIND_RE = re.compile(r"\bCERT-\d{3,}-\d{3}[A-Za-z]?\b")
+VERIFIED_CITATION_LEVELS = {"agent_verified", "human_verified", "externally_recognized"}
+VALID_PUBLICATION_STATUSES = {
+    "working_paper",
+    "manuscript_in_preparation",
+    "under_review",
+    "published_article",
+    "dictionary_submitted",
+}
+REQUIRED_ASTRO_TOP_STRINGS = (
+    "title",
+    "subtitle",
+    "headword",
+    "targetId",
+    "caseNumber",
+    "ledgerSlug",
+    "publicationStatusNote",
+    "priorArtSummary",
+)
+REQUIRED_REUSE_KIT_KEYS = (
+    "wikipediaPrimaryRef",
+    "wikipediaGuidance",
+    "wiktionaryQuote",
+    "adsLDispatch",
+    "oedSlipSummary",
+)
+CERT_ID_EXACT_RE = re.compile(r"^CERT-\d{3,6}-\d{3}[A-Za-z]?$")
+CERT_ID_FIND_RE = re.compile(r"\bCERT-\d{3,6}-\d{3}[A-Za-z]?\b")
 FLOAT_4DEC_RE = re.compile(r"\b0\.\d{4}\b")
 DECIMAL_YEAR_RE = re.compile(r"\b\d+\.\d+\s*(?:years?|yrs?)\b", re.IGNORECASE)
 FORBIDDEN_TEXT_RE = re.compile(
-    r"(drive\.google\.com|docs\.google\.com|zenodo|/working_dir/|artifacts/file_generation)",
+    "|".join(
+        [
+            r"drive[.]google[.]com",
+            r"docs[.]google[.]com",
+            r"googledrive[:][/][/]",
+            r"zenodo",
+            r"workspace[_]drive[_]folder[_]id",
+            r"evidence[_]scans[_]folder[_]id",
+            r"scan[_]evidence[_]drive[_]id",
+            r"\bDrive\s+ID\b",
+            r"[/]working[_]dir[/]",
+            r"[/]home[/]spark[/]",
+            r"artifacts[/]file[_]generation",
+            r"\bwt-agent-\d+\b",
+            r"\bc_[0-9a-f]{12,}\b",
+        ]
+    ),
     re.IGNORECASE,
 )
+RAW_DRIVE_ID_TOKEN_RE = re.compile(
+    r"(?<![A-Za-z0-9_/-])(?:1[A-Za-z0-9_-]{27,49}|0B[A-Za-z0-9_-]{26,48})(?![A-Za-z0-9_/-])"
+)
+
+
+def find_disallowed_workspace_token(text: Any, check_raw_drive_ids: bool = True) -> Optional[str]:
+    s = "" if text is None else str(text)
+    m = FORBIDDEN_TEXT_RE.search(s)
+    if m:
+        return m.group(0)
+    if check_raw_drive_ids:
+        for gm in RAW_DRIVE_ID_TOKEN_RE.finditer(s):
+            tok = gm.group(0)
+            if re.search(r"[A-Z]", tok) and re.search(r"[a-z]", tok) and re.search(r"\d", tok):
+                return tok
+    return None
 
 
 def is_webp_bytes(data: bytes) -> bool:
@@ -643,16 +705,133 @@ def validate_case_markdown_local(raw_md: str, expected_slug: str, known_cert_ids
     end_idx = raw_md.find("\n---", 3)
     if end_idx == -1:
         return ["Unclosed YAML frontmatter block in Case Markdown."]
-    fm = raw_md[4:end_idx]
-    m_slug = re.search(r"^ledgerSlug:\s*['\"]?([^'\"\n]+)['\"]?$", fm, re.MULTILINE)
-    if not m_slug or m_slug.group(1).strip() != expected_slug:
-        errors.append(f"Frontmatter ledgerSlug must equal '{expected_slug}'.")
-    m_auth = re.search(r"^authorCitation:\s*['\"]?([^'\"\n]+)['\"]?$", fm, re.MULTILINE)
-    if not m_auth or "," not in m_auth.group(1):
-        errors.append("Frontmatter authorCitation must use 'Last, First' format (e.g. 'Callahan, Joshua').")
-    leak = FORBIDDEN_TEXT_RE.search(raw_md)
-    if leak:
-        errors.append(f"Disallowed workspace/Zenodo token '{leak.group(0)}' in Case Markdown.")
+    fm_text = raw_md[4:end_idx]
+
+    if yaml is not None:
+        try:
+            fm = yaml.safe_load(fm_text) or {}
+        except Exception as exc:
+            return [f"Invalid YAML frontmatter in Case Markdown: {exc}"]
+        if not isinstance(fm, dict):
+            return ["Case Markdown YAML frontmatter must parse to an object."]
+
+        if str(fm.get("ledgerSlug") or "").strip() != expected_slug:
+            errors.append(f"Frontmatter ledgerSlug must equal '{expected_slug}'.")
+        author_cit = str(fm.get("authorCitation") or "Callahan, Joshua")
+        if "," not in author_cit:
+            errors.append("Frontmatter authorCitation must use 'Last, First' format (e.g. 'Callahan, Joshua').")
+
+        for key in REQUIRED_ASTRO_TOP_STRINGS:
+            val = fm.get(key)
+            if not isinstance(val, str) or not val.strip():
+                errors.append(f"Missing or empty required Astro frontmatter string '{key}'.")
+        pub_status = fm.get("publicationStatus")
+        if pub_status not in VALID_PUBLICATION_STATUSES:
+            errors.append(
+                f"Astro frontmatter 'publicationStatus' must be one of {sorted(VALID_PUBLICATION_STATUSES)} (got {pub_status!r})."
+            )
+        pdate = fm.get("pubDate")
+        if not isinstance(pdate, (dt.date, dt.datetime)) and not (isinstance(pdate, str) and pdate.strip()):
+            errors.append("Missing required Astro frontmatter date 'pubDate'.")
+
+        eka = fm.get("earliestKnownAttestation")
+        if not isinstance(eka, dict):
+            errors.append("Missing required Astro frontmatter object 'earliestKnownAttestation'.")
+        else:
+            for subk in ("form", "dateDisplay", "source", "citedIn", "url"):
+                if not isinstance(eka.get(subk), str) or not str(eka.get(subk)).strip():
+                    errors.append(f"Astro frontmatter 'earliestKnownAttestation.{subk}' must be a non-empty string.")
+            if isinstance(eka.get("url"), str) and not eka["url"].startswith(("https://", "http://")):
+                errors.append("Astro frontmatter 'earliestKnownAttestation.url' must be an http(s) URL.")
+            if not isinstance(eka.get("year"), (int, float)) or isinstance(eka.get("year"), bool):
+                errors.append("Astro frontmatter 'earliestKnownAttestation.year' must be a number.")
+
+        end = fm.get("earliestNewDiscovery")
+        if not isinstance(end, dict):
+            errors.append("Missing required Astro frontmatter object 'earliestNewDiscovery'.")
+        else:
+            for subk in ("form", "dateDisplay", "source", "location", "antedatingSummary", "archiveUrl", "certId"):
+                if not isinstance(end.get(subk), str) or not str(end.get(subk)).strip():
+                    errors.append(f"Astro frontmatter 'earliestNewDiscovery.{subk}' must be a non-empty string.")
+            if isinstance(end.get("archiveUrl"), str) and not end["archiveUrl"].startswith(("https://", "http://")):
+                errors.append("Astro frontmatter 'earliestNewDiscovery.archiveUrl' must be an http(s) URL.")
+            if not isinstance(end.get("year"), (int, float)) or isinstance(end.get("year"), bool):
+                errors.append("Astro frontmatter 'earliestNewDiscovery.year' must be a number.")
+
+        ef = fm.get("establishedFacts")
+        if not isinstance(ef, list) or not all(isinstance(x, str) and x.strip() for x in ef):
+            errors.append("Missing or invalid required Astro frontmatter string list 'establishedFacts'.")
+
+        oh = fm.get("originHypothesis")
+        if not isinstance(oh, dict):
+            errors.append("Missing required Astro frontmatter object 'originHypothesis'.")
+        else:
+            for subk in ("label", "summary", "boundaryNote"):
+                if not isinstance(oh.get(subk), str) or not str(oh.get(subk)).strip():
+                    errors.append(f"Astro frontmatter 'originHypothesis.{subk}' must be a non-empty string.")
+
+        ct = fm.get("chronologyTimeline")
+        if not isinstance(ct, list):
+            errors.append("Missing required Astro frontmatter list 'chronologyTimeline'.")
+        else:
+            for idx, row in enumerate(ct):
+                if not isinstance(row, dict):
+                    errors.append(f"Astro frontmatter 'chronologyTimeline[{idx}]' must be an object.")
+                    continue
+                for subk in ("date", "form", "source", "note", "certId"):
+                    if not isinstance(row.get(subk), str) or not str(row.get(subk)).strip():
+                        errors.append(f"Astro frontmatter 'chronologyTimeline[{idx}].{subk}' must be a non-empty string.")
+
+        for id_list_key in ("featuredScanIds", "rejectedLeadIds"):
+            id_list = fm.get(id_list_key)
+            if not isinstance(id_list, list) or not all(isinstance(x, str) and x.strip() for x in id_list):
+                errors.append(f"Missing or invalid required Astro frontmatter string list '{id_list_key}'.")
+            else:
+                for cid in id_list:
+                    if cid.strip() not in known_cert_ids:
+                        errors.append(f"Astro frontmatter '{id_list_key}' references '{cid}' which is absent from citations.")
+
+        rk = fm.get("reuseKit")
+        if not isinstance(rk, dict):
+            errors.append("Missing required Astro frontmatter object 'reuseKit'.")
+        else:
+            for subk in REQUIRED_REUSE_KIT_KEYS:
+                if not isinstance(rk.get(subk), str) or not str(rk.get(subk)).strip():
+                    errors.append(f"Astro frontmatter 'reuseKit.{subk}' must be a non-empty string.")
+    else:
+        m_slug = re.search(r"^ledgerSlug:[ \t]*['\"]?([^'\"\n]+)['\"]?$", fm_text, re.MULTILINE)
+        if not m_slug or m_slug.group(1).strip() != expected_slug:
+            errors.append(f"Frontmatter ledgerSlug must equal '{expected_slug}'.")
+        m_auth = re.search(r"^authorCitation:[ \t]*['\"]?([^'\"\n]+)['\"]?$", fm_text, re.MULTILINE)
+        if m_auth and "," not in m_auth.group(1):
+            errors.append("Frontmatter authorCitation must use 'Last, First' format (e.g. 'Callahan, Joshua').")
+        for req_key in (
+            *REQUIRED_ASTRO_TOP_STRINGS,
+            "publicationStatus",
+            "pubDate",
+            "earliestKnownAttestation",
+            "earliestNewDiscovery",
+            "establishedFacts",
+            "originHypothesis",
+            "chronologyTimeline",
+            "featuredScanIds",
+            "rejectedLeadIds",
+            "reuseKit",
+        ):
+            if not re.search(rf"^{re.escape(req_key)}:(?:[ \t]|$)", fm_text, re.MULTILINE):
+                errors.append(f"Missing required Astro frontmatter field '{req_key}'.")
+        if re.search(r"^reuseKit:(?:[ \t]|$)", fm_text, re.MULTILINE):
+            for subk in REQUIRED_REUSE_KIT_KEYS:
+                if not re.search(
+                    rf"^[ \t]+{re.escape(subk)}:(?:[ \t]*(?!['\"]{{2}}[ \t]*$)\S|[ \t]*\r?\n[ \t]{{3,}}\S)",
+                    fm_text,
+                    re.MULTILINE,
+                ):
+                    errors.append(f"Astro frontmatter 'reuseKit.{subk}' must be a non-empty string.")
+
+    tok = find_disallowed_workspace_token(raw_md, check_raw_drive_ids=True)
+    if tok:
+        errors.append(f"Disallowed workspace/Drive/Zenodo token '{tok}' in Case Markdown.")
     if FLOAT_4DEC_RE.search(raw_md):
         errors.append("Case Markdown contains raw 4-decimal score; use qualitative phrasing.")
     dec = DECIMAL_YEAR_RE.search(raw_md)
@@ -664,15 +843,66 @@ def validate_case_markdown_local(raw_md: str, expected_slug: str, known_cert_ids
     return errors
 
 
+def validate_claims_verification_floor_local(
+    claims_raw: str,
+    citations: List[Dict[str, Any]],
+) -> List[str]:
+    """Fail offline if an active supported attestation/antedating claim rests solely on 'discovered' citations."""
+    errors: List[str] = []
+    try:
+        cdata = json.loads(claims_raw)
+    except Exception as exc:
+        return [f"claims.json: invalid JSON ({exc})"]
+    if not isinstance(cdata, dict) or not isinstance(cdata.get("claims"), list):
+        return ["claims.json: expected an object containing a 'claims' list"]
+    if not cdata["claims"] or any(not isinstance(claim, dict) for claim in cdata["claims"]):
+        return ["claims.json: expected a nonempty list of claim objects"]
+    vlevel_by_id = {str(c.get("id") or ""): str(c.get("verification_level") or "discovered") for c in citations}
+    for clm in cdata["claims"]:
+        if not isinstance(clm, dict) or clm.get("lifecycle_status") != "active":
+            continue
+        clm_id = str(clm.get("id") or "<missing-claim-id>")
+        ev_list = clm.get("evidence") or []
+        for ev in ev_list:
+            if not isinstance(ev, dict):
+                continue
+            ref = str(ev.get("ref") or "")
+            if ref.startswith("CERT-") and ref not in vlevel_by_id:
+                errors.append(f"claims.json [{clm_id}]: evidence ref '{ref}' is absent from packaged citations")
+        if clm.get("assessment") == "supported" and clm.get("type") in {"attestation", "antedating"}:
+            supports = [
+                str(ev.get("ref") or "")
+                for ev in ev_list
+                if isinstance(ev, dict)
+                and ev.get("relationship") == "supports"
+                and str(ev.get("ref") or "").startswith("CERT-")
+            ]
+            if not any(vlevel_by_id.get(ref) in VERIFIED_CITATION_LEVELS for ref in supports):
+                errors.append(
+                    f"claims.json [{clm_id}]: active supported {clm.get('type')} claim requires a verified supporting citation"
+                )
+    return errors
+
+
 def pack_shard_zip(
     citations_json_path: Path,
     scans_dir: Optional[Path],
     out_zip_path: Path,
     allow_missing_pre1931_scans: bool = False,
+    role: str = "auto",
 ) -> Dict[str, Any]:
     raw = json.loads(citations_json_path.read_text(encoding="utf-8"))
-    role_in = "redteam" if allow_missing_pre1931_scans else "proposer"
-    citations = [normalize_citation_for_astro(c, role_in) for c in extract_citations_list(raw)]
+    raw_list = extract_citations_list(raw)
+    if role in {"proposer", "redteam"}:
+        role_in = role
+    elif allow_missing_pre1931_scans or any(
+        isinstance(item, dict) and item.get("verification_level") in VERIFIED_CITATION_LEVELS
+        for item in raw_list
+    ):
+        role_in = "redteam"
+    else:
+        role_in = "proposer"
+    citations = [normalize_citation_for_astro(c, role_in) for c in raw_list]
     scans_map: Dict[str, Path] = {}
     if scans_dir and scans_dir.exists():
         for p in sorted(scans_dir.glob("*.webp")):
@@ -682,7 +912,7 @@ def pack_shard_zip(
         citations,
         scans_map,
         require_all_pre1931_scans=not allow_missing_pre1931_scans,
-        role="redteam" if allow_missing_pre1931_scans else "proposer",
+        role=role_in,
     )
     if errs:
         raise ValueError("Shard validation failed:\n - " + "\n - ".join(errs))
@@ -783,7 +1013,7 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
 
         provisional_block: Optional[int] = args.provisional_block
         if provisional_block is None and citations:
-            m_blk = re.match(r"^CERT-(\d{3,})-", str(citations[0]["id"]))
+            m_blk = re.match(r"^CERT-(\d{3,6})-", str(citations[0]["id"]))
             if m_blk:
                 provisional_block = int(m_blk.group(1))
 
@@ -795,7 +1025,17 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
                 raise ValueError("STAGE_B_PACK_READY requires --case-md-file.")
             md_errs = validate_case_markdown_local(case_md, args.case_slug, known_ids)
             if md_errs:
-                raise ValueError("Case Markdown failed local DRAgNEt v3 lint:\n - " + "\n - ".join(md_errs))
+                raise ValueError("Case Markdown failed local DRAgNEt v3 / Astro schema lint:\n - " + "\n - ".join(md_errs))
+            disc_att = [
+                str(c["id"])
+                for c in citations
+                if c.get("record_type") == "attestation" and c.get("verification_level") == "discovered"
+            ]
+            if disc_att:
+                raise ValueError(
+                    "STAGE_B_PACK_READY attestation citation(s) cannot remain verification_level='discovered': "
+                    + ", ".join(disc_att)
+                )
 
         if getattr(args, "repo_dir", None) and getattr(args, "claims_json_file", None):
             repo_dir = Path(args.repo_dir)
@@ -834,7 +1074,21 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
         opt_payloads: Dict[str, str] = {}
         for arc_name, src_path in optional_files.items():
             if src_path and Path(src_path).exists():
-                opt_payloads[arc_name] = Path(src_path).read_text(encoding="utf-8")
+                txt_payload = Path(src_path).read_text(encoding="utf-8")
+                bad_tok = find_disallowed_workspace_token(txt_payload, check_raw_drive_ids=True)
+                if bad_tok:
+                    raise ValueError(
+                        f"Public hygiene check failed in {arc_name}: disallowed workspace or Drive identifier '{bad_tok}'."
+                    )
+                opt_payloads[arc_name] = txt_payload
+
+        if stage == "pass2" and next_status == "STAGE_B_PACK_READY":
+            claims_payload = opt_payloads.get("claims.json", "")
+            if not claims_payload.strip():
+                raise ValueError("STAGE_B_PACK_READY requires a nonempty --claims-json-file.")
+            floor_errs = validate_claims_verification_floor_local(claims_payload, citations)
+            if floor_errs:
+                raise ValueError("Claim verification floor check failed:\n - " + "\n - ".join(floor_errs))
 
         # Google Drive MCP create_file enforces a 10,000,000-byte Base64 request limit (~7.2 MB binary).
         # Auto-split > 6.2 MB bundles into ordered <= 6.2 MB .dragnet.zip volumes (upload sequentially with waitForPreviousTools=true):
@@ -1053,7 +1307,7 @@ def _self_test() -> int:
                 "verification_level": "externally_recognized",
                 "external_recognition": "OED3 baseline",
                 "publication_year": 2010,
-                "source_url": "https://www.oed.com/dictionary/testword_n",
+                "source_url": "https://example.test/dictionary/testword_n",
                 "verbatim_quote": "Modern scholarly baseline summary over forty characters for calibration.",
                 "masthead_date_verified": True,
                 "scan": {
@@ -1066,7 +1320,7 @@ def _self_test() -> int:
         cjson = test_dir / "cits.json"
         cjson.write_text(json.dumps(cits), encoding="utf-8")
         shard_z = test_dir / "shard_a.zip"
-        packed = pack_shard_zip(cjson, scans, shard_z)
+        packed = pack_shard_zip(cjson, scans, shard_z, role="proposer")
         assert packed["citation_count"] == 2 and packed["webp_count"] == 1
 
         dossier_md = test_dir / "dossier.md"
@@ -1101,20 +1355,132 @@ def _self_test() -> int:
         p1_res = pack_outbox_stage_zip(p1_ns, "pass1")
         assert p1_res["ok"] and p1_zip.exists()
 
-        case_md = test_dir / "case.md"
-        case_md.write_text(
-            "---\ntitle: 'testword'\nledgerSlug: 'testword'\nauthorCitation: 'Callahan, Joshua'\n---\n"
-            "Verified 2 years and 4 months earlier via CERT-9900-101 and calibrated against CERT-9900-102.\n",
-            encoding="utf-8",
+        valid_case_frontmatter = """---
+title: 'Testword: An 1888 Gazette Witness'
+subtitle: 'Primary-scan verification of the 1888 Gazette printing.'
+headword: 'testword'
+targetId: 'TGT-999'
+caseNumber: 'Case 9900'
+ledgerSlug: 'testword'
+publicationStatus: 'working_paper'
+publicationStatusNote: 'Working paper verified on primary scans.'
+pubDate: '2026-12-20'
+authorCitation: 'Callahan, Joshua'
+priorArtSummary: 'OED Online opens at 2010 (CERT-9900-102).'
+earliestKnownAttestation:
+  form: 'testword'
+  dateDisplay: '2010'
+  year: 2010
+  source: 'Oxford English Dictionary Online'
+  citedIn: 'OED Online'
+  url: 'https://example.test/dictionary/testword_n'
+  certId: 'CERT-9900-102'
+earliestNewDiscovery:
+  form: 'testword'
+  dateDisplay: 'May 1, 1888'
+  year: 1888
+  source: 'Test Gazette, p. 2, col. 1'
+  location: 'New York'
+  antedatingSummary: 'Advances baseline by 122 years.'
+  archiveUrl: 'https://archive.org/details/example1888/page/n10/mode/1up'
+  certId: 'CERT-9900-101'
+establishedFacts:
+  - 'Test Gazette prints testword on May 1, 1888 (CERT-9900-101).'
+originHypothesis:
+  label: 'Origin unresolved'
+  summary: 'Available evidence does not establish ultimate coinage.'
+  boundaryNote: 'Earlier oral circulation remains possible.'
+chronologyTimeline:
+  - date: '1888-05-01'
+    form: 'testword'
+    source: 'Test Gazette, p. 2, col. 1'
+    note: 'Verified primary newsprint witness.'
+    certId: 'CERT-9900-101'
+featuredScanIds:
+  - 'CERT-9900-101'
+rejectedLeadIds: []
+reuseKit:
+  wikipediaPrimaryRef: 'Test Gazette, May 1, 1888, p. 2.'
+  wikipediaGuidance: 'Cite the 1888 Gazette printing.'
+  wiktionaryQuote: '1888 May 1, Test Gazette, p. 2: testword.'
+  adsLDispatch: 'Recovered May 1, 1888 Test Gazette witness.'
+  oedSlipSummary: 'Submit 1888 Test Gazette antedating.'
+---
+Verified 2 years and 4 months earlier via CERT-9900-101 and calibrated against CERT-9900-102.
+"""
+        bad_md_errs = validate_case_markdown_local(
+            "---\ntitle: 'testword'\nledgerSlug: 'testword'\nauthorCitation: 'Callahan, Joshua'\n---\nBody\n",
+            "testword",
+            {"CERT-9900-101", "CERT-9900-102"},
         )
+        assert any("featuredScanIds" in e for e in bad_md_errs), bad_md_errs
+        assert any("rejectedLeadIds" in e for e in bad_md_errs), bad_md_errs
+        assert any("reuseKit" in e for e in bad_md_errs), bad_md_errs
+
+        case_md = test_dir / "case.md"
+        case_md.write_text(valid_case_frontmatter, encoding="utf-8")
         p2_zip = test_dir / "pass2__RUN-9900-testword.dragnet.zip"
         p1_ns.case_md_file = str(case_md)
         p1_ns.agent_name = "gemini-scheduled-redteam"
         p1_ns.next_status = "STAGE_B_PACK_READY"
         p1_ns.open_draft_pr = True
         p1_ns.out = str(p2_zip)
+        try:
+            pack_outbox_stage_zip(p1_ns, "pass2")
+        except ValueError as exc:
+            assert "discovered" in str(exc)
+        else:
+            raise AssertionError("Expected STAGE_B_PACK_READY to reject unverified 'discovered' attestations")
+
+        cits_p2 = [dict(c, verification_level="agent_verified") for c in cits]
+        cjson_p2 = test_dir / "cits_p2.json"
+        cjson_p2.write_text(json.dumps(cits_p2), encoding="utf-8")
+        shard_p2 = test_dir / "shard_p2.zip"
+        pack_shard_zip(cjson_p2, scans, shard_p2)
+        p1_ns.shard_zips = [str(shard_p2)]
+        claims_file = test_dir / "claims.json"
+        for invalid in (None, "", "{", '{"claims":[]}', '{"claims":[null]}'):
+            p1_ns.claims_json_file = None if invalid is None else str(claims_file)
+            if invalid is not None:
+                claims_file.write_text(invalid, encoding="utf-8")
+            try:
+                pack_outbox_stage_zip(p1_ns, "pass2")
+            except ValueError as exc:
+                assert "claims" in str(exc), exc
+            else:
+                raise AssertionError(f"Expected final Pass 2 to reject claims: {invalid!r}")
+        p1_ns.next_status = "AUDITING_REDTEAM"
+        p1_ns.claims_json_file = None
+        p1_ns.case_md_file = None
+        p1_ns.open_draft_pr = False
+        assert pack_outbox_stage_zip(p1_ns, "pass2")["ok"]
+        p1_ns.next_status = "STAGE_B_PACK_READY"
+        p1_ns.case_md_file = str(case_md)
+        p1_ns.open_draft_pr = True
+        p1_ns.claims_json_file = str(claims_file)
+        claims_raw = json.dumps({"claims": [{
+            "id": "CLM-9900-001", "lifecycle_status": "active", "assessment": "supported",
+            "type": "attestation", "evidence": [{
+                "ref": "CERT-9900-101", "relationship": "supports", "directness": "indirect",
+            }],
+        }]})
+        claims_file.write_text(claims_raw, encoding="utf-8")
         p2_res = pack_outbox_stage_zip(p1_ns, "pass2")
         assert p2_res["ok"] and p2_zip.exists()
+        with zipfile.ZipFile(p2_zip) as zf:
+            assert zf.read("claims.json").decode("utf-8") == claims_raw
+
+        dirty_audit = test_dir / "audit_report.md"
+        sample_ws_path = "/" + "working_dir" + "/c_" + "1234567890abcdef" + "/scratch"
+        dirty_audit.write_text(f"Audit run inside {sample_ws_path}\n", encoding="utf-8")
+        p1_ns.audit_md_file = str(dirty_audit)
+        try:
+            pack_outbox_stage_zip(p1_ns, "pass2")
+        except ValueError as exc:
+            assert "audit_report.md" in str(exc)
+        else:
+            raise AssertionError("Expected pack_outbox_stage_zip to reject dirty audit_report.md")
+        p1_ns.audit_md_file = None
 
         rem_cits, rem_scans, rem_txts = remap_block_prefix(
             9900,
@@ -1164,6 +1530,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_pack.add_argument("--scans-dir", default=None, help="Directory of CERT-*.webp plates")
     p_pack.add_argument("--out", required=True, help="Output .zip path")
     p_pack.add_argument("--allow-missing-scans", action="store_true", help="For Red-Team shards that only rebuild changed plates")
+    p_pack.add_argument("--role", default="auto", choices=["auto", "proposer", "redteam"], help="Preserve verified levels in redteam/auto mode")
 
     p_claim = sub.add_parser("pack-outbox-claim", help="Write a compact claim/lock/PR ticket for dragnet_outbox")
     p_claim.add_argument("--action", required=True, choices=["claim_pass1", "lock_pass2", "open_pr"])
@@ -1238,6 +1605,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             Path(args.scans_dir) if args.scans_dir else None,
             Path(args.out),
             allow_missing_pre1931_scans=args.allow_missing_scans,
+            role=args.role,
         )
         print(json.dumps(res, indent=2))
         return 0

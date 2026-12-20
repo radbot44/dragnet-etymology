@@ -2,19 +2,22 @@
 """
 validate_submission.py (DRAgNEt v3 + Claim Architecture v1.0 + Article View v4.3.1)
 -----------------------------------------------------------------------------------
-Automated structural, cross-reference, rights-boundary, reprint-stemma, claim-graph,
+Automated Astro case frontmatter, structural, cross-reference, rights-boundary, reprint-stemma, claim-graph,
 article-hygiene, and sanitization validator.
 Uses PyYAML when installed and falls back cleanly to pure Python 3 stdlib on machines
 without PyYAML (such as fresh Windows or bare CI Python installations).
 """
 from __future__ import annotations
+
+import argparse
+import datetime as dt
 import json
+import re
 import shutil
 import subprocess
-import re
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
@@ -36,11 +39,35 @@ PUBLIC_DIR = ROOT / "public"
 
 VALID_RECORD_TYPES = {"attestation", "contextual_evidence", "hypothesis", "rejected_lead"}
 VALID_VER_LEVELS = {"discovered", "agent_verified", "human_verified", "externally_recognized"}
+VALID_PUBLICATION_STATUSES = {
+    "working_paper",
+    "manuscript_in_preparation",
+    "under_review",
+    "published_article",
+    "dictionary_submitted",
+}
+REQUIRED_ASTRO_TOP_STRINGS = (
+    "title",
+    "subtitle",
+    "headword",
+    "targetId",
+    "caseNumber",
+    "ledgerSlug",
+    "publicationStatusNote",
+    "priorArtSummary",
+)
+REQUIRED_REUSE_KIT_KEYS = (
+    "wikipediaPrimaryRef",
+    "wikipediaGuidance",
+    "wiktionaryQuote",
+    "adsLDispatch",
+    "oedSlipSummary",
+)
 VERIFIED_LEVELS = {"agent_verified", "human_verified", "externally_recognized"}
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
 WORKSPACE_LEAK_RE = re.compile(
-    r"(?:drive\.google\.com|docs\.google\.com|googledrive://|workspace_drive_folder_id|evidence_scans_folder_id|scan_evidence_drive_id)",
+    validate_claims.WORKSPACE_LEAK_RE.pattern + r"|artifacts[/]file[_]generation",
     re.IGNORECASE,
 )
 RAW_SCORE_RE = re.compile(r"\b(?:SLPL|JW|jaro[_ -]?winkler|skeleton_similarity)\s*=\s*\d\.\d{3,4}\b", re.IGNORECASE)
@@ -88,22 +115,202 @@ def extract_frontmatter_fallback(fm_text: str) -> dict[str, Any]:
     return out
 
 
+def validate_astro_case_frontmatter(
+    fm: dict[str, Any],
+    raw_fm_text: str,
+    label: str,
+    valid_cert_ids: set[str] | None = None,
+) -> list[str]:
+    """Mirror Astro's `src/content.config.ts` schema so missing fields fail pre-PR."""
+    errors: list[str] = []
+    if yaml is None:
+        required_top_keys = (
+            *REQUIRED_ASTRO_TOP_STRINGS,
+            "publicationStatus",
+            "pubDate",
+            "earliestKnownAttestation",
+            "earliestNewDiscovery",
+            "establishedFacts",
+            "originHypothesis",
+            "chronologyTimeline",
+            "featuredScanIds",
+            "rejectedLeadIds",
+            "reuseKit",
+        )
+        for key in required_top_keys:
+            if not re.search(rf"^{re.escape(key)}:(?:[ \t]|$)", raw_fm_text, re.MULTILINE):
+                errors.append(f"{label}: Missing required Astro frontmatter field '{key}'")
+        pub_status = str(fm.get("publicationStatus") or "").strip()
+        if pub_status and pub_status not in VALID_PUBLICATION_STATUSES:
+            errors.append(f"{label}: Invalid Astro frontmatter publicationStatus {pub_status!r}")
+        if re.search(r"^reuseKit:(?:[ \t]|$)", raw_fm_text, re.MULTILINE):
+            for rk in REQUIRED_REUSE_KIT_KEYS:
+                block_match = re.search(
+                    rf"^[ \t]+{re.escape(rk)}:(?:[ \t]*(?!['\"]{{2}}[ \t]*$)\S|[ \t]*\r?\n[ \t]{{3,}}\S)",
+                    raw_fm_text,
+                    re.MULTILINE,
+                )
+                flow_match = re.search(
+                    rf"^reuseKit:[ \t]*\{{.*['\"]?{re.escape(rk)}['\"]?[ \t]*:[ \t]*(?!['\"]{{2}}[ \t]*[,}}])\S",
+                    raw_fm_text,
+                    re.MULTILINE,
+                )
+                if not (block_match or flow_match):
+                    errors.append(f"{label}: Missing or empty Astro frontmatter field 'reuseKit.{rk}'")
+        return errors
+
+    for key in REQUIRED_ASTRO_TOP_STRINGS:
+        val = fm.get(key)
+        if not isinstance(val, str) or not val.strip():
+            errors.append(f"{label}: Missing or empty required Astro frontmatter string '{key}'")
+
+    pub_status = fm.get("publicationStatus")
+    if pub_status not in VALID_PUBLICATION_STATUSES:
+        errors.append(
+            f"{label}: Astro frontmatter 'publicationStatus' must be one of {sorted(VALID_PUBLICATION_STATUSES)} (got {pub_status!r})"
+        )
+
+    for date_key, required in (("pubDate", True), ("updatedDate", False)):
+        dval = fm.get(date_key)
+        if dval is None:
+            if required:
+                errors.append(f"{label}: Missing required Astro frontmatter date '{date_key}'")
+            continue
+        if isinstance(dval, (dt.date, dt.datetime)):
+            continue
+        if isinstance(dval, str) and dval.strip():
+            try:
+                dt.date.fromisoformat(dval.strip()[:10])
+                continue
+            except ValueError:
+                pass
+        errors.append(f"{label}: Astro frontmatter '{date_key}' must be an ISO date (got {dval!r})")
+
+    for url_key in ("authorOrcid", "reviewUrl", "pdfUrl"):
+        uval = fm.get(url_key)
+        if uval is not None and (not isinstance(uval, str) or not uval.startswith(("https://", "http://"))):
+            errors.append(f"{label}: Astro frontmatter '{url_key}' must be a valid http(s) URL")
+
+    for opt_list_key in ("relatedForms", "keywords", "openQuestions"):
+        if opt_list_key in fm and fm[opt_list_key] is not None:
+            lval = fm[opt_list_key]
+            if not isinstance(lval, list) or not all(isinstance(x, str) for x in lval):
+                errors.append(f"{label}: Astro frontmatter '{opt_list_key}' must be a list of strings")
+
+    eka = fm.get("earliestKnownAttestation")
+    if not isinstance(eka, dict):
+        errors.append(f"{label}: Missing required Astro frontmatter object 'earliestKnownAttestation'")
+    else:
+        for subk in ("form", "dateDisplay", "source", "citedIn", "url"):
+            sval = eka.get(subk)
+            if not isinstance(sval, str) or not sval.strip():
+                errors.append(f"{label}: Astro frontmatter 'earliestKnownAttestation.{subk}' must be a non-empty string")
+        if isinstance(eka.get("url"), str) and not eka["url"].startswith(("https://", "http://")):
+            errors.append(f"{label}: Astro frontmatter 'earliestKnownAttestation.url' must be a valid http(s) URL")
+        yr = eka.get("year")
+        if not isinstance(yr, (int, float)) or isinstance(yr, bool):
+            errors.append(f"{label}: Astro frontmatter 'earliestKnownAttestation.year' must be a number")
+
+    end = fm.get("earliestNewDiscovery")
+    if not isinstance(end, dict):
+        errors.append(f"{label}: Missing required Astro frontmatter object 'earliestNewDiscovery'")
+    else:
+        for subk in ("form", "dateDisplay", "source", "location", "antedatingSummary", "archiveUrl", "certId"):
+            sval = end.get(subk)
+            if not isinstance(sval, str) or not sval.strip():
+                errors.append(f"{label}: Astro frontmatter 'earliestNewDiscovery.{subk}' must be a non-empty string")
+        if isinstance(end.get("archiveUrl"), str) and not end["archiveUrl"].startswith(("https://", "http://")):
+            errors.append(f"{label}: Astro frontmatter 'earliestNewDiscovery.archiveUrl' must be a valid http(s) URL")
+        yr = end.get("year")
+        if not isinstance(yr, (int, float)) or isinstance(yr, bool):
+            errors.append(f"{label}: Astro frontmatter 'earliestNewDiscovery.year' must be a number")
+
+    ef = fm.get("establishedFacts")
+    if not isinstance(ef, list) or not all(isinstance(x, str) and x.strip() for x in ef):
+        errors.append(f"{label}: Missing or invalid required Astro frontmatter string list 'establishedFacts'")
+
+    oh = fm.get("originHypothesis")
+    if not isinstance(oh, dict):
+        errors.append(f"{label}: Missing required Astro frontmatter object 'originHypothesis'")
+    else:
+        for subk in ("label", "summary", "boundaryNote"):
+            sval = oh.get(subk)
+            if not isinstance(sval, str) or not sval.strip():
+                errors.append(f"{label}: Astro frontmatter 'originHypothesis.{subk}' must be a non-empty string")
+
+    ct = fm.get("chronologyTimeline")
+    if not isinstance(ct, list):
+        errors.append(f"{label}: Missing required Astro frontmatter list 'chronologyTimeline'")
+    else:
+        for idx, row in enumerate(ct):
+            if not isinstance(row, dict):
+                errors.append(f"{label}: Astro frontmatter 'chronologyTimeline[{idx}]' must be an object")
+                continue
+            for subk in ("date", "form", "source", "note", "certId"):
+                sval = row.get(subk)
+                if not isinstance(sval, str) or not sval.strip():
+                    errors.append(
+                        f"{label}: Astro frontmatter 'chronologyTimeline[{idx}].{subk}' must be a non-empty string"
+                    )
+
+    for id_list_key in ("featuredScanIds", "rejectedLeadIds"):
+        id_list = fm.get(id_list_key)
+        if not isinstance(id_list, list) or not all(isinstance(x, str) and x.strip() for x in id_list):
+            errors.append(f"{label}: Missing or invalid required Astro frontmatter string list '{id_list_key}'")
+        else:
+            for cid in id_list:
+                if not CERT_ID_EXACT_RE.fullmatch(cid.strip()):
+                    errors.append(f"{label}: Astro frontmatter '{id_list_key}' entry {cid!r} is not a valid CERT-* ID")
+                elif valid_cert_ids is not None and cid.strip() not in valid_cert_ids:
+                    errors.append(
+                        f"{label}: Astro frontmatter '{id_list_key}' references '{cid}' which is absent from ledger"
+                    )
+
+    rk = fm.get("reuseKit")
+    if not isinstance(rk, dict):
+        errors.append(f"{label}: Missing required Astro frontmatter object 'reuseKit'")
+    else:
+        for subk in REQUIRED_REUSE_KIT_KEYS:
+            sval = rk.get(subk)
+            if not isinstance(sval, str) or not sval.strip():
+                errors.append(f"{label}: Astro frontmatter 'reuseKit.{subk}' must be a non-empty string")
+
+    return errors
+
+
 def check_workspace_leaks(root_dir: Path = ROOT) -> list[str]:
     errors: list[str] = []
-    for workflow in (root_dir / ".github" / "workflows").glob("*.y*ml"):
-        if validate_claims.find_workspace_or_drive_leak(workflow.read_text(encoding="utf-8")):
-            errors.append(f"Private workspace reference in {workflow.relative_to(root_dir)}")
-    for folder in (root_dir / "src", root_dir / "public", root_dir / "research-system"):
+    wf_dir = root_dir / ".github" / "workflows"
+    if wf_dir.exists():
+        for workflow in sorted(wf_dir.glob("*.y*ml")):
+            txt = workflow.read_text(encoding="utf-8")
+            if validate_claims.find_workspace_or_drive_leak(txt) or WORKSPACE_LEAK_RE.search(txt):
+                errors.append(f"Private workspace reference in {workflow.relative_to(root_dir)}")
+    for folder in (root_dir / "src", root_dir / "docs", root_dir / "schemas"):
         if not folder.exists():
             continue
-        for p in folder.rglob("*"):
+        for p in sorted(folder.rglob("*")):
+            if "__pycache__" in p.parts:
+                continue
+            if p.is_file() and p.suffix.lower() in {".json", ".md", ".astro", ".ts", ".js", ".mjs", ".py"}:
+                txt = p.read_text(encoding="utf-8", errors="ignore")
+                hit = validate_claims.find_workspace_or_drive_leak(txt)
+                if not hit:
+                    m = WORKSPACE_LEAK_RE.search(txt)
+                    hit = m.group(0) if m else None
+                if hit:
+                    errors.append(f"Workspace identifier/URL '{hit}' found in {p.relative_to(root_dir)}")
+    for folder in (root_dir / "public", root_dir / "research-system"):
+        if not folder.exists():
+            continue
+        for p in sorted(folder.rglob("*")):
             if "__pycache__" in p.parts:
                 continue
             if p.is_file() and p.suffix.lower() in {".json", ".md", ".astro", ".ts", ".js", ".mjs", ".py"}:
                 txt = p.read_text(encoding="utf-8", errors="ignore")
                 m = WORKSPACE_LEAK_RE.search(txt)
                 if m:
-                    errors.append(f"Workspace identifier/URL leak '{m.group(0)}' found in {p.relative_to(root_dir)}")
+                    errors.append(f"Workspace identifier/URL '{m.group(0)}' found in {p.relative_to(root_dir)}")
     return errors
 
 
@@ -282,6 +489,7 @@ def validate_case_file(
     ledger_map: dict[str, set[str]],
     open_targets_by_id: dict[str, dict[str, Any]] | None = None,
     global_claim_status_by_id: dict[str, tuple[str, ...]] | None = None,
+    enforce_astro_schema: bool = True,
 ) -> list[str]:
     errors: list[str] = []
     raw = md_path.read_text(encoding="utf-8")
@@ -299,11 +507,18 @@ def validate_case_file(
     else:
         fm = extract_frontmatter_fallback(parts[1])
 
+    if not isinstance(fm, dict):
+        return [f"{md_path.name}: YAML frontmatter must parse to a mapping object"]
+
     body = parts[2]
     ledger_slug = str(fm.get("ledgerSlug") or "")
     if ledger_slug not in ledger_map:
         errors.append(f"{md_path.name}: ledgerSlug {ledger_slug!r} has no matching public/ledgers/{ledger_slug}.json")
         return errors
+
+    valid_ids = ledger_map[ledger_slug]
+    if enforce_astro_schema:
+        errors.extend(validate_astro_case_frontmatter(fm, parts[1], md_path.name, valid_ids))
 
     target_id = str(fm.get("targetId") or "")
     if not target_id:
@@ -312,16 +527,21 @@ def validate_case_file(
         tgt = open_targets_by_id.get(target_id)
         if tgt is not None and (tgt.get("status") != "published_case" or tgt.get("case_slug") != md_path.stem):
             errors.append(
-                f"{md_path.name}: open-questions.json target '{target_id}' must have status='published_case' and case_slug={md_path.stem!r} "
+                f"{md_path.name}: open-questions.json targetId {target_id!r} must have status='published_case' and case_slug={md_path.stem!r} "
                 f"(got status={tgt.get('status')!r}, case_slug={tgt.get('case_slug')!r})"
             )
 
-    valid_ids = ledger_map[ledger_slug]
     author_cit = str(fm.get("authorCitation") or "")
     if "," not in author_cit:
         errors.append(f"{md_path.name}: authorCitation {author_cit!r} must use 'Last, First' format")
 
     full_text = parts[1] + "\n" + body
+    hygiene_hit = validate_claims.find_workspace_or_drive_leak(full_text)
+    if not hygiene_hit:
+        m_hyg = WORKSPACE_LEAK_RE.search(full_text)
+        hygiene_hit = m_hyg.group(0) if m_hyg else None
+    if hygiene_hit:
+        errors.append(f"{md_path.name}: Disallowed workspace or Drive identifier '{hygiene_hit}' in Case Markdown")
     if RAW_SCORE_RE.search(full_text):
         errors.append(f"{md_path.name}: Contains raw 4-decimal harness score; remove uncalibrated string scores from public prose")
     if DECIMAL_YEAR_RE.search(full_text):
@@ -459,20 +679,27 @@ def validate_article_file(
     return errors
 
 
-def main() -> int:
+def validate_repository(root_dir: Path = ROOT) -> tuple[list[str], dict[str, int]]:
+    root_dir = root_dir.resolve()
+    cases_dir = root_dir / "src" / "content" / "cases"
+    articles_dir = root_dir / "src" / "content" / "articles"
+    ledgers_dir = root_dir / "public" / "ledgers"
+    claims_dir = root_dir / "public" / "claims"
+    public_dir = root_dir / "public"
+
     all_errors: list[str] = []
-    all_errors.extend(check_workspace_leaks(ROOT))
+    all_errors.extend(check_workspace_leaks(root_dir))
 
     ledger_map: dict[str, set[str]] = {}
     ledger_records_by_slug: dict[str, dict[str, dict[str, Any]]] = {}
     all_cert_ids: set[str] = set()
     reprint_edges: dict[str, str] = {}
     pending_reprint_targets: list[tuple[str, str, str]] = []
-    ledger_files = sorted(LEDGERS_DIR.glob("*.json"))
+    ledger_files = sorted(ledgers_dir.glob("*.json")) if ledgers_dir.exists() else []
     if not ledger_files:
         all_errors.append("No JSON ledgers found in public/ledgers/")
 
-    r2_manifest, manifest_errs = load_r2_scan_manifest(PUBLIC_DIR)
+    r2_manifest, manifest_errs = load_r2_scan_manifest(public_dir)
     all_errors.extend(manifest_errs)
 
     total_hosted = 0
@@ -480,7 +707,7 @@ def main() -> int:
         rec_map: dict[str, dict[str, Any]] = {}
         ids, h_cnt, errs = validate_ledger(
             lf,
-            PUBLIC_DIR,
+            public_dir,
             r2_manifest=r2_manifest,
             reprint_edges_out=reprint_edges,
             pending_reprint_targets_out=pending_reprint_targets,
@@ -498,7 +725,7 @@ def main() -> int:
     for cyc in detect_reprint_cycles(reprint_edges):
         all_errors.append(f"Citation reprint_of cycle detected: {' -> '.join(cyc)}")
 
-    claim_files = sorted(CLAIMS_DIR.glob("*.json")) if CLAIMS_DIR.exists() else []
+    claim_files = sorted(claims_dir.glob("*.json")) if claims_dir.exists() else []
     global_claim_status_by_id: dict[str, tuple[str, ...]] | None = {} if claim_files else None
     for clm_f in claim_files:
         try:
@@ -511,16 +738,20 @@ def main() -> int:
             pass
 
     open_targets_by_id: dict[str, dict[str, Any]] | None = None
-    open_q_path = PUBLIC_DIR / "data" / "open-questions.json"
+    open_q_path = public_dir / "data" / "open-questions.json"
     if open_q_path.exists():
         try:
             oq_data = json.loads(open_q_path.read_text(encoding="utf-8"))
             if isinstance(oq_data.get("targets"), list):
-                open_targets_by_id = {str(t.get("target_id") or t.get("id") or ""): t for t in oq_data["targets"] if isinstance(t, dict)}
+                open_targets_by_id = {
+                    str(t.get("target_id") or t.get("id") or ""): t
+                    for t in oq_data["targets"]
+                    if isinstance(t, dict)
+                }
         except Exception as exc:
             all_errors.append(f"open-questions.json: Invalid JSON: {exc}")
 
-    case_files = sorted(CASES_DIR.glob("*.md"))
+    case_files = sorted(cases_dir.glob("*.md")) if cases_dir.exists() else []
     if not case_files:
         all_errors.append("No Case File Markdown files found in src/content/cases/")
     seen_target_ids: dict[str, str] = {}
@@ -532,11 +763,14 @@ def main() -> int:
         if raw_cf.startswith("---"):
             pts = raw_cf.split("---", 2)
             if len(pts) >= 3:
-                fm_cf = (yaml.safe_load(pts[1]) or {}) if yaml is not None else extract_frontmatter_fallback(pts[1])
-                l_slug = str(fm_cf.get("ledgerSlug") or "")
+                try:
+                    fm_cf = (yaml.safe_load(pts[1]) or {}) if yaml is not None else extract_frontmatter_fallback(pts[1])
+                except Exception:
+                    fm_cf = {}
+                l_slug = str(fm_cf.get("ledgerSlug") or "") if isinstance(fm_cf, dict) else ""
                 if l_slug in ledger_map:
                     case_ledger_by_slug[cf.stem] = l_slug
-                tid_cf = str(fm_cf.get("targetId") or "")
+                tid_cf = str(fm_cf.get("targetId") or "") if isinstance(fm_cf, dict) else ""
                 if tid_cf:
                     prev_cf = seen_target_ids.get(tid_cf)
                     if prev_cf and prev_cf != cf.stem:
@@ -544,7 +778,7 @@ def main() -> int:
                     else:
                         seen_target_ids[tid_cf] = cf.stem
 
-    article_files = sorted(ARTICLES_DIR.glob("*.md")) if ARTICLES_DIR.exists() else []
+    article_files = sorted(articles_dir.glob("*.md")) if articles_dir.exists() else []
     for af in article_files:
         all_errors.extend(
             validate_article_file(af, case_ledger_by_slug, ledger_records_by_slug, global_claim_status_by_id)
@@ -552,7 +786,7 @@ def main() -> int:
 
     allow_empty_claims = len(case_files) < 18 and len(claim_files) == 0
     claim_res = validate_claims.validate_claims(
-        root_dir=ROOT,
+        root_dir=root_dir,
         allow_empty=allow_empty_claims,
         require_all_cases=(len(case_files) >= 18),
     )
@@ -560,11 +794,11 @@ def main() -> int:
         for ce in claim_res["errors"]:
             all_errors.append(f"[claims] {ce}")
 
-    slips_dir = PUBLIC_DIR / "slips" / "packs"
+    slips_dir = public_dir / "slips" / "packs"
     node_bin = shutil.which("node")
     if slips_dir.exists() and any(slips_dir.glob("*.json")) and node_bin:
         sproc = subprocess.run(
-            [node_bin, str(SCRIPTS_DIR / "validate-slips.mjs"), "--root", str(ROOT)],
+            [node_bin, str(SCRIPTS_DIR / "validate-slips.mjs"), "--root", str(root_dir)],
             capture_output=True,
             text=True,
         )
@@ -573,19 +807,34 @@ def main() -> int:
                 if line.strip():
                     all_errors.append(f"[slips] {line.strip()}")
 
+    claim_stats = claim_res.get("stats", {})
+    stats = {
+        "cases": len(case_files),
+        "articles": len(article_files),
+        "citations": sum(len(v) for v in ledger_map.values()),
+        "claims": int(claim_stats.get("totalClaims", 0)),
+        "claim_ledgers": int(claim_stats.get("claimLedgers", 0)),
+        "hosted_scans": total_hosted,
+    }
+    return all_errors, stats
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Validate DRAgNEt case files, ledgers, claim graphs, and public hygiene.")
+    ap.add_argument("--root", default=str(ROOT), help="Repository or staged bundle root directory")
+    args = ap.parse_args(argv)
+
+    all_errors, stats = validate_repository(Path(args.root))
     if all_errors:
         print(f"VALIDATION FAILED with {len(all_errors)} error(s):", file=sys.stderr)
         for e in all_errors:
             print(f"  - {e}", file=sys.stderr)
         return 1
 
-    total_cits = sum(len(v) for v in ledger_map.values())
-    claim_stats = claim_res.get("stats", {})
     print(
-        f"STRUCTURAL_AND_SCHEMA_CHECKS_PASSED ({len(case_files)} case files [{len(article_files)} articles], "
-        f"{total_cits} ledger citations, {claim_stats.get('totalClaims', 0)} claims across "
-        f"{claim_stats.get('claimLedgers', 0)} claim ledgers, {total_hosted} pre-1931 scans verified; "
-        f"diplomatic transcription accuracy still requires human philological inspection)."
+        f"STRUCTURAL_AND_SCHEMA_CHECKS_PASSED ({stats['cases']} case files [{stats['articles']} articles], {stats['citations']} ledger citations, "
+        f"{stats['claims']} claims across {stats['claim_ledgers']} claim ledgers, "
+        f"{stats['hosted_scans']} pre-1931 scans verified; diplomatic transcription accuracy still requires human philological inspection)."
     )
     return 0
 

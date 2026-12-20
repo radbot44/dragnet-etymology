@@ -575,5 +575,354 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(len(updated_claims["claims"][0]["reviews"]), 2)
 
 
+    def test_astro_frontmatter_schema_gate_rejects_missing_fields_and_passes_live_cases(self):
+        import shutil
+        import subprocess
+        import sys
+        import validate_submission
+
+        repo_root = Path(__file__).resolve().parent.parent
+        cases_dir = repo_root / "src" / "content" / "cases"
+        if cases_dir.is_dir():
+            for cf in sorted(cases_dir.glob("*.md")):
+                raw = cf.read_text(encoding="utf-8")
+                parts = raw.split("---", 2)
+                self.assertGreaterEqual(len(parts), 3, cf.name)
+                if validate_submission.yaml is not None:
+                    fm = validate_submission.yaml.safe_load(parts[1]) or {}
+                else:
+                    fm = validate_submission.extract_frontmatter_fallback(parts[1])
+                fm_errs = validate_submission.validate_astro_case_frontmatter(fm, parts[1], cf.name, None)
+                self.assertEqual(fm_errs, [], f"{cf.name} failed Astro frontmatter check: {fm_errs}")
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            bad_md = root / "incomplete.md"
+            bad_md.write_text(
+                "---\n"
+                "title: 'Incomplete Case'\n"
+                "ledgerSlug: 'incomplete'\n"
+                "targetId: 'TGT-901'\n"
+                "authorCitation: 'Callahan, Joshua'\n"
+                "---\n"
+                "Body citing CERT-901-101.\n",
+                encoding="utf-8",
+            )
+            errs = validate_submission.validate_case_file(
+                bad_md,
+                {"incomplete": {"CERT-901-101"}},
+                None,
+                None,
+                enforce_astro_schema=True,
+            )
+            for expected_field in ("featuredScanIds", "rejectedLeadIds", "reuseKit"):
+                self.assertTrue(
+                    any(expected_field in e for e in errs),
+                    f"Expected {expected_field} in {errs}",
+                )
+
+            node_bin = shutil.which("node")
+            if node_bin:
+                validate_site_url = (repo_root / "scripts" / "validate-site.mjs").resolve().as_uri()
+                sample_fm = "title: 'Incomplete'\nledgerSlug: 'incomplete'\nreuseKit:\n  wikipediaPrimaryRef: 'Ref'\n"
+                js_snippet = (
+                    f"import {{ validateAstroFrontmatterText }} from {json.dumps(validate_site_url)};"
+                    f"const errs = validateAstroFrontmatterText({json.dumps(sample_fm)}, 'incomplete.md');"
+                    "console.log(JSON.stringify(errs));"
+                )
+                proc = subprocess.run(
+                    [node_bin, "--input-type=module", "-e", js_snippet],
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
+                node_errs = json.loads(proc.stdout.strip())
+                self.assertTrue(any("featuredScanIds" in e for e in node_errs), node_errs)
+                self.assertTrue(any("rejectedLeadIds" in e for e in node_errs), node_errs)
+                self.assertTrue(any("reuseKit.oedSlipSummary" in e for e in node_errs), node_errs)
+
+    def test_outbox_preflight_blocks_missing_astro_fields_workspace_hygiene_and_discovered_attestations(self):
+        repo_root = Path(__file__).resolve().parent.parent
+        cid = "CERT-9100-101"
+        base_cid = "CERT-9100-102"
+        plate = b"RIFF0000WEBPpreflightfixture"
+        digest = hashlib.sha256(plate).hexdigest()
+        offline = f"/scans/testword/{cid}.webp"
+        published = f"/scans/testword/{cid}.{digest}.webp"
+
+        valid_frontmatter = """---
+title: 'Testword: An 1888 Gazette Witness'
+subtitle: 'Primary-scan verification of the 1888 Gazette printing.'
+headword: 'testword'
+targetId: 'TGT-910'
+caseNumber: 'Case 9100'
+ledgerSlug: 'testword'
+publicationStatus: 'working_paper'
+publicationStatusNote: 'Working paper verified on primary scans.'
+pubDate: '2026-12-20'
+authorCitation: 'Callahan, Joshua'
+priorArtSummary: 'OED Online opens at 1920 (CERT-9100-102).'
+earliestKnownAttestation:
+  form: 'testword'
+  dateDisplay: '1920'
+  year: 1920
+  source: 'Oxford English Dictionary Online'
+  citedIn: 'OED Online'
+  url: 'https://example.test/baseline/testword'
+  certId: 'CERT-9100-102'
+earliestNewDiscovery:
+  form: 'testword'
+  dateDisplay: 'May 1, 1888'
+  year: 1888
+  source: 'Test Gazette, p. 2, col. 1'
+  location: 'New York'
+  antedatingSummary: 'Advances baseline by 32 years.'
+  archiveUrl: 'https://example.test/archive/testgazette1888'
+  certId: 'CERT-9100-101'
+establishedFacts:
+  - 'Test Gazette prints testword on May 1, 1888 (CERT-9100-101).'
+originHypothesis:
+  label: 'Origin unresolved'
+  summary: 'Available evidence does not establish ultimate coinage.'
+  boundaryNote: 'Earlier oral circulation remains possible.'
+chronologyTimeline:
+  - date: '1888-05-01'
+    form: 'testword'
+    source: 'Test Gazette, p. 2, col. 1'
+    note: 'Verified primary newsprint witness.'
+    certId: 'CERT-9100-101'
+featuredScanIds:
+  - 'CERT-9100-101'
+rejectedLeadIds: []
+reuseKit:
+  wikipediaPrimaryRef: 'Test Gazette, May 1, 1888, p. 2.'
+  wikipediaGuidance: 'Cite the 1888 Gazette printing.'
+  wiktionaryQuote: '1888 May 1, Test Gazette, p. 2: testword.'
+  adsLDispatch: 'Recovered May 1, 1888 Test Gazette witness.'
+  oedSlipSummary: 'Submit 1888 Test Gazette antedating.'
+---
+Verified 32 years earlier via CERT-9100-101 (CLM-9100-001) against CERT-9100-102.
+"""
+
+        def build_bundle(dest_zip: Path, *, case_md_text: str, audit_text: str, att_ver_level: str) -> None:
+            citations = [
+                {
+                    "id": cid,
+                    "slug": cid.lower(),
+                    "case_slug": "testword",
+                    "headword": "testword",
+                    "attested_form": "testword",
+                    "publication_year": 1888,
+                    "sort_date": "1888-05-01",
+                    "date_display": "May 1, 1888",
+                    "record_type": "attestation",
+                    "verification_level": att_ver_level,
+                    "short_gloss": "target lexical sense",
+                    "source_publication": "Test Gazette",
+                    "source_archive": "Internet Archive",
+                    "source_url": "https://example.test/archive/testgazette1888",
+                    "page_and_column": "p. 2, col. 1",
+                    "verbatim_quote": "They observed the remarkable testword printed clearly in the morning column.",
+                    "linguistic_note": "Matches target noun sense.",
+                    "analysis_notes": "Masthead May 1, 1888 verified on physical plate.",
+                    "scan": {
+                        "hosted_path": offline,
+                        "rights_status": "public_domain_pre1931",
+                        "rights_cleared": True,
+                        "rights_note": "Published 1888 in the United States; public domain.",
+                    },
+                },
+                {
+                    "id": base_cid,
+                    "slug": base_cid.lower(),
+                    "case_slug": "testword",
+                    "headword": "testword",
+                    "attested_form": "testword",
+                    "publication_year": 1920,
+                    "sort_date": "1920-01-01",
+                    "date_display": "1920",
+                    "record_type": "contextual_evidence",
+                    "verification_level": "agent_verified",
+                    "short_gloss": "OED baseline entry",
+                    "source_publication": "Oxford English Dictionary Online",
+                    "source_archive": "OED Online",
+                    "source_url": "https://example.test/baseline/testword",
+                    "page_and_column": "s.v. testword, n.",
+                    "verbatim_quote": "OED Online baseline entry opening the noun sense at 1920.",
+                    "linguistic_note": "Prior-art dictionary baseline.",
+                    "analysis_notes": "Live baseline checked.",
+                    "scan": {
+                        "hosted_path": None,
+                        "rights_status": "metadata_and_short_quote_only",
+                        "rights_cleared": False,
+                        "rights_note": "Modern dictionary baseline; short bibliographic citation only.",
+                    },
+                },
+            ]
+            vec = json.loads((repo_root / "tests" / "fingerprint-vectors.json").read_text(encoding="utf-8"))
+            sample_clm = dict(
+                vec["sample_claim"],
+                id="CLM-9100-001",
+                slug="clm-9100-001",
+                case_slug="testword",
+                headword="testword",
+                target_lexeme="testword",
+                short_label="1888 Test Gazette primary witness",
+                statement="Test Gazette prints testword on May 1, 1888.",
+                rationale="Verified directly on physical newsprint scan and masthead.",
+                type="attestation",
+                assessment="supported",
+                review_status="unreviewed",
+                is_principal=True,
+                revision_history=[{
+                    "revision": 1,
+                    "date": "2026-12-20",
+                    "author": "Callahan, Joshua",
+                    "summary": "Initial audited claim ledger.",
+                    "content_fingerprint": "0" * 64,
+                }],
+                evidence=[
+                    {
+                        "ref": cid,
+                        "relationship": "supports",
+                        "directness": "direct",
+                        "reason": "Primary May 1, 1888 newsprint scan.",
+                        "witness_note": None,
+                    },
+                    {
+                        "ref": base_cid,
+                        "relationship": "contextualizes",
+                        "directness": "direct",
+                        "reason": "1920 OED Online baseline.",
+                        "witness_note": None,
+                    },
+                ],
+            )
+            claims = {
+                "schema_version": "1.0",
+                "claim_ledger_id": "testword",
+                "case_slug": "testword",
+                "case_number": "Case 9100",
+                "target_id": "TGT-910",
+                "headword": "testword",
+                "updated_at": "2026-12-20",
+                "summary_note": "Verified 1888 Test Gazette witness.",
+                "claims": [sample_clm],
+            }
+            with ZipFile(dest_zip, "w") as zf:
+                zf.writestr(
+                    "outbox_job.json",
+                    json.dumps(
+                        {
+                            "job_type": "pass2",
+                            "target_id": "TGT-910",
+                            "case_slug": "testword",
+                            "run_id": "RUN-9100-testword",
+                            "provisional_block": 9100,
+                            "agent_name": "gemini-scheduled-redteam",
+                            "next_status": "STAGE_B_PACK_READY",
+                            "open_draft_pr": True,
+                        }
+                    ),
+                )
+                zf.writestr("citations.json", json.dumps(citations))
+                zf.writestr("claims.json", json.dumps(claims))
+                zf.writestr("case.md", case_md_text)
+                zf.writestr("audit_report.md", audit_text)
+                zf.writestr("monograph.md", "# Testword Monograph\n\nClean public monograph prose.\n")
+                zf.writestr("oed_slips.md", "# OED Submission Slip\n\n1888 May 1 Test Gazette p. 2.\n")
+                zf.writestr(f"scans/{cid}.webp", plate)
+
+        def make_mock_client():
+            c = McpBatchClient.__new__(McpBatchClient)
+            c.mcp_url = "https://example.test/mcp"
+            c.public_origin = "https://example.test"
+            c.session = Mock()
+            reply = {"hosted_path": published, "bytes": len(plate), "sha256": digest}
+            c.session.post.return_value.json.return_value = [
+                {"id": f"up_1_{cid}", "result": {"content": [{"text": json.dumps(reply)}]}}
+            ]
+            recorded = []
+
+            def call(name, args, request_id):
+                recorded.append((name, args))
+                if name == "get_target_brief":
+                    return {"latest_run": {"run_id": "RUN-9100-testword", "block_number": 9100, "status": "AWAITING_AUDIT"}}
+                if name == "open_case_pull_request":
+                    return {"pr_number": 165}
+                return {}
+
+            c.call_tool = call
+            return c, recorded
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+
+            # 1. Workspace path in audit_report.md fails pre-flight with zero MCP calls
+            ws_sample = "/" + "working_dir" + "/c_" + "abcdef0123456789" + "/scratch"
+            b_hygiene = root / "bad_hygiene.dragnet.zip"
+            build_bundle(
+                b_hygiene,
+                case_md_text=valid_frontmatter,
+                audit_text=f"Red-team audit generated from {ws_sample}.\n",
+                att_ver_level="agent_verified",
+            )
+            client_a, calls_a = make_mock_client()
+            with self.assertRaises(ValueError) as ctx_a:
+                process_local_bundle(b_hygiene, client_a, repo_root, root / "stage_a")
+            self.assertIn("audit_report.md", str(ctx_a.exception))
+            self.assertEqual(calls_a, [])
+            self.assertEqual(client_a.session.post.call_count, 0)
+
+            # 2. Missing featuredScanIds / rejectedLeadIds / reuseKit fails pre-flight with zero MCP calls
+            b_schema = root / "bad_schema.dragnet.zip"
+            stripped_fm = "\n".join(
+                line
+                for line in valid_frontmatter.splitlines()
+                if not line.startswith(("featuredScanIds:", "  - 'CERT-9100-101'", "rejectedLeadIds:", "reuseKit:"))
+                and not line.startswith(("  wikipedia", "  wiktionary", "  adsL", "  oedSlip"))
+            )
+            build_bundle(
+                b_schema,
+                case_md_text=stripped_fm,
+                audit_text="# Clean Audit Report\n\nAll plates verified.\n",
+                att_ver_level="agent_verified",
+            )
+            client_b, calls_b = make_mock_client()
+            with self.assertRaises(ValueError) as ctx_b:
+                process_local_bundle(b_schema, client_b, repo_root, root / "stage_b")
+            self.assertIn("featuredScanIds", str(ctx_b.exception))
+            self.assertEqual(calls_b, [])
+            self.assertEqual(client_b.session.post.call_count, 0)
+
+            # 3. Discovered attestation fails pre-flight with zero MCP calls
+            b_disc = root / "bad_discovered.dragnet.zip"
+            build_bundle(
+                b_disc,
+                case_md_text=valid_frontmatter,
+                audit_text="# Clean Audit Report\n\nAll plates verified.\n",
+                att_ver_level="discovered",
+            )
+            client_c, calls_c = make_mock_client()
+            with self.assertRaises(ValueError) as ctx_c:
+                process_local_bundle(b_disc, client_c, repo_root, root / "stage_c")
+            self.assertIn("discovered", str(ctx_c.exception))
+            self.assertEqual(calls_c, [])
+            self.assertEqual(client_c.session.post.call_count, 0)
+
+            # 4. Clean, schema-complete bundle passes pre-flight + post-upsert full validation and opens PR
+            b_clean = root / "clean.dragnet.zip"
+            build_bundle(
+                b_clean,
+                case_md_text=valid_frontmatter,
+                audit_text="# Clean Audit Report\n\nAll plates verified on physical newsprint.\n",
+                att_ver_level="agent_verified",
+            )
+            client_ok, calls_ok = make_mock_client()
+            res_ok = process_local_bundle(b_clean, client_ok, repo_root, root / "stage_ok")
+            self.assertEqual(res_ok["pull_request"]["pr_number"], 165)
+            self.assertEqual(calls_ok[-1][0], "open_case_pull_request")
+
+
 if __name__ == "__main__":
     unittest.main()

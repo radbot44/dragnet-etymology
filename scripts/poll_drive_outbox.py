@@ -385,6 +385,79 @@ def assert_astro_citation_fields(citations: List[Dict[str, Any]]) -> None:
             raise ValueError(f"{cid}: scan.rights_status and scan.rights_note must be strings")
 
 
+
+WORKSPACE_IDENTIFIER_RE = re.compile(
+    "|".join(
+        [
+            r"drive[.]google[.]com",
+            r"docs[.]google[.]com",
+            r"googledrive[:][/][/]",
+            r"workspace[_]drive[_]folder[_]id",
+            r"evidence[_]scans[_]folder[_]id",
+            r"scan[_]evidence[_]drive[_]id",
+            r"\bDrive\s+ID\b",
+            r"[/]working[_]dir[/]",
+            r"[/]home[/]spark[/]",
+            r"artifacts[/]file[_]generation",
+            r"\bwt-agent-\d+\b",
+            r"\bc_[0-9a-f]{12,}\b",
+        ]
+    ),
+    re.IGNORECASE,
+)
+RAW_DRIVE_ID_TOKEN_RE = re.compile(
+    r"(?<![A-Za-z0-9_/-])(?:1[A-Za-z0-9_-]{27,49}|0B[A-Za-z0-9_-]{26,48})(?![A-Za-z0-9_/-])"
+)
+
+
+def _find_disallowed_workspace_token(text: Any, check_raw_drive_ids: bool = True) -> Optional[str]:
+    s = "" if text is None else str(text)
+    m = WORKSPACE_IDENTIFIER_RE.search(s)
+    if m:
+        return m.group(0)
+    if check_raw_drive_ids:
+        for gm in RAW_DRIVE_ID_TOKEN_RE.finditer(s):
+            tok = gm.group(0)
+            if re.search(r"[A-Z]", tok) and re.search(r"[a-z]", tok) and re.search(r"\d", tok):
+                return tok
+    return None
+
+
+def assert_bundle_public_hygiene(
+    texts: Dict[str, Optional[str]],
+    citations: List[Dict[str, Any]],
+) -> None:
+    """Reject staged bundles carrying workspace paths, session IDs, or Google Drive links/IDs."""
+    for artifact_name, content in sorted(texts.items()):
+        if not content:
+            continue
+        hit = _find_disallowed_workspace_token(content, check_raw_drive_ids=True)
+        if hit:
+            raise ValueError(
+                f"Bundle hygiene check failed in {artifact_name}: disallowed workspace or Drive identifier {hit!r}"
+            )
+    for cit in citations:
+        cid = str(cit.get("id") or "<unknown-cert>")
+        hit = _find_disallowed_workspace_token(json.dumps(cit, ensure_ascii=False), check_raw_drive_ids=False)
+        if hit:
+            raise ValueError(
+                f"Bundle hygiene check failed in citations.json [{cid}]: disallowed workspace or Drive identifier {hit!r}"
+            )
+
+
+def _load_validate_submission_module(repo_dir: Path):
+    script_path = repo_dir / "scripts" / "validate_submission.py"
+    scripts_dir_str = str(script_path.parent.resolve())
+    if scripts_dir_str not in sys.path:
+        sys.path.insert(0, scripts_dir_str)
+    spec = importlib.util.spec_from_file_location("dragnet_validate_submission", script_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Unable to load validate_submission.py from {script_path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def _load_validate_claims_module(repo_dir: Path):
     script_path = repo_dir / "scripts" / "validate_claims.py"
     spec = importlib.util.spec_from_file_location("dragnet_validate_claims", script_path)
@@ -431,6 +504,8 @@ def reconcile_and_validate_claims(
     r2_entries: Dict[str, Dict[str, Any]],
     repo_dir: Path,
     stage_root: Path,
+    extra_docs: Optional[Dict[str, Optional[str]]] = None,
+    run_full_submission_validator: bool = False,
 ) -> str:
     """Stage an isolated PR-equivalent tree (`public/data/r2-scan-manifest.json`,
     Worker-normalized `public/ledgers/{slug}.json`, `public/claims/{slug}.json`,
@@ -647,6 +722,63 @@ def reconcile_and_validate_claims(
     )
     if proc.returncode != 0:
         raise RuntimeError(f"validate_claims.py failed:\n{proc.stdout}\n{proc.stderr}")
+
+    if extra_docs:
+        doc_targets = {
+            "monograph.md": stage_root / "docs" / "monographs" / f"{case_slug}_monograph.md",
+            "audit_report.md": stage_root / "docs" / "audits" / f"{case_slug}_redteam_audit.md",
+            "oed_slips.md": stage_root / "docs" / "oed-slips" / f"{case_slug}.md",
+        }
+        for key, dest_path in doc_targets.items():
+            txt_val = extra_docs.get(key)
+            if txt_val:
+                dest_path.parent.mkdir(parents=True, exist_ok=True)
+                dest_path.write_text(txt_val, encoding="utf-8")
+
+    if case_md_raw:
+        vs = _load_validate_submission_module(repo_dir)
+        active_claims_map = {
+            str(clm["id"]): (f"{case_slug}.json", str(clm.get("lifecycle_status") or ""))
+            for clm in claims_data.get("claims", [])
+            if isinstance(clm, dict) and isinstance(clm.get("id"), str)
+        }
+        oq_targets = {
+            target_id: {
+                "target_id": target_id,
+                "headword": first_headword,
+                "status": "published_case",
+                "case_slug": case_slug,
+            }
+        }
+        case_errs = vs.validate_case_file(
+            cases_dir / f"{case_slug}.md",
+            {case_slug: set(citation_by_id.keys())},
+            oq_targets,
+            active_claims_map,
+            enforce_astro_schema=True,
+        )
+        if case_errs:
+            raise ValueError(
+                "Staged case.md failed Astro content-schema / cross-reference validation:\n - "
+                + "\n - ".join(case_errs)
+            )
+
+    if run_full_submission_validator and case_md_raw:
+        sub_proc = subprocess.run(
+            [
+                sys.executable,
+                str(repo_dir / "scripts" / "validate_submission.py"),
+                "--root",
+                str(stage_root),
+            ],
+            cwd=str(repo_dir),
+            capture_output=True,
+            text=True,
+        )
+        if sub_proc.returncode != 0:
+            raise RuntimeError(
+                f"Staged bundle failed validate_submission.py pre-PR check:\n{sub_proc.stdout}\n{sub_proc.stderr}"
+            )
 
     return claims_out
 
@@ -1007,32 +1139,70 @@ def process_local_bundle(
         if m_cblk:
             prov_block = int(m_cblk.group(1))
 
+    planned_next_status = str(job.get("next_status") or ("AWAITING_AUDIT" if stage == "pass1" else "STAGE_B_PACK_READY"))
+    assert_bundle_public_hygiene(texts, citations)
+
+    if repo_dir and stage == "pass2" and planned_next_status == "STAGE_B_PACK_READY":
+        if not texts["case.md"]:
+            raise ValueError("Bundle schema check failed: Pass 2 STAGE_B_PACK_READY bundle is missing required case.md.")
+        if not texts["claims.json"]:
+            raise ValueError("Bundle schema check failed: Pass 2 STAGE_B_PACK_READY bundle is missing required claims.json.")
+        disc_attestations = [
+            str(c.get("id") or "")
+            for c in citations
+            if c.get("record_type") == "attestation" and c.get("verification_level") == "discovered"
+        ]
+        if disc_attestations:
+            raise ValueError(
+                "Bundle citation verification floor failed: Pass 2 STAGE_B_PACK_READY attestation record(s) still marked "
+                f"verification_level='discovered': {', '.join(disc_attestations)}"
+            )
+
     # Pre-flight structural & schema check BEFORE mutating R2 / D1
-    if repo_dir and texts["claims.json"]:
-        local_r2_preview = {
-            f"/scans/{case_slug}/{cid}.webp": {
-                "bytes": wp.stat().st_size,
-                "sha256": hashlib.sha256(wp.read_bytes()).hexdigest(),
-            }
-            for cid, wp in scans_map.items()
-        }
+    if repo_dir and (texts["claims.json"] or texts["case.md"]):
         pf_tid = target_id if re.match(r"^TGT-\d{3,}$", target_id) else "TGT-999"
         pf_cits, pf_texts = remap_target_id(target_id, pf_tid, citations, texts)
         pf_raw_cits, _ = remap_target_id(target_id, pf_tid, raw_citations_in, {})
-        reconcile_and_validate_claims(
-            claims_raw=pf_texts["claims.json"] or texts["claims.json"],
-            case_md_raw=pf_texts["case.md"],
-            raw_citations_before_norm=pf_raw_cits,
-            citations=pf_cits,
-            role=role,
-            case_slug=case_slug,
-            target_id=pf_tid,
-            block_number=None,
-            provisional_block=prov_block,
-            r2_entries=local_r2_preview,
-            repo_dir=repo_dir,
-            stage_root=work_dir / "preflight_val",
-        )
+        if pf_texts["claims.json"] or texts["claims.json"]:
+            local_r2_preview = {
+                f"/scans/{case_slug}/{cid}.webp": {
+                    "bytes": wp.stat().st_size,
+                    "sha256": hashlib.sha256(wp.read_bytes()).hexdigest(),
+                }
+                for cid, wp in scans_map.items()
+            }
+            reconcile_and_validate_claims(
+                claims_raw=pf_texts["claims.json"] or texts["claims.json"] or "{}",
+                case_md_raw=pf_texts["case.md"],
+                raw_citations_before_norm=pf_raw_cits,
+                citations=pf_cits,
+                role=role,
+                case_slug=case_slug,
+                target_id=pf_tid,
+                block_number=None,
+                provisional_block=prov_block,
+                r2_entries=local_r2_preview,
+                repo_dir=repo_dir,
+                stage_root=work_dir / "preflight_val",
+                extra_docs=pf_texts,
+                run_full_submission_validator=False,
+            )
+        elif pf_texts["case.md"]:
+            vs = _load_validate_submission_module(repo_dir)
+            tmp_case = work_dir / "preflight_case_only" / f"{case_slug}.md"
+            tmp_case.parent.mkdir(parents=True, exist_ok=True)
+            tmp_case.write_text(pf_texts["case.md"], encoding="utf-8")
+            case_errs = vs.validate_case_file(
+                tmp_case,
+                {case_slug: {str(c["id"]) for c in pf_cits if c.get("id")}},
+                {pf_tid: {"target_id": pf_tid, "status": "published_case", "case_slug": case_slug}},
+                None,
+                enforce_astro_schema=True,
+            )
+            if case_errs:
+                raise ValueError(
+                    "Staged case.md failed Astro content-schema validation:\n - " + "\n - ".join(case_errs)
+                )
 
     brief = _try_get_brief_for_slug_or_id(mcp, case_slug, target_id, "brief")
     existing_scan_paths = _extract_existing_scan_paths(brief) if brief else {}
@@ -1217,6 +1387,7 @@ def process_local_bundle(
             if norm_h not in r2_manifest_entries and norm_h not in base_manifest:
                 r2_manifest_entries[norm_h] = mcp.fetch_public_scan_entry(norm_h)
 
+        assert_bundle_public_hygiene(texts, citations)
         texts["claims.json"] = reconcile_and_validate_claims(
             claims_raw=texts["claims.json"],
             case_md_raw=texts["case.md"],
@@ -1230,6 +1401,8 @@ def process_local_bundle(
             r2_entries=r2_manifest_entries,
             repo_dir=repo_dir,
             stage_root=work_dir / "postupsert_val",
+            extra_docs=texts,
+            run_full_submission_validator=(stage == "pass2" and planned_next_status == "STAGE_B_PACK_READY"),
         )
 
     next_status = str(job.get("next_status") or ("AWAITING_AUDIT" if stage == "pass1" else "STAGE_B_PACK_READY"))

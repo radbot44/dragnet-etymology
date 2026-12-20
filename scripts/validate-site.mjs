@@ -6,13 +6,13 @@
  * (including inside Cloudflare Workers Builds, GitHub Actions, and local `npm run build`).
  *
  * Enforces:
- *   1. Workspace Sanitization: Zero Google Drive/Docs links or internal IDs in src/, public/, research-system/.
+ *   1. Workspace Sanitization: Zero Google Drive/Docs links or internal IDs in src/, docs/, schemas/, public/, research-system/.
  *   2. Ledger Schema v3.0 & Reprint Stemmas: Valid record_type & 4-level verification_level, non-duplicate IDs,
  *      mandatory human_verified_by/date on 'human_verified', external_recognition on 'externally_recognized',
  *      and acyclic/resolved 'reprint_of' + kebab-case 'stemma_cluster_id' lineage metadata.
  *   3. Evidence & Image-Rights Gate: HTTPS source_url on attestations/hypotheses; hosted_path exists (<= 5 MB);
  *      works with publication_year > 1930 cannot bundle scans in public/scans/ unless rights_cleared === true.
- *   4. Bidirectional Cross-Referencing: Every CERT-... and CLM-... ID in a Case File's frontmatter or body exists
+ *   4. Astro Case Frontmatter & Bidirectional Cross-Referencing: Every CERT-... and CLM-... ID in a Case File's frontmatter or body exists
  *      (and every prose-referenced CLM-... has lifecycle_status === 'active'), and every published Case File is
  *      synchronized with public/data/open-questions.json when present.
  *   5. Editorial Lint & Plain-English Articles (src/content/articles/*.md): 'Last, First' authorCitation; zero raw
@@ -24,7 +24,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateClaims } from './validate-claims.mjs';
+import { findWorkspaceOrDriveLeak, validateClaims } from './validate-claims.mjs';
 import { validateSlips } from './validate-slips.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -32,11 +32,59 @@ const ROOT = path.resolve(__dirname, '..');
 
 const VALID_RECORD_TYPES = new Set(['attestation', 'contextual_evidence', 'hypothesis', 'rejected_lead']);
 const VALID_VER_LEVELS = new Set(['discovered', 'agent_verified', 'human_verified', 'externally_recognized']);
+const VALID_PUB_STATUSES = new Set([
+  'working_paper',
+  'manuscript_in_preparation',
+  'under_review',
+  'published_article',
+  'dictionary_submitted',
+]);
+const REQUIRED_ASTRO_TOP_KEYS = [
+  'title',
+  'subtitle',
+  'headword',
+  'targetId',
+  'caseNumber',
+  'ledgerSlug',
+  'publicationStatus',
+  'publicationStatusNote',
+  'pubDate',
+  'priorArtSummary',
+  'earliestKnownAttestation',
+  'earliestNewDiscovery',
+  'establishedFacts',
+  'originHypothesis',
+  'chronologyTimeline',
+  'featuredScanIds',
+  'rejectedLeadIds',
+  'reuseKit',
+];
+const REQUIRED_NESTED_OBJECT_KEYS = {
+  earliestKnownAttestation: ['form', 'dateDisplay', 'year', 'source', 'citedIn', 'url'],
+  earliestNewDiscovery: ['form', 'dateDisplay', 'year', 'source', 'location', 'antedatingSummary', 'archiveUrl', 'certId'],
+  originHypothesis: ['label', 'summary', 'boundaryNote'],
+  reuseKit: ['wikipediaPrimaryRef', 'wikipediaGuidance', 'wiktionaryQuote', 'adsLDispatch', 'oedSlipSummary'],
+};
 const VERIFIED_LEVELS = new Set(['agent_verified', 'human_verified', 'externally_recognized']);
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
-const WORKSPACE_LEAK_RE =
-  /(?:drive\.google\.com|docs\.google\.com|googledrive:\/\/|workspace_drive_folder_id|evidence_scans_folder_id|scan_evidence_drive_id)/i;
+const WORKSPACE_LEAK_RE = new RegExp(
+  [
+    'drive[.]google[.]com',
+    'docs[.]google[.]com',
+    'googledrive[:][/][/]',
+    'workspace[_]drive[_]folder[_]id',
+    'evidence[_]scans[_]folder[_]id',
+    'scan[_]evidence[_]drive[_]id',
+    '\\bDrive\\s+ID\\b',
+    '[/]working[_]dir[/]',
+    '[/]home[/]spark[/]',
+    'artifacts[/]file[_]generation',
+    '\\bwt-agent-\\d+\\b',
+    '\\bc_[0-9a-f]{12,}\\b',
+  ].join('|'),
+  'i'
+);
 const RAW_SCORE_RE = /\b(?:SLPL|JW|jaro[_ -]?winkler|skeleton_similarity)\s*=\s*\d\.\d{3,4}\b/i;
 const DECIMAL_YEAR_RE = /(?:-?\b\d+\.\d+\s*(?:yrs?|years?)\b)/i;
 const CERT_ID_RE = /\bCERT-\d{3,}-\d{3}[A-Za-z]?\b/g;
@@ -61,10 +109,78 @@ function walkFiles(dir, exts) {
 }
 
 function extractFrontmatterField(fmText, key) {
-  const re = new RegExp(`^${key}:\\s*(.+)$`, 'm');
+  const re = new RegExp(`^${key}:[ \\t]*(.+)$`, 'm');
   const m = fmText.match(re);
   if (!m) return '';
   return m[1].trim().replace(/^['"]|['"]$/g, '');
+}
+
+function extractTopLevelBlock(fmText, topKey) {
+  const lines = fmText.split(/\r?\n/);
+  let inBlock = false;
+  const collected = [];
+  for (const line of lines) {
+    if (!inBlock) {
+      if (new RegExp(`^${topKey}:(?:[ \\t]|$)`).test(line)) {
+        inBlock = true;
+        collected.push(line);
+      }
+      continue;
+    }
+    if (/^[A-Za-z0-9_]+:(?:[ \t]|$)/.test(line)) {
+      break;
+    }
+    collected.push(line);
+  }
+  return inBlock ? collected.join('\n') : null;
+}
+
+export function validateAstroFrontmatterText(fmText, cf) {
+  const errs = [];
+  for (const key of REQUIRED_ASTRO_TOP_KEYS) {
+    const keyRe = new RegExp(`^${key}:(?:[ \\t]|$)`, 'm');
+    if (!keyRe.test(fmText)) {
+      errs.push(`${cf}: Missing required Astro frontmatter field '${key}'`);
+    }
+  }
+  const pubStatus = extractFrontmatterField(fmText, 'publicationStatus');
+  if (pubStatus && !VALID_PUB_STATUSES.has(pubStatus)) {
+    errs.push(`${cf}: Invalid Astro frontmatter publicationStatus '${pubStatus}'`);
+  }
+  for (const [parentKey, subKeys] of Object.entries(REQUIRED_NESTED_OBJECT_KEYS)) {
+    const block = extractTopLevelBlock(fmText, parentKey);
+    if (!block) continue;
+    const inlinePayload = block.replace(new RegExp(`^${parentKey}:[ \\t]*`), '').trim();
+    if (inlinePayload.startsWith('{')) {
+      let parsedInline = null;
+      try {
+        parsedInline = JSON.parse(inlinePayload);
+      } catch {
+        parsedInline = null;
+      }
+      for (const sk of subKeys) {
+        if (parsedInline && typeof parsedInline === 'object') {
+          const val = parsedInline[sk];
+          if (val === undefined || val === null || (typeof val === 'string' && val.trim() === '')) {
+            errs.push(`${cf}: Missing or empty required Astro frontmatter field '${parentKey}.${sk}'`);
+          }
+        } else {
+          const flowRe = new RegExp(`['"]?${sk}['"]?[ \\t]*:[ \\t]*(?!['"]{2}[ \\t]*[,}])\\S`);
+          if (!flowRe.test(inlinePayload)) {
+            errs.push(`${cf}: Missing or empty required Astro frontmatter field '${parentKey}.${sk}'`);
+          }
+        }
+      }
+      continue;
+    }
+    for (const sk of subKeys) {
+      const skRe = new RegExp(`^[ \\t]+${sk}:(?:[ \\t]*(?!['"]{2}[ \\t]*$)\\S|[ \\t]*\\r?\\n[ \\t]{3,}\\S)`, 'm');
+      if (!skRe.test(block)) {
+        errs.push(`${cf}: Missing or empty required Astro frontmatter field '${parentKey}.${sk}'`);
+      }
+    }
+  }
+  return errs;
 }
 
 function extractFrontmatterList(fmText, key) {
@@ -172,14 +288,23 @@ export function validateSite(rootDir = ROOT) {
     }
   }
 
-  // 1. Check workspace leaks
+  // 1. Check workspace identifiers
   const checkExts = new Set(['.json', '.md', '.astro', '.ts', '.js', '.mjs', '.py']);
-  for (const sub of ['src', 'public', 'research-system']) {
+  for (const sub of ['src', 'docs', 'schemas']) {
+    for (const f of walkFiles(path.join(rootDir, sub), checkExts)) {
+      const txt = fs.readFileSync(f, 'utf-8');
+      const hit = findWorkspaceOrDriveLeak(txt);
+      if (hit) {
+        errors.push(`Workspace identifier/URL '${hit}' in ${path.relative(rootDir, f)}`);
+      }
+    }
+  }
+  for (const sub of ['public', 'research-system']) {
     for (const f of walkFiles(path.join(rootDir, sub), checkExts)) {
       const txt = fs.readFileSync(f, 'utf-8');
       const m = txt.match(WORKSPACE_LEAK_RE);
       if (m) {
-        errors.push(`Workspace identifier/URL leak '${m[0]}' in ${path.relative(rootDir, f)}`);
+        errors.push(`Workspace identifier/URL '${m[0]}' in ${path.relative(rootDir, f)}`);
       }
     }
   }
@@ -396,6 +521,8 @@ export function validateSite(rootDir = ROOT) {
     }
     caseLedgerBySlug.set(caseSlug, ledgerSlug);
 
+    errors.push(...validateAstroFrontmatterText(fmText, cf));
+
     const targetId = extractFrontmatterField(fmText, 'targetId');
     const publicationStatus = extractFrontmatterField(fmText, 'publicationStatus');
     if (!targetId) {
@@ -411,7 +538,7 @@ export function validateSite(rootDir = ROOT) {
         const tgt = openTargetsById.get(targetId);
         if (tgt && (tgt.status !== 'published_case' || tgt.case_slug !== caseSlug)) {
           errors.push(
-            `${cf}: open-questions.json target '${targetId}' must have status='published_case' and case_slug='${caseSlug}' (got status='${tgt.status}', case_slug='${tgt.case_slug}')`
+            `${cf}: open-questions.json targetId '${targetId}' must have status='published_case' and case_slug='${caseSlug}' (got status='${tgt.status}', case_slug='${tgt.case_slug}')`
           );
         }
       }
