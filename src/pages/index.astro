@@ -1,7 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
+import StoryTeaser from '../components/StoryTeaser.astro';
+import { featuredStories } from '../lib/featuredStories';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE_ACRONYM, SITE_HEADLINE, SITE_TAGLINE } from '../consts';
+import { SITE_ACRONYM, SITE_HEADLINE } from '../consts';
 import {
   computeCaseClaimStats,
   computeGlobalClaimStats,
@@ -63,114 +65,104 @@ const aiReviewedClaims =
 const openData = getOpenQuestionsData();
 const slipCatalog = getSlipCatalog();
 const sampleCitations = allCitations.filter((c) => c.record_type === 'attestation').slice(0, 6);
+const stories = featuredStories.map((story) => {
+  const item = directory.find(({ entry }) => entry.id === story.slug);
+  const citation = allCitations.find((c) => c.id === story.citation && c.case_slug === story.slug);
+  if (!item?.art || !citation?.scan.hosted_path) {
+    throw new Error(`Featured story ${story.slug} needs an article and hosted scan for ${story.citation}`);
+  }
+  return { story, word: item.d.headword, scan: citation.scan.hosted_path };
+});
+const number = new Intl.NumberFormat('en-US');
+const introduction = 'We trace familiar words through old newspapers, books, and forgotten archives. Follow the clues and see the original pages.';
+const stats = [
+  { label: 'Investigations', value: cases.length, url: '#case-directory-heading' },
+  { label: 'Antedating slips', value: slipCatalog.counts.published_slips, url: '/slips/' },
+  { label: 'Citations', value: globalStats.totalEvaluated, url: '/citations/' },
+  { label: 'Archival scans', value: globalStats.hostedScans, url: '/citations/?scan=1' },
+];
 ---
 
-<BaseLayout title={`${SITE_ACRONYM} — ${SITE_HEADLINE}`} description={SITE_TAGLINE}>
-  <section class="overview-layout home-overview" style="padding: 2.75rem 0 2rem; border-bottom: 1px solid var(--border);">
-    <div class="page-intro">
-    <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;">
-      Open-Access Historical Lexicography
-    </div>
-    <h1 style="font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.14; margin: 0.4rem 0 0.65rem; max-width: 24ch;">
-      {SITE_HEADLINE}
-    </h1>
-    <p style="font-size: 1.08rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 1.4rem;">
-      {SITE_TAGLINE} Trace every investigation across three inspectable layers: readable Articles &amp; forensic Case
-      Files, falsifiable Documentary Findings vs. Interpretive Hypotheses, and primary-source archival scans.
-    </p>
-
-    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.75rem;">
-      {articles.length > 0 && (
-        <a href="/articles/" style="background: var(--accent); color: #fff; padding: 0.6rem 1.05rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
-          Read Word Stories ({articles.length} {articles.length === 1 ? 'article' : 'articles'}) →
-        </a>
-      )}
-      <a href="/claims/" style="background: var(--ink); color: var(--bg); padding: 0.6rem 1.05rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
-        Explore Claim Index ({globalClaimStats.activeClaims} claims) →
-      </a>
-      <a href="/slips/" style="background: var(--verified); color: #fff; padding: 0.6rem 1.05rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
-        Browse Antedating Slips ({slipCatalog.counts.published_slips} slips · −{slipCatalog.counts.cumulative_max_years_saved} yrs) →
-      </a>
-      <a href="/citations/" style="border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 0.6rem 1.05rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
-        Search Citation Index ({globalStats.totalEvaluated} records) →
-      </a>
-      <a href="/open-questions/" style="border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 0.6rem 1.05rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
-        Browse Open Questions ({openData.total_targets} words)
-      </a>
-      <a href="/protocols/" style="border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 0.6rem 1.05rem; border-radius: 6px; text-decoration: none; font-size: 0.92rem;">
-        Verification Standards &amp; Protocols
-      </a>
-    </div>
-
-    </div>
-    <div class="stat-strip overview-stats">
-      <div class="stat-card">
-        <div class="stat-label">Structured Claims</div>
-        <div class="stat-value">{globalClaimStats.activeClaims}</div>
-        <div class="stat-sub">
-          {globalClaimStats.documentaryClaims} documentary · {globalClaimStats.interpretiveClaims} interpretive ({globalClaimStats.claimLedgersCount}/{cases.length} cases)
+<BaseLayout title={`${SITE_ACRONYM} — ${SITE_HEADLINE}`} description={introduction} ogImage={stories[0].scan}>
+  <section class="front-page" aria-labelledby="home-title">
+    <div class="introduction">
+      <h1 id="home-title">Investigating the unknown origins of <em>English words.</em></h1>
+      <p>{introduction}</p>
+      <form class="word-search" role="search" aria-label="Find an investigation" action="/citations/">
+        <div class="search-line">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="7.5" /><path d="m15.5 15.5 6 6"/>
+          </svg>
+          <input type="search" name="q" id="word-search" aria-label="Search a word" placeholder="Search a word…" autocomplete="off" aria-controls="word-matches" />
+          <button type="submit">Search</button>
         </div>
+        <div id="word-matches" hidden></div>
+      </form>
+      <div class="intro-links">
+        <a href="/articles/">Read word stories <span aria-hidden="true">→</span></a>
+        <a href="#case-directory-heading">Browse all investigations <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Evaluated Citations</div>
-        <div class="stat-value">{globalStats.totalEvaluated}</div>
-        <div class="stat-sub">
-          {globalStats.attestations} attestations · {globalStats.rejectedLeads} rejected leads
-        </div>
+    </div>
+    <div class="lead">
+      <h2 class="visually-hidden">Featured discovery</h2>
+      <div id="lead-story" aria-live="polite" aria-atomic="true">
+        <StoryTeaser {...stories[0]} lead={true} />
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Primary-Source Scans</div>
-        <div class="stat-value">{globalStats.hostedScans}</div>
-        <div class="stat-sub">Pre-1931 public-domain scans hosted in repo</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Verification &amp; Review</div>
-        <div class="stat-value">{globalStats.agentVerified} AI / {globalStats.humanVerified} Human</div>
-        <div class="stat-sub">
-          Claims: {globalClaimStats.byReviewStatus.human_reviewed} human · {aiReviewedClaims} AI · {globalClaimStats.byReviewStatus.unreviewed} unreviewed
-        </div>
+      <div class="story-switch" hidden>
+        <button type="button" aria-label="Previous discovery" aria-controls="lead-story" data-step="-1">←</button>
+        <button type="button" aria-label="Next discovery" aria-controls="lead-story" data-step="1">→</button>
       </div>
     </div>
   </section>
 
-  <section style="padding: 1.6rem 0 0.5rem;">
-    <div class="architecture-grid" aria-label="Three-layer evidence architecture">
-      <div class="architecture-card">
-        <div class="architecture-step">Layer 1 · Synthesis</div>
-        <h3>{cases.length} Case Files ({articles.length} {articles.length === 1 ? 'Article' : 'Articles'})</h3>
-        <p>
-          Plain-English narrative articles paired with full forensic monographs synthesizing prior scholarship,
-          chronological timelines, proof plates, and open archival gaps.
-        </p>
-        <a href="#case-directory-heading" style="font-size: 0.88rem; font-weight: 600;">Browse case files ↓</a>
-      </div>
+  <nav class="collection" aria-label="Explore the collection">
+    {stats.map(({ label, value, url }) => (
+      <a href={url}><strong>{number.format(value)}</strong> {label}</a>
+    ))}
+  </nav>
 
-      <div class="architecture-card">
-        <div class="architecture-step">Layer 2 · Propositions</div>
-        <h3>{globalClaimStats.activeClaims} Structured Claims</h3>
-        <p>
-          Discrete Documentary Findings and Interpretive Hypotheses with mandatory 3-part Evidence Boundaries,
-          non-inherited assessments, and explicit AI-vs-human review status.
-        </p>
-        <a href="/claims/" style="font-size: 0.88rem; font-weight: 600;">Search Claim Index →</a>
-      </div>
-
-      <div class="architecture-card">
-        <div class="architecture-step">Layer 3 · Primary Ink</div>
-        <h3>{globalStats.totalEvaluated} Citation Records</h3>
-        <p>
-          Atomic primary-source attestations, contextual controls, and exposed OCR/reprint ghosts backed by diplomatic
-          transcriptions, masthead checks, and {globalStats.hostedScans} hosted scans.
-        </p>
-        <a href="/citations/" style="font-size: 0.88rem; font-weight: 600;">Search Citation Index →</a>
-      </div>
+  <section class="more-stories" aria-labelledby="story-heading">
+    <div class="section-head">
+      <h2 id="story-heading">Featured word stories</h2>
+      <a href="/articles/">All stories →</a>
+    </div>
+    <div id="story-grid">
+      {stories.slice(1).map((item) => <StoryTeaser {...item} lead={false} />)}
     </div>
   </section>
 
-  <section style="padding: 1.8rem 0 1rem;">
-    <h2 id="case-directory-heading" style="font-family: var(--font-serif); font-size: 1.6rem; margin: 0;">
-      Published Case Files ({cases.length})
-    </h2>
+  <script is:inline>
+    (() => {
+      // Rotate on each visit, never while someone is reading. Without JS the
+      // first story and three companions remain available as ordinary links.
+      const lead = document.getElementById('lead-story');
+      const shelf = document.getElementById('story-grid');
+      const controls = document.querySelector('.story-switch');
+      const stories = [lead.firstElementChild, ...shelf.children];
+      const key = 'dragnet:next-discovery';
+      let current = 0;
+      function feature(index) {
+        current = (index + stories.length) % stories.length;
+        const ordered = [...stories.slice(current), ...stories.slice(0, current)];
+        lead.replaceChildren(ordered[0]);
+        shelf.replaceChildren(...ordered.slice(1));
+        try { sessionStorage.setItem(key, stories[(current + 1) % stories.length].dataset.story); } catch {}
+      }
+      let first = 0;
+      try { first = stories.findIndex(story => story.dataset.story === sessionStorage.getItem(key)); } catch {}
+      feature(Math.max(0, first));
+      controls.hidden = false;
+      for (const button of controls.querySelectorAll('button')) {
+        button.addEventListener('click', () => feature(current + Number(button.dataset.step)));
+      }
+    })();
+  </script>
+
+  <section class="investigations" aria-labelledby="case-directory-heading">
+    <div class="section-head">
+      <h2 id="case-directory-heading" tabindex="-1">All investigations</h2>
+      <a href="#how-it-works">How the research works ↓</a>
+    </div>
     <div class="directory-controls" hidden>
       <div class="directory-search" role="search" aria-label="Find a case file">
         <input class="filter-input" id="case-search" type="search" aria-label="Search case files" placeholder="Find a word or case title" />
@@ -266,10 +258,43 @@ const sampleCitations = allCitations.filter((c) => c.record_type === 'attestatio
     </div>
   </section>
 
+  <section class="research" aria-labelledby="how-it-works">
+    <div class="section-head">
+      <h2 id="how-it-works">How the research works</h2>
+      <a href="/protocols/">Verification standards →</a>
+    </div>
+    <div class="architecture-grid">
+      <div class="architecture-card">
+        <div class="architecture-step">01 · Case files</div>
+        <h3>Follow the investigation</h3>
+        <p>Each of the {number.format(cases.length)} case files brings together earlier scholarship, a timeline, and unresolved questions. {number.format(articles.length)} also have a shorter story for general readers.</p>
+        <a href="/open-questions/">Explore {number.format(openData.total_targets)} open research targets →</a>
+      </div>
+      <div class="architecture-card">
+        <div class="architecture-step">02 · Claims</div>
+        <h3>See what the evidence supports</h3>
+        <p>A printed date can establish when a word was in use. Explaining where it came from usually takes more evidence. We track {number.format(globalClaimStats.documentaryClaims)} documentary claims and {number.format(globalClaimStats.interpretiveClaims)} interpretations separately.</p>
+        <a href="/claims/">Browse {number.format(globalClaimStats.activeClaims)} active claims →</a>
+      </div>
+      <div class="architecture-card">
+        <div class="architecture-step">03 · Primary sources</div>
+        <h3>Check the original wording</h3>
+        <p>Compare transcriptions with scans and archive records. The citation index includes {number.format(globalStats.attestations)} examples of words in use and {number.format(globalStats.rejectedLeads)} rejected leads, including mistakes in machine-read text.</p>
+        <a href="/citations/?scan=1">Inspect the scans →</a>
+      </div>
+    </div>
+    <aside class="review-summary">
+      <h3>Verification and review</h3>
+      <p>AI agents help find and transcribe sources. We record a separate human verification only when a named reviewer has checked the original scan and transcription.</p>
+      <p><strong>Citations</strong> · {number.format(globalStats.agentVerified)} AI-verified · {number.format(globalStats.humanVerified)} human-verified · {number.format(globalStats.discovered)} discovered · {number.format(globalStats.externallyRecognized)} externally recognized</p>
+      <p><strong>Claims</strong> · {number.format(aiReviewedClaims)} AI-reviewed · {number.format(globalClaimStats.byReviewStatus.human_reviewed)} human-reviewed · {number.format(globalClaimStats.byReviewStatus.unreviewed)} unreviewed</p>
+    </aside>
+  </section>
+
   <section style="padding: 1.8rem 0 2.5rem;">
     <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem;">
-      <h2 style="font-family: var(--font-serif); font-size: 1.5rem; margin: 0;">Sample Records from the Citation Index</h2>
-      <a href="/citations/" style="font-size: 0.9rem;">Search &amp; filter all {globalStats.totalEvaluated} records →</a>
+      <h2 style="font-family: var(--font-serif); font-size: 1.5rem; margin: 0;">Sample citation records</h2>
+      <a href="/citations/" style="font-size: 0.9rem;">Search all {number.format(globalStats.totalEvaluated)} records →</a>
     </div>
     <div class="citation-table-wrap" role="region" aria-label="Sample citation records" tabindex="0">
       <table class="citation-table responsive-evidence-table homepage-table" role="table">
@@ -339,10 +364,14 @@ const sampleCitations = allCitations.filter((c) => c.record_type === 'attestatio
           : Number(b.dataset[field]) - Number(a.dataset[field]) || wordOrder;
       };
 
+      const tokensFor = (value: string) => value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      const matches = (item: HTMLElement, tokens: string[]) =>
+        tokens.every(token => item.dataset.caseSearch?.includes(token));
+
       const render = () => {
-        const tokens = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        const tokens = tokensFor(input.value);
         for (const item of [...cards, ...rows, ...indexItems]) {
-          item.hidden = !tokens.every(token => item.dataset.caseSearch?.includes(token));
+          item.hidden = !matches(item, tokens);
         }
         groups.forEach(group => {
           group.hidden = !Array.from(group.querySelectorAll<HTMLElement>('[data-case-search]')).some(item => !item.hidden);
@@ -350,7 +379,7 @@ const sampleCitations = allCitations.filter((c) => c.record_type === 'attestatio
         cards.slice().sort(compare).forEach(card => cardsPanel.append(card));
         rows.slice().sort(compare).forEach(row => listBody.append(row));
         const visible = cards.filter(card => !card.hidden).length;
-        counter.textContent = `${visible} of ${cards.length} case files`;
+        counter.textContent = `${visible} of ${cards.length} investigations`;
         empty.hidden = visible > 0;
         cardsPanel.hidden = view !== 'cards' || visible === 0;
         listPanel.hidden = view !== 'list' || visible === 0;
@@ -366,7 +395,77 @@ const sampleCitations = allCitations.filter((c) => c.record_type === 'attestatio
         try { localStorage.setItem(preferenceKey, view); } catch { /* Optional preference. */ }
         render();
       }));
-      input.addEventListener('input', render);
+      const form = document.querySelector<HTMLFormElement>('.word-search')!;
+      const search = form.querySelector<HTMLInputElement>('#word-search')!;
+      const results = document.getElementById('word-matches')!;
+      const heading = document.getElementById('case-directory-heading')!;
+
+      function suggest() {
+        const tokens = tokensFor(search.value);
+        results.replaceChildren();
+        results.hidden = !tokens.length;
+        if (!tokens.length) return;
+        const rank = (item: HTMLElement) => {
+          const word = item.dataset.caseWord!.toLowerCase();
+          return word === tokens.join(' ') ? 0 : word.startsWith(tokens[0]) ? 1 : 2;
+        };
+        const found = cards.filter(item => matches(item, tokens)).sort((a, b) => rank(a) - rank(b));
+        for (const card of found.slice(0, 5)) {
+          const link = document.createElement('a');
+          link.href = card.querySelector<HTMLAnchorElement>('.case-card-title a')!.href;
+          link.textContent = card.dataset.caseWord!;
+          const hint = document.createElement('span');
+          hint.textContent = card.dataset.caseArticle === '1' ? 'Word story →' : 'Case file →';
+          link.append(hint);
+          results.append(link);
+        }
+        if (!found.length) {
+          const archive = document.createElement('a');
+          archive.href = '/citations/?q=' + encodeURIComponent(search.value.trim());
+          archive.textContent = 'No investigation found. Search citations →';
+          results.append(archive);
+        }
+      }
+      search.addEventListener('input', suggest);
+      search.addEventListener('focus', suggest);
+      form.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !results.hidden) {
+          event.preventDefault();
+          search.focus();
+          results.hidden = true;
+        }
+        if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+        event.preventDefault();
+        if (results.hidden) suggest();
+        const options = [search, ...results.querySelectorAll('a')];
+        const active = options.findIndex(el => document.activeElement === el);
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        options[(active + step + options.length) % options.length].focus();
+      });
+      // Safari may focus <main> on mousedown, hiding a suggestion before
+      // its click fires. Keep focus in the field for pointer selections.
+      results.addEventListener('mousedown', event => event.preventDefault());
+      form.addEventListener('focusout', event => {
+        if (!form.contains(event.relatedTarget as Node | null)) results.hidden = true;
+      });
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        input.value = search.value.trim();
+        render();
+        results.hidden = true;
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView();
+      });
+      document.querySelectorAll('a[href="#case-directory-heading"], a[href="/#case-directory-heading"]').forEach(link => {
+        link.addEventListener('click', () => {
+          input.value = search.value = '';
+          render();
+        });
+      });
+      input.addEventListener('input', () => {
+        search.value = input.value;
+        render();
+      });
       sort.addEventListener('change', render);
       bar.hidden = false;
       render();
@@ -375,6 +474,160 @@ const sampleCitations = allCitations.filter((c) => c.record_type === 'attestatio
 </BaseLayout>
 
 <style>
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .front-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(2.2rem, 6vw, 5.5rem);
+    padding: clamp(2rem, 3.3vw, 3rem) 0;
+  }
+  .introduction, .lead { min-width: 0; }
+  h1 {
+    font: 700 clamp(2.4rem, 4.25vw, 3.85rem)/1.06 var(--font-serif);
+    letter-spacing: -0.036em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h1 em { color: var(--accent); white-space: nowrap; }
+  .introduction p {
+    font-size: clamp(1rem, 1.3vw, 1.13rem);
+    line-height: 1.58;
+    max-width: 51ch;
+    margin: 1.3rem 0 1.65rem;
+    color: var(--ink-muted);
+  }
+  .word-search { position: relative; max-width: 32rem; }
+  .search-line {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.28rem 0.28rem 0.28rem 0.95rem;
+    background: var(--surface);
+    color: var(--ink-muted);
+    border: 1px solid #a69d8d;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px #32170708;
+  }
+  .search-line:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .search-line input { flex: 1; min-width: 0; font: inherit; color: var(--ink); border: 0; background: transparent; outline: none; padding: 0; }
+  .search-line button {
+    padding: 0 1.35rem;
+    min-height: 44px;
+    font: 600 0.93rem var(--font-sans);
+    color: white;
+    background: var(--accent);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .search-line button:hover { background: #6d210f; }
+  #word-matches {
+    position: absolute;
+    top: calc(100% + 6px);
+    inset-inline: 0;
+    z-index: 5;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    box-shadow: 0 10px 24px #271d1124;
+  }
+  #word-matches :global(a) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    font: 700 1.04rem var(--font-serif);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  #word-matches :global(a:hover), #word-matches :global(a:focus-visible) { background: var(--surface-alt); }
+  #word-matches :global(span) { font: 500 0.78rem var(--font-sans); color: var(--accent); white-space: nowrap; }
+  .intro-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin-top: 1.05rem; }
+  .intro-links a, .section-head a, .architecture-card a { font-size: 0.91rem; font-weight: 600; text-decoration: none; }
+  .intro-links a:hover, .section-head a:hover, .architecture-card a:hover { text-decoration: underline; }
+  .lead { position: relative; }
+  .story-switch { position: absolute; right: 0; bottom: -0.45rem; display: flex; gap: 0.45rem; }
+  .story-switch button {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #b5a991;
+    background: transparent;
+    font-size: 1.25rem;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .story-switch button:hover { background: var(--surface-alt); color: var(--accent); border-color: var(--accent); }
+  .collection {
+    border-block: 1px solid #b6ab99;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 1.05rem 0;
+  }
+  .collection a {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+    font-weight: 500;
+  }
+  .collection a + a { border-left: 1px solid var(--border); }
+  .collection strong { font: 700 1.67rem/1.22 var(--font-serif); color: var(--ink); }
+  .collection a:hover, .collection a:hover strong { color: var(--accent); }
+  .more-stories, .investigations { padding: 2rem 0 2.4rem; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.55rem; flex-wrap: wrap; }
+  .section-head h2 { font: 700 clamp(1.55rem, 2.35vw, 2.1rem)/1.2 var(--font-serif); letter-spacing: -0.02em; margin: 0; scroll-margin-top: 1.3rem; }
+  .section-head a { white-space: nowrap; }
+  #story-grid { margin-top: 1.1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2.4vw, 2rem); }
+  #story-grid > :global(article:nth-child(n+4)) { display: none; }
+  .investigations, .research { border-top: 3px double var(--ink); }
+  .research { padding-top: 2rem; }
+  .architecture-card { display: flex; flex-direction: column; }
+  .architecture-card a { margin-top: auto; align-self: flex-start; }
+  @media (min-width: 56rem) {
+    .homepage-table th:first-child { min-width: 9rem; }
+    .homepage-table th:nth-child(2) { min-width: 5.5rem; }
+    .homepage-table th:last-child { min-width: 10rem; }
+  }
+  .review-summary { background: var(--surface-alt); padding: 1rem 1.3rem; margin: 1rem 0; }
+  .review-summary h3 { font: 700 1.22rem var(--font-serif); margin: 0 0 0.45rem; }
+  .review-summary p { font-size: 0.9rem; margin: 0.3rem 0; }
+  @media (max-width: 62rem) {
+    .front-page { gap: 2rem; }
+    .collection a { gap: 0.3rem; font-size: 0.84rem; }
+    .collection strong { font-size: 1.38rem; }
+    .intro-links { gap: 0.4rem 1rem; }
+    .intro-links a { font-size: 0.83rem; }
+  }
+  @media (max-width: 49rem) {
+    .front-page { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.6rem 0 2rem; }
+    h1 { font-size: clamp(2.15rem, 7.9vw, 3.15rem); text-wrap: pretty; }
+    .introduction p { margin: 0.85rem 0 1.05rem; font-size: 0.97rem; line-height: 1.5; max-width: 63ch; }
+    .word-search { max-width: none; }
+    .intro-links { margin-top: 0.75rem; }
+    .collection { grid-template-columns: repeat(2, 1fr); row-gap: 1rem; }
+    .collection a:nth-child(3) { border-left: 0; }
+    #story-grid { grid-template-columns: 1fr; gap: 1.7rem; }
+    .more-stories, .investigations { padding: 1.5rem 0; }
+    .section-head a { font-size: 0.82rem; }
+    .search-line button { padding-inline: 1rem; }
+    .story-switch button { width: 44px; height: 44px; }
+    .story-switch { bottom: -0.6rem; }
+  }
+  @media (max-width: 32rem) {
+    .collection a { flex-direction: column; gap: 0.1rem; align-items: center; }
+    .intro-links { justify-content: space-between; gap: 0.35rem; }
+    .intro-links a { font-size: 0.8rem; }
+    .section-head h2 { font-size: 1.38rem; }
+  }
   .directory-controls { display: flex; flex-wrap: wrap; gap: 0.65rem 1rem; align-items: center; margin: 1rem 0; }
   .directory-search { display: flex; flex: 1 1 16rem; min-width: 0; }
   .directory-search input { width: 100%; }

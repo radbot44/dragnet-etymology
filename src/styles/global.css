@@ -65,7 +65,7 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 1rem;
 }
 
@@ -73,14 +73,15 @@ a:hover {
   text-decoration: none;
   color: var(--ink);
   display: flex;
-  align-items: baseline;
-  gap: 0.65rem;
+  align-items: center;
+  gap: 1rem;
   flex-wrap: wrap;
 }
 
 .brand-acronym {
   font-family: var(--font-serif);
-  font-size: 1.7rem;
+  font-size: 2.05rem;
+  line-height: 1.2;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--accent);
@@ -92,7 +93,11 @@ a:hover {
 }
 
 .brand-expanded {
-  font-size: 0.85rem;
+  font-size: 0.69rem;
+  line-height: 1.4;
+  max-width: 25ch;
+  padding-left: 1rem;
+  border-left: 1px solid var(--border);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
@@ -100,6 +105,7 @@ a:hover {
 
 .nav-links {
   display: flex;
+  align-items: center;
   gap: 1.2rem;
   font-size: 0.92rem;
   font-weight: 600;
@@ -112,6 +118,47 @@ a:hover {
 
 .nav-links a:hover {
   color: var(--accent);
+}
+
+.home-header .container, .container.home-content { max-width: 1320px; }
+.research-menu { position: relative; }
+.research-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+.research-menu summary::-webkit-details-marker { display: none; }
+.research-menu[open] summary, .research-menu summary:hover { color: var(--accent); }
+.research-menu[open] svg { transform: rotate(180deg); }
+.research-menu > div {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 20;
+  min-width: 13rem;
+  padding: 0.45rem;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px #21191120;
+}
+.nav-links .research-menu a { display: block; padding: 0.6rem 0.75rem; }
+.research-menu a:hover { background: var(--surface-alt); }
+.nav-links .narrow-nav, .nav-links .research-menu .narrow-nav { display: none; }
+@media (max-width: 58rem) {
+  .brand-expanded { display: none; }
+}
+@media (max-width: 45rem) {
+  .nav-links .wide-nav { display: none; }
+  .nav-links .narrow-nav, .nav-links .research-menu .narrow-nav { display: block; }
+  .brand-acronym { font-size: 1.6rem; }
+}
+@media (max-width: 21rem) {
+  .brand-acronym { font-size: 1.35rem; }
 }
 
 /* Hero & Cards */

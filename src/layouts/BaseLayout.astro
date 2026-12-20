@@ -30,6 +30,13 @@ const active = (path: string) =>
       currentPath.startsWith(path + '/') ||
       (path === '/protocols' && currentPath === '/about');
 const canonicalUrl = new URL(props.canonicalPath ?? Astro.url.pathname, Astro.site).toString();
+const researchLinks = [
+  ['/citations/', 'Citation index'],
+  ['/claims/', 'Claim index'],
+  ['/open-questions/', 'Open questions'],
+  ['/protocols/', 'Methodology'],
+  ['/submit/', 'Submit evidence'],
+];
 ---
 
 <!doctype html>
@@ -42,27 +49,35 @@ const canonicalUrl = new URL(props.canonicalPath ?? Astro.url.pathname, Astro.si
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header">
+    <header class:list={['site-header', { 'home-header': currentPath === '/' }]}>
       <div class="container header-inner">
         <a href="/" class="brand-link">
           <span class="brand-acronym">DRA<span class="brand-lowercase">g</span>NE<span class="brand-lowercase">t</span></span>
           <span class="brand-expanded">{SITE_EXPANDED}</span>
         </a>
         <nav class="nav-links" aria-label="Primary">
-          <a href="/articles/" aria-current={active('/articles') ? (currentPath === '/articles' ? 'page' : 'location') : undefined}>Articles</a>
-          <a href="/" aria-current={active('/') ? (currentPath === '/' ? 'page' : 'location') : undefined}>Case Files</a>
-          <a href="/slips/" aria-current={active('/slips') ? (currentPath === '/slips' ? 'page' : 'location') : undefined}>Antedating Slips</a>
-          <a href="/claims/" aria-current={active('/claims') ? (currentPath === '/claims' ? 'page' : 'location') : undefined}>Claim Index</a>
-          <a href="/citations/" aria-current={active('/citations') ? (currentPath === '/citations' ? 'page' : 'location') : undefined}>Citation Index</a>
-          <a href="/open-questions/" aria-current={active('/open-questions') ? (currentPath === '/open-questions' ? 'page' : 'location') : undefined}>Open Questions</a>
-          <a href="/protocols/" aria-current={active('/protocols') ? (currentPath === '/protocols' ? 'page' : 'location') : undefined}>Methodology</a>
-          <a href="/submit/" aria-current={active('/submit') ? (currentPath === '/submit' ? 'page' : 'location') : undefined}>Submit</a>
-          <a href={SITE_GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="/articles/" aria-current={active('/articles') ? 'page' : undefined}>Word stories</a>
+          <a class="wide-nav" href="/#case-directory-heading" aria-current={active('/') ? 'location' : undefined}>Investigations</a>
+          <a class="wide-nav" href="/slips/" aria-current={active('/slips') ? 'location' : undefined}>Antedating slips</a>
+          <details class="research-menu">
+            <summary>
+              <span class="wide-nav">Research</span><span class="narrow-nav">Menu</span>
+              <svg width="13" height="9" viewBox="0 0 13 9" aria-hidden="true"><path d="M1 1.5 6.5 7 12 1.5" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
+            </summary>
+            <div>
+              <a class="narrow-nav" href="/#case-directory-heading">Investigations</a>
+              <a class="narrow-nav" href="/slips/">Antedating slips</a>
+              {researchLinks.map(([url, label]) => (
+                <a href={url} aria-current={active(url.slice(0, -1)) ? 'location' : undefined}>{label}</a>
+              ))}
+              <a href={SITE_GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </details>
         </nav>
       </div>
     </header>
 
-    <main class="container" id="main-content" tabindex="-1">
+    <main class:list={['container', { 'home-content': currentPath === '/' }]} id="main-content" tabindex="-1">
       <slot />
     </main>
 
@@ -81,5 +96,22 @@ const canonicalUrl = new URL(props.canonicalPath ?? Astro.url.pathname, Astro.si
         </div>
       </div>
     </footer>
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>('.research-menu');
+      if (menu) {
+        document.addEventListener('click', (event) => {
+          if (event.target instanceof Element && !menu.querySelector('summary')?.contains(event.target)) menu.open = false;
+        });
+        document.addEventListener('focusin', (event) => {
+          if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && menu.open) {
+            menu.open = false;
+            menu.querySelector('summary')?.focus();
+          }
+        });
+      }
+    </script>
   </body>
 </html>

@@ -5,9 +5,25 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateSite } from '../scripts/validate-site.mjs';
+import { featuredStories } from '../src/lib/featuredStories.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
+
+test('homepage stories have distinct articles, linked scans and valid clipping bounds', () => {
+  assert.ok(featuredStories.length >= 4, 'The lead and three companion stories must be distinct');
+  assert.equal(new Set(featuredStories.map(s => s.slug)).size, featuredStories.length);
+  for (const story of featuredStories) {
+    const article = fs.readFileSync(path.join(ROOT, 'src/content/articles', story.slug + '.md'), 'utf8');
+    const ledger = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/ledgers', story.slug + '.json'), 'utf8'));
+    const source = ledger.citations.find(c => c.id === story.citation);
+    assert.ok(source?.scan?.hosted_path, story.citation);
+    assert.ok(article.includes('/citations/' + source.slug + '/'), story.citation);
+    for (const [x, y, w, h] of [story.page, story.excerpt]) {
+      assert.ok(x >= 0 && y >= 0 && w > 0 && h > 0 && x + w <= 1200 && y + h <= 825, story.slug);
+    }
+  }
+});
 
 test('plain-English articles collection passes full site, citation, R2 scan, and claim validation', () => {
   const res = validateSite(ROOT);

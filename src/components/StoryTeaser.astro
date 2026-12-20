@@ -1,0 +1,135 @@
+---
+import type { Clipping, featuredStories } from '../lib/featuredStories';
+
+interface Props {
+  story: (typeof featuredStories)[number];
+  scan: string;
+  word: string;
+  lead: boolean;
+}
+const { story, scan, word, lead } = Astro.props;
+const href = `/cases/${story.slug}/`;
+const crop = ([x, y, width, height]: Clipping) => ({
+  '--ratio': `${width} / ${height}`,
+  '--size': `${120000 / width}%`,
+  '--x': `${-100 * x / width}%`,
+  '--y': `${-100 * y / height}%`,
+});
+---
+
+<article class="story" data-story={story.slug}>
+  <a class="clippings" href={scan} aria-haspopup="dialog" aria-label={`Zoom scan. ${story.detail}. ${story.credit}.`}>
+    {[story.page, story.excerpt].map((rect, i) => (
+      <span class={i === 0 ? 'page' : 'excerpt'} style={crop(rect)}>
+        <img src={scan} alt="" width="2400" height="1650" loading={lead ? 'eager' : 'lazy'} decoding="async" />
+      </span>
+    ))}
+    <span class="zoom">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <circle cx="10" cy="10" r="7" /><path d="m15.5 15.5 6 6M10 7v6M7 10h6"/>
+      </svg>
+    </span>
+  </a>
+  <div class="story-meta">
+    <span class="word"><span class="featured-label">Featured discovery · </span>{word}</span>
+    <a class="credit" href={`/citations/${story.citation.toLowerCase()}/`}>{story.credit}</a>
+  </div>
+  <h3><a href={href}>{story.title}</a></h3>
+  <p>{story.teaser}</p>
+  <a class="read-story" href={href}>Read the story <span aria-hidden="true">→</span></a>
+</article>
+
+<style>
+  .story { min-width: 0; }
+  :global(#story-grid) .story { display: flex; flex-direction: column; }
+  :global(#story-grid) .read-story { align-self: flex-start; margin-top: auto; }
+  .clippings {
+    display: block;
+    aspect-ratio: 2.12;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: radial-gradient(ellipse at 55% 20%, #eee2c7, #c9b592);
+    box-shadow: inset 0 0 0 1px #34231721;
+    border-radius: 5px;
+  }
+  .page, .excerpt {
+    position: absolute;
+    overflow: hidden;
+    aspect-ratio: var(--ratio);
+    background: #eee8da;
+    box-shadow: 0 3px 10px #2a1d0c44, 0 12px 25px #34231026;
+  }
+  .page { width: 47%; left: 3%; top: -6%; transform: rotate(-8deg); }
+  .excerpt { width: 63%; right: 3%; top: 10%; transform: rotate(3deg); }
+  .clippings img {
+    position: absolute;
+    width: var(--size);
+    height: auto;
+    max-width: none;
+    left: var(--x);
+    top: var(--y);
+    filter: sepia(0.32) contrast(0.95);
+  }
+  .page img { filter: sepia(0.48) contrast(0.86); }
+  [data-story="gimmick"] .excerpt { width: 57%; right: 5%; top: -6%; transform: rotate(2.5deg); }
+  [data-story="gimmick"] .page { top: -11%; width: 48%; }
+  [data-story="hootenanny"] .page { top: -1%; width: 46%; left: 4%; }
+  [data-story="hootenanny"] .excerpt { width: 53%; right: 5%; top: 6%; }
+  [data-story="joystick"] .clippings { background: linear-gradient(120deg, #b6b9a8, #d9d6c3); }
+  [data-story="joystick"] .page { top: 3%; width: 39%; left: 4%; }
+  [data-story="joystick"] .excerpt { top: 14%; right: 2%; transform: rotate(4deg); }
+  [data-story="bogus"] .clippings { background: linear-gradient(140deg, #ded6bb, #b9b296); }
+  [data-story="bogus"] .excerpt { top: 12%; width: 68%; }
+  [data-story="phoney"] .clippings { background: linear-gradient(140deg, #b89177, #ebd4ae); }
+  [data-story="phoney"] .excerpt { top: 14%; }
+  .zoom {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    bottom: 0.6rem;
+    right: 0.6rem;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid #211b1438;
+    box-shadow: 0 1px 5px #22170e26;
+  }
+  .clippings:is(:hover, :focus-visible) .zoom { background: var(--accent); color: white; }
+  .story-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.55rem;
+    margin: 0.85rem 0 0.35rem;
+    line-height: 1.4;
+  }
+  .word {
+    font: 700 0.75rem/1.5 var(--font-mono);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .credit { color: var(--ink-muted); font: italic 0.84rem/1.4 var(--font-serif); text-decoration: none; }
+  .credit:hover { text-decoration: underline; }
+  h3 { font: 700 clamp(1.27rem, 1.75vw, 1.55rem)/1.19 var(--font-serif); margin: 0; text-wrap: pretty; }
+  h3 a { text-decoration: none; color: var(--ink); }
+  h3 a:hover { color: var(--accent); }
+  p { font-size: 0.92rem; color: var(--ink-muted); line-height: 1.55; margin: 0.48rem 0; }
+  .read-story { font-weight: 650; font-size: 0.91rem; text-underline-offset: 4px; }
+  .featured-label { display: none; }
+  :global(#lead-story) .featured-label { display: inline; }
+  :global(#lead-story) h3 { font-size: clamp(1.45rem, 2.15vw, 1.92rem); }
+  :global(#lead-story) p { font-size: 1rem; }
+  :global(#lead-story) .story-meta { margin-top: 1rem; }
+  @media (max-width: 55rem) {
+    :global(#lead-story) p { font-size: 0.92rem; }
+  }
+  @media (max-width: 40rem) {
+    :global(#lead-story) .credit { font-size: 0.8rem; }
+    :global(#lead-story) .story-meta { margin-top: 0.65rem; }
+  }
+</style>
