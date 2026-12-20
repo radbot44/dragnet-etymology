@@ -23,6 +23,7 @@ interface Props {
 
 const props = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const editorialWidth = currentPath === '/' || currentPath === '/articles';
 const active = (path: string) =>
   path === '/'
     ? currentPath === '/' || currentPath.startsWith('/cases/')
@@ -49,8 +50,8 @@ const researchLinks = [
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class:list={['site-header', { 'home-header': currentPath === '/' }]}>
-      <div class="container header-inner">
+    <header class="site-header">
+      <div class:list={['container header-inner', { 'editorial-width': editorialWidth }]}>
         <a href="/" class="brand-link">
           <span class="brand-acronym">DRA<span class="brand-lowercase">g</span>NE<span class="brand-lowercase">t</span></span>
           <span class="brand-expanded">{SITE_EXPANDED}</span>
@@ -77,7 +78,7 @@ const researchLinks = [
       </div>
     </header>
 
-    <main class:list={['container', { 'home-content': currentPath === '/' }]} id="main-content" tabindex="-1">
+    <main class:list={['container', { 'editorial-width': editorialWidth }]} id="main-content" tabindex="-1">
       <slot />
     </main>
 

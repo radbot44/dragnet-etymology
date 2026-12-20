@@ -1,89 +1,170 @@
 ---
 import { getCollection } from 'astro:content';
+import StoryClipping from '../../components/StoryClipping.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE_ACRONYM } from '../../consts';
 import { computeCaseClaimStats, getClaimsForCase, hasClaimLedger } from '../../lib/claims';
+import { articleStories } from '../../lib/featuredStories';
 import { computeLedgerStats, getLedgerBySlug } from '../../lib/ledgers';
 
-const articles = (await getCollection('articles')).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
+const articles = await getCollection('articles');
 const cases = await getCollection('cases');
 const caseBySlug = new Map(cases.map((c) => [c.id, c]));
+const designs = new Map(articleStories.map((story, order) => [story.slug, { story, order }]));
 
-const cards = articles
-  .map((art) => {
-    const caseEntry = caseBySlug.get(art.data.caseSlug);
-    if (!caseEntry) return null;
-    const ledger = getLedgerBySlug(caseEntry.data.ledgerSlug);
-    const st = computeLedgerStats(ledger.citations);
-    const clm = hasClaimLedger(caseEntry.data.ledgerSlug)
-      ? computeCaseClaimStats(getClaimsForCase(caseEntry.data.ledgerSlug, { includeNonActive: false }))
-      : null;
-    const heroCert = ledger.citations.find((c) => c.id === art.data.heroCertId) ?? null;
-    return {
-      art,
-      caseEntry,
-      st,
-      clm,
-      heroScan: heroCert?.scan?.hosted_path ?? null,
-      heroCaption: heroCert ? `${heroCert.date_display} · ${heroCert.source_publication.split('[')[0].trim()}` : '',
-    };
-  })
-  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+const cards = articles.map(({ data }) => {
+  const entry = caseBySlug.get(data.caseSlug);
+  if (!entry) throw new Error(`Missing case for article ${data.caseSlug}`);
+  const { ledgerSlug, caseNumber } = entry.data;
+  const { citations } = getLedgerBySlug(ledgerSlug);
+  const design = designs.get(data.caseSlug);
+  // A new article is browsable immediately, even before its editorial pass.
+  const sourceId = design?.story.citation ?? data.heroCertId;
+  const source = citations.find(c => c.id === sourceId);
+  if (!source?.scan?.hosted_path) throw new Error(`Missing article scan for ${data.caseSlug}: ${sourceId}`);
+  return {
+    data, caseNumber, source, scan: source.scan.hosted_path,
+    story: design?.story,
+    order: design?.order ?? -1,
+    href: `/cases/${entry.id}/`,
+    stats: computeLedgerStats(citations),
+    claims: hasClaimLedger(ledgerSlug)
+      ? computeCaseClaimStats(getClaimsForCase(ledgerSlug, { includeNonActive: false })).activeClaims
+      : null,
+  };
+}).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.order - b.order);
+
+const alphabetized = [...articles].sort((a, b) => a.data.headword.localeCompare(b.data.headword, 'en'));
+const description = 'Trace the surprising histories of familiar words through newspaper clippings, old books, and handwritten letters.';
 ---
 
-<BaseLayout
-  title={`Word Stories & Readable Articles | ${SITE_ACRONYM}`}
-  description="Plain-English archival word histories backed by three-panel primary newspaper scans, structured SHA-256 claim ledgers, and copy-ready dictionary slips."
->
-  <section class="hero" style="padding: 2.4rem 0 1.8rem;">
-    <div class="hero-eyebrow">Archival Word Stories · Plain-English Edition</div>
-    <h1>Readable Word Histories, Backed by Primary Ink</h1>
-    <p>
-      Every story below translates a full DRAgNEt forensic investigation into a clean narrative read—without dropping a
-      single receipt. Click any underlined newspaper or book inside an article to inspect its original pre-1931 page
-      scan, or toggle directly into the underlying Forensic Monograph and OED/ADS-L Submission Slips.
-    </p>
-  </section>
-
-  <section style="padding: 2rem 0 3rem;">
-    <div class="articles-feature-list">
-      {cards.map(({ art, caseEntry, st, clm, heroScan, heroCaption }) => (
-        <article class="article-feature-card">
-          <div class="article-feature-copy">
-            <div class="reader-article-kicker">
-              <span>{caseEntry.data.caseNumber} · Headword: <strong>{art.data.headword}</strong></span>
-              <span class="badge">{art.data.readingMinutes} min read</span>
-              <span class="badge badge-ver-agent_verified">{st.hostedScans} scans · {st.totalEvaluated} citations</span>
-            </div>
-            <h2 class="article-feature-title">
-              <a href={`/cases/${caseEntry.id}/`}>{art.data.title}</a>
-            </h2>
-            <p class="article-feature-deck">{art.data.deck}</p>
-            <div class="article-feature-actions">
-              <a href={`/cases/${caseEntry.id}/`} class="copy-btn" style="text-decoration: none;">
-                Read article →
-              </a>
-              <a href={`/cases/${caseEntry.id}/?view=monograph`} class="slip-copy-btn" style="text-decoration: none;">
-                Forensic monograph ({clm ? `${clm.activeClaims} claims` : `${st.attestations} attestations`})
-              </a>
-              <a href={`/cases/${caseEntry.id}/?view=slips`} class="slip-copy-btn" style="text-decoration: none;">
-                Lexicographer slips
-              </a>
-            </div>
-          </div>
-
-          {heroScan && (
-            <div class="article-feature-plate">
-              <a href={heroScan} aria-haspopup="dialog">
-                <img src={heroScan} alt={`Archival proof scan for ${art.data.headword}`} loading="lazy" />
-              </a>
-              <a href={`/cases/${caseEntry.id}/`} class="article-feature-plate-cap">{heroCaption}</a>
-            </div>
+<BaseLayout title={`Word stories | ${SITE_ACRONYM}`} description={description} ogImage={cards[0]?.scan}>
+  <div class="stories">
+    <header class="intro">
+      <div>
+        <h1>Word <em>stories</em></h1>
+        <p>Explore the history of a word. Zoom in on any clipping to see the original page.</p>
+      </div>
+      <select id="word-jump" aria-label="Jump to a word" hidden>
+        <option value="">Jump to a word</option>
+        {alphabetized.map(({ data }) => <option value={data.caseSlug}>{data.headword}</option>)}
+      </select>
+    </header>
+    <div class="grid">
+      {cards.map(({ data, caseNumber, source, scan, story, href, stats, claims }, index) => (
+        <article id={data.caseSlug} tabindex="-1" aria-labelledby={`title-${data.caseSlug}`}>
+          {story ? (
+            <StoryClipping {story} {scan} lead={index < 2} />
+          ) : (
+            <a class="full-scan" href={scan} aria-haspopup="dialog">
+              <img src={scan} alt={`Zoom archival scan for ${data.headword}`} loading={index < 2 ? 'eager' : 'lazy'} />
+            </a>
           )}
+          <div class="byline">
+            <span class="word">{data.headword} <span>· {data.readingMinutes} min read</span></span>
+            <a class="credit" href={`/citations/${source.slug}/`}>
+              {story?.credit ?? `${source.source_publication.split('[')[0].trim()}, ${source.date_display}`}
+            </a>
+          </div>
+          <h2 id={`title-${data.caseSlug}`}><a href={href}>{story?.title ?? data.title}</a></h2>
+          <p>{story?.teaser ?? data.deck}</p>
+          <footer>
+            <a class="read" href={href} aria-label={`Read the story of ${data.headword}`}>Read the story →</a>
+            <a href={`${href}?view=monograph`} title={`${caseNumber} · ${claims ?? stats.attestations} ${claims === null ? 'attestations' : 'claims'} · ${stats.hostedScans} scans · ${stats.totalEvaluated} citations`}>Monograph</a>
+            <a href={`${href}?view=slips`}>Slips</a>
+          </footer>
         </article>
       ))}
     </div>
-  </section>
+  </div>
 </BaseLayout>
+
+<script>
+  const jump = document.querySelector<HTMLSelectElement>('#word-jump');
+  if (jump) {
+    jump.hidden = false;
+    jump.addEventListener('change', () => {
+      const story = document.getElementById(jump.value);
+      if (!story) return;
+      story.focus({ preventScroll: true });
+      story.scrollIntoView({ block: 'start' });
+      jump.value = '';
+    });
+  }
+</script>
+
+<style>
+  .stories { margin: 0 auto; padding-bottom: 3rem; }
+  .intro, .byline, footer {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+  }
+  .intro {
+    align-items: end;
+    padding-block: clamp(1.6rem, 3.5vw, 3rem) 1.6rem;
+    gap: 1rem;
+    border-bottom: 1px solid #b6ab99;
+  }
+  h1, h2 { margin: 0; font-family: var(--font-serif); }
+  h1 { font-size: clamp(2.4rem, 4.2vw, 3.65rem); line-height: 1.08; letter-spacing: -0.035em; }
+  h1 em, h2 a:hover, footer a:hover { color: var(--accent); }
+  .intro p { margin: 0.6rem 0 0; }
+  select {
+    background: var(--surface);
+    color: var(--ink);
+    font: 500 1rem var(--font-sans);
+    min-height: 44px;
+    max-width: 100%;
+    border-radius: 5px;
+    border: 1px solid #b6ab99;
+    padding-inline: 0.7rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.6rem, 3.6vw, 3.2rem);
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-block: 1.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .full-scan img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2.12;
+    object-fit: contain;
+    background: var(--surface-alt);
+    border-radius: 5px;
+  }
+  .byline { margin: 0.9rem 0 0.45rem; }
+  .word {
+    font: 700 0.78rem/1.5 var(--font-mono);
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .word span { color: var(--ink-muted); letter-spacing: normal; font-weight: 400; text-transform: none; }
+  .credit { font: italic 0.87rem/1.4 var(--font-serif); color: var(--ink-muted); text-decoration: none; }
+  .credit:hover, footer a:hover { text-decoration: underline; }
+  h2 { font-size: clamp(1.55rem, 2.3vw, 2rem); line-height: 1.16; letter-spacing: -0.016em; text-wrap: pretty; }
+  h2 a { color: var(--ink); text-decoration: none; }
+  p { color: var(--ink-muted); margin: 0.6rem 0 1rem; line-height: 1.55; }
+  footer { margin-top: auto; justify-content: flex-start; }
+  footer a { font-size: 0.85rem; font-weight: 500; color: var(--ink-muted); text-decoration: none; }
+  footer .read { font-size: 0.95rem; font-weight: 650; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; margin-right: auto; }
+  @media (max-width: 52rem) {
+    .stories { max-width: 37rem; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    article { padding-block: 1.5rem; }
+    p { font-size: 0.94rem; }
+    .byline { gap: 0.15rem 0.65rem; margin-top: 0.7rem; }
+    footer { column-gap: 0.7rem; }
+    select { width: 100%; }
+  }
+</style>

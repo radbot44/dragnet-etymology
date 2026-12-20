@@ -1,14 +1,15 @@
-// The source plate stays intact. Each rectangle is [left, top, width, height]
-// on a 1200 × 825 reference view of the original 2400 × 1650 scan.
+// Rectangles are [left, top, width, height] on the entire scan displayed
+// at 1200px wide, preserving its original aspect ratio.
 export type Clipping = [number, number, number, number];
 
-interface Story {
+export interface Story {
   slug: string;
   citation: string;
   title: string;
   teaser: string;
   credit: string;
   detail: string;
+  scanSize?: [number, number];
   page: Clipping;
   excerpt: Clipping;
 }
@@ -64,4 +65,60 @@ export const featuredStories: Story[] = [
     page: [79, 216, 308, 534],
     excerpt: [503, 450, 623, 335],
   },
+];
+
+// The directory can illustrate more stories than the homepage rotation.
+export const articleStories: Story[] = [
+  {
+    slug: 'gadget',
+    citation: 'CERT-3400-204',
+    title: 'Gadget was twenty, with dark hair and hazel eyes.',
+    teaser: 'In 1878, three Royal Navy sailors placed a personal ad under the names Rum, Gadget, and Tobacco. Ten years earlier, glassmakers had a gadget of their own.',
+    credit: 'The London Reader, 1878',
+    detail: 'An illustrated magazine cover and a personal ad from three sailors named Rum, Gadget, and Tobacco',
+    page: [747, 83, 188, 257],
+    excerpt: [664, 427, 421, 88],
+  },
+  {
+    slug: 'skulduggery',
+    citation: 'CERT-2400-121',
+    title: 'The letter to Lincoln saved the skulduggery for last.',
+    teaser: 'In an 1859 postscript, Joseph Medill asked Lincoln to pass along a warning about “skulduggery with the public moneys.” How did a Scottish word for a church scandal get there?',
+    credit: 'Joseph Medill to Abraham Lincoln, 1859',
+    detail: 'An envelope addressed to Abraham Lincoln and Joseph Medill’s handwritten warning about skulduggery',
+    scanSize: [1200, 1521],
+    page: [409, 378, 381, 216],
+    excerpt: [211, 1228, 777, 254],
+  },
+  {
+    slug: 'grifter',
+    citation: 'CERT-2100-112',
+    title: 'What’s the difference between a grifter and a grafter?',
+    teaser: '“Booster” O’Reilly had an answer. One took your money in a rigged game. The other simply grabbed it. In St. Louis in 1904, both made the front page.',
+    credit: 'St. Louis Post-Dispatch, 1904',
+    detail: 'The front page announcing that “Grifters” and “Grafters” are near exposure',
+    page: [123, 201, 215, 448],
+    excerpt: [582, 395, 300, 350],
+  },
+  {
+    slug: 'jinx',
+    citation: 'CERT-2800-206',
+    title: 'On Friday the 13th, Boston got a double jinx.',
+    teaser: 'A Boston paper blamed the day’s mishaps on an evil spirit. Its headline promised a “Double Jinx.” A few lines down, the writer was already punning on “high jinks.”',
+    credit: 'Boston American, 1909',
+    detail: 'A Friday the 13th headline announcing the Day of the Double Jinx',
+    page: [116, 209, 210, 401],
+    excerpt: [597, 270, 541, 338],
+  },
+  {
+    slug: 'the-whole-nine-yards',
+    citation: 'CERT-3600-117',
+    title: 'Sometimes the whole nine yards was only six.',
+    teaser: 'A Kentucky correspondent promised readers “the whole six yards” in 1912. Nine years later, a sports editor found the perfect headline for a six-team baseball league.',
+    credit: 'The Spartanburg Herald, 1921',
+    detail: 'The sports page and the baseball roundup headlined “The Whole Six Yards of It”',
+    page: [410, 83, 354, 465],
+    excerpt: [802, 98, 360, 308],
+  },
+  ...featuredStories,
 ];

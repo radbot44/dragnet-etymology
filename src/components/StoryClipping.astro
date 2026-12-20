@@ -1,0 +1,108 @@
+---
+import type { Clipping, Story } from '../lib/featuredStories';
+
+interface Props {
+  story: Story;
+  scan: string;
+  lead?: boolean;
+}
+const { story, scan, lead = false } = Astro.props;
+const [scanWidth, scanHeight] = story.scanSize ?? [2400, 1650];
+const crop = ([x, y, width, height]: Clipping) => ({
+  '--ratio': `${width} / ${height}`,
+  '--size': `${120000 / width}%`,
+  '--x': `${-100 * x / width}%`,
+  '--y': `${-100 * y / height}%`,
+});
+---
+
+<a class="clippings" data-story={story.slug} href={scan} aria-haspopup="dialog" aria-label={`Zoom scan. ${story.detail}. ${story.credit}.`}>
+  {[story.page, story.excerpt].map((rect, i) => (
+    <span class={i === 0 ? 'page' : 'excerpt'} style={crop(rect)}>
+      <img src={scan} alt="" width={scanWidth} height={scanHeight} loading={lead ? 'eager' : 'lazy'} decoding="async" />
+    </span>
+  ))}
+  <span class="zoom">
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+      <circle cx="10" cy="10" r="7" /><path d="m15.5 15.5 6 6M10 7v6M7 10h6"/>
+    </svg>
+  </span>
+</a>
+
+<style>
+  .clippings {
+    display: block;
+    aspect-ratio: 2.12;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: radial-gradient(ellipse at 55% 20%, #eee2c7, #c9b592);
+    box-shadow: inset 0 0 0 1px #34231721;
+    border-radius: 5px;
+  }
+  .page, .excerpt {
+    position: absolute;
+    overflow: hidden;
+    aspect-ratio: var(--ratio);
+    background: #eee8da;
+    box-shadow: 0 3px 10px #2a1d0c44, 0 12px 25px #34231026;
+  }
+  .page { width: 47%; left: 3%; top: -6%; transform: rotate(-8deg); }
+  .excerpt { width: 63%; right: 3%; top: 10%; transform: rotate(3deg); }
+  .clippings img {
+    position: absolute;
+    width: var(--size);
+    height: auto;
+    max-width: none;
+    left: var(--x);
+    top: var(--y);
+    filter: sepia(0.32) contrast(0.95);
+  }
+  .page img { filter: sepia(0.48) contrast(0.86); }
+  [data-story="gimmick"] .excerpt { width: 57%; right: 5%; top: -6%; transform: rotate(2.5deg); }
+  [data-story="gimmick"] .page { top: -11%; width: 48%; }
+  [data-story="hootenanny"] .page { top: -1%; width: 46%; left: 4%; }
+  [data-story="hootenanny"] .excerpt { width: 53%; right: 5%; top: 6%; }
+  [data-story="joystick"].clippings { background: linear-gradient(120deg, #b6b9a8, #d9d6c3); }
+  [data-story="joystick"] .page { top: 3%; width: 39%; left: 4%; }
+  [data-story="joystick"] .excerpt { top: 14%; right: 2%; transform: rotate(4deg); }
+  [data-story="bogus"].clippings { background: linear-gradient(140deg, #ded6bb, #b9b296); }
+  [data-story="bogus"] .excerpt { top: 12%; width: 68%; }
+  [data-story="phoney"].clippings { background: linear-gradient(140deg, #b89177, #ebd4ae); }
+  [data-story="phoney"] .excerpt { top: 14%; }
+  [data-story="gadget"].clippings { background: linear-gradient(120deg, #d3c5aa, #b2b3a2); }
+  [data-story="gadget"] .page { top: 4%; width: 38%; left: 5%; }
+  [data-story="gadget"] .excerpt {
+    top: 33%;
+    width: 71%;
+    right: 3%;
+    box-shadow: 0 0 0 0.5rem #f9f4e7, 0 6px 18px 6px #34231042;
+  }
+  [data-story="skulduggery"].clippings { background: linear-gradient(140deg, #bc9473, #d4c7b1); }
+  [data-story="skulduggery"] .page { top: 8%; left: 3%; width: 54%; }
+  [data-story="skulduggery"] .excerpt { top: 43%; width: 64%; }
+  [data-story="grifter"].clippings { background: linear-gradient(120deg, #c1b399, #e0c5a8); }
+  [data-story="grifter"] .page { left: 2%; top: -4%; width: 56%; }
+  [data-story="grifter"] .excerpt { top: 6%; width: 46%; right: 6%; }
+  [data-story="jinx"].clippings { background: linear-gradient(140deg, #bdac8a, #dfc9b0); }
+  [data-story="jinx"] .page { top: 1%; width: 40%; }
+  [data-story="jinx"] .excerpt { top: 9%; width: 66%; }
+  [data-story="the-whole-nine-yards"].clippings { background: linear-gradient(125deg, #d0c5aa, #a9afa2); }
+  [data-story="the-whole-nine-yards"] .page { top: 1%; width: 54%; }
+  [data-story="the-whole-nine-yards"] .excerpt { top: 15%; width: 58%; }
+  .zoom {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    bottom: 0.6rem;
+    right: 0.6rem;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid #211b1438;
+    box-shadow: 0 1px 5px #22170e26;
+  }
+  .clippings:is(:hover, :focus-visible) .zoom { background: var(--accent); color: white; }
+</style>
