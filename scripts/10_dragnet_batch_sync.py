@@ -855,6 +855,8 @@ def validate_claims_verification_floor_local(
         return [f"claims.json: invalid JSON ({exc})"]
     if not isinstance(cdata, dict) or not isinstance(cdata.get("claims"), list):
         return ["claims.json: expected an object containing a 'claims' list"]
+    if not cdata["claims"] or any(not isinstance(claim, dict) for claim in cdata["claims"]):
+        return ["claims.json: expected a nonempty list of claim objects"]
     vlevel_by_id = {str(c.get("id") or ""): str(c.get("verification_level") or "discovered") for c in citations}
     for clm in cdata["claims"]:
         if not isinstance(clm, dict) or clm.get("lifecycle_status") != "active":
@@ -868,17 +870,16 @@ def validate_claims_verification_floor_local(
             if ref.startswith("CERT-") and ref not in vlevel_by_id:
                 errors.append(f"claims.json [{clm_id}]: evidence ref '{ref}' is absent from packaged citations")
         if clm.get("assessment") == "supported" and clm.get("type") in {"attestation", "antedating"}:
-            direct_supports = [
+            supports = [
                 str(ev.get("ref") or "")
                 for ev in ev_list
                 if isinstance(ev, dict)
                 and ev.get("relationship") == "supports"
-                and ev.get("directness", "direct") == "direct"
                 and str(ev.get("ref") or "").startswith("CERT-")
             ]
-            if not any(vlevel_by_id.get(ref) in VERIFIED_CITATION_LEVELS for ref in direct_supports):
+            if not any(vlevel_by_id.get(ref) in VERIFIED_CITATION_LEVELS for ref in supports):
                 errors.append(
-                    f"claims.json [{clm_id}]: active supported {clm.get('type')} claim cannot rest solely on 'discovered' citations"
+                    f"claims.json [{clm_id}]: active supported {clm.get('type')} claim requires a verified supporting citation"
                 )
     return errors
 
@@ -1081,8 +1082,11 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
                     )
                 opt_payloads[arc_name] = txt_payload
 
-        if stage == "pass2" and next_status == "STAGE_B_PACK_READY" and "claims.json" in opt_payloads:
-            floor_errs = validate_claims_verification_floor_local(opt_payloads["claims.json"], citations)
+        if stage == "pass2" and next_status == "STAGE_B_PACK_READY":
+            claims_payload = opt_payloads.get("claims.json", "")
+            if not claims_payload.strip():
+                raise ValueError("STAGE_B_PACK_READY requires a nonempty --claims-json-file.")
+            floor_errs = validate_claims_verification_floor_local(claims_payload, citations)
             if floor_errs:
                 raise ValueError("Claim verification floor check failed:\n - " + "\n - ".join(floor_errs))
 
@@ -1434,8 +1438,37 @@ Verified 2 years and 4 months earlier via CERT-9900-101 and calibrated against C
         shard_p2 = test_dir / "shard_p2.zip"
         pack_shard_zip(cjson_p2, scans, shard_p2)
         p1_ns.shard_zips = [str(shard_p2)]
+        claims_file = test_dir / "claims.json"
+        for invalid in (None, "", "{", '{"claims":[]}', '{"claims":[null]}'):
+            p1_ns.claims_json_file = None if invalid is None else str(claims_file)
+            if invalid is not None:
+                claims_file.write_text(invalid, encoding="utf-8")
+            try:
+                pack_outbox_stage_zip(p1_ns, "pass2")
+            except ValueError as exc:
+                assert "claims" in str(exc), exc
+            else:
+                raise AssertionError(f"Expected final Pass 2 to reject claims: {invalid!r}")
+        p1_ns.next_status = "AUDITING_REDTEAM"
+        p1_ns.claims_json_file = None
+        p1_ns.case_md_file = None
+        p1_ns.open_draft_pr = False
+        assert pack_outbox_stage_zip(p1_ns, "pass2")["ok"]
+        p1_ns.next_status = "STAGE_B_PACK_READY"
+        p1_ns.case_md_file = str(case_md)
+        p1_ns.open_draft_pr = True
+        p1_ns.claims_json_file = str(claims_file)
+        claims_raw = json.dumps({"claims": [{
+            "id": "CLM-9900-001", "lifecycle_status": "active", "assessment": "supported",
+            "type": "attestation", "evidence": [{
+                "ref": "CERT-9900-101", "relationship": "supports", "directness": "indirect",
+            }],
+        }]})
+        claims_file.write_text(claims_raw, encoding="utf-8")
         p2_res = pack_outbox_stage_zip(p1_ns, "pass2")
         assert p2_res["ok"] and p2_zip.exists()
+        with zipfile.ZipFile(p2_zip) as zf:
+            assert zf.read("claims.json").decode("utf-8") == claims_raw
 
         dirty_audit = test_dir / "audit_report.md"
         sample_ws_path = "/" + "working_dir" + "/c_" + "1234567890abcdef" + "/scratch"

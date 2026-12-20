@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_ACRONYM } from '../../consts';
+import { computeCaseClaimStats, getClaimsForCase, hasClaimLedger } from '../../lib/claims';
+import { computeLedgerStats, getLedgerBySlug } from '../../lib/ledgers';
+
+const articles = (await getCollection('articles')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const cases = await getCollection('cases');
+const caseBySlug = new Map(cases.map((c) => [c.id, c]));
+
+const cards = articles
+  .map((art) => {
+    const caseEntry = caseBySlug.get(art.data.caseSlug);
+    if (!caseEntry) return null;
+    const ledger = getLedgerBySlug(caseEntry.data.ledgerSlug);
+    const st = computeLedgerStats(ledger.citations);
+    const clm = hasClaimLedger(caseEntry.data.ledgerSlug)
+      ? computeCaseClaimStats(getClaimsForCase(caseEntry.data.ledgerSlug, { includeNonActive: false }))
+      : null;
+    const heroCert = ledger.citations.find((c) => c.id === art.data.heroCertId) ?? null;
+    return {
+      art,
+      caseEntry,
+      st,
+      clm,
+      heroScan: heroCert?.scan?.hosted_path ?? null,
+      heroCaption: heroCert ? `${heroCert.date_display} · ${heroCert.source_publication.split('[')[0].trim()}` : '',
+    };
+  })
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+---
+
+<BaseLayout
+  title={`Word Stories & Readable Articles | ${SITE_ACRONYM}`}
+  description="Plain-English archival word histories backed by three-panel primary newspaper scans, structured SHA-256 claim ledgers, and copy-ready dictionary slips."
+>
+  <section class="hero" style="padding: 2.4rem 0 1.8rem;">
+    <div class="hero-eyebrow">Archival Word Stories · Plain-English Edition</div>
+    <h1>Readable Word Histories, Backed by Primary Ink</h1>
+    <p>
+      Every story below translates a full DRAgNEt forensic investigation into a clean narrative read—without dropping a
+      single receipt. Click any underlined newspaper or book inside an article to inspect its original pre-1931 page
+      scan, or toggle directly into the underlying Forensic Monograph and OED/ADS-L Submission Slips.
+    </p>
+  </section>
+
+  <section style="padding: 2rem 0 3rem;">
+    <div class="articles-feature-list">
+      {cards.map(({ art, caseEntry, st, clm, heroScan, heroCaption }) => (
+        <article class="article-feature-card">
+          <div class="article-feature-copy">
+            <div class="reader-article-kicker">
+              <span>{caseEntry.data.caseNumber} · Headword: <strong>{art.data.headword}</strong></span>
+              <span class="badge">{art.data.readingMinutes} min read</span>
+              <span class="badge badge-ver-agent_verified">{st.hostedScans} scans · {st.totalEvaluated} citations</span>
+            </div>
+            <h2 class="article-feature-title">
+              <a href={`/cases/${caseEntry.id}/`}>{art.data.title}</a>
+            </h2>
+            <p class="article-feature-deck">{art.data.deck}</p>
+            <div class="article-feature-actions">
+              <a href={`/cases/${caseEntry.id}/`} class="copy-btn" style="text-decoration: none;">
+                Read article →
+              </a>
+              <a href={`/cases/${caseEntry.id}/?view=monograph`} class="slip-copy-btn" style="text-decoration: none;">
+                Forensic monograph ({clm ? `${clm.activeClaims} claims` : `${st.attestations} attestations`})
+              </a>
+              <a href={`/cases/${caseEntry.id}/?view=slips`} class="slip-copy-btn" style="text-decoration: none;">
+                Lexicographer slips
+              </a>
+            </div>
+          </div>
+
+          {heroScan && (
+            <a href={`/cases/${caseEntry.id}/`} class="article-feature-plate">
+              <img src={heroScan} alt={`Archival proof scan for ${art.data.headword}`} loading="lazy" />
+              <span class="article-feature-plate-cap">{heroCaption}</span>
+            </a>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

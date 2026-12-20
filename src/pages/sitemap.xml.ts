@@ -12,6 +12,7 @@ export const GET: APIRoute = async ({ site }) => {
   const base = site || new URL('https://dragnet.callahan.here');
   const urls = [
     new URL('/', base).toString(),
+    new URL('/articles/', base).toString(),
     new URL('/slips/', base).toString(),
     new URL('/claims/', base).toString(),
     new URL('/citations/', base).toString(),

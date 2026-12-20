@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-validate_submission.py (DRAgNEt v3 + Claim Architecture v1.0 — Zero-Dependency Stdlib Ready)
---------------------------------------------------------------------------------------------
-Automated structural, Astro content-collection frontmatter, cross-reference, rights-boundary,
-reprint-stemma, claim-graph, and public-hygiene validator.
+validate_submission.py (DRAgNEt v3 + Claim Architecture v1.0 + Article View v4.3.1)
+-----------------------------------------------------------------------------------
+Automated Astro case frontmatter, structural, cross-reference, rights-boundary, reprint-stemma, claim-graph,
+article-hygiene, and sanitization validator.
 Uses PyYAML when installed and falls back cleanly to pure Python 3 stdlib on machines
-without PyYAML (such as fresh Windows Python installations).
+without PyYAML (such as fresh Windows or bare CI Python installations).
 """
 from __future__ import annotations
 
@@ -32,6 +32,7 @@ except ImportError:
 
 ROOT = SCRIPTS_DIR.parent
 CASES_DIR = ROOT / "src" / "content" / "cases"
+ARTICLES_DIR = ROOT / "src" / "content" / "articles"
 LEDGERS_DIR = ROOT / "public" / "ledgers"
 CLAIMS_DIR = ROOT / "public" / "claims"
 PUBLIC_DIR = ROOT / "public"
@@ -62,6 +63,7 @@ REQUIRED_REUSE_KIT_KEYS = (
     "adsLDispatch",
     "oedSlipSummary",
 )
+VERIFIED_LEVELS = {"agent_verified", "human_verified", "externally_recognized"}
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
 WORKSPACE_LEAK_RE = re.compile(
@@ -73,18 +75,43 @@ DECIMAL_YEAR_RE = re.compile(r"(?:-?\b\d+\.\d+\s*(?:yrs?|years?)\b)", re.IGNOREC
 CERT_ID_RE = re.compile(r"\bCERT-\d{3,}-\d{3}[A-Za-z]?\b")
 CERT_ID_EXACT_RE = re.compile(r"^CERT-\d{3,}-\d{3}[A-Za-z]?$")
 CLAIM_ID_FIND_RE = re.compile(r"\bCLM-\d{3,}-\d{3}\b")
+INLINE_CERT_URL_RE = re.compile(r"/citations/(cert-\d{3,}-\d{3}[a-z]?)/", re.IGNORECASE)
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
 def extract_frontmatter_fallback(fm_text: str) -> dict[str, Any]:
     out: dict[str, Any] = {}
+    current_list_key: str | None = None
     for line in fm_text.splitlines():
         m = re.match(r"^([A-Za-z0-9_]+):\s*(.*)$", line)
         if m:
             key, val = m.group(1), m.group(2).strip()
+            if not val:
+                current_list_key = key
+                out[key] = []
+                continue
+            current_list_key = None
+            if val.startswith("[") and val.endswith("]"):
+                inner = val[1:-1].strip()
+                items: list[str] = []
+                if inner:
+                    for part in inner.split(","):
+                        p = part.strip()
+                        if (p.startswith("'") and p.endswith("'")) or (p.startswith('"') and p.endswith('"')):
+                            p = p[1:-1].replace("''", "'")
+                        if p:
+                            items.append(p)
+                out[key] = items
+                continue
             if (val.startswith("'") and val.endswith("'")) or (val.startswith('"') and val.endswith('"')):
                 val = val[1:-1].replace("''", "'")
             out[key] = val
+        elif current_list_key and re.match(r"^\s*-\s+", line):
+            item = re.sub(r"^\s*-\s+", "", line).strip()
+            if not item.endswith(":") and ":" not in item:
+                if (item.startswith("'") and item.endswith("'")) or (item.startswith('"') and item.endswith('"')):
+                    item = item[1:-1].replace("''", "'")
+                out[current_list_key].append(item)
     return out
 
 
@@ -358,6 +385,7 @@ def validate_ledger(
     r2_manifest: dict[str, dict[str, Any]] | None = None,
     reprint_edges_out: dict[str, str] | None = None,
     pending_reprint_targets_out: list[tuple[str, str, str]] | None = None,
+    records_out: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[set[str], int, list[str]]:
     errors: list[str] = []
     hosted_count = 0
@@ -385,6 +413,8 @@ def validate_ledger(
         if cid in seen_ids:
             errors.append(f"{ledger_path.name}: Duplicate citation id '{cid}'")
         seen_ids.add(cid)
+        if records_out is not None:
+            records_out[cid] = c
 
         rt = c.get("record_type")
         if rt not in VALID_RECORD_TYPES:
@@ -458,7 +488,7 @@ def validate_case_file(
     md_path: Path,
     ledger_map: dict[str, set[str]],
     open_targets_by_id: dict[str, dict[str, Any]] | None = None,
-    global_claim_status_by_id: dict[str, tuple[str, str]] | None = None,
+    global_claim_status_by_id: dict[str, tuple[str, ...]] | None = None,
     enforce_astro_schema: bool = True,
 ) -> list[str]:
     errors: list[str] = []
@@ -516,6 +546,7 @@ def validate_case_file(
         errors.append(f"{md_path.name}: Contains raw 4-decimal harness score; remove uncalibrated string scores from public prose")
     if DECIMAL_YEAR_RE.search(full_text):
         m = DECIMAL_YEAR_RE.search(full_text)
+        assert m is not None
         errors.append(f"{md_path.name}: Uses decimal years ({m.group(0)!r}); express antedatings in years, months, and days")
 
     referenced_ids = set(CERT_ID_RE.findall(full_text))
@@ -529,10 +560,121 @@ def validate_case_file(
             meta = global_claim_status_by_id.get(clm_id)
             if meta is None:
                 errors.append(f"{md_path.name}: References claim '{clm_id}' which is absent from public/claims/*.json")
-            elif meta[1] != "active":
+            elif meta[-1] != "active":
                 errors.append(
-                    f"{md_path.name}: References non-active claim '{clm_id}' (lifecycle_status={meta[1]!r} in {meta[0]})"
+                    f"{md_path.name}: References non-active claim '{clm_id}' (lifecycle_status={meta[-1]!r} in {meta[0]})"
                 )
+
+    return errors
+
+
+def validate_article_file(
+    md_path: Path,
+    case_ledger_by_slug: dict[str, str],
+    ledger_records_by_slug: dict[str, dict[str, dict[str, Any]]],
+    global_claim_status_by_id: dict[str, tuple[str, ...]] | None = None,
+) -> list[str]:
+    label = f"articles/{md_path.name}"
+    errors: list[str] = []
+    raw = md_path.read_text(encoding="utf-8")
+    if not raw.startswith("---"):
+        return [f"{label}: Missing YAML frontmatter"]
+    parts = raw.split("---", 2)
+    if len(parts) < 3:
+        return [f"{label}: Unclosed YAML frontmatter"]
+
+    fm_raw, body = parts[1], parts[2]
+    if yaml is not None:
+        try:
+            fm = yaml.safe_load(fm_raw) or {}
+        except Exception as exc:
+            return [f"{label}: Invalid YAML frontmatter: {exc}"]
+    else:
+        fm = extract_frontmatter_fallback(fm_raw)
+
+    case_slug = str(fm.get("caseSlug") or "")
+    if case_slug != md_path.stem:
+        return [f"{label}: caseSlug {case_slug!r} must match filename slug {md_path.stem!r}"]
+
+    ledger_slug = case_ledger_by_slug.get(case_slug)
+    if not ledger_slug or ledger_slug not in ledger_records_by_slug:
+        return [f"{label}: caseSlug {case_slug!r} has no matching Case File in src/content/cases/{case_slug}.md"]
+
+    record_map = ledger_records_by_slug[ledger_slug]
+    author_cit = str(fm.get("authorCitation") or "")
+    if "," not in author_cit:
+        errors.append(f"{label}: authorCitation {author_cit!r} must use 'Last, First' format")
+
+    full_text = fm_raw + "\n" + body
+    if RAW_SCORE_RE.search(full_text):
+        errors.append(f"{label}: Contains raw 4-decimal harness score; remove uncalibrated string scores from public prose")
+    if DECIMAL_YEAR_RE.search(full_text):
+        m = DECIMAL_YEAR_RE.search(full_text)
+        assert m is not None
+        errors.append(f"{label}: Uses decimal years ({m.group(0)!r}); express antedatings in years, months, and days")
+
+    body_certs = CERT_ID_RE.findall(body)
+    if body_certs:
+        errors.append(f"{label}: Article prose body contains raw citation ID '{body_certs[0]}'; use quiet /citations/cert-.../ links")
+    body_claims = CLAIM_ID_FIND_RE.findall(body)
+    if body_claims:
+        errors.append(f"{label}: Article prose body contains raw claim ID '{body_claims[0]}'; keep CLM-* in frontmatter claimRefs")
+
+    hero_id = str(fm.get("heroCertId") or "")
+    if not hero_id:
+        errors.append(f"{label}: Missing frontmatter field 'heroCertId'")
+    elif hero_id not in record_map:
+        errors.append(f"{label}: heroCertId '{hero_id}' does not exist in {ledger_slug}.json")
+    else:
+        hc = record_map[hero_id]
+        if hc.get("verification_level") not in VERIFIED_LEVELS:
+            errors.append(f"{label}: heroCertId '{hero_id}' must be verified")
+        if not (hc.get("scan") or {}).get("hosted_path"):
+            errors.append(f"{label}: heroCertId '{hero_id}' must have a hosted pre-1931 R2 scan")
+
+    for fcid in fm.get("featuredCertIds") or []:
+        if fcid not in record_map:
+            errors.append(f"{label}: featuredCertIds entry '{fcid}' does not exist in {ledger_slug}.json")
+        else:
+            fc = record_map[fcid]
+            if fc.get("verification_level") not in VERIFIED_LEVELS:
+                errors.append(f"{label}: featuredCertIds entry '{fcid}' must be verified")
+            if not (fc.get("scan") or {}).get("hosted_path"):
+                errors.append(f"{label}: featuredCertIds entry '{fcid}' must have a hosted pre-1931 R2 scan")
+
+    for cid in sorted(set(CERT_ID_RE.findall(fm_raw))):
+        rec = record_map.get(cid)
+        if rec is None:
+            errors.append(f"{label}: Frontmatter references citation '{cid}' absent from {ledger_slug}.json")
+        elif rec.get("verification_level") not in VERIFIED_LEVELS:
+            errors.append(f"{label}: Frontmatter citation '{cid}' must be verified")
+
+    inline_matches = INLINE_CERT_URL_RE.findall(body)
+    if len(inline_matches) < 3:
+        errors.append(f"{label}: Article body must include at least 3 inline /citations/cert-.../ source links")
+    for slug_hit in inline_matches:
+        cid = slug_hit.upper()
+        rec = record_map.get(cid)
+        if rec is None:
+            errors.append(f"{label}: Inline link '/citations/{slug_hit}/' does not exist in {ledger_slug}.json")
+        elif rec.get("verification_level") not in VERIFIED_LEVELS:
+            errors.append(f"{label}: Inline-linked citation '{cid}' must be verified")
+
+    claim_refs = fm.get("claimRefs") or []
+    if not isinstance(claim_refs, list) or not claim_refs:
+        errors.append(f"{label}: Frontmatter 'claimRefs' must list at least 1 active CLM-* proposition")
+    elif global_claim_status_by_id is not None:
+        for clm_id in claim_refs:
+            meta = global_claim_status_by_id.get(str(clm_id))
+            if meta is None:
+                errors.append(f"{label}: claimRefs entry '{clm_id}' is absent from public/claims/*.json")
+            else:
+                clm_case_slug = meta[1] if len(meta) >= 3 else Path(meta[0]).stem
+                clm_lifecycle = meta[-1]
+                if clm_case_slug != case_slug:
+                    errors.append(f"{label}: claimRefs entry '{clm_id}' belongs to '{clm_case_slug}', not '{case_slug}'")
+                elif clm_lifecycle != "active":
+                    errors.append(f"{label}: claimRefs entry '{clm_id}' is not active (lifecycle_status={clm_lifecycle!r})")
 
     return errors
 
@@ -540,6 +682,7 @@ def validate_case_file(
 def validate_repository(root_dir: Path = ROOT) -> tuple[list[str], dict[str, int]]:
     root_dir = root_dir.resolve()
     cases_dir = root_dir / "src" / "content" / "cases"
+    articles_dir = root_dir / "src" / "content" / "articles"
     ledgers_dir = root_dir / "public" / "ledgers"
     claims_dir = root_dir / "public" / "claims"
     public_dir = root_dir / "public"
@@ -548,6 +691,7 @@ def validate_repository(root_dir: Path = ROOT) -> tuple[list[str], dict[str, int
     all_errors.extend(check_workspace_leaks(root_dir))
 
     ledger_map: dict[str, set[str]] = {}
+    ledger_records_by_slug: dict[str, dict[str, dict[str, Any]]] = {}
     all_cert_ids: set[str] = set()
     reprint_edges: dict[str, str] = {}
     pending_reprint_targets: list[tuple[str, str, str]] = []
@@ -560,14 +704,17 @@ def validate_repository(root_dir: Path = ROOT) -> tuple[list[str], dict[str, int
 
     total_hosted = 0
     for lf in ledger_files:
+        rec_map: dict[str, dict[str, Any]] = {}
         ids, h_cnt, errs = validate_ledger(
             lf,
             public_dir,
             r2_manifest=r2_manifest,
             reprint_edges_out=reprint_edges,
             pending_reprint_targets_out=pending_reprint_targets,
+            records_out=rec_map,
         )
         ledger_map[lf.stem] = ids
+        ledger_records_by_slug[lf.stem] = rec_map
         all_cert_ids.update(ids)
         total_hosted += h_cnt
         all_errors.extend(errs)
@@ -579,14 +726,14 @@ def validate_repository(root_dir: Path = ROOT) -> tuple[list[str], dict[str, int
         all_errors.append(f"Citation reprint_of cycle detected: {' -> '.join(cyc)}")
 
     claim_files = sorted(claims_dir.glob("*.json")) if claims_dir.exists() else []
-    global_claim_status_by_id: dict[str, tuple[str, str]] | None = {} if claim_files else None
+    global_claim_status_by_id: dict[str, tuple[str, ...]] | None = {} if claim_files else None
     for clm_f in claim_files:
         try:
             cd = json.loads(clm_f.read_text(encoding="utf-8"))
+            c_slug = str(cd.get("case_slug") or clm_f.stem)
             for clm in cd.get("claims") or []:
-                if isinstance(clm, dict) and isinstance(clm.get("id"), str):
-                    assert global_claim_status_by_id is not None
-                    global_claim_status_by_id[clm["id"]] = (clm_f.name, str(clm.get("lifecycle_status") or ""))
+                if isinstance(clm, dict) and isinstance(clm.get("id"), str) and global_claim_status_by_id is not None:
+                    global_claim_status_by_id[clm["id"]] = (clm_f.name, c_slug, str(clm.get("lifecycle_status") or ""))
         except Exception:
             pass
 
@@ -608,8 +755,10 @@ def validate_repository(root_dir: Path = ROOT) -> tuple[list[str], dict[str, int
     if not case_files:
         all_errors.append("No Case File Markdown files found in src/content/cases/")
     seen_target_ids: dict[str, str] = {}
+    case_ledger_by_slug: dict[str, str] = {}
     for cf in case_files:
-        all_errors.extend(validate_case_file(cf, ledger_map, open_targets_by_id, global_claim_status_by_id))
+        c_errs = validate_case_file(cf, ledger_map, open_targets_by_id, global_claim_status_by_id)
+        all_errors.extend(c_errs)
         raw_cf = cf.read_text(encoding="utf-8")
         if raw_cf.startswith("---"):
             pts = raw_cf.split("---", 2)
@@ -618,6 +767,9 @@ def validate_repository(root_dir: Path = ROOT) -> tuple[list[str], dict[str, int
                     fm_cf = (yaml.safe_load(pts[1]) or {}) if yaml is not None else extract_frontmatter_fallback(pts[1])
                 except Exception:
                     fm_cf = {}
+                l_slug = str(fm_cf.get("ledgerSlug") or "") if isinstance(fm_cf, dict) else ""
+                if l_slug in ledger_map:
+                    case_ledger_by_slug[cf.stem] = l_slug
                 tid_cf = str(fm_cf.get("targetId") or "") if isinstance(fm_cf, dict) else ""
                 if tid_cf:
                     prev_cf = seen_target_ids.get(tid_cf)
@@ -625,6 +777,12 @@ def validate_repository(root_dir: Path = ROOT) -> tuple[list[str], dict[str, int
                         all_errors.append(f"{cf.name}: Duplicate targetId '{tid_cf}' already claimed by {prev_cf}.md")
                     else:
                         seen_target_ids[tid_cf] = cf.stem
+
+    article_files = sorted(articles_dir.glob("*.md")) if articles_dir.exists() else []
+    for af in article_files:
+        all_errors.extend(
+            validate_article_file(af, case_ledger_by_slug, ledger_records_by_slug, global_claim_status_by_id)
+        )
 
     allow_empty_claims = len(case_files) < 18 and len(claim_files) == 0
     claim_res = validate_claims.validate_claims(
@@ -652,6 +810,7 @@ def validate_repository(root_dir: Path = ROOT) -> tuple[list[str], dict[str, int
     claim_stats = claim_res.get("stats", {})
     stats = {
         "cases": len(case_files),
+        "articles": len(article_files),
         "citations": sum(len(v) for v in ledger_map.values()),
         "claims": int(claim_stats.get("totalClaims", 0)),
         "claim_ledgers": int(claim_stats.get("claimLedgers", 0)),
@@ -673,7 +832,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
 
     print(
-        f"STRUCTURAL_AND_SCHEMA_CHECKS_PASSED ({stats['cases']} case files, {stats['citations']} ledger citations, "
+        f"STRUCTURAL_AND_SCHEMA_CHECKS_PASSED ({stats['cases']} case files [{stats['articles']} articles], {stats['citations']} ledger citations, "
         f"{stats['claims']} claims across {stats['claim_ledgers']} claim ledgers, "
         f"{stats['hosted_scans']} pre-1931 scans verified; diplomatic transcription accuracy still requires human philological inspection)."
     )

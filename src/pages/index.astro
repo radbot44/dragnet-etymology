@@ -20,22 +20,27 @@ import {
 const cases = (await getCollection('cases')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
+const articles = await getCollection('articles');
+const articleByCase = new Map(articles.map((a) => [a.data.caseSlug, a]));
+
 // Compute each case's statistics once, then reuse the same data in all three views.
 const directory = cases.map((entry) => {
   const d = entry.data;
+  const art = articleByCase.get(entry.id) ?? null;
   const st = computeLedgerStats(getLedgerBySlug(d.ledgerSlug).citations);
   const clm = hasClaimLedger(d.ledgerSlug)
     ? computeCaseClaimStats(getClaimsForCase(d.ledgerSlug, { includeNonActive: false }))
     : null;
   return {
-    entry, d, st, clm,
+    entry, d, art, st, clm,
     href: `/cases/${entry.id}/`,
     attrs: {
-      'data-case-search': `${d.headword} ${d.relatedForms.join(' ')} ${d.title}`.toLowerCase(),
+      'data-case-search': `${d.headword} ${d.relatedForms.join(' ')} ${d.title} ${art ? art.data.title : ''}`.toLowerCase(),
       'data-case-word': d.headword,
       'data-case-published': d.pubDate.valueOf(),
-      'data-case-updated': (d.updatedDate ?? d.pubDate).valueOf(),
+      'data-case-updated': (art?.data.updatedDate ?? d.updatedDate ?? d.pubDate).valueOf(),
       'data-case-attestations': st.attestations,
+      'data-case-article': art ? '1' : '0',
     },
   };
 });
@@ -70,18 +75,23 @@ const sampleCitations = allCitations.filter((c) => c.record_type === 'attestatio
       {SITE_HEADLINE}
     </h1>
     <p style="font-size: 1.08rem; color: var(--ink-muted); max-width: 62ch; margin: 0 0 1.4rem;">
-      {SITE_TAGLINE} Trace every investigation across three inspectable layers: narrative Case Files, falsifiable
-      Documentary Findings vs. Interpretive Hypotheses, and primary-source archival scans.
+      {SITE_TAGLINE} Trace every investigation across three inspectable layers: readable Articles &amp; forensic Case
+      Files, falsifiable Documentary Findings vs. Interpretive Hypotheses, and primary-source archival scans.
     </p>
 
     <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.75rem;">
-      <a href="/claims/" style="background: var(--accent); color: #fff; padding: 0.6rem 1.05rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
+      {articles.length > 0 && (
+        <a href="/articles/" style="background: var(--accent); color: #fff; padding: 0.6rem 1.05rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
+          Read Word Stories ({articles.length} {articles.length === 1 ? 'article' : 'articles'}) →
+        </a>
+      )}
+      <a href="/claims/" style="background: var(--ink); color: var(--bg); padding: 0.6rem 1.05rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
         Explore Claim Index ({globalClaimStats.activeClaims} claims) →
       </a>
       <a href="/slips/" style="background: var(--verified); color: #fff; padding: 0.6rem 1.05rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
         Browse Antedating Slips ({slipCatalog.counts.published_slips} slips · −{slipCatalog.counts.cumulative_max_years_saved} yrs) →
       </a>
-      <a href="/citations/" style="background: var(--ink); color: var(--bg); padding: 0.6rem 1.05rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
+      <a href="/citations/" style="border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 0.6rem 1.05rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
         Search Citation Index ({globalStats.totalEvaluated} records) →
       </a>
       <a href="/open-questions/" style="border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 0.6rem 1.05rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem;">
@@ -127,10 +137,10 @@ const sampleCitations = allCitations.filter((c) => c.record_type === 'attestatio
     <div class="architecture-grid" aria-label="Three-layer evidence architecture">
       <div class="architecture-card">
         <div class="architecture-step">Layer 1 · Synthesis</div>
-        <h3>{cases.length} Published Case Files</h3>
+        <h3>{cases.length} Case Files ({articles.length} {articles.length === 1 ? 'Article' : 'Articles'})</h3>
         <p>
-          Full historical-lexicographical monographs synthesizing prior scholarship, chronological timelines, proof
-          plates, and open archival gaps for each target headword.
+          Plain-English narrative articles paired with full forensic monographs synthesizing prior scholarship,
+          chronological timelines, proof plates, and open archival gaps.
         </p>
         <a href="#case-directory-heading" style="font-size: 0.88rem; font-weight: 600;">Browse case files ↓</a>
       </div>
@@ -175,6 +185,7 @@ const sampleCitations = allCitations.filter((c) => c.record_type === 'attestatio
         <select class="filter-select" id="case-sort">
           <option value="published">Recently published</option>
           <option value="updated">Recently updated</option>
+          <option value="articles">Readable articles first</option>
           <option value="word">Headword (A–Z)</option>
           <option value="attestations">Most attestations</option>
         </select>
@@ -184,11 +195,14 @@ const sampleCitations = allCitations.filter((c) => c.record_type === 'attestatio
     <p class="citation-empty" id="case-empty" hidden>No case files match. Try a shorter word or <a href="/citations/">search the Citation Index</a>.</p>
 
     <div class="case-grid case-directory directory-cards" id="case-cards">
-      {directory.map(({ d, st, clm, href, attrs }) => (
+      {directory.map(({ d, art, st, clm, href, attrs }) => (
         <article class="case-card" {...attrs}>
-          <div class="directory-meta">{d.caseNumber} · {d.targetId}</div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.45rem;">
+            <div class="directory-meta">{d.caseNumber} · {d.targetId}</div>
+            {art && <span class="article-pill">Article + Monograph</span>}
+          </div>
           <h3 class="case-card-title"><a href={href}>{d.headword}</a></h3>
-          <p class="case-subtitle">{d.title}</p>
+          <p class="case-subtitle">{art ? art.data.title : d.title}</p>
           {d.earliestNewDiscovery.antedatingSummary.length > 180 ? (
             <details class="directory-result">
               <summary>Research findings</summary>
@@ -202,7 +216,7 @@ const sampleCitations = allCitations.filter((c) => c.record_type === 'attestatio
             <span>{st.attestations} attestations</span>
             <span>{st.hostedScans} scans</span>
           </div>
-          <a class="directory-read" href={href}>Read case file →</a>
+          <a class="directory-read" href={href}>{art ? 'Read article →' : 'Read case file →'}</a>
         </article>
       ))}
     </div>
@@ -219,13 +233,16 @@ const sampleCitations = allCitations.filter((c) => c.record_type === 'attestatio
           </tr>
         </thead>
         <tbody>
-          {directory.map(({ d, st, clm, href, attrs }) => (
+          {directory.map(({ d, art, st, clm, href, attrs }) => (
             <tr {...attrs}>
-              <th scope="row"><a href={href}>{d.headword}</a></th>
+              <th scope="row">
+                <a href={href}>{d.headword}</a>
+                {art && <span class="article-pill" style="margin-left: 0.45rem;">Article</span>}
+              </th>
               <td>{clm ? <a href={`/claims/?case=${encodeURIComponent(d.ledgerSlug)}`}>{clm.activeClaims}</a> : '—'}</td>
               <td>{st.attestations}</td>
               <td>{st.hostedScans}</td>
-              <td><time datetime={(d.updatedDate ?? d.pubDate).toISOString().slice(0, 10)}>{(d.updatedDate ?? d.pubDate).toISOString().slice(0, 10)}</time></td>
+              <td><time datetime={(art?.data.updatedDate ?? d.updatedDate ?? d.pubDate).toISOString().slice(0, 10)}>{(art?.data.updatedDate ?? d.updatedDate ?? d.pubDate).toISOString().slice(0, 10)}</time></td>
             </tr>
           ))}
         </tbody>
@@ -237,8 +254,11 @@ const sampleCitations = allCitations.filter((c) => c.record_type === 'attestatio
         <section class="directory-index-group" data-case-letter>
           <h3>{letter}</h3>
           <ul>
-            {items.map(({ d, href, attrs }) => (
-              <li {...attrs}><a href={href}>{d.headword}</a></li>
+            {items.map(({ d, art, href, attrs }) => (
+              <li {...attrs}>
+                <a href={href}>{d.headword}</a>
+                {art && <span class="article-pill" style="margin-left: 0.35rem;">Article</span>}
+              </li>
             ))}
           </ul>
         </section>
@@ -309,6 +329,10 @@ const sampleCitations = allCitations.filter((c) => c.record_type === 'attestatio
 
       const compare = (a: HTMLElement, b: HTMLElement) => {
         const wordOrder = (a.dataset.caseWord ?? '').localeCompare(b.dataset.caseWord ?? '', 'en', { sensitivity: 'base' });
+        if (sort.value === 'articles') {
+          const artDiff = Number(b.dataset.caseArticle || 0) - Number(a.dataset.caseArticle || 0);
+          return artDiff || Number(b.dataset.caseUpdated) - Number(a.dataset.caseUpdated) || wordOrder;
+        }
         const field = sort.value === 'updated' ? 'caseUpdated'
           : sort.value === 'attestations' ? 'caseAttestations' : 'casePublished';
         return sort.value === 'word' ? wordOrder

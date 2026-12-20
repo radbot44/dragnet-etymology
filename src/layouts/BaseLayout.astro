@@ -47,6 +47,7 @@ const canonicalUrl = new URL(props.canonicalPath ?? Astro.url.pathname, Astro.si
           <span class="brand-expanded">{SITE_EXPANDED}</span>
         </a>
         <nav class="nav-links" aria-label="Primary">
+          <a href="/articles/" aria-current={active('/articles') ? (currentPath === '/articles' ? 'page' : 'location') : undefined}>Articles</a>
           <a href="/" aria-current={active('/') ? (currentPath === '/' ? 'page' : 'location') : undefined}>Case Files</a>
           <a href="/slips/" aria-current={active('/slips') ? (currentPath === '/slips' ? 'page' : 'location') : undefined}>Antedating Slips</a>
           <a href="/claims/" aria-current={active('/claims') ? (currentPath === '/claims' ? 'page' : 'location') : undefined}>Claim Index</a>

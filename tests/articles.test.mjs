@@ -1,0 +1,57 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validateSite } from '../scripts/validate-site.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+
+test('plain-English articles collection passes full site, citation, R2 scan, and claim validation', () => {
+  const res = validateSite(ROOT);
+  assert.equal(res.ok, true, res.errors.join('\n'));
+  assert.ok(res.stats.articles >= 1, 'Expected at least 1 published readable article (hootenanny)');
+
+  const hootPath = path.join(ROOT, 'src', 'content', 'articles', 'hootenanny.md');
+  assert.equal(fs.existsSync(hootPath), true);
+  const raw = fs.readFileSync(hootPath, 'utf-8');
+  const endIdx = raw.indexOf('\n---', 3);
+  const body = raw.slice(endIdx + 4);
+  assert.equal(/\bCERT-\d{3,}-\d{3}\b/.test(body), false, 'Article prose must stay free of raw CERT-* tokens');
+  assert.equal(/\bCLM-\d{3,}-\d{3}\b/.test(body), false, 'Article prose must stay free of raw CLM-* tokens');
+});
+
+test('validateSite rejects raw CLM-*/CERT-* prose leaks and broken inline citation links in articles', () => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'dragnet-article-test-'));
+  try {
+    // Symlink immutable public/, cases/, and claims/ fixture directories; copy articles/ for mutation testing
+    fs.mkdirSync(path.join(tmpRoot, 'src', 'content', 'articles'), { recursive: true });
+    fs.symlinkSync(path.join(ROOT, 'public'), path.join(tmpRoot, 'public'), 'dir');
+    fs.symlinkSync(path.join(ROOT, 'src', 'content', 'cases'), path.join(tmpRoot, 'src', 'content', 'cases'), 'dir');
+
+    const orig = fs.readFileSync(path.join(ROOT, 'src', 'content', 'articles', 'hootenanny.md'), 'utf-8');
+    const mutated =
+      orig.replace('heroCertId: \'CERT-7400-111\'', 'heroCertId: \'CERT-7400-101\'') +
+      '\nLeaked code CLM-7400-001 and broken link [ghost](/citations/cert-7400-999/).\n';
+    fs.writeFileSync(path.join(tmpRoot, 'src', 'content', 'articles', 'hootenanny.md'), mutated, 'utf-8');
+
+    const res = validateSite(tmpRoot);
+    assert.equal(res.ok, false);
+    assert.ok(
+      res.errors.some((e) => e.includes('contains raw claim ID \'CLM-7400-001\'')),
+      `Expected raw claim leak error, got: ${res.errors.join(' | ')}`
+    );
+    assert.ok(
+      res.errors.some((e) => e.includes('heroCertId \'CERT-7400-101\' must have a hosted pre-1931 R2 scan')),
+      `Expected R2 scan error on heroCertId, got: ${res.errors.join(' | ')}`
+    );
+    assert.ok(
+      res.errors.some((e) => e.includes('does not resolve to a citation in hootenanny.json')),
+      `Expected broken inline link error, got: ${res.errors.join(' | ')}`
+    );
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});

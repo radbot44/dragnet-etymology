@@ -957,7 +957,7 @@ def normalize_bundle_stage(job_type: str) -> str:
         return "pass1"
     if job_type in {"pass2", "pass2_redteam", "pass2_audit_bundle", "redteam"}:
         return "pass2"
-    if job_type == "slip_pack":
+    if job_type in {"slip_pack", "article_pack"}:
         return job_type
     raise ValueError(f"Unsupported ZIP bundle job_type: {job_type}")
 
@@ -968,6 +968,20 @@ def process_local_bundle(
     repo_dir: Optional[Path],
     work_dir: Path,
 ) -> Dict[str, Any]:
+    if local_file.name.lower().endswith(".article.md"):
+        if not repo_dir:
+            raise ValueError("Article Markdown ingestion requires --repo-dir pointing to dragnet-etymology checkout.")
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=repo_dir, check=True)
+        import pack_article_outbox
+
+        return pack_article_outbox.ingest_article_outbox_item(
+            local_file=local_file,
+            repo_dir=repo_dir,
+            work_dir=work_dir / "article_ingest",
+            git_commit_push=(os.environ.get("GITHUB_ACTIONS") == "true"),
+        )
+
     if local_file.name.endswith(".outbox.json"):
         job = json.loads(local_file.read_text(encoding="utf-8"))
         jtype = job.get("job_type")
@@ -1078,6 +1092,19 @@ def process_local_bundle(
             upload_fn=_mcp_slip_uploader,
             git_commit_push=(os.environ.get("GITHUB_ACTIONS") == "true"),
         )
+    if stage == "article_pack":
+        if not repo_dir:
+            raise ValueError("article_pack ingestion requires --repo-dir pointing to dragnet-etymology checkout.")
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=repo_dir, check=True)
+        import pack_article_outbox
+
+        return pack_article_outbox.ingest_article_outbox_item(
+            local_file=local_file,
+            repo_dir=repo_dir,
+            work_dir=work_dir / "article_ingest",
+            git_commit_push=(os.environ.get("GITHUB_ACTIONS") == "true"),
+        )
     target_id = str(job.get("target_id") or "AUTO").strip().upper()
     case_slug = str(job["case_slug"]).strip().lower()
     agent_name = str(job["agent_name"])
@@ -1096,6 +1123,7 @@ def process_local_bundle(
     texts: Dict[str, Optional[str]] = {
         "dossier.md": _read_opt("dossier.md"),
         "case.md": _read_opt("case.md"),
+        "article.md": _read_opt("article.md"),
         "monograph.md": _read_opt("monograph.md"),
         "audit_report.md": _read_opt("audit_report.md"),
         "oed_slips.md": _read_opt("oed_slips.md"),
@@ -1403,7 +1431,14 @@ def process_local_bundle(
     adv_res = mcp.call_tool("save_run_artifacts_and_advance", adv_args, "advance")
     pr_res = None
     if job.get("open_draft_pr") and next_status == "STAGE_B_PACK_READY":
-        pr_res = mcp.call_tool("open_case_pull_request", {"run_id": run_id, "agent_name": agent_name, "draft": bool(job.get("draft", True))}, "pr")
+        pr_open_args: Dict[str, Any] = {
+            "run_id": run_id,
+            "agent_name": agent_name,
+            "draft": bool(job.get("draft", True)),
+        }
+        if texts.get("article.md"):
+            pr_open_args["article_markdown"] = texts["article.md"]
+        pr_res = mcp.call_tool("open_case_pull_request", pr_open_args, "pr")
 
     return {
         "ok": True,
@@ -1458,6 +1493,14 @@ def parse_outbox_filename_meta(name: str) -> Tuple[Optional[str], int, int]:
     if m_sp:
         return f"slippack-{m_sp.group(1).lower()}", 5, 0
 
+    m_ap = re.search(r"articlepack__([A-Za-z0-9_-]+)\.(?:articlepack|dragnet)\.zip$", name, re.IGNORECASE)
+    if m_ap:
+        return f"articlepack-{m_ap.group(1).lower()}", 6, 0
+
+    m_am = re.search(r"(?:^|article__)([a-z0-9-]+)\.article\.md$", name, re.IGNORECASE)
+    if m_am:
+        return m_am.group(1).lower(), 6, 0
+
     m_pr = re.search(r"(?:open_)?pr__RUN-(\d+)-([a-z0-9-]+)\.outbox\.json$", name, re.IGNORECASE)
     if m_pr:
         return m_pr.group(2).lower(), 4, 0
@@ -1481,7 +1524,9 @@ def list_drive_folder_items(drive, folder_id: str) -> List[Dict[str, Any]]:
             fields="nextPageToken,files(id, name, createdTime, size, description)",
         ).execute()
         for f in resp.get("files", []):
-            if str(f.get("name", "")).endswith((".dragnet.zip", ".outbox.json", ".slippack.zip")):
+            if str(f.get("name", "")).lower().endswith(
+                (".dragnet.zip", ".outbox.json", ".slippack.zip", ".articlepack.zip", ".article.md")
+            ):
                 items.append(f)
         page_token = resp.get("nextPageToken")
         if not page_token:
@@ -1662,6 +1707,9 @@ def main() -> int:
         assert parse_outbox_filename_meta("05_lock_pass2__RUN-6600-hornswoggle.outbox.json") == ("hornswoggle", 2, 0)
         assert parse_outbox_filename_meta("09_pass2__RUN-6600-hornswoggle__final.dragnet.zip") == ("hornswoggle", 3, 999)
         assert parse_outbox_filename_meta("slippack__rt50k_wave2.slippack.zip") == ("slippack-rt50k_wave2", 5, 0)
+        assert parse_outbox_filename_meta("articlepack__wave1.articlepack.zip") == ("articlepack-wave1", 6, 0)
+        assert parse_outbox_filename_meta("gimmick.article.md") == ("gimmick", 6, 0)
+        assert parse_outbox_filename_meta("article__gandy-dancer.article.md") == ("gandy-dancer", 6, 0)
         assert parse_outbox_filename_meta("09_pass2__TGT-159__son-of-a-gun__part2.dragnet.zip") == ("son-of-a-gun", 3, 2)
         name = "pass2__TGT-159__son-of-a-gun__final_v2.dragnet.zip"
         assert parse_outbox_filename_meta(name) == ("son-of-a-gun", 3, 999)
@@ -1671,6 +1719,7 @@ def main() -> int:
         for alias in ("pass2", "pass2_redteam", "pass2_audit_bundle", "redteam"):
             assert normalize_bundle_stage(alias) == "pass2"
         assert normalize_bundle_stage("slip_pack") == "slip_pack"
+        assert normalize_bundle_stage("article_pack") == "article_pack"
         item = {"name": name}
         assert select_outbox_bundle([{"name": name + ".bak"}, item], name) == [item]
         for invalid in ([], [item, item]):
