@@ -40,7 +40,7 @@ const ArticleContent = renderedArticle?.Content ?? null;
 const hasArticle = Boolean(articleEntry && ArticleContent);
 const ad = articleEntry?.data ?? null;
 
-const articleHeadings = headings.filter(({ depth }) => depth <= 3);
+const monographHeadings = headings.filter(({ depth }) => depth <= 3);
 const d = entry.data;
 const ledger = getLedgerBySlug(d.ledgerSlug);
 const stats = computeLedgerStats(ledger.citations);
@@ -191,16 +191,10 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
     class={hasArticle ? 'is-article-view' : undefined}
     data-default-view={defaultViewMode}
     data-has-article={hasArticle ? 'true' : 'false'}
-    style="padding: 2rem 0 3rem;"
+    style="padding: 1rem 0 3rem;"
   >
     {(hasArticle || dictionarySlips.length > 0) && (
       <div class="view-mode-bar" role="region" aria-label="Reading mode">
-        <div style="font-size: 0.85rem; color: var(--ink-muted);">
-          <strong>Reading Mode:</strong>{' '}
-          {hasArticle
-            ? 'Read the plain-English archival story, inspect the full forensic monograph, or copy dictionary slips.'
-            : 'Switch between the full working paper and condensed dictionary-revision slips.'}
-        </div>
         <div class="view-mode-toggle" role="group" aria-label="Select case view">
           {hasArticle && (
             <button
@@ -218,11 +212,11 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
             data-set-case-view="full"
             aria-pressed={defaultViewMode === 'full' ? 'true' : 'false'}
           >
-            {hasArticle ? 'Forensic Monograph' : 'Full Working Paper'}
+            Monograph
           </button>
           {dictionarySlips.length > 0 && (
             <button type="button" class="view-mode-btn" data-set-case-view="slips" aria-pressed="false">
-              Lexicographer Slips ({dictionarySlips.length})
+              Slips ({dictionarySlips.length})
             </button>
           )}
         </div>
@@ -411,123 +405,55 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
       </section>
     )}
 
-    <div class="overview-layout case-overview">
-    <header class="page-intro">
-      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.45rem;">
-        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;">
-          {d.caseNumber} · {d.targetId} · Headword: {d.headword}
-        </span>
-        <span class="badge">{statusLabels[d.publicationStatus] || d.publicationStatus}</span>
-      </div>
-      <h1 class="citation_title" style="font-family: var(--font-serif); font-size: clamp(1.9rem, 3.5vw, 2.6rem); line-height: 1.16; margin: 0.25rem 0 0.6rem;">
-        {d.title}
-      </h1>
-      <p style="font-size: 1.08rem; color: var(--ink-muted); margin: 0 0 0.85rem;">
-        {d.subtitle}
-      </p>
-      <div style="font-size: 0.86rem; color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0.6rem 0;">
-        <span class="citation_author">
-          By <strong>{d.author}</strong>
-          {d.coAuthors && d.coAuthors.length > 0 && (
-            <span> &amp; {d.coAuthors.map((c) => c.name).join(', ')}</span>
-          )}
-        </span>
-        <span>·</span>
-        <time datetime={d.pubDate.toISOString()}>Published {d.pubDate.toISOString().slice(0, 10)}</time>
-        {caseHasClaims && (
-          <>
-            <span>·</span>
-            <a href={`/claims/?case=${encodeURIComponent(d.ledgerSlug)}`}>
-              Browse {claimStats.activeClaims} structured claims →
-            </a>
-          </>
-        )}
-        <span>·</span>
-        <a href={`/citations/?headword=${encodeURIComponent(ledger.headword)}`}>
-          Browse all {stats.totalEvaluated} evaluated citations →
-        </a>
-        <span>·</span>
-        <a href={`/ledgers/${d.ledgerSlug}.json`} target="_blank" rel="noopener noreferrer">Citation JSON</a>
-        {caseHasClaims && (
-          <>
-            <span>·</span>
-            <a href={`/claims/${d.ledgerSlug}.json`} target="_blank" rel="noopener noreferrer">Claim JSON</a>
-          </>
-        )}
-        <span>·</span>
-        <a href={`/cases/${entry.id}.bib`} download={`${entry.id}.bib`}>Cite (.bib)</a>
-      </div>
+    <section id="research" class="reading-spread" aria-label="Monograph">
+      <header class="paper-header">
+        <div class="paper-kicker">
+          <span>{d.caseNumber} · {d.headword}</span>
+          <span class="badge">{statusLabels[d.publicationStatus] || d.publicationStatus}</span>
+        </div>
+        <h1 class="citation_title">{d.title}</h1>
+        <div class="paper-byline">
+          <span class="citation_author">
+            By <strong>{d.author}</strong>
+            {d.coAuthors && d.coAuthors.length > 0 && (
+              <span> &amp; {d.coAuthors.map((c) => c.name).join(', ')}</span>
+            )}
+          </span>
+          <time datetime={d.pubDate.toISOString()}>{d.pubDate.toISOString().slice(0, 10)}</time>
+          <a href="#reuse-kit-heading">Cite or reuse</a>
+        </div>
+      </header>
 
-      <nav class="jump-links" aria-label="On this page">
-        <a href="#evidence-summary">Evidence summary</a>
-        <a href="#principal-claims">
-          Claims{caseHasClaims ? ` (${claimStats.activeClaims})` : ''}
-        </a>
-        <a href="#timeline">Timeline</a>
-        <a href="#primary-scans">Scans</a>
-        <a href="#research">Full case study</a>
-        <a href="#reuse-kit-heading">Cite or reuse</a>
-      </nav>
-      <div class="pub-notice">
-        <strong>Publication &amp; Verification Status:</strong> {d.publicationStatusNote} Currently{' '}
-        <strong>{stats.agentVerified}</strong> citation records are <code>agent-verified</code>,{' '}
-        <strong>{stats.humanVerified}</strong> are independently <code>human-verified</code>, and{' '}
-        <strong>{stats.externallyRecognized}</strong> are baseline quotations already recognized in reference dictionaries.
-        {caseHasClaims && (
-          <>
-            {' '}In the structured claim ledger, <strong>{claimStats.activeClaims}</strong> propositions are decomposed (
-            <strong>{claimStats.byReviewStatus.human_reviewed}</strong> human-reviewed,{' '}
-            <strong>{aiReviewedCaseClaims}</strong> AI-reviewed,{' '}
-            <strong>{claimStats.byReviewStatus.unreviewed}</strong> unreviewed).
-          </>
-        )}
-      </div>
-    </header>
+      <details class="reading-rail" id="paper-contents">
+        <summary>Contents &amp; evidence</summary>
+        <nav aria-label="Monograph sections">
+          <div class="paper-links evidence-links">
+            <a href="#evidence-summary">Evidence summary</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#principal-claims">Claims{caseHasClaims ? ` (${claimStats.activeClaims})` : ''}</a>
+            <a href="#primary-scans">Scans ({featuredScans.length + additionalScans.length})</a>
+          </div>
+          <ul>
+            {monographHeadings.map(({ slug, text, depth }) => (
+              <li class:list={{ subsection: depth === 3 }}><a href={`#${slug}`}>{text}</a></li>
+            ))}
+          </ul>
+          <div class="paper-links">
+            <a href="#rejected-leads">Rejected leads</a>
+            {d.openQuestions.length > 0 && <a href="#case-open-questions">Open questions</a>}
+            <a href="#reuse-kit-heading">Cite or reuse</a>
+          </div>
+        </nav>
+      </details>
 
-    <div class="stat-strip overview-stats">
-      <div class="stat-card">
-        <div class="stat-label">{d.earliestKnownAttestation.label ?? 'Earliest Known Attestation'}</div>
-        <div class="stat-value">{d.earliestKnownAttestation.dateDisplay}</div>
-        <div class="stat-sub">
-          <a href={d.earliestKnownAttestation.url} target="_blank" rel="noopener noreferrer">
-            {d.earliestKnownAttestation.source}
-          </a>{' '}
-          ({d.earliestKnownAttestation.citedIn})
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">{d.earliestNewDiscovery.label ?? 'Earliest Newly Uncovered Evidence'}</div>
-        <div class="stat-value">{d.earliestNewDiscovery.dateDisplay}</div>
-        <div class="stat-sub">
-          <a href={`/citations/${d.earliestNewDiscovery.certId.toLowerCase()}/`}>{d.earliestNewDiscovery.source}</a>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">{d.earliestNewDiscovery.summaryLabel ?? 'Antedating / Chronological Advance'}</div>
-        <div class="stat-value" style="font-size: 1.15rem;">{d.earliestNewDiscovery.antedatingSummary}</div>
-        <div class="stat-sub">{d.earliestNewDiscovery.summaryNote ?? d.earliestNewDiscovery.location}</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Evaluated Citations &amp; Claims</div>
-        <div class="stat-value">
-          {stats.totalEvaluated} Citations{caseHasClaims ? ` · ${claimStats.activeClaims} Claims` : ''}
-        </div>
-        <div class="stat-sub">
-          {stats.reprintEchoes > 0
-            ? `${stats.independentAttestations} independent attestations (+${stats.reprintEchoes} reprints)`
-            : `${stats.attestations} attestations`}{' '}
-          · {stats.hypotheses} hypotheses · {stats.rejectedLeads} rejected leads
-        </div>
-      </div>
-    </div>
-
-    </div>
+      <div class="reading-column monograph"><Content /></div>
+    </section>
 
     {dictionarySlips.length > 0 && (
       <section id="lexicographer-slips" class="lexicographer-slips-panel split-section" aria-label="Lexicographer submission slips">
         <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;">
           <h2 style="font-family: var(--font-serif); font-size: 1.55rem; margin: 0;">
-            Lexicographer Delta &amp; Primary Submission Slips ({dictionarySlips.length})
+            Lexicographer slips for {d.headword} ({dictionarySlips.length})
           </h2>
           <span style="font-size: 0.84rem; color: var(--ink-muted);">
             Direct url: <code>?view=slips</code>
@@ -663,6 +589,75 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
     )}
 
     <section id="evidence-summary" class="split-section">
+      <div class="paper-links">
+        <h2>Evidence summary</h2>
+        <a href="#research">Back to monograph ↑</a>
+      </div>
+      <p>{d.subtitle}</p>
+      <div class="paper-links">
+        <span>{d.caseNumber} · {d.targetId}</span>
+        <a href={`/citations/?headword=${encodeURIComponent(ledger.headword)}`}>{stats.totalEvaluated} citations</a>
+        {caseHasClaims && (
+          <a href={`/claims/?case=${encodeURIComponent(d.ledgerSlug)}`}>{claimStats.activeClaims} structured claims</a>
+        )}
+        <a href={`/ledgers/${d.ledgerSlug}.json`} target="_blank" rel="noopener noreferrer">Citation JSON</a>
+        {caseHasClaims && (
+          <a href={`/claims/${d.ledgerSlug}.json`} target="_blank" rel="noopener noreferrer">Claim JSON</a>
+        )}
+        <a href={`/cases/${entry.id}.bib`} download={`${entry.id}.bib`}>Cite (.bib)</a>
+      </div>
+      <div class="pub-notice">
+        <strong>Publication &amp; Verification Status:</strong> {d.publicationStatusNote} Currently{' '}
+        <strong>{stats.agentVerified}</strong> citation records are <code>agent-verified</code>,{' '}
+        <strong>{stats.humanVerified}</strong> are independently <code>human-verified</code>, and{' '}
+        <strong>{stats.externallyRecognized}</strong> are baseline quotations already recognized in reference dictionaries.
+        {caseHasClaims && (
+          <>
+            {' '}In the structured claim ledger, <strong>{claimStats.activeClaims}</strong> propositions are decomposed (
+            <strong>{claimStats.byReviewStatus.human_reviewed}</strong> human-reviewed,{' '}
+            <strong>{aiReviewedCaseClaims}</strong> AI-reviewed,{' '}
+            <strong>{claimStats.byReviewStatus.unreviewed}</strong> unreviewed).
+          </>
+        )}
+      </div>
+
+      <div class="stat-strip overview-stats">
+        <div class="stat-card">
+          <div class="stat-label">{d.earliestKnownAttestation.label ?? 'Earliest Known Attestation'}</div>
+          <div class="stat-value">{d.earliestKnownAttestation.dateDisplay}</div>
+          <div class="stat-sub">
+            <a href={d.earliestKnownAttestation.url} target="_blank" rel="noopener noreferrer">
+              {d.earliestKnownAttestation.source}
+            </a>{' '}
+            ({d.earliestKnownAttestation.citedIn})
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">{d.earliestNewDiscovery.label ?? 'Earliest Newly Uncovered Evidence'}</div>
+          <div class="stat-value">{d.earliestNewDiscovery.dateDisplay}</div>
+          <div class="stat-sub">
+            <a href={`/citations/${d.earliestNewDiscovery.certId.toLowerCase()}/`}>{d.earliestNewDiscovery.source}</a>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">{d.earliestNewDiscovery.summaryLabel ?? 'Antedating / Chronological Advance'}</div>
+          <div class="stat-value">{d.earliestNewDiscovery.antedatingSummary}</div>
+          <div class="stat-sub">{d.earliestNewDiscovery.summaryNote ?? d.earliestNewDiscovery.location}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Evaluated Citations &amp; Claims</div>
+          <div class="stat-value">
+            {stats.totalEvaluated} Citations{caseHasClaims ? ` · ${claimStats.activeClaims} Claims` : ''}
+          </div>
+          <div class="stat-sub">
+            {stats.reprintEchoes > 0
+              ? `${stats.independentAttestations} independent attestations (+${stats.reprintEchoes} reprints)`
+              : `${stats.attestations} attestations`}{' '}
+            · {stats.hypotheses} hypotheses · {stats.rejectedLeads} rejected leads
+          </div>
+        </div>
+      </div>
+
       <section style="border: 1px solid var(--border); border-radius: 8px; padding: 1.15rem 1.25rem; background: var(--surface); margin: 1.5rem 0;">
         <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 0.35rem;">
           Prior Scholarship
@@ -846,29 +841,6 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
       externalAttestations={externalAttestations}
     />
 
-    <section id="research" class="reading-spread" aria-label="Full case study">
-      {articleHeadings.length > 0 && (
-        <nav class="reading-rail" aria-label="Case study sections">
-          <h2>In this case file</h2>
-          <ul>
-            <li><a href="#evidence-summary">Evidence summary</a></li>
-            <li>
-              <a href="#principal-claims">
-                Principal claims{caseHasClaims ? ` (${claimStats.activeClaims})` : ''}
-              </a>
-            </li>
-            <li><a href="#timeline">Timeline</a></li>
-            <li><a href="#primary-scans">Primary-source scans</a></li>
-            {articleHeadings.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
-            <li><a href="#rejected-leads">Rejected leads</a></li>
-            {d.openQuestions.length > 0 && <li><a href="#case-open-questions">Open questions</a></li>}
-            <li><a href="#reuse-kit-heading">Cite or reuse</a></li>
-          </ul>
-        </nav>
-      )}
-      <div class="reading-column monograph"><Content /></div>
-    </section>
-
     <section class="split-section" id="rejected-leads">
 
       <h2>Rejected Leads (OCR Errors, Misdated Volumes &amp; Uncorroborated Claims)</h2>
@@ -944,15 +916,14 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
       const defaultView = root.getAttribute('data-default-view') || (hasArticle ? 'article' : 'full');
       const buttons = Array.from(root.querySelectorAll('[data-set-case-view]'));
 
-      const MONOGRAPH_HASHES = new Set([
-        '#evidence-summary',
-        '#principal-claims',
-        '#timeline',
-        '#primary-scans',
-        '#research',
-        '#rejected-leads',
-        '#case-open-questions',
-      ]);
+      const contents = document.getElementById('paper-contents');
+      const wide = window.matchMedia('(min-width: 60rem)');
+      const layoutContents = () => { contents.open = wide.matches; };
+      layoutContents();
+      wide.addEventListener('change', layoutContents);
+      contents.addEventListener('click', (event) => {
+        if (!wide.matches && event.target.closest('a')) contents.open = false;
+      });
 
       const setMode = (rawMode, pushUrl) => {
         let mode = rawMode;
@@ -971,6 +942,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
 
         if (pushUrl && window.history && window.history.replaceState) {
           const url = new URL(window.location.href);
+          url.hash = '';
           if (mode === defaultView) {
             url.searchParams.delete('view');
           } else if (mode === 'full') {
@@ -986,13 +958,15 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
         const params = new URLSearchParams(window.location.search);
         const qView = params.get('view');
         const hash = window.location.hash;
+        const paperLink = Array.from(contents.querySelectorAll('a')).some(link => link.hash === hash);
 
-        if (qView === 'slips' || hash === '#lexicographer-slips') {
+        if ((qView === 'slips' || hash === '#lexicographer-slips') && root.querySelector('#lexicographer-slips')) {
           setMode('slips', false);
         } else if (
           qView === 'monograph' ||
           qView === 'full' ||
-          MONOGRAPH_HASHES.has(hash) ||
+          hash === '#research' ||
+          paperLink ||
           (hash && /^#\d+-/.test(hash))
         ) {
           setMode('full', false);
@@ -1005,7 +979,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
         for (const btn of buttons) {
           btn.addEventListener('click', () => {
             setMode(btn.getAttribute('data-set-case-view') || defaultView, true);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'instant' });
           });
         }
 
@@ -1055,3 +1029,76 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
     })();
   </script>
 </BaseLayout>
+
+<style>
+  #research {
+    margin: 0 auto 2rem;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
+  .paper-kicker, .paper-byline, .paper-links {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.9rem;
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+  }
+  .paper-kicker {
+    align-items: center;
+    color: var(--accent);
+    font: 700 0.78rem/1.5 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.045em;
+  }
+  .paper-kicker .badge { color: var(--ink-muted); text-transform: none; letter-spacing: normal; }
+  .citation_title {
+    font: 700 clamp(1.5rem, 3vw, 2.4rem)/1.14 var(--font-serif);
+    letter-spacing: -0.02em;
+    margin: 0.5rem 0 0.75rem;
+    text-wrap: balance;
+  }
+  .paper-byline { gap: 0.25rem 0.8rem; }
+  #paper-contents { padding: 0 0.9rem; line-height: 1.45; }
+  #paper-contents summary {
+    padding-block: 0.72rem;
+    font-weight: 650;
+    cursor: pointer;
+    color: var(--accent);
+  }
+  #paper-contents nav { padding-bottom: 1rem; }
+  .evidence-links { display: grid; grid-template-columns: 1.4fr 1fr; }
+  #paper-contents ul {
+    list-style: none;
+    padding: 0.8rem 0;
+    margin: 0.8rem 0;
+    border-block: 1px solid var(--border);
+  }
+  #paper-contents li + li { margin-top: 0.75rem; }
+  #paper-contents li a { text-decoration: none; color: var(--ink); }
+  #paper-contents li a:hover { text-decoration: underline; color: var(--accent); }
+  #paper-contents .subsection { padding-left: 1rem; font-size: 0.94em; }
+  .monograph { font-size: 1.05rem; line-height: 1.7; }
+  .monograph :global(:is(h2,h3)) { font-family: var(--font-serif); line-height: 1.25; margin-block: 1.5em 0.55em; }
+  .monograph :global(h2) { font-size: clamp(1.25rem, 2vw, 1.65rem); }
+  .monograph > :global(:first-child) { margin-top: 0; }
+  #evidence-summary { border-top: 3px double var(--ink); }
+  #evidence-summary h2 { margin-right: auto; font: 700 1.65rem var(--font-serif); color: var(--ink); }
+  #evidence-summary .stat-card { min-width: 0; }
+  #evidence-summary .stat-value { font-size: 1.15rem; line-height: 1.35; }
+  @media (min-width: 60rem) {
+    #research {
+      grid-template-columns: minmax(0, 2.25fr) minmax(16rem, 1fr);
+      gap: 1.4rem clamp(2rem, 4vw, 4rem);
+    }
+    .paper-header { border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+    #paper-contents { grid-row: 1 / span 2; padding-inline: 1.15rem; }
+    #research .monograph { grid-row: 2; }
+  }
+  @media (max-width: 40rem) {
+    .view-mode-toggle { width: 100%; }
+    .view-mode-btn { flex: 1 0 auto; font-size: 0.8rem; }
+    .paper-byline { font-size: 0.8rem; }
+  }
+</style>
