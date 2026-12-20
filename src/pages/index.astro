@@ -106,7 +106,7 @@ const stats = [
     <div class="lead">
       <h2 class="visually-hidden">Featured discovery</h2>
       <div id="lead-story" aria-live="polite" aria-atomic="true">
-        <StoryTeaser {...stories[0]} lead={true} />
+        <StoryTeaser {...stories[0]} rotation={stories} lead={true} />
       </div>
       <div class="story-switch" hidden>
         <button type="button" aria-label="Previous discovery" aria-controls="lead-story" data-step="-1">←</button>
@@ -127,7 +127,7 @@ const stats = [
       <a href="/articles/">All stories →</a>
     </div>
     <div id="story-grid">
-      {stories.slice(1).map((item) => <StoryTeaser {...item} lead={false} />)}
+      {stories.slice(1).map((item) => <StoryTeaser {...item} rotation={stories} lead={false} />)}
     </div>
   </section>
 
@@ -623,6 +623,7 @@ const stats = [
     .story-switch { bottom: -0.6rem; }
   }
   @media (max-width: 32rem) {
+    .front-page { padding-top: 1.1rem; gap: 1rem; }
     .collection a { flex-direction: column; gap: 0.1rem; align-items: center; }
     .intro-links { justify-content: space-between; gap: 0.35rem; }
     .intro-links a { font-size: 0.8rem; }

@@ -7,8 +7,9 @@ interface Props {
   scan: string;
   word: string;
   lead: boolean;
+  rotation: { story: Story; word: string }[];
 }
-const { story, scan, word, lead } = Astro.props;
+const { story, scan, word, lead, rotation } = Astro.props;
 const href = `/cases/${story.slug}/`;
 ---
 
@@ -18,15 +19,32 @@ const href = `/cases/${story.slug}/`;
     <span class="word"><span class="featured-label">Featured discovery · </span>{word}</span>
     <a class="credit" href={`/citations/${story.citation.toLowerCase()}/`}>{story.credit}</a>
   </div>
-  <h3><a href={href}>{story.title}</a></h3>
-  <p>{story.teaser}</p>
+  <h3 class="headline" data-headline={story.slug}><a href={href}>{story.title}</a></h3>
+  <p class="summary">{story.teaser}</p>
   <a class="read-story" href={href}>Read the story <span aria-hidden="true">→</span></a>
+  {/* Overlap the other stories' text in the same grid rows. Each row reserves
+      its tallest wrapping at the current width and font size, without extra links. */}
+  <div class="sizing" aria-hidden="true" inert>
+    {rotation.filter(item => item.story !== story).map(item => (
+      <>
+        <span class="story-meta">
+          <span class="word"><span class="featured-label">Featured discovery · </span>{item.word}</span>
+          <span class="credit">{item.story.credit}</span>
+        </span>
+        <span class="headline" data-headline={item.story.slug}>{item.story.title}</span>
+        <span class="summary">{item.story.teaser}</span>
+      </>
+    ))}
+  </div>
 </article>
 
 <style>
-  .story { min-width: 0; }
-  :global(#story-grid) .story { display: flex; flex-direction: column; }
-  :global(#story-grid) .read-story { align-self: flex-start; margin-top: auto; }
+  .story { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .sizing { display: contents; visibility: hidden; }
+  .story-meta { grid-area: 2 / 1; }
+  .headline { grid-area: 3 / 1; }
+  .summary { grid-area: 4 / 1; }
+  .read-story { grid-area: 5 / 1; justify-self: start; }
   .story-meta {
     display: flex;
     justify-content: space-between;
@@ -44,18 +62,19 @@ const href = `/cases/${story.slug}/`;
   }
   .credit { color: var(--ink-muted); font: italic 0.84rem/1.4 var(--font-serif); text-decoration: none; }
   .credit:hover { text-decoration: underline; }
-  h3 { font: 700 clamp(1.27rem, 1.75vw, 1.55rem)/1.19 var(--font-serif); margin: 0; text-wrap: pretty; }
+  .headline { font: 700 clamp(1.27rem, 1.75vw, 1.55rem)/1.19 var(--font-serif); margin: 0; text-wrap: balance; }
+  .headline[data-headline="gimmick"] { max-inline-size: 14em; }
   h3 a { text-decoration: none; color: var(--ink); }
   h3 a:hover { color: var(--accent); }
-  p { font-size: 0.92rem; color: var(--ink-muted); line-height: 1.55; margin: 0.48rem 0; }
+  .summary { font-size: 0.92rem; color: var(--ink-muted); line-height: 1.55; margin: 0.48rem 0; }
   .read-story { font-weight: 650; font-size: 0.91rem; text-underline-offset: 4px; }
   .featured-label { display: none; }
   :global(#lead-story) .featured-label { display: inline; }
-  :global(#lead-story) h3 { font-size: clamp(1.45rem, 2.15vw, 1.92rem); }
-  :global(#lead-story) p { font-size: 1rem; }
+  :global(#lead-story) .headline { font-size: clamp(1.45rem, 2.15vw, 1.92rem); }
+  :global(#lead-story) .summary { font-size: 1rem; }
   :global(#lead-story) .story-meta { margin-top: 1rem; }
   @media (max-width: 55rem) {
-    :global(#lead-story) p { font-size: 0.92rem; }
+    :global(#lead-story) .summary { font-size: 0.92rem; }
   }
   @media (max-width: 40rem) {
     :global(#lead-story) .credit { font-size: 0.8rem; }
