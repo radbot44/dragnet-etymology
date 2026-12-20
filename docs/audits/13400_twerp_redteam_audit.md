@@ -15,7 +15,7 @@ Both Red-Team Batch 1 (`CERT-13400-101..211` — 22 records covering dictionary 
 
 ## 2. Summary of Blind Red-Team Verdicts and Remediations (30 Records)
 
-- **`UPHOLD` without textual modification**: **11 records** (`CERT-13400-101`, `102`, `103`, `104`, `203`, `205`, `206`, `301`, `302`, `403`, `405`, `406` — 12 upheld directly, including both promoted April 1930 `twirp` newsprint attestations `CERT-13400-301` and `CERT-13400-302`).
+- **`UPHOLD` without textual modification**: **12 records** (`CERT-13400-101`, `102`, `103`, `104`, `203`, `205`, `206`, `301`, `302`, `403`, `405`, `406` — 12 upheld directly, including both promoted April 1930 `twirp` newsprint attestations `CERT-13400-301` and `CERT-13400-302`).
 - **`UPHOLD_WITH_DIPLOMATIC_REMEDIATION` (all paleographic, pagination, leaf-index, and live-quote fixes applied in Pass 2 + all 17 pre-1931 WebP plates freshly rebuilt)**: **17 records** (`CERT-13400-105..111`, `201`, `202`, `207`, `208`, `209`, `210`, `211`, `401`, `402`, `404`), plus **1 reclassified secondary lead** (`CERT-13400-204` moved from `contextual_evidence` to `rejected_lead`):
   1. **`CERT-13400-201` (Halliwell 1847 Vol. II)**: Visually verified `MDCCCXLVII` (`1847`) on title recto `n6`, corrected printed page number on leaf `n424` from `p. 895` to **`p. 897`**, and confirmed `0x twerp/twirp` between `TWEEDLE..TWEERS` and `TWIFALLOW..TWIG`.
   2. **`CERT-13400-202` (Hotten 1874 *Slang Dictionary*)**: Visually verified `1874` Chatto and Windus title recto `n7`, corrected `Turn-over` definition tail on printed p. 331 (`leaf n345`) from `'with a first'` to physical ink **`'with another, who has died or become bankrupt.'`** and double quotation marks on **`“Do you TWIG?”`**, and confirmed `0x twerp/twirp`.
@@ -31,6 +31,6 @@ Both Red-Team Batch 1 (`CERT-13400-101..211` — 22 records covering dictionary 
 
 ## 3. Surviving Chronology & Antedating Verdict
 
-- **Overall Headword `twerp, n.`**: OED Online's revised September 2026 baseline of **1917** (*Corks & Curls*, University of Virginia, vol. 30, p. 302, `CERT-13400-101`) **survives unantedated (`0` net headword years)**; the target board's phantom `1874` seed is falsified and tightened forward by 43 calendar years.
+- **Overall Headword `twerp, n.`**: OED Online's revised September 2026 baseline of **1917** (*Corks & Curls*, University of Virginia, vol. 30, p. 302, `CERT-13400-101`) **survives unantedated (`0` net headword years)**; the target board's provisional `1874` date remains unsupported by an inspected original.
 - **Derivative `twerpy, adj.`**: OED Online's September 2026 baseline of **1933** (*Chickasha Daily Express*, `CERT-13400-102`) **survives unantedated (`0` net derivative years)**; pre-1931 database hits resolve to broken-ligature `"twenty"` (`CERT-13400-406`).
 - **Pre-1931 Open-Scan Newsprint Attestations (`twirp`)**: **Both April 1930 witnesses survive blind Red-Team audit** — April 19, 1930 *New Britain Daily Herald* (p. 18, col. 4, `CERT-13400-301`) and April 21, 1930 *Daily Alaska Empire* (p. 6, col. 1, `CERT-13400-302`, `reprint_of: "CERT-13400-301"`). Because no net new OED antedating survives, `810_oed_submissions_volume_2_wave8_plus.md` is intentionally left untouched.
