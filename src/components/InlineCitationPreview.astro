@@ -1,0 +1,53 @@
+---
+import type { PreviewCitation } from '../lib/citationPreview';
+import ScanViewer from './ScanViewer.astro';
+
+interface Props {
+  citations: Record<string, PreviewCitation>;
+}
+const { citations } = Astro.props;
+---
+
+<dialog id="inline-cert-popover" class="inline-cert-popover" aria-label="Archival citation preview">
+  <div class="inline-cert-tools">
+    <button type="button" id="icp-pin" aria-pressed="false" title="Keep this citation visible while reading">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 3h10M9 3l-1 9-3 3h14l-3-3-1-9M12 15v6" />
+      </svg>
+      <span>Pin</span>
+    </button>
+    <button type="button" id="icp-copy" aria-live="polite">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="8" y="8" width="13" height="13" rx="2" /><path d="M16 5V3H3v13h2" />
+      </svg>
+      <span>Copy citation</span>
+    </button>
+    <button type="button" id="icp-close" aria-label="Close preview">✕</button>
+  </div>
+  <div class="inline-cert-body">
+    <div id="icp-meta" class="inline-cert-pop-meta" aria-live="polite"></div>
+    <div id="icp-source" class="inline-cert-pop-source"></div>
+    <label id="icp-manual" hidden>
+      Select and copy this citation
+      <textarea readonly rows="4"></textarea>
+    </label>
+    <blockquote id="icp-quote" class="inline-cert-pop-quote"></blockquote>
+    <button type="button" id="icp-img-wrap" class="inline-cert-pop-img" aria-haspopup="dialog" hidden>
+      <img id="icp-img" alt="" />
+      <span>Zoom scan</span>
+    </button>
+    <div class="inline-cert-pop-links">
+      <a id="icp-record" href="#">Full citation record →</a>
+      <a id="icp-archive" href="#" target="_blank" rel="noopener noreferrer">Original archive ↗</a>
+    </div>
+  </div>
+  <nav class="inline-cert-nav" aria-label="Browse article citations">
+    <button type="button" id="icp-prev">← Previous</button>
+    <span id="icp-count" aria-live="polite"></span>
+    <button type="button" id="icp-next">Next →</button>
+  </nav>
+</dialog>
+
+<ScanViewer />
+<script type="application/json" id="article-inline-cert-data" set:html={JSON.stringify(citations).replace(/</g, '\\u003c')} />
+<script src="./inlineCitationPreview.ts"></script>

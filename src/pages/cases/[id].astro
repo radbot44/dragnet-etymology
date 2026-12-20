@@ -1,5 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
+import InlineCitationPreview from '../../components/InlineCitationPreview.astro';
+import type { PreviewCitation } from '../../lib/citationPreview';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ClaimBadges from '../../components/ClaimBadges.astro';
 import ProofPlateGallery from '../../components/ProofPlateGallery.astro';
@@ -50,22 +52,7 @@ const articleFeaturedCerts = (ad?.featuredCertIds ?? [])
   .filter((c): c is NonNullable<typeof c> => Boolean(c && c.scan.hosted_path));
 
 // Build compact citation lookup map for interactive inline ink previews inside Article View
-const articleInlineLookup: Record<
-  string,
-  {
-    id: string;
-    slug: string;
-    form: string;
-    date: string;
-    source: string;
-    locus: string;
-    gloss: string;
-    quote: string;
-    ver: string;
-    scan: string | null;
-    archiveUrl: string;
-  }
-> = {};
+const articleInlineLookup: Record<string, PreviewCitation> = {};
 if (hasArticle && articleEntry) {
   const certSlugMatches = (articleEntry.body || '').match(/\/citations\/(cert-\d{3,}-\d{3}[a-z]?)\//gi) ?? [];
   const referencedIds = new Set<string>([
@@ -85,9 +72,9 @@ if (hasArticle && articleEntry) {
       slug: c.slug,
       form: c.attested_form,
       date: c.date_display,
-      source: c.source_publication.split('[')[0].split('(')[0].trim(),
+      source: c.source_publication,
       locus: c.page_and_column || '',
-      gloss: c.short_gloss,
+      permalink: new URL(`/citations/${c.slug}/`, Astro.site).href,
       quote: c.verbatim_quote.length > 260 ? `${c.verbatim_quote.slice(0, 257)}…` : c.verbatim_quote,
       ver: VERIFICATION_LABELS[c.verification_level] || c.verification_level,
       scan: c.scan?.hosted_path ?? null,
@@ -419,28 +406,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
           </div>
         </div>
 
-        <div id="inline-cert-popover" class="inline-cert-popover" role="dialog" aria-label="Archival citation preview" hidden>
-          <div class="inline-cert-pop-head">
-            <span id="icp-meta" class="inline-cert-pop-meta"></span>
-            <button type="button" id="icp-close" class="inline-cert-pop-close" aria-label="Close preview">✕</button>
-          </div>
-          <div id="icp-source" class="inline-cert-pop-source"></div>
-          <blockquote id="icp-quote" class="inline-cert-pop-quote"></blockquote>
-          <a id="icp-img-wrap" href="#" target="_blank" rel="noopener noreferrer" class="inline-cert-pop-img" hidden>
-            <img id="icp-img" src="" alt="Archival scan preview" loading="lazy" />
-          </a>
-          <div class="inline-cert-pop-links">
-            <a id="icp-record" href="#">Full citation record →</a>
-            <span>·</span>
-            <a id="icp-archive" href="#" target="_blank" rel="noopener noreferrer">Original archive ↗</a>
-          </div>
-        </div>
-
-        <script
-          type="application/json"
-          id="article-inline-cert-data"
-          set:html={JSON.stringify(articleInlineLookup)}
-        />
+        <InlineCitationPreview citations={articleInlineLookup} />
       </section>
     )}
 
@@ -1000,8 +966,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
           btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-case-view') === mode));
         }
 
-        const popover = document.getElementById('inline-cert-popover');
-        if (popover && mode !== 'article') popover.hidden = true;
+        if (mode !== 'article') document.getElementById('inline-cert-popover')?.close();
 
         if (pushUrl && window.history && window.history.replaceState) {
           const url = new URL(window.location.href);
@@ -1054,89 +1019,6 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
             }
           });
         }
-      }
-
-      // Interactive Inline Archival Ink Preview inside Article View
-      const dataEl = document.getElementById('article-inline-cert-data');
-      const popover = document.getElementById('inline-cert-popover');
-      if (dataEl && popover) {
-        let certLookup = {};
-        try {
-          certLookup = JSON.parse(dataEl.textContent || '{}');
-        } catch {
-          certLookup = {};
-        }
-
-        const metaEl = document.getElementById('icp-meta');
-        const sourceEl = document.getElementById('icp-source');
-        const quoteEl = document.getElementById('icp-quote');
-        const imgWrap = document.getElementById('icp-img-wrap');
-        const imgEl = document.getElementById('icp-img');
-        const recLink = document.getElementById('icp-record');
-        const arcLink = document.getElementById('icp-archive');
-        const closeBtn = document.getElementById('icp-close');
-
-        const articlePanel = document.getElementById('reader-article');
-        const links = articlePanel
-          ? Array.from(articlePanel.querySelectorAll('a[href^="/citations/cert-"]'))
-          : [];
-
-        const showPopover = (anchor, item) => {
-          if (!metaEl || !sourceEl || !quoteEl || !recLink || !arcLink) return;
-          metaEl.textContent = `${item.date} · “${item.form}” · ${item.ver}`;
-          sourceEl.textContent = item.locus ? `${item.source} (${item.locus})` : item.source;
-          quoteEl.textContent = item.quote;
-          recLink.setAttribute('href', `/citations/${item.slug}/`);
-          arcLink.setAttribute('href', item.archiveUrl);
-          if (imgWrap && imgEl) {
-            if (item.scan) {
-              imgEl.setAttribute('src', item.scan);
-              imgWrap.setAttribute('href', item.scan);
-              imgWrap.hidden = false;
-            } else {
-              imgWrap.hidden = true;
-            }
-          }
-          popover.hidden = false;
-          const rect = anchor.getBoundingClientRect();
-          const top = Math.min(window.innerHeight - 320, Math.max(16, rect.bottom + 8));
-          const left = Math.min(window.innerWidth - 360, Math.max(12, rect.left));
-          popover.style.top = `${top}px`;
-          popover.style.left = `${left}px`;
-        };
-
-        for (const a of links) {
-          const href = a.getAttribute('href') || '';
-          const m = href.match(/\/citations\/(cert-\d{3,}-\d{3}[a-z]?)\//i);
-          if (!m) continue;
-          const slug = m[1].toLowerCase();
-          const item = certLookup[slug];
-          if (!item) continue;
-          a.classList.add('article-ink-link');
-          a.addEventListener('mouseenter', () => {
-            if (window.matchMedia('(hover: hover)').matches) showPopover(a, item);
-          });
-          a.addEventListener('click', (ev) => {
-            if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-            if (popover.hidden || recLink?.getAttribute('href') !== `/citations/${item.slug}/`) {
-              ev.preventDefault();
-              showPopover(a, item);
-            }
-          });
-        }
-
-        closeBtn?.addEventListener('click', () => {
-          popover.hidden = true;
-        });
-        document.addEventListener('keydown', (ev) => {
-          if (ev.key === 'Escape') popover.hidden = true;
-        });
-        document.addEventListener('click', (ev) => {
-          if (!popover.hidden && ev.target instanceof Node && !popover.contains(ev.target)) {
-            const clickedInk = ev.target instanceof Element && ev.target.closest('.article-ink-link');
-            if (!clickedInk) popover.hidden = true;
-          }
-        });
       }
 
       for (const copyBtn of Array.from(root.querySelectorAll('[data-copy-slip]'))) {
