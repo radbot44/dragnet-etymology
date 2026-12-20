@@ -1,0 +1,182 @@
+---
+title: 'Lummox: East Anglian Dialect, American Variants, and Early Uses of Lummoxy'
+subtitle: 'Forby''s 1830 glossary, an 1842 New York book, and early twentieth-century adjective and verb evidence (Case 13100).'
+headword: 'lummox'
+relatedForms:
+  - 'lummocks'
+  - 'lummux'
+  - 'lummix'
+  - 'lummax'
+  - 'lommox'
+  - 'lommocks'
+  - 'laumox'
+  - 'lummock'
+  - 'lommock'
+  - 'lummuck'
+  - 'lummack'
+  - 'lummucken'
+  - 'lummakin'
+  - 'lummoxy'
+  - 'lummoxing'
+  - 'lummoxed'
+  - 'lummoxes'
+targetId: 'TGT-112'
+caseNumber: 'Case 13100'
+ledgerSlug: 'lummox'
+publicationStatus: 'working_paper'
+publicationStatusNote: 'Working paper with a citation ledger and scan references. Search results are bounded by the collections checked; related forms do not establish a derivation.'
+pubDate: '2026-12-19'
+updatedDate: '2026-12-19'
+author: 'Joshua Callahan'
+authorCitation: 'Callahan, Joshua'
+keywords:
+  - 'etymology'
+  - 'lummox'
+  - 'lummocks'
+  - 'lummock'
+  - 'lummucken'
+  - 'lummoxy'
+  - 'Robert Forby'
+  - 'Edward Moor'
+  - 'Epes Sargent'
+  - 'Mark Twain'
+  - 'East Anglian dialect'
+  - 'historical lexicography'
+priorArtSummary: 'The OED lists Forby (a1825, published 1830) and treats the origin as uncertain. Green’s Dictionary of Slang cites Holloway under 1838, an 1841 Sunday Flash nickname (original passage not independently inspected), Sargent under 1843, and Bellow under 1953 for lummoxy. Green, Quinion and Liberman discuss regional forms related to lummock; this case does not claim that connection as a new discovery.'
+earliestKnownAttestation:
+  label: 'Ante-1825 [Published 1830] Norfolk & Suffolk Dialect Baseline in Robert Forby''s Vocabulary of East Anglia'
+  form: 'LUMMOX / lummox'
+  dateDisplay: 'a1825 [published 1830]'
+  year: 1825
+  source: 'Rev. Robert Forby, The Vocabulary of East Anglia, Vol. II (London: Printed by and for J. B. Nichols and Son, 1830), p. 201'
+  citedIn: 'Oxford English Dictionary Online (a1825 [1830], R. Forby); Merriam-Webster (circa 1825); Online Etymology Dictionary (1825)'
+  url: 'https://archive.org/details/vocabularyeasta01forbgoog/page/n86/mode/1up'
+  certId: 'CERT-13100-207'
+earliestNewDiscovery:
+  label: 'Lummoxy in a 1906 New York newspaper'
+  summaryLabel: '1906 adjective, 47 calendar years before Green’s 1953 example'
+  summaryNote: 'The audit adds earlier adjective evidence and documents several early uses of the verb without changing the noun baseline.'
+  form: 'lummoxy'
+  dateDisplay: 'February 4, 1906'
+  year: 1906
+  source: 'New-York Daily Tribune, Part IV, p. [4], col. 2'
+  location: 'New York, N.Y.'
+  antedatingSummary: '47 calendar years before the 1953 example cited by Green’s Dictionary of Slang; no new antedating of the noun.'
+  archiveUrl: 'https://www.loc.gov/resource/sn83030214/1906-02-04/ed-1/?sp=46'
+  certId: 'CERT-13100-314'
+establishedFacts:
+  - 'Forby remains the baseline for the noun (CERT-13100-206 and CERT-13100-207). The dictionaries and corpus searches reviewed yielded no qualifying earlier example.'
+  - 'Moor records LUMMUCKEN and Lummacken, not the noun lummox at that locus (1823, CERT-13100-204). The consulted Holloway copy bears an 1839 imprint; it does not invalidate Green’s separate 1838 date (CERT-13100-208).'
+  - 'An 1842 Sargent copy documents the American noun (CERT-13100-302), a year before Green’s citation date. The 1837 Lummax is a comic name (CERT-13100-301), not a noun antedating.'
+  - 'Newspaper and book witnesses document several American spellings, then lummoxy (1906, 1909) and verbal forms (1909, 1910, 1924). The sample does not establish adoption, normalization, or first-ever use.'
+originHypothesis:
+  label: 'Origin uncertain; a regional word family is plausible'
+  summary: 'The regional forms lummucken, lummakin, lummock and lommocks make comparison plausible. The dated evidence does not demonstrate which form gave rise to which, or establish a particular suffixation.'
+  boundaryNote: 'Spelling variation and a line-break hyphen in Sargent are not direct evidence of morphological segmentation or dialect transmission.'
+chronologyTimeline:
+  - date: '1823'
+    form: 'LUMMUCKEN / Lummacken'
+    source: 'Edward Moor, Suffolk Words and Phrases (Woodbridge: J. Loder for R. Hunter, p. 217)'
+    note: 'Attests Suffolk adjectival and kinetic stem lummuck-/lummack- ("Large, heavy, awkward") without lummox on that page.'
+    certId: 'CERT-13100-204'
+  - date: '1828'
+    form: 'LUMMAKIN'
+    source: '[William Carr], The Dialect of Craven, 2nd ed., Vol. I (London: Wm. Crofts, p. 304)'
+    note: 'Northern regional participial-adjective cognate ("A girt lummakin fellow").'
+    certId: 'CERT-13100-205'
+  - date: '1830 [comp. a1825]'
+    form: 'LUMMOX / lummox'
+    source: 'Rev. Robert Forby, The Vocabulary of East Anglia, Vol. II (London: J. B. Nichols and Son, p. 201)'
+    note: 'Governing English headword baseline ("Look o''yin great lummox, lazing and lolloping about"), compiled before Forby''s late-1825 death.'
+    certId: 'CERT-13100-207'
+  - date: 'June 6 / 8, 1837'
+    form: 'LORENZO X LUMMAX'
+    source: 'Manufacturers & Farmers Journal [reproducing Providence Journal, June 6, 1837], Vol. XVII, No. 44 (p. [4], col. 1)'
+    note: 'A comic patent-pill character name; not a common-noun witness.'
+    certId: 'CERT-13100-301'
+  - date: '1839'
+    form: 'LUMMOX'
+    source: 'William Holloway, A General Dictionary of Provincialisms (Lewes: Baxter and Son, p. 105, col. 1)'
+    note: 'The inspected copy is dated 1839. Green cites an 1838 imprint; the 1839 copy does not rebut that date.'
+    certId: 'CERT-13100-208'
+  - date: '1842'
+    form: 'lum-mocks'
+    source: '[Epes Sargent], What''s to Be Done? Or, The Will and the Way (New-York: Harper and Brothers, p. 22)'
+    note: 'A U.S. noun citation in the inspected 1842 copy, one calendar year before Green’s 1843 date.'
+    certId: 'CERT-13100-302'
+  - date: 'Mar. 30, 1848'
+    form: 'lummux'
+    source: 'Arkansas State Gazette, Vol. XXIX, No. 18 (Little Rock, p. [1], col. 7, ex Boston Bee)'
+    note: 'An early U.S. newspaper common-noun attestation ("Why, yew pesky great lummux yew").'
+    certId: 'CERT-13100-304'
+  - date: '1857'
+    form: 'LUMMACK / LUMMOCK / LUMMOX'
+    source: 'Thomas Wright, Dictionary of Obsolete and Provincial English, Vol. II (London: Henry G. Bohn, p. 650, col. 1)'
+    note: 'Places Leicestershire nominal LUMMOCK ("A lump") directly beside East Anglian LUMMOX.'
+    certId: 'CERT-13100-210'
+  - date: 'Dec. 1893'
+    form: 'lummox'
+    source: 'Mark Twain, "Pudd''nhead Wilson," Ch. I, The Century Magazine, Vol. XLVII, No. 2 (New York, p. 235, col. 1)'
+    note: 'One spelling in a Twain publication; his 1889 book uses lummux.'
+    certId: 'CERT-13100-310'
+  - date: 'Feb. 4, 1906'
+    form: 'lummoxy'
+    source: 'New-York Daily Tribune, Vol. LXV, No. 21,630 (Part IV, p. [4], sp=46, col. 2)'
+    note: 'A scan-verified example of adjectival lummoxy ("a big, lummoxy kind of beast"), 47 calendar years ahead of Green''s 1953 baseline.'
+    certId: 'CERT-13100-314'
+  - date: 'Apr. 25, 1909 – Dec. 20, 1924'
+    form: 'lummox down / lummoxing / lummoxed'
+    source: 'Washington Sunday Star (Apr. 25, 1909, Part 5, p. 4); Wallace Irwin, The Teddysee (1910, p. 79); Westbrook Pegler, Birmingham Age-Herald (Dec. 20, 1924, p. 14)'
+    note: 'Three early intransitive examples, not a complete inflectional record.'
+    certId: 'CERT-13100-316'
+featuredScanIds:
+  - 'CERT-13100-204'
+  - 'CERT-13100-207'
+  - 'CERT-13100-208'
+  - 'CERT-13100-210'
+  - 'CERT-13100-211'
+  - 'CERT-13100-301'
+  - 'CERT-13100-302'
+  - 'CERT-13100-304'
+  - 'CERT-13100-310'
+  - 'CERT-13100-314'
+  - 'CERT-13100-316'
+  - 'CERT-13100-318'
+rejectedLeadIds:
+  - 'CERT-13100-401'
+  - 'CERT-13100-402'
+  - 'CERT-13100-403'
+  - 'CERT-13100-404'
+  - 'CERT-13100-405'
+  - 'CERT-13100-406'
+  - 'CERT-13100-407'
+openQuestions:
+  - 'Inspect the original September 12, 1841 New York Sunday Flash passage Green quotes as Lummux Frank; the issue is catalogued, but the wording and context remain unchecked.'
+  - 'Compare the original 1838 Holloway page 105 with the consulted 1839 copy, and locate the original Boston Bee version of the story reprinted in Arkansas in March 1848.'
+reuseKit:
+  wikipediaPrimaryRef: '<ref name="Forby1830">{{cite book |last=Forby |first=Robert |title=The Vocabulary of East Anglia |volume=II |location=London |publisher=J. B. Nichols and Son |year=1830 |page=201 |url=https://archive.org/details/vocabularyeasta01forbgoog/page/n85/mode/1up}}</ref>'
+  wikipediaGuidance: 'Distinguish Forby’s dated manuscript baseline from the 1830 printed edition, and citation spelling from claims of origin.'
+  wiktionaryQuote: '#* ''''1906'''' February 4, ''New-York Daily Tribune'', volume LXV, number 21,630, part IV ("Woman''s Realm"), page 4, column 2: "“But my cat grew up into a big, ''''lummoxy'''' kind of beast,” he continued; “coarse and sandy, but amiable beyond belief.”"'
+  adsLDispatch: 'No new noun antedating. Scan-based notes include an 1842 Sargent copy and 1906 lummoxy, 47 calendar years before Green’s 1953 citation.'
+  oedSlipSummary: 'Documentary leads: 1906 and 1909 lummoxy; 1909, 1910 and 1924 verb use; the 1842 Sargent copy and 1848 American reprint. These are evidence bounds, not new lemma or discovery-priority claims.'
+---
+
+## What the evidence shows
+
+The Oxford English Dictionary's baseline for the noun remains Forby's manuscript, dated a1825 and printed in 1830 as *The Vocabulary of East Anglia*, vol. II, p. 201 (CERT-13100-206, CERT-13100-207). Searches of selected earlier glossaries and indexed newspapers produced no qualifying earlier noun citation; they do not rule out earlier speech or undiscovered print. In 1823 Edward Moor printed *LUMMUCKEN* and *Lummacken*, not *lummox* at the cited locus (CERT-13100-204).
+
+The checked Holloway copy bears an 1839 imprint (CERT-13100-208). A separate [British Library copy is catalogued at 1838](https://books.google.com/books/about/A_General_Dictionary_of_Provincialisms.html?id=D19gAAAAcAAJ), so the later imprint does not correct Green’s date. The cited Halliwell volume II has its own 1847 imprint, distinct from the set date (CERT-13100-209).
+
+## Early American forms
+
+The 1837 Providence joke uses *Lorenzo X Lummax* as a character’s name, not a common noun (CERT-13100-301). Green’s 1841 *Sunday Flash* citation, *Lummux Frank*, remains an unverified nickname lead here even though the issue can be identified. Sargent's *What's to Be Done?* has the noun at p. 22 in an 1842-dated copy (CERT-13100-302). That predates Green’s 1843 citation date; it is not a claim of the first printing or first American use. Some bibliographies report 1841 ([Thomas Ollive Mabbott’s note](https://www.eapoe.org/works/mabbott/tom4le29.htm)); this audit did not locate an 1841 title leaf and text.
+
+In 1848 the *Arkansas State Gazette* reprinted a *Boston Bee* story containing *lummux* (CERT-13100-304). These are linked witnesses, not two independent examples or evidence of when or how the term travelled. Other American examples include *lummix* (1849, 1858), *lummax* (1874), and Twain's *lummux* (1889) and *lummox* (1893). The spellings document variation, not the moment a spelling became standard. A 1901 example shows the ordinary plural *lummoxes* (CERT-13100-306 through CERT-13100-311).
+
+## Adjective and verb
+
+The *New-York Daily Tribune* printed *lummoxy* in its February 4, 1906 Woman’s Realm supplement, p. [4], col. 2, in a story about pet cats (CERT-13100-314). This is 47 calendar years earlier than the 1953 Bellow example listed by Green; it does not establish the first use. A 1909 Washington *Evening Star* example applies the adjective to people (CERT-13100-315). The record also includes baseball *lummox down* (1909), Wallace Irwin’s *lummoxing* (1910), and Westbrook Pegler’s *lummoxed* (1924), three examples of verbal use rather than a complete paradigm (CERT-13100-316, CERT-13100-317, CERT-13100-318).
+
+## What remains uncertain
+
+The regional *lummock / lommock / lommocks* group offers a plausible comparison, not a documented chain of descent. The hyphen at a printed line break and a later plural do not prove the proposed suffix, and the alternatives involving *loam* or *dumb ox* remain conjectural. A later newspaper story about *Hood Lummix* is evidence that the story circulated, not proof of the origin of *hoodlum*. The ledger retains the rejected metadata, OCR and proper-name controls (CERT-13100-401 through CERT-13100-407); their rejection says nothing about unsearched material.
