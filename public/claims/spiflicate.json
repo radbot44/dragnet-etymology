@@ -1,0 +1,907 @@
+{
+  "schema_version": "1.0",
+  "claim_ledger_id": "spiflicate",
+  "case_slug": "spiflicate",
+  "case_number": "Case 12900",
+  "target_id": "TGT-125",
+  "headword": "spiflicate",
+  "updated_at": "2026-12-19",
+  "summary_note": "Verified early print forms, a possible 1837 intoxication example, and examples of later semantic range. The origin remains unresolved.",
+  "claims": [
+    {
+      "id": "CLM-12900-001",
+      "slug": "clm-12900-001",
+      "case_slug": "spiflicate",
+      "headword": "spiflicate",
+      "target_lexeme": "spiflicate, v. (earliest attested as ſpifflicated)",
+      "case_section": "1. December 1749 open-scan verification and attribution correction",
+      "short_label": "December 1749 open-scan verification and attribution correction",
+      "statement": "The 1749 OED witness is a query on p. 563 of The Gentleman’s Magazine, not a citation to Tom Jones. It prints the double-f participial form ſpifflicated.",
+      "rationale": "The corrected leaf n613 shows the query beneath the notice about Milton’s granddaughter; no tested form was found in the consulted Tom Jones texts.",
+      "type": "attestation",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 10,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "The specific form and attribution of the 1749 printed reference.",
+        "does_not_establish": "Its meaning, oral history, place of origin, or absence from all editions of Tom Jones.",
+        "remaining_uncertainty": "The item is a question, and Notts. labels the correspondence."
+      },
+      "limitations": [
+        "Its meaning, oral history, place of origin, or absence from all editions of Tom Jones."
+      ],
+      "resolution_criteria": [
+        "Inspect a contemporary source that actually uses or defines the word."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-12900-101",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Printed p. 563 at n613 contains the 1749 query.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-401",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "The title leaf dates the edition; the reported text-search coverage only applies to the copies and forms consulted.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-403",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Documents OED Online's 1749 Gentleman's Magazine baseline for spiflicate, v.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "913327fea836c141c6c9be0f57d4c0542b5b36a5a1c4feee2bb71f9249c999d6",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Joshua Callahan (gemini-proposer)",
+          "summary": "Initial v1.0 claim synthesis for CLM-12900-001 from two-pass blind-audited Case 12900 corpus.",
+          "content_fingerprint": "23ca3fcb3c0a26665a3b63f4281af9c893f7dcd69fc078f18f9101a8ffa70221"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Narrow the published interpretation to the directly supported evidence and preserve the historical Pass 2 review.",
+          "content_fingerprint": "913327fea836c141c6c9be0f57d4c0542b5b36a5a1c4feee2bb71f9249c999d6"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12900-001-01",
+          "claim_id": "CLM-12900-001",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12900-101",
+            "CERT-12900-401",
+            "CERT-12900-403"
+          ],
+          "findings": "Independently verified Vol. XIX M.DCC.XLIX imprint leaf and p. 563 right-column physical ink ('Mr Sq——o. Notts. Whence the term ſpifflicated?'), plus authentic MDCCXLIX Tom Jones Vol. I title leaf.",
+          "objections": [],
+          "material_fingerprint_at_review": "23ca3fcb3c0a26665a3b63f4281af9c893f7dcd69fc078f18f9101a8ffa70221",
+          "evidence_fingerprints_at_review": {
+            "CERT-12900-101": "f103ad58e6263d9903c5489b305e0898b237ab6c51fea84d606d6ccc976401ed",
+            "CERT-12900-401": "5204aa3d619d8a190e2d7afae378f20b32f5936525b9cf230843cde1a71fa610",
+            "CERT-12900-403": "eadf557e8861669fbad4f33172233404bdd7d3e81586f22353088893d886201c"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-12900-002",
+      "slug": "clm-12900-002",
+      "case_slug": "spiflicate",
+      "headword": "spiflicate",
+      "target_lexeme": "spiflicated, adj. ('drunk, intoxicated')",
+      "case_section": "2. Possible June 1837 intoxication use",
+      "short_label": "Possible June 1837 intoxication use",
+      "statement": "The verified June 27, 1837 Gazette reprint is earlier than OED and Green’s benchmarks, but the proposed intoxication sense is contextual, not secure.",
+      "rationale": "Both tokens and the Fall River Patriot credit are confirmed in the image. The quilting and wrong-end-of-bed details are consistent with intoxication, but the story does not name a drink.",
+      "type": "semantic",
+      "assessment": "partially_supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 20,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "A June 27, 1837 Portsmouth reprint using spiflicated twice and crediting the Fall River Patriot.",
+        "does_not_establish": "A confirmed sense antedating or the date of the credited Fall River Patriot printing.",
+        "remaining_uncertainty": "The date of the source printing and whether the usage means drunk rather than generally disordered."
+      },
+      "limitations": [
+        "A confirmed sense antedating or the date of the credited Fall River Patriot printing."
+      ],
+      "resolution_criteria": [
+        "Find the credited issue or another contemporary use in an explicitly alcoholic context."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-12900-201",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "The publication review rechecked masthead and p. 3, col. 3: two tokens and a named Fall River Patriot credit.",
+          "witness_note": "Exchange credit at end reads '—Fall River Patriot.'"
+        },
+        {
+          "ref": "CERT-12900-304",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Verifies O. Henry's 'Memoirs of a Yellow Dog' ('He gets spifflicated... eight saloons') on p. [114] of McClure's 1907 Third Impression (copyright April 1906).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-404",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Documents OED Online's 1906 O. Henry baseline for spiflicated, adj. ('drunk').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-406",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Documents Green's Dictionary of Slang's July 23, 1853 Newcastle Guardian benchmark for sense 5 ('drunk').",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "a1692bad68b18b60e5ed141745ed99acaa85aab7714c6ab86b2db22612b8e8ab",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Joshua Callahan (gemini-proposer)",
+          "summary": "Initial v1.0 claim synthesis for CLM-12900-002 from two-pass blind-audited Case 12900 corpus.",
+          "content_fingerprint": "84276e7fc14383c43610d35b91f44f4b5a673d0027c8e62fdf1190fcd3f1bb69"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Narrow the published interpretation to the directly supported evidence and preserve the historical Pass 2 review.",
+          "content_fingerprint": "a1692bad68b18b60e5ed141745ed99acaa85aab7714c6ab86b2db22612b8e8ab"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12900-002-01",
+          "claim_id": "CLM-12900-002",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12900-201",
+            "CERT-12900-304",
+            "CERT-12900-404",
+            "CERT-12900-406"
+          ],
+          "findings": "Independently verified June 27, 1837 New Hampshire Gazette p. 1 masthead and p. 3 letter-by-letter ink ('getting \"spiflicated\"' / '\"exceedingly spiflicated\"'), noted Fall River Patriot exchange credit and contextual intoxication frame, and verified O. Henry MCMVII/c.1906 scan.",
+          "objections": [],
+          "material_fingerprint_at_review": "84276e7fc14383c43610d35b91f44f4b5a673d0027c8e62fdf1190fcd3f1bb69",
+          "evidence_fingerprints_at_review": {
+            "CERT-12900-201": "84e7ddd76dcf7697ded9fd424d5c2d35d087474a5d65f96f27c2dd65a452d1df",
+            "CERT-12900-304": "5dc57d0421fec2ea8f3d537a8f7ba4d40ac5c3a03b62cc690567a848609dff77",
+            "CERT-12900-404": "68d6e1ba1e18e1999e1a563e494334f418589e9d4250ea20fcba276f6c10afa1",
+            "CERT-12900-406": "091c9134784e9989881407f6c8515533ec1e7812af1aebf68564d4f8e876cd0a"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-12900-003",
+      "slug": "clm-12900-003",
+      "case_slug": "spiflicate",
+      "headword": "spiflicate",
+      "target_lexeme": "spiflication, n. (and variant smifligation)",
+      "case_section": "3. 1823 standard noun spelling versus the 1839 Dickens variant",
+      "short_label": "1823 standard noun spelling versus the 1839 Dickens variant",
+      "statement": "Jon Bee’s 1823 dictionary p. 163 prints spiflication in a betrayal context, sixteen calendar years before OED’s 1839 Dickens citation of smifligation.",
+      "rationale": "The 1823 printed page n168 directly confirms the spelling. The material is already reported in earlier lexicography and is not a new discovery.",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 30,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "An earlier printed noun-form comparison.",
+        "does_not_establish": "An antedating of the same sense, or priority over the earlier report of Jon Bee.",
+        "remaining_uncertainty": "The two examples are in different contexts."
+      },
+      "limitations": [
+        "An antedating of the same sense, or priority over the earlier report of Jon Bee."
+      ],
+      "resolution_criteria": [
+        "Find an earlier unambiguous example of the physical-violence sense."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-12900-202",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Printed p. 163, leaf n168, contains the 1823 noun in a betrayal context.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-203",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Verifies 1839 Chapman and Hall first edition of Nicholas Nickleby (p. 262) printing 'smifligate' and 'smifligation'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-204",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies Dec. 21, 1860 Boston Liberator p. 1 masthead and p. 4 physical ink ('amid the stary amplitoods of onmittigated spiflication').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-405",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Documents OED Online's 1839 Charles Dickens baseline for spiflication, n.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Oxford English Dictionary Online (s.v. spiflication, n.; crediting Green's Dictionary of Slang for 1823 prior citation)",
+        "entry_and_sense": "spiflication, n. (action noun from spiflicate, v.)",
+        "edition_or_revision": "OED Online (first published 1914; modified September 2026)",
+        "baseline_date": "1839",
+        "baseline_date_precision": "year",
+        "source_url_or_ref": "CERT-12900-405",
+        "checked_date": "2026-12-19",
+        "comparison_kind": "earlier_spelling",
+        "advancing_citation_ref": "CERT-12900-202",
+        "attested_date": "1823",
+        "attested_date_precision": "year",
+        "computed_advance_display": "16 calendar years ahead of OED 1839",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "b355fb0ec694173d6cd8cc4353ee631692736d0f1e2233a83376cf5a661f2ac7",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Joshua Callahan (gemini-proposer)",
+          "summary": "Initial v1.0 claim synthesis for CLM-12900-003 from two-pass blind-audited Case 12900 corpus.",
+          "content_fingerprint": "65c9de4602cf91ad6fe41678937a83b275c8379032ecebe3a2595c67c3c9e906"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Narrow the published interpretation to the directly supported evidence and preserve the historical Pass 2 review.",
+          "content_fingerprint": "b355fb0ec694173d6cd8cc4353ee631692736d0f1e2233a83376cf5a661f2ac7"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12900-003-01",
+          "claim_id": "CLM-12900-003",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12900-202",
+            "CERT-12900-203",
+            "CERT-12900-204",
+            "CERT-12900-405"
+          ],
+          "findings": "Independently verified 1823 Jon Bee title leaf and p. 163 'spiflication' ink (flagging its cant 'betrayal' sense nuance), 1839 Dickens p. 262 'smifligation', and Dec. 21, 1860 Liberator p. 4 'spiflication' (correcting 'spar stangled' and 'stary').",
+          "objections": [],
+          "material_fingerprint_at_review": "65c9de4602cf91ad6fe41678937a83b275c8379032ecebe3a2595c67c3c9e906",
+          "evidence_fingerprints_at_review": {
+            "CERT-12900-202": "983ff755d2280f8600feda11013f80be2e98920821c1e47cf399478369da1610",
+            "CERT-12900-203": "db3ea47473eca98ff4e538f09bd9f7b77e5b363572516489a716760b3b6f2667",
+            "CERT-12900-204": "be68a51b5d6121ae292cc82523d09c60e6a2d1fef129a61e2a695087a3c976cc",
+            "CERT-12900-405": "f17e8b7a71f3b1af8980b615b8259296e8141345b1ca8ec141756de3578c5db2"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-12900-004",
+      "slug": "clm-12900-004",
+      "case_slug": "spiflicate",
+      "headword": "spiflicate",
+      "target_lexeme": "spiflicate / spifflicate, v. & spiflicated, adj.",
+      "case_section": "4. Dated examples of semantic range, 1785–1882",
+      "short_label": "Dated examples of semantic range, 1785–1882",
+      "statement": "The cited prints illustrate confounding, comic violence, ruin, damage and other contexts, with single-f and double-f spellings.",
+      "rationale": "The sources show uses in particular settings; they do not provide the order in which senses emerged.",
+      "type": "semantic",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 40,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Documented variation in contexts and spelling.",
+        "does_not_establish": "A causal or chronological trajectory for the development of senses.",
+        "remaining_uncertainty": "The pre-1785 semantic record is incomplete."
+      },
+      "limitations": [
+        "A causal or chronological trajectory for the development of senses."
+      ],
+      "resolution_criteria": [
+        "Find early dated contexts that explicitly distinguish the senses."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-12900-102",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies Grose 1785 1st ed. ('to confound, ſilence, or dumb-found').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-103",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies Grose 1788 2nd ed. ('To confound, ſilence, or dumbfound.').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-104",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies Pasquin 1796 6th ed. p. 39 ('spiflicate that scoundrel CARE, Gruel him, bruise him').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-105",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies Moore 1818 8th ed. p. 107 ('All done up, and spiflicated !').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-106",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies Wight 1827 p. 58 ('totally spifflicated her best drab beaver !').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-107",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies Haliburton 1838 Second Series p. 141 ('my hair is all spiflicated, too, like a mop').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-108",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies May 17, 1845 Holly Springs Gazette p. 3 ('Let Mr. Smith spifflicate that if he can!').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-109",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies Oct. 31, 1882 Wood River Times p. 3 ('devising a plan to spiflicate the varmint').",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "f8a9ca6e1f711a972f804a7f550efa4ce7cfa343c550a45fdfe091e7497f018b",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Joshua Callahan (gemini-proposer)",
+          "summary": "Initial v1.0 claim synthesis for CLM-12900-004 from two-pass blind-audited Case 12900 corpus.",
+          "content_fingerprint": "7e565c1bed2e912149be8e6f659252c23cbb7f04b31e99018e5f4626a86e20d7"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Narrow the published interpretation to the directly supported evidence and preserve the historical Pass 2 review.",
+          "content_fingerprint": "f8a9ca6e1f711a972f804a7f550efa4ce7cfa343c550a45fdfe091e7497f018b"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12900-004-01",
+          "claim_id": "CLM-12900-004",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12900-102",
+            "CERT-12900-103",
+            "CERT-12900-104",
+            "CERT-12900-105",
+            "CERT-12900-106",
+            "CERT-12900-107",
+            "CERT-12900-108",
+            "CERT-12900-109"
+          ],
+          "findings": "Independently verified physical title leaves/mastheads and diplomatic transcriptions across all eight 1785-1882 witnesses, widening left crop on CERT-12900-108 and using sharp pixel crop on CERT-12900-109.",
+          "objections": [],
+          "material_fingerprint_at_review": "7e565c1bed2e912149be8e6f659252c23cbb7f04b31e99018e5f4626a86e20d7",
+          "evidence_fingerprints_at_review": {
+            "CERT-12900-102": "9df7164bd7ee172ab70336417395917b9ca046d536861eb27121944b42a62e45",
+            "CERT-12900-103": "6c4a6f6bceb897d5591cbd3277559cf543f9fd14d6d4e03d588763a8cee7934d",
+            "CERT-12900-104": "cdc5f50beca34bb7636314307447a9ad37f607e5ae472b20ba316b32b42a16f9",
+            "CERT-12900-105": "9cabff5500a3c202880598b70c5e12559d79b8ea8c0f9e99066d77edeb4deac0",
+            "CERT-12900-106": "77144fc0067b56a96456d19dcfd155897868bcb1d33e9a2419db4dab3a654eb5",
+            "CERT-12900-107": "c2dbd0a9f7464c67a7fc1c8d0156b32cf67654b5553665ca003e35186ad0135f",
+            "CERT-12900-108": "28b44eca8b420f5b9222cb23805d755b240f6a7d186637c6ba30d705fd5020cd",
+            "CERT-12900-109": "53b51318c1fedc98c44c593f143f063f1ea9efff4825799f4f0dd7dce7a38f70"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-12900-005",
+      "slug": "clm-12900-005",
+      "case_slug": "spiflicate",
+      "headword": "spiflicate",
+      "target_lexeme": "spiflicate, v. vs. spiff / spiffy",
+      "case_section": "5. One early cant dictionary omission and later spiff-family records",
+      "short_label": "One early cant dictionary omission and later spiff-family records",
+      "statement": "The examined SP leaf lacks spiflicate, and the case’s dated nineteenth-century spiff and spiffy records are later than the December 1749 query.",
+      "rationale": "The negative evidence is bounded by the leaf and the print sources searched; the date order applies to the cited witnesses.",
+      "type": "negative_evidence",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 50,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "The consulted leaf omission and relative dates in this sample.",
+        "does_not_establish": "Universal absence, or exclusion of older unrecorded forms or cant use.",
+        "remaining_uncertainty": "OCR and incomplete surviving documentation limit the negative search."
+      },
+      "limitations": [
+        "Universal absence, or exclusion of older unrecorded forms or cant use."
+      ],
+      "resolution_criteria": [
+        "Inspect pre-1749 print and cant sources with alternate spellings."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-12900-301",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies B. E. Gent. c. 1699 leaf n160 (SP) moving directly from 'Spider’s-web' to 'Spill' with zero spif- lemmas.",
+          "witness_note": "Title leaf undated; masthead_date_verified=false."
+        },
+        {
+          "ref": "CERT-12900-101",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "A dated 1749 witness precedes the nineteenth-century records listed in this case.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-102",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Confirms 1785 Grose entry untagged as cant and devoid of any spiff headword.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-302",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Documents Hotten's 1860 juxtaposition of mid-19th-century SPIFFED, SPIFFS, and SPIFFY alongside older SPIFLICATE.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": {
+        "corpus_identity": "B. E. Gent. Canting Crew (c. 1699, leaf n160 visual scan), Gentleman's Magazine Vol. XVIII (1748, 3.51 MB full OCR), and Internet Archive texts (1500-1748)",
+        "search_date": "2026-12-19",
+        "search_period": "1500-1748",
+        "query_terms": [
+          "spiflicate",
+          "spifflicate",
+          "spiflicat",
+          "fpiflicate",
+          "[sfſ]p[il1!][sfſ]{1,2}"
+        ],
+        "search_method": "Direct visual inspection of B. E. Gent. leaf n160 (SP) combined with normalized hyphen-stripped regex sweep of 1748 Gentleman's Magazine Vol. XVIII and Internet Archive pre-1749 full-text queries.",
+        "corpus_coverage": "1 complete 1699 cant dictionary SP section + 3,511,310 chars of 1748 Gentleman's Magazine + Internet Archive 1500-1748 indexed texts",
+        "known_limitations": [
+          "Eighteenth-century long-s + fl/ffl ligatures frequently fail standard OCR indexing (as proved by Dec. 1749 'fpifSicated?').",
+          "Proceedings of the Old Bailey SPA and Burney Newspapers Collection paywalled scans were not bulk-swept at image level."
+        ],
+        "qualifying_results_count": 0
+      },
+      "external_recognition": [],
+      "content_fingerprint": "f1d873e194a7bfae6028fade9839fea6a196ac5d8caeb0f261ea4e751451171b",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Joshua Callahan (gemini-proposer)",
+          "summary": "Initial v1.0 claim synthesis for CLM-12900-005 from two-pass blind-audited Case 12900 corpus.",
+          "content_fingerprint": "e0a96a971856bf7fcc412d224d45a144cc0f8e746d923cf73904d1f6932f70b7"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Narrow the published interpretation to the directly supported evidence and preserve the historical Pass 2 review.",
+          "content_fingerprint": "f1d873e194a7bfae6028fade9839fea6a196ac5d8caeb0f261ea4e751451171b"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12900-005-01",
+          "claim_id": "CLM-12900-005",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12900-301",
+            "CERT-12900-101",
+            "CERT-12900-102",
+            "CERT-12900-302"
+          ],
+          "findings": "Independently corrected B. E. Gent. leaf pointer from n162 (ST) to n160 (SP), verified absence between 'Spider’s-web' and 'Spill', confirmed undated title page (masthead_date_verified=false), and upheld 100-year chronological precedence over spiff/spiffy.",
+          "objections": [],
+          "material_fingerprint_at_review": "e0a96a971856bf7fcc412d224d45a144cc0f8e746d923cf73904d1f6932f70b7",
+          "evidence_fingerprints_at_review": {
+            "CERT-12900-101": "f103ad58e6263d9903c5489b305e0898b237ab6c51fea84d606d6ccc976401ed",
+            "CERT-12900-102": "9df7164bd7ee172ab70336417395917b9ca046d536861eb27121944b42a62e45",
+            "CERT-12900-301": "d1ae2b2fc59c2008243192fbe6b58553eb8456195aa6283e27a96cc15ac82dc2",
+            "CERT-12900-302": "35ac15519db6d724250b3b3973b19178e649d8b4bc62f579467d0a73c0dd67c4"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-12900-006",
+      "slug": "clm-12900-006",
+      "case_slug": "spiflicate",
+      "headword": "spiflicate",
+      "target_lexeme": "spiflicate, v. (ultimate etymology)",
+      "case_section": "5. The origin remains unresolved",
+      "short_label": "The origin remains unresolved",
+      "statement": "Hotten conjectures stifle or suffocate; Jon Bee’s association with spill is a gloss. These and the word’s shape do not establish an etymon.",
+      "rationale": "Compare the two Hotten entries without inferring intent. Moore’s rhyme supports the audible ending, not a unique pronunciation or source.",
+      "type": "derivation",
+      "assessment": "inconclusive",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 60,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Dated documentation of glosses and conjectures, and a rhyme.",
+        "does_not_establish": "Causal derivation, precise historical pronunciation, or Hotten’s reason for changing his gloss.",
+        "remaining_uncertainty": "No early transitional form or contemporary derivational explanation has been established."
+      },
+      "limitations": [
+        "Causal derivation, precise historical pronunciation, or Hotten’s reason for changing his gloss."
+      ],
+      "resolution_criteria": [
+        "Find a dated intermediate form or contemporary explanation with independent evidence linking it to the word."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-12900-403",
+          "relationship": "supports",
+          "directness": "contextual",
+          "reason": "Records OED Online's authoritative verdict ('spiflicate is probably an arbitrary formation').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-302",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Shows Hotten's 1860 entry lacked both 'stifle' in its gloss and any etymological claim.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-303",
+          "relationship": "qualifies",
+          "directness": "direct",
+          "reason": "Verifies Hotten's 1864 p. 241 insertion of 'or stifle. A corruption of the last word, or of \"suffocate.\"'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-202",
+          "relationship": "qualifies",
+          "directness": "direct",
+          "reason": "Documents Jon Bee's 1823 semantic equation of spiflicate with cant spill.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-203",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Attests labial-nasal onset alternation ('smifligate' / 'smifligation') characteristic of expressive slang coinages.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-105",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Provides an 1818 rhyme with fated, not a uniquely established pronunciation.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "5cc6b2bc6739ed0c6ce37f0ffd42aeaf834b1f72308a636c28fef217ed64889e",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Joshua Callahan (gemini-proposer)",
+          "summary": "Initial v1.0 claim synthesis for CLM-12900-006 from two-pass blind-audited Case 12900 corpus.",
+          "content_fingerprint": "5fbde2fe058dd8894cdc9e63b6f3ec363c8f2c7c29a86c4574949e6d8acec31d"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Narrow the published interpretation to the directly supported evidence and preserve the historical Pass 2 review.",
+          "content_fingerprint": "5cc6b2bc6739ed0c6ce37f0ffd42aeaf834b1f72308a636c28fef217ed64889e"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12900-006-01",
+          "claim_id": "CLM-12900-006",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12900-403",
+            "CERT-12900-302",
+            "CERT-12900-303",
+            "CERT-12900-202",
+            "CERT-12900-203",
+            "CERT-12900-105"
+          ],
+          "findings": "Independently verified Hotten 1860 p. 223 vs. Hotten 1864 p. 241 (fixing leaf pointer n275 -> n274), Dickens 1839 p. 262, Jon Bee 1823 p. 163, and Moore 1818 p. 107; upheld inconclusive origin assessment.",
+          "objections": [],
+          "material_fingerprint_at_review": "5fbde2fe058dd8894cdc9e63b6f3ec363c8f2c7c29a86c4574949e6d8acec31d",
+          "evidence_fingerprints_at_review": {
+            "CERT-12900-105": "9cabff5500a3c202880598b70c5e12559d79b8ea8c0f9e99066d77edeb4deac0",
+            "CERT-12900-202": "983ff755d2280f8600feda11013f80be2e98920821c1e47cf399478369da1610",
+            "CERT-12900-203": "db3ea47473eca98ff4e538f09bd9f7b77e5b363572516489a716760b3b6f2667",
+            "CERT-12900-302": "35ac15519db6d724250b3b3973b19178e649d8b4bc62f579467d0a73c0dd67c4",
+            "CERT-12900-303": "4bf40eabdbd67fd1012c537939c179f9a437927c09c15806b6dcdbc6e3fff58f",
+            "CERT-12900-403": "eadf557e8861669fbad4f33172233404bdd7d3e81586f22353088893d886201c"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-12900-007",
+      "slug": "clm-12900-007",
+      "case_slug": "spiflicate",
+      "headword": "spiflicate",
+      "target_lexeme": "spifflicated / spiflicate (Trap A-C archival hygiene)",
+      "case_section": "6. The 1854 dialogue does not securely establish intoxication",
+      "short_label": "The 1854 dialogue does not securely establish intoxication",
+      "statement": "The full newspaper dialogue supports a heat-weariness reading; Hotten’s nearby drunkenness gloss belongs to a different headword.",
+      "rationale": "The 1854 dialogue was checked on the official archive image. Drinking is proposed, not shown in the scene; this is not proof of the speakers’ prior state.",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 70,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "A contextual reason not to rely on the 1854 quotation as unambiguous intoxication evidence.",
+        "does_not_establish": "An exclusive meaning in the scene or a reclassification of the 1853 citation.",
+        "remaining_uncertainty": "The 1853 Newcastle Guardian text was not checked on primary ink."
+      },
+      "limitations": [
+        "An exclusive meaning in the scene or a reclassification of the 1853 citation."
+      ],
+      "resolution_criteria": [
+        "Inspect the original 1853 citation and compare unambiguous early examples."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-12900-402",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Directly checked p. 3 shows the heat dialogue and the speakers not buying a drink in the scene.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-406",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Documents GDoS listing the 1854 Daily Evening Star excerpt under spiflicated, adj. sense 5 ('drunk').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-302",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies Hotten 1860 p. 223 assigning 'slightly intoxicated.—Scotch slang.' to SPIFFED, not SPIFLICATE.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-204",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Restores physical newsprint 'spar stangled banner' and 'stary amplitoods' over Pass 1 normalizations.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-101",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Recovers 'ſpifflicated?' from Archive.org dirty-OCR 'fpifSicated?'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-108",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Recovers double-f 'spifflicate' from LOC ALTO dirty-OCR 'spifilicate'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12900-202",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Recovers 'spiflication' from Archive.org dirty-OCR 'spinication'.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "dc04a2b506110ec95967329acf94425c7c53d6c4260176517872e02423ab375b",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Joshua Callahan (gemini-proposer)",
+          "summary": "Initial v1.0 claim synthesis for CLM-12900-007 from two-pass blind-audited Case 12900 corpus.",
+          "content_fingerprint": "48246b1c287f15113a6c478548c175d3e71246dd461abaff4b696a73686b4291"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-19",
+          "author": "DRAgNEt editorial review",
+          "summary": "Narrow the published interpretation to the directly supported evidence and preserve the historical Pass 2 review.",
+          "content_fingerprint": "dc04a2b506110ec95967329acf94425c7c53d6c4260176517872e02423ab375b"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-12900-007-01",
+          "claim_id": "CLM-12900-007",
+          "claim_revision": 1,
+          "reviewer_id": "gemini-redteam",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-12900-402",
+            "CERT-12900-406",
+            "CERT-12900-302",
+            "CERT-12900-204",
+            "CERT-12900-101",
+            "CERT-12900-108",
+            "CERT-12900-202"
+          ],
+          "findings": "Independently confirmed Trap C sense mismatch on June 28, 1854 Daily Evening Star (heatwave exhaustion, not drunk), Hotten 1860 SPIFFED vs. SPIFLICATE boundary, and Trap B physical-ink corrections across 1749, 1823, 1845, and 1860 plates.",
+          "objections": [],
+          "material_fingerprint_at_review": "48246b1c287f15113a6c478548c175d3e71246dd461abaff4b696a73686b4291",
+          "evidence_fingerprints_at_review": {
+            "CERT-12900-101": "f103ad58e6263d9903c5489b305e0898b237ab6c51fea84d606d6ccc976401ed",
+            "CERT-12900-108": "28b44eca8b420f5b9222cb23805d755b240f6a7d186637c6ba30d705fd5020cd",
+            "CERT-12900-202": "983ff755d2280f8600feda11013f80be2e98920821c1e47cf399478369da1610",
+            "CERT-12900-204": "be68a51b5d6121ae292cc82523d09c60e6a2d1fef129a61e2a695087a3c976cc",
+            "CERT-12900-302": "35ac15519db6d724250b3b3973b19178e649d8b4bc62f579467d0a73c0dd67c4",
+            "CERT-12900-402": "71fb4d3b166c1d8390ecaf949b8223807b38b02d8d4df1689664f3939928fc6e",
+            "CERT-12900-406": "091c9134784e9989881407f6c8515533ec1e7812af1aebf68564d4f8e876cd0a"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    }
+  ]
+}
