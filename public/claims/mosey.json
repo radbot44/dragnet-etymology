@@ -1,0 +1,847 @@
+{
+  "schema_version": "1.0",
+  "claim_ledger_id": "mosey",
+  "case_slug": "mosey",
+  "case_number": "Case 13200",
+  "target_id": "TGT-149",
+  "headword": "mosey",
+  "updated_at": "2026-12-19",
+  "summary_note": "Reviews the 1829 Kentucky glossary, 1921 count-noun witness, 1829 Medina appointments, changing uses, unresolved origin proposals, and inspected OCR false positives.",
+  "claims": [
+    {
+      "id": "CLM-13200-001",
+      "slug": "clm-13200-001",
+      "case_slug": "mosey",
+      "headword": "mosey",
+      "target_lexeme": "mosey, v. (earliest open-scan lexical glossary registration)",
+      "case_section": "1. The December 1829 Virginia Literary Museum Lexical Baseline",
+      "short_label": "Dec. 30, 1829 Virginia Literary Museum open-scan lexical debut ('*Mosey. “To move off. Kentucky.')",
+      "statement": "Issue No. 29 of the University of Virginia's Virginia Literary Museum (30 December 1829, Vol. 1, p. 459, col. 1) provides the earliest verified open-access lexical registration of intransitive mosey, v., glossing '*Mosey. “To move off. Kentucky.' with an editorial asterisk designating living Americanisms absent from John Pickering's 1816 Vocabulary.",
+      "rationale": "Direct visual inspection of both issue mastheads (CERT-13200-202, Vol. 1, No. 27, 16 Dec. 1829, p. 418 explaining the asterisk convention; CERT-13200-101, Vol. 1, No. 29, 30 Dec. 1829, p. 459, col. 1 printing '*Mosey. “To move off. Kentucky.') confirms Vol. 1 numbering (correcting Internet Archive's 'Vol 14' catalog metadata) and anchors the lexical verb baseline calibrated against OED Online (CERT-13200-405) and Thornton's later 1836 entry (CERT-13200-203).",
+      "type": "attestation",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 10,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Contemporary 30 December 1829 Charlottesville letterpress registration of intransitive mosey ('To move off'), explicitly localized to Kentucky and marked as unrecorded in Pickering (1816).",
+        "does_not_establish": "Exact pre-1829 oral currency duration in Kentucky or the Ohio Valley prior to December 1829.",
+        "remaining_uncertainty": "Open-scan recovery of the July 25, 1829 Daily Richmond Whig / Norwalk Reporter exchange squibs on Medina postmaster-designate Moses Wright could clarify whether summer 1829 political newsprint used verbal mosey five months before Dunglison's glossary."
+      },
+      "limitations": [
+        "Glossary metalinguistic citation rather than continuous narrative dialogue, though paired with explicit regional attribution ('Kentucky.')."
+      ],
+      "resolution_criteria": [
+        "Locate an unencumbered public-domain microfilm scan of the July 1829 Western Courier (Ravenna, Ohio), Norwalk Reporter (25 July 1829), or Daily Richmond Whig (25 July 1829)."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-13200-101",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Prints '*Mosey. “To move off. Kentucky.' on p. 459, col. 1 under verified 30 December 1829 Vol. 1, No. 29 masthead.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-202",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Defines the asterisk prefix ('The words, not in Pickering, are distinguished by an asterisk') on 16 December 1829, p. 418, col. 1.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-203",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Shows Thornton's 1912 American Glossary (II:591) opened seven years later at 2 December 1836 Philadelphia Public Ledger.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-405",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Provides OED Online's 1829 baseline metadata for mosey, v.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "14662a175d073641d48823a8fe20fb86827ce8dfd8c9a76ea081d6641d87bff2",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 claim synthesis after four-lane discovery and blind Pass 2 Red-Team verification.",
+          "content_fingerprint": "14662a175d073641d48823a8fe20fb86827ce8dfd8c9a76ea081d6641d87bff2"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-13200-001-01",
+          "claim_id": "CLM-13200-001",
+          "claim_revision": 1,
+          "reviewer_id": "Agent 13200-RT (Independent Blind Red-Team Judge)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13200-101",
+            "CERT-13200-202",
+            "CERT-13200-203",
+            "CERT-13200-405"
+          ],
+          "findings": "Upheld CLM-13200-001 (supported) after blind Pass 2 primary-ink inspection of Vol. 1, No. 27 (Dec. 16, 1829, p. 418, CERT-13200-202, restoring printed double quotation marks) and Vol. 1, No. 29 (Dec. 30, 1829, p. 459, col. 1, CERT-13200-101, verifying unclosed opening quote on '*Mosey. “To move off. Kentucky.' and overriding IA 'Vol 14' catalog metadata).",
+          "objections": [],
+          "material_fingerprint_at_review": "14662a175d073641d48823a8fe20fb86827ce8dfd8c9a76ea081d6641d87bff2",
+          "evidence_fingerprints_at_review": {
+            "CERT-13200-101": "93e2bf824ad6876e26ab9df55b15627c93507cbf30c75245ac919b2712dfcb5d",
+            "CERT-13200-202": "878b9bd0aece3f46c9514b661df94ebbc929e12600a053f7dfc12ecb2d85ae01",
+            "CERT-13200-203": "26a1466efffc79efb4e914d9d902fe348cb53a35fe702706b1f1885283164d43",
+            "CERT-13200-405": "491859a0b080e5e656ec1a378a97762db6cbc30319ad640c20c1bca208e0718a"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-13200-002",
+      "slug": "clm-13200-002",
+      "case_slug": "mosey",
+      "headword": "mosey",
+      "target_lexeme": "mosey, n. ('a wander or walk around', deverbal count noun)",
+      "case_section": "2. Net New 39-Year OED Antedating of Nominal Mosey, n. (1921)",
+      "short_label": "Oct. 30, 1921 Victoria Daily Colonist 'take a mosey round' (-39 yrs, 1 mo, 24 days vs. OED/HDAS/GDoS 1960)",
+      "statement": "Richard L. Pocock's Kootenay hunting narrative 'Yarns They Spin at the Old Shack: Getting Some Caribou' in Victoria's The Daily Colonist (Sunday, 30 October 1921, Vol. 63, No. 272, p. 21, col. 1) attests deverbal count-noun mosey, n. in 'Jack grabbed Betsy Ann and said he'd take a mosey round and see if he couldn't spot a caribou', antedating the 24 December 1960 Saturday Evening Post baseline in OED Online, HDAS, and Green's Dictionary of Slang by 39 years, 1 month, and 24 days.",
+      "rationale": "Blind Pass 2 inspection of leaf n0 (front masthead 'SUNDAY, OCTOBER 30, 1921') and leaf n20 (p. 21, col. 1, CERT-13200-201) confirms unambiguous light-verb count-noun syntax ('take a mosey round') identical in construction and meaning ('a wander or walk around') to the 24 December 1960 Saturday Evening Post quotation ('Go take a mosey around the place, Joe') anchoring OED Online s.v. mosey, n. (CERT-13200-406) and Green's Dictionary of Slang s.v. mosey, n.2 / HDAS (CERT-13200-407).",
+      "type": "antedating",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": true,
+      "sort_order": 20,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Primary newsprint attestation of nominal mosey, n. ('take a mosey round') on 30 October 1921 in Pacific Northwest / British Columbia outdoor vernacular, 39 years, 1 month, and 24 days before 24 December 1960.",
+        "does_not_establish": "That 1921 was the earliest spoken emergence of light-verb 'take a mosey', given sparse OCR indexing of casual regional sporting columns.",
+        "remaining_uncertainty": "Targeted sweeps of 1890–1920 Western Canadian and Pacific Northwest sporting weeklies could test whether nominal 'take a mosey' circulated before 1921."
+      },
+      "limitations": [
+        "Bounded BigQuery sweeps of American Stories (1830–1930) for 'take/took/have/had a mosey' returned zero earlier hits, indicating nominal conversion remained comparatively rare in print before mid-century."
+      ],
+      "resolution_criteria": [
+        "Submit Slip 10.482 to the Oxford English Dictionary and check 1890–1920 Western sporting serials for earlier light-verb 'take/have a mosey' tokens."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-13200-201",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Prints 'Jack grabbed Betsy Ann and said he'd take a mosey round and see if he couldn't spot a caribou' on 30 October 1921, p. 21, col. 1.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-406",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Establishes OED Online's 1960 Saturday Evening Post baseline for mosey, n.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-407",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Establishes Green's Dictionary of Slang (and HDAS) exact 24 December 1960 Saturday Evening Post p. 81 baseline ('Go take a mosey around the place, Joe').",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": {
+        "authority": "Green's Dictionary of Slang Online & Oxford English Dictionary Online (OED3)",
+        "entry_and_sense": "mosey, n.2, sense 1 ('a wander or walk around') / OED mosey, n.",
+        "edition_or_revision": "GDoS live entry kxfs5la (citing HDAS 1960) & OED Online mosey_n (modified June 2025)",
+        "baseline_date": "1960-12-24",
+        "baseline_date_precision": "day",
+        "source_url_or_ref": "https://greensdictofslang.com/entry/kxfs5la",
+        "checked_date": "2026-12-19",
+        "comparison_kind": "earlier_same_sense",
+        "advancing_citation_ref": "CERT-13200-201",
+        "attested_date": "1921-10-30",
+        "attested_date_precision": "day",
+        "computed_advance_display": "39 years, 1 month, and 24 days",
+        "inspection_mode": "directly_inspected"
+      },
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "e2fe585707cc5e50c00a803696d92ce4f81c5b061353ee29ed059c2bcd295e0f",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 antedating claim verified by blind Pass 2 Red-Team inspection of 30 October 1921 Daily Colonist scan.",
+          "content_fingerprint": "e2fe585707cc5e50c00a803696d92ce4f81c5b061353ee29ed059c2bcd295e0f"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-13200-002-01",
+          "claim_id": "CLM-13200-002",
+          "claim_revision": 1,
+          "reviewer_id": "Agent 13200-RT (Independent Blind Red-Team Judge)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "baseline"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13200-201",
+            "CERT-13200-406",
+            "CERT-13200-407"
+          ],
+          "findings": "Upheld CLM-13200-002 (supported) after blind Pass 2 primary-ink inspection of Victoria's The Daily Colonist (Sunday, Oct. 30, 1921, leaf n0 front masthead & leaf n20 p. 21, col. 1, CERT-13200-201), confirming count-noun 'take a mosey round' 39 years, 1 month, and 24 days ahead of the Dec. 24, 1960 Saturday Evening Post baseline in OED Online (CERT-13200-406) and Green's Dictionary of Slang / HDAS (CERT-13200-407) with zero prior scholarly reports.",
+          "objections": [],
+          "material_fingerprint_at_review": "e2fe585707cc5e50c00a803696d92ce4f81c5b061353ee29ed059c2bcd295e0f",
+          "evidence_fingerprints_at_review": {
+            "CERT-13200-201": "9b2ea055d6dbb9ccc54c3cd4376cbc10462f0103be6b0136eb14005c0bfdd5c3",
+            "CERT-13200-406": "e949835ab3ead88f69ad4407619f57972a2301c83e0fec067761e8141602fd65",
+            "CERT-13200-407": "b2fb6609d08edd7d92d7ccbd3be3a82f01a947438083a33a2594b9df1f558d8a"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-13200-003",
+      "slug": "clm-13200-003",
+      "case_slug": "mosey",
+      "headword": "mosey",
+      "target_lexeme": "mosey, v. (1829 Medina, Ohio postmaster prosopography)",
+      "case_section": "3. Moses Wright of Medina, Ohio (June–July 1829) and the Postmaster Legend",
+      "short_label": "Federal postal register proof of Moses Wright's June 3 & July 24, 1829 Medina, Ohio postmaster turnover",
+      "statement": "H.R. Doc. No. 170, pp. 15 and 18 (CERT-13200-301), records Moses Wright’s June 3, 1829 Medina appointment and Uriah H. Peak’s July 24 appointment.",
+      "rationale": "Both rows name Rufus Ferry/Ferris in the Removed column.",
+      "type": "historical_context",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 30,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Both rows name Rufus Ferry/Ferris in the Removed column.",
+        "does_not_establish": "The register does not establish that Wright qualified or failed to qualify, committed theft, was Bartlett’s unnamed postmaster, or inspired the verb.",
+        "remaining_uncertainty": "Inspect the original July 1829 press coverage and any bond or service register."
+      },
+      "limitations": [
+        "Paywalled July–August 1829 newspaper reprints (Norwalk Reporter, Daily Richmond Whig, Adams Sentinel) were identified in index metadata only and are not relied upon as primary-ink certificates."
+      ],
+      "resolution_criteria": [
+        "Inspect original July 1829 microfilm of the Ravenna Western Courier, Norwalk Reporter, or Daily Richmond Whig in Library of Virginia or Ohio History Connection holdings."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-13200-301",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Records 'Medina - Ohio - Moses Wright - Rufus Ferry - June 3, 1829' (p. 15) and 'Medina - Ohio - Uriah H. Peak - Rufus Ferris - July 24, 1829' (p. 18).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-104",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Shows Bartlett's 1848 1st edition lacked the Ohio postmaster narrative.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-302",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Records Bartlett's 1859 2nd edition oral narrative of an Ohio postmaster named Moses running off.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-303",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Documents the August 1860 Atlantic Monthly dismissal of 'absconding Mr. Moses' as folk mythologizing.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-405",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Notes OED Online's June 2026 modification adopting proper-name derivation ('Etymons: proper name Mosey') and 1829 Richmond newsprint.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "1b91f5f5a06ef759206589f7fd3bc9ce15226c91861b9d3d9b429a385ecfaa72",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 historical-context claim with strict Blind Pass 2 scope boundaries on H.R. Doc. No. 170.",
+          "content_fingerprint": "1b91f5f5a06ef759206589f7fd3bc9ce15226c91861b9d3d9b429a385ecfaa72"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-13200-003-01",
+          "claim_id": "CLM-13200-003",
+          "claim_revision": 1,
+          "reviewer_id": "Agent 13200-RT (Independent Blind Red-Team Judge)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13200-301",
+            "CERT-13200-104",
+            "CERT-13200-302",
+            "CERT-13200-303",
+            "CERT-13200-405"
+          ],
+          "findings": "Upheld CLM-13200-003 (supported) with strict scope boundaries after blind Pass 2 inspection of 27th Cong., 2d Sess., H.R. Doc. No. 170 (March 31, 1842, pp. 1, 15, 18, CERT-13200-301), verifying Moses Wright's June 3, 1829 Medina, Ohio appointment and Uriah H. Peak's July 24, 1829 replacement of Rufus Ferris alongside Bartlett 1848 (CERT-13200-104), Bartlett 1859 (CERT-13200-302), and Aug. 1860 Atlantic Monthly p. 251 (CERT-13200-303).",
+          "objections": [],
+          "material_fingerprint_at_review": "4b8a2e4c3331ef3d2457b4c0987a8c93e1183bea2c276a7e9c24fbd268781739",
+          "evidence_fingerprints_at_review": {
+            "CERT-13200-104": "8a65ed8e786d103216f100f84a302ec93f50c521fb95e79ad120cd7ca5568154",
+            "CERT-13200-301": "4994d0993108053d702445a3c3db011502ac03d28e152bf5f37be880d494c3b2",
+            "CERT-13200-302": "d0b2dcbc6383ae189f4d0e67b2bc77c762202fb0818350e2156fbc7c10aa8774",
+            "CERT-13200-303": "c6f07b11524eb137616938eb96350e9b5de58182d4b21378fb2895493a371c57",
+            "CERT-13200-405": "491859a0b080e5e656ec1a378a97762db6cbc30319ad640c20c1bca208e0718a"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-13200-004",
+      "slug": "clm-13200-004",
+      "case_slug": "mosey",
+      "headword": "mosey",
+      "target_lexeme": "mosey, v. (departure and broader motion)",
+      "case_section": "4. From Departure to Casual Motion (1829-1903)",
+      "short_label": "Printed uses for departure and broader motion, 1829–1903",
+      "statement": "Nineteenth- and early twentieth-century witnesses show mosey used for departure, directed motion and, in some contexts, unhurried movement.",
+      "rationale": "The 1829 glossary says 'To move off' (CERT-13200-101). Neal distinguishes 'mosey' and 'tortle' in an intoxication scene (CERT-13200-102). Porter uses 'Mosey in' (CERT-13200-105); Farmer records both departure and a general sense of going (CERT-13200-108). Huck and Adams's cattle-drive scene exemplify casual 'mosey along' (CERT-13200-107, CERT-13200-109).",
+      "type": "semantic",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 40,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Selected print witnesses document departure, general motion and contexts compatible with unhurried movement.",
+        "does_not_establish": "An exact semantic transition date, discrete stages with no overlap, or the exclusive sense of any regional speech community.",
+        "remaining_uncertainty": "Regional newspaper distribution between Mississippi Valley riverfront humor and Great Plains cattle-trail narratives during 1865–1885."
+      },
+      "limitations": [
+        "Early attestations frequently appear in comic or dialect framing where brisk vs. shuffling tempo must be inferred from situational pragmatics."
+      ],
+      "resolution_criteria": [
+        "Compare additional 1850–1880 Overland Trail diaries and riverboat sketches to refine when 'mosey along' first acquired an explicitly slow-paced modifier."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-13200-101",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Establishes the 1829 Kentucky debut gloss 'To move off.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-102",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Contrasts 'mosey' / 'moseying' with drunken 'tortle' in 1840 [1st ed. 1838] Philadelphia dialogue.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-103",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests furtive 'mosey off' with a stolen saw on 12 August 1841.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-104",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Codifies 'To be off; to leave; to sneak away' in 1848.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-105",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests non-fugitive courtroom directive 'Mosey in and be swore' (c. 1846 / 1854).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-106",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Shows coercive expulsion sense ('has got to mosey') persisting in 1871.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-107",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Popularizes casual 'So I'll mosey along now' in 1885 Huckleberry Finn.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-108",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Explicitly records semantic broadening to 'the primary simple sense of to go' in 1889.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-109",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Exemplifies leisurely cattle-trail 'just mosey along up the trail' in May 1903.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "4687abbe7191f52517b7f88cb4e945c4e6792a217e673722b6b8063b044c6699",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 diachronic semantic-inversion claim verified across 9 primary scans.",
+          "content_fingerprint": "4687abbe7191f52517b7f88cb4e945c4e6792a217e673722b6b8063b044c6699"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-13200-004-01",
+          "claim_id": "CLM-13200-004",
+          "claim_revision": 1,
+          "reviewer_id": "Agent 13200-RT (Independent Blind Red-Team Judge)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13200-101",
+            "CERT-13200-102",
+            "CERT-13200-103",
+            "CERT-13200-104",
+            "CERT-13200-105",
+            "CERT-13200-106",
+            "CERT-13200-107",
+            "CERT-13200-108",
+            "CERT-13200-109"
+          ],
+          "findings": "Upheld CLM-13200-004 (supported) across 9 primary scans (CERT-13200-101 through CERT-13200-109) after correcting CERT-13200-103 to p. 2, col. 3, tightening exclamation spacing on CERT-13200-105, and restoring small-cap 'MOSEY, TO.—' with bracketed ellipsis on CERT-13200-108.",
+          "objections": [],
+          "material_fingerprint_at_review": "1fc513e6c4fb1959634c8fac399a010d76ada0b35c415cd812092782e299382d",
+          "evidence_fingerprints_at_review": {
+            "CERT-13200-101": "93e2bf824ad6876e26ab9df55b15627c93507cbf30c75245ac919b2712dfcb5d",
+            "CERT-13200-102": "b3a87c2dede38f6e58b719914ce2f84e1b00f526824dc40b93f6ab0cf9a09be9",
+            "CERT-13200-103": "e6af9a888244b72ad7bf37508c705e8babab127e209ee69f72b751e4f8deee30",
+            "CERT-13200-104": "8a65ed8e786d103216f100f84a302ec93f50c521fb95e79ad120cd7ca5568154",
+            "CERT-13200-105": "6161c22266f9838917226471a6dbaa5675229a3dffb01038a8c48c942a1440c2",
+            "CERT-13200-106": "03316bf4df744aeb20c131a66edc22a9c29e935d54f4667620c3621c7f41c7e9",
+            "CERT-13200-107": "1c3b61515864b54ffc95fe12777171f20a1fe3d073d0660e4f39786146f1ef91",
+            "CERT-13200-108": "66e34650fb387f013884aad31e34c325a5b8bc01968a934dd10b1fcff92e5315",
+            "CERT-13200-109": "cba1823a99a89f77ffc3464608d224826f8eb2c8c8dc9871593b002c7693e5aa"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-13200-005",
+      "slug": "clm-13200-005",
+      "case_slug": "mosey",
+      "headword": "mosey",
+      "target_lexeme": "mosey, v. (proposed derivation from Spanish vamos / American English vamoose)",
+      "case_section": "5. Evaluation of Competing Etymologies: Spanish Vamos, British Mose About, and Proper Names",
+      "short_label": "Spanish or American vamoose derivation not established",
+      "statement": "The attested U.S. print chronology does not establish derivation of mosey from Spanish vamos or American vamoose.",
+      "rationale": "The 1829 motion verb predates the compared 1834 and 1840s American sources (CERT-13200-304, CERT-13200-104).",
+      "type": "rebuttal",
+      "assessment": "inconclusive",
+      "review_status": "unreviewed",
+      "is_principal": false,
+      "sort_order": 50,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "The 1829 motion verb predates the compared 1834 and 1840s American sources (CERT-13200-304, CERT-13200-104).",
+        "does_not_establish": "These witnesses do not rule out earlier spoken contact with Spanish or establish the first American occurrence of either form.",
+        "remaining_uncertainty": "Find dated transitional forms or primary evidence of pre-1829 contact and usage."
+      },
+      "limitations": [
+        "An isolated 1827 London book exclamation of Spanish vamos exists in British print without American frontier continuity or -y morphology."
+      ],
+      "resolution_criteria": [
+        "Find dated transitional forms or primary evidence of pre-1829 contact and usage."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-13200-101",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Establishes 30 December 1829 Kentucky lexical attestation of '*Mosey. “To move off.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-304",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Attests unassimilated Spanish 'vamos' in December 1834 The Knickerbocker five years later.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-104",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Documents 1848 Bartlett treating TO MOSEY and Mexican-War TO VAMOS as unrelated items.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-305",
+          "relationship": "contradicts",
+          "directness": "direct",
+          "reason": "Documents Schele De Vere's 1872 conjecture that mosey developed from Americanized vamose.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "4c7a27f574c90b0ac674a897c96924bcee54f3a898c7c27347cbce23a43bd08c",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 rebuttal claim verified against 1829 VLM, 1834 Knickerbocker, 1848 Bartlett, and 1872 Schele De Vere scans.",
+          "content_fingerprint": "4c7a27f574c90b0ac674a897c96924bcee54f3a898c7c27347cbce23a43bd08c"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-13200-005-01",
+          "claim_id": "CLM-13200-005",
+          "claim_revision": 1,
+          "reviewer_id": "Agent 13200-RT (Independent Blind Red-Team Judge)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13200-101",
+            "CERT-13200-304",
+            "CERT-13200-104",
+            "CERT-13200-305"
+          ],
+          "findings": "Upheld CLM-13200-005 (supported) after blind Pass 2 verification of Dec. 1834 Knickerbocker p. 455 (CERT-13200-304, restoring printed colon after 'answered Johnson') and 1872 Schele De Vere p. 137 (CERT-13200-305, tightening locator from pp. 137–138 to p. 137) against Dec. 30, 1829 Kentucky '*Mosey' (CERT-13200-101).",
+          "objections": [],
+          "material_fingerprint_at_review": "f2411e5aee7333c23f907eb49f9a9e1464cdc2864312bea37501a39bbc9902bd",
+          "evidence_fingerprints_at_review": {
+            "CERT-13200-101": "93e2bf824ad6876e26ab9df55b15627c93507cbf30c75245ac919b2712dfcb5d",
+            "CERT-13200-104": "8a65ed8e786d103216f100f84a302ec93f50c521fb95e79ad120cd7ca5568154",
+            "CERT-13200-304": "96fd2484527fe19ef23cdd3470a5184cff0dc246fb75fe4c9ba0991b22d70526",
+            "CERT-13200-305": "27526fdb35d9b6015a4676e1091e6084bb6a76e797c57fa718cd7cf0ad70a3ad"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-13200-006",
+      "slug": "clm-13200-006",
+      "case_slug": "mosey",
+      "headword": "mosey",
+      "target_lexeme": "mosey, v. (ultimate etymological origin: proper-name eponymy vs. British Midlands mose about)",
+      "case_section": "5. Evaluation of Competing Etymologies: Spanish Vamos, British Mose About, and Proper Names",
+      "short_label": "Possible proper-name and British dialect connections",
+      "statement": "Neither the proposed connection with the proper name Mosey nor a derivation from British regional mose about is established by the sources examined.",
+      "rationale": "The federal register documents appointments, not a coinage (CERT-13200-301). Bartlett relays a later origin anecdote (CERT-13200-302). The English Dialect Dictionary records a South Worcestershire motion sense much later (CERT-13200-306); it does not document transmission to American English.",
+      "type": "derivation",
+      "assessment": "inconclusive",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 60,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "The official register documents Moses Wright's appointment; the dialect dictionary documents a British motion sense.",
+        "does_not_establish": "Either proposed derivation, exclusive alternatives, or whether the 1829 press used a pun on an already-current term.",
+        "remaining_uncertainty": "Whether the July 1829 Ravenna Western Courier / Cleaveland Independent News-Letter item coined 'mosey' directly from Moses Wright's flight or played upon preexisting frontier slang."
+      },
+      "limitations": [
+        "Oral British Midlands dialect verbs frequently went unrecorded in print prior to late-19th-century English Dialect Society fieldwork."
+      ],
+      "resolution_criteria": [
+        "Recover either a pre-June 1829 Kentucky/British motion-verb attestation (deciding against Moses Wright coinage) or an explicit July 1829 Ohio newspaper coinage gloss deriving 'to mosey' from Moses Wright."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-13200-101",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Attests '*Mosey. “To move off. Kentucky.' on 30 December 1829, five months after the Medina affair.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-301",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Establishes the 3 June and 24 July 1829 Medina, Ohio postal appointments.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-302",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Preserves the 1859 oral tradition attributing 'to mosey off' to an Ohio postmaster named Moses.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-306",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Shows British Midlands 'MOSE, v.' sense 3 ('mausin’ about') is attested only c. 1902 alongside older 'smoulder/rot' senses.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-405",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Documents OED Online's June 2026 etymological stance ('Apparently from a proper name. Etymons: proper name Mosey.').",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "external_recognition": [],
+      "content_fingerprint": "97e55843492cebd2577bda192ac50337dc7878d67308b9a77a5fb003b4b724a9",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 calibrated inconclusive derivation claim following Blind Pass 2 scope audit.",
+          "content_fingerprint": "97e55843492cebd2577bda192ac50337dc7878d67308b9a77a5fb003b4b724a9"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-13200-006-01",
+          "claim_id": "CLM-13200-006",
+          "claim_revision": 1,
+          "reviewer_id": "Agent 13200-RT (Independent Blind Red-Team Judge)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13200-101",
+            "CERT-13200-301",
+            "CERT-13200-302",
+            "CERT-13200-306",
+            "CERT-13200-405"
+          ],
+          "findings": "Upheld CLM-13200-006 (inconclusive) after blind Pass 2 audit of Wright's English Dialect Dictionary Vol. IV (1905 [catalog 1898], p. 167, col. 2, CERT-13200-306) against 1829 Medina federal postal records (CERT-13200-301), Bartlett 1859 (CERT-13200-302), and OED Online's June 2026 proper-name revision (CERT-13200-405).",
+          "objections": [],
+          "material_fingerprint_at_review": "b14b42fde4e94a02686eb43eb0e75b1fbd7e2b2b5b78c83f6ee331a68a1b29a0",
+          "evidence_fingerprints_at_review": {
+            "CERT-13200-101": "93e2bf824ad6876e26ab9df55b15627c93507cbf30c75245ac919b2712dfcb5d",
+            "CERT-13200-301": "4994d0993108053d702445a3c3db011502ac03d28e152bf5f37be880d494c3b2",
+            "CERT-13200-302": "d0b2dcbc6383ae189f4d0e67b2bc77c762202fb0818350e2156fbc7c10aa8774",
+            "CERT-13200-306": "2cd55a4bbc4de75d65e6b80ba1881d6fd9ec83fc794833f9dbf493b260286fb9",
+            "CERT-13200-405": "491859a0b080e5e656ec1a378a97762db6cbc30319ad640c20c1bca208e0718a"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    },
+    {
+      "id": "CLM-13200-007",
+      "slug": "clm-13200-007",
+      "case_slug": "mosey",
+      "headword": "mosey",
+      "target_lexeme": "mosey, v. (pre-1829 and antebellum newsprint negative-evidence & OCR/homograph quarantine)",
+      "case_section": "6. Pre-1829 Negative Controls and Trap B/C Newsprint Quarantine",
+      "short_label": "Zero qualifying pre-1829 motion-verb tokens across American Stories; falsification of Mcsey/Mosely/Moseley/MONEY mirages",
+      "statement": "Systematic dirty-OCR and orthographic-variant sweeps of BigQuery candidate_hits_cache and American Stories newspapers (1770–1836) yield zero pre-1829 verbal-motion attestations of mosey, mosy, mozy, or mozey; every pre-December 1829 candidate hit and over two dozen antebellum 'mosey' tokens fail physical-ink audit as Trap B/C mirages ('Moggy M‘Gilpin', 'Dr. Mosely', 'John Moseley', 'moſtly', and broken-N 'Money Market').",
+      "rationale": "Blind Pass 2 letterpress inspection of the four principal pre-baseline and antebellum corpus hits confirms 100% false-positive etiology: 6 August 1804 Jenks' Portland Gazette 'Mcsey' is 'Moggy M‘Gilpin,' (CERT-13200-401); 15 September 1826 American Watchman exact-spelling 'DR.. Mosey' is 'Dr. Mosely,' (CERT-13200-402); 9 April 1829 Litchfield Enquirer 'John Moseey' is 'John Moseley.' (CERT-13200-403); and 22 April 1837 New York Herald 'MosEy Market' is 'Money Market' (CERT-13200-404), exemplifying the broken-N 'MONEY' artifact across 1837–1865 newsprint.",
+      "type": "negative_evidence",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 70,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Complete absence of genuine pre-1829 motion-verb tokens in candidate_hits_cache and American Stories (1770–1828), and primary-ink falsification of the recurring dropped-l 'Mosely/Moseley' and broken-N 'MONEY' OCR traps.",
+        "does_not_establish": "Absence from un-digitized or paywalled 1810–1829 Ohio Valley and Kentucky weekly newspapers outside Chronicling America / American Stories.",
+        "remaining_uncertainty": "Paywalled early Western Reserve and Kentucky county weeklies (1820–1829) remain outside open BigQuery corpora."
+      },
+      "limitations": [
+        "American Stories covers Chronicling America NDNP holdings and omits non-NDNP state historical society microfilm such as the July 1829 Ravenna Western Courier."
+      ],
+      "resolution_criteria": [
+        "Extend primary-ink collation to Ohio History Connection and University of Kentucky pre-1830 microfilm reels."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-13200-401",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Falsifies 6 August 1804 'Mcsey' OCR hit on physical ink as theatrical character 'Moggy M‘Gilpin,'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-402",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Falsifies 15 September 1826 exact-spelling 'Mosey' OCR hit on physical ink as 'Dr. Mosely,'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-403",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Falsifies 9 April 1829 'John Moseey' OCR hit on physical ink as 'John Moseley.'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-13200-404",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Falsifies 22 April 1837 'MosEy Market' OCR hit on physical ink as 'Money Market'.",
+          "witness_note": null
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": {
+        "corpus_identity": "DRAgNEt BigQuery candidate_hits_cache and American Stories NDNP Newspaper Corpus (plus Internet Archive pre-1829 texts)",
+        "search_date": "2026-12-19",
+        "search_period": "1770–1836",
+        "query_terms": [
+          "mosey",
+          "mosy",
+          "mozy",
+          "mozey",
+          "mosied",
+          "mozied",
+          "moseying",
+          "moseyed",
+          "mofey",
+          "moseey",
+          "mcsey",
+          "rnosey",
+          "mose/moze + off/along/about/away"
+        ],
+        "search_method": "Byte-capped RE2 dirty-OCR and orthographic-variant regex sweeps across candidate_hits_cache and bounded 1770–1836 American Stories partitions, followed by 100% primary-image verification of every candidate match.",
+        "corpus_coverage": "77.9 million American Stories NDNP newspaper articles (bounded 1770–1836 partitions) plus Internet Archive pre-1829 English texts.",
+        "known_limitations": [
+          "Excludes paywalled NewspaperArchive / Readex issues (such as the July 25, 1829 Norwalk Reporter and Daily Richmond Whig) and unmicrofilmed frontier sheets."
+        ],
+        "qualifying_results_count": 0
+      },
+      "external_recognition": [],
+      "content_fingerprint": "6f4d8a2deb3209a42fbccfbb9b5bffec00c33e81841acc360ae3de51436a98f9",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-19",
+          "author": "Callahan, Joshua",
+          "summary": "Initial v1.0 negative-evidence and Trap B/C quarantine claim.",
+          "content_fingerprint": "6f4d8a2deb3209a42fbccfbb9b5bffec00c33e81841acc360ae3de51436a98f9"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-13200-007-01",
+          "claim_id": "CLM-13200-007",
+          "claim_revision": 1,
+          "reviewer_id": "Agent 13200-RT (Independent Blind Red-Team Judge)",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-3-pro",
+          "review_date": "2026-12-19",
+          "review_scopes": [
+            "archival",
+            "structural",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13200-401",
+            "CERT-13200-402",
+            "CERT-13200-403",
+            "CERT-13200-404"
+          ],
+          "findings": "Upheld CLM-13200-007 (supported) after blind Pass 2 letterpress falsification of all four pre-baseline and antebellum OCR/homograph exemplars (CERT-13200-401 'Moggy M‘Gilpin,', CERT-13200-402 p. 3 col. 3 'Dr. Mosely,', CERT-13200-403 'Southbury---John Moseley.', and CERT-13200-404 'Money Market').",
+          "objections": [],
+          "material_fingerprint_at_review": "6f4d8a2deb3209a42fbccfbb9b5bffec00c33e81841acc360ae3de51436a98f9",
+          "evidence_fingerprints_at_review": {
+            "CERT-13200-401": "244babd7fac3f495d2d5ddedce0a88a36682da6969df5cc374bb05fb18b4236f",
+            "CERT-13200-402": "bba8efe785aa92bb315952b6d1580cbe9f07941f3c1a563a665e50fd765b1f5e",
+            "CERT-13200-403": "f60947c5f25dc4bc4ab0098efb1627b3fc6b04cdf4c85743c81e7ccde7282af8",
+            "CERT-13200-404": "8f106a6f576defff02dbd8a3cdf2ef754a5a9e52b78adcbd2d1692f5aecec208"
+          },
+          "recommendation": "uphold"
+        }
+      ]
+    }
+  ]
+}
