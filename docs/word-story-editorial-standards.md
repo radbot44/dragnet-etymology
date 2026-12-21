@@ -20,6 +20,17 @@ Choose a few witnesses that change the reader's understanding. Give each one a j
 
 Aim for about four or five minutes of reading, often 950 to 1,350 words. Use as many section breaks as the story needs. Put a descriptive source link on the phrase the reader will want to check. Leave exhaustive variant lists and search logs in the monograph. The site editor can select display headlines, teasers, clipping crops and homepage features separately.
 
+## Curating the published story
+
+The directory lists new stories automatically with the manuscript title, deck and hero scan. The site editor can then prepare the illustrated edition without changing the manuscript or evidence.
+
+1. Add the display headline, teaser, credit and crop coordinates to `articleStories` in [featuredStories.ts](../src/lib/featuredStories.ts). Choose a verified scan linked in the story. Check the framing at both phone and desktop sizes, including the zoom button.
+2. Place the case slug in a reading sequence in [storyCollections.ts](../src/lib/storyCollections.ts). Each collection needs at least three distinct stories. Its first story supplies the cover. The first collection leads the articles page and the next four appear beside it. Keep published collection slugs stable so saved links continue to work.
+3. Read the recommendations in both directions. The next and previous stories wrap at the ends. When a word belongs in several collections, the site prefers a next story from each theme and removes duplicates. Check that the two suggestions make sense for the reader.
+4. To feature a story on the homepage, add its slug to `rotation` in [featuredStories.ts](../src/lib/featuredStories.ts). The next three entries appear alongside it. Keep the separate word suggestions in [storyDiscovery.ts](../src/lib/storyDiscovery.ts) distinct from the rotation.
+
+Run `npm test` and `npm run build` to check the catalog, evidence links and generated pages.
+
 ## Pass 3 evidence checks
 
 - **Crop containment.** Inspect the rendered plate at readable size. Check every quoted word, attribution and scene detail against the visible evidence and ledger transcription. If a line is missing, widen the crop or narrow the prose. OCR alone cannot supply the missing words.

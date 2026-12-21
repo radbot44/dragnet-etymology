@@ -36,6 +36,7 @@ const crop = ([x, y, width, height]: Clipping) => ({
 
 <style>
   .clippings {
+    container-type: inline-size;
     display: block;
     aspect-ratio: 2.12;
     position: relative;
@@ -180,5 +181,10 @@ const crop = ([x, y, width, height]: Clipping) => ({
     box-shadow: 0 1px 5px #22170e26;
   }
   [data-layout="masthead"] .zoom { top: 0.6rem; bottom: auto; }
+  @container (max-width: 240px) {
+    .zoom { width: 1.3rem; height: 1.3rem; bottom: 0.2rem; right: 0.2rem; }
+    .zoom svg { width: 0.8rem; height: 0.8rem; }
+    [data-layout="masthead"] .zoom { top: 0.2rem; }
+  }
   .clippings:is(:hover, :focus-visible) .zoom { background: var(--accent); color: white; }
 </style>

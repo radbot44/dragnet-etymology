@@ -1,0 +1,26 @@
+---
+import StoryClipping from './StoryClipping.astro';
+import type { StoryCard } from '../lib/storyCatalog';
+
+interface Props { card: StoryCard; lead?: boolean }
+const { card, lead = false } = Astro.props;
+---
+
+{card.story ? (
+  <StoryClipping story={card.story} scan={card.scan} {lead} />
+) : (
+  <a class="full-scan" href={card.scan} aria-haspopup="dialog">
+    <img src={card.scan} alt={`Zoom archival scan for ${card.word}`} loading={lead ? 'eager' : 'lazy'} />
+  </a>
+)}
+
+<style>
+  .full-scan img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2.12;
+    object-fit: contain;
+    background: var(--surface-alt);
+    border-radius: 5px;
+  }
+</style>

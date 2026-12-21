@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import CollectionHeader from '../../../components/CollectionHeader.astro';
+import StoryGrid from '../../../components/StoryGrid.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SITE_ACRONYM } from '../../../consts';
+import { buildStoryCatalog } from '../../../lib/storyCatalog';
+
+export async function getStaticPaths() {
+  const { shelves } = buildStoryCatalog(await getCollection('articles'), await getCollection('cases'));
+  return shelves.map((collection, i) => ({
+    params: { slug: collection.slug },
+    props: { collection, next: shelves[(i + 1) % shelves.length] },
+  }));
+}
+
+const { collection, next } = Astro.props;
+---
+
+<BaseLayout title={`${collection.title} | Word stories | ${SITE_ACRONYM}`} description={collection.intro} ogImage={collection.cards[0].scan}>
+  <CollectionHeader {collection} />
+  <StoryGrid cards={collection.cards} eager />
+  <nav aria-label="Browse more collections">
+    <a href="/articles/collections/">← All collections</a>
+    <a href={next.href}>Next collection · {next.title} →</a>
+  </nav>
+</BaseLayout>
+
+<style>
+  nav { padding: 1.55rem 0 2.5rem; display: flex; gap: 0.8rem 1rem; flex-wrap: wrap; justify-content: space-between; }
+  a { font-size: 0.94rem; font-weight: 600; text-underline-offset: 0.2em; }
+  @media (max-width: 52rem) { nav { max-width: 37rem; margin-inline: auto; } }
+</style>

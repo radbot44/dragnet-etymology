@@ -6,10 +6,46 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateSite } from '../scripts/validate-site.mjs';
 import { articleStories, featuredStories } from '../src/lib/featuredStories.ts';
+import { collections, indexCollections } from '../src/lib/storyCollections.ts';
 import { pickStory, rememberStory, storyPaths, wordGroups } from '../src/lib/storyDiscovery.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
+
+test('collections resolve published stories and give each curated article two distinct neighboring reads', () => {
+  const stories = new Map(articleStories.map(s => [s.slug, s]));
+  const { shelves, related } = indexCollections(stories);
+  assert.equal(new Set(shelves.map(s => s.href)).size, collections.length);
+  for (const shelf of shelves) {
+    assert.ok(shelf.title.trim() && shelf.intro.trim());
+    assert.ok(shelf.cards.length >= 3);
+    assert.ok(shelf.cards[0].citation);
+  }
+  const recommended = new Set();
+  for (const [slug, story] of stories) {
+    const { cards, collections } = related(slug);
+    assert.equal(new Set(cards).size, 2, slug);
+    assert.ok(!cards.includes(story), slug);
+    assert.ok(cards.every(card => collections.some(c => c.cards.includes(card) && c.cards.includes(story))), slug);
+    for (const card of cards) recommended.add(card.slug);
+  }
+  assert.deepEqual(recommended, new Set(stories.keys()), 'Every curated story should be recommended by another story');
+  assert.equal(related('gimmick').cards[0].slug, 'bogus');
+  assert.equal(related('jive').cards[0].slug, 'juke');
+  assert.deepEqual(related('awaiting-curation'), { cards: [], collections: [] });
+});
+
+test('collection order wraps, supports cross-listing and rejects broken editorial references', () => {
+  const cards = new Map(['a', 'b', 'c', 'd'].map(s => [s, s]));
+  const one = { slug: 'one', stories: ['a', 'b', 'c'] };
+  const two = { slug: 'two', stories: ['b', 'd', 'a'] };
+  const { related } = indexCollections(cards, [one, two]);
+  assert.deepEqual(related('c').cards, ['a', 'b']);
+  assert.deepEqual(related('b').cards, ['c', 'd']);
+  assert.throws(() => indexCollections(cards, [one, one]), /duplicate/);
+  assert.throws(() => indexCollections(cards, [{ ...one, stories: ['a', 'b', 'a'] }]), /distinct/);
+  assert.throws(() => indexCollections(cards, [{ ...two, stories: ['a', 'b', 'missing'] }]), /Missing story/);
+});
 
 test('each word group offers five distinct published articles outside the featured rotation', () => {
   const words = wordGroups.flat();

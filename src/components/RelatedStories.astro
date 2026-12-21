@@ -1,0 +1,52 @@
+---
+import type { StoryCatalog } from '../lib/storyCatalog';
+import StoryTeaser from './StoryTeaser.astro';
+import SurpriseStory from './SurpriseStory.astro';
+
+interface Props {
+  currentSlug: string;
+  related: ReturnType<StoryCatalog['related']>;
+}
+const { currentSlug, related: { cards, collections } } = Astro.props;
+---
+
+<aside class="keep-reading" aria-label="Keep reading">
+  {cards.length > 0 && (
+    <>
+      <h2>You might also enjoy</h2>
+      <div class="recommendations">
+        {cards.map(card => <StoryTeaser {card} />)}
+      </div>
+      <nav class="themes" aria-label="Collections featuring this story">
+        <span>{collections.length > 1 ? 'Explore these collections' : 'Explore the collection'}</span>
+        {collections.map(c => <a href={c.href}>{c.title} →</a>)}
+      </nav>
+    </>
+  )}
+  <nav class="actions" aria-label="More word stories">
+    <SurpriseStory {currentSlug} avoid=".recommendations .read-story" />
+    <a href="/articles/">All word stories <span aria-hidden="true">→</span></a>
+  </nav>
+</aside>
+
+<style>
+  .keep-reading { margin: 2.4rem 0 2rem; padding-top: 1.4rem; border-top: 3px double var(--ink); }
+  h2 { margin: 0 0 1.2rem; font: 700 clamp(1.55rem, 3vw, 1.95rem)/1.18 var(--font-serif); }
+  .recommendations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; }
+  @supports (grid-template-rows: subgrid) {
+    @media (min-width: 44rem) {
+      .recommendations { row-gap: 0; }
+      .recommendations > :global(article) { grid-row: span 5; grid-template-rows: subgrid; }
+    }
+  }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.2rem; font-size: 0.9rem; font-weight: 600; }
+  .themes { margin: 1.45rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .themes span { font: 600 0.73rem/1.4 var(--font-mono); color: var(--ink-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (width < 44rem) {
+    .recommendations { grid-template-columns: minmax(0, 1fr); }
+    .themes { align-items: start; flex-direction: column; }
+    .actions { column-gap: 0.75rem; }
+  }
+</style>

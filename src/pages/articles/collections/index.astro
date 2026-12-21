@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import CollectionHeader from '../../../components/CollectionHeader.astro';
+import CollectionTeaser from '../../../components/CollectionTeaser.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { SITE_ACRONYM } from '../../../consts';
+import { buildStoryCatalog } from '../../../lib/storyCatalog';
+
+const { shelves } = buildStoryCatalog(await getCollection('articles'), await getCollection('cases'));
+---
+
+<BaseLayout title={`Story collections | ${SITE_ACRONYM}`} description="Browse illustrated collections of word histories by theme." ogImage={shelves[0].cards[0].scan}>
+  <CollectionHeader />
+  <div class="collections">
+    {shelves.map((collection, i) => <CollectionTeaser {collection} eager={i < 3} />)}
+  </div>
+  <a class="all" href="/articles/#all-stories">All word stories →</a>
+</BaseLayout>
+
+<style>
+  .collections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.35rem 2rem; padding-block: 2rem; }
+  .all { display: block; font-weight: 600; padding-block: 1.35rem 2rem; border-top: 1px solid var(--border); }
+  @media (max-width: 64rem) { .collections { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 52rem) { .collections, .all { grid-template-columns: 1fr; max-width: 37rem; margin-inline: auto; } }
+</style>

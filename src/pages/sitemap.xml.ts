@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { getAllClaims } from '../lib/claims';
 import { getAllCitations } from '../lib/ledgers';
 import { getAllPublishedSlipRows } from '../lib/slips';
+import { collections, collectionPath } from '../lib/storyCollections';
 
 export const GET: APIRoute = async ({ site }) => {
   const cases = await getCollection('cases');
@@ -13,6 +14,8 @@ export const GET: APIRoute = async ({ site }) => {
   const urls = [
     new URL('/', base).toString(),
     new URL('/articles/', base).toString(),
+    new URL('/articles/collections/', base).toString(),
+    ...collections.map(c => new URL(collectionPath(c.slug), base).toString()),
     new URL('/slips/', base).toString(),
     new URL('/claims/', base).toString(),
     new URL('/citations/', base).toString(),

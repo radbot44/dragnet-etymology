@@ -24,7 +24,7 @@ interface Props {
 
 const props = Astro.props;
 const currentPath = (props.canonicalPath ?? Astro.url.pathname).replace(/\/$/, '') || '/';
-const editorialWidth = ['/', '/articles', '/slips'].includes(currentPath);
+const editorialWidth = ['/', '/articles', '/slips'].includes(currentPath) || currentPath.startsWith('/articles/');
 const active = (path: string) =>
   path === '/'
     ? currentPath === '/' || currentPath.startsWith('/cases/')

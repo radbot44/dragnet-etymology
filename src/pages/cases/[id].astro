@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import ReferenceData from '../../components/ReferenceData.astro';
-import SurpriseStory from '../../components/SurpriseStory.astro';
+import RelatedStories from '../../components/RelatedStories.astro';
+import { buildStoryCatalog } from '../../lib/storyCatalog';
 import { resolveReferences } from '../../lib/resolveReferences';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ClaimBadges from '../../components/ClaimBadges.astro';
@@ -25,16 +26,18 @@ export async function getStaticPaths() {
   const cases = await getCollection('cases');
   const articles = await getCollection('articles');
   const articleByCase = new Map(articles.map((a) => [a.data.caseSlug, a]));
+  const { related } = buildStoryCatalog(articles, cases);
   return cases.map((entry) => ({
     params: { id: entry.id },
     props: {
       entry,
       articleEntry: articleByCase.get(entry.id) ?? null,
+      recommendations: related(entry.id),
     },
   }));
 }
 
-const { entry, articleEntry } = Astro.props;
+const { entry, articleEntry, recommendations } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await render(entry);
 const renderedArticle = articleEntry ? await render(articleEntry) : null;
 const ArticleContent = renderedArticle?.Content ?? null;
@@ -285,10 +288,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
           <ArticleContent />
         </div>
 
-        <nav class="keep-reading" aria-label="Keep reading">
-          <SurpriseStory currentSlug={entry.id} />
-          <a href="/articles/">All word stories <span aria-hidden="true">→</span></a>
-        </nav>
+        <RelatedStories currentSlug={entry.id} related={recommendations} />
 
         {articleFeaturedCerts.length > 0 && (
           <section class="reader-witness-section" aria-label="Selected primary-source proof plates">
@@ -1021,16 +1021,6 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
 </BaseLayout>
 
 <style>
-  .keep-reading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1.25rem;
-    margin-block: 1.75rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-underline-offset: 0.2em;
-  }
   #research {
     margin: 0 auto 2rem;
     gap: 1rem;

@@ -1,0 +1,86 @@
+---
+import StoryImage from './StoryImage.astro';
+import type { StoryCard } from '../lib/storyCatalog';
+import { computeCaseClaimStats, getClaimsForCase, hasClaimLedger } from '../lib/claims';
+import { computeLedgerStats, getLedgerBySlug } from '../lib/ledgers';
+
+interface Props { cards: StoryCard[]; eager?: boolean }
+const { cards, eager = false } = Astro.props;
+function monographLabel({ slug, ledgerSlug, caseNumber }: StoryCard) {
+  const stats = computeLedgerStats(getLedgerBySlug(ledgerSlug).citations);
+  const claims = hasClaimLedger(slug)
+    ? computeCaseClaimStats(getClaimsForCase(slug, { includeNonActive: false })).activeClaims
+    : null;
+  return `${caseNumber} · ${claims ?? stats.attestations} ${claims === null ? 'attestations' : 'claims'} · ${stats.hostedScans} scans · ${stats.totalEvaluated} citations`;
+}
+---
+
+<div class="grid">
+  {cards.map((card, index) => (
+    <article id={card.slug} tabindex="-1" aria-labelledby={`title-${card.slug}`}>
+      <StoryImage {card} lead={eager && index < 2} />
+      <div class="byline">
+        <span class="word">{card.word} <span>· {card.minutes} min read</span></span>
+        <a class="credit" href={card.citationHref}>{card.credit}</a>
+      </div>
+      <h2 id={`title-${card.slug}`}><a href={card.href}>{card.title}</a></h2>
+      <p>{card.teaser}</p>
+      <footer>
+        <a class="read" href={card.href} aria-label={`Read the story of ${card.word}`}>Read the story →</a>
+        <a href={`${card.href}?view=monograph`} title={monographLabel(card)}>Monograph</a>
+        <a href={`${card.href}?view=slips`}>Slips</a>
+      </footer>
+    </article>
+  ))}
+</div>
+
+<style>
+  .byline, footer {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.6rem, 3.6vw, 3.2rem);
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-block: 1.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .byline { margin: 0.9rem 0 0.45rem; }
+  .word {
+    font: 700 0.78rem/1.5 var(--font-mono);
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .word span { color: var(--ink-muted); letter-spacing: normal; font-weight: 400; text-transform: none; }
+  .credit { font: italic 0.87rem/1.4 var(--font-serif); color: var(--ink-muted); text-decoration: none; }
+  .credit:hover { text-decoration: underline; }
+  h2 { margin: 0; font: 700 clamp(1.55rem, 2.3vw, 2rem)/1.16 var(--font-serif); letter-spacing: -0.016em; text-wrap: balance; }
+  h2 a { color: var(--ink); text-decoration: none; }
+  p { color: var(--ink-muted); margin: 0.6rem 0 1rem; line-height: 1.55; }
+  footer { margin-top: auto; justify-content: flex-start; }
+  footer a { font-size: 0.85rem; font-weight: 500; color: var(--ink-muted); text-decoration: none; }
+  footer .read { font-size: 0.95rem; font-weight: 650; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; margin-right: auto; }
+  @supports (grid-template-rows: subgrid) {
+    @media (width > 52rem) {
+      /* Keep the scan, credit, headline, summary and links aligned within each pair. */
+      article { display: grid; grid-row: span 5; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); }
+    }
+  }
+  @media (max-width: 52rem) {
+    .grid { grid-template-columns: minmax(0, 1fr); max-width: 37rem; margin-inline: auto; }
+    article { padding-block: 1.5rem; }
+    p { font-size: 0.94rem; }
+    .byline { gap: 0.15rem 0.65rem; margin-top: 0.7rem; }
+    footer { column-gap: 0.7rem; }
+  }
+</style>

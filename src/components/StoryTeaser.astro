@@ -1,45 +1,51 @@
 ---
-import StoryClipping from './StoryClipping.astro';
-import type { Story } from '../lib/featuredStories';
+import StoryImage from './StoryImage.astro';
+import type { StoryCard } from '../lib/storyCatalog';
 
 interface Props {
-  story: Story;
-  scan: string;
-  word: string;
-  lead: boolean;
-  rotation: { story: Story; word: string }[];
+  card: StoryCard;
+  lead?: boolean;
+  rotation?: StoryCard[];
 }
-const { story, scan, word, lead, rotation } = Astro.props;
-const href = `/cases/${story.slug}/`;
+const { card, lead = false, rotation } = Astro.props;
 ---
 
-<article class="story" data-story={story.slug}>
-  <StoryClipping {story} {scan} {lead} />
+<article class="story" data-story={card.slug}>
+  <StoryImage {card} {lead} />
   <div class="story-meta">
-    <span class="word"><span class="featured-label">Featured discovery · </span>{word}</span>
-    <a class="credit" href={`/citations/${story.citation.toLowerCase()}/`}>{story.credit}</a>
+    <span class="word"><span class="featured-label">Featured discovery · </span>{card.word}</span>
+    <a class="credit" href={card.citationHref}>{card.credit}</a>
   </div>
-  <h3 class="headline" data-headline={story.slug}><a href={href}>{story.title}</a></h3>
-  <p class="summary">{story.teaser}</p>
-  <a class="read-story" href={href}>Read the story <span aria-hidden="true">→</span></a>
-  {/* Overlap the other stories' text in the same grid rows. Each row reserves
-      its tallest wrapping at the current width and font size, without extra links. */}
+  <h3 class="headline" data-headline={card.slug}><a href={card.href}>{card.title}</a></h3>
+  <p class="summary">{card.teaser}</p>
+  <a class="read-story" href={card.href} aria-label={`Read the story of ${card.word}`}>Read the story <span aria-hidden="true">→</span></a>
+</article>
+{/* Size the four visible slots once. Only the article moves on rotation. */}
+{rotation && (
   <div class="sizing" aria-hidden="true" inert>
-    {rotation.filter(item => item.story !== story).map(item => (
+    {rotation.map(item => (
       <>
         <span class="story-meta">
           <span class="word"><span class="featured-label">Featured discovery · </span>{item.word}</span>
-          <span class="credit">{item.story.credit}</span>
+          <span class="credit">{item.credit}</span>
         </span>
-        <span class="headline" data-headline={item.story.slug}>{item.story.title}</span>
-        <span class="summary">{item.story.teaser}</span>
+        <span class="headline" data-headline={item.slug}>{item.title}</span>
+        <span class="summary">{item.teaser}</span>
       </>
     ))}
   </div>
-</article>
+)}
 
 <style>
   .story { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+  :global(.story-slot) > .story { display: contents; }
+  @supports (grid-template-rows: subgrid) {
+    :global(.story-slot) > .story {
+      display: grid;
+      grid-area: 1 / 1 / 6 / 2;
+      grid-template-rows: subgrid;
+    }
+  }
   .sizing { display: contents; visibility: hidden; }
   .story-meta { grid-area: 2 / 1; }
   .headline { grid-area: 3 / 1; }
@@ -63,7 +69,7 @@ const href = `/cases/${story.slug}/`;
   .credit { color: var(--ink-muted); font: italic 0.84rem/1.4 var(--font-serif); text-decoration: none; }
   .credit:hover { text-decoration: underline; }
   .headline { font: 700 clamp(1.27rem, 1.75vw, 1.55rem)/1.19 var(--font-serif); margin: 0; text-wrap: balance; }
-  .headline[data-headline="gimmick"] { max-inline-size: 14em; }
+  :global(.story-slot) .headline[data-headline="gimmick"] { max-inline-size: 14em; }
   h3 a { text-decoration: none; color: var(--ink); }
   h3 a:hover { color: var(--accent); }
   .summary { font-size: 0.92rem; color: var(--ink-muted); line-height: 1.55; margin: 0.48rem 0; }

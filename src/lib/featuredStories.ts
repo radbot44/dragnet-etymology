@@ -1364,16 +1364,12 @@ export const articleStories: Story[] = [
 // The first story leads a fresh visit. The following three appear alongside
 // it, then advance with it on each visit or press of the navigation arrows.
 const rotation = [
-  'penguin',
-  'gimmick',
-  'whole-shebang',
-  'snob',
-  'joystick',
-  'hokum',
-  'bogus',
-  'razzmatazz',
-  'hootenanny',
-  'phoney',
+  'gimmick', 'buckaroo', 'mojo', 'scrimshaw',
+  'penguin', 'quiz', 'razzmatazz', 'son-of-a-gun',
+  'joystick', 'ragamuffin', 'hootenanny', 'spiflicate',
+  'bogus', 'twerp', 'whole-shebang', 'hijinks',
+  'snob', 'juke', 'phoney', 'lummox',
+  'hokum', 'stash',
 ];
 
 export const featuredStories = rotation.map(slug => {

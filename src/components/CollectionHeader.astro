@@ -1,0 +1,33 @@
+---
+import type { StoryCollection } from '../lib/storyCatalog';
+
+interface Props { collection?: StoryCollection }
+const { collection } = Astro.props;
+---
+
+<header>
+  <nav aria-label="Breadcrumb">
+    <a href="/articles/">Word stories</a>
+    {collection && <><span aria-hidden="true">/</span><a href="/articles/collections/">Collections</a></>}
+  </nav>
+  <h1>{collection?.title ?? 'Story collections'}</h1>
+  <p>{collection?.intro ?? 'Follow a thread through the archives, from a rigged carnival wheel to a sailor’s logbook. Choose a collection to see the stories inside.'}</p>
+  {collection && (
+    <nav class="contents" aria-label="In this collection">
+      <strong>{collection.cards.length} stories</strong>
+      {collection.cards.map(card => <a href={`#${card.slug}`}>{card.word}</a>)}
+    </nav>
+  )}
+</header>
+
+<style>
+  header { padding: clamp(1.5rem, 3vw, 2.8rem) 0 1.65rem; border-bottom: 3px double var(--ink); }
+  nav { display: flex; flex-wrap: wrap; gap: 0.3rem 0.7rem; color: var(--ink-muted); align-items: baseline; }
+  a { text-decoration: none; font-size: 0.91rem; font-weight: 600; }
+  a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  h1 { margin: 0.75rem 0; font: 700 clamp(2.1rem, 4vw, 3.45rem)/1.1 var(--font-serif); letter-spacing: -0.03em; text-wrap: balance; }
+  p { margin: 0; max-width: 69ch; color: var(--ink-muted); line-height: 1.6; font-size: clamp(1rem, 1.5vw, 1.12rem); }
+  .contents { margin-top: 1.2rem; column-gap: 1.1rem; }
+  strong { font: 700 0.76rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+  @media (max-width: 52rem) { header { max-width: 37rem; margin: auto; } }
+</style>

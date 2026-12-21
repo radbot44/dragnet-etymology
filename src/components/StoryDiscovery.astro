@@ -15,7 +15,7 @@ const groups = wordGroups.map(group => group.map(slug => {
 
 <div class="reading-links">
   <a class="story-action primary" href="/articles/">Read word stories <span aria-hidden="true">→</span></a>
-  <SurpriseStory avoid="[data-word-group]:not([hidden]) a, #lead-story .read-story, #story-grid article:nth-child(-n+3) .read-story" />
+  <SurpriseStory avoid="[data-word-group]:not([hidden]) a, .story-slot .read-story" />
 </div>
 <nav class="explore" aria-label="Explore a word">
   <span class="label">Explore a word</span>
