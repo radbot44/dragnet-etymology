@@ -1,0 +1,628 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "pack-20500",
+  "block_start": 20500,
+  "block_end": 20599,
+  "entries": [
+    {
+      "slug": "deck-chair",
+      "headword": "deck chair",
+      "pos": "noun",
+      "sense_gloss": "A portable folding chair designed for passengers to sit on the open deck of a ship (or outdoors).",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261221-03",
+      "updated_at": "2026-12-21",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories Reverse Trawl 50k Staircase Cube (rt50k-p19)",
+        "pre1931_rungs": 1,
+        "second_witness_date": null,
+        "breakout_year": null,
+        "continuity_note": "Primary-ink verified pre-1905 newspaper witness from September 17, 1875 (Connecticut Western News (Salisbury, CT, September 17, 1875))."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "deckchair, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1884",
+          "url": "https://www.oed.com/dictionary/deckchair_n",
+          "checked_date": "2026-12-21",
+          "note": "OED3 records earliest evidence for deckchair, n. from 1884 in a letter by Edith Nesbit."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "deck chair, n.",
+          "edition_or_revision": "Live online entry (checked December 2026)",
+          "baseline_date": "1884",
+          "url": "https://www.merriam-webster.com/dictionary/deck%20chair",
+          "checked_date": "2026-12-21",
+          "note": "Merriam-Webster records first known use of deck chair, n. in 1884."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20500-007",
+          "slug": "cert-20500-007",
+          "case_slug": "deck-chair",
+          "headword": "deck chair",
+          "attested_form": "deck chair",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-slips-harvester",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1875,
+          "date_display": "September 17, 1875",
+          "sort_date": "1875-09-17",
+          "short_gloss": "Connecticut Western News (Salisbury, CT, September 17, 1875) attests 'deck chair' aboard an ocean steamer, advancing both OED3 (1884) and Merriam-Webster (1884) by 9 calendar years.",
+          "source_publication": "Connecticut Western News (Salisbury, CT, September 17, 1875)",
+          "source_archive": "Library of Congress — Chronicling America (sn84027718)",
+          "source_url": "https://www.loc.gov/resource/sn84027718/1875-09-17/ed-1/?sp=1",
+          "page_and_column": "p. 4 [sp=1], col. 4 (editorial masthead col. 1 dated Salisbury, Conn., Friday Morning, Sept. 17, 1875, with col. 3 title notice Connecticut Western News)",
+          "verbatim_quote": "Steady as she is however, she tumbled passengers, furniture, crockery, etc., about by day and night at a lively rate, dashing a sea on to one of our doctors, and tumbling the other in company with his deck chair and some lady companions down against the side of the ship; but no harm resulted.",
+          "masthead_date_verified": true,
+          "catalog_year": 1875,
+          "masthead_year": 1875,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of open compound 'deck chair' aboard a transatlantic passenger steamship bound for Liverpool. Dual dictionary beat: advances both OED3 deckchair, n. (1884, letter by Edith Nesbit) and Merriam-Webster deck chair, n. (1884) by 9 calendar years.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20500/CERT-20500-007.84f766491934dc7d36e06a59694114b0898cae16d3371104930621210b920082.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20500-001",
+          "slug": "clm-20500-001",
+          "case_slug": "deck-chair",
+          "headword": "deck chair",
+          "target_lexeme": "deckchair, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "September 17, 1875 witness attests 'deck chair' (9 yrs before OED3 1884)",
+          "statement": "Connecticut Western News (Salisbury, CT, September 17, 1875, sp=1, masthead dated Friday Morning, Sept. 17, 1875) attests 'deck chair' for a passenger chair on a ship's deck, preceding the Oxford English Dictionary's 1884 baseline by 9 calendar years.",
+          "rationale": "Physical letterpress ink and printed Sept. 17, 1875 editorial masthead verified; unmistakable shipboard passenger folding-chair sense ('tumbling the other in company with his deck chair ... down against the side of the ship'). Advances OED3 deckchair, n. (1884, Edith Nesbit) by 9 calendar years.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'deck chair' (as 'deck chair') in this sense by September 17, 1875.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to September 17, 1875.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or earlier exchange printings printed 'deck chair' prior to September 17, 1875."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Library of Congress Chronicling America primary scans, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers and exchange printings prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20500-007",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (September 17, 1875) printing 'deck chair' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "deckchair, n. — a portable folding chair used by passengers on a ship's deck or outdoors.",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1884",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/deckchair_n",
+            "computed_advance_display": "9 calendar years",
+            "advancing_citation_ref": "CERT-20500-007",
+            "attested_date": "1875-09-17",
+            "attested_date_precision": "day",
+            "checked_date": "2026-12-21",
+            "comparison_kind": "earlier_same_sense",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-21",
+              "author": "gemini-scheduled-slips-harvester",
+              "model_version": "gemini-3.1-pro",
+              "prompt_version": "dragnet-slips-review-first-v1",
+              "summary": "Initial corpus-first Reverse Trawl slip draft anchored to primary-ink archival scan.",
+              "content_fingerprint": "a617c2bfd6bc36925380c74a09af658c21e16250489fe91096b7b5403ba96515"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20500-001-01",
+              "claim_id": "CLM-20500-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-21",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20500-007"
+              ],
+              "findings": "Independent Red-Team audit UPHOLD: Masthead verified on Connecticut Western News / The News (Salisbury, Conn., Friday Morning, Sept. 17, 1875); Panel 3 ink prints 'in company with his deck chair' verbatim aboard a transatlantic steamer. Advances OED3 deckchair, n. (1884, Edith Nesbit letter) by 9 calendar years.",
+              "objections": [],
+              "material_fingerprint_at_review": "a617c2bfd6bc36925380c74a09af658c21e16250489fe91096b7b5403ba96515",
+              "evidence_fingerprints_at_review": {
+                "CERT-20500-007": "0b4119a6e4b6dbc200fa6c93bec8962d744fffd2508b34508e8ccfa29a14487e"
+              },
+              "recommendation": "uphold",
+              "prompt_version": "dragnet-redteam-audit-v1",
+              "slip_context_fingerprint_at_review": "f66feceadcee2a1abe11bd47448d3c668a7b0fd5f730d98696ef6a859750fe6e"
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "a617c2bfd6bc36925380c74a09af658c21e16250489fe91096b7b5403ba96515"
+        },
+        {
+          "id": "CLM-20500-002",
+          "slug": "clm-20500-002",
+          "case_slug": "deck-chair",
+          "headword": "deck chair",
+          "target_lexeme": "deck chair, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "September 17, 1875 witness attests 'deck chair' (9 yrs before Merriam-Webster 1884)",
+          "statement": "Connecticut Western News (Salisbury, CT, September 17, 1875, sp=1, masthead dated Friday Morning, Sept. 17, 1875) attests 'deck chair' aboard a transatlantic passenger steamer, preceding Merriam-Webster's 1884 baseline by 9 calendar years.",
+          "rationale": "Physical letterpress ink and printed Sept. 17, 1875 editorial masthead verified; exact ship-deck passenger chair sense. Advances Merriam-Webster deck chair, n. (1884) by 9 calendar years.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": false,
+          "sort_order": 20,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'deck chair' (as 'deck chair') in this sense by September 17, 1875.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to September 17, 1875.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or earlier exchange printings printed 'deck chair' prior to September 17, 1875."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Library of Congress Chronicling America primary scans, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers and exchange printings prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20500-007",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (September 17, 1875) printing 'deck chair' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Merriam-Webster.com Dictionary",
+            "entry_and_sense": "deck chair, n. — a folding chair often having an adjustable leg rest, originally used on ship decks.",
+            "edition_or_revision": "Live online entry (checked December 2026)",
+            "baseline_date": "1884",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.merriam-webster.com/dictionary/deck%20chair",
+            "computed_advance_display": "9 calendar years",
+            "advancing_citation_ref": "CERT-20500-007",
+            "attested_date": "1875-09-17",
+            "attested_date_precision": "day",
+            "checked_date": "2026-12-21",
+            "comparison_kind": "earlier_same_sense",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-21",
+              "author": "gemini-scheduled-slips-harvester",
+              "model_version": "gemini-3.1-pro",
+              "prompt_version": "dragnet-slips-review-first-v1",
+              "summary": "Initial corpus-first Reverse Trawl slip draft anchored to primary-ink archival scan.",
+              "content_fingerprint": "f695876d2a7500e719bf0b3589ec602066e873543fc3bf3e043600f780b4fe7a"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20500-002-01",
+              "claim_id": "CLM-20500-002",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-21",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20500-007"
+              ],
+              "findings": "Independent Red-Team audit UPHOLD: Same verified Sept. 17, 1875 Connecticut Western News (Salisbury, Conn.) proof plate and shipboard passenger folding-chair noun sense. Advances Merriam-Webster deck chair, n. (1884) by 9 calendar years.",
+              "objections": [],
+              "material_fingerprint_at_review": "f695876d2a7500e719bf0b3589ec602066e873543fc3bf3e043600f780b4fe7a",
+              "evidence_fingerprints_at_review": {
+                "CERT-20500-007": "0b4119a6e4b6dbc200fa6c93bec8962d744fffd2508b34508e8ccfa29a14487e"
+              },
+              "recommendation": "uphold",
+              "prompt_version": "dragnet-redteam-audit-v1",
+              "slip_context_fingerprint_at_review": "a3f13cccc31e77f95ea9ea46b4ae2ed36e88617cd86b38bc95f91231ad35e076"
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "f695876d2a7500e719bf0b3589ec602066e873543fc3bf3e043600f780b4fe7a"
+        }
+      ],
+      "slip_number": 20500,
+      "slip_id": "SLIP-20500",
+      "target_id": "TGT-20500"
+    },
+    {
+      "slug": "tornado-cellar",
+      "headword": "tornado cellar",
+      "pos": "noun",
+      "sense_gloss": "An underground cellar or shelter dug to protect occupants against tornadoes and severe windstorms.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261221-03",
+      "updated_at": "2026-12-21",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories Reverse Trawl 50k Staircase Cube (rt50k-p23)",
+        "pre1931_rungs": 1,
+        "second_witness_date": null,
+        "breakout_year": null,
+        "continuity_note": "Primary-ink verified pre-1905 newspaper witness from June 13, 1883 (The Smyrna Times (Smyrna, DE, June 13, 1883))."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "tornado-cellar, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1884",
+          "url": "https://www.oed.com/dictionary/tornado-cellar_n",
+          "checked_date": "2026-12-21",
+          "note": "OED3 records earliest evidence for tornado-cellar, n. from 1884."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "tornado cellar, n.",
+          "edition_or_revision": "Live online entry (checked December 2026)",
+          "baseline_date": "unavailable",
+          "url": "https://www.merriam-webster.com/dictionary/tornado%20cellar",
+          "checked_date": "2026-12-21",
+          "note": "No standalone Merriam-Webster entry found for tornado cellar, n. (checked December 2026)."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20501-008",
+          "slug": "cert-20501-008",
+          "case_slug": "tornado-cellar",
+          "headword": "tornado cellar",
+          "attested_form": "tornado cellars",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-slips-harvester",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1883,
+          "date_display": "June 13, 1883",
+          "sort_date": "1883-06-13",
+          "short_gloss": "The Smyrna Times (Smyrna, DE, June 13, 1883) attests 'tornado cellars', advancing OED3 (1884) by 1 calendar year.",
+          "source_publication": "The Smyrna Times (Smyrna, DE, June 13, 1883)",
+          "source_archive": "Library of Congress — Chronicling America (sn84020422)",
+          "source_url": "https://www.loc.gov/resource/sn84020422/1883-06-13/ed-1/?sp=1",
+          "page_and_column": "p. 1, col. 6 (front-page masthead dated Smyrna, Del., Wednesday Afternoon, June 13, 1883, Vol. XXIX, No. 2, Whole No. 1,457)",
+          "verbatim_quote": "FOR RENT.—In the great and glorious West, a large farm with good buildings. The house and barn have all the modern improvements, including hurricane cable, tornado cellars and cyclone wells fifty feet deep.",
+          "masthead_date_verified": true,
+          "catalog_year": 1883,
+          "masthead_year": 1883,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of plural open compound 'tornado cellars' in a humorous Western farm-rental squib referencing Midwestern underground storm shelters. Advances OED3 tornado-cellar, n. (1884) by 1 calendar year; Merriam-Webster has no standalone entry for tornado cellar.",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20500/CERT-20501-008.06c44a41abbc6a6c245f880db83da6be7b125ee4ebde51712cedbda72040815e.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20501-001",
+          "slug": "clm-20501-001",
+          "case_slug": "tornado-cellar",
+          "headword": "tornado cellar",
+          "target_lexeme": "tornado-cellar, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "June 13, 1883 witness attests 'tornado cellars' (1 yr before OED3 1884)",
+          "statement": "The Smyrna Times (Smyrna, DE, June 13, 1883, p. 1, Vol. XXIX, No. 2) attests 'tornado cellars' for underground storm shelters on a Western farm, preceding the Oxford English Dictionary's 1884 baseline by 1 calendar year.",
+          "rationale": "Physical letterpress ink and June 13, 1883 front-page masthead verified; exact underground storm-shelter noun sense. Advances OED3 tornado-cellar, n. (1884) by 1 calendar year.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'tornado cellar' (as 'tornado cellars') in this sense by June 13, 1883.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to June 13, 1883.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or earlier exchange printings printed 'tornado cellar' prior to June 13, 1883."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Library of Congress Chronicling America primary scans, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers and exchange printings prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20501-008",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (June 13, 1883) printing 'tornado cellars' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "tornado-cellar, n. — an underground cellar or shelter providing refuge from tornadoes.",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1884",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/tornado-cellar_n",
+            "computed_advance_display": "1 calendar year",
+            "advancing_citation_ref": "CERT-20501-008",
+            "attested_date": "1883-06-13",
+            "attested_date_precision": "day",
+            "checked_date": "2026-12-21",
+            "comparison_kind": "earlier_same_sense",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-21",
+              "author": "gemini-scheduled-slips-harvester",
+              "model_version": "gemini-3.1-pro",
+              "prompt_version": "dragnet-slips-review-first-v1",
+              "summary": "Initial corpus-first Reverse Trawl slip draft anchored to primary-ink archival scan.",
+              "content_fingerprint": "ad87edc462f0ae26db48031b4e03d947a182801b30db8ed81fc826936fc09688"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20501-001-01",
+              "claim_id": "CLM-20501-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-21",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20501-008"
+              ],
+              "findings": "Independent Red-Team audit UPHOLD: Masthead verified on The Smyrna Times (Vol. XXIX, No. 2, Whole No. 1,457, Smyrna, Del., Wednesday Afternoon, June 13, 1883); Panel 3 ink prints 'tornado cellars' verbatim for underground storm shelters. Advances OED3 tornado-cellar, n. (1884; sidebar baseline verified, entry text paywalled) by 1 calendar year; no standalone Merriam-Webster entry found.",
+              "objections": [],
+              "material_fingerprint_at_review": "ad87edc462f0ae26db48031b4e03d947a182801b30db8ed81fc826936fc09688",
+              "evidence_fingerprints_at_review": {
+                "CERT-20501-008": "293158763bb40d1e37fd1735930fb57bd293e83f93bfcf055537353323edd243"
+              },
+              "recommendation": "uphold",
+              "prompt_version": "dragnet-redteam-audit-v1",
+              "slip_context_fingerprint_at_review": "94cfad3cbc81b75d7eb8e1866a3626e4f448828897de0678ea8a89f82b3c7e14"
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "ad87edc462f0ae26db48031b4e03d947a182801b30db8ed81fc826936fc09688"
+        }
+      ],
+      "slip_number": 20501,
+      "slip_id": "SLIP-20501",
+      "target_id": "TGT-20501"
+    },
+    {
+      "slug": "double-stopping",
+      "headword": "double-stopping",
+      "pos": "noun",
+      "sense_gloss": "The execution or technique of playing two notes simultaneously on a bowed stringed instrument such as a violin.",
+      "status": "published_slip",
+      "discovery_cohort": "rt50k-sched-20261221-03",
+      "updated_at": "2026-12-21",
+      "staircase_telemetry": {
+        "corpus_partition": "american_stories Reverse Trawl 50k Staircase Cube (rt50k-p16)",
+        "pre1931_rungs": 1,
+        "second_witness_date": null,
+        "breakout_year": null,
+        "continuity_note": "Primary-ink verified pre-1905 newspaper witness from November 12, 1878 (New-York Tribune (New York, NY, November 12, 1878))."
+      },
+      "prior_art_baselines": {
+        "oed": {
+          "authority": "Oxford English Dictionary",
+          "entry": "double-stopping, n.",
+          "edition_or_revision": "OED3 online (checked December 2026)",
+          "baseline_date": "1880",
+          "url": "https://www.oed.com/dictionary/double-stopping_n",
+          "checked_date": "2026-12-21",
+          "note": "OED3 records earliest evidence for double-stopping, n. from 1880 (P. David)."
+        },
+        "merriam_webster": {
+          "authority": "Merriam-Webster.com Dictionary",
+          "entry": "double-stop, v. & n. (inflected form: double-stopping)",
+          "edition_or_revision": "Live online entry (checked December 2026)",
+          "baseline_date": "unavailable",
+          "url": "https://www.merriam-webster.com/dictionary/double-stop",
+          "checked_date": "2026-12-21",
+          "note": "Merriam-Webster has no standalone entry for the noun double-stopping, listing double-stopping under double-stop (first known use circa 1889)."
+        }
+      },
+      "citations": [
+        {
+          "id": "CERT-20502-009",
+          "slug": "cert-20502-009",
+          "case_slug": "double-stopping",
+          "headword": "double-stopping",
+          "attested_form": "double-stopping",
+          "record_type": "attestation",
+          "record_subtype": "earliest_corpus_witness",
+          "verification_level": "agent_verified",
+          "verified_by_agent": "gemini-scheduled-slips-harvester",
+          "human_verified_by": null,
+          "human_verified_date": null,
+          "external_recognition": null,
+          "publication_year": 1878,
+          "date_display": "November 12, 1878",
+          "sort_date": "1878-11-12",
+          "short_gloss": "New-York Tribune (New York, NY, November 12, 1878) attests 'double-stopping' in violin performance criticism, advancing OED3 (1880) by 2 calendar years.",
+          "source_publication": "New-York Tribune (New York, NY, November 12, 1878)",
+          "source_archive": "Library of Congress — Chronicling America (sn83030214)",
+          "source_url": "https://www.loc.gov/resource/sn83030214/1878-11-12/ed-1/?sp=5",
+          "page_and_column": "p. 5, col. 2 (front-page masthead p. 1 dated New-York, Tuesday, November 12, 1878, Vol. XXXVIII, No. 11,740)",
+          "verbatim_quote": "The elegance, precision and neatness of Remenyi's work is not less noticeable than its brilliancy. A touch of extreme fineness, a gossamer delicacy and exquisite double-stopping, are among the excellences which called forth last night the most enthusiastic commendation.",
+          "masthead_date_verified": true,
+          "catalog_year": 1878,
+          "masthead_year": 1878,
+          "reprint_of": null,
+          "stemma_cluster_id": null,
+          "linguistic_note": "Primary-ink attestation of hyphenated verbal noun 'double-stopping' in a review of violinist Eduard Reményi's New York concert. Advances OED3 double-stopping, n. (1880, P. David) by 2 calendar years; Merriam-Webster lists double-stopping as an undated inflected form under double-stop (circa 1889).",
+          "scan": {
+            "hosted_path": "/scans/slips/pack-20500/CERT-20502-009.4618ae91a0ae2abdd61ad32c5a84be9053a5df9ab47f8e3de15e08932bcf9f6a.webp",
+            "rights_status": "public_domain_pre1931",
+            "rights_note": "Pre-1931 U.S. public-domain newspaper scan; 3-panel 2400x1650 RGB WebP proof plate hosted in Cloudflare R2."
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM-20502-001",
+          "slug": "clm-20502-001",
+          "case_slug": "double-stopping",
+          "headword": "double-stopping",
+          "target_lexeme": "double-stopping, n.",
+          "case_section": "Slip Antedating Record",
+          "short_label": "November 12, 1878 witness attests 'double-stopping' (2 yrs before OED3 1880)",
+          "statement": "New-York Tribune (New York, NY, November 12, 1878, p. 5, front-page masthead Vol. XXXVIII, No. 11,740) attests 'double-stopping' in violin performance criticism, preceding the Oxford English Dictionary's 1880 baseline by 2 calendar years.",
+          "rationale": "Physical letterpress ink and November 12, 1878 front-page masthead verified; exact bowed-string musical technique sense ('exquisite double-stopping' in a review of violinist Eduard Reményi). Advances OED3 double-stopping, n. (1880, P. David) by 2 calendar years.",
+          "type": "antedating",
+          "assessment": "supported",
+          "review_status": "independently_agent_reviewed",
+          "is_principal": true,
+          "sort_order": 10,
+          "lifecycle_status": "active",
+          "revision": 1,
+          "supersedes": [],
+          "superseded_by": null,
+          "evidence_boundary": {
+            "establishes": "In-print English usage of 'double-stopping' (as 'double-stopping') in this sense by November 12, 1878.",
+            "does_not_establish": "Absolute earliest coinage in unindexed regional periodicals, trade ephemera, or private manuscripts prior to November 12, 1878.",
+            "remaining_uncertainty": "Whether unindexed provincial newspapers or earlier exchange printings printed 'double-stopping' prior to November 12, 1878."
+          },
+          "limitations": [
+            "Checked against BigQuery Reverse Trawl 50k Staircase Cube, Library of Congress Chronicling America primary scans, and live OED3 / Merriam-Webster dictionary baselines."
+          ],
+          "resolution_criteria": [
+            "Sweep additional non-digitized 19th-century regional newspapers and exchange printings prior to the attested date."
+          ],
+          "evidence": [
+            {
+              "ref": "CERT-20502-009",
+              "relationship": "supports",
+              "directness": "direct",
+              "reason": "Primary archival scan (November 12, 1878) printing 'double-stopping' in context.",
+              "witness_note": null
+            }
+          ],
+          "antedating_baseline": {
+            "authority": "Oxford English Dictionary",
+            "entry_and_sense": "double-stopping, n. — the stopping of two strings simultaneously with the fingers in playing the violin or a similar stringed instrument.",
+            "edition_or_revision": "OED3 online (checked December 2026)",
+            "baseline_date": "1880",
+            "baseline_date_precision": "year",
+            "source_url_or_ref": "https://www.oed.com/dictionary/double-stopping_n",
+            "computed_advance_display": "2 calendar years",
+            "advancing_citation_ref": "CERT-20502-009",
+            "attested_date": "1878-11-12",
+            "attested_date_precision": "day",
+            "checked_date": "2026-12-21",
+            "comparison_kind": "earlier_same_sense",
+            "inspection_mode": "directly_inspected"
+          },
+          "negative_evidence_bounds": null,
+          "revision_history": [
+            {
+              "revision": 1,
+              "date": "2026-12-21",
+              "author": "gemini-scheduled-slips-harvester",
+              "model_version": "gemini-3.1-pro",
+              "prompt_version": "dragnet-slips-review-first-v1",
+              "summary": "Initial corpus-first Reverse Trawl slip draft anchored to primary-ink archival scan.",
+              "content_fingerprint": "508fb23debe4bb215ec59948d085643f0a3ad9f997bf7f54a8845fa7d16dc66a"
+            }
+          ],
+          "reviews": [
+            {
+              "review_id": "REV-20502-001-01",
+              "claim_id": "CLM-20502-001",
+              "claim_revision": 1,
+              "reviewer_id": "gemini-scheduled-redteam",
+              "reviewer_kind": "independent_agent",
+              "model_version": "gemini-3.1-pro",
+              "review_date": "2026-12-21",
+              "review_scopes": [
+                "archival",
+                "transcription",
+                "baseline"
+              ],
+              "inspected_evidence_refs": [
+                "CERT-20502-009"
+              ],
+              "findings": "Independent Red-Team audit UPHOLD: Masthead verified on New-York Tribune (Vol. XXXVIII, No. 11,740, Tuesday, November 12, 1878); Panel 3 ink prints 'exquisite double-stopping,' verbatim in violin concert review of Eduard Remenyi. Advances OED3 double-stopping, n. (1880, P. David) by 2 calendar years; Merriam-Webster lists double-stopping under double-stop (circa 1889).",
+              "objections": [],
+              "material_fingerprint_at_review": "508fb23debe4bb215ec59948d085643f0a3ad9f997bf7f54a8845fa7d16dc66a",
+              "evidence_fingerprints_at_review": {
+                "CERT-20502-009": "f14a427e8aa9b72f859ec24689801fa1eb05b508be3e016f469676032dcecc23"
+              },
+              "recommendation": "uphold",
+              "prompt_version": "dragnet-redteam-audit-v1",
+              "slip_context_fingerprint_at_review": "6ee4b02b2603ff7a975614f6d37f8e2afa24d6d1204d3a175e6e683a72e16b06"
+            }
+          ],
+          "external_recognition": [],
+          "content_fingerprint": "508fb23debe4bb215ec59948d085643f0a3ad9f997bf7f54a8845fa7d16dc66a"
+        }
+      ],
+      "slip_number": 20502,
+      "slip_id": "SLIP-20502",
+      "target_id": "TGT-20502"
+    }
+  ],
+  "updated_at": "2026-12-21"
+}
