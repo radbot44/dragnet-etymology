@@ -7,10 +7,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_ACRONYM, SITE_HEADLINE } from '../consts';
 import {
   computeCaseClaimStats,
-  computeGlobalClaimStats,
   getClaimsForCase,
   hasClaimLedger,
 } from '../lib/claims';
+import { publishedRecords } from '../lib/publishedRecords';
 import { getSlipCatalog } from '../lib/slips';
 import {
   getAllCitations,
@@ -58,8 +58,7 @@ for (const item of alphabetized) {
   indexGroups.set(letter, group);
 }
 const allCitations = getAllCitations();
-const globalStats = computeLedgerStats(allCitations);
-const globalClaimStats = computeGlobalClaimStats();
+const { citationStats: globalStats, claimStats: globalClaimStats } = publishedRecords();
 const aiReviewedClaims =
   globalClaimStats.byReviewStatus.agent_reviewed +
   globalClaimStats.byReviewStatus.independently_agent_reviewed;

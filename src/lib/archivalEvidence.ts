@@ -12,17 +12,34 @@ export function external(url: string, label: string) {
 
 // Prefer the literal form. Some records normalize a plural, omit an editorial
 // [sic], or join a compound printed with a space. Return the original span.
-export function quotation(c: CitationRecord) {
+export function quotation(c: Pick<CitationRecord, 'attested_form' | 'verbatim_quote'>, limit?: number) {
   const text = c.verbatim_quote;
   const letters = c.attested_form.replace(/\[sic\]/gi, '').match(/[\p{L}\p{N}]/gu);
   const literal = c.attested_form.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const pattern = letters?.join(String.raw`(?:[\s\p{Pd}."'“”‘’|]|\[sic\])*`);
   const find = (expr: string) => new RegExp(`(?<![\\p{L}\\p{N}])${expr}(?![\\p{L}\\p{N}])`, 'iu').exec(text);
-  const match = find(literal) ?? (pattern && find(pattern + '(?:es|s)?'));
-  if (!match) return { html: esc(text), form: c.attested_form };
-  const html = esc(text.slice(0, match.index)) + '<mark>' + esc(match[0]) + '</mark>'
-    + esc(text.slice(match.index + match[0].length));
-  return { html, form: match[0] };
+  const match = find(literal) ?? (pattern ? find(pattern + '(?:es|s)?') : null);
+  // Find the form before trimming. Both the detail and the compact result
+  // preserve the exact spelling, including compounds and editorial insertions.
+  let start = 0, end = text.length;
+  if (limit && end > limit) {
+    const anchor = match?.index ?? 0;
+    start = Math.max(0, Math.min(anchor - Math.floor(limit * .42), end - limit));
+    if (start) {
+      // Prefer a sentence containing the word over the tail of a previous one.
+      const boundary = text.slice(start, anchor).search(/[.!?]\s+(?=[A-Z0-9])/);
+      const space = text.indexOf(' ', start + Math.max(0, boundary));
+      if (space >= 0 && space < anchor) start = space + 1;
+    }
+    end = Math.min(end, Math.max(start + limit, anchor + (match?.[0].length ?? 0)));
+    if (end < text.length) {
+      const space = text.lastIndexOf(' ', end);
+      if (space > Math.max(start, anchor + (match?.[0].length ?? 0))) end = space;
+    }
+  }
+  const span = match ? esc(text.slice(start, match.index)) + '<mark>' + esc(match[0]) + '</mark>'
+    + esc(text.slice(match.index + match[0].length, end)) : esc(text.slice(start, end));
+  return { html: (start ? '… ' : '') + span + (end < text.length ? '…' : ''), form: match?.[0] ?? c.attested_form };
 }
 
 export function scan(c: CitationRecord, options: { crop?: number[]; slipPlate?: boolean; caption?: string } = { slipPlate: true }) {

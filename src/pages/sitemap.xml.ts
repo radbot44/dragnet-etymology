@@ -1,14 +1,13 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { getAllClaims } from '../lib/claims';
-import { getAllCitations } from '../lib/ledgers';
+import { publishedRecords } from '../lib/publishedRecords';
 import { getAllPublishedSlipRows } from '../lib/slips';
 import { collections, collectionPath } from '../lib/storyCollections';
 
 export const GET: APIRoute = async ({ site }) => {
   const cases = await getCollection('cases');
-  const claims = getAllClaims({ includeNonActive: false });
-  const citations = getAllCitations();
+  const { activeClaims: claims, citationById } = publishedRecords();
+  const citations = [...citationById.values()];
   const slips = getAllPublishedSlipRows();
   const base = site || new URL('https://dragnet.callahan.here');
   const urls = [

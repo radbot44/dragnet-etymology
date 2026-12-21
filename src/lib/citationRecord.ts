@@ -136,7 +136,7 @@ export function renderCitation(c: CitationRecord, opts: Options) {
     </section>
     <section id="claims-using-evidence" class="claims">
       <div class="toolbar"><h2>How this evidence is used (${links.length})</h2>
-        ${links.length && !slip ? `<a href="/claims/?ref=${encodeURIComponent(c.id)}">Claim index →</a>` : ''}
+        ${links.length ? `<a href="/claims/?ref=${encodeURIComponent(c.id)}">Claim index →</a>` : ''}
       </div>
       ${links.length ? `<div class="claims-list">${claimCards(links)}</div>` : '<p>No active claim cites this record directly.</p>'}
     </section>

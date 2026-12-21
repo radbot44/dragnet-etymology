@@ -3122,7 +3122,12 @@ async function handleScanRequest(request: Request, url: URL, env: Env, ctx: Exec
     return new Response('Method Not Allowed', { status: 405 });
   }
   const cache = (caches as unknown as { default?: Cache }).default;
-  const cacheKey = new Request(url.toString(), { method: 'GET' });
+  // Only one fixed derivative per public scan. Ignore arbitrary cache busters
+  // so variants cannot trigger repeated resizes or poison the original.
+  const thumb = url.searchParams.get('thumb') === '1';
+  const key = new URL(url);
+  key.search = thumb ? '?thumb=1' : '';
+  const cacheKey = new Request(key, { method: 'GET' });
   if (cache && request.method === 'GET') {
     const hit = await cache.match(cacheKey);
     if (hit) return hit;
@@ -3130,6 +3135,24 @@ async function handleScanRequest(request: Request, url: URL, env: Env, ctx: Exec
 
   const r2Key = url.pathname.replace(/^\/+/, '');
   const obj = await env.SCANS.get(r2Key);
+  if (thumb) {
+    // The same derivative applies to R2 and locally bundled plates. Never
+    // send the full scan as a fallback for a failed thumbnail request.
+    const source = obj ?? await env.ASSETS.fetch(new Request(url.origin + url.pathname));
+    if (source instanceof Response && !source.ok) return source;
+    try {
+      const { thumbnail } = await import('./scan-thumbnail.ts');
+      const jpeg = thumbnail(url.pathname, new Uint8Array(await source.arrayBuffer()));
+      if (!jpeg) return new Response(null, { status: 422 });
+      const response = new Response(jpeg, { headers: {
+        'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=604800',
+      } });
+      if (cache) ctx.waitUntil(cache.put(cacheKey, response.clone()));
+      return request.method === 'HEAD' ? new Response(null, response) : response;
+    } catch {
+      return new Response(null, { status: 503 });
+    }
+  }
   if (obj) {
     const headers = new Headers({
       'Content-Type': obj.httpMetadata?.contentType || 'image/webp',

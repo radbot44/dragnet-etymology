@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_ACRONYM } from '../consts';
+import { researchCatalog } from '../lib/researchCatalog';
+import { previewPackKey } from '../lib/referencePreview';
+import { pageWindow, profiles, type IndexKind } from '../lib/researchSearch';
+import { pager, range, results } from '../lib/researchViews';
+import { CLAIM_TYPE_LABELS, CLAIM_ASSESSMENT_LABELS, CLAIM_REVIEW_STATUS_LABELS } from '../lib/claimLabels';
+import { RECORD_TYPE_LABELS, VERIFICATION_LABELS } from '../lib/citationLabels';
+import '../styles/research-index.css';
+
+interface Props { kind: IndexKind; page?: number }
+const { kind, page = 1 } = Astro.props;
+const { rows, packs } = researchCatalog();
+const profile = profiles[kind];
+const claim = kind === 'claims';
+const count = rows[kind].length;
+const window = pageWindow(count, page);
+const records = rows[kind].slice(window.start, window.end).map(r => packs.get(previewPackKey(r.id.toLowerCase()))![r.id]);
+const indexes: IndexKind[] = ['citations','claims'];
+---
+<BaseLayout title={`${profile.name} index (${count})${page > 1 ? ' · Page ' + page : ''} | ${SITE_ACRONYM}`} description={profile.description}>
+  <section id="explorer" data-kind={kind} data-page={page}>
+    <header class="title">
+      <div><h1>{profile.name} <em>index</em></h1><p>{profile.description}</p></div>
+      <nav class="seg" id="tabs" aria-label="Research indexes">
+        {indexes.map(k => <a href={`/${k}/`} data-index={k} aria-current={kind === k ? 'page' : undefined}>
+          {profiles[k].name}s <small>{rows[k].length.toLocaleString('en-US')}</small>
+        </a>)}
+      </nav>
+    </header>
+    <div id="controls" inert>
+      <div class="searchline" role="search">
+        <label class="box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="m16 16 6 6"/></svg>
+          <input type="search" id="q" aria-label={`Search ${kind}`} placeholder={profile.placeholder} autocomplete="off" />
+        </label>
+        <button class="bordered" id="refine" aria-expanded="false" aria-controls="advanced">
+          <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M1 5h4m4 0h10M1 15h10m4 0h4"/><circle cx="7" cy="5" r="2"/><circle cx="13" cy="15" r="2"/></svg>
+          <span>Filters</span>
+        </button>
+        <button id="random" class="bordered">Surprise me <span aria-hidden="true">↗</span></button>
+      </div>
+      <section id="advanced" hidden aria-label="Detailed filters">
+        <label>Headword<select name="headword"><option value="">All words</option></select></label>
+        <label>Collection<select name="scope"><option value="">Cases and slips</option><option value="case">Investigations</option><option value="slip">Slips</option></select></label>
+        <label>{profile.name} type<select name="type"><option value="">Any type</option>
+          {Object.entries(claim ? CLAIM_TYPE_LABELS : RECORD_TYPE_LABELS).map(([key,value]) => <option value={key}>{value}</option>)}
+        </select></label>
+        <label>{claim ? 'Assessment' : 'Verification'}<select name={claim ? 'assessment' : 'ver'}><option value="">Any status</option>
+          {Object.entries(claim ? CLAIM_ASSESSMENT_LABELS : VERIFICATION_LABELS).map(([key,value]) => <option value={key}>{value}</option>)}
+        </select></label>
+        {claim ? <>
+          <label>Review<select name="review"><option value="">Any review</option>
+            {Object.entries(CLAIM_REVIEW_STATUS_LABELS).map(([key,value]) => <option value={key}>{value}</option>)}
+          </select></label>
+          <label>Classification<select name="kind"><option value="">All claims</option><option value="documentary">Documentary finding</option><option value="interpretive">Interpretive hypothesis</option></select></label>
+          <label>Investigation<select name="case"><option value="">All investigations</option></select></label>
+          <div class="checks"><label><input type="checkbox" name="principal" /> Principal claims</label><label><input type="checkbox" name="external" /> External recognition</label></div>
+        </> : <>
+          <label>Published from<input type="number" name="start" placeholder="Year" /></label>
+          <label>Published through<input type="number" name="end" placeholder="Year" /></label>
+          <label class="checks"><input type="checkbox" name="scan" /> Has a hosted scan</label>
+        </>}
+        <label>Linked ID<input name="ref" placeholder={claim ? 'CERT or CLM' : 'CLM'} /></label>
+        <button id="apply" class="bordered">See results ↓</button>
+      </section>
+      <div class="quick" id="quick" role="group" aria-label="Browse by topic">
+        {profile.quick.map(([key,label]) => <button data-quick={key} aria-pressed={key === ''}>{label}</button>)}
+      </div>
+      <div id="trail" hidden><span></span><button>← Back to results</button></div>
+    </div>
+    <div class="tools" id="tools" tabindex="-1">
+      <div><span id="count" role="status" set:html={range(kind,count,window)} /> <button id="reset" data-clear hidden>Clear all</button></div>
+      <div class="layouts" inert>
+        <select id="sort" aria-label="Sort results">
+          <option value="">Recommended</option><option value="az">Word A–Z</option>
+          {profile.sorts.map(([key,label]) => <option value={key}>{label}</option>)}
+        </select>
+        <div id="view" class="seg" role="group" aria-label="Display results">
+          <button data-view="browse" aria-pressed="true">Browse</button><button data-view="table" aria-pressed="false">Table</button>
+        </div>
+      </div>
+    </div>
+    <p id="failure" role="alert" hidden>Couldn’t load these records. <button>Try again</button></p>
+    <section id="results" aria-label="Results" set:html={results(records)} />
+    <nav id="pager" aria-label="Result pages" set:html={pager(kind,window)} />
+    <dialog id="reader" aria-label="Record preview">
+      <div class="bar">
+        <button id="prev" aria-label="Previous record">←</button><span role="status"></span><button id="next" aria-label="Next record">→</button>
+        <button id="close" autofocus aria-label="Close preview">✕</button>
+      </div>
+      <div class="inside"></div>
+    </dialog>
+  </section>
+</BaseLayout>
+<script>
+  import './researchIndex';
+</script>

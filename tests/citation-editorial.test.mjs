@@ -101,8 +101,13 @@ test('prepare, review, pack and stage isolate edits and reject unsafe, stale or 
   assert.equal(overlay.get(edit.id).short_gloss,edit.changes.short_gloss);
   assert.equal(overlay.has(flag.id),false);
   assert.deepEqual(read(file('public/ledgers/fixture.json')).citations,records);
+  const warnings = t.mock.method(console, 'warn', () => {});
+  sources.set(flag.id, { ...sources.get(flag.id), verbatim_quote: 'Resolved flag' });
+  assert.deepEqual(loadEditorial(tmp,sources),overlay);
+  assert.equal(warnings.mock.callCount(),0);
   sources.set(ad.id,{ ...ad, verbatim_quote: 'Correction' });
   assert.equal(loadEditorial(tmp,sources).has(ad.id),false);
+  assert.equal(warnings.mock.callCount(),1);
   assert.throws(() => validatePacket(tmp,packet,sources),/changed source/);
   write(path.basename(packetPath),{ ...packet, writer: 'Another author' });
   assert.throws(() => inspect(tmp,packetPath,true),/different data/);

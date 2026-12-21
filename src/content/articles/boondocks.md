@@ -4,7 +4,7 @@ deck: 'Popular lore credits Daniel Boone or World War II, and major dictionaries
 caseSlug: 'boondocks'
 headword: 'boondocks'
 pubDate: '2026-12-20'
-updatedDate: '2026-12-20'
+updatedDate: '2026-12-21'
 author: 'Joshua Callahan'
 authorCitation: 'Callahan, Joshua'
 readingMinutes: 5
@@ -49,7 +49,7 @@ atAGlanceStrip:
 mythsTested:
   - title: 'The “boondocks” Spelling Inside Webster’s 1909–1911 Entry'
     verdict: 'Transcription error corrected by primary scan'
-    summary: 'Direct visual inspection of stereotyped page 292 across open 1923 and 1930 scans proves Webster’s New International Dictionary never prints the spelling boondocks—it lemmatizes foreign-marked bun-doc and bondoc and describes colloquial English plural use.'
+    summary: 'Page 292 in the 1911, 1923 and 1930 copies lists bun-doc and bondoc and describes plural English use. The spelling boondocks is absent from the entry.'
     certId: 'CERT-5800-111'
   - title: 'The January 1926 Hospital Corps Quarterly Hit'
     verdict: 'Quarantined bound-volume date mirage'
@@ -75,11 +75,11 @@ The story begins in the newly occupied Philippines, where American administrator
 
 Because Tagalog orthography and Manila pronunciation offered both an *o*-vowel and a *u*-vowel path, English-speaking ears heard both *bohn-dóck* and *boon-dóck*. Within two years, Charles Nigg’s 1904 Manila lexicon [*A Tagalog English and English Tagalog Dictionary*](/citations/cert-5800-110/) broadened the gloss slightly to “Mountain; hill, mount; knoll.” The following year, Capt. William Edbert Wheeler MacKinlay’s War Department manual [*A Handbook and Grammar of the Tagalog Language*](/citations/cert-5800-101/) set “The mountain.” directly opposite “Ang bundok.” in a neat two-column table.
 
-Those three manuals document the Tagalog source word, though not the exact afternoon an American first pluralized it in casual speech. By the time G. & C. Merriam compiled [*Webster’s New International Dictionary of the English Language*](/citations/cert-5800-107/)—copyrighted 1909 and widely consulted in its 1911 printing—the word had already shifted from a literal peak to any remote backcountry. Yet inspecting the stereotyped text on page 292 reveals a crucial detail that secondary summaries often garble. Across both an open [1923 impression](/citations/cert-5800-111/) and a [1930 impression](/citations/cert-5800-102/), *Webster’s* never actually prints the spelling *boondocks*. Instead, it marks the headword as foreign:
+Those three manuals tell us how to say “mountain” in Tagalog. How did a single peak become miles of empty country? Turn to [page 292 of the 1911 *Webster’s New International Dictionary*](/citations/cert-5800-107/). The copyright page says 1909, but the title page of this copy says 1911. Look for *boondocks* and you’ll miss it. The clue is tucked into a pair of parentheses under *bun-doc*, where it stayed in the [1923](/citations/cert-5800-111/) and [1930](/citations/cert-5800-102/) printings.
 
 > ‖ bun-doc′ (bo͞on-dŏk′), n. Also bondoc. [Tag.] A mountain. Also, in colloq. English (usually pl., pronounced bŭn′do͝oks), the hills and woods in general; the wilds; any place at a distance from a center of population. Phil. I.
 
-That single parenthetical remark—*usually pl.*—captures the birth of the modern English noun before its modern spelling settled down. Early American correspondence reflected the same unsettled shape. On December 9, 1914, [*The Walnut Grove Tribune*](/citations/cert-5800-108/) in Missouri printed a letter signed by Ben Cooksey praising how “education is advancing with long strides on the Naval Reservation and the bondocks roundabout.” Like the spelling in [*Webster’s* 1923 plate](/citations/cert-5800-111/), Cooksey’s *bondocks* preserves the *o* taught by [Lendoyro in 1902](/citations/cert-5800-109/), even though the newspaper clipping alone cannot tell us which service branch Cooksey belonged to.
+Those two words, *usually pl.*, tell us that English speakers were already using the plural for the wilds before the spelling settled down. Early American correspondence reflected the same unsettled shape. On December 9, 1914, [*The Walnut Grove Tribune*](/citations/cert-5800-108/) in Missouri printed a letter signed by Ben Cooksey praising how “education is advancing with long strides on the Naval Reservation and the bondocks roundabout.” Like *bondoc* in *Webster’s*, Cooksey’s *bondocks* preserves the *o* taught by [Lendoyro in 1902](/citations/cert-5800-109/), even though the newspaper clipping alone cannot tell us which service branch Cooksey belonged to.
 
 ## How *The Leatherneck* Carried the Word Around the World
 

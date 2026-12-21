@@ -167,16 +167,4 @@ export function getOpenQuestionsData(): {
   return JSON.parse(fs.readFileSync(OPEN_Q_PATH, 'utf-8'));
 }
 
-export const VERIFICATION_LABELS: Record<VerificationLevel, string> = {
-  discovered: 'Discovered',
-  agent_verified: 'Agent-verified',
-  human_verified: 'Human-verified',
-  externally_recognized: 'Externally recognized',
-};
-
-export const RECORD_TYPE_LABELS: Record<RecordType, string> = {
-  attestation: 'Attestation',
-  contextual_evidence: 'Contextual control',
-  hypothesis: 'Hypothesis',
-  rejected_lead: 'Rejected lead',
-};
+export { VERIFICATION_LABELS, RECORD_TYPE_LABELS } from './citationLabels.ts';

@@ -58,9 +58,11 @@ export function editorialBatch({ kind, idPattern, checkProposal, reviewKey, disp
       requireThat(review.id === id && review.digest === reviewKey(batch, writer, proposal), id + ': outdated or mismatched review');
       requireThat(writer.toLowerCase() !== review.reviewer.toLowerCase(), id + ': independent reviewer required');
       requireThat(review.verdict === (proposal.decision === 'flag' ? 'escalate' : 'approve'), id + ': unresolved review');
+      // Escalations carry no display text to retire when a source is corrected.
+      if (proposal.decision === 'flag') continue;
       if (stale) {
         console.warn('Skipped stale editorial text for ' + id + ' in ' + batch);
-      } else if (proposal.decision !== 'flag') {
+      } else {
         requireThat(!prior.has(id), id + ': conflicting editorial batch');
         edits.set(id, display(proposal));
       }

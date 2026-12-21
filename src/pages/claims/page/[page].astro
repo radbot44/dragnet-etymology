@@ -1,0 +1,11 @@
+---
+import ResearchIndex from '../../../components/ResearchIndex.astro';
+import { researchCatalog } from '../../../lib/researchCatalog';
+import { pageWindow } from '../../../lib/researchSearch';
+
+export function getStaticPaths() {
+  const { pages } = pageWindow(researchCatalog().rows.claims.length, 1);
+  return Array.from({ length: pages - 1 }, (_, i) => ({ params: {page: String(i+2)} }));
+}
+---
+<ResearchIndex kind="claims" page={Number(Astro.params.page)} />

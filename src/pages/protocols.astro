@@ -2,12 +2,10 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_ACRONYM, SITE_EXPANDED, SITE_GITHUB_URL, SITE_LICENSE_URL } from '../consts';
-import { computeGlobalClaimStats } from '../lib/claims';
-import { computeLedgerStats, getAllCitations } from '../lib/ledgers';
+import { publishedRecords } from '../lib/publishedRecords';
 
 const cases = await getCollection('cases');
-const citationStats = computeLedgerStats(getAllCitations());
-const claimStats = computeGlobalClaimStats();
+const { citationStats, claimStats } = publishedRecords();
 ---
 
 <BaseLayout
@@ -65,7 +63,7 @@ const claimStats = computeGlobalClaimStats();
         </li>
         <li>
           <strong><a href="/claims/">Claims</a></strong>
-          <span class="method-count">{claimStats.activeClaims} active claims across {claimStats.claimLedgersCount} ledgers</span>
+          <span class="method-count">{claimStats.activeClaims} active claims across investigations and slips</span>
           <p>Individually testable documentary findings and interpretive hypotheses, linked to evidence and other claims.</p>
         </li>
         <li>

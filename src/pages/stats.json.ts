@@ -1,15 +1,13 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { computeGlobalClaimStats } from '../lib/claims';
-import { computeLedgerStats, getAllCitations } from '../lib/ledgers';
+import { publishedRecords } from '../lib/publishedRecords';
 import { getSlipCatalog } from '../lib/slips';
 
 export const GET: APIRoute = async ({ site }) => {
   const cases = (await getCollection('cases')).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id),
   );
-  const citations = computeLedgerStats(getAllCitations());
-  const claims = computeGlobalClaimStats();
+  const { citationStats: citations, claimStats: claims } = publishedRecords();
   const base = site || new URL('https://dragnet.callahan.here');
 
   return new Response(JSON.stringify({

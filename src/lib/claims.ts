@@ -1343,7 +1343,9 @@ export function summarizeClaimSupport(
   };
 }
 
-export function computeCaseClaimStats(claims: readonly HydratedClaimRecord[]): ClaimStats {
+type CountedClaim = ClaimRecord & { has_stale_reviews: boolean; is_cross_family_verified?: boolean };
+
+export function computeCaseClaimStats(claims: readonly CountedClaim[]): ClaimStats {
   const byType: Record<ClaimType, number> = {
     attestation: 0,
     antedating: 0,

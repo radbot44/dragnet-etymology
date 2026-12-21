@@ -5,7 +5,7 @@
   "case_number": "Case 5800",
   "target_id": "TGT-043",
   "headword": "boondocks",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-21",
   "summary_note": "SR1 calibrated claim ledger for Case 5800 (boondocks): corrects the ellipsis-induced phantom 'boondocks' spelling on 1911/1923/1930 Webster's p. 292 ('bun-doc / bondoc, usually pl., pron. bun\\'dooks'), adds 1902 Lendoyro ('pron. bohn-dock or boon-dock') and 1904 Nigg Manila lexicons, and upgrades Marine Corps periodical coverage to a 6-year, 9-month antedating of HDAS Vol. I's Jan. 1931 Leatherneck baseline.",
   "claims": [
     {
@@ -16,15 +16,15 @@
       "target_lexeme": "bun-doc; bondoc",
       "case_section": "Tagalog form, sense, and Philippine context",
       "short_label": "Webster's New International Dictionary (1911/1923/1930, p. 292) records Tagalog bun-doc/bondoc and colloquial Philippine English plural use",
-      "statement": "Webster's New International Dictionary (p. 292, verified across 1911 Google Books metadata and open 1923 and 1930 Internet Archive stereotyped scans) records foreign-marked '‖ bun-doc′ (bo͞on-dŏk′), n. Also bondoc. [Tag.] A mountain. Also, in colloq. English (usually pl., pronounced bŭn′do͝oks), the hills and woods in general; the wilds; any place at a distance from a center of population. Phil. I.'—without printing the orthographic spelling boondocks.",
-      "rationale": "Direct visual inspection of stereotyped p. 292 on IA webstersnewinter00unse_0 (1923, leaf n427) and webstersnewinter00webs (1930, leaf n435) proves that 'boondocks' is not printed on the page; OED Online (Sept. 2025 revision) cites this WNID entry under its 1909 copyright year, while HDAS Vol. I accurately characterizes it as a Tagalog-spelled forerunner.",
+      "statement": "Webster's New International Dictionary (p. 292, inspected in the 1911 Google Books scan and the 1923 and 1930 Internet Archive scans) records foreign-marked '‖ bun-doc′ (bo͞on-dŏk′), n. Also bondoc. [Tag.] A mountain. Also, in colloq. English (usually pl., pronounced bŭn′do͝oks), the hills and woods in general; the wilds; any place at a distance from a center of population. Phil. I.'—without printing the orthographic spelling boondocks.",
+      "rationale": "The 1911 title page and 1909 copyright page identify the Google Books copy. Page 292 has the same entry in that copy and the 1923 (leaf n427) and 1930 (leaf n435) Internet Archive copies. All three describe the plural without printing the spelling boondocks. OED Online (Sept. 2025 revision) cites this WNID entry under its 1909 copyright year, while HDAS Vol. I accurately characterizes it as a Tagalog-spelled forerunner.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -61,7 +61,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "7e96ab3600ac59c3ae8001d3818e6f6e405474c6c44bfca4d6220688d9dbd430",
+      "content_fingerprint": "00029244f9e560511cf888f6541f9a4d375ad3f0475c3b8a7b30cf9123bdd7cb",
       "revision_history": [
         {
           "revision": 1,
@@ -76,6 +76,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 critical primary-ink repair removing ellipsis-induced phantom 'boondocks' spelling and linking open 1923/1930 WNID plates.",
           "content_fingerprint": "7e96ab3600ac59c3ae8001d3818e6f6e405474c6c44bfca4d6220688d9dbd430"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-21",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Verified the 1911 Webster’s title page and page 292 directly. Distinguished the plural pronunciation from the printed forms bun-doc and bondoc.",
+          "content_fingerprint": "00029244f9e560511cf888f6541f9a4d375ad3f0475c3b8a7b30cf9123bdd7cb"
         }
       ],
       "reviews": [
@@ -132,15 +139,15 @@
       "rationale": "Lendoyro's 1902 Manila manual (CERT-5800-109) bridges both phonetic pathways (bohn-dóck -> bondocks; boon-dóck -> boon-docks/boondocks) three years before MacKinlay (1905), without relying on unprinted spellings in Webster's or unverified 1909–1910 oral adoption dates.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "A 1905 Tagalog source gives bundok ‘mountain’; a 1911 English dictionary labels bun-doc [Tag.] and records colloquial English boondocks with a broader wilds/remote-country sense.",
+        "establishes": "A 1905 Tagalog source gives bundok ‘mountain’. In 1911 Webster’s labels bun-doc and its variant bondoc as Tagalog and describes a usually plural English use for remote country.",
         "does_not_establish": "The borrowing event, a military transmission route, or adoption in 1909–1910.",
         "remaining_uncertainty": "No contemporary account documenting the transfer from Tagalog into English or dating military adoption has been identified."
       },
@@ -182,7 +189,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "2ba9f79bc3ffcad2871c5186321bac464512ff9a83bdc1439eea22cbbc5e21f2",
+      "content_fingerprint": "fc3485e5d6b22a95cb692ca9ae10d3c9ec9a275ddbc8029bd90533a7138fae25",
       "revision_history": [
         {
           "revision": 1,
@@ -197,6 +204,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 addition of 1902 Lendoyro ('pron. bohn-dock or boon-dock') and 1904 Nigg Manila lexicons and removal of phantom WNID spelling.",
           "content_fingerprint": "2ba9f79bc3ffcad2871c5186321bac464512ff9a83bdc1439eea22cbbc5e21f2"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-21",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Verified the 1911 Webster’s title page and page 292 directly. Distinguished the plural pronunciation from the printed forms bun-doc and bondoc.",
+          "content_fingerprint": "fc3485e5d6b22a95cb692ca9ae10d3c9ec9a275ddbc8029bd90533a7138fae25"
         }
       ],
       "reviews": [
@@ -505,11 +519,11 @@
       "rationale": "The verified page supplies a later Marine Corps periodical occurrence and disproves the proposed print gap through 1935, without identifying the first use.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -532,7 +546,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "fecc67cd5b325c9fe2103c1467d2c35e8afb2f15a5259a2611341e7ac3486a94",
+      "content_fingerprint": "2ca082e3374a2b95477eca36d58b6a95374e6551316620937debf915c3faaba9",
       "revision_history": [
         {
           "revision": 1,
@@ -547,6 +561,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 verification of Jan. 1935 Leatherneck p. 35 scan and United States Marine Corps Institute publisher.",
           "content_fingerprint": "fecc67cd5b325c9fe2103c1467d2c35e8afb2f15a5259a2611341e7ac3486a94"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-21",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Restored “in” in “snapping in on” after checking the January 1935 Leatherneck, page 35, column 1.",
+          "content_fingerprint": "2ca082e3374a2b95477eca36d58b6a95374e6551316620937debf915c3faaba9"
         }
       ],
       "reviews": [

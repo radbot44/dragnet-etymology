@@ -86,6 +86,39 @@ export function printed(date: string) {
     ? d.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }) : date;
 }
 
+// Long catalog labels stay in the scholarly record. These fallback questions
+// describe the type of inquiry without inferring an answer from its verdict.
+function headline(c: ClaimRecord, primary?: CitationRecord) {
+  if (c.short_label.length <= 78 && !/\b(?:CLM|CERT)-\d/.test(c.short_label)) return c.short_label;
+  const word = '\u201c' + c.headword + '\u201d';
+  const ab = c.antedating_baseline;
+  if (c.assessment === 'supported' && ab && ab.advancing_citation_ref === primary?.id
+    && primary.record_type === 'attestation' && primary.attested_form.length < 46 && ab.comparison_kind !== 'earliest_in_search_scope') {
+    return `\u201c${primary.attested_form}\u201d in print by ${printed(ab.attested_date)}`;
+  }
+  switch (c.type) {
+    case 'antedating': return `How early is ${word} documented?`;
+    case 'attestation': return `Where does ${word} appear in print?`;
+    case 'transmission': return `How might ${word} have spread?`;
+    case 'semantic': return `What did ${word} mean here?`;
+    case 'phonological': return `What can the sound of ${word} tell us?`;
+    case 'derivation': return `Where might ${word} have come from?`;
+    case 'negative_evidence': return `What did the search for ${word} find?`;
+    case 'source_relationship': return `How are these sources for ${word} connected?`;
+    case 'historical_context': return `What was happening when people used ${word}?`;
+    case 'rebuttal': return `Does this explanation of ${word} hold up?`;
+  }
+}
+
+export function claimPresentation(c: ClaimRecord, primary?: CitationRecord, copy?: ClaimCopy) {
+  const boundary = c.evidence_boundary;
+  return {
+    title: copy?.headline || headline(c, primary),
+    intro: copy?.introduction || boundary.establishes,
+    open: copy?.uncertainty || c.resolution_criteria[0] || boundary.remaining_uncertainty || boundary.does_not_establish,
+  };
+}
+
 export function comparison(c: ClaimRecord, selected: Witness[], copy?: ClaimCopy) {
   const ab = c.antedating_baseline;
   const bounds = c.negative_evidence_bounds;
