@@ -66,7 +66,7 @@ class SlipIntake(unittest.TestCase):
         # The temporary site has no Astro tree. Run the real validator for the
         # pack and claims, substituting only the whole-site integration check.
         (self.repo / "scripts").mkdir()
-        for script in ("validate-slips.mjs", "validate-claims.mjs"):
+        for script in ("validate-slips.mjs", "validate-claims.mjs", "workspace-hygiene.mjs"):
             shutil.copyfile(ROOT / "scripts" / script, self.repo / "scripts" / script)
         (self.repo / "src/lib").mkdir(parents=True)
         shutil.copyfile(ROOT / "src/lib/scan-fingerprints.mjs", self.repo / "src/lib/scan-fingerprints.mjs")
