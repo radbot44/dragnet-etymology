@@ -2,7 +2,7 @@
 import type { Clipping, Story } from '../lib/featuredStories';
 
 interface Props {
-  story: Pick<Story, 'slug' | 'page' | 'excerpt' | 'cover' | 'palette' | 'detail' | 'credit' | 'scanSize'>;
+  story: Pick<Story, 'slug' | 'page' | 'excerpt' | 'cover' | 'palette' | 'layout' | 'detail' | 'credit' | 'scanSize'>;
   scan: string;
   lead?: boolean;
 }
@@ -21,7 +21,7 @@ const crop = ([x, y, width, height]: Clipping) => ({
 });
 ---
 
-<a class="clippings" data-palette={story.palette} data-story={story.slug} href={scan} aria-haspopup="dialog" aria-label={`Zoom scan. ${story.detail}. ${story.credit}.`}>
+<a class="clippings" data-palette={story.palette} data-layout={story.layout} data-story={story.slug} href={scan} aria-haspopup="dialog" aria-label={`Zoom scan. ${story.detail}. ${story.credit}.`}>
   {layers.map(({ name, rect, image }) => (
     <span class={name} style={crop(rect)}>
       <img src={image.src} alt="" width={image.size[0]} height={image.size[1]} loading={lead ? 'eager' : 'lazy'} decoding="async" />
@@ -78,6 +78,28 @@ const crop = ([x, y, width, height]: Clipping) => ({
     top: 49%;
     translate: 0 -50%;
     width: min(64%, calc(37% * var(--shape)));
+  }
+  /* Keep the top of a title page in frame, even on tall, narrow scans. */
+  [data-layout="title"] .page {
+    top: 5%;
+    width: clamp(34%, calc(55% * var(--shape)), 52%);
+    translate: none;
+    transform: rotate(-5deg);
+  }
+  /* Leave wide newspaper titles legible above their excerpts. */
+  [data-layout="masthead"] .page {
+    top: 6%;
+    left: 4%;
+    width: min(68%, calc(20% * var(--shape)));
+    translate: none;
+    transform: rotate(-4deg);
+  }
+  [data-layout="masthead"] .excerpt {
+    top: auto;
+    bottom: 6%;
+    width: min(67%, calc(26% * var(--shape)));
+    translate: none;
+    transform: rotate(2deg);
   }
   [data-story="sacrifice-fly"] .page { top: 71%; }
   [data-story="whole-shebang"] .page { top: 42%; width: 72%; left: 4%; transform: rotate(-5deg); }
@@ -157,5 +179,6 @@ const crop = ([x, y, width, height]: Clipping) => ({
     border: 1px solid #211b1438;
     box-shadow: 0 1px 5px #22170e26;
   }
+  [data-layout="masthead"] .zoom { top: 0.6rem; bottom: auto; }
   .clippings:is(:hover, :focus-visible) .zoom { background: var(--accent); color: white; }
 </style>
