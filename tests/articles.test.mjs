@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateSite } from '../scripts/validate-site.mjs';
 import { articleStories, featuredStories } from '../src/lib/featuredStories.ts';
-import { pickStory, rememberStory, wordGroups } from '../src/lib/storyDiscovery.ts';
+import { pickStory, rememberStory, storyPaths, wordGroups } from '../src/lib/storyDiscovery.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -20,6 +20,15 @@ test('each word group offers five distinct published articles outside the featur
     assert.ok(fs.existsSync(path.join(ROOT, 'src/content/articles', slug + '.md')), slug);
     assert.ok(!featuredStories.some(story => story.slug === slug), slug);
   }
+});
+
+test('story links exclude the current article and wrap at the end without JavaScript', () => {
+  const slugs = ['snob', 'penguin', 'gimmick'];
+  const paths = storyPaths(slugs);
+  assert.deepEqual(paths, slugs.map(slug => `/cases/${slug}/`));
+  assert.deepEqual(storyPaths(slugs, 'penguin'), [paths[2], paths[0]]);
+  assert.deepEqual(storyPaths(slugs, 'gimmick'), [paths[0], paths[1]]);
+  assert.deepEqual(storyPaths(['snob'], 'snob'), []);
 });
 
 test('surprises skip recent visits and visible suggestions, even after a repeat visit', () => {

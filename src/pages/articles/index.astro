@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import StoryClipping from '../../components/StoryClipping.astro';
+import SurpriseStory from '../../components/SurpriseStory.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE_ACRONYM } from '../../consts';
 import { computeCaseClaimStats, getClaimsForCase, hasClaimLedger } from '../../lib/claims';
@@ -45,10 +46,13 @@ const description = 'Trace the surprising histories of familiar words through ne
         <h1>Word <em>stories</em></h1>
         <p>Explore the history of a word. Zoom in on any clipping to see the original page.</p>
       </div>
-      <select id="word-jump" aria-label="Jump to a word" hidden>
-        <option value="">Jump to a word</option>
-        {alphabetized.map(({ data }) => <option value={data.caseSlug}>{data.headword}</option>)}
-      </select>
+      <div class="story-controls">
+        <select id="word-jump" aria-label="Jump to a word" hidden>
+          <option value="">Jump to a word</option>
+          {alphabetized.map(({ data }) => <option value={data.caseSlug}>{data.headword}</option>)}
+        </select>
+        <SurpriseStory />
+      </div>
     </header>
     <div class="grid">
       {cards.map(({ data, caseNumber, source, scan, story, href, stats, claims }, index) => (
@@ -112,6 +116,7 @@ const description = 'Trace the surprising histories of familiar words through ne
   h1 { font-size: clamp(2.4rem, 4.2vw, 3.65rem); line-height: 1.08; letter-spacing: -0.035em; }
   h1 em, h2 a:hover, footer a:hover { color: var(--accent); }
   .intro p { margin: 0.6rem 0 0; }
+  .story-controls { display: flex; flex-wrap: wrap; gap: 0.65rem; max-width: 100%; }
   select {
     background: var(--surface);
     color: var(--ink);
@@ -171,6 +176,8 @@ const description = 'Trace the surprising histories of familiar words through ne
     p { font-size: 0.94rem; }
     .byline { gap: 0.15rem 0.65rem; margin-top: 0.7rem; }
     footer { column-gap: 0.7rem; }
-    select { width: 100%; }
+    .story-controls { width: 100%; }
+    select { flex: 1 1 10rem; min-width: 0; }
+    .story-controls :global(.story-action) { flex: 1 0 auto; }
   }
 </style>

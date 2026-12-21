@@ -10,6 +10,14 @@ export const wordGroups = [
 
 const historyKey = 'dragnet:recent-stories';
 
+// Exclude the current story even without storage. With JavaScript disabled,
+// the first link advances through the collection instead of looping back.
+export function storyPaths(slugs: string[], currentSlug?: string) {
+  const index = currentSlug ? slugs.indexOf(currentSlug) : -1;
+  const candidates = index < 0 ? slugs : [...slugs.slice(index + 1), ...slugs.slice(0, index)];
+  return candidates.map(slug => `/cases/${slug}/`);
+}
+
 function recentStories(): string[] {
   try {
     const paths = JSON.parse(sessionStorage.getItem(historyKey) ?? '[]');
