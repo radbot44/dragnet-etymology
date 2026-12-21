@@ -15,6 +15,7 @@ ledgerSlug: 'hokum'
 publicationStatus: 'working_paper'
 publicationStatusNote: 'Open working paper; verify journal prior-dissemination rules before overlapping submission.'
 pubDate: '2026-11-25'
+updatedDate: '2026-12-21'
 author: 'Joshua Callahan'
 authorCitation: 'Callahan, Joshua'
 keywords:
@@ -39,7 +40,7 @@ earliestNewDiscovery:
   form: 'hokum'
   dateDisplay: '28 Oct 1899'
   year: 1899
-  source: 'The New York Clipper, Vol. 47, No. 35, p. 732, col. 4'
+  source: 'The New York Clipper, Vol. 47, No. 35, p. 732, cols. 4–5'
   location: 'New York, NY (quoting W. L. Dockstader, Wilmington, DE)'
   antedatingSummary: '18 calendar yrs earlier than OED 1917; 6 yrs, 2 mos earlier than Jan. 1906'
   archiveUrl: 'https://archive.org/details/per_new-york-clipper_new-york-clipper_1899-10-28_47_35/page/n19/mode/1up'
@@ -123,7 +124,7 @@ openQuestions:
 reuseKit:
   wikipediaPrimaryRef: '<ref>{{cite news |title=Ed. Bryan and Madge Norman |work=The New York Clipper |volume=47 |issue=35 |date=28 October 1899 |page=732 |url=https://archive.org/details/per_new-york-clipper_new-york-clipper_1899-10-28_47_35/page/n19/mode/1up |quote=DON''T book this act if your audience likes hokum or gravey acts}}</ref>'
   wikipediaGuidance: 'Cite 1899 Clipper and Variety scans for dated usage (WP:PRIMARY); pair origin claims with OED, Green''s, or Rob King''s Hokum! (2017).'
-  wiktionaryQuote: '* ''''''1899'''''' October 28, ''''The New York Clipper'''', vol. 47, no. 35, [https://archive.org/details/per_new-york-clipper_new-york-clipper_1899-10-28_47_35/page/n19/mode/1up p. 732, col. 4]: *: TO MANAGERS.—DON''T book this act if your audience likes ''''''hokum'''''' or gravey acts.'
+  wiktionaryQuote: '* ''''''1899'''''' October 28, ''''The New York Clipper'''', vol. 47, no. 35, [https://archive.org/details/per_new-york-clipper_new-york-clipper_1899-10-28_47_35/page/n19/mode/1up p. 732, cols. 4–5]: *: TO MANAGERS.—DON''T book this act if your audience likes ''''''hokum'''''' or gravey acts.'
   adsLDispatch: 'Antedatings: hokum (28 Oct 1899 NY Clipper 732/4), hoke, n. (11 Apr 1913 Variety 18/3), hoke, v. (25 Jan 1918 Variety 36/2), hokey, adj. (25 Jul 1919 Variety 33/2), plus 8 May 1909 Variety (9/2) "hocum/oakum": https://archive.org/details/per_new-york-clipper_new-york-clipper_1899-10-28_47_35/page/n19/mode/1up'
   oedSlipSummary: 'hokum, n.: 28 Oct 1899 Clipper 732/4 | hokum, adj.: 28 Oct 1899 Clipper 732/4 & 28 Jan 1911 Variety 21/1 | hoke, n.: 11 Apr 1913 Variety 18/3 | hoke, v.: 25 Jan 1918 Variety 36/2 | hokey, adj.: 25 Jul 1919 Variety 33/2.'
 ---
@@ -150,7 +151,7 @@ Recent historical-slang scholarship has narrowed several of those gaps:
 
 Informal accounts often assume that *hokum* originated among nineteenth-century circus barkers or medicine-show pitchmen. Yet full-text sweeps across eighteen digitized circus memoirs, minstrel gag books, and patent-medicine exposes from 1863 to 1911—totaling **20,860,294 characters**, including W. C. Coup's [*Sawdust & Spangles* (1901)](https://archive.org/details/sawdustspangless00coup/page/136/mode/1up) (`CERT-1600-201`), Frank Dumont's [*Witmark Amateur Minstrel Guide* (1 May 1899)](https://archive.org/details/witmarkamateurmi00dumo/page/n5/mode/1up) (`CERT-1600-202`), and Samuel Hopkins Adams's [*The Great American Fraud* (1906)](https://archive.org/details/greatamericanfra00adamuoft/page/n7/mode/1up) (`CERT-1600-203`)—plus Roy L. McCardell's [*The Show Girl and Her Friends* (1904, 109,242 characters)](https://archive.org/details/showgirlherfrien00mcca/page/n9/mode/1up) (`CERT-1600-122`) return **zero** tokens of *hokum*, *hocum*, *hoke*, or evaluative *hokey*. Outdoor pitchmen adopted *hokum* in *The Billboard*'s "Pipes for Pitchmen" only on [**23 August 1913** (p. 33, col. 2)](https://archive.org/details/sim_billboard_1913-08-23_25_34/page/n32/mode/1up) (`CERT-1600-208`).
 
-Instead, *hokum* emerged in the **Philadelphia–Wilmington–New York variety and minstrel circuit** during the late 1890s. Following the farce character *"Silas Hokum, a new postmaster"* in [*The New York Clipper* (**28 September 1889**, leaf n9)](https://archive.org/details/per_new-york-clipper_new-york-clipper_1889-09-28_37_29/page/n9/mode/1up) (`CERT-1600-204`), the *Clipper* reported on [**14 October 1899** (Vol. 47, No. 33, leaf n10, col. 2)](https://archive.org/details/per_new-york-clipper_new-york-clipper_1899-10-14_47_33/page/n10/mode/1up) (`CERT-1600-205`) that *"The members of Hokum Club of that city [Philadelphia], presented him [vaudevillian William Silbor] with a neatly engraved medal for his bravery."* Two weeks later, in [*The New York Clipper* of **28 October 1899** (Vol. 47, No. 35, p. 732, col. 4)](https://archive.org/details/per_new-york-clipper_new-york-clipper_1899-10-28_47_35/page/n19/mode/1up) (`CERT-1600-106`, `CERT-1600-206`), Irish sketch team Ed. Bryan and Madge Norman—quoting Wilmington, Delaware minstrel manager W. L. Dockstader—published our earliest verified lexical witness:
+Instead, *hokum* emerged in the **Philadelphia–Wilmington–New York variety and minstrel circuit** during the late 1890s. Following the farce character *"Silas Hokum, a new postmaster"* in [*The New York Clipper* (**28 September 1889**, leaf n9)](https://archive.org/details/per_new-york-clipper_new-york-clipper_1889-09-28_37_29/page/n9/mode/1up) (`CERT-1600-204`), the *Clipper* reported on [**14 October 1899** (Vol. 47, No. 33, leaf n10, col. 2)](https://archive.org/details/per_new-york-clipper_new-york-clipper_1899-10-14_47_33/page/n10/mode/1up) (`CERT-1600-205`) that *"The members of Hokum Club of that city [Philadelphia], presented him [vaudevillian William Silbor] with a neatly engraved medal for his bravery."* Two weeks later, in [*The New York Clipper* of **28 October 1899** (Vol. 47, No. 35, p. 732, cols. 4–5)](https://archive.org/details/per_new-york-clipper_new-york-clipper_1899-10-28_47_35/page/n19/mode/1up) (`CERT-1600-106`, `CERT-1600-206`), Irish sketch team Ed. Bryan and Madge Norman—quoting Wilmington, Delaware minstrel manager W. L. Dockstader—published our earliest verified lexical witness:
 
 > BRYAN AND NORMAN MADE THE BIGGEST HIT EVER MADE BY AN IRISH SKETCH TEAM IN MY HOUSE.—W. L. DOCKSTADER, WILMINGTON, DEL., OCT. 21.
 > ED. BRYAN and MADGE NORMAN PRESENTING CASEY'S ST. PATRICK'S DAY ORATION.

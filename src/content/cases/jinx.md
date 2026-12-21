@@ -15,7 +15,7 @@ ledgerSlug: 'jinx'
 publicationStatus: 'dictionary_submitted'
 publicationStatusNote: 'Open archival dossier; primary antedating and citation evidence calibrated against live OED Online baselines and 2001–2026 historical-lexicography scholarship.'
 pubDate: '2026-11-26'
-updatedDate: '2026-12-07'
+updatedDate: '2026-12-21'
 author: 'Joshua Callahan'
 authorCitation: 'Callahan, Joshua'
 keywords:
@@ -125,9 +125,9 @@ rejectedLeadIds:
 openQuestions:
 - 'Locate an open public-domain scan of the 14 November 1900 San Francisco Examiner (p. 3, col. 4, Joseph S. Jordan, "she''d put the jinks on him") identified on Newspapers.com by Garson O''Toole (ADS-L, 17 Feb. 2026), as well as open scans of the 1 May 1890 Decatur Morning Review and 2 March 1893 Omaha Morning World-Herald "Jinks Hoodoo" items.'
 reuseKit:
-  wikipediaPrimaryRef: '<ref>{{cite news |title=Pardee Appointees Expect the Ax |work=The San Francisco Call |date=1 January 1907 |page=16 |url=https://www.loc.gov/resource/sn85066387/1907-01-01/ed-1/?sp=16 |quote=I''m not asking to be held. I stood with Pardee. That put the jinx on me.}}</ref>'
+  wikipediaPrimaryRef: '<ref>{{cite news |title=Ax and Blacklist for Pardeeites |work=The San Francisco Call |date=1 January 1907 |page=16 |url=https://www.loc.gov/resource/sn85066387/1907-01-01/ed-1/?sp=16 |quote=I''m not asking to be held. I stood with Pardee. That put the jinx on me.}}</ref>'
   wikipediaGuidance: 'Cite historical print scans directly for dated usage under WP:PRIMARY; distinguish precursor compound "Jinks Hoodoo" (1895) from simplex jinks (1900–1904) and `<x>`-spelled jinx (1 Jan. 1907), and credit published ADS-L / Wordorigins.org / World Wide Words scholarship.'
-  wiktionaryQuote: '* ''''''1907'''''' January 1, “Pardee Appointees Expect the Ax”, in ''''The San Francisco Call'''', volume 101, number 32, [https://www.loc.gov/resource/sn85066387/1907-01-01/ed-1/?sp=16 page 16, column 1]: I stood with Pardee. That put the ''''''jinx'''''' on me. My head is going to drop with the rest, and I’m not going to make any fuss about it. The Indian sign is upon me.'
+  wiktionaryQuote: '* ''''''1907'''''' January 1, “Ax and Blacklist for Pardeeites”, in ''''The San Francisco Call'''', volume 101, number 32, [https://www.loc.gov/resource/sn85066387/1907-01-01/ed-1/?sp=16 page 16, column 1]: I stood with Pardee. That put the ''''''jinx'''''' on me. My head is going to drop with the rest, and I’m not going to make any fuss about it. The Indian sign is upon me.'
   adsLDispatch: 'Open-scan jinx / jinks dossier (building on Wilson 2004/2011, Quinion 2011, Wilton 2021, Shapiro 2022/2026, Reitan 2022, and O''Toole 2022/2026): against OED Online jinx, n. (1911) and jinx, v. (1917), open scans verify 27 Apr. 1902 SF Call p. 30/2 ("possessed of the jinks", Reitan 2022: https://www.loc.gov/resource/sn85066387/1902-04-27/ed-1/?sp=30 ), 26 Oct. 1903 LA Times leaf 27/2 ("almost put the jinks on the second running race"), 10 Nov. 1904 LA Daily Times Part II p. 3/1 ("jinksed so much by incompetent managers", Shapiro 2026: https://archive.org/details/sim_los-angeles-times_the-los-angeles-times_1904-11-10/page/n15/mode/1up ), 29 Oct. 1906 LA Times leaf 13/4 ("considered himself ''jinksed''"), 1 Jan. 1907 SF Call p. 16/1 ("That put the jinx on me", Shapiro 2022), and `<x>`-spelled verbal "We''re hoodooed, jinxed!" in The Cavalier, Vol. 8, No. 4 (May 1911), p. 593 (https://archive.org/details/cavalier084unse/page/593/mode/1up ).'
   oedSlipSummary: 'Headword: jinx, n. (OED 1911) & jinx, v. (OED 1917) | `<ks>` noun: 27 Apr. 1902 SF Call p. 30/2 ("possessed of the jinks", Reitan 2022) & 26 Oct. 1903 LA Times Sporting Sec. leaf 27/2 ("almost put the jinks on"). | `<x>` noun: 1 Jan. 1907 SF Call p. 16/1 ("That put the jinx on me.", Shapiro 2022; 4 calendar yrs before OED 1911). | `<ks>` verb: 10 Nov. 1904 LA Daily Times Part II p. 3/1 [leaf n15] ("jinksed so much by incompetent managers", Shapiro 2026) & 29 Oct. 1906 LA Times Sporting Sec. leaf 13/4 ("considered himself ''jinksed''"). | `<x>` verb: May 1911 The Cavalier Vol. 8, No. 4, p. 593 ("We''re hoodooed, jinxed!"; 6 calendar yrs before OED 1917).'
 ---

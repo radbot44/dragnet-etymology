@@ -19,7 +19,7 @@ ledgerSlug: 'jalopy'
 publicationStatus: 'working_paper'
 publicationStatusNote: 'Open working paper; primary-source citations prepared for the Oxford English Dictionary and ADS-L. Check live dictionary entries before formal submission.'
 pubDate: '2026-11-25'
-updatedDate: '2026-12-07'
+updatedDate: '2026-12-21'
 author: 'Joshua Callahan'
 authorCitation: 'Callahan, Joshua'
 keywords:
@@ -43,14 +43,14 @@ earliestNewDiscovery:
   form: 'jaloppi ("the famous jaloppi sedan")'
   dateDisplay: '3 Apr 1927'
   year: 1927
-  source: 'Chicago Sunday Tribune, Part 8, p. 7, cols. 2–3'
+  source: 'Chicago Sunday Tribune, Part 8, p. 7, below “A Night in Paris”'
   location: 'Chicago, Illinois (Internet Archive; 1921/1925 school-name context tracked separately)'
   antedatingSummary: '2 years, 1 month earlier than OED May 1929 (secondary 1924–1928 reports unverified in ink)'
-  archiveUrl: 'https://archive.org/details/per_chicago-daily-tribune_1927-04-03_86_14/page/n137/mode/1up'
+  archiveUrl: 'https://archive.org/download/per_chicago-daily-tribune_1927-04-03_86_14/page/n138_w4800.jpg'
   certId: 'CERT-1900-105'
 establishedFacts:
 - 'Brookline High School publications used three spellings of an apparently fictional prep-school name in 1921 and 1925 ("East Jolopy Prep.", CERT-1900-103; "East Jalopy Prep.", CERT-1900-104; "East Gillopie Prep.", CERT-1900-201). The Vachon family''s Ford business ("OLD CARS TAKEN IN TRADE", CERT-1900-223) and the 1921 class''s own car jokes make a motoring pun plausible, but the entries do not establish what the name meant.'
-- 'The earliest automotive-sense scan verified in this case is the Chicago Sunday Tribune of 3 April 1927 (Part 8, p. 7, cols. 2–3, "THE FAMOUS JALOPPI SEDAN", CERT-1900-105)—about two years and one month earlier than OED''s May 1929 baseline (CERT-1900-214), leading eleven Greater Chicago and Northwest Indiana car-sense scans before May 1929 while a reported 1924 citation awaits the original clipping.'
+- 'The earliest automotive-sense scan verified in this case is the Chicago Sunday Tribune of 3 April 1927 (Part 8, p. 7, below “A Night in Paris”, "THE FAMOUS JALOPPI SEDAN", CERT-1900-105)—about two years and one month earlier than OED''s May 1929 baseline (CERT-1900-214), leading eleven Greater Chicago and Northwest Indiana car-sense scans before May 1929 while a reported 1924 citation awaits the original clipping.'
 - 'Harkavy''s 1910 Yiddish dictionary resolves Quinion''s 2000 conflation, separating shlape ("slipper", cf. shlap "weak", CERT-1900-316) from shkape ("worthless horse" < Polish szkapa, CERT-1900-318).'
 - '1922 U.S. auto exports to Mexico ($637.56 average value per car, CERT-1900-321), Jalapa''s 4,680-foot inland elevation (CERT-1900-322), and 1920 New Orleans census returns (0.32 percent Mexican-born, CERT-1900-323) weigh strongly against the Jalapa scrap-barge theory.'
 originHypothesis:
@@ -70,7 +70,7 @@ chronologyTimeline:
   certId: 'CERT-1900-104'
 - date: '3 Apr 1927'
   form: 'jaloppi'
-  source: 'Chicago Sunday Tribune, Part 8, p. 7, cols. 2–3'
+  source: 'Chicago Sunday Tribune, Part 8, p. 7, below “A Night in Paris”'
   note: 'Earliest verified automotive scan in this case: W. M. Schwimmer''s "THE FAMOUS JALOPPI SEDAN" (2 years, 1 month before OED May 1929).'
   certId: 'CERT-1900-105'
 - date: '1927'
@@ -116,11 +116,11 @@ openQuestions:
 - 'Inspect the 1924 Boonville Standard on Indiana Historical Society microfilm reel 295243 (Jan. 4–Dec. 26, 1924) for the reported item about a proprietor unable to rent one of his jalopies for lack of license plates (which would source an already-reported 1924 date rather than antedate 1924).'
 - 'Inspect print-only HDAS Vol. 2 (J. E. Lighter, 1997, s.v. jalopy; reflected as "US, 1926" in New Partridge 2006) directly in a research library to verify its opening quotation, check the July 10, 1928 Chicago Daily News (p. 12) Riverview Park ad on microfilm, and identify the source behind Merriam-Webster''s unquoted 1928 First Known Use date (distinct from M-W Wordplay''s 1932 Santa Fe Magazine "giloppy" quote).'
 reuseKit:
-  wikipediaPrimaryRef: '<ref>{{cite news |author=Schwimmer, W. M. |title=The Famous Jaloppi Sedan |work=Chicago Sunday Tribune |date=April 3, 1927 |page=Part 8, p. 7, cols. 2–3 |url=https://archive.org/details/per_chicago-daily-tribune_1927-04-03_86_14/page/n137/mode/1up |quote=Have you heard of the famous jaloppi sedan?}}</ref>'
+  wikipediaPrimaryRef: '<ref>{{cite news |author=Schwimmer, W. M. |title=The Famous Jaloppi Sedan |work=Chicago Sunday Tribune |date=April 3, 1927 |page=Part 8, p. 7, below “A Night in Paris” |url=https://archive.org/download/per_chicago-daily-tribune_1927-04-03_86_14/page/n138_w4800.jpg |quote=Have you heard of the famous jaloppi sedan?}}</ref>'
   wikipediaGuidance: 'Cite pre-1931 automotive scans (led by 3 April 1927 Chicago Sunday Tribune) directly under WP:PRIMARY; keep 1921–1925 Brookline school-name tokens ("East Jolopy / Jalopy / Gillopie Prep.") distinct from common-noun car usage, and treat maritime donor reconstructions as evaluated hypotheses until peer-reviewed publication.'
-  wiktionaryQuote: '* ''''1927'''' April 3, W. M. Schwimmer, "The Famous Jaloppi Sedan", in ''''Chicago Sunday Tribune'''', Part 8, page 7, columns 2–3: Have you heard of the famous ''''jaloppi'''' sedan?'
-  adsLDispatch: 'Open-scan jalopy automotive evidence ~2 years earlier than OED''s May 1929 citation (qualified by un-scanned 1924–1928 secondary dictionary reports): W. M. Schwimmer, "The Famous Jaloppi Sedan," Chicago Sunday Tribune, 3 Apr. 1927, Part 8, p. 7, cols. 2–3 (https://archive.org/details/per_chicago-daily-tribune_1927-04-03_86_14/page/n137/mode/1up), followed by 10 further Chicago-area car scans before May 1929. Separately, Brookline High School publications print fictional school-name tokens in June 1921 (The Sagamore, 27:6, pp. 273–274, Arthur A. Leonardi: "D. East Jolopy Prep.") and June 1925 (The Murivian, Vol. 3, p. 54 "East Jalopy Prep." & p. 71 "East Gillopie Prep.").'
-  oedSlipSummary: 'Headword: jalopy, n. (OED May 1929 Jaloppi; Etymonline/Chapman report ''by 1924''; check live OED entry before submitting) | Automotive scan (~2 yrs, 1 mo before OED May 1929): 3 Apr. 1927 Chicago Sunday Tribune, Part 8, p. 7, cols. 2–3 ("Have you heard of the famous jaloppi sedan?"). | Separate proper-name context (fictional school name, car sense unestablished): June 1921 The Sagamore (Brookline, MA) 27:6, pp. 273–274 (Arthur A. Leonardi, "D. East Jolopy Prep."); June 1925 The Murivian Vol. 3, p. 54 ("A. To star for East Jalopy Prep. D. Exeter.") & p. 71 ("D. East Gillopie Prep.").'
+  wiktionaryQuote: '* ''''1927'''' April 3, W. M. Schwimmer, "The Famous Jaloppi Sedan", in ''''Chicago Sunday Tribune'''', Part 8, page 7, below “A Night in Paris”: Have you heard of the famous ''''jaloppi'''' sedan?'
+  adsLDispatch: 'Open-scan jalopy automotive evidence ~2 years earlier than OED''s May 1929 citation (qualified by un-scanned 1924–1928 secondary dictionary reports): W. M. Schwimmer, "The Famous Jaloppi Sedan," Chicago Sunday Tribune, 3 Apr. 1927, Part 8, p. 7, below “A Night in Paris” (https://archive.org/download/per_chicago-daily-tribune_1927-04-03_86_14/page/n138_w4800.jpg), followed by 10 further Chicago-area car scans before May 1929. Separately, Brookline High School publications print fictional school-name tokens in June 1921 (The Sagamore, 27:6, pp. 273–274, Arthur A. Leonardi: "D. East Jolopy Prep.") and June 1925 (The Murivian, Vol. 3, p. 54 "East Jalopy Prep." & p. 71 "East Gillopie Prep.").'
+  oedSlipSummary: 'Headword: jalopy, n. (OED May 1929 Jaloppi; Etymonline/Chapman report ''by 1924''; check live OED entry before submitting) | Automotive scan (~2 yrs, 1 mo before OED May 1929): 3 Apr. 1927 Chicago Sunday Tribune, Part 8, p. 7, below “A Night in Paris” ("Have you heard of the famous jaloppi sedan?"). | Separate proper-name context (fictional school name, car sense unestablished): June 1921 The Sagamore (Brookline, MA) 27:6, pp. 273–274 (Arthur A. Leonardi, "D. East Jolopy Prep."); June 1925 The Murivian Vol. 3, p. 54 ("A. To star for East Jalopy Prep. D. Exeter.") & p. 71 ("D. East Gillopie Prep.").'
 ---
 
 ## 1. Prior Scholarship and Lexicographical Baseline
@@ -151,7 +151,7 @@ Local contextual records (`CERT-1900-223`) show why a motoring pun is plausible 
 
 The earliest automotive-sense scan verified in this case is the *Chicago Sunday Tribune* of April 3, 1927; a reported 1924 citation awaits the original clipping. Between April 1927 and April 1929—ahead of Hostetter and Beesley's May 1929 *It's a Racket!* (`CERT-1900-214`, reviewed in the [*Chicago Daily Tribune*](https://archive.org/details/per_chicago-daily-tribune_1929-05-04_88_107/page/n11/mode/1up) on 4 May 1929)—eleven open-scan witnesses document a concentrated automotive print cluster across Greater Chicago and Northwest Indiana:
 
-- **3 April 1927 (`jaloppi`, Chicago, IL)**: In the [*Chicago Sunday Tribune*](https://archive.org/details/per_chicago-daily-tribune_1927-04-03_86_14/page/n137/mode/1up) (Part 8, p. 7, cols. 2–3, `CERT-1900-105`), Walter M. Schwimmer publishes `"THE FAMOUS JALOPPI SEDAN"` (`"Have you heard of the famous jaloppi sedan? / It wheezed and it sneezed ev'ry time that it ran"`), preceding the May 1929 OED citation reported here by about two years and one month.
+- **3 April 1927 (`jaloppi`, Chicago, IL)**: In the [*Chicago Sunday Tribune*](https://archive.org/download/per_chicago-daily-tribune_1927-04-03_86_14/page/n138_w4800.jpg) (Part 8, p. 7, below “A Night in Paris”, `CERT-1900-105`), Walter M. Schwimmer publishes `"THE FAMOUS JALOPPI SEDAN"` (`"Have you heard of the famous jaloppi sedan? / It wheezed and it sneezed ev'ry time that it ran"`), preceding the May 1929 OED citation reported here by about two years and one month.
 - **1927 (`jolopy`, Hammond, IN)**: Hammond Technical High School's [*The Chart of 1927*](https://archive.org/details/HTHS1927Images/page/n66/mode/1up) (p. 144, `"Auto Shop"`, `CERT-1900-106`), under an internal episode heading `"Sept. 8, 1926:"`, describes `"a Ford with no tires, the motor lying in the back, the top gone and no paint"` and adds: `"Grabbing that jolopy they nearly threw it into the shop."`
 - **7 July 1927 (`Jaloppy`, Evanston / Chicago, IL)**: In Richard Henry Little's [*Chicago Daily Tribune*](https://archive.org/details/per_chicago-daily-tribune_1927-07-07_86_161/page/n7/mode/1up) column `"A Line O' Type or Two"` (p. 8, col. 4, `CERT-1900-107`), `"EVA FRUM EVINGSTON"` coins `"Jaloppy Jimmies"`—four years and four months before Green's November 1931 `JALOPPY`.
 - **1 & 25 December 1927 (`jaloppy`, `jaloppi`, Chicago, IL)**: Copywriter Nancy Shores rhymes `copy` with `jaloppy` in the [*Chicago Daily Tribune*](https://archive.org/details/per_chicago-daily-tribune_1927-12-01_86_287/page/n9/mode/1up) (p. 10, `CERT-1900-204`), fixing `/dʒəˈlɑpi/`, and W. M. Schwimmer's `"The Night Before Christmas (Modernised.)"` in the [*Chicago Sunday Tribune*](https://archive.org/details/per_chicago-daily-tribune_1927-12-25_86_52/page/n29/mode/1up) (Part 6, p. 3, cols. 4–5, `CERT-1900-108`) prints `"cranks his jaloppi and steps on the gas"`.

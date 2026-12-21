@@ -4,7 +4,7 @@ deck: 'Digitized newsprint traces jalopy from 1921–1925 Brookline school-name 
 caseSlug: 'jalopy'
 headword: 'jalopy'
 pubDate: '2026-12-20'
-updatedDate: '2026-12-20'
+updatedDate: '2026-12-21'
 author: 'Joshua Callahan'
 authorCitation: 'Callahan, Joshua'
 readingMinutes: 5
@@ -86,7 +86,7 @@ Before the word ever described a car on verified newsprint, it popped up three t
 
 ## From a Wheezing Chicago Sedan to "Old Gillopy"
 
-The earliest verified automotive-sense scan lands in Greater Chicago on April 3, 1927—two years and one month ahead of the May 1929 *Oxford English Dictionary* baseline. In the [*Chicago Sunday Tribune*](/citations/cert-1900-105/) (Part 8, p. 7, cols. 2–3), advertising copywriter Walter M. Schwimmer published a 24-line mock epic, "THE FAMOUS JALOPPI SEDAN":
+The earliest verified automotive-sense scan lands in Greater Chicago on April 3, 1927—two years and one month ahead of the May 1929 *Oxford English Dictionary* baseline. In the [*Chicago Sunday Tribune*](/citations/cert-1900-105/) (Part 8, p. 7, below “A Night in Paris”), advertising copywriter Walter M. Schwimmer published a 24-line mock epic, "THE FAMOUS JALOPPI SEDAN":
 
 > "Have you heard of the famous jaloppi sedan? / It wheezed and it sneezed ev'ry time that it ran, / It squeaked and it creaked 'till I shrieked, 'What a can!'"
 

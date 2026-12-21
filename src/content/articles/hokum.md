@@ -4,7 +4,7 @@ deck: 'Six years before New York newspapers caught on, an Irish sketch team warn
 caseSlug: 'hokum'
 headword: 'hokum'
 pubDate: '2026-12-20'
-updatedDate: '2026-12-20'
+updatedDate: '2026-12-21'
 author: 'Joshua Callahan'
 authorCitation: 'Callahan, Joshua'
 readingMinutes: 5
@@ -76,7 +76,7 @@ Reference dictionaries still leave big gaps in that story. The *Oxford English D
 
 Digging straight into digitized nineteenth-century show-business weeklies pushes the trail back more than six years earlier. First, you have to set aside two lookalikes in [*The New York Clipper*](/citations/cert-1600-204/): a farce character named "Silas Hokum, a new postmaster" on September 28, 1889, and a Philadelphia group called the ["Hokum Club"](/citations/cert-1600-205/) that awarded a bravery medal to vaudevillian William Silbor on October 14, 1899. Two weeks later, on October 28, 1899—eighteen calendar years ahead of the *Oxford English Dictionary*'s 1917 baseline—Irish sketch partners Ed. Bryan and Madge Norman ran a booking notice in [*The New York Clipper*](/citations/cert-1600-106/) quoting Wilmington, Delaware manager W. L. Dockstader's praise, followed by a blunt caveat:
 
-> "TO MANAGERS.--DON'T book this act if your audience likes hokum or gravey acts, or if you have a hickey audience that is looking for slate stick stuff."
+> "TO MANAGERS.—DON'T book this act if your audience likes hokum or gravey acts, or if you have a hickey audience that is looking for slate stick stuff; neither is this act suitable for a Dutch audience."
 
 Lowercase, unquoted, and needing zero explanation beside *gravey* ("easy, broad laughs"), *hokum* was already ordinary booking-desk jargon in the Philadelphia–Wilmington–New York variety circuit by the autumn of 1899.
 
