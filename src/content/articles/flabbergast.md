@@ -1,0 +1,99 @@
+---
+title: 'How a 1772 London Vogue Word Survived a Sussex Slip and a Long-S Drool Trap'
+deck: 'Standard references place flabbergast in a 1773 reprint and link it to Sussex or forgotten 1735 roots. Primary scans confirm its August 1772 magazine debut, restore Edward Moor’s 1823 Suffolk glossary, and unmask Bailey’s “flabber” as slabber.'
+caseSlug: 'flabbergast'
+headword: 'flabbergast'
+pubDate: '2026-12-20'
+updatedDate: '2026-12-20'
+author: 'Joshua Callahan'
+authorCitation: 'Callahan, Joshua'
+readingMinutes: 4
+heroCertId: 'CERT-11900-101'
+featuredCertIds:
+  - 'CERT-11900-201'
+  - 'CERT-11900-301'
+  - 'CERT-11900-302'
+  - 'CERT-11900-108'
+claimRefs:
+  - 'CLM-11900-001'
+  - 'CLM-11900-002'
+  - 'CLM-11900-003'
+  - 'CLM-11900-004'
+  - 'CLM-11900-005'
+  - 'CLM-11900-006'
+  - 'CLM-11900-007'
+  - 'CLM-11900-008'
+atAGlanceStrip:
+  - year: '1735'
+    label: 'Long-S Donor Trap'
+    detail: 'Bailey reads “to ſlabber” (slabber), not “flabber”'
+    certId: 'CERT-11900-316'
+  - year: 'Aug. 1772'
+    label: 'London Magazine Debut'
+    detail: 'Town and Country Magazine, Vol. 4, p. 407'
+    certId: 'CERT-11900-101'
+  - year: '1773'
+    label: 'Annual Register Reprint'
+    detail: 'OED baseline imprint for the year 1772'
+    certId: 'CERT-11900-201'
+    isBaseline: true
+  - year: '1785'
+    label: 'First Slang Dictionary'
+    detail: 'Francis Grose records FLABAGASTED'
+    certId: 'CERT-11900-301'
+  - year: '1823'
+    label: 'Suffolk Correction'
+    detail: 'Edward Moor’s East Anglian glossary, p. 127'
+    certId: 'CERT-11900-302'
+  - year: 'Oct. 1859'
+    label: 'US Newspaper Trail'
+    detail: 'The Van Buren Press (Arkansas), p. 1, col. 3'
+    certId: 'CERT-11900-108'
+mythsTested:
+  - title: 'Nathan Bailey’s 1735 “flabber” Root'
+    verdict: 'Falsified long-s misreading of “ſlabber”'
+    summary: 'A cited 1735 verb “flabber” in Nathan Bailey’s Universal Etymological English Dictionary (7th ed., leaf n284) turns out under blind inspection to read “To DRI’BBLE, to ſlabber,” using an eighteenth-century long-s without an f-crossbar.'
+    certId: 'CERT-11900-316'
+  - title: 'Willem Sewel’s 1735 Dutch “flappen + geest”'
+    verdict: 'Unattested on the cited dictionary leaf'
+    summary: 'A proposed Dutch compound “flappen + geest” in Willem Sewel’s A Large Dictionary English and Dutch (1735, p. 176) does not appear on the cited page, which prints only “FLABBY” and “to FLAP.”'
+    certId: 'CERT-11900-319'
+  - title: 'The 1823 “Sussex” Dialect Attribution'
+    verdict: 'County slip for Suffolk (East Anglia)'
+    summary: 'Modern summaries occasionally attach the 1823 dialect record to Sussex. Primary inspection of Edward Moor’s Suffolk Words and Phrases (1823, p. 127) confirms the witness belongs to Suffolk, East Anglia.'
+    certId: 'CERT-11900-302'
+  - title: 'Scots “flabrigast” as the 1772 Donor'
+    verdict: 'Chronologically reversed by 53 years'
+    summary: 'John Jamieson’s Scots verb “flabrigast” (“to gasconade”) first enters the record in his 1825 Supplement, fifty-three years after London print already featured “flabbergasted” as a fashionable buzzword.'
+    certId: 'CERT-11900-304'
+---
+
+Ask a word historian when *flabbergast* first appeared in print and you will usually hear about London in 1772, paired with *bored* in an essay complaining about fashionable new slang. Dig into the reference entries, though, and small drifts appear. The [Oxford English Dictionary](/citations/cert-11900-401/) opens *flabbergast* at 1773 in *The Annual Register*, while [Etymonline](/citations/cert-11900-404/) repeats an 1823 citation to Sussex. Meanwhile, hopeful etymologists have long hunted for a smoking-gun root in earlier eighteenth-century dictionaries—most famously a supposed 1735 verb *flabber* or a Dutch compound meaning something like a flapping ghost.
+
+When you pull the original page scans off the shelf, both the timeline and the suspects snap into sharper focus. The radio program *A Way with Words* had already pointed to the August 1772 issue of London’s *The Town and Country Magazine* before this audit; page-level verification confirms that [Volume 4, page 407](/citations/cert-11900-101/) prints the essay “On New Words,” signed only “Observator.” The writer groans at the modish jargon sweeping Georgian London:
+
+> Now we are flabbergasted and bored from morning to night—in the senate, at Cox’s museum, at Ranelagh, and even at church.
+
+That single sentence proves that [the 1773 *Annual Register* volume](/citations/cert-11900-201/)—verified here in its Dublin corrected edition covering the year 1772, page 191—was a retrospective reprint rather than the word’s first printing. Targeted searches across open-access English periodicals, books, and dictionaries from 1650 through July 1772 turn up zero verified witnesses before Observator’s complaint, leaving August 1772 as the earliest confirmed print boundary in digitized collections.
+
+For a decade after its debut, *flabbergasted* traveled light. In 1784, the anonymous novel [*Loyola*](/citations/cert-11900-103/) supplied the earliest participial adjective cited by the OED, as a narrator confesses on page 151: “Though a jockey profest, I was flung from my seat, and even so flabbergasted, that I owned the deception about his uncle.” One year later, Francis Grose folded the word into [*A Classical Dictionary of the Vulgar Tongue*](/citations/cert-11900-301/), spelling it *FLABAGASTED* and glossing it simply as “confounded.”
+
+## From Suffolk Glossaries to American Newsprint
+
+The nineteenth century turned a London vogue word into a British and American staple, though modern summaries still stumble over one county line. Where secondary notes sometimes place an 1823 dialect record in Sussex, Edward Moor’s [*Suffolk Words and Phrases*](/citations/cert-11900-302/) places it squarely in East Anglia on page 127:
+
+> FLABBER-GASTED. Astonished—confused.—“I’m wholly flabbergasted.” Stamm’d, is of like meaning.
+
+Across the 1820s, writers played freely with the word’s bouncy rhythm. [*The New Monthly Magazine*](/citations/cert-11900-203/) coined *flabber-de-gasky’d* in 1822, while John Badcock, writing as Jon Bee in [*Slang*](/citations/cert-11900-204/) (1823), defined *flabbergasted* as “staggered, whether physically or mentally,” illustrating it with Lord Castlereagh’s sudden death. Two years later, Badcock reused the term in *Sportsman’s Slang* (1825) to explain Cockney “struck all of a heap.” In northern England, John Trotter Brockett’s 1825 [*Glossary of North Country Words in Use*](/citations/cert-11900-303/) recorded *FLAPPER-GHASTED* (“frightened, as if by a ghost”), noting Moor’s Suffolk entry alongside it. By 1854, Anne Elizabeth Baker’s [*Glossary of Northamptonshire Words and Phrases*](/citations/cert-11900-306/) listed both *FLABBERGASTED* and *FLAPPERGASTED* as equivalents, and Joseph Wright’s [*English Dialect Dictionary*](/citations/cert-11900-310/) (published in 1900 and reprinted in 1923) would later sweep up regional cousins including Lancashire *flobbergrast* alongside Yorkshire *flabbergash* and *flambergast*.
+
+Comic poets and Victorian novelists pushed the word even harder. R. H. Barham rhymed it in *The New Monthly Magazine* (1838) and again in [*The Ingoldsby Legends*](/citations/cert-11900-209/) (1842), Thomas Hood piled it onto the end of a breathless list—“dumbfounded, bamboozled, obfuscated, mizmazed, spifflicated, flummockst, and flabbergasted”—in [*Hood’s Own*](/citations/cert-11900-210/) (1846) and used it again in his 1861 *Carnaby Correspondence*, and R. S. Surtees tried out *flabbergaster* in [*Handley Cross*](/citations/cert-11900-211/) (1854). On December 13, 1856, [*Punch*](/citations/cert-11900-212/) stretched the noun into *flabbergastation*, mocking a rival columnist as being in a “greater state of flabbergastation” than his readers could recall. Anthony Trollope used single-*b* *flabergasted* in [*Doctor Thorne*](/citations/cert-11900-214/) (1858) and then paused to defend the double-*b* slang in [*The Bertrams*](/citations/cert-11900-215/) (1859):
+
+> If I were to use the word “flabbergasted” as expressing Miss Baker’s immediate state of mind, I should draw down on myself the just anger of the critics, in that I had descended to the use of slang; but what other word will so well express what is meant?
+
+By then, *flabbergasted* had already crossed the Atlantic. On October 21, 1859, Arkansas’s [*The Van Buren Press*](/citations/cert-11900-108/) described a shy young sailor “not a little flabbergasted” when summoned to the quarterdeck. Two years later, California’s [*Weekly Trinity Journal*](/citations/cert-11900-109/) ran the word in a dialect anecdote, and on June 12, 1868, the [*New-York Tribune*](/citations/cert-11900-110/) joked about society being “completely revolutionized and flabbergasted.” By April 19, 1899, [*The Saint Paul Globe*](/citations/cert-11900-118/) used the bare verb *to flabbergast*, and on January 6, 1900, Arizona’s [*The St. Johns Herald*](/citations/cert-11900-120/) included *Flabbergast* in a list of words that had “forced their way into the dictionaries.”
+
+## Unmasking the 1735 Ghosts
+
+Clearing away the later noise leaves the hardest question: where did *flabbergast* come from before August 1772? Two tempting 1735 leads fail straight at the ink. A supposed precursor verb *flabber* in Nathan Bailey’s [*Universal Etymological English Dictionary*](/citations/cert-11900-316/) (seventh edition, leaf n284) is a classic long-s illusion: the entry actually reads “To DRI’BBLE, to ſlabber, or let one’s Spittle fall out of the Mouth,” with no crossbar on the initial *ſ*—meaning *slabber*, to drool, not *flabber*. Willem Sewel’s [*A Large Dictionary English and Dutch*](/citations/cert-11900-319/) (1735, page 176) fails even more plainly, since the proposed compound *flappen + geest* never appears on the cited leaf, which prints only *FLABBY* and *to FLAP*.
+
+A Scottish lead fares no better on the calendar. John Jamieson’s [*Etymological Dictionary of the Scottish Language*](/citations/cert-11900-304/) (incorporating the 1825 Supplement) defines *FLABRIGAST* as “to gasconade,” yet that attestation arrives fifty-three years after London print already knew *flabbergasted*. Without those ghosts, the origin remains genuinely uncertain. Walter Skeat’s 1898 dictionary records *FLABBY* (“soft and yielding”) and *AGHAST* (“struck with horror”), and Bailey’s 1735 dictionary records *FLAP* (“to strike with the Hand, or Fly-flap”), making an expressive English blend of *flabby* or *flap* plus *aghast*—echoed in Brockett’s *flapper-ghasted*—the strongest model left standing. As Michael Quinion noted in [*World Wide Words*](/citations/cert-11900-405/), no later nineteenth-century sense of *flapper* can explain a word born in 1772. Until an earlier diary, letter, or London sheet turns up, *flabbergast* enters history right where Observator caught it: fresh off the Georgian tongue in August 1772.
