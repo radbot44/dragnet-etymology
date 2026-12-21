@@ -6,6 +6,10 @@
  * static assets in O(1) arithmetic without adding per-word HTML files to `./dist`.
  */
 
+import { renderClaim } from '../src/lib/claimRecord.ts';
+import type { ClaimCopy } from '../src/lib/claimEvidence.ts';
+import type { ClaimRecord } from '../src/lib/claims.ts';
+import { SITE_AUTHOR, SITE_AUTHOR_CITATION } from '../src/consts.ts';
 import { renderCitation } from '../src/lib/citationRecord.ts';
 import type { CitationRecord } from '../src/lib/ledgers.ts';
 import type { SlipEntry } from '../src/lib/slips.ts';
@@ -124,60 +128,29 @@ function renderSlipChildCitationPage(
   };
 }
 
-function renderSlipChildClaimPage(
-  clm: Record<string, any>,
-  entry: Record<string, any>,
-  packId: string,
-  canonicalOrigin: string
-): SlipPage {
+async function renderSlipChildClaimPage(
+  clm: ClaimRecord, entry: SlipEntry, packId: string, canonicalOrigin: string, url: URL, env: Env
+): Promise<SlipPage> {
   const canonicalUrl = `${canonicalOrigin}/claims/${clm.slug}/`;
-  const ab = clm.type === 'antedating' && clm.assessment === 'supported' &&
-    clm.antedating_baseline?.comparison_kind !== 'earliest_in_search_scope' ? clm.antedating_baseline : null;
-  const rev = (clm.reviews || [])[clm.reviews.length - 1] || null;
-  const bodyHtml = `
-    <nav style="font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 1rem;">
-      <a href="/slips/${esc(entry.slug)}/">← Back to ${esc(entry.slip_id)} (${esc(entry.headword)})</a>
-      <span> · </span>
-      <a href="/slips/">Antedating Slips</a>
-      <span> · </span>
-      <a href="/slips/packs/${esc(packId)}.json" target="_blank" rel="noopener noreferrer">Raw Pack JSON</a>
-    </nav>
-    <div class="kicker">${esc(clm.id)} · ${esc(clm.type)} · ${esc(clm.assessment)}</div>
-    <h1>${esc(clm.short_label)}</h1>
-    <div class="card">
-      <p style="margin-top: 0;">${esc(clm.statement)}</p>
-      <p style="font-size: 0.9rem; color: var(--ink-muted);"><strong>Rationale:</strong> ${esc(clm.rationale)}</p>
-      ${
-        ab
-          ? `<p style="font-family: var(--font-mono); font-size: 0.85rem;"><span class="pill">${esc(ab.computed_advance_display)} earlier</span> · <a href="${esc(ab.source_url_or_ref)}" target="_blank" rel="noopener noreferrer">${esc(ab.authority)} (${esc(ab.entry_and_sense)}, baseline ${esc(ab.baseline_date)}) ↗</a></p>`
-          : ''
-      }
-      <div id="supporting-evidence">
-        ${clm.evidence.map((edge: any) => {
-          const label = edge.ref === ab?.advancing_citation_ref ? 'Advancing witness' : 'Evidence';
-          const section = edge.ref.startsWith('CLM-') ? 'claims' : 'citations';
-          return `<strong>${label}</strong> <a href="/${section}/${esc(edge.ref.toLowerCase())}/">${esc(edge.ref)}</a>`;
-        }).join(' · ')}
-      </div>
-      <div class="boundary">
-        <div><strong>Establishes:</strong> ${esc(clm.evidence_boundary?.establishes)}</div>
-        <div><strong>Does not establish:</strong> ${esc(clm.evidence_boundary?.does_not_establish)}</div>
-        <div><strong>Remaining uncertainty:</strong> ${esc(clm.evidence_boundary?.remaining_uncertainty)}</div>
-      </div>
-      <div style="margin-top: 0.75rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);">
-        <div>Content Fingerprint (SHA-256): <code>${esc(clm.content_fingerprint)}</code></div>
-        ${rev ? `<div>Pass-2 Review: <code>${esc(rev.review_id)}</code> (${esc(rev.recommendation)} by ${esc(rev.reviewer_id)}, model ${esc(rev.model_version)}, ${esc(rev.review_date)}) — ${esc(rev.findings)}</div>` : ''}
-      </div>
-    </div>
-  `;
+  const asset = await env.ASSETS.fetch(new Request(new URL(`/previews/claim-copy/${packId}.json`, url)));
+  const overlays = asset.ok && asset.headers.get('content-type')?.includes('application/json')
+    ? await asset.json() as Record<string, ClaimCopy> : {};
+  const record = renderClaim(clm, {
+    citations: new Map(entry.citations.map(c => [c.id,c])),
+    claims: new Map(entry.claims.map(c => [c.id,c])),
+    incoming: entry.claims.filter(c => c.evidence.some(e => e.ref === clm.id)),
+    slip: true, copy: overlays[clm.id],
+    publication: {
+      parentUrl: `/slips/${entry.slug}/`, canonicalUrl, claimLedgerPath: `/slips/packs/${packId}.json`,
+      caseNumber: entry.slip_id, targetId: entry.target_id, caseTitle: entry.headword,
+      author: SITE_AUTHOR, authorCitation: SITE_AUTHOR_CITATION,
+      pubYear: Number(entry.updated_at.slice(0,4)), pubMonth: Number(entry.updated_at.slice(5,7)),
+    },
+  });
   return {
-    title: `${clm.id}: ${clm.short_label} | DRAgNEt Slip Claim`,
-    description: clm.statement,
-    canonicalUrl,
-    ogImage: null,
-    pubDateIso: String(entry.updated_at || '2026-12-11'),
-    keywords: [entry.headword, clm.id, 'antedating claim'],
-    bodyHtml,
+    title: `${clm.id}: ${record.title} | DRAgNEt Slip Claim`,
+    description: record.description, canonicalUrl, ogImage: record.image ? canonicalOrigin + record.image : null,
+    pubDateIso: entry.updated_at, keywords: [entry.headword, clm.id, clm.type], bodyHtml: record.bodyHtml,
   };
 }
 
@@ -259,7 +232,7 @@ export async function maybeHandleSlipEdgeRoute(
       const entry = (pack?.entries || []).find((e: any) => e.slip_number === slipNum && e.status === 'published_slip');
       const clm = (entry?.claims || []).find((c: any) => String(c.slug || '').toLowerCase() === clmSlug);
       if (entry && clm) {
-        return renderShellHtml(renderSlipChildClaimPage(clm, entry, packId, canonicalOrigin), url, env);
+        return renderShellHtml(await renderSlipChildClaimPage(clm, entry, packId, canonicalOrigin, url, env), url, env);
       }
       const nf = await env.ASSETS.fetch(new Request(new URL('/404.html', url.origin).toString()));
       return new Response(nf.body, { status: 404, headers: nf.headers });

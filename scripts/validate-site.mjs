@@ -21,6 +21,7 @@
  *   6. Claim-Level Architecture v1.0: Delegates to validateClaims() across public/claims/*.json.
  */
 
+import * as claimDesk from '../src/lib/claimEditorial.mjs';
 import { loadEditorial } from '../src/lib/citationEditorial.mjs';
 import { validateArticleMarkdown } from './article-validation.mjs';
 import fs from 'node:fs';
@@ -551,6 +552,12 @@ export function validateSite(rootDir = ROOT) {
     loadEditorial(rootDir, new Map([...ledgerRecordsBySlug.values()].flatMap(records => [...records])));
   } catch (error) {
     errors.push('[citation editorial] ' + error.message);
+  }
+
+  try {
+    claimDesk.publishedCopy(rootDir);
+  } catch (error) {
+    errors.push('[claim editorial] ' + error.message);
   }
 
   // 5b. Validate companion plain-English Articles (src/content/articles/*.md)

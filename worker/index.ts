@@ -1740,15 +1740,17 @@ async function githubApi(env: Env, endpoint: string, init: RequestInit = {}) {
 
 // The Actions token can push the isolated branch but cannot open PRs here.
 // Accept only an existing one-file branch. No arbitrary paths, refs or PR text.
-async function openEditorialDraft(env: Env, args: { batch: string; commit: string; flags: string[] }) {
+async function openEditorialDraft(env: Env, kind: 'claim' | 'citation', args: { batch: string; commit: string; flags: string[] }) {
   const { batch, commit, flags } = args;
+  const pattern = kind === 'claim' ? /^CLM-\d+-\d{3}$/ : /^CERT-\d+-\d+[a-z]?$/i;
   if (typeof batch !== 'string' || !/^[a-z0-9][a-z0-9-]{0,47}$/.test(batch) ||
+      batch.startsWith('claims-') !== (kind === 'claim') ||
       typeof commit !== 'string' || !/^[a-f0-9]{40}$/.test(commit) ||
       !Array.isArray(flags) || flags.length > 1000 ||
-      flags.some(id => typeof id !== 'string' || !/^CERT-\d+-\d+[a-z]?$/i.test(id))) {
+      flags.some(id => typeof id !== 'string' || !pattern.test(id))) {
     throw new Error('Invalid editorial draft request');
   }
-  const branch = 'codex/citation-editorial-' + batch;
+  const branch = 'codex/' + kind + '-editorial-' + batch;
   const base = env.GITHUB_BASE_BRANCH || 'main';
   const repo = env.GITHUB_REPO || 'radbot44/dragnet-etymology';
   const lookup = new URLSearchParams({ state: 'all', base, head: repo.split('/')[0] + ':' + branch });
@@ -1764,13 +1766,13 @@ async function openEditorialDraft(env: Env, args: { batch: string; commit: strin
   const diff = await githubApi(env, '/compare/' + encodeURIComponent(base) + '...' + encodeURIComponent(branch));
   if (diff.commits?.length !== 1 || diff.commits[0].sha !== commit ||
       diff.files?.length !== 1 || diff.files[0].status !== 'added' ||
-      diff.files[0].filename !== 'src/data/citation-editorial/' + batch + '.json') {
+      diff.files[0].filename !== 'src/data/' + kind + '-editorial/' + batch + '.json') {
     throw new Error('Expected one matching editorial commit and one added batch file');
   }
   const pr = await githubApi(env, '/pulls', {
     method: 'POST',
     body: JSON.stringify({
-      base, head: branch, draft: true, title: 'Review citation copy for ' + batch,
+      base, head: branch, draft: true, title: 'Review ' + kind + ' copy for ' + batch,
       body: 'Editorial display text and review decisions only. Research ledgers are unchanged.\n\n' +
         'Flagged for separate source review — ' + (flags.join(', ') || 'none'),
     }),
@@ -2318,18 +2320,18 @@ const MCP_TOOLS = [
       },
     },
   },
-  {
-    name: 'open_citation_editorial_pull_request',
+  ...['citation', 'claim'].map(kind => ({
+    name: `open_${kind}_editorial_pull_request`,
     annotations: WRITE_ANNOTATIONS,
     _meta: WRITE_SECURITY_META,
-    description: 'Open a draft PR for the single validated editorial batch branch pushed by the outbox poller.',
+    description: `Open a draft PR for a validated ${kind} editorial batch pushed by the outbox poller.`,
     inputSchema: {
       type: 'object', required: ['batch', 'commit', 'flags'],
       properties: {
         batch: { type: 'string' }, commit: { type: 'string' }, flags: { type: 'array', items: { type: 'string' } },
       },
     },
-  },
+  })),
   {
     name: 'open_case_pull_request',
     annotations: WRITE_ANNOTATIONS,
@@ -2416,7 +2418,9 @@ async function dispatchToolCall(name: string, args: Record<string, any>, env: En
     case 'save_run_artifacts_and_advance':
       return opSaveRunArtifactsAndAdvance(env, args as any);
     case 'open_citation_editorial_pull_request':
-      return openEditorialDraft(env, args as any);
+      return openEditorialDraft(env, 'citation', args as any);
+    case 'open_claim_editorial_pull_request':
+      return openEditorialDraft(env, 'claim', args as any);
     case 'open_case_pull_request':
       return opOpenCasePullRequest(env, args as any);
     case 'search_corpus':

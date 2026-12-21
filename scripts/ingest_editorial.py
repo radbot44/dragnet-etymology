@@ -1,4 +1,4 @@
-"""Isolate reviewed citation copy from research jobs and publish a draft PR only."""
+"""Isolate reviewed copy from research jobs and publish a draft PR only."""
 from __future__ import annotations
 
 import json
@@ -19,7 +19,7 @@ def ingest_editorial(packet: Path, repo: Path, *, publisher=None) -> dict:
     if not re.fullmatch(r"editorial__[a-z0-9][a-z0-9-]{0,47}\.outbox\.json", packet.name):
         raise ValueError("Invalid editorial packet name")
     packet = packet.resolve()
-    script = "scripts/citation-editorial.mjs"
+    script = "scripts/editorial.mjs"
     if publisher is None:
         result = json.loads(_run(repo, "node", script, "check", str(packet)))
         return {**result, "ok": True, "status": "VALIDATED_LOCAL"}
@@ -38,7 +38,7 @@ def ingest_editorial(packet: Path, repo: Path, *, publisher=None) -> dict:
             (tree / "node_modules").symlink_to(repo.resolve() / "node_modules", target_is_directory=True)
             _run(tree, "node", "scripts/validate-site.mjs")
             commit = _push_branch(tree, result)
-            receipt = publisher.call_tool("open_citation_editorial_pull_request", {
+            receipt = publisher.call_tool(f"open_{result['kind']}_editorial_pull_request", {
                 "batch": result["batch"], "commit": commit, "flags": result["flags"],
             }, "editorial_pr")
             if not receipt.get("pr_url"):
@@ -50,8 +50,9 @@ def ingest_editorial(packet: Path, repo: Path, *, publisher=None) -> dict:
 
 def _push_branch(tree: Path, result: dict) -> str:
     batch, dest = result["batch"], result["destination"]
-    branch = f"codex/citation-editorial-{batch}"
-    title = f"Review citation copy for {batch}"
+    kind = result.get("kind", "citation")
+    branch = f"codex/{kind}-editorial-{batch}"
+    title = f"Review {kind} copy for {batch}"
     remote = _run(tree, "git", "ls-remote", "--heads", "origin", f"refs/heads/{branch}")
     if remote:
         _run(tree, "git", "fetch", "origin", f"refs/heads/{branch}")

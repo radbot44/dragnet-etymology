@@ -1,4 +1,5 @@
 ---
+import ClaimControls from '../../components/ClaimControls.astro';
 import CitationControls from '../../components/CitationControls.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/slipWitness.css';
@@ -18,6 +19,7 @@ import '../../styles/slipPage.css';
     <template id="slip-content"></template>
   </div>
   <CitationControls />
+  <ClaimControls />
   <script>
     import { enhanceWitnesses } from '../../components/witnessControls';
     enhanceWitnesses(document);

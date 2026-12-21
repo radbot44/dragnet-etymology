@@ -29,6 +29,25 @@ class PublicationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 configured_folder(drive, "DRAGNET_PROCESSED_FOLDER_ID", "processed", "parent")
 
+    def test_portable_claim_and_citation_kits_match_checkout(self):
+        from prepare_editorial_kit import prepare_kit
+        from poll_drive_outbox import parse_outbox_filename_meta
+        root = Path(__file__).resolve().parents[1]
+        for batch in ("claims-wave-1", "wave-1"):
+            with self.subTest(batch=batch), TemporaryDirectory() as tmp:
+                dest = Path(tmp)
+                kit = dest / "kit.zip"
+                prepare_kit(root, batch, kit)
+                with ZipFile(kit) as archive:
+                    archive.extractall(dest)
+                subprocess.run(["node", "scripts/editorial.mjs", "prepare", batch, "snapshot"],
+                               check=True, cwd=dest)
+                for filename in ("proposals.json", "sources.json"):
+                    self.assertEqual((dest / "snapshot" / filename).read_bytes(),
+                                     (dest / "work" / filename).read_bytes())
+                self.assertEqual(parse_outbox_filename_meta(f"editorial__{batch}.outbox.json"),
+                                 ("editorial-" + batch, 7, 0))
+
     def test_editorial_packet_isolated_branch_retry_and_local_validation(self):
         from ingest_editorial import _push_branch
         from poll_drive_outbox import parse_outbox_filename_meta

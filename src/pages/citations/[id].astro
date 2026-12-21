@@ -4,16 +4,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CitationControls from '../../components/CitationControls.astro';
 import { SITE_ACRONYM } from '../../consts';
 import { renderCitation } from '../../lib/citationRecord';
-import { articleStories } from '../../lib/featuredStories';
+import { recordClippings } from '../../lib/recordClippings';
 import { loadEditorial } from '../../lib/citationEditorial.mjs';
 import { getAllCitations, getCitationById, isCertReprintRef, type CitationRecord } from '../../lib/ledgers';
 import { getClaimsForCitation } from '../../lib/claims';
 
 export async function getStaticPaths() {
   const stories = new Set((await getCollection('articles')).map(a => a.data.caseSlug));
-  const clippings = new Map(articleStories.map(item => [item.citation, item]));
   const citations = getAllCitations();
-  const editorial = loadEditorial(process.cwd(), new Map(citations.map(c => [c.id,c])));
+  const byId = new Map(citations.map(c => [c.id,c]));
+  const clippings = recordClippings(byId);
+  const editorial = loadEditorial(process.cwd(), byId);
   const children = new Map<string, CitationRecord[]>();
   const clusters = new Map<string, CitationRecord[]>();
   for (const c of citations) {
