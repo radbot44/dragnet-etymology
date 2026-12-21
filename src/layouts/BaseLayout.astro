@@ -6,6 +6,7 @@ import '../styles/global.css';
 
 interface Props {
   title: string;
+  citationTitle?: string;
   description: string;
   isArticle?: boolean;
   pubDate?: Date;
@@ -58,17 +59,17 @@ const researchLinks = [
           <span class="brand-expanded">{SITE_EXPANDED}</span>
         </a>
         <nav class="nav-links" aria-label="Primary">
-          <a href="/articles/" aria-current={active('/articles') ? 'page' : undefined}>Word stories</a>
-          <a class="wide-nav" href="/#case-directory-heading" aria-current={active('/') ? 'location' : undefined}>Investigations</a>
-          <a class="wide-nav" href="/slips/" aria-current={active('/slips') ? 'location' : undefined}>Antedating slips</a>
+          <a data-case-nav="article" href="/articles/" aria-current={active('/articles') ? 'page' : undefined}>Word stories</a>
+          <a class="wide-nav" data-case-nav="full" href="/#case-directory-heading" aria-current={active('/') ? 'location' : undefined}>Investigations</a>
+          <a class="wide-nav" data-case-nav="slips" href="/slips/" aria-current={active('/slips') ? 'location' : undefined}>Antedating slips</a>
           <details class="research-menu">
             <summary>
               <span class="wide-nav">Research</span><span class="narrow-nav">Menu</span>
               <svg width="13" height="9" viewBox="0 0 13 9" aria-hidden="true"><path d="M1 1.5 6.5 7 12 1.5" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
             </summary>
             <div>
-              <a class="narrow-nav" href="/#case-directory-heading">Investigations</a>
-              <a class="narrow-nav" href="/slips/">Antedating slips</a>
+              <a class="narrow-nav" data-case-nav="full" href="/#case-directory-heading">Investigations</a>
+              <a class="narrow-nav" data-case-nav="slips" href="/slips/">Antedating slips</a>
               {researchLinks.map(([url, label]) => (
                 <a href={url} aria-current={active(url.slice(0, -1)) ? 'location' : undefined}>{label}</a>
               ))}

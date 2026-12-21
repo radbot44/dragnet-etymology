@@ -1,0 +1,202 @@
+---
+import StoryImage from './StoryImage.astro';
+import type { StoryCard } from '../lib/storyCatalog';
+
+interface Props {
+  card: StoryCard;
+  author: string;
+  canonicalUrl: string;
+}
+const { card, author, canonicalUrl } = Astro.props;
+---
+
+<div class="narrative" id="story-narrative">
+  <div class="progress" aria-hidden="true"></div>
+  <header>
+    <div class="kicker">
+      <a href="/articles/">Word stories</a><span aria-hidden="true"> / </span>{card.word}
+    </div>
+    <h1>{card.title}</h1>
+    <p class="deck">{card.teaser}</p>
+    <div class="byline">
+      <span>By <strong>{author}</strong></span>
+      <span>{card.minutes} min read</span>
+      <button type="button" class="share" hidden data-story-url={canonicalUrl} aria-label="Share this story">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 15V3m-5 5 5-5 5 5M5 11H3.5v10h17V11H19" />
+        </svg>
+        Share
+      </button>
+      <span role="status"></span>
+    </div>
+  </header>
+
+  <figure>
+    <StoryImage {card} lead />
+    <figcaption>
+      <a class="credit" href={card.archiveHref} target="_blank" rel="noopener noreferrer">{card.credit} ↗</a>
+      <a href={card.citationHref} data-no-preview>Citation record →</a>
+    </figcaption>
+  </figure>
+
+  <div class="reader-article-prose article-prose" data-reference-prose>
+    <slot />
+  </div>
+</div>
+
+<script>
+  import { shareText } from './shareText';
+
+  const story = document.getElementById('story-narrative');
+  if (story) {
+    const button = story.querySelector<HTMLButtonElement>('[data-story-url]')!;
+    const status = story.querySelector<HTMLElement>('[role=status]')!;
+    button.hidden = false;
+    button.addEventListener('click', () => shareText(button.dataset.storyUrl!, status, true));
+
+    // Track the prose alone. Expanding sources or opening a different case
+    // view must not change the length of the story.
+    const progress = story.querySelector<HTMLElement>('.progress')!;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const rect = story.getBoundingClientRect();
+      if (!rect.height) return;
+      const end = rect.bottom + window.scrollY - window.innerHeight;
+      const fraction = end > 0 ? Math.min(1, Math.max(0, window.scrollY / end)) : 1;
+      progress.style.transform = `scaleX(${fraction})`;
+    };
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(measure);
+    }
+    new ResizeObserver(schedule).observe(story);
+    window.addEventListener('resize', schedule);
+    window.addEventListener('pageshow', schedule);
+    window.addEventListener('scroll', schedule, { passive: true });
+  }
+</script>
+
+<style>
+  .narrative {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 4.25rem);
+    align-items: center;
+    overflow-wrap: anywhere;
+  }
+  .progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+  }
+  .kicker {
+    color: var(--accent);
+    font: 700 0.78rem/1.45 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+  .kicker span { color: #a99b84; padding-inline: 0.25rem; }
+  .kicker a { color: var(--ink-muted); text-decoration: none; }
+  .kicker a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  h1 {
+    font: 700 clamp(2.3rem, 3.8vw, 3.5rem)/1.07 var(--font-serif);
+    margin: 0.7rem 0 0;
+    text-wrap: balance;
+    letter-spacing: -0.035em;
+  }
+  .deck {
+    margin: 0.95rem 0;
+    font-size: clamp(1rem, 1.4vw, 1.14rem);
+    color: var(--ink-muted);
+    line-height: 1.52;
+    text-wrap: pretty;
+  }
+  .byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    position: relative;
+    border-top: 1px solid var(--border);
+    color: var(--ink-muted);
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+  strong { color: var(--ink); font-weight: 600; }
+  .byline > span + span::before { content: '·'; margin-inline: 0.55rem; }
+  .share {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--accent);
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    padding: 0 0 0 0.45rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  [role=status]:not(:empty) {
+    position: absolute;
+    right: 0;
+    top: 90%;
+    background: var(--ink);
+    color: var(--surface);
+    padding: 0.3rem 0.65rem;
+    border-radius: 4px;
+    z-index: 1;
+  }
+  .byline :global(textarea) { width: 100%; font: inherit; }
+  figure { margin: 0; }
+  figcaption {
+    display: flex;
+    gap: 0.25rem 1rem;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-top: 0.62rem;
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+  figcaption a { text-decoration: none; font-weight: 600; }
+  figcaption a:hover { text-decoration: underline; }
+  .credit { font: italic 1rem/1.4 var(--font-serif); color: var(--ink-muted); }
+  .reader-article-prose {
+    grid-column: 1 / -1;
+    min-width: 0;
+    width: min(100%, 44rem);
+    margin: 0 auto;
+  }
+  .reader-article-prose, .narrative {
+    font-size: clamp(1.04rem, 1.3vw, 1.1rem);
+    line-height: 1.76;
+  }
+  .reader-article-prose :global(p) { margin: 0 0 1.2em; }
+  .reader-article-prose :global(> p:first-child) {
+    font: 400 clamp(1.22rem, 1.72vw, 1.4rem)/1.57 var(--font-serif);
+  }
+  .reader-article-prose :global(blockquote p:last-child),
+  .reader-article-prose :global(> :last-child) { margin-bottom: 0; }
+  .reader-article-prose :global(blockquote) { font-size: 1.08rem; line-height: 1.6; margin: 0 0 1.3rem; }
+  @media (min-width: 58rem) {
+    .reader-article-prose { margin-top: 2rem; padding-top: 1.65rem; border-top: 3px double var(--ink); }
+  }
+  @media (width < 58rem) {
+    /* Header, opening block, clipping, then the rest of the same Markdown flow. */
+    .narrative { grid-template-columns: minmax(0, 1fr); reading-flow: grid-rows; }
+    .reader-article-prose { display: contents; }
+    header { margin-bottom: 0.85rem; }
+    figure { grid-row: 3; margin: 0 0 1.45rem; }
+    .deck { margin-block: 0.7rem; }
+    h1 { font-size: clamp(1.95rem, 7vw, 2.65rem); margin-top: 0.45rem; }
+    .byline { font-size: 0.81rem; }
+    .credit { font-size: 0.92rem; }
+    .reader-article-prose :global(> p:first-child) { font-size: 1.16rem; }
+  }
+</style>

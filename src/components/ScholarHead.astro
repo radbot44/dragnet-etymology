@@ -14,6 +14,7 @@ interface CoAuthor {
 
 interface Props {
   title: string;
+  citationTitle?: string;
   description: string;
   canonicalUrl: string;
   isArticle?: boolean;
@@ -31,6 +32,7 @@ interface Props {
 
 const {
   title,
+  citationTitle = title,
   description,
   canonicalUrl,
   isArticle = false,
@@ -70,7 +72,7 @@ const jsonLd = isArticle && pubDate
   ? {
       '@context': 'https://schema.org',
       '@type': 'ScholarlyArticle',
-      headline: title,
+      headline: citationTitle,
       description,
       author: authorsSchema.length === 1 ? authorsSchema[0] : authorsSchema,
       publisher: {
@@ -116,7 +118,7 @@ const jsonLd = isArticle && pubDate
 {isArticle && pubDate && (
   <>
     <!-- Highwire Press meta tags for Google Scholar, Zotero, and Mendeley -->
-    <meta name="citation_title" content={title} />
+    <meta name="citation_title" content={citationTitle} />
     <meta name="citation_author" content={authorCitation} />
     {coAuthors.map((ca) => (
       <meta name="citation_author" content={ca.citationName} />

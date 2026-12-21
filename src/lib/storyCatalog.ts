@@ -21,7 +21,7 @@ export function buildStoryCatalog(articles: CollectionEntry<'articles'>[], cases
       slug, href: `/cases/${slug}/`, word: data.headword, minutes: data.readingMinutes,
       date: data.pubDate.valueOf(), order: design?.order ?? -1,
       caseNumber: entry.caseNumber, ledgerSlug: entry.ledgerSlug,
-      story, scan: source.scan.hosted_path, citationHref: `/citations/${source.slug}/`,
+      story, scan: source.scan.hosted_path, citationHref: `/citations/${source.slug}/`, archiveHref: source.source_url,
       credit: story?.credit ?? `${source.source_publication.split('[')[0].trim()}, ${source.date_display}`,
       title: story?.title ?? data.title, teaser: story?.teaser ?? data.deck,
     };
@@ -32,7 +32,7 @@ export function buildStoryCatalog(articles: CollectionEntry<'articles'>[], cases
     if (!card) throw new Error(`Missing featured article ${story.slug}`);
     return card;
   });
-  return { cards, featured, ...indexCollections(bySlug) };
+  return { cards, bySlug, featured, ...indexCollections(bySlug) };
 }
 
 export type StoryCatalog = ReturnType<typeof buildStoryCatalog>;

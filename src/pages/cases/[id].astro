@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import ReferenceData from '../../components/ReferenceData.astro';
+import WordStory from '../../components/WordStory.astro';
+import StoryEvidence from '../../components/StoryEvidence.astro';
 import RelatedStories from '../../components/RelatedStories.astro';
 import { buildStoryCatalog } from '../../lib/storyCatalog';
 import { resolveReferences } from '../../lib/resolveReferences';
@@ -26,22 +28,23 @@ export async function getStaticPaths() {
   const cases = await getCollection('cases');
   const articles = await getCollection('articles');
   const articleByCase = new Map(articles.map((a) => [a.data.caseSlug, a]));
-  const { related } = buildStoryCatalog(articles, cases);
+  const { related, bySlug } = buildStoryCatalog(articles, cases);
   return cases.map((entry) => ({
     params: { id: entry.id },
     props: {
       entry,
+      card: bySlug.get(entry.id),
       articleEntry: articleByCase.get(entry.id) ?? null,
       recommendations: related(entry.id),
     },
   }));
 }
 
-const { entry, articleEntry, recommendations } = Astro.props;
+const { entry, articleEntry, card, recommendations } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await render(entry);
 const renderedArticle = articleEntry ? await render(articleEntry) : null;
 const ArticleContent = renderedArticle?.Content ?? null;
-const hasArticle = Boolean(articleEntry && ArticleContent);
+const hasArticle = Boolean(card && ArticleContent);
 const ad = articleEntry?.data ?? null;
 
 const monographHeadings = headings.filter(({ depth }) => depth <= 3);
@@ -49,11 +52,6 @@ const d = entry.data;
 const ledger = getLedgerBySlug(d.ledgerSlug);
 const stats = computeLedgerStats(ledger.citations);
 const byId = new Map(ledger.citations.map((c) => [c.id, c]));
-
-const heroCert = ad?.heroCertId ? byId.get(ad.heroCertId) ?? null : null;
-const articleFeaturedCerts = (ad?.featuredCertIds ?? [])
-  .map((id) => byId.get(id))
-  .filter((c): c is NonNullable<typeof c> => Boolean(c && c.scan.hosted_path));
 
 const caseHasClaims = hasClaimLedger(d.ledgerSlug);
 const caseClaims = getClaimsForCase(d.ledgerSlug, { includeNonActive: false });
@@ -149,8 +147,9 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
 ---
 
 <BaseLayout
-  title={`${ad ? `${d.headword}: ${ad.title}` : d.title} | ${SITE_ACRONYM}`}
-  description={ad ? ad.deck : d.subtitle}
+  title={(card?.title ?? d.title) + ' | ' + SITE_ACRONYM}
+  citationTitle={d.title}
+  description={card?.teaser ?? d.subtitle}
   isArticle={true}
   pubDate={d.pubDate}
   updatedDate={ad?.updatedDate ?? d.updatedDate}
@@ -161,7 +160,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
   keywords={d.keywords}
   journalDoi={d.journalDoi}
   pdfUrl={d.pdfUrl}
-  ogImage={heroCert?.scan.hosted_path || featuredScans[0]?.scan.hosted_path || undefined}
+  ogImage={card?.scan ?? featuredScans[0]?.scan.hosted_path ?? undefined}
 >
   <article
     id="case-article-root"
@@ -200,184 +199,21 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
       </div>
     )}
 
-    {hasArticle && ad && ArticleContent && (
-      <section id="reader-article" data-reference-scope="article" class="reader-article-panel" aria-label={`Article on ${d.headword}`}>
-        <header class="reader-article-header">
-          <div class="reader-article-kicker">
-            <span>Word Story · {d.caseNumber} · Headword: <strong>{d.headword}</strong></span>
-            <span class="badge">{ad.readingMinutes} min read</span>
-            <span class="badge badge-ver-agent_verified">
-              {stats.totalEvaluated} audited citations · {stats.hostedScans} pre-1931 scans
-            </span>
-          </div>
-          <h2 class="reader-article-title">{ad.title}</h2>
-          <p class="reader-article-deck">{ad.deck}</p>
-          <div class="reader-article-byline">
-            <span>By <strong>{ad.author}</strong></span>
-            <span>·</span>
-            <time datetime={ad.pubDate.toISOString()}>
-              Updated {(ad.updatedDate ?? ad.pubDate).toISOString().slice(0, 10)}
-            </time>
-            <span>·</span>
-            <span>Hover or tap any underlined source in the text to preview archival ink</span>
-          </div>
-        </header>
-
-        <div class="at-a-glance-strip" role="region" aria-label="Chronological milestones at a glance">
-          <div class="at-a-glance-label">Archival Trajectory at a Glance</div>
-          <ol class="at-a-glance-track">
-            {ad.atAGlanceStrip.map((step) => {
-              const stepCert = step.certId ? byId.get(step.certId) ?? null : null;
-              return (
-                <li class={`at-a-glance-step${step.isBaseline ? ' is-baseline' : ''}`}>
-                  <div class="at-a-glance-year">
-                    {stepCert ? (
-                      <a href={`/citations/${stepCert.slug}/`} data-inline-ref={stepCert.slug}>
-                        {step.year}
-                      </a>
-                    ) : (
-                      step.year
-                    )}
-                  </div>
-                  <div class="at-a-glance-title">{step.label}</div>
-                  <div class="at-a-glance-detail">{step.detail}</div>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-
-        {heroCert && heroCert.scan?.hosted_path && (
-          <figure class="reader-hero-plate">
-            <a
-              href={heroCert.scan.hosted_path}
-              aria-haspopup="dialog"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="reader-hero-img-link"
-            >
-              <img
-                src={heroCert.scan.hosted_path}
-                alt={`Three-panel archival proof plate for ${d.headword}: ${heroCert.date_display} in ${heroCert.source_publication}`}
-                loading="eager"
-              />
-            </a>
-            <figcaption class="reader-hero-caption">
-              <div>
-                <strong>Lead Archival Witness ({heroCert.date_display}):</strong>{' '}
-                {heroCert.source_publication.split('[')[0].trim()}
-                {heroCert.page_and_column ? `, ${heroCert.page_and_column}` : ''} —{' '}
-                <em>“{heroCert.short_gloss}”</em>
-              </div>
-              <div class="reader-hero-links">
-                <a href={`/citations/${heroCert.slug}/`} data-no-preview>Citation record →</a>
-                <span>·</span>
-                <a href={heroCert.scan.hosted_path} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
-                  Zoom scan
-                </a>
-                <span>·</span>
-                <a href={heroCert.source_url} target="_blank" rel="noopener noreferrer">
-                  Original archive ↗
-                </a>
-              </div>
-            </figcaption>
-          </figure>
-        )}
-
-        <div class="reader-article-prose article-prose" data-reference-prose>
+    {card && ad && ArticleContent && (
+      <section id="reader-article" data-reference-scope="article" class="reader-article-panel" aria-label="Word story">
+        <WordStory {card} author={ad.author} {canonicalUrl}>
           <ArticleContent />
-        </div>
-
-        <RelatedStories currentSlug={entry.id} related={recommendations} />
-
-        {articleFeaturedCerts.length > 0 && (
-          <section class="reader-witness-section" aria-label="Selected primary-source proof plates">
-            <div class="reader-section-head">
-              <h3>Selected Archival Ink from This Story</h3>
-              <button type="button" class="reader-link-btn" data-jump-case-view="full" data-jump-target="#primary-scans">
-                View all {stats.hostedScans} scans in Monograph →
-              </button>
-            </div>
-            <div class="reader-witness-grid">
-              {articleFeaturedCerts.map((c) => (
-                <figure class="reader-witness-card">
-                  <a href={c.scan.hosted_path!} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer" class="reader-witness-img">
-                    <img
-                      src={c.scan.hosted_path!}
-                      alt={`Archival proof scan: ${c.attested_form} (${c.date_display})`}
-                      loading="lazy"
-                    />
-                  </a>
-                  <figcaption class="reader-witness-body">
-                    <div class="reader-witness-date">{c.date_display}</div>
-                    <div class="reader-witness-source">{c.source_publication.split('[')[0].split('(')[0].trim()}</div>
-                    <p class="reader-witness-gloss">{c.short_gloss}</p>
-                    <div class="reader-witness-actions">
-                      <a href={`/citations/${c.slug}/`} data-no-preview>Citation record</a>
-                      <span>·</span>
-                      <a href={c.scan.hosted_path!} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">Zoom scan</a>
-                    </div>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {ad.mythsTested.length > 0 && (
-          <details class="myths-drawer" open>
-            <summary class="myths-drawer-summary">
-              <span>Myths &amp; Archival Ghosts Tested ({ad.mythsTested.length})</span>
-              <span class="myths-drawer-hint">Folk etymologies, dirty-OCR hallucinations &amp; misdated catalog ghosts</span>
-            </summary>
-            <div class="myths-grid">
-              {ad.mythsTested.map((m) => {
-                const mCert = byId.get(m.certId);
-                return (
-                  <div class="myth-card">
-                    <div class="myth-verdict">{m.verdict}</div>
-                    <h4 class="myth-title">{m.title}</h4>
-                    <p class="myth-summary">{m.summary}</p>
-                    {mCert && (
-                      <div class="myth-links">
-                        <a href={`/citations/${mCert.slug}/`} data-inline-ref={mCert.slug}>
-                          Inspect forensic ruling ({mCert.date_display}) →
-                        </a>
-                        {mCert.scan?.hosted_path && (
-                          <>
-                            <span>·</span>
-                            <a href={mCert.scan.hosted_path} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
-                              Zoom scan
-                            </a>
-                          </>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </details>
-        )}
-
-        <div class="reader-handoff-bar">
-          <div>
-            <strong>Inspect the Underlying Forensic Apparatus</strong>
-            <p>
-              Every date and quotation in this article is backed by {claimStats.activeClaims} SHA-256 fingerprinted
-              claims, {stats.totalEvaluated} audited citation records, and {stats.hostedScans} pre-1931 proof plates.
-            </p>
-          </div>
-          <div class="reader-handoff-actions">
-            <button type="button" class="copy-btn" data-set-case-view="full">
-              Open Forensic Monograph →
-            </button>
-            {dictionarySlips.length > 0 && (
-              <button type="button" class="slip-copy-btn" data-set-case-view="slips">
-                Lexicographer Slips ({dictionarySlips.length})
-              </button>
-            )}
-          </div>
+        </WordStory>
+        <div class="story-notes">
+          <StoryEvidence
+            article={ad}
+            clippingId={card.story?.citation}
+            citations={byId}
+            {stats}
+            claims={claimStats.activeClaims}
+            slips={dictionarySlips.length}
+          />
+          <RelatedStories currentSlug={entry.id} related={recommendations} />
         </div>
       </section>
     )}
@@ -914,6 +750,11 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
         root.classList.toggle('is-slip-view', mode === 'slips');
         if (mode === 'article') root.dispatchEvent(new Event('story-opened'));
 
+        for (const link of document.querySelectorAll('[data-case-nav]')) {
+          if (link.dataset.caseNav === mode) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+
         for (const btn of buttons) {
           btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-case-view') === mode));
         }
@@ -960,18 +801,6 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
           btn.addEventListener('click', () => {
             setMode(btn.getAttribute('data-set-case-view') || defaultView, true);
             window.scrollTo({ top: 0, behavior: 'instant' });
-          });
-        }
-
-        for (const jumpBtn of Array.from(root.querySelectorAll('[data-jump-case-view]'))) {
-          jumpBtn.addEventListener('click', () => {
-            const targetMode = jumpBtn.getAttribute('data-jump-case-view') || 'full';
-            const targetHash = jumpBtn.getAttribute('data-jump-target') || '';
-            setMode(targetMode, true);
-            if (targetHash) {
-              const el = document.querySelector(targetHash);
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }
           });
         }
       }

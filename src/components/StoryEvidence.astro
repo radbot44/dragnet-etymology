@@ -1,0 +1,156 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { CitationRecord, LedgerStats } from '../lib/ledgers';
+
+interface Props {
+  article: CollectionEntry<'articles'>['data'];
+  clippingId?: string;
+  citations: ReadonlyMap<string, CitationRecord>;
+  stats: LedgerStats;
+  claims: number;
+  slips: number;
+}
+
+const { article, clippingId, citations, stats, claims, slips } = Astro.props;
+// The editor's clipping may use a different witness from the author's lead.
+const plates = [...new Set([clippingId ?? article.heroCertId, article.heroCertId, ...article.featuredCertIds])]
+  .map(id => citations.get(id))
+  .filter((c): c is CitationRecord => Boolean(c?.scan.hosted_path));
+const updated = article.updatedDate && article.updatedDate > article.pubDate;
+const date = updated ? article.updatedDate! : article.pubDate;
+---
+
+<section class="evidence" aria-labelledby="story-evidence">
+  <header>
+    <h2 id="story-evidence">Behind the story</h2>
+    <span>
+      {updated ? 'Updated' : 'Published'}{' '}
+      <time datetime={date.toISOString().slice(0, 10)}>{date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}</time>
+    </span>
+  </header>
+
+  <ol aria-label="Story timeline">
+    {article.atAGlanceStrip.map(step => {
+      const record = step.certId && citations.get(step.certId);
+      return (
+        <li>
+          <div class="year">
+            {record
+              ? <a href={`/citations/${record.slug}/`} data-inline-ref={record.slug}>{step.year}</a>
+              : step.year}
+          </div>
+          <strong>{step.label}</strong>
+          {step.isBaseline && <span class="baseline">Dictionary baseline</span>}
+          <p>{step.detail}</p>
+        </li>
+      );
+    })}
+  </ol>
+
+  <details>
+    <summary>Original pages from this story ({plates.length})</summary>
+    <div class="plates">
+      {plates.map(c => (
+        <figure>
+          <a href={c.scan.hosted_path!} aria-haspopup="dialog" class="page">
+            <img src={c.scan.hosted_path!} alt={`Zoom scan of ${c.attested_form}, ${c.date_display}`} loading="lazy" />
+          </a>
+          <figcaption>
+            <div class="year">{c.date_display}</div>
+            <strong>{c.source_publication.split('[')[0].trim()}</strong>
+            {c.page_and_column && <p>{c.page_and_column}</p>}
+            <p>{c.short_gloss}</p>
+            <div class="links">
+              <a href={`/citations/${c.slug}/`} data-no-preview>Citation record →</a>
+              <a href={c.source_url} target="_blank" rel="noopener noreferrer">Original archive ↗</a>
+            </div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="all-scans"><a href="?view=monograph#primary-scans">All scans from the investigation →</a></p>
+  </details>
+
+  {article.mythsTested.length > 0 && (
+    <details>
+      <summary>Myths and false leads ({article.mythsTested.length})</summary>
+      {article.mythsTested.map(myth => {
+        const c = citations.get(myth.certId);
+        return (
+          <section class="myth">
+            <h3>{myth.title}</h3>
+            <strong>{myth.verdict}</strong>
+            <p>{myth.summary}</p>
+            {c && (
+              <div class="links">
+                <a href={`/citations/${c.slug}/`} data-inline-ref={c.slug}>Inspect the evidence ({c.date_display})</a>
+                {c.scan.hosted_path && <a href={c.scan.hosted_path} aria-haspopup="dialog">Zoom scan</a>}
+              </div>
+            )}
+          </section>
+        );
+      })}
+    </details>
+  )}
+
+  <nav class="links" aria-label="Explore the research">
+    <a href="?view=monograph">Read the monograph →</a>
+    {slips > 0 && <a href="?view=slips">Slips ({slips})</a>}
+    <a href="?view=monograph#reuse-kit-heading">Cite or reuse</a>
+  </nav>
+  <p class="totals">
+    Full investigation · {stats.totalEvaluated} citations · {stats.hostedScans} scans · {claims} active claims
+  </p>
+</section>
+
+<style>
+  .evidence { margin-top: 2.6rem; border-top: 3px double var(--ink); padding-top: 1.4rem; overflow-wrap: anywhere; }
+  header, .links { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.45rem 1.2rem; }
+  header { justify-content: space-between; color: var(--ink-muted); font-size: 0.85rem; }
+  h2 { color: var(--ink); margin: 0; font: 700 clamp(1.55rem, 3vw, 1.95rem)/1.18 var(--font-serif); }
+  ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); list-style: none; margin: 1.5rem 0; padding: 0; gap: 1.2rem; }
+  /* Long timelines read across balanced rows, then down a single rail on phones. */
+  @media (min-width: 58rem) {
+    ol:has(> :nth-child(6)) { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (40rem < width < 58rem) {
+    ol { grid-template-columns: repeat(3, 1fr); }
+    ol:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
+  }
+  li { border-top: 1px solid var(--border); padding-top: 0.7rem; position: relative; }
+  li::before { content: ''; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .year { font: 700 0.83rem/1.4 var(--font-mono); color: var(--accent); margin-bottom: 0.32rem; }
+  strong { display: block; line-height: 1.35; font-size: 0.94rem; }
+  .baseline { font: italic 0.92rem var(--font-serif); }
+  p { margin: 0.35rem 0 0; color: var(--ink-muted); line-height: 1.5; font-size: 0.89rem; }
+  details { border-block-start: 1px solid var(--border); }
+  details:last-of-type { border-block-end: 1px solid var(--border); }
+  summary { cursor: pointer; font-size: 0.98rem; font-weight: 600; padding-block: 0.85rem; }
+  summary:hover, summary::marker, .myth strong { color: var(--accent); }
+  .plates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.5rem; padding-block: 0.35rem 1.5rem; }
+  figure { margin: 0; }
+  .page { display: block; cursor: zoom-in; margin-bottom: 0.8rem; }
+  .page img { width: 100%; aspect-ratio: 16 / 11; object-fit: contain; background: var(--surface-alt); display: block; border: 1px solid var(--border); }
+  .all-scans { margin: 0 0 1rem; }
+  .myth { max-width: 72ch; padding-bottom: 1.45rem; }
+  h3 { font: 700 1.22rem/1.3 var(--font-serif); margin: 0 0 0.5rem; }
+  .links { font-size: 0.86rem; margin-top: 0.65rem; font-weight: 600; text-underline-offset: 0.22em; }
+  nav.links { font-size: 0.95rem; margin-top: 1.25rem; }
+  .totals { font-size: 0.85rem; }
+  @media (max-width: 40rem) {
+    ol { grid-template-columns: 1fr; gap: 0; }
+    /* Long timelines read across balanced rows, then down a single rail on phones. */
+  @media (min-width: 58rem) {
+    ol:has(> :nth-child(6)) { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (40rem < width < 58rem) {
+    ol { grid-template-columns: repeat(3, 1fr); }
+    ol:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
+  }
+  li { border-top: none; border-left: 1px solid var(--border); padding: 0 0 1.2rem 1.1rem; margin-left: 0.25rem; }
+    li:last-child { border-color: transparent; padding-bottom: 0; }
+    li::before { left: -4px; top: 0.32rem; }
+    .year { margin-bottom: 0.15rem; }
+    li p { margin-top: 0.16rem; }
+  }
+</style>

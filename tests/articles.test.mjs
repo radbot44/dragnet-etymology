@@ -8,6 +8,7 @@ import { validateSite } from '../scripts/validate-site.mjs';
 import { articleStories, featuredStories } from '../src/lib/featuredStories.ts';
 import { collections, indexCollections } from '../src/lib/storyCollections.ts';
 import { pickStory, rememberStory, storyPaths, wordGroups } from '../src/lib/storyDiscovery.ts';
+import { shareText } from '../src/components/shareText.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -87,6 +88,39 @@ test('surprises skip recent visits and visible suggestions, even after a repeat 
     if (original) Object.defineProperty(globalThis, 'sessionStorage', original);
     else delete globalThis.sessionStorage;
   }
+});
+
+test('story and slip sharing respects cancellation and only copies when requested or sharing fails', async (t) => {
+  const url = 'https://example.org/cases/gimmick/';
+  const title = 'A Word Story';
+  const status = { textContent: '' };
+  const copies = [];
+  const shares = [];
+  const browser = {
+    clipboard: { writeText: async text => copies.push(text) },
+    share: async data => shares.push(data),
+  };
+  for (const [name, value] of Object.entries({ navigator: browser, document: { title } })) {
+    const original = Object.getOwnPropertyDescriptor(globalThis, name);
+    t.after(() => {
+      if (original) Object.defineProperty(globalThis, name, original);
+      else delete globalThis[name];
+    });
+    Object.defineProperty(globalThis, name, { configurable: true, value });
+  }
+  t.mock.method(globalThis, 'setTimeout', () => {});
+  await shareText(url, status, true);
+  assert.deepEqual(shares, [{ url, title }]);
+  browser.share = async () => { throw new DOMException('Cancelled', 'AbortError'); };
+  await shareText(url, status, true);
+  assert.deepEqual(copies, []);
+  browser.share = async () => { throw new DOMException('Unavailable', 'NotAllowedError'); };
+  await shareText(url, status, true);
+  assert.equal(status.textContent, 'Link copied');
+  browser.share = async data => shares.push(data);
+  await shareText('Citation text', status);
+  assert.deepEqual(copies, [url, 'Citation text']);
+  assert.equal(shares.length, 1);
 });
 
 test('homepage and directory stories have distinct articles, linked scans and valid clipping bounds', () => {
