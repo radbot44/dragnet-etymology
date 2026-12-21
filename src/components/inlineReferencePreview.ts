@@ -2,36 +2,213 @@ import { formatReference, readingOrder, referenceSlug, type PreviewCitation } fr
 import { createReferenceStore } from './referenceStore';
 
 const preview = document.querySelector<HTMLDialogElement>('#inline-ref-popover');
+const pins = document.querySelector<HTMLElement>('.reference-pins');
 const main = document.querySelector('main');
-if (preview && main) initPreview(preview, main);
 
 interface Entry { slug: string }
 
-function initPreview(dialog: HTMLDialogElement, root: HTMLElement) {
-  const { records, templates, load } = createReferenceStore();
-  const status = dialog.querySelector<HTMLElement>('#irp-status')!;
-  let revision = 0;
-  const openViewer = () => document.querySelector<HTMLDialogElement>('#scan-viewer[open]');
-  const pin = dialog.querySelector<HTMLButtonElement>('#irp-pin')!;
-  const copy = dialog.querySelector<HTMLButtonElement>('#irp-copy')!;
-  const copyLabel = copy.querySelector('span')!;
-  const manual = dialog.querySelector<HTMLLabelElement>('#irp-manual')!;
-  const close = dialog.querySelector<HTMLButtonElement>('#irp-close')!;
-  const body = dialog.querySelector<HTMLElement>('.inline-ref-body')!;
-  const back = dialog.querySelector<HTMLButtonElement>('#irp-back')!;
-  const claimPanel = dialog.querySelector<HTMLElement>('#irp-claim')!;
-  const citationPanel = dialog.querySelector<HTMLElement>('#irp-citation')!;
-  const meta = dialog.querySelector('#irp-meta')!;
-  const source = dialog.querySelector('#irp-source')!;
-  const quote = dialog.querySelector('#irp-quote')!;
-  const scan = dialog.querySelector<HTMLButtonElement>('#irp-img-wrap')!;
-  const image = dialog.querySelector<HTMLImageElement>('#irp-img')!;
-  const record = dialog.querySelector<HTMLAnchorElement>('#irp-record')!;
-  const archive = dialog.querySelector<HTMLAnchorElement>('#irp-archive')!;
-  const previous = dialog.querySelector<HTMLButtonElement>('#irp-prev')!;
-  const next = dialog.querySelector<HTMLButtonElement>('#irp-next')!;
-  const count = dialog.querySelector('#irp-count')!;
+const HOVER_DELAY = 250;
+if (preview && main && pins) initPreview(preview, main, pins);
+
+function openViewer() {
+  return document.querySelector<HTMLDialogElement>('#scan-viewer[open]');
+}
+
+function initPreview(first: HTMLDialogElement, root: HTMLElement, pins: HTMLElement) {
+  const store = createReferenceStore();
+  const blank = first.cloneNode(true) as HTMLDialogElement;
   const useModal = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 640px)');
+  let floating: ReturnType<typeof createPanel> = makePanel(first);
+
+  // Move the live instance into the rail, preserving its claim trail, scroll
+  // and pending request. Only the floating instance owns the trigger ID.
+  function makePanel(dialog: HTMLDialogElement) {
+    const panel = createPanel(dialog, store, pins);
+    panel.pin.addEventListener('click', ev => {
+      cancelHover();
+      const keyboard = !ev.detail;
+      if (panel === floating) {
+        panel.setPinned(true);
+        dialog.removeAttribute('id');
+        pins.prepend(dialog);
+        pins.scrollTop = 0;
+        const fresh = blank.cloneNode(true) as HTMLDialogElement;
+        pins.after(fresh);
+        floating = makePanel(fresh);
+      } else {
+        if (!panel.trigger?.isConnected || !panel.trigger.getClientRects().length) {
+          panel.dismiss();
+          return;
+        }
+        floating.dialog.close();
+        floating.dialog.remove();
+        floating = panel;
+        dialog.id = blank.id;
+        pins.after(dialog);
+        panel.setPinned(false);
+        panel.followLink();
+        if (!keyboard) panel.scheduleClose();
+      }
+      if (keyboard) panel.pin.focus({ preventScroll: true });
+    });
+    dialog.addEventListener('keydown', ev => {
+      if (ev.key !== 'Escape' || panel === floating || openViewer()) return;
+      ev.stopPropagation();
+      panel.escapePreview();
+    });
+    return panel;
+  }
+
+  // Resolve neighbors from the current results, including newly inserted
+  // drawers. Ignore hidden pages, inactive story cards and other reading modes.
+  const scope = (link: HTMLAnchorElement) => link.closest<HTMLElement>('[data-reference-scope]')?.dataset.referenceScope;
+  function sequence(link: HTMLAnchorElement, slug: string) {
+    const prefix = slug.split('-')[0];
+    const group = scope(link);
+    const prose: Entry[] = [];
+    const all: Entry[] = [];
+    for (const anchor of root.querySelectorAll<HTMLAnchorElement>(`a[data-inline-ref^="${prefix}-"]:not([hidden] *)`)) {
+      if (scope(anchor) !== group || !anchor.getClientRects().length) continue;
+      const entry = { slug: anchor.dataset.inlineRef! };
+      all.push(entry);
+      if (anchor.closest('[data-reference-prose]')) prose.push(entry);
+    }
+    return readingOrder(prose, [...all, { slug }]);
+  }
+
+  function enhance(node: Element) {
+    if (node.closest('[hidden], dialog')) return;
+    const selector = 'a[href]:not([hidden] *, dialog *, [aria-controls], [data-no-preview], [data-scan-viewer], [download])';
+    const links = node instanceof HTMLAnchorElement && node.matches(selector)
+      ? [node] : node.querySelectorAll<HTMLAnchorElement>(selector);
+    for (const link of links) {
+      const slug = link.dataset.inlineRef || referenceSlug(link, location.origin);
+      if (!slug) continue;
+      link.dataset.inlineRef = slug;
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.setAttribute('aria-controls', blank.id);
+      link.setAttribute('aria-expanded', 'false');
+    }
+  }
+  enhance(root);
+  new MutationObserver(changes => {
+    for (const change of changes) {
+      if (change.type === 'attributes' && change.target instanceof HTMLElement && !change.target.hidden) {
+        enhance(change.target);
+      }
+      for (const node of change.addedNodes) if (node instanceof Element) enhance(node);
+    }
+    const { trigger } = floating;
+    if (trigger && (!trigger.isConnected || trigger.closest('[hidden]'))) floating.dismiss();
+  }).observe(root, { subtree: true, childList: true, attributeFilter: ['hidden'] });
+
+  function triggerLink(event: MouseEvent) {
+    return event.target instanceof Element
+      ? event.target.closest<HTMLAnchorElement>('a[aria-controls="inline-ref-popover"]') : null;
+  }
+  let pendingLink: HTMLAnchorElement | null = null;
+  let hoverTimer = 0;
+  function cancelHover() {
+    clearTimeout(hoverTimer);
+    pendingLink = null;
+  }
+  function selectingText() {
+    return window.getSelection()?.isCollapsed === false;
+  }
+  function show(link: HTMLAnchorElement, event: MouseEvent, modal: boolean) {
+    floating.show(link, event, modal, sequence(link, link.dataset.inlineRef!));
+  }
+  root.addEventListener('pointerover', ev => {
+    if (openViewer() || ev.pointerType === 'touch' || ev.buttons || useModal.matches || selectingText()) return;
+    const link = triggerLink(ev);
+    if (!link || link.contains(ev.relatedTarget as Node | null)) return;
+    if (link === floating.trigger && floating.dialog.classList.contains('is-visible')) {
+      floating.keepOpen();
+      return;
+    }
+    cancelHover();
+    pendingLink = link;
+    hoverTimer = window.setTimeout(() => {
+      pendingLink = null;
+      if (link.matches(':hover') && !selectingText() && !openViewer() && !useModal.matches) show(link, ev, false);
+    }, HOVER_DELAY);
+  });
+  root.addEventListener('pointerout', ev => {
+    const link = triggerLink(ev);
+    if (!link || link.contains(ev.relatedTarget as Node | null)) return;
+    if (link === pendingLink) cancelHover();
+    if (link === floating.trigger) floating.scheduleClose();
+  });
+  document.addEventListener('pointerdown', cancelHover, true);
+  document.addEventListener('pointercancel', cancelHover);
+  document.addEventListener('selectionchange', () => {
+    if (!selectingText()) return;
+    cancelHover();
+    if (root.contains(window.getSelection()?.anchorNode ?? null)) floating.dismiss();
+  });
+  root.addEventListener('click', ev => {
+    if (ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const link = triggerLink(ev);
+    if (!link) return;
+    cancelHover();
+    if (ev.detail && selectingText()) {
+      ev.preventDefault();
+      return;
+    }
+    const modal = useModal.matches || ('pointerType' in ev && ev.pointerType === 'touch');
+    if (!modal && ev.detail && floating.trigger === link && floating.dialog.open) return;
+    ev.preventDefault();
+    show(link, ev, modal);
+  });
+
+  window.addEventListener('scroll', () => floating.followLink(), { passive: true, capture: true });
+  window.addEventListener('resize', () => floating.followLink());
+  useModal.addEventListener('change', () => {
+    cancelHover();
+    if (floating.dialog.open) openViewer()?.close();
+    floating.dismiss();
+  });
+  document.addEventListener('keydown', ev => {
+    if (ev.key !== 'Escape' || openViewer()) return;
+    cancelHover();
+    if (floating.dialog.open && !floating.dialog.matches(':modal')) floating.escapePreview();
+  });
+  document.addEventListener('click', ev => {
+    const { dialog, trigger } = floating;
+    if (!dialog.open || openViewer() || !(ev.target instanceof Node) || trigger?.contains(ev.target)) return;
+    if (ev.target === dialog) {
+      const rect = dialog.getBoundingClientRect();
+      if (ev.clientX < rect.left || ev.clientX > rect.right ||
+          ev.clientY < rect.top || ev.clientY > rect.bottom) floating.dismiss();
+    } else if (!ev.composedPath().includes(dialog)) {
+      floating.dismiss();
+    }
+  });
+}
+
+function createPanel(dialog: HTMLDialogElement, store: ReturnType<typeof createReferenceStore>, pins: HTMLElement) {
+  const { records, templates, load } = store;
+  const status = dialog.querySelector<HTMLElement>('.irp-status')!;
+  let revision = 0;
+  const pin = dialog.querySelector<HTMLButtonElement>('.irp-pin')!;
+  const copy = dialog.querySelector<HTMLButtonElement>('.irp-copy')!;
+  const copyLabel = copy.querySelector('span')!;
+  const manual = dialog.querySelector<HTMLLabelElement>('.irp-manual')!;
+  const close = dialog.querySelector<HTMLButtonElement>('.irp-close')!;
+  const body = dialog.querySelector<HTMLElement>('.inline-ref-body')!;
+  const back = dialog.querySelector<HTMLButtonElement>('.irp-back')!;
+  const claimPanel = dialog.querySelector<HTMLElement>('.irp-claim')!;
+  const citationPanel = dialog.querySelector<HTMLElement>('.irp-citation')!;
+  const meta = dialog.querySelector('.irp-meta')!;
+  const source = dialog.querySelector('.irp-source')!;
+  const quote = dialog.querySelector('.irp-quote')!;
+  const scan = dialog.querySelector<HTMLButtonElement>('.irp-img-wrap')!;
+  const image = dialog.querySelector<HTMLImageElement>('.irp-img')!;
+  const record = dialog.querySelector<HTMLAnchorElement>('.irp-record')!;
+  const archive = dialog.querySelector<HTMLAnchorElement>('.irp-archive')!;
+  const previous = dialog.querySelector<HTMLButtonElement>('.irp-prev')!;
+  const next = dialog.querySelector<HTMLButtonElement>('.irp-next')!;
+  const count = dialog.querySelector('.irp-count')!;
 
   // Browsing inside the modal must not change the original focus/scroll target.
   let trigger: HTMLAnchorElement | null = null;
@@ -59,14 +236,16 @@ function initPreview(dialog: HTMLDialogElement, root: HTMLElement) {
     dialog.classList.toggle('is-pinned', value);
     pin.setAttribute('aria-pressed', String(value));
     pin.querySelector('span')!.textContent = value ? 'Unpin' : 'Pin';
+    trigger?.setAttribute('aria-expanded', String(!value));
     pin.title = value ? 'Return preview to the reference' : 'Keep this reference visible while reading';
     dialog.removeAttribute('style');
   }
 
   function reset() {
-    setPinned(false);
+    clearTimeout(copyTimer);
+    if (pinned()) dialog.remove();
     dialog.classList.remove('is-visible');
-    trigger?.setAttribute('aria-expanded', 'false');
+    if (!pinned()) trigger?.setAttribute('aria-expanded', 'false');
     trigger = null;
     trail.length = 0;
     order = [];
@@ -106,7 +285,9 @@ function initPreview(dialog: HTMLDialogElement, root: HTMLElement) {
     const fragment = trigger.getClientRects()[linkLine] || rect;
     const edge = 12;
     const gap = 8;
-    const left = Math.max(edge, Math.min(fragment.left, width - dialog.offsetWidth - edge));
+    const rail = pins.getBoundingClientRect();
+    const right = rail.width && rail.left >= dialog.offsetWidth + 2 * edge ? rail.left : width;
+    const left = Math.max(edge, Math.min(fragment.left, right - dialog.offsetWidth - edge));
     const below = height - rect.bottom - gap - edge;
     const above = rect.top - gap - edge;
     const fullHeight = dialog.offsetHeight + body.scrollHeight - body.clientHeight;
@@ -224,7 +405,7 @@ function initPreview(dialog: HTMLDialogElement, root: HTMLElement) {
     render(item);
   }
 
-  function show(link: HTMLAnchorElement, event: MouseEvent, modal: boolean) {
+  function show(link: HTMLAnchorElement, event: MouseEvent, modal: boolean, orderForLink: Entry[]) {
     keepOpen();
     if (dialog.open && modal !== dialog.matches(':modal')) {
       dialog.close();
@@ -234,7 +415,7 @@ function initPreview(dialog: HTMLDialogElement, root: HTMLElement) {
     trigger = link;
     trail.length = 0;
     const slug = link.dataset.inlineRef!;
-    order = sequence(link, slug);
+    order = orderForLink;
     trigger.setAttribute('aria-expanded', 'true');
     render(order.find(item => item.slug === slug)!);
     dialog.removeAttribute('style');
@@ -254,78 +435,6 @@ function initPreview(dialog: HTMLDialogElement, root: HTMLElement) {
     dialog.classList.add('is-visible');
   }
 
-  // Resolve neighbors from the current results, including newly inserted
-  // drawers. Ignore hidden pages, inactive story cards and other reading modes.
-  const scope = (link: HTMLAnchorElement) => link.closest<HTMLElement>('[data-reference-scope]')?.dataset.referenceScope;
-  function sequence(link: HTMLAnchorElement, slug: string) {
-    const prefix = slug.split('-')[0];
-    const group = scope(link);
-    const prose: Entry[] = [];
-    const all: Entry[] = [];
-    for (const anchor of root.querySelectorAll<HTMLAnchorElement>(`a[data-inline-ref^="${prefix}-"]:not([hidden] *)`)) {
-      if (scope(anchor) !== group || !anchor.getClientRects().length) continue;
-      const entry = { slug: anchor.dataset.inlineRef! };
-      all.push(entry);
-      if (anchor.closest('[data-reference-prose]')) prose.push(entry);
-    }
-    return readingOrder(prose, [...all, { slug }]);
-  }
-
-  function enhance(node: Element) {
-    if (node.closest('[hidden], dialog')) return;
-    const selector = 'a[href]:not([hidden] *, dialog *, [aria-controls], [data-no-preview], [data-scan-viewer], [download])';
-    const links = node instanceof HTMLAnchorElement && node.matches(selector)
-      ? [node] : node.querySelectorAll<HTMLAnchorElement>(selector);
-    for (const link of links) {
-      const slug = link.dataset.inlineRef || referenceSlug(link, location.origin);
-      if (!slug) continue;
-      link.dataset.inlineRef = slug;
-      link.setAttribute('aria-haspopup', 'dialog');
-      link.setAttribute('aria-controls', dialog.id);
-      link.setAttribute('aria-expanded', 'false');
-    }
-  }
-  enhance(root);
-  new MutationObserver(changes => {
-    for (const change of changes) {
-      if (change.type === 'attributes' && change.target instanceof HTMLElement && !change.target.hidden) {
-        enhance(change.target);
-      }
-      for (const node of change.addedNodes) if (node instanceof Element) enhance(node);
-    }
-    if (trigger && (!trigger.isConnected || trigger.closest('[hidden]'))) dismiss();
-  }).observe(root, { subtree: true, childList: true, attributeFilter: ['hidden'] });
-
-  function triggerLink(event: MouseEvent) {
-    return event.target instanceof Element
-      ? event.target.closest<HTMLAnchorElement>('a[aria-controls="inline-ref-popover"]') : null;
-  }
-  root.addEventListener('pointerover', ev => {
-    if (pinned() || openViewer() || ev.pointerType === 'touch' || useModal.matches) return;
-    const link = triggerLink(ev);
-    if (link && !link.contains(ev.relatedTarget as Node | null)) show(link, ev, false);
-  });
-  root.addEventListener('pointerout', ev => {
-    if (trigger && triggerLink(ev) === trigger && !trigger.contains(ev.relatedTarget as Node | null)) scheduleClose();
-  });
-  root.addEventListener('click', ev => {
-    if (ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-    const link = triggerLink(ev);
-    if (!link) return;
-    const modal = useModal.matches || ('pointerType' in ev && ev.pointerType === 'touch');
-    if (!modal && ev.detail && trigger === link && dialog.open) return;
-    ev.preventDefault();
-    show(link, ev, modal);
-  });
-
-  pin.addEventListener('click', (ev) => {
-    setPinned(!pinned());
-    positionPreview();
-    if (!pinned() && ev.detail) {
-      pin.blur();
-      if (!dialog.matches(':hover') && !trigger?.matches(':hover')) scheduleClose();
-    }
-  });
   previous.addEventListener('click', () => browse(-1));
   next.addEventListener('click', () => browse(1));
   copy.addEventListener('click', async () => {
@@ -350,13 +459,6 @@ function initPreview(dialog: HTMLDialogElement, root: HTMLElement) {
     }
   });
 
-  // Monograph tables can also scroll independently of the page.
-  window.addEventListener('scroll', followLink, { passive: true, capture: true });
-  window.addEventListener('resize', followLink);
-  useModal.addEventListener('change', () => {
-    if (dialog.open && !pinned()) openViewer()?.close();
-    dismiss();
-  });
   dialog.addEventListener('pointerenter', keepOpen);
   dialog.addEventListener('pointerleave', scheduleClose);
   dialog.addEventListener('focusin', keepOpen);
@@ -365,7 +467,7 @@ function initPreview(dialog: HTMLDialogElement, root: HTMLElement) {
   });
   close.addEventListener('click', dismiss);
   dialog.addEventListener('close', () => {
-    if (!dialog.open) reset();
+    if (!dialog.open && trigger) reset();
   });
   function escapePreview() {
     if (trail.length) returnToClaim();
@@ -375,19 +477,8 @@ function initPreview(dialog: HTMLDialogElement, root: HTMLElement) {
     ev.preventDefault();
     escapePreview();
   });
-  document.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Escape' && dialog.open && !dialog.matches(':modal') && !openViewer()) escapePreview();
-  });
-  document.addEventListener('click', (ev) => {
-    if (!dialog.open || pinned() || openViewer() || !(ev.target instanceof Node) || trigger?.contains(ev.target)) return;
-    if (ev.target === dialog) {
-      const rect = dialog.getBoundingClientRect();
-      if (ev.clientX < rect.left || ev.clientX > rect.right ||
-          ev.clientY < rect.top || ev.clientY > rect.bottom) dismiss();
-    } else if (!ev.composedPath().includes(dialog)) {
-      // Following a premise can replace the clicked node before this event
-      // reaches document. Its original event path still includes the dialog.
-      dismiss();
-    }
-  });
+  return {
+    dialog, pin, setPinned, show, dismiss, followLink, scheduleClose, keepOpen, escapePreview,
+    get trigger() { return trigger; },
+  };
 }

@@ -1906,17 +1906,43 @@ a[data-inline-ref^="clm-"]:is(:hover, [aria-expanded="true"]) { background: #e3e
 .inline-ref-popover[data-evidence] { width: min(92vw, 428px); }
 .inline-ref-popover[data-kind="claim"] { border-color: var(--claim-ink); }
 .inline-ref-popover[data-kind="claim"] :is(.inline-ref-tools, .inline-ref-nav) button,
-#irp-back { color: var(--claim-ink); }
+.irp-back { color: var(--claim-ink); }
 .inline-ref-popover[data-kind="claim"] :is(.inline-ref-tools, .inline-ref-nav) button:enabled:hover,
-.inline-ref-popover[data-kind="claim"] #irp-pin[aria-pressed="true"] { background: #e3edf3; }
+.inline-ref-popover[data-kind="claim"] .irp-pin[aria-pressed="true"] { background: #e3edf3; }
 
-.inline-ref-popover.is-pinned {
+/* A single scroll container keeps independently pinned cards accessible
+   without intercepting clicks in the rest of the page. */
+.reference-pins {
+  position: fixed;
+  z-index: 59;
   inset: 1rem 1rem auto auto;
+  max-height: calc(100dvh - 2rem);
+  display: grid;
+  gap: 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px #1b191622;
 }
-
-/* Leave room to read below the pin when the right margin is narrow. */
+.reference-pins:empty { display: none; }
+.reference-pins .inline-ref-popover[open] {
+  position: relative;
+  width: min(428px, 42vw);
+  max-height: min(72dvh, calc(100dvh - 2rem));
+  box-shadow: none;
+}
+.reference-pins .inline-ref-popover:not(:only-child) {
+  max-height: calc(50dvh - 1.5rem);
+}
+.reference-pins .inline-ref-body { overscroll-behavior: auto; }
+/* On narrower screens leave a reading area below the rail, even when
+   the page has too little right margin for an entire card. */
 @media (max-width: 1320px) {
-  .inline-ref-popover.is-pinned { max-height: 50dvh; }
+  .reference-pins { max-height: 55dvh; }
+  .reference-pins .inline-ref-popover[open] { max-height: 50dvh; }
+}
+@media (hover: none), (pointer: coarse), (max-width: 640px) {
+  .reference-pins { display: none; }
 }
 
 .inline-ref-body {
@@ -1962,7 +1988,7 @@ html:has(.inline-ref-popover:modal) {
   .inline-ref-popover:not(.is-visible) {
     transform: translateY(4px);
   }
-  .inline-ref-popover[data-evidence] #irp-citation,
+  .inline-ref-popover[data-evidence] .irp-citation,
   .inline-ref-popover .claim-preview {
     animation: reference-in 140ms ease-out;
   }
@@ -1989,7 +2015,7 @@ html:has(.inline-ref-popover:modal) {
 .inline-ref-popover:modal .inline-ref-nav,
 .inline-ref-popover[data-kind="claim"] .inline-ref-nav,
 .inline-ref-popover[data-evidence] .inline-ref-nav { display: flex; }
-.inline-ref-popover:modal #irp-pin { display: none; }
+.inline-ref-popover:modal .irp-pin { display: none; }
 
 .inline-ref-tools button, .inline-ref-nav button {
   display: inline-flex;
@@ -2009,22 +2035,22 @@ html:has(.inline-ref-popover:modal) {
 .inline-ref-popover:modal button { min-height: 44px; }
 .inline-ref-tools button:hover,
 .inline-ref-nav button:enabled:hover,
-#irp-pin[aria-pressed="true"] { background: var(--accent-soft); }
+.irp-pin[aria-pressed="true"] { background: var(--accent-soft); }
 .inline-ref-nav button:disabled { color: var(--ink-muted); opacity: 0.55; cursor: default; }
-#irp-close { margin-left: auto; font-size: 1rem; color: var(--ink); }
+.irp-close { margin-left: auto; font-size: 1rem; color: var(--ink); }
 .inline-ref-tools { flex-wrap: wrap; }
-#irp-back { font-weight: 700; }
+.irp-back { font-weight: 700; }
 @media (max-width: 420px) {
   .inline-ref-tools button { font-size: 0.74rem; padding-inline: 0.25rem; }
 }
-.inline-ref-popover:modal #irp-close { min-width: 44px; }
+.inline-ref-popover:modal .irp-close { min-width: 44px; }
 
-#irp-manual {
+.irp-manual {
   display: block;
   font-size: 0.8rem;
   margin-bottom: 0.55rem;
 }
-#irp-manual textarea { width: 100%; font: inherit; }
+.irp-manual textarea { width: 100%; font: inherit; }
 
 .inline-ref-pop-meta {
   font-family: var(--font-mono);
@@ -2138,7 +2164,7 @@ html:has(.inline-ref-popover:modal) {
 .claim-preview .witnesses b { font: 700 0.76rem var(--font-mono); text-decoration: underline dotted; }
 .claim-preview .witnesses .imprint { display: block; font-size: 0.8rem; color: var(--ink-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
-#irp-status {
+.irp-status {
   display: grid;
   gap: 0.45rem;
   font-size: 0.86rem;

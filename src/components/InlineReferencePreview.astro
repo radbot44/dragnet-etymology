@@ -1,48 +1,49 @@
+<aside class="reference-pins" aria-label="Pinned references"></aside>
 <dialog id="inline-ref-popover" class="inline-ref-popover" aria-label="Reference preview">
   <div class="inline-ref-tools">
-    <button type="button" id="irp-back" hidden>← Back to claim</button>
-    <button type="button" id="irp-pin" aria-pressed="false" title="Keep this reference visible while reading">
+    <button type="button" class="irp-back" hidden>← Back to claim</button>
+    <button type="button" class="irp-pin" aria-pressed="false" title="Keep this reference visible while reading">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M7 3h10M9 3l-1 9-3 3h14l-3-3-1-9M12 15v6" />
       </svg>
       <span>Pin</span>
     </button>
-    <button type="button" id="irp-copy" aria-live="polite">
+    <button type="button" class="irp-copy" aria-live="polite">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <rect x="8" y="8" width="13" height="13" rx="2" /><path d="M16 5V3H3v13h2" />
       </svg>
       <span>Copy citation</span>
     </button>
-    <button type="button" id="irp-close" aria-label="Close preview">✕</button>
+    <button type="button" class="irp-close" aria-label="Close preview">✕</button>
   </div>
   <div class="inline-ref-body">
-    <label id="irp-manual" hidden>
+    <label class="irp-manual" hidden>
       Select and copy this reference
       <textarea readonly rows="4"></textarea>
     </label>
-    <div id="irp-status" role="status" hidden>
+    <div class="irp-status" role="status" hidden>
       <span></span>
       <a>Open full record →</a>
     </div>
-    <div id="irp-claim" hidden></div>
-    <div id="irp-citation">
-      <div id="irp-meta" class="inline-ref-pop-meta" aria-live="polite"></div>
-      <div id="irp-source" class="inline-ref-pop-source"></div>
-      <blockquote id="irp-quote" class="inline-ref-pop-quote"></blockquote>
-      <button type="button" id="irp-img-wrap" class="inline-ref-pop-img" data-scan-viewer aria-haspopup="dialog" hidden>
-        <img id="irp-img" alt="" />
+    <div class="irp-claim" hidden></div>
+    <div class="irp-citation">
+      <div class="irp-meta inline-ref-pop-meta" aria-live="polite"></div>
+      <div class="irp-source inline-ref-pop-source"></div>
+      <blockquote class="irp-quote inline-ref-pop-quote"></blockquote>
+      <button type="button" class="irp-img-wrap inline-ref-pop-img" data-scan-viewer aria-haspopup="dialog" hidden>
+        <img class="irp-img" alt="" />
         <span>Zoom scan</span>
       </button>
       <div class="inline-ref-pop-links">
-        <a id="irp-record" href="#">Full citation record →</a>
-        <a id="irp-archive" href="#" target="_blank" rel="noopener noreferrer">Original archive ↗</a>
+        <a class="irp-record" href="#">Full citation record →</a>
+        <a class="irp-archive" href="#" target="_blank" rel="noopener noreferrer">Original archive ↗</a>
       </div>
     </div>
   </div>
   <nav class="inline-ref-nav" aria-label="Browse references">
-    <button type="button" id="irp-prev">← Previous</button>
-    <span id="irp-count" aria-live="polite"></span>
-    <button type="button" id="irp-next">Next →</button>
+    <button type="button" class="irp-prev">← Previous</button>
+    <span class="irp-count" aria-live="polite"></span>
+    <button type="button" class="irp-next">Next →</button>
   </nav>
 </dialog>
 
