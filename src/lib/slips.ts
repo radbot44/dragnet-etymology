@@ -52,6 +52,17 @@ export interface SlipPack {
   entries: SlipEntry[];
 }
 
+export interface SlipComparison {
+  group: 'oed' | 'mw' | 'both' | 'other';
+  authority: string;
+  baseline_date: string;
+  attested_date: string;
+  years: number;
+  advance_display: string;
+  claim_id: string;
+  citation_id: string;
+}
+
 export interface SlipCatalogRow {
   n: number;
   slug: string;
@@ -74,6 +85,7 @@ export interface SlipCatalogRow {
   mw_yrs: number | null;
   best_yrs: number;
   best_auth: string;
+  comparisons: SlipComparison[];
   rungs: number | null;
   cohort: string;
   ver: string;

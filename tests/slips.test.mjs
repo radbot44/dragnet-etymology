@@ -4,12 +4,51 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import worker from '../worker/index.ts';
+import { comparisonLabel, selectSlips } from '../src/lib/slipExplorer.ts';
 import { validateSlips } from '../scripts/validate-slips.mjs';
 import { validateClaims } from '../scripts/validate-claims.mjs';
 import { validateSite } from '../scripts/validate-site.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
+
+const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/slips/catalog.min.json'), 'utf8'));
+const bySlug = slug => catalog.slips.find(row => row.slug === slug);
+
+test('catalog comparisons follow the named source and the scope of each active claim', () => {
+  const library = bySlug('library-card');
+  assert.equal(library.oed_base, null);
+  assert.equal(library.oed_yrs, null);
+  assert.deepEqual(comparisonLabel(library.comparisons[0]), { source: 'Dictionary.com', span: '84 years earlier' });
+  assert.equal(bySlug('enamelware').mw_yrs, 8);
+  assert.equal(bySlug('enamelware').oed_yrs, null);
+  assert.equal(bySlug('taffy-apple').oed_yrs, 54);
+  assert.equal(bySlug('touchback').comparisons[0].group, 'both');
+  assert.equal(bySlug('ground-rule').best_yrs, 0);
+  assert.deepEqual(bySlug('ground-rule').comparisons, []);
+  assert.equal(comparisonLabel(bySlug('double-spaced').comparisons[0]).span, 'About 39 years earlier');
+  const [mw, oed] = bySlug('pint-sized').comparisons;
+  assert.notEqual(mw.citation_id, oed.citation_id);
+  assert.equal(comparisonLabel(oed).span, '1 year earlier');
+});
+
+test('explorer filters agree with the catalog totals and include joint and separate dictionary claims', () => {
+  const index = catalog.slips.map(s => ({
+    slug: s.slug, word: s.hw, text: [s.hw, s.pub, s.quote, s.cert].join(' ').toLowerCase(),
+    date: s.date, pos: s.pos, years: s.best_yrs, number: s.n, groups: s.comparisons.map(c => c.group),
+  }));
+  const find = options => selectSlips(index, { q: '', pos: '', auth: '', minYrs: 0, sort: 'advance', ...options }).map(item => item.slug);
+  assert.deepEqual(find({}), catalog.slips.map(s => s.slug));
+  assert.equal(find({ auth: 'oed' }).length, catalog.counts.oed_antedatings);
+  assert.equal(find({ auth: 'mw' }).length, catalog.counts.mw_antedatings);
+  const both = find({ auth: 'both' });
+  assert.ok(both.includes('touchback') && both.includes('pint-sized'));
+  assert.ok(find({ auth: 'attestation' }).includes('ground-rule'));
+  assert.deepEqual(find({ auth: 'attestation', minYrs: 1 }), []);
+  assert.deepEqual(find({ q: '  CARD   library ', auth: 'other', pos: 'noun', minYrs: 50 }), ['library-card']);
+  assert.deepEqual(find({ q: 'CERT-20216-101 clipper' }), ['sacrifice-fly']);
+  assert.equal(find({ sort: 'number' })[0], index.reduce((a, b) => a.number < b.number ? a : b).slug);
+});
 
 function makeStaticAssetsFetcher() {
   return {

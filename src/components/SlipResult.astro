@@ -1,0 +1,58 @@
+---
+import { POS_LABELS, type SlipCatalogRow } from '../lib/slips';
+import { comparisonLabel } from '../lib/slipExplorer';
+
+const { slip: s } = Astro.props as { slip: SlipCatalogRow };
+const href = `/slips/${s.slug}/`;
+const groups = [...new Set(s.comparisons.map(c => c.group))];
+const shortQuote = s.quote.length > 148 ? s.quote.slice(0, 146).replace(/\s+\S*$/, '') + '…' : s.quote;
+const comparisons = s.comparisons.map(item => ({ ...item, ...comparisonLabel(item) }));
+---
+<tr class="slip-summary-row" role="row" data-slug={s.slug} data-pack={s.pack} data-number={s.n}
+    data-cert={s.cert} data-word={s.hw} data-pos={s.pos} data-date={s.date}
+    data-advances={comparisons.map(item => item.claim_id).join(" ")} data-groups={groups.join(' ')} data-years={s.best_yrs} data-quote={s.quote}>
+  <td class="slip-word" role="cell">
+    {s.scan && (
+      <a href={s.scan} class="slip-thumbnail" aria-label={`Zoom original scan for ${s.hw}`} aria-haspopup="dialog">
+        <noscript><img src={s.scan} alt={`Archival scan for ${s.hw}, ${s.date_disp}`} loading="lazy" decoding="async" width="2400" height="1650" /></noscript>
+        <span aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round">
+            <circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6M10 7v6M7 10h6"/>
+          </svg>
+        </span>
+      </a>
+    )}
+    <div class="slip-head">
+      <a href={href} class="slip-hw-link" data-open-slip={s.slug}>{s.hw}</a>
+      <span>{POS_LABELS[s.pos] ?? s.pos}</span>
+    </div>
+    <div class="slip-gloss">{s.gloss}</div>
+  </td>
+  <td class="slip-witness" role="cell">
+    <div class="slip-date">{s.date_disp}</div>
+    <div class="slip-source">{s.pub}</div>
+    <div class="slip-locus">“{s.form}” · {s.page}</div>
+    {shortQuote && <blockquote>“{shortQuote}”</blockquote>}
+  </td>
+  <td class="slip-comparisons" role="cell">
+    {comparisons.length ? comparisons.map(item => (
+      <div class="slip-comparison">
+        <strong>{item.span}</strong>
+        <span>{comparisons.length > 1 && <>{item.attested_date.slice(0, 4)} vs. </>}{item.source} ({item.baseline_date})</span>
+      </div>
+    )) : <div class="slip-attestation">Documented use · No earlier date established</div>}
+  </td>
+  <td class="slip-links" role="cell">
+    <div class="slip-ids">
+      <span>SLIP-{s.n}</span>
+      <a href={`/citations/${s.cert.toLowerCase()}/`}>{s.cert}</a>
+      {s.comparisons.length ? s.comparisons.map(item => (
+        <a href={`/claims/${item.claim_id.toLowerCase()}/`}>{item.claim_id}</a>
+      )) : <a href={`/claims/${s.clm.toLowerCase()}/`}>{s.clm}</a>}
+    </div>
+    <div class="slip-actions">
+      <button type="button" data-toggle-slip={s.slug} aria-expanded="false">View evidence</button>
+      <a href={href}>Permalink ↗</a>
+    </div>
+  </td>
+</tr>

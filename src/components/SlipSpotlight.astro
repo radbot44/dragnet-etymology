@@ -1,0 +1,96 @@
+---
+import StoryClipping from './StoryClipping.astro';
+import type { Story } from '../lib/featuredStories';
+import type { SlipCatalogRow } from '../lib/slips';
+import { comparisonLabel } from '../lib/slipExplorer';
+
+const { slips } = Astro.props as { slips: SlipCatalogRow[] };
+const features: Pick<Story, 'slug' | 'citation' | 'title' | 'credit' | 'detail' | 'page' | 'excerpt' | 'palette'>[] = [
+  {
+    slug: 'sacrifice-fly', citation: 'CERT-20216-101', credit: 'New York Clipper',
+    title: 'A disputed play put “sacrifice‑fly” in print in 1880.',
+    detail: 'A baseball report about Lynch’s sacrifice-fly', palette: 'sand',
+    page: [105, 245, 393, 561], excerpt: [621, 454, 401, 142],
+  },
+  {
+    slug: 'sweet-talk', citation: 'CERT-20010-101', credit: 'The Evening Argus',
+    title: 'In 1865, Illinois voters were warned about “sweet talk.”',
+    detail: 'An editorial on the sweet talk of office holders', palette: 'sage',
+    page: [174, 188, 107, 569], excerpt: [558, 352, 537, 226],
+  },
+  {
+    slug: 'mystery-novel', citation: 'CERT-20165-101', credit: 'The American',
+    title: 'By 1897, one author already had a “goodly string of mystery novels.”',
+    detail: 'A review discussing the mystery novels of Mrs. Charles Rohlfs', palette: 'blue',
+    page: [110, 271, 381, 524], excerpt: [667, 471, 439, 126],
+  },
+  {
+    slug: 'library-card', citation: 'CERT-20377-001', credit: 'Connecticut Western News',
+    title: 'A Sunday school was handing out library cards in 1881.',
+    detail: 'The librarian introduces library cards to his pupils', palette: 'clay',
+    page: [116, 251, 360, 538], excerpt: [694, 436, 406, 193],
+  },
+];
+const slides = features.map(story => {
+  const row = slips.find(s => s.slug === story.slug && s.cert === story.citation);
+  if (!row?.scan || !row.comparisons[0]) throw new Error(`Missing featured slip evidence for ${story.slug}`);
+  const comparison = row.comparisons[0];
+  return { story, row, comparison, ...comparisonLabel(comparison) };
+});
+---
+<section class="spotlight" aria-label="Featured slips" aria-roledescription="carousel">
+  <div class="stage" aria-live="polite">
+    {slides.map(({ story, row, comparison, source, span }, index) => (
+      <article class="slide" data-feature={row.slug} aria-hidden={index !== 0 ? 'true' : undefined}>
+        <StoryClipping story={story} scan={row.scan!} lead={index === 0} />
+        <div class="caption">
+          <strong>Featured slip · {row.hw}</strong>
+          <cite>{story.credit}, {row.year}</cite>
+        </div>
+        <h2>{story.title}</h2>
+        <p>{span} than the date listed by {source === 'OED' ? 'the OED' : source} ({comparison.baseline_date}).</p>
+        <a href={`/slips/${row.slug}/`} data-inspect={row.slug}>Inspect the evidence →</a>
+      </article>
+    ))}
+  </div>
+  <div class="controls" hidden>
+    <button type="button" aria-label="Previous featured slip">←</button>
+    <button type="button" aria-label="Next featured slip">→</button>
+  </div>
+</section>
+
+<script>
+  const controls = document.querySelector<HTMLElement>('.spotlight .controls')!;
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-feature]'));
+  const key = 'dragnet:next-slip';
+  let index = 0;
+  function show(next: number) {
+    index = (next + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      if (index === i) slide.removeAttribute('aria-hidden');
+      else slide.setAttribute('aria-hidden', 'true');
+    });
+    try { sessionStorage.setItem(key, slides[(index + 1) % slides.length].dataset.feature!); } catch {}
+  }
+  try { index = Math.max(0, slides.findIndex(s => s.dataset.feature === sessionStorage.getItem(key))); } catch {}
+  show(index);
+  controls.hidden = false;
+  controls.querySelectorAll('button').forEach((button, i) => button.addEventListener('click', () => show(index + (i ? 1 : -1))));
+</script>
+
+<style>
+  .spotlight { position: relative; min-width: 0; }
+  .stage { display: grid; grid-template-columns: minmax(0,1fr); }
+  .slide { grid-area: 1/1; display: flex; flex-direction: column; }
+  .slide[aria-hidden] { visibility: hidden; pointer-events: none; }
+  .slide[aria-hidden] :global(img) { display: none; }
+  .caption { display: flex; align-items: baseline; justify-content: space-between; gap: .15rem .6rem; flex-wrap: wrap; margin: .7rem 0 .32rem; }
+  strong { color: var(--accent); font: 700 .74rem/1.45 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
+  cite { color: var(--ink-muted); font: italic .87rem/1.3 var(--font-serif); }
+  h2 { font: 700 clamp(1.35rem,2vw,1.78rem)/1.16 var(--font-serif); margin: 0; text-wrap: balance; }
+  p { margin: .45rem 0 .8rem; color: var(--ink-muted); font-size: .92rem; line-height: 1.45; }
+  .slide > a { margin-top: auto; align-self: start; font-weight: 650; font-size: .91rem; text-underline-offset: 4px; }
+  .controls { position: absolute; right: 0; bottom: -.52rem; display: flex; gap: .4rem; }
+  button { width: 42px; height: 42px; border: 1px solid #b5a991; color: var(--ink); background: transparent; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
+  button:hover { background: var(--surface-alt); color: var(--accent); border-color: currentColor; }
+</style>

@@ -29,6 +29,7 @@ import { fileURLToPath } from 'node:url';
 import { readScanManifest } from '../src/lib/scan-fingerprints.mjs';
 import {
   computeChronologicalAdvance,
+  parseHistoricalDateByPrecision,
   compareCodePoints,
   findWorkspaceOrDriveLeak,
   isValidIsoCalendarDate,
@@ -154,45 +155,43 @@ function scanSlipNodeForLeaks(node, pathLabel, fileLabel, errors, parentKey = ''
   }
 }
 
-function summarizeAuthorityAdvance(claims, authorityPattern) {
-  let best = null;
-  for (const clm of claims ?? []) {
-    if (
-      !clm ||
-      clm.lifecycle_status !== 'active' ||
-      clm.type !== 'antedating' ||
-      clm.assessment !== 'supported' ||
-      !clm.antedating_baseline
-    ) {
-      continue;
+// The baseline's named source is authoritative. Pack keys can be historical
+// placeholders, and notes after a semicolon can discuss a different dictionary.
+function authorityGroup(authority) {
+  const name = String(authority).split(';')[0].trim();
+  const oed = /^oed(?:\d+)?\b|^oxford english dictionary\b/i.test(name);
+  const mw = /^merriam[- ]webster\b|^m-w\b/i.test(name);
+  if (oed && /[&/]\s*(?:merriam[- ]webster|m-w)\b/i.test(name)) return 'both';
+  return oed ? 'oed' : mw ? 'mw' : 'other';
+}
+
+function summarizeComparisons(claims) {
+  const comparisons = [];
+  for (const claim of claims) {
+    const ab = claim.antedating_baseline;
+    if (claim.type !== 'antedating' || claim.assessment !== 'supported' ||
+        !ab || ab.comparison_kind === 'earliest_in_search_scope') continue;
+    const adv = computeChronologicalAdvance(ab.attested_date, ab.attested_date_precision,
+      ab.baseline_date, ab.baseline_date_precision);
+    if (!adv.isStrictlyEarlier) continue;
+    let years = adv.years;
+    if (adv.effectivePrecision === 'circa') {
+      const from = parseHistoricalDateByPrecision(ab.attested_date, ab.attested_date_precision);
+      const to = parseHistoricalDateByPrecision(ab.baseline_date, ab.baseline_date_precision);
+      years = to.year - (from.endYear ?? from.year);
     }
-    const ab = clm.antedating_baseline;
-    if (!authorityPattern.test(String(ab.authority ?? ''))) continue;
-    const adv = computeChronologicalAdvance(
-      String(ab.attested_date ?? ''),
-      String(ab.attested_date_precision ?? 'year'),
-      String(ab.baseline_date ?? ''),
-      String(ab.baseline_date_precision ?? 'year')
-    );
-    const yrs =
-      typeof adv.years === 'number' && adv.years > 0
-        ? adv.years
-        : Number.parseInt(String(ab.baseline_date ?? '').slice(0, 4), 10) -
-          Number.parseInt(String(ab.attested_date ?? '').slice(0, 4), 10);
-    const safeYrs = Number.isFinite(yrs) && yrs > 0 ? yrs : 0;
-    if (!best || safeYrs > best.years) {
-      best = {
-        baseline_date: String(ab.baseline_date),
-        advance_display: String(ab.computed_advance_display),
-        years: safeYrs,
-        claim_id: String(clm.id),
-        citation_id: String(ab.advancing_citation_ref),
-        entry_and_sense: String(ab.entry_and_sense),
-        url: String(ab.source_url_or_ref),
-      };
-    }
+    comparisons.push({
+      group: authorityGroup(ab.authority),
+      authority: ab.authority,
+      baseline_date: ab.baseline_date,
+      attested_date: ab.attested_date,
+      years,
+      advance_display: adv.canonicalDisplay,
+      claim_id: claim.id,
+      citation_id: ab.advancing_citation_ref,
+    });
   }
-  return best;
+  return comparisons.sort((a, b) => b.years - a.years);
 }
 
 export function buildCatalogObjectFromPacks(parsedPacks, latestDateOverride = null) {
@@ -237,10 +236,12 @@ export function buildCatalogObjectFromPacks(parsedPacks, latestDateOverride = nu
         if (c?.scan?.hosted_path) hostedScans += 1;
       }
 
-      const oed = summarizeAuthorityAdvance(activeClms, /\b(?:oed|oxford english dictionary)\b/i);
-      const mw = summarizeAuthorityAdvance(activeClms, /\b(?:merriam[- ]webster|m-w)\b/i);
-      if (oed) oedAntedatings += 1;
-      if (mw) mwAntedatings += 1;
+      const comparisons = summarizeComparisons(activeClms);
+      const oed = comparisons.find(c => c.group === 'oed' || c.group === 'both');
+      const mw = comparisons.find(c => c.group === 'mw' || c.group === 'both');
+      const other = comparisons.find(c => c.group === 'other');
+      if (oed?.years > 0) oedAntedatings += 1;
+      if (mw?.years > 0) mwAntedatings += 1;
 
       const principalClaim =
         activeClms.find((c) => c.is_principal && c.type === 'antedating') ??
@@ -257,41 +258,17 @@ export function buildCatalogObjectFromPacks(parsedPacks, latestDateOverride = nu
         '';
       const primaryCit = cits.find((c) => c.id === primaryCertId) ?? cits[0] ?? {};
 
-      const oedYrs = oed?.years ?? null;
-      const mwYrs = mw?.years ?? null;
-      let bestYrs = 0;
-      let bestAuth = 'Attestation';
-      if (oedYrs !== null && mwYrs !== null) {
-        if (oedYrs >= mwYrs) {
-          bestYrs = oedYrs;
-          bestAuth = oedYrs === mwYrs ? 'OED & M-W' : 'OED';
-        } else {
-          bestYrs = mwYrs;
-          bestAuth = 'M-W';
-        }
-      } else if (oedYrs !== null) {
-        bestYrs = oedYrs;
-        bestAuth = 'OED';
-      } else if (mwYrs !== null) {
-        bestYrs = mwYrs;
-        bestAuth = 'M-W';
-      } else if (principalClaim?.antedating_baseline) {
-        const ab = principalClaim.antedating_baseline;
-        const adv = computeChronologicalAdvance(
-          String(ab.attested_date ?? ''),
-          String(ab.attested_date_precision ?? 'year'),
-          String(ab.baseline_date ?? ''),
-          String(ab.baseline_date_precision ?? 'year')
-        );
-        bestYrs = typeof adv.years === 'number' && adv.years > 0 ? adv.years : 0;
-        bestAuth = String(ab.authority ?? 'Authority');
-      }
+      const bestYrs = comparisons[0]?.years ?? 0;
+      const bestAuth = !comparisons.length ? 'Attestation'
+        : other?.years === bestYrs ? other.authority
+        : oed?.years === bestYrs && mw?.years === bestYrs ? 'OED & M-W'
+        : oed?.years === bestYrs ? 'OED' : 'M-W';
 
       if (bestYrs > maxYearsSaved) maxYearsSaved = bestYrs;
       cumulativeMaxYearsSaved += bestYrs;
 
-      const oedBaseFallback = entry.prior_art_baselines?.oed?.baseline_date ?? null;
-      const mwBaseFallback = entry.prior_art_baselines?.merriam_webster?.baseline_date ?? null;
+      const prior = Object.values(entry.prior_art_baselines ?? {});
+      const priorDate = group => prior.find(b => authorityGroup(b.authority) === group)?.baseline_date ?? null;
 
       rows.push({
         n: entry.slip_number,
@@ -307,14 +284,15 @@ export function buildCatalogObjectFromPacks(parsedPacks, latestDateOverride = nu
         page: String(primaryCit.page_and_column ?? ''),
         quote: String(primaryCit.verbatim_quote ?? '').slice(0, 220),
         src_url: String(primaryCit.source_url ?? ''),
-        oed_base: oed?.baseline_date ?? oedBaseFallback,
+        oed_base: oed?.baseline_date ?? priorDate('oed'),
         oed_adv: oed?.advance_display ?? null,
-        oed_yrs: oedYrs,
-        mw_base: mw?.baseline_date ?? mwBaseFallback,
+        oed_yrs: oed?.years ?? null,
+        mw_base: mw?.baseline_date ?? priorDate('mw'),
         mw_adv: mw?.advance_display ?? null,
-        mw_yrs: mwYrs,
+        mw_yrs: mw?.years ?? null,
         best_yrs: bestYrs,
         best_auth: bestAuth,
+        comparisons,
         rungs: entry.staircase_telemetry?.pre1931_rungs ?? null,
         cohort: entry.discovery_cohort,
         ver: String(primaryCit.verification_level ?? 'agent_verified'),

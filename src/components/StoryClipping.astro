@@ -2,7 +2,7 @@
 import type { Clipping, Story } from '../lib/featuredStories';
 
 interface Props {
-  story: Story;
+  story: Pick<Story, 'slug' | 'page' | 'excerpt' | 'cover' | 'palette' | 'detail' | 'credit' | 'scanSize'>;
   scan: string;
   lead?: boolean;
 }
@@ -79,6 +79,7 @@ const crop = ([x, y, width, height]: Clipping) => ({
     translate: 0 -50%;
     width: min(64%, calc(37% * var(--shape)));
   }
+  [data-story="sacrifice-fly"] .page { top: 71%; }
   [data-story="whole-shebang"] .page { top: 42%; width: 72%; left: 4%; transform: rotate(-5deg); }
   [data-story="whole-shebang"] .excerpt { top: 71%; }
   [data-story="moolah"] .page { top: 64%; width: 58%; left: 5%; }
