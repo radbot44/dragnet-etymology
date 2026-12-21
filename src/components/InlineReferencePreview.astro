@@ -1,45 +1,3 @@
----
-import type { PreviewReference } from '../lib/referencePreview';
-import type { HydratedClaimRecord } from '../lib/claims';
-import { VERIFICATION_LABELS, type CitationRecord } from '../lib/ledgers';
-import ClaimPreview from './ClaimPreview.astro';
-
-interface Props {
-  citations: Map<string, CitationRecord>;
-  claims: Map<string, HydratedClaimRecord>;
-}
-const { citations, claims } = Astro.props;
-// One compact entry per case record, shared by every occurrence in both views.
-const lookup: Record<string, PreviewReference> = {};
-for (const claim of claims.values()) {
-  lookup[claim.slug] = {
-    kind: 'claim',
-    id: claim.id,
-    slug: claim.slug,
-    label: claim.short_label,
-    permalink: new URL(`/claims/${claim.slug}/`, Astro.site).href,
-  };
-}
-for (const c of citations.values()) {
-  lookup[c.slug] = {
-    kind: 'citation',
-    id: c.id,
-    slug: c.slug,
-    form: c.attested_form,
-    date: c.date_display,
-    source: c.source_publication,
-    locus: c.page_and_column || '',
-    permalink: new URL(`/citations/${c.slug}/`, Astro.site).href,
-    quote: c.verbatim_quote.length > 260 ? `${c.verbatim_quote.slice(0, 257)}…` : c.verbatim_quote,
-    ver: VERIFICATION_LABELS[c.verification_level] || c.verification_level,
-    scan: c.scan?.hosted_path ?? null,
-    archiveUrl: c.source_url,
-  };
-}
----
-
-{[...claims.values()].map(claim => <ClaimPreview {claim} {citations} />)}
-
 <dialog id="inline-ref-popover" class="inline-ref-popover" aria-label="Reference preview">
   <div class="inline-ref-tools">
     <button type="button" id="irp-back" hidden>← Back to claim</button>
@@ -62,6 +20,10 @@ for (const c of citations.values()) {
       Select and copy this reference
       <textarea readonly rows="4"></textarea>
     </label>
+    <div id="irp-status" role="status" hidden>
+      <span></span>
+      <a>Open full record →</a>
+    </div>
     <div id="irp-claim" hidden></div>
     <div id="irp-citation">
       <div id="irp-meta" class="inline-ref-pop-meta" aria-live="polite"></div>
@@ -84,5 +46,4 @@ for (const c of citations.values()) {
   </nav>
 </dialog>
 
-<script type="application/json" id="inline-ref-data" set:html={JSON.stringify(lookup).replace(/</g, '\\u003c')} />
 <script src="./inlineReferencePreview.ts"></script>

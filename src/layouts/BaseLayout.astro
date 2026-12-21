@@ -1,4 +1,5 @@
 ---
+import InlineReferencePreview from '../components/InlineReferencePreview.astro';
 import ScholarHead from '../components/ScholarHead.astro';
 import { SITE_ACRONYM, SITE_EXPANDED, SITE_LICENSE, SITE_LICENSE_URL, SITE_GITHUB_URL } from '../consts';
 import '../styles/global.css';
@@ -97,6 +98,7 @@ const researchLinks = [
         </div>
       </div>
     </footer>
+    <InlineReferencePreview />
     <script>
       const menu = document.querySelector<HTMLDetailsElement>('.research-menu');
       if (menu) {

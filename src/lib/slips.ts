@@ -139,6 +139,15 @@ export function getAllPublishedSlipRows(): SlipCatalogRow[] {
   return getSlipCatalog().slips;
 }
 
+export function getPublishedSlipEntries(): SlipEntry[] {
+  const files = new Set(getAllPublishedSlipRows().map(row => row.pack));
+  return [...files].flatMap(file => {
+    const packPath = path.join(path.dirname(CATALOG_PATH), 'packs', file + '.json');
+    const pack: SlipPack = JSON.parse(fs.readFileSync(packPath, 'utf8'));
+    return pack.entries.filter(entry => entry.status === 'published_slip');
+  });
+}
+
 export const POS_LABELS: Record<SlipPos, string> = {
   noun: 'noun',
   verb: 'verb',

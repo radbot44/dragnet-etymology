@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import InlineReferencePreview from '../../components/InlineReferencePreview.astro';
+import ReferenceData from '../../components/ReferenceData.astro';
 import { resolveReferences } from '../../lib/resolveReferences';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ClaimBadges from '../../components/ClaimBadges.astro';
@@ -266,7 +266,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
                 <em>“{heroCert.short_gloss}”</em>
               </div>
               <div class="reader-hero-links">
-                <a href={`/citations/${heroCert.slug}/`} data-inline-ref={heroCert.slug}>Citation record →</a>
+                <a href={`/citations/${heroCert.slug}/`} data-no-preview>Citation record →</a>
                 <span>·</span>
                 <a href={heroCert.scan.hosted_path} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
                   Zoom scan
@@ -307,7 +307,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
                     <div class="reader-witness-source">{c.source_publication.split('[')[0].split('(')[0].trim()}</div>
                     <p class="reader-witness-gloss">{c.short_gloss}</p>
                     <div class="reader-witness-actions">
-                      <a href={`/citations/${c.slug}/`} data-inline-ref={c.slug}>Citation record</a>
+                      <a href={`/citations/${c.slug}/`} data-no-preview>Citation record</a>
                       <span>·</span>
                       <a href={c.scan.hosted_path!} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">Zoom scan</a>
                     </div>
@@ -421,7 +421,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
     </section>
 
     {dictionarySlips.length > 0 && (
-      <section id="lexicographer-slips" class="lexicographer-slips-panel split-section" aria-label="Lexicographer submission slips">
+      <section id="lexicographer-slips" data-reference-scope="slips" class="lexicographer-slips-panel split-section" aria-label="Lexicographer submission slips">
         <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;">
           <h2 style="font-family: var(--font-serif); font-size: 1.55rem; margin: 0;">
             Lexicographer slips for {d.headword} ({dictionarySlips.length})
@@ -518,7 +518,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
                             Open archival page ↗
                           </a>
                           <span>·</span>
-                          <a href={`/citations/${witness.slug}/`}>Full citation record →</a>
+                          <a href={`/citations/${witness.slug}/`} data-no-preview>Full citation record →</a>
                         </div>
                       </>
                     ) : (
@@ -738,7 +738,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
                       </p>
                       <div style="font-size: 0.79rem; color: var(--ink-muted); border-top: 1px solid var(--border); padding-top: 0.35rem;">
                         <strong>Does not establish:</strong> {clm.evidence_boundary.does_not_establish}{' '}
-                        <a href={`/claims/${clm.slug}/`}>Inspect {clm.referenced_citation_ids.length} linked citations →</a>
+                        <a href={`/claims/${clm.slug}/`} data-no-preview>Inspect {clm.referenced_citation_ids.length} linked citations →</a>
                       </div>
                     </li>
                   ))}
@@ -787,7 +787,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
                       </p>
                       <div style="font-size: 0.79rem; color: var(--ink-muted); border-top: 1px solid var(--border); padding-top: 0.35rem;">
                         <strong>Boundary:</strong> {clm.evidence_boundary.does_not_establish}{' '}
-                        <a href={`/claims/${clm.slug}/`}>Full claim &amp; resolution criteria →</a>
+                        <a href={`/claims/${clm.slug}/`} data-no-preview>Full claim &amp; resolution criteria →</a>
                       </div>
                     </li>
                   ))}
@@ -845,7 +845,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
                 </td>
                 <td role="cell" style="font-size: 0.86rem;"><span class="mobile-label" aria-hidden="true">What the original source shows</span>
                   {r.analysis_notes.slice(0, 220)}{r.analysis_notes.length > 220 ? '…' : ''}{' '}
-                  <a href={`/citations/${r.slug}/`}>Full note →</a>
+                  <a href={`/citations/${r.slug}/`} data-no-preview>Full note →</a>
                 </td>
               </tr>
             ))}
@@ -879,7 +879,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
     </section>
   </article>
 
-  <InlineReferencePreview {...references} />
+  <ReferenceData {...references} />
 
   <script is:inline>
     (() => {

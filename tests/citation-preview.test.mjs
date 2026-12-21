@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatCitation, formatReference, readingOrder } from '../src/lib/referencePreview.ts';
+import { formatCitation, formatReference, readingOrder, previewPackKey, referenceSlug } from '../src/lib/referencePreview.ts';
 import { resolveReferences } from '../src/lib/resolveReferences.ts';
 
 test('copy preserves the attested form, full imprint, date precision and permanent source link', () => {
@@ -53,4 +53,25 @@ test('a claim resolves cross-case sources once and validates dependencies withou
   assert.throws(() => resolveReferences(graph, [], [claim.slug]), /Unresolved evidence CLM-100-002/);
   graph.citationById.clear();
   assert.throws(() => resolveReferences(graph, [], [claim.slug]), /Unresolved citation cert-200-001/);
+});
+
+test('only local, unqualified record links are implicit preview triggers', () => {
+  const origin = 'https://example.org';
+  const resolve = href => referenceSlug(new URL(href, origin), origin);
+  assert.equal(resolve('/claims/clm-20009-001/'), 'clm-20009-001');
+  assert.equal(resolve('/citations/cert-900-101a'), 'cert-900-101a');
+  for (const link of [
+    'https://archive.org/claims/clm-20009-001/', '/citations/cert-900-101/#scan',
+    '/claims/clm-20009-001/#supporting-evidence', '/citations/?q=cert-900-101',
+    '/claims/clm-20009-001/?mode=print', '/claims/word.json', '/claims/cert-900-101/',
+    '/citations/clm-900-101/', '/citations/cert-900-101/extra/',
+  ]) assert.equal(resolve(link), undefined, link);
+});
+
+test('preview partitions preserve suffixes, divide large ledgers and co-locate slip records', () => {
+  assert.equal(previewPackKey('cert-900-101a'), previewPackKey('cert-900-101'));
+  assert.notEqual(previewPackKey('cert-900-101'), previewPackKey('cert-900-201'));
+  assert.notEqual(previewPackKey('cert-900-101'), previewPackKey('clm-900-101'));
+  assert.equal(previewPackKey('cert-20009-101'), previewPackKey('clm-20009-001'));
+  assert.notEqual(previewPackKey('cert-20009-101'), previewPackKey('cert-20010-101'));
 });

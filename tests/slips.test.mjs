@@ -15,6 +15,11 @@ function makeStaticAssetsFetcher() {
   return {
     async fetch(input) {
       const u = new URL(typeof input === 'string' ? input : input.url);
+      if (u.pathname === '/previews/slip/') {
+        // Exercise the real layout slots without requiring a preceding Astro build.
+        const layout = fs.readFileSync(path.join(ROOT, 'src/pages/previews/slip.astro'), 'utf8');
+        return new Response(layout.replace('script is:inline', 'script'));
+      }
       const cleanPath = u.pathname === '/404.html' ? 'public/data/open-questions.json' : `public${u.pathname}`;
       const diskPath = path.join(ROOT, cleanPath);
       if (u.pathname === '/404.html') {
@@ -60,7 +65,7 @@ test('slip packs, virtual claim ledgers, R2 scan manifests, and site build gate 
   assert.equal(siteRes.stats.publishedSlips, slipRes.stats.publishedSlips);
 });
 
-test('Worker Edge SSR renders /slips/<slug>/, /citations/cert-20xxx/, and /claims/clm-20xxx/ with zero static HTML files', async () => {
+test('Worker Edge SSR renders /slips/<slug>/, /citations/cert-20xxx/, and /claims/clm-20xxx/ from a shared layout', async () => {
   const ASSETS = makeStaticAssetsFetcher();
   const env = { ASSETS, SITE_ORIGIN: 'https://dragnet.callahan.here' };
 
@@ -70,6 +75,8 @@ test('Worker Edge SSR renders /slips/<slug>/, /citations/cert-20xxx/, and /claim
   const slipHtml = await slipResp.text();
   assert.match(slipHtml, /<link rel="canonical" href="https:\/\/dragnet\.callahan\.here\/slips\/sweet-talk\/"/);
   assert.ok(slipHtml.includes('SLIP-20010'));
+  assert.ok(slipHtml.includes('href="/citations/cert-20010-101/"'));
+  assert.ok(slipHtml.includes('href="/claims/clm-20010-001/"'));
   assert.ok(slipHtml.includes('80 calendar years'));
   assert.ok(slipHtml.includes('The Evening Argus'));
   assert.ok(slipHtml.includes('Box 1 (Word or phrase): sweet talk, noun'));
@@ -81,7 +88,7 @@ test('Worker Edge SSR renders /slips/<slug>/, /citations/cert-20xxx/, and /claim
   assert.ok(certHtml.includes('househusbands'));
   assert.ok(certHtml.includes('San Andreas Independent'));
 
-  // These pages bypass the Astro layout but must use the same viewer and
+  // These pages share the viewer and
   // keep the WebP link usable without JavaScript.
   for (const html of [slipHtml, certHtml]) {
     assert.match(html, /<script type="module" src="\/scan-viewer\.js">/);
@@ -97,6 +104,14 @@ test('Worker Edge SSR renders /slips/<slug>/, /citations/cert-20xxx/, and /claim
   assert.ok(clmHtml.includes('CLM-20000-001'));
   assert.ok(clmHtml.includes('45 calendar years'));
   assert.ok(clmHtml.includes('REV-20000-001-01'));
+
+  for (const html of [slipHtml, certHtml, clmHtml]) {
+    assert.match(html, /<InlineReferencePreview \/>/);
+    assert.doesNotMatch(html, /<template id="slip-/);
+  }
+  assert.match(certHtml, /href="\/claims\/clm-20009-001\/"/);
+  assert.match(clmHtml, /id="supporting-evidence"/);
+  assert.match(clmHtml, /href="\/citations\/cert-20000-101\/"/);
 
   // 4. Case citations < 20000 pass straight through to static ASSETS without interception
   const caseCertResp = await worker.fetch(new Request('https://dragnet.callahan.here/citations/cert-10800-107/'), env, {});

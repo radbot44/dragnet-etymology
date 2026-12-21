@@ -2115,3 +2115,31 @@ html:has(.inline-ref-popover:modal) {
   }
   .inline-ref-nav button { padding: 0 0.25rem; }
 }
+
+.claim-preview { font-size: 0.84rem; line-height: 1.45; }
+.claim-preview h3 { font: 700 1.08rem/1.22 var(--font-serif); margin: 0.35rem 0 0.55rem; }
+.claim-preview h4 { margin: 0.85rem 0 0.15rem; color: var(--claim-ink); }
+.claim-preview p { margin: 0 0 0.45rem; }
+.claim-preview .comparison {
+  margin: 0.65rem 0 0;
+  padding: 0.45rem 0.65rem;
+  background: #eff3f6;
+  border-left: 3px solid var(--claim-ink);
+}
+.claim-preview .comparison span { font-size: 0.77rem; color: var(--ink-muted); }
+.claim-preview .inline-ref-pop-meta, .claim-preview .inline-ref-pop-links a, .claim-preview summary { color: var(--claim-ink); }
+.claim-preview .inline-ref-pop-links { margin: 0.7rem 0 0.45rem; }
+.claim-preview summary { font-weight: 600; cursor: pointer; padding-block: 0.45rem; }
+.claim-preview .witnesses { border-block: 1px solid var(--border); }
+
+.claim-preview .witnesses a { display: block; padding-block: 0.45rem; text-decoration: none; }
+.claim-preview .witnesses a + a { border-top: 1px solid var(--border); }
+.claim-preview .witnesses a:hover { background: var(--bg); }
+.claim-preview .witnesses b { font: 700 0.76rem var(--font-mono); text-decoration: underline dotted; }
+.claim-preview .witnesses .imprint { display: block; font-size: 0.8rem; color: var(--ink-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+#irp-status {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+}

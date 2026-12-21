@@ -1,10 +1,16 @@
-import { formatReference, readingOrder, type PreviewCitation, type PreviewReference } from '../lib/referencePreview';
+import { formatReference, readingOrder, referenceSlug, type PreviewCitation } from '../lib/referencePreview';
+import { createReferenceStore } from './referenceStore';
 
 const preview = document.querySelector<HTMLDialogElement>('#inline-ref-popover');
-const data = document.getElementById('inline-ref-data');
-if (preview && data) initPreview(preview, JSON.parse(data.textContent || '{}'));
+const main = document.querySelector('main');
+if (preview && main) initPreview(preview, main);
 
-function initPreview(dialog: HTMLDialogElement, records: Record<string, PreviewReference>) {
+interface Entry { slug: string }
+
+function initPreview(dialog: HTMLDialogElement, root: HTMLElement) {
+  const { records, templates, load } = createReferenceStore();
+  const status = dialog.querySelector<HTMLElement>('#irp-status')!;
+  let revision = 0;
   const openViewer = () => document.querySelector<HTMLDialogElement>('#scan-viewer[open]');
   const pin = dialog.querySelector<HTMLButtonElement>('#irp-pin')!;
   const copy = dialog.querySelector<HTMLButtonElement>('#irp-copy')!;
@@ -29,11 +35,13 @@ function initPreview(dialog: HTMLDialogElement, records: Record<string, PreviewR
 
   // Browsing inside the modal must not change the original focus/scroll target.
   let trigger: HTMLAnchorElement | null = null;
-  let order: PreviewReference[] = [];
+  let order: Entry[] = [];
   let index = 0;
-  // The original trigger always owns focus. The claim's DOM stays mounted
-  // while inspecting a witness so open disclosures and scroll can be restored.
-  let parent: { order: PreviewReference[]; index: number; scroll: number; height: string; link: HTMLAnchorElement } | null = null;
+  // Follow evidence in one dialog. Retain each claim's actual DOM so Back
+  // restores disclosures, scroll position and the originating link's focus.
+  const trail: {
+    order: Entry[]; index: number; scroll: number; height: string; link: HTMLAnchorElement; content: Node[];
+  }[] = [];
   let linkLine = 0;
   let frame = 0;
   let closeTimer = 0;
@@ -60,8 +68,9 @@ function initPreview(dialog: HTMLDialogElement, records: Record<string, PreviewR
     dialog.classList.remove('is-visible');
     trigger?.setAttribute('aria-expanded', 'false');
     trigger = null;
-    parent = null;
+    trail.length = 0;
     order = [];
+    revision++;
   }
 
   async function dismiss() {
@@ -132,33 +141,53 @@ function initPreview(dialog: HTMLDialogElement, records: Record<string, PreviewR
     quote.scrollTop = 0;
   }
 
-  function render(item: PreviewReference, returning = false) {
-    index = order.indexOf(item);
+  function render(entry: Entry, returning = false) {
+    const current = ++revision;
+    const { slug } = entry;
+    const kind = slug.startsWith('cert-') ? 'citation' : 'claim';
+    index = order.indexOf(entry);
     previous.disabled = index === 0;
     next.disabled = index === order.length - 1;
     count.textContent = `${index + 1} of ${order.length}`;
-    dialog.dataset.kind = item.kind;
-    dialog.setAttribute('aria-label', `${item.kind === 'claim' ? 'Claim' : 'Citation'} preview, ${item.id}`);
-    back.hidden = !parent;
-    dialog.toggleAttribute('data-evidence', Boolean(parent));
+    dialog.dataset.kind = kind;
+    dialog.setAttribute('aria-label', `${kind === 'claim' ? 'Claim' : 'Citation'} preview, ${slug.toUpperCase()}`);
+    back.hidden = !trail.length;
+    dialog.toggleAttribute('data-evidence', Boolean(trail.length));
     clearTimeout(copyTimer);
-    copyLabel.textContent = `Copy ${item.kind}`;
+    copyLabel.textContent = `Copy ${kind}`;
     manual.hidden = true;
-    claimPanel.hidden = item.kind !== 'claim';
-    citationPanel.hidden = item.kind !== 'citation';
+    body.scrollTop = 0;
+    const item = records.get(slug);
+    status.hidden = Boolean(item);
+    copy.disabled = !item;
+    claimPanel.hidden = item?.kind !== 'claim';
+    citationPanel.hidden = item?.kind !== 'citation';
+    if (!item) {
+      const message = status.querySelector('span')!;
+      message.textContent = `Loading ${slug.toUpperCase()}…`;
+      status.querySelector('a')!.href = `/${kind}s/${slug}/`;
+      // An earlier hover may complete after the reader has moved elsewhere.
+      load(slug).then(() => {
+        if (revision !== current || !dialog.open) return;
+        render(entry);
+        positionPreview();
+      }, () => {
+        if (revision === current) message.textContent = 'Preview unavailable.';
+      });
+      return;
+    }
     if (item.kind === 'citation') {
       renderCitation(item);
     } else if (!returning) {
-      const template = document.querySelector<HTMLTemplateElement>(`#preview-${item.slug}`)!;
+      const template = templates.get(slug)!;
       claimPanel.replaceChildren(template.content.cloneNode(true));
     }
-    body.scrollTop = 0;
   }
 
   function returnToClaim() {
-    if (!parent) return;
-    const saved = parent;
-    parent = null;
+    const saved = trail.pop();
+    if (!saved) return;
+    claimPanel.replaceChildren(...saved.content);
     order = saved.order;
     dialog.style.height = saved.height;
     render(order[saved.index], true);
@@ -169,16 +198,19 @@ function initPreview(dialog: HTMLDialogElement, records: Record<string, PreviewR
 
   claimPanel.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
-    const link = event.target.closest<HTMLAnchorElement>('a[data-witness]');
+    const link = event.target.closest<HTMLAnchorElement>('a[data-witness], a[data-premise]');
     if (!link) return;
-    const item = records[link.dataset.witness!];
-    if (!item) return;
+    const slug = link.dataset.witness ?? link.dataset.premise!;
     event.preventDefault();
-    parent = { order, index, scroll: body.scrollTop, height: dialog.style.height, link };
-    order = readingOrder([], Array.from(claimPanel.querySelectorAll<HTMLAnchorElement>('a[data-witness]'),
-      a => records[a.dataset.witness!]));
+    trail.push({
+      order, index, scroll: body.scrollTop, height: dialog.style.height,
+      link, content: Array.from(claimPanel.childNodes),
+    });
+    const selector = link.dataset.witness ? 'a[data-witness]' : 'a[data-premise]';
+    order = readingOrder([], Array.from(claimPanel.querySelectorAll<HTMLAnchorElement>(selector),
+      a => ({ slug: a.dataset.witness ?? a.dataset.premise! })));
     dialog.style.removeProperty('height');
-    render(item);
+    render(order.find(item => item.slug === slug)!);
     back.focus({ preventScroll: true });
     positionPreview();
   });
@@ -192,7 +224,7 @@ function initPreview(dialog: HTMLDialogElement, records: Record<string, PreviewR
     render(item);
   }
 
-  function show(link: HTMLAnchorElement, item: PreviewReference, sequence: PreviewReference[], event: MouseEvent, modal: boolean) {
+  function show(link: HTMLAnchorElement, event: MouseEvent, modal: boolean) {
     keepOpen();
     if (dialog.open && modal !== dialog.matches(':modal')) {
       dialog.close();
@@ -200,10 +232,11 @@ function initPreview(dialog: HTMLDialogElement, records: Record<string, PreviewR
     }
     trigger?.setAttribute('aria-expanded', 'false');
     trigger = link;
-    parent = null;
-    order = sequence;
+    trail.length = 0;
+    const slug = link.dataset.inlineRef!;
+    order = sequence(link, slug);
     trigger.setAttribute('aria-expanded', 'true');
-    render(item);
+    render(order.find(item => item.slug === slug)!);
     dialog.removeAttribute('style');
     if (modal) {
       dialog.showModal();
@@ -221,43 +254,69 @@ function initPreview(dialog: HTMLDialogElement, records: Record<string, PreviewR
     dialog.classList.add('is-visible');
   }
 
-  function bind(link: HTMLAnchorElement, item: PreviewReference, sequence: PreviewReference[]) {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.setAttribute('aria-controls', dialog.id);
-    link.setAttribute('aria-expanded', 'false');
-    link.addEventListener('pointerenter', (ev) => {
-      if (!pinned() && !openViewer() && ev.pointerType !== 'touch' && !useModal.matches) {
-        show(link, item, sequence, ev, false);
-      }
-    });
-    link.addEventListener('pointerleave', () => {
-      if (trigger === link) scheduleClose();
-    });
-    link.addEventListener('click', (ev) => {
-      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-      const modal = useModal.matches || ('pointerType' in ev && ev.pointerType === 'touch');
-      if (!modal && ev.detail && trigger === link && dialog.open) return;
-      ev.preventDefault();
-      show(link, item, sequence, ev, modal);
-    });
+  // Resolve neighbors from the current results, including newly inserted
+  // drawers. Ignore hidden pages, inactive story cards and other reading modes.
+  const scope = (link: HTMLAnchorElement) => link.closest<HTMLElement>('[data-reference-scope]')?.dataset.referenceScope;
+  function sequence(link: HTMLAnchorElement, slug: string) {
+    const prefix = slug.split('-')[0];
+    const group = scope(link);
+    const prose: Entry[] = [];
+    const all: Entry[] = [];
+    for (const anchor of root.querySelectorAll<HTMLAnchorElement>(`a[data-inline-ref^="${prefix}-"]:not([hidden] *)`)) {
+      if (scope(anchor) !== group || !anchor.getClientRects().length) continue;
+      const entry = { slug: anchor.dataset.inlineRef! };
+      all.push(entry);
+      if (anchor.closest('[data-reference-prose]')) prose.push(entry);
+    }
+    return readingOrder(prose, [...all, { slug }]);
   }
 
-  // A reading mode can span several sections. Keep its first mentions and
-  // supplemental records together without including links from a hidden mode.
-  const scopes = new Map<string, Map<HTMLAnchorElement, PreviewReference>>();
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-inline-ref]')) {
-    const scope = link.closest<HTMLElement>('[data-reference-scope]')?.dataset.referenceScope;
-    const item = records[link.dataset.inlineRef!];
-    if (!scope || !item) continue;
-    const key = `${scope}-${item.kind}`;
-    if (!scopes.has(key)) scopes.set(key, new Map());
-    scopes.get(key)!.set(link, item);
+  function enhance(node: Element) {
+    if (node.closest('[hidden], dialog')) return;
+    const selector = 'a[href]:not([hidden] *, dialog *, [aria-controls], [data-no-preview], [data-scan-viewer], [download])';
+    const links = node instanceof HTMLAnchorElement && node.matches(selector)
+      ? [node] : node.querySelectorAll<HTMLAnchorElement>(selector);
+    for (const link of links) {
+      const slug = link.dataset.inlineRef || referenceSlug(link, location.origin);
+      if (!slug) continue;
+      link.dataset.inlineRef = slug;
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.setAttribute('aria-controls', dialog.id);
+      link.setAttribute('aria-expanded', 'false');
+    }
   }
-  for (const links of scopes.values()) {
-    const prose = [...links].filter(([link]) => link.closest('[data-reference-prose]'));
-    const sequence = readingOrder(prose.map(([, item]) => item), [...links.values()]);
-    for (const [link, item] of links) bind(link, item, sequence);
+  enhance(root);
+  new MutationObserver(changes => {
+    for (const change of changes) {
+      if (change.type === 'attributes' && change.target instanceof HTMLElement && !change.target.hidden) {
+        enhance(change.target);
+      }
+      for (const node of change.addedNodes) if (node instanceof Element) enhance(node);
+    }
+    if (trigger && (!trigger.isConnected || trigger.closest('[hidden]'))) dismiss();
+  }).observe(root, { subtree: true, childList: true, attributeFilter: ['hidden'] });
+
+  function triggerLink(event: MouseEvent) {
+    return event.target instanceof Element
+      ? event.target.closest<HTMLAnchorElement>('a[aria-controls="inline-ref-popover"]') : null;
   }
+  root.addEventListener('pointerover', ev => {
+    if (pinned() || openViewer() || ev.pointerType === 'touch' || useModal.matches) return;
+    const link = triggerLink(ev);
+    if (link && !link.contains(ev.relatedTarget as Node | null)) show(link, ev, false);
+  });
+  root.addEventListener('pointerout', ev => {
+    if (trigger && triggerLink(ev) === trigger && !trigger.contains(ev.relatedTarget as Node | null)) scheduleClose();
+  });
+  root.addEventListener('click', ev => {
+    if (ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const link = triggerLink(ev);
+    if (!link) return;
+    const modal = useModal.matches || ('pointerType' in ev && ev.pointerType === 'touch');
+    if (!modal && ev.detail && trigger === link && dialog.open) return;
+    ev.preventDefault();
+    show(link, ev, modal);
+  });
 
   pin.addEventListener('click', (ev) => {
     setPinned(!pinned());
@@ -270,17 +329,19 @@ function initPreview(dialog: HTMLDialogElement, records: Record<string, PreviewR
   previous.addEventListener('click', () => browse(-1));
   next.addEventListener('click', () => browse(1));
   copy.addEventListener('click', async () => {
-    const item = order[index];
+    const entry = order[index];
+    const item = records.get(entry.slug);
+    if (!item) return;
     const text = formatReference(item);
     clearTimeout(copyTimer);
     try {
       await navigator.clipboard.writeText(text);
-      if (order[index] !== item || !dialog.open) return;
+      if (order[index] !== entry || !dialog.open) return;
       manual.hidden = true;
       copyLabel.textContent = 'Copied ✓';
       copyTimer = window.setTimeout(() => { copyLabel.textContent = `Copy ${item.kind}`; }, 1800);
     } catch {
-      if (order[index] !== item || !dialog.open) return;
+      if (order[index] !== entry || !dialog.open) return;
       manual.hidden = false;
       const field = manual.querySelector('textarea')!;
       field.value = text;
@@ -307,7 +368,7 @@ function initPreview(dialog: HTMLDialogElement, records: Record<string, PreviewR
     if (!dialog.open) reset();
   });
   function escapePreview() {
-    if (parent) returnToClaim();
+    if (trail.length) returnToClaim();
     else dismiss();
   }
   dialog.addEventListener('cancel', (ev) => {
@@ -323,7 +384,9 @@ function initPreview(dialog: HTMLDialogElement, records: Record<string, PreviewR
       const rect = dialog.getBoundingClientRect();
       if (ev.clientX < rect.left || ev.clientX > rect.right ||
           ev.clientY < rect.top || ev.clientY > rect.bottom) dismiss();
-    } else if (!dialog.contains(ev.target)) {
+    } else if (!ev.composedPath().includes(dialog)) {
+      // Following a premise can replace the clicked node before this event
+      // reaches document. Its original event path still includes the dialog.
       dismiss();
     }
   });

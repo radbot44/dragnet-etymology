@@ -96,7 +96,7 @@ const headwords = Array.from(new Set(citations.map((c) => c.headword))).sort((a,
               <td class="citation-date" role="cell" data-label="Date">
                 <span class="mobile-label" aria-hidden="true">Date</span>
                 <div>{c.date_display}</div>
-                <div style="font-size: 0.7rem; color: var(--ink-muted);">{c.id}</div>
+                <div style="font-size: 0.7rem; color: var(--ink-muted);"><a href={`/citations/${c.slug}/`}>{c.id}</a></div>
               </td>
               <td class="citation-form" role="cell" data-label="Form">
                 <span class="mobile-label" aria-hidden="true">Form</span>

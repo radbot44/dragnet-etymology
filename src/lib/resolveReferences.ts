@@ -1,15 +1,20 @@
-import type { LoadedClaimGraph, HydratedClaimRecord } from './claims';
+import type { ClaimRecord } from './claims';
 import type { CitationRecord } from './ledgers';
 
-// Include each record once per page, even when the paper, story and evidence
+export type PreviewClaimRecord = ClaimRecord & { has_stale_reviews: boolean };
+
+// Include each record once per page or preview pack, even when the paper, story and evidence
 // panels cite the same source. Cross-case records come from the global graph.
 export function resolveReferences(
-  graph: Pick<LoadedClaimGraph, 'claimBySlug' | 'citationById'>,
+  graph: {
+    claimBySlug: ReadonlyMap<string, PreviewClaimRecord>;
+    citationById: ReadonlyMap<string, CitationRecord>;
+  },
   caseCitations: CitationRecord[],
   slugs: Iterable<string>,
 ) {
   const citations = new Map(caseCitations.map(c => [c.slug, c]));
-  const claims = new Map<string, HydratedClaimRecord>();
+  const claims = new Map<string, PreviewClaimRecord>();
 
   function requireCitation(slug: string) {
     if (citations.has(slug)) return;

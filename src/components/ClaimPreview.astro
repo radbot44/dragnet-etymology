@@ -1,4 +1,5 @@
 ---
+import type { PreviewClaimRecord } from '../lib/resolveReferences';
 import ClaimBadges from './ClaimBadges.astro';
 import ClaimPreviewSources from './ClaimPreviewSources.astro';
 import {
@@ -6,12 +7,11 @@ import {
   EVIDENCE_RELATIONSHIP_LABELS,
   type ClaimType,
   type DatePrecision,
-  type HydratedClaimRecord,
 } from '../lib/claims';
 import type { CitationRecord } from '../lib/ledgers';
 
 interface Props {
-  claim: HydratedClaimRecord;
+  claim: PreviewClaimRecord;
   citations: Map<string, CitationRecord>;
 }
 const { claim, citations } = Astro.props;
@@ -107,25 +107,7 @@ function date(value: string, precision: DatePrecision) {
       </details>
     )}
     {dependencies.map(edge => (
-      <div>{EVIDENCE_RELATIONSHIP_LABELS[edge.relationship]} <a href={`/claims/${edge.ref.toLowerCase()}/`}>{edge.ref} →</a></div>
+      <div>{EVIDENCE_RELATIONSHIP_LABELS[edge.relationship]} <a href={`/claims/${edge.ref.toLowerCase()}/`} data-premise={edge.ref.toLowerCase()}>{edge.ref} →</a></div>
     ))}
   </div>
 </template>
-
-<style>
-  .claim-preview { font-size: 0.84rem; line-height: 1.45; }
-  h3 { font: 700 1.08rem/1.22 var(--font-serif); margin: 0.35rem 0 0.55rem; }
-  h4 { margin: 0.85rem 0 0.15rem; color: var(--claim-ink); }
-  p { margin: 0 0 0.45rem; }
-  .comparison {
-    margin: 0.65rem 0 0;
-    padding: 0.45rem 0.65rem;
-    background: #eff3f6;
-    border-left: 3px solid var(--claim-ink);
-  }
-  .comparison span { font-size: 0.77rem; color: var(--ink-muted); }
-  .inline-ref-pop-meta, .inline-ref-pop-links a, summary { color: var(--claim-ink); }
-  .inline-ref-pop-links { margin: 0.7rem 0 0.45rem; }
-  summary { font-weight: 600; cursor: pointer; padding-block: 0.45rem; }
-  .witnesses { border-block: 1px solid var(--border); }
-</style>

@@ -90,7 +90,7 @@ async function loadEdgePack(packId: string, originUrl: URL, env: Env): Promise<R
   return data;
 }
 
-function renderShellHtml(opts: {
+interface SlipPage {
   title: string;
   description: string;
   canonicalUrl: string;
@@ -98,16 +98,14 @@ function renderShellHtml(opts: {
   pubDateIso: string;
   keywords: string[];
   bodyHtml: string;
-}): Response {
+}
+
+async function renderShellHtml(opts: SlipPage, url: URL, env: Env): Promise<Response> {
   const ogImgTag = opts.ogImage
     ? `<meta property="og:image" content="${esc(opts.ogImage)}" /><meta name="twitter:card" content="summary_large_image" />`
     : `<meta name="twitter:card" content="summary" />`;
 
-  const html = `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  const head = `
   <title>${esc(opts.title)}</title>
   <meta name="description" content="${esc(opts.description)}" />
   <link rel="canonical" href="${esc(opts.canonicalUrl)}" />
@@ -122,70 +120,15 @@ function renderShellHtml(opts: {
   <meta name="citation_journal_title" content="DRAgNEt — Deep Research Agent Network for Etymology" />
   <meta name="citation_public_url" content="${esc(opts.canonicalUrl)}" />
   <meta name="keywords" content="${esc(opts.keywords.join(', '))}" />
-  <link rel="stylesheet" href="/scan-viewer.css" />
-  <script type="module" src="/scan-viewer.js"></script>
-  <style>
-    :root {
-      --bg: #f8f5ee; --surface: #fffdf9; --surface-alt: #f0eadc; --ink: #1b1916;
-      --ink-muted: #575046; --border: #d9cfbe; --accent: #8c2d19;
-      --verified: #1c5d3a; --verified-bg: #e4f2ea;
-      --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-      --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.62; }
-    a { color: var(--accent); text-underline-offset: 2px; }
-    .container { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; }
-    .site-header { border-bottom: 3px double var(--ink); background: var(--surface); padding: 1rem 0; }
-    .header-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; }
-    .brand { text-decoration: none; color: var(--accent); font-family: var(--font-serif); font-size: 1.65rem; font-weight: 800; }
-    .brand i { font-weight: 400; }
-    .nav { display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: 0.9rem; font-weight: 600; }
-    .nav a { color: var(--ink); text-decoration: none; }
-    .nav a:hover, .nav a[aria-current="location"] { color: var(--accent); }
-    .kicker { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); font-weight: 700; }
-    h1 { font-family: var(--font-serif); font-size: clamp(1.75rem, 3.2vw, 2.45rem); line-height: 1.18; margin: 0.35rem 0 0.55rem; }
-    .pill { display: inline-block; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--verified-bg); color: var(--verified); }
-    .tag { display: inline-block; font-family: var(--font-mono); font-size: 0.75rem; padding: 0.12rem 0.5rem; border-radius: 4px; background: var(--surface-alt); border: 1px solid var(--border); color: var(--ink-muted); }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem 1.3rem; margin-bottom: 1.25rem; }
-    .spread { display: grid; grid-template-columns: minmax(320px, 1.2fr) minmax(290px, 1fr); gap: 1.35rem; align-items: start; margin-top: 1.25rem; }
-    @media (max-width: 900px) { .spread { grid-template-columns: 1fr; } }
-    .plate-link { display: block; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: #0f172a; }
-    .plate-link img { display: block; width: 100%; height: auto; }
-    blockquote { margin: 0 0 1rem; padding: 0.85rem 1rem; background: var(--bg); border-left: 3px solid var(--accent); font-family: var(--font-serif); font-size: 1.04rem; }
-    dl { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.4rem 0.8rem; font-size: 0.88rem; margin: 0; }
-    dt { color: var(--ink-muted); font-weight: 600; }
-    dd { margin: 0; }
-    pre.oed-box { background: #1c1a17; color: #f5efe4; padding: 0.95rem 1.1rem; border-radius: 6px; font-family: var(--font-mono); font-size: 0.8rem; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
-    .boundary { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.6rem 1rem; font-size: 0.84rem; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 0.9rem; margin-top: 0.6rem; }
-    footer { border-top: 1px solid var(--border); padding: 1.5rem 0 2.2rem; margin-top: 2.5rem; font-size: 0.84rem; color: var(--ink-muted); }
-  </style>
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="/" class="brand">DRA<i>g</i>NE<i>t</i></a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/">Case Files</a>
-        <a href="/slips/" aria-current="location">Antedating Slips</a>
-        <a href="/claims/">Claim Index</a>
-        <a href="/citations/">Citation Index</a>
-        <a href="/open-questions/">Open Questions</a>
-        <a href="/protocols/">Methodology</a>
-      </nav>
-    </div>
-  </header>
-  <main class="container" style="padding-top: 2rem;">
-    ${opts.bodyHtml}
-  </main>
-  <footer>
-    <div class="container">
-      <strong>DRAgNEt</strong> (Deep Research Agent Network for Etymology) · Block-Sharded Antedating &amp; Citation Slip Repository (CC BY 4.0; pre-1931 U.S. public-domain archival scans).
-    </div>
-  </footer>
-</body>
-</html>`;
+`;
+  // Keep the hashed Astro assets and dialog in the same deployment as the
+  // static pages. Never substitute data as a replacement pattern ($&, $1...).
+  const layout = await env.ASSETS.fetch(new Request(new URL('/previews/slip/', url)));
+  if (!layout.ok) throw new Error('Missing slip layout');
+  const html = (await layout.text()).replace(
+    /<template id="slip-(head|content)"><\/template>/g,
+    (_, slot) => slot === 'head' ? head : opts.bodyHtml
+  );
 
   return new Response(html, {
     status: 200,
@@ -196,7 +139,7 @@ function renderShellHtml(opts: {
   });
 }
 
-function renderSlipEntryPage(entry: Record<string, any>, packId: string, canonicalOrigin: string): Response {
+function renderSlipEntryPage(entry: Record<string, any>, packId: string, canonicalOrigin: string): SlipPage {
   const cits: Record<string, any>[] = Array.isArray(entry.citations) ? entry.citations : [];
   const clms: Record<string, any>[] = (entry.claims || []).filter((c: any) => c.lifecycle_status === 'active');
   const primaryCit = cits.find((c) => c.record_type === 'attestation') || cits[0] || {};
@@ -284,7 +227,7 @@ function renderSlipEntryPage(entry: Record<string, any>, packId: string, canonic
 
     <div class="spread">
       <div class="card">
-        <div class="kicker" style="margin-bottom: 0.5rem;">3-Panel Pre-1931 Archival Proof Plate (${esc(primaryCit.id)})</div>
+        <div class="kicker" style="margin-bottom: 0.5rem;">3-Panel Pre-1931 Archival Proof Plate (<a href="/citations/${esc(primaryCit.slug)}/">${esc(primaryCit.id)}</a>)</div>
         ${
           primaryCit.scan?.hosted_path
             ? `<a class="plate-link" href="${esc(primaryCit.scan.hosted_path)}" aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
@@ -335,7 +278,7 @@ function renderSlipEntryPage(entry: Record<string, any>, packId: string, canonic
     ${extraCitationsHtml}
   `;
 
-  return renderShellHtml({
+  return {
     title: `${entry.headword} (${primaryCit.date_display}) — ${entry.slip_id} Antedating Slip | DRAgNEt`,
     description: `${primaryCit.short_gloss || entry.sense_gloss} (${primaryCit.source_publication}, ${primaryCit.date_display}). Verified in DRAgNEt.`,
     canonicalUrl,
@@ -343,7 +286,7 @@ function renderSlipEntryPage(entry: Record<string, any>, packId: string, canonic
     pubDateIso: String(entry.updated_at || '2026-12-11'),
     keywords: [entry.headword, primaryCit.attested_form, entry.slip_id, primaryCit.id, 'antedating', 'historical lexicography'],
     bodyHtml,
-  });
+  };
 }
 
 function renderSlipChildCitationPage(
@@ -351,8 +294,10 @@ function renderSlipChildCitationPage(
   entry: Record<string, any>,
   packId: string,
   canonicalOrigin: string
-): Response {
+): SlipPage {
   const canonicalUrl = `${canonicalOrigin}/citations/${cit.slug}/`;
+  const claims = (entry.claims || []).filter((claim: any) =>
+    claim.evidence.some((edge: any) => edge.ref === cit.id));
   const ogImage = cit.scan?.hosted_path ? `${canonicalOrigin}${cit.scan.hosted_path}` : null;
   const bodyHtml = `
     <nav style="font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 1rem;">
@@ -380,6 +325,8 @@ function renderSlipChildCitationPage(
         <dl>
           <dt>Headword Slip</dt>
           <dd><a href="/slips/${esc(entry.slug)}/"><strong>${esc(entry.headword)}</strong> (${esc(entry.slip_id)})</a></dd>
+          ${claims.length ? `<dt>Referenced by</dt><dd>${claims.map((claim: any) =>
+            `<a href="/claims/${esc(claim.slug)}/">${esc(claim.id)}</a>`).join(' · ')}</dd>` : ''}
           <dt>Publication</dt>
           <dd>${esc(cit.source_publication)} (${esc(cit.page_and_column)})</dd>
           <dt>Original Source</dt>
@@ -388,7 +335,7 @@ function renderSlipChildCitationPage(
       </div>
     </div>
   `;
-  return renderShellHtml({
+  return {
     title: `${cit.id}: "${cit.attested_form}" (${cit.date_display}) | DRAgNEt Slip Citation`,
     description: `${cit.short_gloss} — ${cit.source_publication} (${cit.date_display}).`,
     canonicalUrl,
@@ -396,7 +343,7 @@ function renderSlipChildCitationPage(
     pubDateIso: String(entry.updated_at || '2026-12-11'),
     keywords: [entry.headword, cit.id, cit.attested_form],
     bodyHtml,
-  });
+  };
 }
 
 function renderSlipChildClaimPage(
@@ -404,7 +351,7 @@ function renderSlipChildClaimPage(
   entry: Record<string, any>,
   packId: string,
   canonicalOrigin: string
-): Response {
+): SlipPage {
   const canonicalUrl = `${canonicalOrigin}/claims/${clm.slug}/`;
   const ab = clm.antedating_baseline;
   const rev = (clm.reviews || [])[clm.reviews.length - 1] || null;
@@ -423,9 +370,16 @@ function renderSlipChildClaimPage(
       <p style="font-size: 0.9rem; color: var(--ink-muted);"><strong>Rationale:</strong> ${esc(clm.rationale)}</p>
       ${
         ab
-          ? `<p style="font-family: var(--font-mono); font-size: 0.85rem;"><span class="pill">−${esc(ab.computed_advance_display)}</span> vs. <a href="${esc(ab.source_url_or_ref)}" target="_blank" rel="noopener noreferrer">${esc(ab.authority)} (${esc(ab.entry_and_sense)}, baseline ${esc(ab.baseline_date)}) ↗</a> · Advancing witness: <a href="/citations/${esc(String(ab.advancing_citation_ref).toLowerCase())}/">${esc(ab.advancing_citation_ref)}</a></p>`
+          ? `<p style="font-family: var(--font-mono); font-size: 0.85rem;"><span class="pill">−${esc(ab.computed_advance_display)}</span> vs. <a href="${esc(ab.source_url_or_ref)}" target="_blank" rel="noopener noreferrer">${esc(ab.authority)} (${esc(ab.entry_and_sense)}, baseline ${esc(ab.baseline_date)}) ↗</a></p>`
           : ''
       }
+      <div id="supporting-evidence">
+        ${clm.evidence.map((edge: any) => {
+          const label = edge.ref === ab?.advancing_citation_ref ? 'Advancing witness' : 'Evidence';
+          const section = edge.ref.startsWith('CLM-') ? 'claims' : 'citations';
+          return `<strong>${label}</strong> <a href="/${section}/${esc(edge.ref.toLowerCase())}/">${esc(edge.ref)}</a>`;
+        }).join(' · ')}
+      </div>
       <div class="boundary">
         <div><strong>Establishes:</strong> ${esc(clm.evidence_boundary?.establishes)}</div>
         <div><strong>Does not establish:</strong> ${esc(clm.evidence_boundary?.does_not_establish)}</div>
@@ -437,7 +391,7 @@ function renderSlipChildClaimPage(
       </div>
     </div>
   `;
-  return renderShellHtml({
+  return {
     title: `${clm.id}: ${clm.short_label} | DRAgNEt Slip Claim`,
     description: clm.statement,
     canonicalUrl,
@@ -445,7 +399,7 @@ function renderSlipChildClaimPage(
     pubDateIso: String(entry.updated_at || '2026-12-11'),
     keywords: [entry.headword, clm.id, 'antedating claim'],
     bodyHtml,
-  });
+  };
 }
 
 export async function maybeHandleSlipEdgeRoute(
@@ -481,7 +435,7 @@ export async function maybeHandleSlipEdgeRoute(
         if (entry.status === 'withdrawn' && entry.promoted_to_case_slug) {
           return Response.redirect(`${canonicalOrigin}/cases/${entry.promoted_to_case_slug}/`, 301);
         }
-        return renderSlipEntryPage(entry, row.pack, canonicalOrigin);
+        return renderShellHtml(renderSlipEntryPage(entry, row.pack, canonicalOrigin), url, env);
       }
     }
     // Check pack-20000 fallback if withdrawn & promoted (absent from published catalog)
@@ -505,7 +459,7 @@ export async function maybeHandleSlipEdgeRoute(
       const entry = (pack?.entries || []).find((e: any) => e.slip_number === slipNum && e.status === 'published_slip');
       const cit = (entry?.citations || []).find((c: any) => String(c.slug || '').toLowerCase() === certSlug);
       if (entry && cit) {
-        return renderSlipChildCitationPage(cit, entry, packId, canonicalOrigin);
+        return renderShellHtml(renderSlipChildCitationPage(cit, entry, packId, canonicalOrigin), url, env);
       }
       const nf = await env.ASSETS.fetch(new Request(new URL('/404.html', url.origin).toString()));
       return new Response(nf.body, { status: 404, headers: nf.headers });
@@ -524,7 +478,7 @@ export async function maybeHandleSlipEdgeRoute(
       const entry = (pack?.entries || []).find((e: any) => e.slip_number === slipNum && e.status === 'published_slip');
       const clm = (entry?.claims || []).find((c: any) => String(c.slug || '').toLowerCase() === clmSlug);
       if (entry && clm) {
-        return renderSlipChildClaimPage(clm, entry, packId, canonicalOrigin);
+        return renderShellHtml(renderSlipChildClaimPage(clm, entry, packId, canonicalOrigin), url, env);
       }
       const nf = await env.ASSETS.fetch(new Request(new URL('/404.html', url.origin).toString()));
       return new Response(nf.body, { status: 404, headers: nf.headers });

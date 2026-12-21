@@ -40,7 +40,7 @@ const { featuredScans, additionalScans, externalAttestations } = Astro.props;
             {c.verbatim_quote.slice(0, 160)}{c.verbatim_quote.length > 160 ? '…' : ''}
           </blockquote>
           <div style="margin-top: auto; padding-top: 0.45rem; font-size: 0.79rem;">
-            <a href={`/citations/${c.slug}/`}>Citation record</a> ·{' '}
+            <a href={`/citations/${c.slug}/`} data-no-preview>Citation record</a> ·{' '}
             <a href={c.scan.hosted_path!} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">Zoom scan</a> ·{' '}
             <a href={c.source_url} target="_blank" rel="noopener noreferrer">Host archive ↗</a>
           </div>
@@ -70,7 +70,7 @@ const { featuredScans, additionalScans, externalAttestations } = Astro.props;
             </div>
             <div style="font-weight: 600; margin: 0.15rem 0;">{c.attested_form} — {c.short_gloss}</div>
             <div style="font-size: 0.77rem;">
-              <a href={`/citations/${c.slug}/`}>Record</a> ·{' '}
+              <a href={`/citations/${c.slug}/`} data-no-preview>Record</a> ·{' '}
               <a href={c.scan.hosted_path!} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">Zoom scan</a> ·{' '}
               <a href={c.source_url} target="_blank" rel="noopener noreferrer">Archive ↗</a>
             </div>

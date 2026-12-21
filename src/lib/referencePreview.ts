@@ -45,3 +45,19 @@ export function readingOrder<T extends { slug: string }>(prose: T[], all: T[]): 
   }
   return [...ordered.values()];
 }
+
+// Only plain, local record permalinks are implicit triggers. Explicit prose
+// markers can also associate an archive URL with a known ledger reference.
+export function referenceSlug(url: Pick<URL, 'origin' | 'pathname' | 'search' | 'hash'>, origin: string): string | undefined {
+  if (url.origin !== origin || url.search || url.hash) return;
+  const match = /^\/(?:citations\/(cert-\d{3,}-\d{3}[a-z]?)|claims\/(clm-\d{3,}-\d{3}))\/?$/i.exec(url.pathname);
+  if (match) return (match[1] ?? match[2]).toLowerCase();
+}
+
+// The same deterministic key at build time and in the browser avoids a
+// sitewide manifest. A large case splits by sequence, small slips by decade.
+export function previewPackKey(slug: string): string {
+  const [kind, number, sequence] = slug.split('-');
+  if (Number(number) >= 20000) return `slips-${Math.floor(Number(number) / 10)}`;
+  return `${kind}-${number}-${Math.floor(parseInt(sequence, 10) / 50)}`;
+}

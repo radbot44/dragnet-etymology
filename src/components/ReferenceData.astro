@@ -1,0 +1,42 @@
+---
+import type { PreviewReference } from '../lib/referencePreview';
+import type { PreviewClaimRecord } from '../lib/resolveReferences';
+import { VERIFICATION_LABELS, type CitationRecord } from '../lib/ledgers';
+import ClaimPreview from './ClaimPreview.astro';
+
+interface Props {
+  citations: Map<string, CitationRecord>;
+  claims: Map<string, PreviewClaimRecord>;
+}
+const { citations, claims } = Astro.props;
+// Use the same payload for embedded case references and on-demand packs.
+const lookup: Record<string, PreviewReference> = {};
+for (const claim of claims.values()) {
+  lookup[claim.slug] = {
+    kind: 'claim',
+    id: claim.id,
+    slug: claim.slug,
+    label: claim.short_label,
+    permalink: new URL(`/claims/${claim.slug}/`, Astro.site).href,
+  };
+}
+for (const c of citations.values()) {
+  lookup[c.slug] = {
+    kind: 'citation',
+    id: c.id,
+    slug: c.slug,
+    form: c.attested_form,
+    date: c.date_display,
+    source: c.source_publication,
+    locus: c.page_and_column || '',
+    permalink: new URL(`/citations/${c.slug}/`, Astro.site).href,
+    quote: c.verbatim_quote.length > 260 ? `${c.verbatim_quote.slice(0, 257)}…` : c.verbatim_quote,
+    ver: VERIFICATION_LABELS[c.verification_level] || c.verification_level,
+    scan: c.scan?.hosted_path ?? null,
+    archiveUrl: c.source_url,
+  };
+}
+---
+
+{[...claims.values()].map(claim => <ClaimPreview {claim} {citations} />)}
+<script type="application/json" id="inline-ref-data" set:html={JSON.stringify(lookup).replace(/</g, '\\u003c')} />

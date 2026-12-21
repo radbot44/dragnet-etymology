@@ -1,0 +1,10 @@
+---
+import ReferenceData from '../../components/ReferenceData.astro';
+import { buildPreviewPacks } from '../../lib/previewPacks';
+
+export const partial = true;
+export function getStaticPaths() {
+  return buildPreviewPacks().map(({ pack, references }) => ({ params: { pack }, props: references }));
+}
+---
+<ReferenceData {...Astro.props} />
