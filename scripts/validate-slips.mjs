@@ -28,6 +28,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readScanManifest } from '../src/lib/scan-fingerprints.mjs';
 import {
+  canonicalJson,
+  sha256Hex,
   computeChronologicalAdvance,
   parseHistoricalDateByPrecision,
   compareCodePoints,
@@ -163,6 +165,123 @@ function authorityGroup(authority) {
   const mw = /^merriam[- ]webster\b|^m-w\b/i.test(name);
   if (oed && /[&/]\s*(?:merriam[- ]webster|m-w)\b/i.test(name)) return 'both';
   return oed ? 'oed' : mw ? 'mw' : 'other';
+}
+
+function dateMatches(prior, ab) {
+  const normalize = date => ab.baseline_date_precision === 'circa'
+    ? String(date).replace(/^c\.\s*/, '') : date;
+  return normalize(prior) === normalize(ab.baseline_date);
+}
+
+function versionSpecified(value) {
+  return isNonEmptyString(value) && !/^(?:unknown|unspecified|latest|none|n\/a|default|placeholder)$/i.test(value.trim());
+}
+
+function checkDictionary(b, label, errors, comparison = false) {
+  const group = authorityGroup(b.authority);
+  const url = URL.canParse(b.url) ? new URL(b.url) : null;
+  if (!url || url.protocol !== 'https:' || url.username || url.password) {
+    errors.push(label + ': invalid dictionary URL');
+    return;
+  }
+  const host = { oed: 'oed.com', mw: 'merriam-webster.com' }[group];
+  if (group === 'both' || (host && url.hostname.replace(/^www\./, '') !== host)) {
+    errors.push(label + ': provide one URL matching each named dictionary');
+  }
+  if (host && url.pathname.startsWith('/dictionary/')) {
+    const key = text => text.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]/gu, '');
+    let target;
+    try { target = decodeURIComponent(url.pathname.slice(12)).split('_')[0]; } catch { target = ''; }
+    if (!target || key(target) !== key(String(b.entry).split(',')[0])) {
+      errors.push(label + ': dictionary URL does not identify the supplied entry');
+    }
+  } else if (host && comparison) {
+    errors.push(label + ': a dictionary comparison requires the entry URL, not a search page');
+  }
+}
+
+export function checkSlipResearch(entry, { submission = false } = {}) {
+  const errors = [];
+  const claims = Array.isArray(entry.claims) ? entry.claims.filter(c => c?.lifecycle_status === 'active') : [];
+  const prior = Object.values(entry.prior_art_baselines ?? {}).filter(Boolean);
+  const strict = submission || claims.some(c => Array.isArray(c.revision_history) &&
+    c.revision_history.some(r => r?.model_version || r?.prompt_version));
+  if (!claims.length && entry.status === 'published_slip') errors.push('missing active claim');
+  if (strict) for (const b of prior) checkDictionary(b, String(b.authority), errors);
+  if (strict) for (const cit of entry.citations ?? []) {
+    if (cit.record_type !== 'attestation') continue;
+    if (!isValidIsoCalendarDate(cit.sort_date) || Number(cit.sort_date.slice(0, 4)) !== cit.publication_year)
+      errors.push(cit.id + ': publication year and citation date disagree');
+    const words = text => String(text ?? '').normalize('NFKC').toLowerCase().replace(/[\s\u00ad-]+/gu, '');
+    if (!words(cit.attested_form) || !words(cit.verbatim_quote).includes(words(cit.attested_form)))
+      errors.push(cit.id + ': the quotation must contain the attested form');
+  }
+  const hasComparison = claims.some(c => c.type === 'antedating' && c.assessment === 'supported');
+  const assertsAdvance = /\b(?:antedates?|predates?)\b|\b\d+\s+(?:calendar\s+)?years?(?:\(s\))?\s+(?:earlier|before|ahead)\b/i;
+  if (!hasComparison && [entry.sense_gloss, ...(entry.citations ?? []).map(c => c.linguistic_note)]
+      .some(s => assertsAdvance.test(s))) errors.push('unsubstantiated advance in attestation prose');
+
+  for (const c of claims) {
+    const fail = message => errors.push(c.id + ': ' + message);
+    const ab = c.antedating_baseline;
+    if (strict) {
+      const author = c.revision_history?.at(-1);
+      if (![author?.model_version, author?.prompt_version].every(versionSpecified))
+        fail('missing proposer model_version or prompt_version');
+      if (entry.status === 'published_slip') {
+        const scopes = ['transcription', 'archival'];
+        if (c.type === 'antedating') scopes.push('baseline');
+        const refs = (c.evidence ?? []).filter(e => e.relationship === 'supports').map(e => e.ref);
+        const context = sha256Hex(canonicalJson([entry.headword, entry.pos, entry.sense_gloss,
+          entry.prior_art_baselines, entry.citations, author]));
+        const approved = (c.reviews ?? []).some(r =>
+          r.slip_context_fingerprint_at_review === context &&
+          r.claim_id === c.id && r.claim_revision === c.revision && r.recommendation === 'uphold' &&
+          r.material_fingerprint_at_review === c.content_fingerprint &&
+          r.reviewer_id?.trim().toLowerCase() !== author?.author?.trim().toLowerCase() &&
+          (r.reviewer_kind === 'human' || (r.reviewer_kind === 'independent_agent' &&
+            versionSpecified(r.model_version) && versionSpecified(r.prompt_version))) &&
+          scopes.every(scope => r.review_scopes?.includes(scope)) &&
+          refs.length && refs.every(ref => r.inspected_evidence_refs?.includes(ref)));
+        if (!approved) fail('requires independent review of the current revision, context fingerprint, supporting evidence and applicable scopes');
+      }
+    }
+    if (c.type === 'attestation') {
+      if (assertsAdvance.test(c.statement)) fail('attestation asserts a dictionary advance');
+      if (ab && (strict || ab.comparison_kind !== 'earliest_in_search_scope' ||
+          ab.baseline_date !== ab.attested_date?.slice(0, 4))) fail('omit antedating_baseline for an attestation');
+    }
+    if (!ab) {
+      if (c.type === 'antedating') fail('missing comparison');
+      continue;
+    }
+    // Legacy summaries include editorial date bounds. Require an actual year
+    // even there, and an exact single-source match for new submissions.
+    const source = prior.find(b => b.authority === ab.authority && b.url === ab.source_url_or_ref &&
+      b.checked_date === ab.checked_date && (strict ? dateMatches(b.baseline_date, ab) :
+        String(b.baseline_date).match(/\d{4}/)?.[0] === String(ab.baseline_date).match(/\d{4}/)?.[0] &&
+        /\d{4}/.test(b.baseline_date)));
+    if (!source) fail('comparison disagrees with prior authority, entry URL, date or inspection date');
+    const cit = entry.citations?.find(t => t.id === ab.advancing_citation_ref);
+    if (!cit || !ab.attested_date || !cit.sort_date?.startsWith(ab.attested_date))
+      fail('attested date must agree with the cited witness at the stated precision');
+    if (c.type !== 'antedating') continue;
+    if (ab.comparison_kind === 'earliest_in_search_scope') fail('scope-only evidence is not an antedating');
+    if (!strict || !source) continue;
+    checkDictionary(source, c.id, errors, true);
+    const sense = ab.entry_and_sense?.slice(source.entry?.length).replace(/^[\s,.:—(\-]+/, '').trim();
+    if (ab.inspection_mode !== 'directly_inspected' || !ab.entry_and_sense?.startsWith(source.entry) ||
+        !sense || ab.edition_or_revision !== source.edition_or_revision)
+      fail('provide the directly inspected edition, exact entry and sense');
+    if (cit?.record_type !== 'attestation' || !cit.masthead_date_verified ||
+        !c.evidence?.some(e => e.ref === cit.id && e.relationship === 'supports'))
+      fail('comparison requires a supporting dated attestation');
+    const advance = computeChronologicalAdvance(ab.attested_date, ab.attested_date_precision,
+      ab.baseline_date, ab.baseline_date_precision);
+    if (!advance.isStrictlyEarlier || ab.computed_advance_display !== advance.canonicalDisplay)
+      fail('comparison must give the precise calculated advance');
+  }
+  return errors;
 }
 
 function summarizeComparisons(claims) {
@@ -447,6 +566,10 @@ export function validateSlips(options = {}) {
         continue;
       }
       checkUnknownKeys(entry, ALLOWED_ENTRY_KEYS, eLabel, errors);
+      if (Array.isArray(entry.citations) && Array.isArray(entry.claims)) {
+        for (const error of checkSlipResearch(entry, { submission: options.submission }))
+          errors.push(`${eLabel} (${entry.slug}): ${error}`);
+      }
 
       const n = entry.slip_number;
       if (!Number.isInteger(n) || n < blockStart || n > blockEnd) {
@@ -628,6 +751,9 @@ export function validateSlips(options = {}) {
 
           const hosted = c.scan.hosted_path;
           const pubYr = c.publication_year;
+          if (hosted && (!Number.isInteger(pubYr) || pubYr < 1000 || pubYr > 2999)) {
+            errors.push(`${cLabel}: Hosted scans require an explicit publication_year`);
+          }
           if (hosted) {
             const expectedPrefix = `/scans/slips/${data.pack_id}/${cid}`;
             if (!String(hosted).startsWith(expectedPrefix) || !String(hosted).endsWith('.webp')) {
@@ -714,7 +840,7 @@ export function validateSlips(options = {}) {
   if (packFiles.length > 0 || writeCatalog || fs.existsSync(catalogPath)) {
     catalog = buildCatalogObjectFromPacks(parsedPacks);
     const serialized = JSON.stringify(catalog, null, 2) + '\n';
-    if (writeCatalog) {
+    if (writeCatalog && !errors.length) {
       fs.mkdirSync(path.dirname(catalogPath), { recursive: true });
       fs.writeFileSync(catalogPath, serialized, 'utf-8');
     } else if (checkCatalog && packFiles.length > 0) {
@@ -755,7 +881,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const rootIdx = args.indexOf('--root');
   const rootDir = rootIdx !== -1 && args[rootIdx + 1] ? path.resolve(args[rootIdx + 1]) : DEFAULT_ROOT;
 
-  const res = validateSlips({ rootDir, writeCatalog, checkCatalog });
+  const res = validateSlips({ rootDir, writeCatalog, checkCatalog, submission: args.includes('--submission') });
   if (!res.ok) {
     console.error(`SLIP_PACK_VALIDATION_FAILED with ${res.errors.length} error(s):`);
     for (const e of res.errors) console.error(`  - ${e}`);

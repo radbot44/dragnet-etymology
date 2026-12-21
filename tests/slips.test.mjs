@@ -8,7 +8,7 @@ import { formats, witnesses } from '../src/lib/slipEvidence.ts';
 import { esc, renderWitnesses } from '../src/lib/slipPresentation.ts';
 import { relatedSlips } from '../src/lib/relatedSlips.ts';
 import { comparisonLabel, selectSlips } from '../src/lib/slipExplorer.ts';
-import { validateSlips } from '../scripts/validate-slips.mjs';
+import { checkSlipResearch, validateSlips } from '../scripts/validate-slips.mjs';
 import { validateClaims } from '../scripts/validate-claims.mjs';
 import { validateSite } from '../scripts/validate-site.mjs';
 
@@ -17,6 +17,50 @@ const ROOT = path.resolve(__dirname, '..');
 
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/slips/catalog.min.json'), 'utf8'));
 const bySlug = slug => catalog.slips.find(row => row.slug === slug);
+
+test('intake binds dated comparisons to the specific entry, witness and independent review', () => {
+  const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/slips/packs/pack-20400.json'), 'utf8'));
+  const original = pack.entries.find(e => e.slug === 'wrist-watch');
+  assert.deepEqual(checkSlipResearch(original, { submission: true }), []);
+  const rejects = (change, reason) => {
+    const e = structuredClone(original);
+    const c = e.claims[0];
+    change(e, c, c.antedating_baseline, c.reviews.at(-1));
+    assert.match(checkSlipResearch(e, { submission: true }).join(' '), reason);
+  };
+  rejects(e => { e.prior_art_baselines.mw.baseline_date = 'unindexed'; }, /comparison disagrees/);
+  rejects(e => { e.prior_art_baselines.mw.url = 'https://www.oed.com/dictionary/wrist-watch_n'; }, /named dictionary/);
+  rejects(e => { e.prior_art_baselines.mw.url = 'https://www.merriam-webster.com/dictionary/soundex'; }, /supplied entry/);
+  rejects((e,c,b) => { b.attested_date = '1850-01-01'; }, /cited witness/);
+  rejects(e => { e.citations[0].publication_year = 1900; }, /publication year/);
+  rejects(e => { e.citations[0].verbatim_quote = 'An unrelated passage.'; }, /attested form/);
+  rejects((e,c,b) => { b.computed_advance_display = '8 years and 2 months'; }, /calculated advance/);
+  rejects((e,c,b) => { b.entry_and_sense = 'wrong sense'; }, /exact entry/);
+  rejects((e,c,b) => { b.comparison_kind = 'earliest_in_search_scope'; }, /scope-only/);
+  rejects((e,c,b,r) => { r.reviewer_id = c.revision_history.at(-1).author; }, /independent review/);
+  rejects((e,c,b,r) => { r.recommendation = 'revise'; }, /independent review/);
+  rejects((e,c,b,r) => { r.review_scopes = ['structural']; }, /independent review/);
+  rejects((e,c,b,r) => { delete r.prompt_version; }, /independent review/);
+  rejects((e,c) => { delete c.revision_history.at(-1).model_version; }, /proposer/);
+  rejects(e => { e.sense_gloss = 'A different interpretation.'; }, /context fingerprint/);
+  rejects((e,c,b) => {
+    c.type = 'attestation';
+    b.comparison_kind = 'earliest_in_search_scope';
+    b.baseline_date = '1900';
+    e.sense_gloss = 'Antedates the dictionary by 12 years.';
+  }, /unsubstantiated advance/);
+});
+
+test('corrected slips distinguish dated senses from other uses and preserve the newspaper wording', () => {
+  assert.equal(bySlug('wrist-watch').mw_yrs, 8);
+  assert.equal(bySlug('wrist-watch').oed_yrs, null);
+  assert.match(bySlug('outtake').quote, /under these conditions, two of these small intakes/);
+  assert.match(bySlug('shin-guard').quote, /^but as /);
+  assert.doesNotMatch(bySlug('peace-advocacy').quote, /place\.$/);
+  for (const slug of ['egg-cream', 'fuss-budget', 'sound-effect', 'electric-chair', 'ground-rule']) {
+    assert.deepEqual(bySlug(slug).comparisons, []);
+  }
+});
 
 test('catalog comparisons follow the named source and the scope of each active claim', () => {
   const library = bySlug('library-card');
@@ -96,7 +140,7 @@ test('every published slip renders its original quotations and scopes exports to
   }
 });
 
-test('standalone slips separate senses, flag disputed prose and keep contextual evidence distinct', async () => {
+test('standalone slips separate senses, historical reviews and contextual evidence', async () => {
   const env = { ASSETS: makeStaticAssetsFetcher(), SITE_ORIGIN: 'https://dragnet.callahan.here' };
   async function getSlip(slug) {
     const response = await worker.fetch(new Request(env.SITE_ORIGIN + '/slips/' + slug + '/'), env, {});
@@ -116,7 +160,9 @@ test('standalone slips separate senses, flag disputed prose and keep contextual 
   assert.match(library, /“library cards” appeared in print/);
   const ground = await getSlip('ground-rule');
   assert.match(ground, /Documented in 1837/);
-  assert.match(ground, /Comparison needs review/);
+  assert.match(ground, /elementary rules of arithmetic/);
+  assert.match(ground, /Historical review · superseded/);
+  assert.doesNotMatch(ground, /Comparison needs review/);
   assert.doesNotMatch(ground.split('<details class="w-research">')[0], /53 years|1900/);
   const bistro = await getSlip('bistro');
   assert.equal((bistro.match(/data-format="submission"/g) ?? []).length, 1);

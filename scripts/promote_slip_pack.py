@@ -1,17 +1,5 @@
 #!/usr/bin/env python3
-"""
-promote_slip_pack.py — Turnkey R2 Proof-Plate Uploader, Staged-Candidate Plater & Slip Pack Publisher
------------------------------------------------------------------------------------------------------
-Automates end-to-end promotion for DRAgNEt's block-sharded `/slips` repository:
-  1. Optionally retries/renders R2 WebP proof plates for any `staged_candidate` entries (`--plate-staged`)
-     whose Library of Congress IIIF page is now reachable, promoting them to `published_slip`.
-  2. Uploads local `2400x1650` WebP proof plates to Cloudflare R2 (`dragnet-scans`) via either
-     `npx wrangler r2 object put --remote` (`--upload-r2-wrangler`) or the DRAgNEt Worker MCP
-     `upload_proof_scan` endpoint (`--upload-r2-mcp`).
-  3. Re-stamps deterministic three-layer SHA-256 claim fingerprints (`validate-claims.mjs --stamp-fingerprints`),
-     records Pass-2 reviews when requested, compiles `public/slips/catalog.min.json` (`validate-slips.mjs --write-catalog`),
-     and runs the full repository validation suite (`validate-site.mjs`).
-"""
+"""Validate reviewed slip packs and their manifests before uploading existing proof plates."""
 from __future__ import annotations
 
 import argparse
@@ -80,7 +68,7 @@ def upload_via_mcp(pack_id: str, scans_root: Path, mcp_url: str, api_key: str) -
     pub_year_by_cert: Dict[str, int] = {}
     for entry in pack_data.get("entries") or []:
         for cit in entry.get("citations") or []:
-            pub_year_by_cert[str(cit["id"])] = int(cit.get("publication_year") or 1900)
+            pub_year_by_cert[str(cit["id"])] = int(cit["publication_year"])
 
     manifest_path = ROOT / "public" / "data" / "r2-scan-manifests" / f"{pack_id}.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -105,7 +93,7 @@ def upload_via_mcp(pack_id: str, scans_root: Path, mcp_url: str, api_key: str) -
                     "arguments": {
                         "case_slug": f"slips/{pack_id}",
                         "cert_id": cert_id,
-                        "publication_year": pub_year_by_cert.get(cert_id, 1900),
+                        "publication_year": pub_year_by_cert[cert_id],
                         "image_base64": b64,
                     },
                 },
@@ -133,7 +121,7 @@ def upload_via_mcp(pack_id: str, scans_root: Path, mcp_url: str, api_key: str) -
 
 def validate_and_compile(pack_id: str, node_bin: str = "node") -> None:
     pack_path = ROOT / "public" / "slips" / "packs" / f"{pack_id}.json"
-    subprocess.run([node_bin, str(SCRIPTS_DIR / "validate-claims.mjs"), "--stamp-fingerprints", str(pack_path)], cwd=ROOT, check=True)
+    subprocess.run([node_bin, str(SCRIPTS_DIR / "validate-claims.mjs"), "--file", str(pack_path)], cwd=ROOT, check=True)
     subprocess.run([node_bin, str(SCRIPTS_DIR / "validate-slips.mjs"), "--write-catalog"], cwd=ROOT, check=True)
     subprocess.run([node_bin, str(SCRIPTS_DIR / "validate-site.mjs")], cwd=ROOT, check=True)
 
@@ -147,10 +135,13 @@ def main(argv: List[str] | None = None) -> int:
     ap.add_argument("--upload-r2-mcp", action="store_true", help="Upload WebP proof plates via Worker /mcp upload_proof_scan")
     ap.add_argument("--mcp-url", default=os.environ.get("DRAGNET_MCP_URL", "https://dragnet.tch.one/mcp"))
     ap.add_argument("--api-key", default=os.environ.get("DRAGNET_API_KEY", ""))
-    ap.add_argument("--validate-only", action="store_true", help="Run fingerprint stamp, catalog build, and site validation without R2 upload")
+    ap.add_argument("--validate-only", action="store_true", help="Check fingerprints, compile catalog and validate without upload")
     ap.add_argument("--node-bin", default=shutil.which("node") or "node")
     args = ap.parse_args(argv)
 
+    validate_and_compile(args.pack, args.node_bin)
+    if args.validate_only:
+        return 0
     if args.upload_r2_wrangler:
         cnt = upload_via_wrangler(args.pack, args.scans_dir.resolve(), args.bucket)
         print(f"Uploaded {cnt} R2 proof plates via Wrangler.")
@@ -160,10 +151,6 @@ def main(argv: List[str] | None = None) -> int:
         cnt = upload_via_mcp(args.pack, args.scans_dir.resolve(), args.mcp_url, args.api_key)
         print(f"Uploaded {cnt} R2 proof plates via Worker MCP.")
 
-    if args.validate_only or not (args.upload_r2_wrangler or args.upload_r2_mcp):
-        validate_and_compile(args.pack, args.node_bin)
-    else:
-        subprocess.run([args.node_bin, str(SCRIPTS_DIR / "validate-site.mjs")], cwd=ROOT, check=True)
     return 0
 
 

@@ -387,6 +387,8 @@
           "type": "string",
           "minLength": 1
         },
+        "model_version": { "type": "string", "minLength": 1 },
+        "prompt_version": { "type": "string", "minLength": 1 },
         "summary": {
           "type": "string",
           "minLength": 1
@@ -445,6 +447,7 @@
           "type": ["string", "null"],
           "description": "Model identifier for agent/independent_agent reviews; must be null for human reviews."
         },
+        "prompt_version": { "type": "string", "minLength": 1 },
         "review_date": {
           "$ref": "#/$defs/IsoCalendarDate"
         },
@@ -481,6 +484,7 @@
             "minLength": 1
           }
         },
+        "slip_context_fingerprint_at_review": { "$ref": "#/$defs/Sha256Hex" },
         "material_fingerprint_at_review": {
           "$ref": "#/$defs/Sha256Hex",
           "description": "Snapshot of claim.content_fingerprint at the time of review."

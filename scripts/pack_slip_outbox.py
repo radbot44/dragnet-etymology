@@ -1,25 +1,5 @@
 #!/usr/bin/env python3
-"""
-pack_slip_outbox.py — Zero-POST Google Drive Outbox Packager & Dynamic R2/GitHub Auto-Ingester for DRAgNEt /slips
-=================================================================================================================
-Enables high-throughput, zero-touch publishing of monograph-free antedating slips (`20000+` namespace):
-
-  1. `pack` (used by unattended scheduled discovery/audit runs with ZERO outbound POSTs and ZERO API keys):
-     Validates 2400x1650 RGB WebP proof plates (<= 5 MB, publication_year <= 1930) + structured slip entries
-     offline and packs a self-contained `slippack__<batch_id>.dragnet.zip` archive ready to drop into
-     Google Drive `dragnet_outbox` (`1jjJ8jqxP1F6wseJEugu1d0Zzd1ncEark`).
-
-  2. `ingest` (invoked automatically every 5 minutes by `poll_drive_outbox.py` in GitHub Actions, or locally):
-     - Reads all existing `public/slips/packs/pack-*.json` and `src/content/cases/*.md` on `main`.
-     - Deduplicates idempotently by `slug` (skipping any headword already published).
-     - Dynamically allocates sequential `slip_number` IDs (`20018`, `20019`, ..., rolling automatically into
-       `pack-20100.json`, `pack-20200.json`, etc. at 100-entry boundaries) so concurrent batches never collide.
-     - Uploads every pre-1931 `2400x1650` WebP proof plate to Cloudflare R2 (`dragnet-scans`) via Worker MCP
-       `upload_proof_scan` (`case_slug="slips/pack-XXXXX"`) or Wrangler CLI (`--upload-r2-wrangler`).
-     - Re-stamps deterministic three-layer SHA-256 claim & Pass-2 `REV-*-01` review fingerprints against the
-       post-upload R2 scan manifest, compiles `public/slips/catalog.min.json`, and runs `validate-site.mjs`.
-     - Optionally commits and pushes `public/slips/` + `public/data/r2-scan-manifests/pack-*.json` to `main`.
-"""
+"""Prepare canonical slip IDs before review, then validate and publish immutable bundles."""
 from __future__ import annotations
 
 import argparse
@@ -33,6 +13,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 import zipfile
 from pathlib import Path
@@ -86,9 +67,9 @@ ALLOWED_CLAIM_KEYS = frozenset({
 })
 ALLOWED_REVIEW_KEYS = frozenset({
     "review_id", "claim_id", "claim_revision", "reviewer_id", "reviewer_kind",
-    "model_version", "review_date", "review_scopes", "inspected_evidence_refs",
+    "model_version", "prompt_version", "review_date", "review_scopes", "inspected_evidence_refs",
     "findings", "objections", "material_fingerprint_at_review",
-    "evidence_fingerprints_at_review", "recommendation",
+    "evidence_fingerprints_at_review", "slip_context_fingerprint_at_review", "recommendation",
 })
 ALLOWED_BASELINE_KEYS = frozenset({
     "authority", "entry", "edition_or_revision", "baseline_date",
@@ -109,6 +90,7 @@ VALID_PRECISIONS = frozenset({"day", "month", "year", "circa"})
 def validate_candidate_entries_offline(
     entries: List[Dict[str, Any]],
     scans_dir: Path,
+    *, draft: bool = False,
 ) -> Dict[str, Path]:
     if not isinstance(entries, list) or not entries:
         raise ValueError("entries.json must be a non-empty JSON list of slip entries.")
@@ -140,9 +122,8 @@ def validate_candidate_entries_offline(
         if not str(entry.get("discovery_cohort") or "").strip():
             raise ValueError(f"{slug}: Missing non-empty discovery_cohort.")
 
-        status = str(entry.get("status") or "published_slip")
-        if status not in ("published_slip", "staged_candidate"):
-            raise ValueError(f"{slug}: Invalid status '{status}'.")
+        if entry.get("status") != "published_slip":
+            raise ValueError(f"{slug}: only publication candidates belong in an outbox batch.")
 
         baselines = entry.get("prior_art_baselines")
         if not isinstance(baselines, dict) or not baselines:
@@ -165,8 +146,8 @@ def validate_candidate_entries_offline(
 
         for cit in cits:
             cid = str(cit.get("id") or "").strip()
-            if not cid:
-                raise ValueError(f"{slug}: Citation missing temporary/provisional 'id'.")
+            if not re.fullmatch(r"[A-Za-z0-9_-]+", cid) or cid in needed_scans:
+                raise ValueError(f"{slug}: Citation has invalid or duplicate 'id'.")
             rtype = str(cit.get("record_type") or "")
             if rtype not in VALID_RECORD_TYPES:
                 raise ValueError(f"{slug}/{cid}: Invalid record_type '{rtype}'.")
@@ -175,23 +156,25 @@ def validate_candidate_entries_offline(
                 raise ValueError(f"{slug}/{cid}: Invalid verification_level '{vlevel}'.")
             if rtype in ("attestation", "hypothesis") and not str(cit.get("source_url") or "").startswith("https://"):
                 raise ValueError(f"{slug}/{cid}: {rtype} requires an https:// source_url.")
-            pub_yr = int(cit.get("publication_year") or 0)
+            pub_yr = cit.get("publication_year")
+            if not isinstance(pub_yr, int) or not 1000 <= pub_yr <= 2999:
+                raise ValueError(f"{slug}/{cid}: explicit publication_year required.")
             quote = str(cit.get("verbatim_quote") or "").strip()
-            if len(quote) < 40:
-                raise ValueError(f"{slug}/{cid}: verbatim_quote must be >= 40 chars.")
-            if status == "published_slip" and rtype == "attestation" and pub_yr <= 1930:
+            if not quote:
+                raise ValueError(f"{slug}/{cid}: verbatim_quote must be a nonempty excerpt.")
+            if rtype == "attestation" and pub_yr <= 1930:
                 if not cit.get("masthead_date_verified"):
                     raise ValueError(f"{slug}/{cid}: published_slip attestation requires masthead_date_verified=true.")
                 cand_files = list(scans_dir.glob(f"{cid}.webp")) + list(scans_dir.glob(f"{cid}.*.webp"))
-                if not cand_files:
-                    raise ValueError(f"{slug}/{cid}: Missing local 2400x1650 WebP plate in {scans_dir}.")
+                if len(cand_files) != 1:
+                    raise ValueError(f"{slug}/{cid}: Expected exactly one local 2400x1650 WebP plate in {scans_dir}.")
                 wp = cand_files[0]
                 w, h = inspect_webp_dimensions(wp.read_bytes(), f"{slug}/{cid}")
                 if (w, h) != (2400, 1650):
                     raise ValueError(f"{slug}/{cid}: Expected 2400x1650 WebP plate, got {w}x{h}.")
                 needed_scans[cid] = wp
 
-        if status == "published_slip":
+        if not draft:
             for clm in claims:
                 clm_id = clm.get("id")
                 unknown_clm = sorted(set(clm.keys()) - ALLOWED_CLAIM_KEYS)
@@ -232,7 +215,114 @@ def validate_candidate_entries_offline(
                     reviewer = str(rev.get("reviewer_id") or "").strip().lower()
                     if rev.get("reviewer_kind") == "independent_agent" and author and author == reviewer:
                         raise ValueError(f"{slug}/{clm_id}: independent_agent reviewer '{reviewer}' must differ from author '{author}'.")
+    if not draft:
+        _validate_submission(entries, needed_scans)
     return needed_scans
+
+
+def _write_json(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+
+
+def _assemble(entries, scans, root, *, existing=None):
+    """Build the exact pack/manifest pairs used for review, preflight and publication."""
+    files = {}
+    uploads = []
+    for entry in entries:
+        number = entry["slip_number"]
+        base = number // 100 * 100
+        pack_id = f"pack-{base}"
+        pf = Path("public/slips/packs") / f"{pack_id}.json"
+        mf = Path("public/data/r2-scan-manifests") / pf.name
+        if pf not in files:
+            files[pf] = {"schema_version": "1.0", "pack_id": pack_id, "block_start": base,
+                         "block_end": base + 99, "entries": []}
+            files[mf] = {}
+            for rel in (mf, pf):
+                if existing and (existing / rel).is_file():
+                    files[rel] = json.loads((existing / rel).read_text(encoding="utf-8"))
+        files[pf]["entries"].append(entry)
+        files[pf]["updated_at"] = today_iso()
+        for cit in entry["citations"]:
+            cid = cit["id"]
+            if cid not in scans:
+                if (cit.get("scan") or {}).get("hosted_path"):
+                    raise ValueError(f"{cid}: missing reviewed proof plate")
+                continue
+            image = scans[cid]
+            raw = image.read_bytes()
+            sha = hashlib.sha256(raw).hexdigest()
+            hosted = f"/scans/slips/{pack_id}/{cid}.{sha}.webp"
+            if (cit.get("scan") or {}).get("hosted_path") != hosted:
+                raise ValueError(f"{cid}: plate or path changed after review. Prepare and review again.")
+            files[mf][hosted] = {"bytes": len(raw), "sha256": sha}
+            uploads.append((pack_id, cid, cit["publication_year"], image, hosted, len(raw), sha))
+    for rel, data in files.items():
+        _write_json(root / rel, data)
+    return list(files), uploads
+
+
+def _validate_submission(entries, scans, node_bin=""):
+    # Isolate new rows so pre-existing legacy packs cannot opt a submission out
+    # of the current provenance, comparison and review requirements.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _assemble(entries, scans, root)
+        for script, flags in (("validate-slips.mjs", ["--submission", "--no-check-catalog"]),
+                              ("validate-claims.mjs", ["--allow-empty"])):
+            result = subprocess.run([_find_node_bin(node_bin), str(Path(__file__).with_name(script)),
+                                     "--root", str(root), *flags], capture_output=True, encoding="utf-8")
+            if result.returncode:
+                raise ValueError((result.stderr or result.stdout).strip())
+
+
+def prepare_for_review(entries_path, scans_dir, repo_dir, out):
+    """Allocate IDs and compute evidence on a private copy before independent review."""
+    import validate_claims as vc
+
+    raw = json.loads(entries_path.read_text(encoding="utf-8"))
+    scans = validate_candidate_entries_offline(raw, scans_dir, draft=True)
+    seen, last = _collect_existing_repo_state(repo_dir)
+    entries, plates = [], {}
+    for item in raw:
+        if item["slug"] in seen:
+            raise ValueError(f"{item['slug']}: already allocated, remove from this draft")
+        if any(c.get("reviews") or c.get("review_status") != "unreviewed" or c.get("revision") != 1
+               for c in item["claims"]):
+            raise ValueError("Prepare accepts only unreviewed first drafts. Never renumber a reviewed claim.")
+        last += 1
+        entry, _, remapped = _remap_entry_to_slip_number(item, last, scans)
+        entries.append(entry)
+        plates.update({cid: wp for cid, (wp, _, _) in remapped.items()})
+    out.mkdir(parents=True, exist_ok=False)
+    _assemble(entries, plates, out)
+    ctx = vc.FingerprintContext({c["id"]: c for e in entries for c in e["citations"]},
+                                {c["id"]: c for e in entries for c in e["claims"]}, out / "public")
+    for entry in entries:
+        for claim in entry["claims"]:
+            fp = vc.compute_claim_content_fingerprint(claim, ctx)
+            claim["content_fingerprint"] = claim["revision_history"][-1]["content_fingerprint"] = fp
+    _assemble(entries, plates, out)
+    (out / "scans").mkdir()
+    for cid, src in plates.items():
+        shutil.copyfile(src, out / "scans" / f"{cid}.webp")
+    shutil.copyfile(entries_path, out / "original.json")
+    return out
+
+
+def _changed_fields(before, after, prefix=""):
+    if isinstance(before, dict) and isinstance(after, dict):
+        for key in sorted(before.keys() | after.keys()):
+            if key not in before or key not in after:
+                yield f"{prefix}/{key}"
+            else:
+                yield from _changed_fields(before[key], after[key], f"{prefix}/{key}")
+    elif isinstance(before, list) and isinstance(after, list) and len(before) == len(after):
+        for i, (a, b) in enumerate(zip(before, after)):
+            yield from _changed_fields(a, b, f"{prefix}/{i}")
+    elif before != after:
+        yield prefix
 
 
 def pack_slippack_zip(
@@ -243,13 +333,21 @@ def pack_slippack_zip(
     out_zip: Path,
     notes: str = "",
 ) -> Path:
-    entries = json.loads(entries_path.read_text(encoding="utf-8"))
+    if entries_path.is_dir():
+        original = (entries_path / "original.json").read_bytes()
+        entries = [e for pf in sorted((entries_path / "public/slips/packs").glob("pack-*.json"))
+                   for e in json.loads(pf.read_text(encoding="utf-8"))["entries"]]
+    else:
+        original = entries_path.read_bytes()
+        entries = json.loads(original)
+    changes = list(_changed_fields(json.loads(original), entries))
     needed_scans = validate_candidate_entries_offline(entries, scans_dir)
 
     clean_batch = re.sub(r"[^a-zA-Z0-9_-]+", "_", batch_id).strip("_") or "batch"
     job_meta = {
         "schema_version": "1.0",
         "job_type": "slip_pack",
+        "conversion_version": "review-first-v1",
         "batch_id": clean_batch,
         "agent_name": agent_name,
         "created_at": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
@@ -264,6 +362,8 @@ def pack_slippack_zip(
 
     with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
         zf.writestr("outbox_job.json", json.dumps(job_meta, indent=2, ensure_ascii=False) + "\n")
+        zf.writestr("original.json", original)
+        zf.writestr("changed-fields.json", json.dumps(changes, indent=2))
         zf.writestr("entries.json", json.dumps(entries, indent=2, ensure_ascii=False) + "\n")
         for cid, wp in sorted(needed_scans.items()):
             zf.writestr(f"scans/{cid}.webp", wp.read_bytes())
@@ -311,7 +411,9 @@ def _remap_entry_to_slip_number(
     slip_num: int,
     raw_scans: Dict[str, Path],
 ) -> Tuple[Dict[str, Any], str, Dict[str, Tuple[Path, int, str]]]:
-    """Remaps provisional CERT/CLM/REV/SLIP/TGT identifiers to canonical `slip_num` (`20000+`)."""
+    """Allocate canonical identifiers for a draft before review."""
+    if any(c.get("reviews") for c in raw_entry["claims"]):
+        raise ValueError("A reviewed slip cannot be remapped.")
     pack_base = (slip_num // 100) * 100
     pack_id = f"pack-{pack_base}"
     entry = json.loads(json.dumps(raw_entry))
@@ -333,7 +435,7 @@ def _remap_entry_to_slip_number(
         cit["id"] = new_cid
         cit["slug"] = new_cid.lower()
         cit["case_slug"] = slug
-        pub_yr = int(cit.get("publication_year") or 1900)
+        pub_yr = cit["publication_year"]
 
         if old_cid in raw_scans:
             wp = raw_scans[old_cid]
@@ -380,15 +482,6 @@ def _remap_entry_to_slip_number(
             r = ab["advancing_citation_ref"]
             ab["advancing_citation_ref"] = cert_id_map.get(r, r)
 
-        for r_idx, rev in enumerate(clm.get("reviews") or [], start=1):
-            rev["review_id"] = f"REV-{slip_num}-{c_idx:03d}-{r_idx:02d}"
-            rev["claim_id"] = new_clm
-            rev["inspected_evidence_refs"] = [
-                cert_id_map.get(r, claim_id_map.get(r, r)) for r in (rev.get("inspected_evidence_refs") or [])
-            ]
-            if isinstance(rev.get("findings"), str):
-                rev["findings"] = _replace_cert_tokens(rev["findings"]).replace(old_clm, new_clm)
-
     entry["slip_number"] = slip_num
     entry["slip_id"] = f"SLIP-{slip_num}"
     entry["target_id"] = f"TGT-{slip_num}"
@@ -425,168 +518,72 @@ def ingest_slippack_bundle(
         raise ValueError(f"Expected job_type='slip_pack', got {job.get('job_type')!r}")
 
     raw_entries = json.loads((work_dir / "entries.json").read_text(encoding="utf-8"))
+    original = json.loads((work_dir / "original.json").read_bytes())
+    changes = json.loads((work_dir / "changed-fields.json").read_bytes())
+    if job.get("conversion_version") != "review-first-v1" or changes != list(_changed_fields(original, raw_entries)):
+        raise ValueError("Missing or inconsistent preparation record. Rebuild the reviewed bundle.")
     scans_dir = work_dir / "scans"
     raw_scans = validate_candidate_entries_offline(raw_entries, scans_dir)
 
-    existing_slugs, max_slip_num = _collect_existing_repo_state(repo_dir)
-    next_num = max(20000, max_slip_num + 1)
+    existing_slugs, last = _collect_existing_repo_state(repo_dir)
+    skipped_slugs = [e["slug"] for e in raw_entries if e["slug"] in existing_slugs]
+    entries = [e for e in raw_entries if e["slug"] not in existing_slugs]
+    if not entries:
+        return {"ok": True, "stage": "slip_pack", "status": "all_duplicates_skipped",
+                "added_slips": [], "skipped_slugs": skipped_slugs, "uploaded_scans": 0}
 
-    touched_packs: Dict[str, Dict[str, Any]] = {}
-    touched_manifests: Dict[str, Dict[str, Any]] = {}
-    added_slips: List[str] = []
-    skipped_slugs: List[str] = []
-    uploaded_scans = 0
+    # IDs and scan paths are part of the material reviewed. A concurrent allocation
+    # invalidates this plan. Never silently rebase a review onto a new claim.
+    for entry in entries:
+        if entry["slip_number"] <= last:
+            raise ValueError(f"{entry['slug']}: reviewed ID collision. Prepare a new draft and obtain fresh review.")
+        last = entry["slip_number"]
+    if git_commit_push:
+        if upload_fn is None:
+            raise ValueError("Cannot publish with dry-run scans")
+        if subprocess.check_output(["git", "status", "--porcelain"], cwd=repo_dir).strip():
+            raise ValueError("Auto-publication requires a clean checkout")
 
-    packs_dir = repo_dir / "public" / "slips" / "packs"
-    manifests_dir = repo_dir / "public" / "data" / "r2-scan-manifests"
-    packs_dir.mkdir(parents=True, exist_ok=True)
-    manifests_dir.mkdir(parents=True, exist_ok=True)
-
-    for raw_entry in raw_entries:
-        slug = str(raw_entry["slug"]).strip().lower()
-        if slug in existing_slugs:
-            skipped_slugs.append(slug)
-            continue
-
-        slip_num = next_num
-        next_num += 1
-        existing_slugs.add(slug)
-
-        entry, pack_id, entry_scans = _remap_entry_to_slip_number(raw_entry, slip_num, raw_scans)
-        pack_base = (slip_num // 100) * 100
-
-        if pack_id not in touched_packs:
-            pf = packs_dir / f"{pack_id}.json"
-            if pf.exists():
-                touched_packs[pack_id] = json.loads(pf.read_text(encoding="utf-8"))
-            else:
-                touched_packs[pack_id] = {
-                    "schema_version": "1.0",
-                    "pack_id": pack_id,
-                    "block_start": pack_base,
-                    "block_end": pack_base + 99,
-                    "updated_at": today_iso(),
-                    "summary_note": f"DRAgNEt Reverse Trawl block-sharded slip pack ({pack_base}..{pack_base + 99}).",
-                    "entries": [],
-                }
-
-        if pack_id not in touched_manifests:
-            mf = manifests_dir / f"{pack_id}.json"
-            touched_manifests[pack_id] = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else {}
-
-        # Upload WebP proof plates (or record dry-run SHA-256 manifest entries)
-        cit_by_id = {c["id"]: c for c in entry.get("citations") or []}
-        for cert_id, (wp, pub_yr, default_hosted_path) in sorted(entry_scans.items()):
-            raw_bytes = wp.read_bytes()
-            expected_sha = hashlib.sha256(raw_bytes).hexdigest()
-            if upload_fn is not None:
-                hosted_path, byte_len, actual_sha = upload_fn(pack_id, cert_id, pub_yr, wp)
-            else:
-                hosted_path, byte_len, actual_sha = default_hosted_path, len(raw_bytes), expected_sha
-            if actual_sha != expected_sha:
-                raise RuntimeError(f"R2 SHA-256 mismatch for {cert_id}: expected {expected_sha}, got {actual_sha}")
-            norm_path = "/" + hosted_path.lstrip("/")
-            cit_by_id[cert_id]["scan"]["hosted_path"] = norm_path
-            touched_manifests[pack_id][norm_path] = {"bytes": byte_len, "sha256": actual_sha}
-            uploaded_scans += 1
-
-        touched_packs[pack_id]["entries"].append(entry)
-        touched_packs[pack_id]["entries"].sort(key=lambda e: int(e["slip_number"]))
-        touched_packs[pack_id]["updated_at"] = today_iso()
-        added_slips.append(f"SLIP-{slip_num}:{slug}")
-
-    if not added_slips:
-        return {
-            "ok": True,
-            "stage": "slip_pack",
-            "status": "all_duplicates_skipped",
-            "added_slips": [],
-            "skipped_slugs": skipped_slugs,
-            "uploaded_scans": 0,
-        }
-
-    # Write updated R2 manifests and slip packs, then stamp three-layer SHA-256 claim & review fingerprints
-    node_exe = _find_node_bin(node_bin)
-    sys.path.insert(0, str(repo_dir / "scripts"))
-    import validate_claims as vc  # type: ignore
-
-    commit_sha = None
+    added_slips = [f"{e['slip_id']}:{e['slug']}" for e in entries]
+    plan = work_dir / "plan"
+    paths, uploads = _assemble(entries, raw_scans, plan, existing=repo_dir)
+    catalog = Path("public/slips/catalog.min.json")
+    # Restore only the files owned by this attempt, including local edits and
+    # new pack boundaries. The full site must pass before any remote write.
+    prior = {rel: (repo_dir / rel).read_bytes() if (repo_dir / rel).exists() else None
+             for rel in [*paths, catalog]}
+    node = _find_node_bin(node_bin)
     try:
-        for pack_id, mdata in sorted(touched_manifests.items()):
-            mf = manifests_dir / f"{pack_id}.json"
-            mf.write_text(json.dumps(dict(sorted(mdata.items())), indent=2) + "\n", encoding="utf-8")
-
-        for pack_id, pdata in sorted(touched_packs.items()):
-            pf = packs_dir / f"{pack_id}.json"
-            pf.write_text(json.dumps(pdata, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-            subprocess.run(
-                [node_exe, str(repo_dir / "scripts" / "validate-claims.mjs"), "--root", str(repo_dir), "--stamp-fingerprints", str(pf)],
-                cwd=repo_dir,
-                check=True,
-            )
-
-            # Re-bind Pass-2 review snapshots to the exact post-R2 content & evidence fingerprints
-            stamped = json.loads(pf.read_text(encoding="utf-8"))
-            cit_map: Dict[str, Dict[str, Any]] = {}
-            clm_map: Dict[str, Dict[str, Any]] = {}
-            for ent in stamped.get("entries") or []:
-                for cit in ent.get("citations") or []:
-                    cit_map[cit["id"]] = cit
-                for clm in ent.get("claims") or []:
-                    clm_map[clm["id"]] = clm
-            fp_ctx = vc.FingerprintContext(cit_map, clm_map, repo_dir / "public")
-            for ent in stamped.get("entries") or []:
-                for clm in ent.get("claims") or []:
-                    cfp = vc.compute_claim_content_fingerprint(clm, fp_ctx)
-                    efps = vc.compute_claim_evidence_fingerprints(clm, fp_ctx)
-                    clm["content_fingerprint"] = cfp
-                    if clm.get("revision_history"):
-                        clm["revision_history"][-1]["content_fingerprint"] = cfp
-                    for rev in clm.get("reviews") or []:
-                        rev["material_fingerprint_at_review"] = cfp
-                        rev["evidence_fingerprints_at_review"] = dict(sorted(efps.items()))
-                    if clm.get("reviews"):
-                        clm["review_status"] = "independently_agent_reviewed"
-            pf.write_text(json.dumps(stamped, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-        # Compile catalog.min.json and run full site validation gate BEFORE committing
-        subprocess.run(
-            [node_exe, str(repo_dir / "scripts" / "validate-slips.mjs"), "--root", str(repo_dir), "--write-catalog"],
-            cwd=repo_dir,
-            check=True,
-        )
-        subprocess.run(
-            [node_exe, str(repo_dir / "scripts" / "validate-site.mjs")],
-            cwd=repo_dir,
-            check=True,
-        )
-
-        if git_commit_push:
-            commit_sha = _git_commit_and_push_slips(repo_dir, job.get("batch_id", "batch"), added_slips)
+        for rel in paths:
+            (repo_dir / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(plan / rel, repo_dir / rel)
+        subprocess.run([node, "scripts/validate-slips.mjs", "--write-catalog"], cwd=repo_dir, check=True)
+        subprocess.run([node, "scripts/validate-site.mjs"], cwd=repo_dir, check=True)
+        if upload_fn:
+            for pack_id, cid, year, image, hosted, size, digest in uploads:
+                remote, length, sha = upload_fn(pack_id, cid, year, image)
+                if ("/" + remote.lstrip("/"), length, sha) != (hosted, size, digest):
+                    raise RuntimeError(f"{cid}: R2 response differs from reviewed path, size or digest")
     except BaseException:
-        # Roll back partial working-tree writes so one bad pack never poisons subsequent outbox jobs
-        if (repo_dir / ".git").exists():
-            subprocess.run(
-                ["git", "checkout", "--", "public/slips", "public/data/r2-scan-manifests"],
-                cwd=repo_dir,
-                check=False,
-            )
-            subprocess.run(
-                ["git", "clean", "-fd", "public/slips", "public/data/r2-scan-manifests"],
-                cwd=repo_dir,
-                check=False,
-            )
+        for rel, content in prior.items():
+            if content is None:
+                (repo_dir / rel).unlink(missing_ok=True)
+            else:
+                (repo_dir / rel).write_bytes(content)
         raise
 
+    commit_sha = _git_commit_and_push_slips(repo_dir, job["batch_id"], added_slips) if git_commit_push else None
     return {
         "ok": True,
         "stage": "slip_pack",
-        "batch_id": job.get("batch_id"),
+        "batch_id": job["batch_id"],
+        "bundle_sha256": hashlib.sha256(bundle_zip.read_bytes()).hexdigest(),
+        "conversion_version": job["conversion_version"],
         "next_status": "LIVE_ON_DRAGNET" if commit_sha else "VALIDATED_LOCAL",
         "added_slips": added_slips,
         "skipped_slugs": skipped_slugs,
-        "uploaded_scans": uploaded_scans,
-        "touched_packs": sorted(touched_packs.keys()),
+        "uploaded_scans": len(uploads) if upload_fn else 0,
+        "touched_packs": sorted({p.stem for p in paths}),
         "commit_sha": commit_sha,
     }
 
@@ -664,8 +661,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--self-test", action="store_true")
     sub = ap.add_subparsers(dest="cmd")
 
+    p_prepare = sub.add_parser("prepare", help="Assign permanent identifiers in a private review workspace")
+    p_prepare.add_argument("--entries-json", type=Path, required=True)
+    p_prepare.add_argument("--scans-dir", type=Path, required=True)
+    p_prepare.add_argument("--repo-dir", type=Path, default=Path("."))
+    p_prepare.add_argument("--out", type=Path, required=True)
+
     p_pack = sub.add_parser("pack", help="Pack validated slip entries + 2400x1650 WebP plates into a .dragnet.zip outbox bundle")
-    p_pack.add_argument("--entries-json", type=Path, required=True)
+    p_pack.add_argument("--entries-json", type=Path, required=True, help="Prepared review directory or final reviewed JSON array")
     p_pack.add_argument("--scans-dir", type=Path, required=True)
     p_pack.add_argument("--batch-id", required=True)
     p_pack.add_argument("--agent-name", default="gemini-scheduled-slip-harvester")
@@ -684,6 +687,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = ap.parse_args(argv)
     if args.self_test:
         return run_self_test()
+    if args.cmd == "prepare":
+        print(prepare_for_review(args.entries_json, args.scans_dir, args.repo_dir, args.out))
+        return 0
     if args.cmd == "pack":
         out = pack_slippack_zip(args.entries_json, args.scans_dir, args.batch_id, args.agent_name, args.out, args.notes)
         print(f"[PACKED] {out} ({out.stat().st_size:,} bytes)")

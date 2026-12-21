@@ -192,6 +192,8 @@ const ALLOWED_REVISION_KEYS = new Set([
   'revision',
   'date',
   'author',
+  'model_version',
+  'prompt_version',
   'summary',
   'content_fingerprint',
 ]);
@@ -203,12 +205,14 @@ const ALLOWED_REVIEW_KEYS = new Set([
   'reviewer_id',
   'reviewer_kind',
   'model_version',
+  'prompt_version',
   'review_date',
   'review_scopes',
   'inspected_evidence_refs',
   'findings',
   'objections',
   'material_fingerprint_at_review',
+  'slip_context_fingerprint_at_review',
   'evidence_fingerprints_at_review',
   'recommendation',
 ]);
@@ -2070,7 +2074,7 @@ export function validateClaims(options = {}) {
                 }
               }
             }
-            if (rev.recommendation === 'uphold') {
+            if (rev.recommendation === 'uphold' && (!isSlipPack || rev.claim_revision === clm.revision)) {
               nonStaleUpholdingKinds.add(rev.reviewer_kind);
             }
           }

@@ -117,6 +117,8 @@ export interface ClaimRevisionEntry {
   revision: number;
   date: string;
   author: string;
+  model_version?: string;
+  prompt_version?: string;
   summary: string;
   content_fingerprint: string;
 }
@@ -128,12 +130,14 @@ export interface ClaimReviewRecord {
   reviewer_id: string;
   reviewer_kind: ReviewerKind;
   model_version: string | null;
+  prompt_version?: string;
   review_date: string;
   review_scopes: ReviewScope[];
   inspected_evidence_refs: string[];
   findings: string;
   objections: string[];
   material_fingerprint_at_review: string;
+  slip_context_fingerprint_at_review?: string;
   evidence_fingerprints_at_review: Record<string, string>;
   recommendation: ReviewRecommendation;
 }

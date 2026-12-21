@@ -62,7 +62,9 @@ function scan(c: CitationRecord) {
 
 function review(claim: ClaimRecord) {
   const ab = claim.antedating_baseline;
-  const history = claim.reviews.map(r => `<p><b>${esc(r.review_date)} · ${esc(r.reviewer_id)}</b>
+  const history = [...claim.reviews].reverse().map(r => `<p><b>${esc(r.review_date)} · ${esc(r.reviewer_id)}</b>
+    ${r.claim_revision !== claim.revision || r.material_fingerprint_at_review !== claim.content_fingerprint
+      ? '<strong>Historical review · superseded</strong>' : ''}
     ${esc(r.model_version)} · ${esc(r.recommendation.replace(/_/g, ' '))} · <code>${esc(r.review_id)}</code><br>${esc(r.findings)}</p>`).join('');
   return `<div class="w-review">
     <a href="/claims/${esc(claim.slug)}/">${esc(claim.id)}</a> · ${esc(claim.assessment.replace(/_/g,' '))} · ${esc(claim.review_status.replace(/_/g, ' '))}

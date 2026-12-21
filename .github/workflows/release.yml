@@ -67,6 +67,7 @@ jobs:
 
       - name: Run Node.js claim validator & test suite
         run: |
+          python3 tests/test_slip_ingestion.py
           node scripts/validate-claims.mjs
           npm test --if-present
 

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import re
 import sys
@@ -217,6 +218,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--reviewer", "--reviewer-id", dest="reviewer", default="", help="Full human name (and optional ORCID) or distinct agent auditor ID")
     ap.add_argument("--orcid", default="", help="Optional human reviewer ORCID URL (https://orcid.org/0000-0000-0000-0000)")
     ap.add_argument("--model-version", "--model", dest="model_version", default="", help="Model identifier (required for agent/independent_agent; forbidden on human reviews)")
+    ap.add_argument("--prompt-version", default="", help="Version of the review instructions, required for agent slip reviews")
     ap.add_argument("--date", default=dt.date.today().isoformat(), help="Review date YYYY-MM-DD")
     ap.add_argument(
         "--scopes",
@@ -475,13 +477,28 @@ def main(argv: list[str] | None = None) -> int:
         "recommendation": args.recommendation,
     }
 
+    if target_slip_entry is not None and reviewer_kind != "human":
+        if not args.prompt_version.strip():
+            raise SystemExit("ERROR: Agent slip reviews require --prompt-version.")
+        review_record["prompt_version"] = args.prompt_version.strip()
+    if target_slip_entry is not None:
+        # Bind the slip-level editorial context outside the shared claim digest.
+        context = [target_slip_entry[key] for key in
+                   ("headword", "pos", "sense_gloss", "prior_art_baselines", "citations")]
+        context.append(target_claim["revision_history"][-1])
+        review_record["slip_context_fingerprint_at_review"] = hashlib.sha256(
+            validate_claims.canonical_json(context).encode("utf-8")
+        ).hexdigest()
+
     original_bytes = target_path.read_bytes()
     try:
         reviews_list = list(target_claim.get("reviews") or [])
         reviews_list.append(review_record)
         target_claim["reviews"] = reviews_list
         target_claim["review_status"] = _compute_effective_review_status(
-            reviews_list,
+            [r for r in reviews_list if target_slip_entry is None or
+             (r.get("claim_revision") == target_claim["revision"] and
+              r.get("slip_context_fingerprint_at_review") == review_record["slip_context_fingerprint_at_review"])],
             live_content_fp,
             live_ev_fps,
         )
@@ -489,7 +506,7 @@ def main(argv: list[str] | None = None) -> int:
         if target_slip_entry is not None:
             target_slip_entry["updated_at"] = review_date
 
-        target_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        target_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
         val_res = validate_claims.validate_claims(
             root_dir=root,
