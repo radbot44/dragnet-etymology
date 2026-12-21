@@ -6,9 +6,43 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateSite } from '../scripts/validate-site.mjs';
 import { articleStories, featuredStories } from '../src/lib/featuredStories.ts';
+import { pickStory, rememberStory, wordGroups } from '../src/lib/storyDiscovery.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
+
+test('each word group offers five distinct published articles outside the featured rotation', () => {
+  const words = wordGroups.flat();
+  assert.ok(wordGroups.length > 1);
+  assert.ok(wordGroups.every(group => group.length === 5));
+  assert.equal(new Set(words).size, words.length);
+  for (const slug of words) {
+    assert.ok(fs.existsSync(path.join(ROOT, 'src/content/articles', slug + '.md')), slug);
+    assert.ok(!featuredStories.some(story => story.slug === slug), slug);
+  }
+});
+
+test('surprises skip recent visits and visible suggestions, even after a repeat visit', () => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'sessionStorage');
+  const saved = new Map();
+  Object.defineProperty(globalThis, 'sessionStorage', { configurable: true, value: {
+    getItem: key => saved.get(key),
+    setItem: (key, value) => saved.set(key, value),
+  } });
+  try {
+    const paths = Array.from({ length: 11 }, (_, i) => `/cases/word-${i}/`);
+    paths.slice(0, 10).forEach(rememberStory);
+    rememberStory(paths[0]);
+    assert.equal(pickStory(paths, []), paths[10]);
+    rememberStory(paths[10]);
+    assert.equal(pickStory(paths, []), paths[1]);
+    assert.equal(pickStory([...paths, '/new/'], [paths[1]]), '/new/');
+    assert.equal(pickStory(paths, [paths[1]]), paths[1]);
+  } finally {
+    if (original) Object.defineProperty(globalThis, 'sessionStorage', original);
+    else delete globalThis.sessionStorage;
+  }
+});
 
 test('homepage and directory stories have distinct articles, linked scans and valid clipping bounds', () => {
   assert.ok(featuredStories.length >= 4, 'The lead and three companion stories must be distinct');

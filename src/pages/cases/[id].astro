@@ -906,6 +906,7 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
 
         root.classList.toggle('is-article-view', mode === 'article');
         root.classList.toggle('is-slip-view', mode === 'slips');
+        if (mode === 'article') root.dispatchEvent(new Event('story-opened'));
 
         for (const btn of buttons) {
           btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-case-view') === mode));
@@ -1000,6 +1001,16 @@ const defaultViewMode = hasArticle ? 'article' : 'full';
         });
       }
     })();
+  </script>
+  <script>
+    import { rememberStory } from '../../lib/storyDiscovery';
+
+    const reader = document.getElementById('case-article-root');
+    if (reader?.dataset.hasArticle === 'true') {
+      const recordVisit = () => rememberStory(location.pathname);
+      if (reader.classList.contains('is-article-view')) recordVisit();
+      reader.addEventListener('story-opened', recordVisit);
+    }
   </script>
 </BaseLayout>
 
