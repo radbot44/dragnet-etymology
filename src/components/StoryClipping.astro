@@ -7,8 +7,13 @@ interface Props {
   lead?: boolean;
 }
 const { story, scan, lead = false } = Astro.props;
-const [scanWidth, scanHeight] = story.scanSize ?? [2400, 1650];
+const plate = { src: scan, size: story.scanSize ?? [2400, 1650] };
+const layers = [
+  { name: 'page', rect: story.page, image: story.cover ?? plate },
+  { name: 'excerpt', rect: story.excerpt, image: plate },
+];
 const crop = ([x, y, width, height]: Clipping) => ({
+  '--shape': width / height,
   '--ratio': `${width} / ${height}`,
   '--size': `${120000 / width}%`,
   '--x': `${-100 * x / width}%`,
@@ -16,10 +21,10 @@ const crop = ([x, y, width, height]: Clipping) => ({
 });
 ---
 
-<a class="clippings" data-story={story.slug} href={scan} aria-haspopup="dialog" aria-label={`Zoom scan. ${story.detail}. ${story.credit}.`}>
-  {[story.page, story.excerpt].map((rect, i) => (
-    <span class={i === 0 ? 'page' : 'excerpt'} style={crop(rect)}>
-      <img src={scan} alt="" width={scanWidth} height={scanHeight} loading={lead ? 'eager' : 'lazy'} decoding="async" />
+<a class="clippings" data-palette={story.palette} data-story={story.slug} href={scan} aria-haspopup="dialog" aria-label={`Zoom scan. ${story.detail}. ${story.credit}.`}>
+  {layers.map(({ name, rect, image }) => (
+    <span class={name} style={crop(rect)}>
+      <img src={image.src} alt="" width={image.size[0]} height={image.size[1]} loading={lead ? 'eager' : 'lazy'} decoding="async" />
     </span>
   ))}
   <span class="zoom">
@@ -59,6 +64,27 @@ const crop = ([x, y, width, height]: Clipping) => ({
     filter: sepia(0.32) contrast(0.95);
   }
   .page img { filter: sepia(0.48) contrast(0.86); }
+  /* Fit a complete excerpt inside the frame, from a single dictionary line
+     to a tall woodcut. The page behind it can bleed off the edges. */
+  [data-palette="sage"] { background: linear-gradient(125deg, #aaa88b, #ddd9c3); }
+  [data-palette="clay"] { background: linear-gradient(135deg, #b78f72, #ead3ad); }
+  [data-palette="blue"] { background: linear-gradient(120deg, #97a4a6, #e0d8bf); }
+  [data-palette] .page {
+    width: clamp(40%, calc(71% * var(--shape)), 75%);
+    top: 50%;
+    translate: 0 -50%;
+  }
+  [data-palette] .excerpt {
+    top: 49%;
+    translate: 0 -50%;
+    width: min(64%, calc(37% * var(--shape)));
+  }
+  [data-story="whole-shebang"] .page { top: 42%; width: 72%; left: 4%; transform: rotate(-5deg); }
+  [data-story="whole-shebang"] .excerpt { top: 71%; }
+  [data-story="moolah"] .page { top: 64%; width: 58%; left: 5%; }
+  [data-story="moolah"] .excerpt { width: 40%; right: 5%; }
+  [data-story="hokum"] .page { top: 6%; left: 5%; width: 51%; translate: none; transform: rotate(-5deg); }
+  [data-story="hokum"] .excerpt { top: 74%; transform: rotate(2deg); }
   [data-story="gimmick"] .excerpt { width: 57%; right: 5%; top: -6%; transform: rotate(2.5deg); }
   [data-story="gimmick"] .page { top: -11%; width: 48%; }
   [data-story="hootenanny"] .page { top: -1%; width: 46%; left: 4%; }

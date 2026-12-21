@@ -21,8 +21,12 @@ test('homepage and directory stories have distinct articles, linked scans and va
     assert.ok(source?.scan?.hosted_path, story.citation);
     assert.ok(['agent_verified', 'human_verified', 'externally_recognized'].includes(source.verification_level), story.citation);
     assert.ok(article.includes('/citations/' + source.slug + '/'), story.citation);
-    const [width, height] = story.scanSize ?? [2400, 1650];
-    for (const [x, y, w, h] of [story.page, story.excerpt]) {
+    if (story.cover) assert.ok(fs.existsSync(path.join(ROOT, 'public', story.cover.src)), story.cover.src);
+    const plate = story.scanSize ?? [2400, 1650];
+    for (const [[x, y, w, h], [width, height]] of [
+      [story.page, story.cover?.size ?? plate],
+      [story.excerpt, plate],
+    ]) {
       assert.ok(x >= 0 && y >= 0 && w > 0 && h > 0 && x + w <= 1200 && y + h <= 1200 * height / width, story.slug);
     }
   }
