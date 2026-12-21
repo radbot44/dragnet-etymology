@@ -214,3 +214,29 @@ test('upload_proof_scan accepts 5-digit block cert_id (e.g. CERT-10300-107)', as
   assert.equal(plate.hosted_path, '/scans/stash/CERT-10300-107.' + plate.sha256 + '.webp');
   assert.equal(plate.bytes, bytes.length);
 });
+
+test('editorial PR opens only for the validated single-file branch and retries without duplicate PRs', async t => {
+  const commit = 'a'.repeat(40);
+  const args = { batch: 'sample', commit, flags: ['CERT-1100-101'] };
+  const open = () => call('open_citation_editorial_pull_request', args, { GITHUB_PAT: 'fixture' });
+  const prs = [];
+  const diff = { commits: [{sha: commit}], files: [{filename: 'public/ledgers/sample.json', status: 'added'}] };
+  t.mock.method(globalThis,'fetch',async (url, init) => {
+    const route = new URL(url).pathname;
+    if (route.includes('/compare/')) return Response.json(diff);
+    assert.ok(route.endsWith('/pulls'));
+    if (init.method !== 'POST') return Response.json(prs);
+    const data = JSON.parse(init.body);
+    assert.equal(data.draft, true);
+    assert.equal(data.head,'codex/citation-editorial-sample');
+    assert.equal(data.base,'main');
+    const pr = { state: 'open', html_url: 'https://example.org/pr/23', head: { sha: commit, repo: { full_name: 'radbot44/dragnet-etymology' } } };
+    prs.push(pr);
+    return Response.json(pr);
+  });
+  await assert.rejects(open, /matching editorial commit/);
+  diff.files[0].filename = 'src/data/citation-editorial/sample.json';
+  assert.equal((await open()).pr_url,'https://example.org/pr/23');
+  assert.equal((await open()).pr_url,'https://example.org/pr/23');
+  assert.equal(prs.length,1);
+});

@@ -1738,6 +1738,46 @@ async function githubApi(env: Env, endpoint: string, init: RequestInit = {}) {
   return data;
 }
 
+// The Actions token can push the isolated branch but cannot open PRs here.
+// Accept only an existing one-file branch. No arbitrary paths, refs or PR text.
+async function openEditorialDraft(env: Env, args: { batch: string; commit: string; flags: string[] }) {
+  const { batch, commit, flags } = args;
+  if (typeof batch !== 'string' || !/^[a-z0-9][a-z0-9-]{0,47}$/.test(batch) ||
+      typeof commit !== 'string' || !/^[a-f0-9]{40}$/.test(commit) ||
+      !Array.isArray(flags) || flags.length > 1000 ||
+      flags.some(id => typeof id !== 'string' || !/^CERT-\d+-\d+[a-z]?$/i.test(id))) {
+    throw new Error('Invalid editorial draft request');
+  }
+  const branch = 'codex/citation-editorial-' + batch;
+  const base = env.GITHUB_BASE_BRANCH || 'main';
+  const repo = env.GITHUB_REPO || 'radbot44/dragnet-etymology';
+  const lookup = new URLSearchParams({ state: 'all', base, head: repo.split('/')[0] + ':' + branch });
+  const prior = (await githubApi(env, '/pulls?' + lookup)).find(
+    (pr: { head: { repo?: { full_name: string } } }) => pr.head.repo?.full_name.toLowerCase() === repo.toLowerCase()
+  );
+  if (prior) {
+    if (prior.head.sha !== commit || (prior.state !== 'open' && !prior.merged_at)) {
+      throw new Error('Inspect existing editorial PR ' + prior.html_url);
+    }
+    return { pr_url: prior.html_url, status: prior.merged_at ? 'ALREADY_MERGED' : 'PR_OPENED' };
+  }
+  const diff = await githubApi(env, '/compare/' + encodeURIComponent(base) + '...' + encodeURIComponent(branch));
+  if (diff.commits?.length !== 1 || diff.commits[0].sha !== commit ||
+      diff.files?.length !== 1 || diff.files[0].status !== 'added' ||
+      diff.files[0].filename !== 'src/data/citation-editorial/' + batch + '.json') {
+    throw new Error('Expected one matching editorial commit and one added batch file');
+  }
+  const pr = await githubApi(env, '/pulls', {
+    method: 'POST',
+    body: JSON.stringify({
+      base, head: branch, draft: true, title: 'Review citation copy for ' + batch,
+      body: 'Editorial display text and review decisions only. Research ledgers are unchanged.\n\n' +
+        'Flagged for separate source review — ' + (flags.join(', ') || 'none'),
+    }),
+  });
+  return { pr_url: pr.html_url, status: 'PR_OPENED' };
+}
+
 async function opOpenCasePullRequest(
   env: Env,
   params: { run_id: string; agent_name?: string; pr_title?: string; draft?: boolean; article_markdown?: string }
@@ -1807,7 +1847,7 @@ async function opOpenCasePullRequest(
 
   const baseBranch = env.GITHUB_BASE_BRANCH || 'main';
   const branchName = `case/${blockNum}-${slug}`;
-  async function recordPullRequest(pr: { html_url: string; number: number; draft?: boolean }, committedFiles: string[]) {
+  const recordPullRequest = async (pr: { html_url: string; number: number; draft?: boolean }, committedFiles: string[]) => {
     const ts = nowIso();
     if (currentStatus !== 'PR_OPENED') {
       await env.DB.batch([
@@ -1832,7 +1872,7 @@ async function opOpenCasePullRequest(
       branch: branchName,
       committed_files: committedFiles,
     };
-  }
+  };
 
   try {
   const repo = env.GITHUB_REPO || 'radbot44/dragnet-etymology';
@@ -2279,6 +2319,18 @@ const MCP_TOOLS = [
     },
   },
   {
+    name: 'open_citation_editorial_pull_request',
+    annotations: WRITE_ANNOTATIONS,
+    _meta: WRITE_SECURITY_META,
+    description: 'Open a draft PR for the single validated editorial batch branch pushed by the outbox poller.',
+    inputSchema: {
+      type: 'object', required: ['batch', 'commit', 'flags'],
+      properties: {
+        batch: { type: 'string' }, commit: { type: 'string' }, flags: { type: 'array', items: { type: 'string' } },
+      },
+    },
+  },
+  {
     name: 'open_case_pull_request',
     annotations: WRITE_ANNOTATIONS,
     _meta: WRITE_SECURITY_META,
@@ -2363,6 +2415,8 @@ async function dispatchToolCall(name: string, args: Record<string, any>, env: En
       return opUpsertCitations(env, args as any);
     case 'save_run_artifacts_and_advance':
       return opSaveRunArtifactsAndAdvance(env, args as any);
+    case 'open_citation_editorial_pull_request':
+      return openEditorialDraft(env, args as any);
     case 'open_case_pull_request':
       return opOpenCasePullRequest(env, args as any);
     case 'search_corpus':

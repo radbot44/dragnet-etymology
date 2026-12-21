@@ -1,336 +1,52 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ClaimBadges from '../../components/ClaimBadges.astro';
-import { SITE_ACRONYM, SITE_GITHUB_URL } from '../../consts';
-import {
-  EVIDENCE_RELATIONSHIP_LABELS,
-  getClaimsForCase,
-  getClaimsForCitation,
-  hasClaimLedger,
-} from '../../lib/claims';
-import {
-  getAllCitations,
-  getCitationById,
-  getReprintChildren,
-  getStemmaPeers,
-  isCertReprintRef,
-  VERIFICATION_LABELS,
-  RECORD_TYPE_LABELS,
-  type CitationRecord,
-} from '../../lib/ledgers';
+import CitationControls from '../../components/CitationControls.astro';
+import { SITE_ACRONYM } from '../../consts';
+import { renderCitation } from '../../lib/citationRecord';
+import { articleStories } from '../../lib/featuredStories';
+import { loadEditorial } from '../../lib/citationEditorial.mjs';
+import { getAllCitations, getCitationById, isCertReprintRef, type CitationRecord } from '../../lib/ledgers';
+import { getClaimsForCitation } from '../../lib/claims';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const stories = new Set((await getCollection('articles')).map(a => a.data.caseSlug));
+  const clippings = new Map(articleStories.map(item => [item.citation, item]));
   const citations = getAllCitations();
-  return citations.map((c) => ({
+  const editorial = loadEditorial(process.cwd(), new Map(citations.map(c => [c.id,c])));
+  const children = new Map<string, CitationRecord[]>();
+  const clusters = new Map<string, CitationRecord[]>();
+  for (const c of citations) {
+    const ref = c.reprint_of?.trim();
+    const group = c.stemma_cluster_id?.trim();
+    if (ref) children.set(ref, [...(children.get(ref) ?? []), c]);
+    if (group) clusters.set(group, [...(clusters.get(group) ?? []), c]);
+  }
+  return citations.map(c => ({
     params: { id: c.slug },
-    props: { citation: c },
+    props: {
+      c, story: stories.has(c.case_slug), clipping: clippings.get(c.id), editorial: editorial.get(c.id),
+      lineage: {
+        parent: isCertReprintRef(c.reprint_of) ? getCitationById(c.reprint_of!.trim()) : null,
+        children: children.get(c.id) ?? [],
+        peers: (clusters.get(c.stemma_cluster_id?.trim() ?? '') ?? []).filter(item => item.id !== c.id),
+      },
+    },
   }));
 }
 
-const { citation: c } = Astro.props as { citation: CitationRecord };
-const reprintParentCert = isCertReprintRef(c.reprint_of) ? getCitationById(c.reprint_of.trim()) : null;
-const reprintChildren = getReprintChildren(c.id);
-const stemmaPeers = getStemmaPeers(c);
-const hasReprintLineage = Boolean(c.reprint_of || c.stemma_cluster_id || reprintChildren.length > 0);
-const backlinks = getClaimsForCitation(c.id).filter((b) => b.claim.lifecycle_status === 'active');
-const caseHasClaims = hasClaimLedger(c.case_slug);
-const caseClaimsCount = getClaimsForCase(c.case_slug, { includeNonActive: false }).length;
-
-const verifyTitle = `[Human Verification] ${c.id} (${c.attested_form}, ${c.date_display})`;
-const verifyBody = [
-  `I independently inspected the primary source scan for **${c.id}** (${c.source_url}):`,
-  '',
-  `- [ ] Printed masthead/edition date matches '${c.date_display}'`,
-  '- [ ] Diplomatic quote matches the original page ink',
-  '- [ ] Reviewer Name & ORCID: ',
-].join('\n');
-const verifyIssueUrl = `${SITE_GITHUB_URL}/issues/new?title=${encodeURIComponent(verifyTitle)}&body=${encodeURIComponent(verifyBody)}`;
+const { c, story, clipping, editorial, lineage } = Astro.props;
+const links = getClaimsForCitation(c.id).filter(b => b.claim.lifecycle_status === 'active');
+const record = renderCitation(c, {
+  url: new URL(Astro.url.pathname, Astro.site).href, story, links, lineage, editorial,
+  excerpt: clipping?.excerpt, credit: clipping?.credit,
+});
 ---
-
 <BaseLayout
   title={`${c.id}: "${c.attested_form}" (${c.date_display}) | ${SITE_ACRONYM} Citation Record`}
-  description={`${c.short_gloss} — ${c.source_publication} (${c.date_display}). Permanent citation record in ${SITE_ACRONYM}.`}
+  description={[editorial?.short_gloss ?? c.short_gloss, c.source_publication, c.date_display].filter(Boolean).join(' — ')}
   ogImage={c.scan.hosted_path || undefined}
 >
-  <article class="split-section" style="padding: 2.2rem 0 3rem;">
-    <header class="page-intro">
-    <nav aria-label="Citation record navigation" style="font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 1rem;">
-      <a href={`/citations/?headword=${encodeURIComponent(c.headword)}`}>← More citations for {c.headword}</a>
-      <span> · </span>
-      <a href={`/cases/${c.case_slug}/`}>Case File ({c.headword})</a>
-      {caseHasClaims && (
-        <>
-          <span> · </span>
-          <a href={`/claims/?case=${encodeURIComponent(c.case_slug)}`}>
-            Claims ({caseClaimsCount})
-          </a>
-        </>
-      )}
-      <span> · </span>
-      <a href={`/ledgers/${c.case_slug}.json`} target="_blank" rel="noopener noreferrer">Raw JSON Ledger</a>
-    </nav>
-
-    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.6rem;">
-      <span style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; color: var(--accent);">{c.id}</span>
-      <span class={`badge badge-type-${c.record_type}`}>{RECORD_TYPE_LABELS[c.record_type]}</span>
-      {c.record_subtype && <span class="badge">{c.record_subtype.replace(/_/g, ' ')}</span>}
-      <span class={`badge badge-ver-${c.verification_level}`}>{VERIFICATION_LABELS[c.verification_level]}</span>
-    </div>
-
-    <h1 style="font-family: var(--font-serif); font-size: clamp(1.65rem, 3vw, 2.2rem); margin: 0.25rem 0 0.5rem;">
-      “{c.attested_form}” — {c.date_display}
-    </h1>
-    <p style="font-size: 1.05rem; color: var(--ink-muted); margin: 0 0 1.35rem;">{c.short_gloss}</p>
-
-    <nav class="jump-links" aria-label="On this record">
-      <a href="#scan" data-scan-viewer={c.scan.hosted_path} aria-haspopup={c.scan.hosted_path ? 'dialog' : undefined}>
-        {c.scan.hosted_path ? 'View scan' : 'Find at the archive'}
-      </a>
-      <a href="#transcription">Read transcription</a>
-      <a href="#claims-using-evidence">Claims using this evidence ({backlinks.length})</a>
-    </nav>
-    </header>
-
-    <div class="evidence-spread">
-    <div class="reading-column">
-    <section style="border: 1px solid var(--border); border-radius: 8px; padding: 1.15rem; background: var(--surface); margin-bottom: 1.6rem;">
-      <h2 style="font-size: 0.95rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 0.75rem;">
-        Bibliographic &amp; Verification Record
-      </h2>
-      <dl class="citation-bibliography">
-        <dt style="color: var(--ink-muted);">Headword</dt>
-        <dd style="margin: 0;"><a href={`/cases/${c.case_slug}/`}><strong>{c.headword}</strong></a></dd>
-
-        <dt style="color: var(--ink-muted);">Source Publication</dt>
-        <dd style="margin: 0;">{c.source_publication}</dd>
-
-        {c.page_and_column && (
-          <>
-            <dt style="color: var(--ink-muted);">Page / Column / Leaf</dt>
-            <dd style="margin: 0;">{c.page_and_column}</dd>
-          </>
-        )}
-
-        <dt style="color: var(--ink-muted);">Archive Source</dt>
-        <dd style="margin: 0;">
-          <a href={c.source_url} target="_blank" rel="noopener noreferrer">{c.source_archive} — Open Original Page ↗</a>
-        </dd>
-
-        <dt style="color: var(--ink-muted);">Masthead vs. Catalog Year</dt>
-        <dd style="margin: 0;">
-          {c.masthead_date_verified ? 'Printed masthead/edition date inspected' : 'Pending masthead check'}
-          {c.catalog_year && c.masthead_year && c.catalog_year !== c.masthead_year && (
-            <strong style="color: #842029;"> (Catalog stamped {c.catalog_year}; actual printed date is {c.masthead_year})</strong>
-          )}
-        </dd>
-
-        <dt style="color: var(--ink-muted);">Verification Level</dt>
-        <dd style="margin: 0;">
-          <strong>{VERIFICATION_LABELS[c.verification_level]}</strong>
-          {c.verified_by_agent && <span> · AI scan check: {c.verified_by_agent}</span>}
-          {c.human_verified_by ? (
-            <span> · Human sign-off: <strong>{c.human_verified_by}</strong> ({c.human_verified_date})</span>
-          ) : (
-            <span> · Human sign-off: <em>Not yet independently human-verified</em> (<a href={verifyIssueUrl} target="_blank" rel="noopener noreferrer">submit sign-off</a>)</span>
-          )}
-        </dd>
-
-        {c.external_recognition && (
-          <>
-            <dt style="color: var(--ink-muted);">External Recognition</dt>
-            <dd style="margin: 0;">{c.external_recognition}</dd>
-          </>
-        )}
-
-        {hasReprintLineage && (
-          <>
-            <dt style="color: var(--ink-muted);">Reprint / Exchange Lineage</dt>
-            <dd style="margin: 0;">
-              {reprintParentCert ? (
-                <div>
-                  Reprints or resets{' '}
-                  <a href={`/citations/${reprintParentCert.slug}/`}>
-                    <strong>{reprintParentCert.id}</strong>
-                  </a>{' '}
-                  ({reprintParentCert.source_publication.split('(')[0].trim()}, {reprintParentCert.date_display})
-                </div>
-              ) : c.reprint_of ? (
-                <div>Reprints or derives from: <strong>{c.reprint_of}</strong></div>
-              ) : null}
-              {reprintChildren.length > 0 && (
-                <div>
-                  Downstream exchange reprints ({reprintChildren.length}):{' '}
-                  {reprintChildren.map((child, idx) => (
-                    <>
-                      {idx > 0 && ', '}
-                      <a href={`/citations/${child.slug}/`}>{child.id}</a> ({child.date_display})
-                    </>
-                  ))}
-                </div>
-              )}
-              {c.stemma_cluster_id && (
-                <div style="margin-top: 0.2rem; font-size: 0.84rem; color: var(--ink-muted);">
-                  Stemma cluster: <code>{c.stemma_cluster_id}</code>
-                  {stemmaPeers.length > 0 && (
-                    <span> · {stemmaPeers.length + 1} linked witnesses in cluster</span>
-                  )}
-                </div>
-              )}
-            </dd>
-          </>
-        )}
-      </dl>
-    </section>
-
-    <h2 id="transcription">Diplomatic Transcription</h2>
-    <blockquote>{c.verbatim_quote}</blockquote>
-
-    {c.linguistic_note && (
-      <>
-        <h2>Classification &amp; Linguistic Context</h2>
-        <p>{c.linguistic_note}</p>
-      </>
-    )}
-
-    {c.analysis_notes && (
-      <>
-        <h2>Archival Inspection Notes</h2>
-        <p>{c.analysis_notes}</p>
-      </>
-    )}
-
-    </div>
-    <section class="scan-column" aria-labelledby="scan">
-    <h2 id="scan">Primary-Source Scan</h2>
-    {c.scan.hosted_path ? (
-      <figure style="margin: 1rem 0; border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem; background: var(--surface);">
-        <a href={c.scan.hosted_path} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
-          <img
-            src={c.scan.hosted_path}
-            alt={`Primary-source scan for ${c.id} (${c.attested_form}, ${c.date_display})`}
-            style="width: 100%; height: auto; border-radius: 4px; display: block;"
-            loading="lazy"
-          />
-        </a>
-        <figcaption style="font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.6rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-          <span>{c.scan.rights_note}</span>
-          <span>
-            <a href={c.scan.hosted_path} aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">Zoom scan</a> ·{' '}
-            <a href={c.source_url} target="_blank" rel="noopener noreferrer">Verify at host archive ↗</a>
-          </span>
-        </figcaption>
-      </figure>
-    ) : (
-      <div class="pub-notice">
-        <strong>External Archive Image{c.scan.rights_status && ` (${c.scan.rights_status.replace(/_/g, ' ')})`}:</strong> {c.scan.rights_note}{' '}
-        <a href={c.source_url} target="_blank" rel="noopener noreferrer"><strong>Inspect scan directly at {c.source_archive} ↗</strong></a>
-      </div>
-    )}
-    </section>
-    </div>
-
-    <section id="claims-using-evidence" class="split-section" style="margin-top: 2.25rem;">
-      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.55rem;">
-        <h2 style="font-family: var(--font-serif); font-size: 1.45rem; margin: 0;">
-          Claims Using This Evidence ({backlinks.length})
-        </h2>
-        {backlinks.length > 0 && (
-          <a href={`/claims/?ref=${encodeURIComponent(c.id)}`} style="font-size: 0.88rem;">
-            Open in Claim Index →
-          </a>
-        )}
-      </div>
-
-      {backlinks.length > 0 ? (
-        <div class="citation-table-wrap" role="region" aria-label={`Claims referencing ${c.id}`} tabindex="0">
-          <table class="citation-table responsive-evidence-table" role="table">
-            <thead role="rowgroup">
-              <tr role="row">
-                <th scope="col" role="columnheader">Claim</th>
-                <th scope="col" role="columnheader">Proposition</th>
-                <th scope="col" role="columnheader">Role &amp; Directness</th>
-                <th scope="col" role="columnheader">How {c.id} Bears on This Claim</th>
-                <th scope="col" role="columnheader">Claim Status</th>
-              </tr>
-            </thead>
-            <tbody role="rowgroup">
-              {backlinks.map(({ claim, edge, isAdvancingBaselineWitness }) => (
-                <tr role="row">
-                  <td role="cell" style="font-family: var(--font-mono); font-size: 0.8rem;">
-                    <span class="mobile-label" aria-hidden="true">Claim</span>
-                    <div>
-                      <a href={`/claims/${claim.slug}/`} style="font-weight: 700;">{claim.id}</a>
-                    </div>
-                    <div style="font-family: var(--font-sans); font-size: 0.76rem; color: var(--ink-muted);">
-                      {claim.headword}
-                    </div>
-                    {isAdvancingBaselineWitness && (
-                      <div style="margin-top: 0.25rem;">
-                        <span class="badge badge-class-documentary">Advancing witness</span>
-                      </div>
-                    )}
-                  </td>
-
-                  <td role="cell">
-                    <span class="mobile-label" aria-hidden="true">Proposition</span>
-                    <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 0.2rem;">
-                      <a href={`/claims/${claim.slug}/`}>{claim.short_label}</a>
-                    </div>
-                    <div class="citation-source-location">{claim.statement}</div>
-                  </td>
-
-                  <td role="cell">
-                    <span class="mobile-label" aria-hidden="true">Role &amp; directness</span>
-                    <div class="claim-badge-row">
-                      <span class={`badge badge-rel-${edge.relationship}`}>
-                        {EVIDENCE_RELATIONSHIP_LABELS[edge.relationship]}
-                      </span>
-                      <span class="badge badge-directness">{edge.directness}</span>
-                    </div>
-                  </td>
-
-                  <td role="cell" style="font-size: 0.86rem;">
-                    <span class="mobile-label" aria-hidden="true">How {c.id} bears on claim</span>
-                    <div>{edge.reason}</div>
-                    {edge.witness_note && (
-                      <div class="witness-note">
-                        <strong>Witness note:</strong> {edge.witness_note}
-                      </div>
-                    )}
-                  </td>
-
-                  <td role="cell">
-                    <span class="mobile-label" aria-hidden="true">Claim status</span>
-                    <ClaimBadges
-                      type={claim.type}
-                      assessment={claim.assessment}
-                      reviewStatus={claim.review_status}
-                      hasStaleReviews={claim.has_stale_reviews}
-                      crossFamilyVerified={claim.is_cross_family_verified}
-                      upholdingModelFamilies={claim.upholding_model_families}
-                      externallyRecognized={claim.external_recognition.length > 0}
-                    />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : caseHasClaims ? (
-        <p class="citation-empty" style="font-size: 0.9rem; color: var(--ink-muted);">
-          No active claim proposition directly links <code>{c.id}</code> as an individual edge (for example, individual
-          rejected leads or supplementary controls summarized at the corpus level).{' '}
-          <a href={`/claims/?case=${encodeURIComponent(c.case_slug)}`}>
-            Browse all {caseClaimsCount} structured claims for {c.headword} →
-          </a>
-        </p>
-      ) : (
-        <p class="citation-empty" style="font-size: 0.9rem; color: var(--ink-muted);">
-          Structured claim-ledger decomposition for <strong>{c.headword}</strong> is pending integration into{' '}
-          <a href="/claims/">the Claim Index</a>. Read the narrative synthesis in the{' '}
-          <a href={`/cases/${c.case_slug}/`}>{c.headword} Case File</a>.
-        </p>
-      )}
-    </section>
-  </article>
+  <Fragment set:html={record} />
+  <CitationControls />
 </BaseLayout>

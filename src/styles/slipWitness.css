@@ -1,3 +1,4 @@
+@import './archivalEvidence.css';
 /* Shared by the standalone slip and the directory's evidence drawer. */
 .slip-witness-detail {
   border-top: 3px double var(--ink);
@@ -37,26 +38,6 @@
 .w-source strong { display: block; color: var(--ink); }
 .w-refs { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.2rem; margin-top: .65rem; font-size: .9rem; }
 .w-refs a[href^="/"] { font: .79rem/1.5 var(--font-mono); }
-.w-scan { margin: 0; }
-.w-tabs { display: flex; align-items: center; margin-bottom: .65rem; border-bottom: 1px solid var(--border); }
-.w-tabs button { border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-muted); padding: .42rem .9rem; font: 600 .85rem/1.5 var(--font-sans); cursor: pointer; }
-.w-tabs button:hover, .w-tabs button[aria-pressed=true] { color: var(--accent); border-color: var(--accent); }
-.w-scan .plate-link {
-  display: block; position: relative; overflow: hidden; border: 1px solid #c7bda8;
-  border-radius: 5px; background: var(--surface-alt); aspect-ratio: 2400 / 1650;
-}
-.w-scan img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.w-scan[data-crop=clipping] img {
-  /* The lower right panel contains the enlarged transcription in slip plates. */
-  position: absolute; width: 166%; height: auto; max-width: none; top: 50%; left: 50%;
-  transform: translate(-69%,-61%); filter: sepia(.26);
-}
-.w-scan[data-crop=clipping][data-panels=equal] img {
-  width: 205%; transform: translate(-75%,-63%);
-}
-.w-scan .plate-link span { position: absolute; right: .65rem; bottom: .65rem; background: var(--surface); color: var(--ink); box-shadow: 0 1px 6px #34231750; border-radius: 99px; font: 600 .79rem/1.3 var(--font-sans); display: flex; align-items: center; gap: .35rem; padding: .52rem .73rem; }
-.w-scan .plate-link:hover span { color: var(--accent); }
-.w-scan figcaption { color: var(--ink-muted); margin-top: .55rem; font-size: .79rem; }
 .w-reading { margin-top: 1.65rem; padding-top: 1.3rem; border-top: 1px solid var(--border); }
 .w-reading h3 { margin: 0; font: 700 1.33rem/1.2 var(--font-serif); }
 .w-reading p { font-size: .94rem; margin: .55rem 0; }
@@ -82,7 +63,6 @@
   .w-line { gap: .55rem; }
   .w-line strong { font-size: .85rem; gap: .35rem; }
   .w-copy blockquote { margin: 1.1rem 0 1rem; padding-left: .8rem; }
-  .w-tabs button { min-height: 44px; }
   .w-tools button { flex: auto; min-height: 44px; padding-inline: .6rem; }
   .w-tools [role=status]:empty { display: none; }
   .w-reading { margin-top: 1.1rem; padding-top: 1rem; }

@@ -6,6 +6,9 @@
  * static assets in O(1) arithmetic without adding per-word HTML files to `./dist`.
  */
 
+import { renderCitation } from '../src/lib/citationRecord.ts';
+import type { CitationRecord } from '../src/lib/ledgers.ts';
+import type { SlipEntry } from '../src/lib/slips.ts';
 import type { Env } from './index.ts';
 
 import type { SlipCatalog, SlipCatalogRow, SlipPack } from '../src/lib/slips.ts';
@@ -96,51 +99,20 @@ async function renderShellHtml(opts: SlipPage, url: URL, env: Env): Promise<Resp
 }
 
 function renderSlipChildCitationPage(
-  cit: Record<string, any>,
-  entry: Record<string, any>,
+  cit: CitationRecord,
+  entry: SlipEntry,
   packId: string,
   canonicalOrigin: string
 ): SlipPage {
   const canonicalUrl = `${canonicalOrigin}/citations/${cit.slug}/`;
-  const claims = (entry.claims || []).filter((claim: any) =>
-    claim.evidence.some((edge: any) => edge.ref === cit.id));
-  const ogImage = cit.scan?.hosted_path ? `${canonicalOrigin}${cit.scan.hosted_path}` : null;
-  const bodyHtml = `
-    <nav style="font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 1rem;">
-      <a href="/slips/${esc(entry.slug)}/">← Back to ${esc(entry.slip_id)} (${esc(entry.headword)})</a>
-      <span> · </span>
-      <a href="/slips/">Antedating Slips</a>
-      <span> · </span>
-      <a href="/slips/packs/${esc(packId)}.json" target="_blank" rel="noopener noreferrer">Raw Pack JSON</a>
-    </nav>
-    <div class="kicker">${esc(cit.id)} · ${esc(cit.record_type)} · ${esc(cit.verification_level)}</div>
-    <h1>“${esc(cit.attested_form)}” — ${esc(cit.date_display)}</h1>
-    <p style="font-size: 1.04rem; color: var(--ink-muted);">${esc(cit.short_gloss)}</p>
-    <div class="spread">
-      <div class="card">
-        <div class="kicker" style="margin-bottom: 0.5rem;">Archival Proof Plate</div>
-        ${
-          cit.scan?.hosted_path
-            ? `<a class="plate-link" href="${esc(cit.scan.hosted_path)}" aria-haspopup="dialog" target="_blank" rel="noopener noreferrer"><img src="${esc(cit.scan.hosted_path)}" alt="Proof plate for ${esc(cit.id)}" /></a>`
-            : `<p><a href="${esc(cit.source_url)}" target="_blank" rel="noopener noreferrer">Open original archival scan ↗</a></p>`
-        }
-      </div>
-      <div class="card">
-        <div class="kicker" style="margin-bottom: 0.5rem;">Diplomatic Transcription</div>
-        <blockquote>“${esc(cit.verbatim_quote)}”</blockquote>
-        <dl>
-          <dt>Headword Slip</dt>
-          <dd><a href="/slips/${esc(entry.slug)}/"><strong>${esc(entry.headword)}</strong> (${esc(entry.slip_id)})</a></dd>
-          ${claims.length ? `<dt>Referenced by</dt><dd>${claims.map((claim: any) =>
-            `<a href="/claims/${esc(claim.slug)}/">${esc(claim.id)}</a>`).join(' · ')}</dd>` : ''}
-          <dt>Publication</dt>
-          <dd>${esc(cit.source_publication)} (${esc(cit.page_and_column)})</dd>
-          <dt>Original Source</dt>
-          <dd><a href="${esc(cit.source_url)}" target="_blank" rel="noopener noreferrer">${esc(cit.source_archive)} ↗</a></dd>
-        </dl>
-      </div>
-    </div>
-  `;
+  const ogImage = cit.scan?.hosted_path ? canonicalOrigin + cit.scan.hosted_path : null;
+  const links = entry.claims.filter(claim => claim.lifecycle_status === 'active').flatMap(claim =>
+    claim.evidence.filter(edge => edge.ref === cit.id).map(edge => ({
+      claim, edge, isAdvancingBaselineWitness: claim.antedating_baseline?.advancing_citation_ref === cit.id,
+    })));
+  const bodyHtml = renderCitation(cit, {
+    url: canonicalUrl, links, slip: { slug: entry.slug, pack: packId, id: entry.slip_id },
+  });
   return {
     title: `${cit.id}: "${cit.attested_form}" (${cit.date_display}) | DRAgNEt Slip Citation`,
     description: `${cit.short_gloss} — ${cit.source_publication} (${cit.date_display}).`,

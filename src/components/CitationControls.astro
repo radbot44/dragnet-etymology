@@ -1,0 +1,24 @@
+---
+import '../styles/citationRecord.css';
+---
+<script>
+  import { enhanceScans } from './witnessControls';
+  import { shareText } from './shareText';
+
+  const record = document.querySelector<HTMLElement>('.citation-record');
+  if (record) {
+    enhanceScans(record);
+    const status = record.querySelector<HTMLElement>('.copy-status')!;
+    for (const button of record.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        const text = button.dataset.copy === 'link' ? record.dataset.url :
+          record.querySelector(button.dataset.copy === 'quote' ? 'blockquote' : '.citation-copy')?.textContent;
+        if (text) void shareText(text, status);
+      });
+    }
+    const openSource = () => { record.querySelector('details')!.open = true; };
+    record.querySelector('.check a')?.addEventListener('click', openSource);
+    if (location.hash === '#record-details') openSource();
+  }
+</script>

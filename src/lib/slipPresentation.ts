@@ -3,31 +3,8 @@ import type { CitationRecord } from './ledgers';
 import type { ClaimRecord } from './claims';
 import { formats, type Witness, type SlipSource, witnesses } from './slipEvidence.ts';
 import { comparisonLabel } from './slipExplorer.ts';
-
-export function esc(value: unknown) {
-  return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-}
-
-function external(url: string, label: string) {
-  return /^https?:\/\//i.test(url)
-    ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>` : esc(label);
-}
-
-// Prefer the literal form. Some records normalize a plural, omit an editorial
-// [sic], or join a compound printed with a space. Return the original span.
-function quotation(c: CitationRecord) {
-  const text = c.verbatim_quote;
-  const letters = c.attested_form.replace(/\[sic\]/gi, '').match(/[\p{L}\p{N}]/gu);
-  const literal = c.attested_form.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const pattern = letters?.join(String.raw`(?:[\s\p{Pd}."'“”‘’|]|\[sic\])*`);
-  const find = (expr: string) => new RegExp(`(?<![\\p{L}\\p{N}])${expr}(?![\\p{L}\\p{N}])`, 'iu').exec(text);
-  const match = find(literal) ?? (pattern && find(pattern + '(?:es|s)?'));
-  if (!match) return { html: esc(text), form: c.attested_form };
-  const html = esc(text.slice(0, match.index)) + '<mark>' + esc(match[0]) + '</mark>'
-    + esc(text.slice(match.index + match[0].length));
-  return { html, form: match[0] };
-}
+import { esc, external, quotation, scan } from './archivalEvidence.ts';
+export { esc } from './archivalEvidence.ts';
 
 function chronology({ citation, comparisons }: Witness) {
   const year = citation.publication_year ?? citation.date_display;
@@ -41,23 +18,6 @@ function chronology({ citation, comparisons }: Witness) {
       <span><b>${esc(item.baseline_date)}</b>${esc(source)}</span>
     </div>`;
   }).join('');
-}
-
-function scan(c: CitationRecord) {
-  const path = c.scan?.hosted_path;
-  if (!path) return '';
-  return `<figure class="w-scan">
-    <div class="w-tabs" role="group" aria-label="Scan view" hidden>
-      <button type="button" data-crop="clipping" aria-pressed="true">Clipping</button>
-      <button type="button" data-crop="full" aria-pressed="false">Full evidence</button>
-    </div>
-    <a class="plate-link" href="${esc(path)}" aria-haspopup="dialog" aria-label="Zoom scan from ${esc(c.date_display)}">
-      <img src="${esc(path)}" width="2400" height="1650" alt="Archival scan of ${esc(c.attested_form)} in ${esc(c.source_publication)}" />
-      <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6M10 7v6M7 10h6"/></svg>Zoom scan</span>
-    </a>
-    <figcaption>${c.masthead_date_verified ? 'Printed date verified' : 'Date from catalog'} · ${c.verification_level === 'agent_verified' ? 'AI-verified citation' : esc(c.verification_level.replace(/_/g,' '))}</figcaption>
-  </figure>`;
 }
 
 function review(claim: ClaimRecord) {

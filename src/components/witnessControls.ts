@@ -32,22 +32,26 @@ function fitClipping(scan: HTMLElement) {
   else image.addEventListener('load', measure, { once: true });
 }
 
-export function enhanceWitnesses(root: ParentNode) {
-  for (const section of root.querySelectorAll<HTMLElement>('.slip-witness-detail')) {
-    const scan = section.querySelector<HTMLElement>('.w-scan');
-    if (scan) {
-      const tabs = scan.querySelector<HTMLElement>('.w-tabs')!;
-      const buttons = tabs.querySelectorAll<HTMLButtonElement>('button');
-      fitClipping(scan);
-      scan.dataset.crop = 'clipping';
-      tabs.hidden = false;
-      for (const button of buttons) {
-        button.addEventListener('click', () => {
-          scan.dataset.crop = button.dataset.crop;
-          for (const tab of buttons) tab.setAttribute('aria-pressed', String(tab === button));
-        });
-      }
+export function enhanceScans(root: ParentNode) {
+  for (const scan of root.querySelectorAll<HTMLElement>('.w-scan')) {
+    if (scan.dataset.layout === 'full' || scan.dataset.crop) continue;
+    if (scan.dataset.layout === 'slip') fitClipping(scan);
+    const tabs = scan.querySelector<HTMLElement>('.w-tabs')!;
+    const buttons = tabs.querySelectorAll<HTMLButtonElement>('button');
+    scan.dataset.crop = 'clipping';
+    tabs.hidden = false;
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        scan.dataset.crop = button.dataset.crop;
+        for (const tab of buttons) tab.setAttribute('aria-pressed', String(tab === button));
+      });
     }
+  }
+}
+
+export function enhanceWitnesses(root: ParentNode) {
+  enhanceScans(root);
+  for (const section of root.querySelectorAll<HTMLElement>('.slip-witness-detail')) {
     const tools = section.querySelector<HTMLElement>('.w-tools')!;
     tools.hidden = false;
     for (const button of tools.querySelectorAll('button')) {

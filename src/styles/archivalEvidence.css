@@ -1,0 +1,29 @@
+.w-scan { margin: 0; }
+.w-tabs { display: flex; align-items: center; border-bottom: 1px solid var(--border); }
+.w-tabs button { border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-muted); padding: .42rem .9rem; font: 600 .85rem/1.5 var(--font-sans); cursor: pointer; }
+.w-tabs button:hover, .w-tabs button[aria-pressed=true] { color: var(--accent); border-color: var(--accent); }
+.w-scan .plate-link {
+  display: block; position: relative; overflow: hidden; border: 1px solid #c7bda8;
+  border-radius: 5px; background: var(--surface-alt); aspect-ratio: 2400 / 1650;
+}
+.w-scan img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.w-scan[data-layout=slip][data-crop=clipping] img {
+  /* The lower right panel contains the enlarged transcription in slip plates. */
+  position: absolute; width: 166%; height: auto; max-width: none; top: 50%; left: 50%;
+  transform: translate(-69%,-61%); filter: sepia(.26);
+}
+.w-scan[data-layout=slip][data-crop=clipping][data-panels=equal] img {
+  width: 205%; transform: translate(-75%,-63%);
+}
+.w-scan figcaption { color: var(--ink-muted); margin-top: .55rem; font-size: .79rem; }
+.scan-bar { display:flex; justify-content:space-between; align-items:center; gap:.4rem; flex-wrap:wrap; margin-bottom:.75rem; }
+.scan-bar .zoom-link { margin-left:auto; font:600 .85rem/1.5 var(--font-sans); padding-block:.42rem; text-decoration:none; }
+.scan-bar .zoom-link:hover { text-decoration:underline; }
+.w-scan[data-layout=excerpt][data-crop=clipping] .plate-link { aspect-ratio:var(--clip-ratio); }
+.w-scan[data-layout=excerpt][data-crop=clipping] img {
+  position:absolute; width:var(--clip-width); height:auto; max-width:none; left:var(--clip-x); top:var(--clip-y);
+}
+@media (max-width:40rem) {
+  .w-tabs button, .scan-bar .zoom-link { min-height:44px; }
+  .w-tabs button { padding-inline:.6rem; }
+}

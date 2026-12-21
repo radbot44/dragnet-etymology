@@ -63,7 +63,7 @@ jobs:
           npm ci
           pip install --quiet google-api-python-client google-auth requests Pillow
 
-      - name: Poll Drive outbox and sync monograph & /slips bundles
+      - name: Poll research, slip and editorial outbox jobs
         env:
           BUNDLE_NAME: ${{ inputs.bundle_name }}
           MAX_JOBS: ${{ inputs.max_jobs || '40' }}

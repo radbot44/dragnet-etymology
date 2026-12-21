@@ -29,6 +29,52 @@ class PublicationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 configured_folder(drive, "DRAGNET_PROCESSED_FOLDER_ID", "processed", "parent")
 
+    def test_editorial_packet_isolated_branch_retry_and_local_validation(self):
+        from ingest_editorial import _push_branch
+        from poll_drive_outbox import parse_outbox_filename_meta
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            repo = root / "checkout"
+            repo.mkdir()
+            remote = root / "origin.git"
+
+            def git(*args):
+                return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
+
+            git("init", "--quiet", "-b", "main")
+            git("init", "--quiet", "--bare", str(remote))
+            git("remote", "add", "origin", str(remote))
+            git("config", "core.autocrlf", "false")
+            git("config", "user.name", "Local test")
+            git("config", "user.email", "fixture@example.org")
+            git("commit", "--allow-empty", "-m", "Base")
+            git("push", "origin", "main")
+            git("checkout", "--detach")
+            dest = "src/data/citation-editorial/test.json"
+            target = repo / dest
+            target.parent.mkdir(parents=True)
+            target.write_text("{}\n", encoding="utf-8")
+            result = {"batch": "test", "destination": dest}
+            commit = _push_branch(repo, result)
+            self.assertEqual(git("diff", "--name-only", "main", commit), dest)
+            git("checkout", "--detach", "main")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("{}\n", encoding="utf-8")
+            self.assertEqual(_push_branch(repo, result), commit)
+            target.write_text('{"unexpected":true}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Conflicting"):
+                _push_branch(repo, result)
+            self.assertEqual(git("rev-parse", "main"), git("rev-parse", "origin/main"))
+
+            packet = root / "editorial__wave-1.outbox.json"
+            packet.write_text('{"job_type":"claim_pass1","batch":"wave-1"}', encoding="utf-8")
+            self.assertEqual(parse_outbox_filename_meta(packet.name), ("editorial-wave-1", 7, 0))
+            mcp = Mock()
+            with patch.dict("os.environ", {"GITHUB_ACTIONS": "false"}), self.assertRaises(ValueError):
+                process_local_bundle(packet, mcp, Path(__file__).resolve().parents[1], root / "work")
+            mcp.call_tool.assert_not_called()
+
     def test_existing_claims_and_reviews_survive(self):
         review = {"review_id": "review-1"}
         old = [{"id": "C", "reviews": [review]}]

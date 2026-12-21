@@ -1009,6 +1009,13 @@ def process_local_bundle(
     repo_dir: Optional[Path],
     work_dir: Path,
 ) -> Dict[str, Any]:
+    if local_file.name.startswith("editorial__") and local_file.name.endswith(".outbox.json"):
+        if not repo_dir:
+            raise ValueError("Editorial ingestion requires a repository checkout")
+        from ingest_editorial import ingest_editorial
+
+        return ingest_editorial(local_file, repo_dir, publisher=mcp if os.environ.get("GITHUB_ACTIONS") == "true" else None)
+
     if local_file.name.lower().endswith(".article.md"):
         if not repo_dir:
             raise ValueError("Article Markdown ingestion requires --repo-dir pointing to dragnet-etymology checkout.")
@@ -1526,6 +1533,10 @@ def parse_outbox_filename_meta(name: str) -> Tuple[Optional[str], int, int]:
     2) If any volume fails for an `entity_key` (`slug` or `target_id`), downstream
        items for that same case stay in `dragnet_outbox/` instead of cascading into `failed/`.
     """
+    editorial = re.fullmatch(r"editorial__([a-z0-9][a-z0-9-]{0,47})\.outbox\.json", name)
+    if editorial:
+        return "editorial-" + editorial.group(1), 7, 0
+
     m_claim = re.search(r"claim__([A-Za-z0-9-]+)\.outbox\.json$", name, re.IGNORECASE)
     if m_claim:
         raw_k = m_claim.group(1)
@@ -1695,7 +1706,7 @@ def requeue_recoverable_failed_items(
         if auto_only and not any(m in desc_lower for m in AUTO_RECOVERABLE_MARKERS):
             continue
         entity_key, _, _ = parse_outbox_filename_meta(fname)
-        if entity_key:
+        if entity_key and not entity_key.startswith("editorial-"):
             if entity_key not in status_cache:
                 try:
                     brief = mcp.call_tool("get_target_brief", {"slug_or_id": entity_key}, f"rq_{entity_key}")
@@ -1874,6 +1885,8 @@ def main() -> int:
             download_drive_file(drive, fid, local_path)
             result = process_local_bundle(local_path, mcp, repo_dir, stage_dir / "unpack")
             ingested_ok = True
+            if result.get("pr_url"):
+                append_step_summary(f"- **DRAFT PR** {result['pr_url']}")
             move_and_stamp_drive_file(drive, fid, processed_id, result)
             print(f"Processed {fname}: {json.dumps(result)}", flush=True)
             append_step_summary(
