@@ -47,14 +47,13 @@ STATUS_TIER = {
 ORCID_RE = re.compile(r"^https://orcid\.org/\d{4}-\d{4}-\d{4}-\d{3}[\dX]$")
 
 
-def _default_scopes_for_type(claim_type: str) -> list[str]:
-    if claim_type == "antedating":
-        return ["archival", "transcription", "baseline"]
-    if claim_type in {"attestation", "source_relationship"}:
-        return ["archival", "transcription"]
-    if claim_type == "negative_evidence":
-        return ["archival", "structural"]
-    return ["archival", "linguistic_argument"]
+def review_snapshot(claim, fingerprint, evidence, slip=None):
+    """Freeze revision authorship and slip context as well as the evidence graph."""
+    author = claim["revision_history"][-1]
+    material = [claim["id"], claim["revision"], author, fingerprint, evidence]
+    if slip is not None:
+        material.extend(slip[k] for k in ("headword", "pos", "sense_gloss", "prior_art_baselines", "citations"))
+    return hashlib.sha256(validate_claims.canonical_json(material).encode("utf-8")).hexdigest()
 
 
 def _parse_csv_or_list(values: list[str]) -> list[str]:
@@ -118,7 +117,9 @@ def _compute_effective_review_status(
         if not isinstance(efp, dict):
             continue
         is_stale = mfp != current_content_fp or validate_claims.canonical_json(efp) != ev_json
-        if not is_stale and rev.get("recommendation") == "uphold":
+        if not is_stale and rev.get("recommendation") != "uphold":
+            return "unreviewed"
+        if not is_stale:
             rk = rev.get("reviewer_kind")
             if isinstance(rk, str):
                 upholding_kinds.add(rk)
@@ -218,7 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--reviewer", "--reviewer-id", dest="reviewer", default="", help="Full human name (and optional ORCID) or distinct agent auditor ID")
     ap.add_argument("--orcid", default="", help="Optional human reviewer ORCID URL (https://orcid.org/0000-0000-0000-0000)")
     ap.add_argument("--model-version", "--model", dest="model_version", default="", help="Model identifier (required for agent/independent_agent; forbidden on human reviews)")
-    ap.add_argument("--prompt-version", default="", help="Version of the review instructions, required for agent slip reviews")
+    ap.add_argument("--prompt-version", default="", help="Version of the review instructions, required for agent reviews")
     ap.add_argument("--date", default=dt.date.today().isoformat(), help="Review date YYYY-MM-DD")
     ap.add_argument(
         "--scopes",
@@ -234,17 +235,18 @@ def main(argv: list[str] | None = None) -> int:
         dest="inspected_refs",
         action="append",
         default=[],
-        help="Comma-separated or repeatable CERT-*/CLM-* IDs inspected (defaults to all refs in claim.evidence)",
+        help="Comma-separated or repeatable CERT-*/CLM-* IDs actually inspected",
     )
     ap.add_argument("--findings", "--notes", dest="findings", default="", help="Substantive findings from reviewing the claim and evidence")
-    ap.add_argument("--objection", "--objections", dest="objections", action="append", default=[], help="Optional objection string (repeatable)")
+    ap.add_argument("--objection", "--objections", dest="objections", action="append", default=[], help="Required for a non-upholding verdict (repeatable)")
     ap.add_argument(
         "--recommendation",
-        default="uphold",
+        default=None,
         choices=sorted(validate_claims.VALID_RECOMMENDATIONS),
-        help="Review recommendation (default: uphold)",
+        help="Explicit review verdict",
     )
     ap.add_argument("--review-id", default="", help="Optional explicit review_id matching REV-NNNN-NNN-NN")
+    ap.add_argument("--expected-snapshot", default="", help="Review snapshot from --print-fingerprint, captured before inspection")
     ap.add_argument("--expected-fingerprint", default="", help="Optional 64-char SHA-256 content_fingerprint TOCTOU guard")
     ap.add_argument("--print-fingerprint", action="store_true", help="Print live content & evidence fingerprints for --id without mutating")
     ap.add_argument("--verify-fingerprints", action="store_true", help="Verify all claim and review fingerprints without mutating")
@@ -327,12 +329,14 @@ def main(argv: list[str] | None = None) -> int:
         live_content_fp = content_fps[claim_id]
         live_ev_fps = ev_fps[claim_id]
 
+    snapshot = review_snapshot(target_claim, live_content_fp, live_ev_fps, target_slip_entry)
     if args.print_fingerprint:
         print(
             json.dumps(
                 {
                     "claim_id": claim_id,
                     "claim_revision": target_claim.get("revision"),
+                    "review_snapshot": snapshot,
                     "content_fingerprint": live_content_fp,
                     "evidence_fingerprints": live_ev_fps,
                 },
@@ -348,6 +352,10 @@ def main(argv: list[str] | None = None) -> int:
             f"digest ({live_content_fp[:12]}...). Run 'python3 scripts/validate_claims.py --stamp-fingerprints {target_path}' before reviewing."
         )
 
+    if args.expected_snapshot.strip() != snapshot:
+        raise SystemExit("ERROR: Missing or changed --expected-snapshot. Freeze and inspect the final revision first.")
+    if not args.recommendation:
+        raise SystemExit("ERROR: --recommendation is required.")
     if args.expected_fingerprint:
         exp_fp = args.expected_fingerprint.strip().lower()
         if exp_fp != live_content_fp:
@@ -422,7 +430,7 @@ def main(argv: list[str] | None = None) -> int:
 
     scopes = _parse_csv_or_list(args.scopes)
     if not scopes:
-        scopes = _default_scopes_for_type(str(target_claim.get("type") or ""))
+        raise SystemExit("ERROR: --scopes is required. List only checks actually performed.")
     invalid_scopes = [s for s in scopes if s not in validate_claims.VALID_REVIEW_SCOPES]
     if invalid_scopes:
         raise SystemExit(
@@ -438,7 +446,7 @@ def main(argv: list[str] | None = None) -> int:
 
     inspected_refs = _parse_csv_or_list(args.inspected_refs)
     if not inspected_refs:
-        inspected_refs = list(claim_ev_refs)
+        raise SystemExit("ERROR: --inspected-refs is required. List only evidence actually inspected.")
     else:
         unknown_refs = [r for r in inspected_refs if r not in claim_ev_refs]
         if unknown_refs:
@@ -477,9 +485,9 @@ def main(argv: list[str] | None = None) -> int:
         "recommendation": args.recommendation,
     }
 
-    if target_slip_entry is not None and reviewer_kind != "human":
+    if reviewer_kind != "human":
         if not args.prompt_version.strip():
-            raise SystemExit("ERROR: Agent slip reviews require --prompt-version.")
+            raise SystemExit("ERROR: Agent reviews require --prompt-version.")
         review_record["prompt_version"] = args.prompt_version.strip()
     if target_slip_entry is not None:
         # Bind the slip-level editorial context outside the shared claim digest.
@@ -491,14 +499,15 @@ def main(argv: list[str] | None = None) -> int:
         ).hexdigest()
 
     original_bytes = target_path.read_bytes()
+    if json.loads(original_bytes) != data:
+        raise SystemExit("ERROR: Ledger changed during review. Reload before appending.")
     try:
         reviews_list = list(target_claim.get("reviews") or [])
         reviews_list.append(review_record)
         target_claim["reviews"] = reviews_list
         target_claim["review_status"] = _compute_effective_review_status(
-            [r for r in reviews_list if target_slip_entry is None or
-             (r.get("claim_revision") == target_claim["revision"] and
-              r.get("slip_context_fingerprint_at_review") == review_record["slip_context_fingerprint_at_review"])],
+            [r for r in reviews_list if r.get("claim_revision") == target_claim["revision"] and
+             (target_slip_entry is None or r.get("slip_context_fingerprint_at_review") == review_record["slip_context_fingerprint_at_review"])],
             live_content_fp,
             live_ev_fps,
         )

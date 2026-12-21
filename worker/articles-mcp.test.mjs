@@ -89,7 +89,7 @@ const sampleClaims = {
       short_label: '1911 Circus Stake-Puller Antedating',
       type: 'antedating',
       assessment: 'supported',
-      review_status: 'independently_agent_reviewed',
+      review_status: 'unreviewed', reviews: [],
       lifecycle_status: 'active',
       is_principal: true,
       statement: 'Advances unnamed gadget sense to April 15, 1911.',
@@ -327,4 +327,14 @@ for (const deferred of [true, false]) test('case PR includes ' + (deferred ? 'sa
   assert.ok(blobs.includes(validArticleMd));
   assert.equal(res.pr_number, 171);
   assert.ok(treeBody.tree.some((entry) => entry.path === 'src/content/articles/hootenanny.md'));
+});
+
+test('certification enforces independence and rejects review labels without verdicts', async t => {
+  const { sql, save } = auditFixture(t);
+  const claims = structuredClone(sampleClaims);
+  claims.claims[0].review_status = 'independently_agent_reviewed';
+  await assert.rejects(save({ claims_json: claims }), /uncontested/);
+  sql.exec("UPDATE runs SET proposer_agent=' JUDGE '");
+  await assert.rejects(save({ allow_same_agent: true }), /independence/);
+  assert.equal(sql.prepare('SELECT status FROM runs').get().status, 'AUDITING_REDTEAM');
 });

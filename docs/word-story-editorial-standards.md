@@ -10,7 +10,7 @@ A Word Story gives a curious reader a reason to look at the original page. The m
 4. A fresh Pass 3 reviewer checks the Case File, full monograph and story against the locked evidence, without new research. Record the offending passage and source for each finding. Return prose changes to the writer. Recheck the revised files and reopen evidence review if a source changes.
 5. Release the approved story in the same final bundle as the case. Follow [the packaging instructions](article-view-architecture.md#daily-case-publication). Keep the separate backfill route for articles about already published cases.
 
-These editorial roles confer no claim or citation review status. Keep new claims unreviewed with empty review histories. Use the repository's review tools for actual named reviews only. Never self-certify human inspection.
+These editorial roles confer no claim or citation review status. Keep new claims unreviewed with empty review histories. For a separate named review, follow the [frozen review workflow](review-workflow.md). Never self-certify human inspection.
 
 ## Writing the story
 

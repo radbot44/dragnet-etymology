@@ -140,7 +140,20 @@ class PublicationTests(unittest.TestCase):
         self.assertTrue(compare(old, [], "ledger"))
         self.assertTrue(compare(old, [{"id": "C", "reviews": []}], "ledger"))
         self.assertTrue(compare(old, [{"id": "C", "reviews": [{"review_id": "replacement"}]}], "ledger"))
-        self.assertFalse(compare(old, [{"id": "C", "reviews": [review, {"review_id": "new"}]}], "ledger"))
+        self.assertTrue(compare(old, [{"id": "C", "reviews": [review, {"review_id": "new"}]}], "ledger"))
+        new = {"id": "C", "revision": 1, "content_fingerprint": "fp", "reviews": [review, {
+            "review_id": "new", "claim_revision": 1, "prompt_version": "test-v1", "material_fingerprint_at_review": "fp"}]}
+        self.assertFalse(compare(old, [new], "ledger"))
+
+    def test_offline_correction_preserves_objection_but_cannot_backdate_approval(self):
+        objection = dict(claim_revision=1, recommendation="revise", objections=["Check date."],
+                         material_fingerprint_at_review="prior", prompt_version="test")
+        claim = dict(id="C", revision=2, content_fingerprint="new", reviews=[objection],
+                     revision_history=[{"content_fingerprint": "prior"}, {"content_fingerprint": "new"}])
+        self.assertFalse(compare([], [claim], "ledger"))
+        objection["recommendation"] = "uphold"
+        objection["objections"] = []
+        self.assertTrue(compare([], [claim], "ledger"))
 
     def test_gemini_audit_bundle_reaches_draft_pr(self):
         cid = "CERT-100-001"
@@ -642,7 +655,16 @@ class PublicationTests(unittest.TestCase):
                 encoding="utf-8",
             )
             validate_claims.stamp_claim_ledger_fingerprints([pub / "claims" / "gimmick.json"], root_dir=root)
-            self.assertEqual(record_claim_review.main([
+            claim = json.loads((pub / "claims/gimmick.json").read_bytes())["claims"][0]
+            fp, ev = validate_claims.compute_all_fingerprints(root_dir=root)
+            cid = claim["id"]
+            snapshot = record_claim_review.review_snapshot(claim, fp[cid], ev[cid])
+            scopes = ["transcription", "archival", "baseline", "linguistic_argument", "structural"]
+            refs = list(ev[cid])
+            record_args = [
+                "--expected-snapshot", snapshot, "--recommendation", "uphold",
+                "--inspected-refs", ",".join(refs), "--scopes", ",".join(scopes),
+                "--prompt-version", "test-v1",
                 "--root", str(root),
                 "--slug", "gimmick",
                 "--id", "CLM-900-001",
@@ -650,7 +672,18 @@ class PublicationTests(unittest.TestCase):
                 "--reviewer", "Pass 2 Red-Team",
                 "--model-version", "gemini-3-pro",
                 "--findings", "Initial Gemini scan check.",
-            ]), 0)
+            ]
+
+            ledger_file = pub / "claims/gimmick.json"
+            before = ledger_file.read_bytes()
+            for option in ("--expected-snapshot", "--recommendation", "--inspected-refs", "--scopes"):
+                args = record_args.copy()
+                idx = args.index(option)
+                del args[idx:idx+2]
+                with self.assertRaisesRegex(SystemExit, option):
+                    record_claim_review.main(args)
+                self.assertEqual(ledger_file.read_bytes(), before)
+            self.assertEqual(record_claim_review.main(record_args), 0)
 
             bundle_dir = root / "bundle"
             self.assertEqual(cross_family_paleography.main([
@@ -658,6 +691,9 @@ class PublicationTests(unittest.TestCase):
             ]), 0)
 
             tmpl = json.loads((bundle_dir / "verdicts.template.json").read_text(encoding="utf-8"))
+            self.assertEqual(tmpl[0]["recommendation"], "")
+            self.assertEqual(tmpl[0]["inspected_evidence_refs"], [])
+            tmpl[0].update(inspected_evidence_refs=refs, review_scopes=scopes, prompt_version="test-v2", recommendation="uphold")
             same_verdict = root / "same.json"
             same_verdict.write_text(json.dumps([dict(
                 tmpl[0],
@@ -679,8 +715,26 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(cross_family_paleography.main([
                 "import", "--root", str(root), "--bundle", str(bundle_dir), "--verdicts", str(cross_verdict)
             ]), 0)
+            partial = root / "partial.json"
+            verdict = json.loads(cross_verdict.read_bytes())[0]
+            verdict.update(model_version="other-family", review_scopes=["structural"])
+            partial.write_text(json.dumps([verdict]), encoding="utf-8")
+            self.assertEqual(cross_family_paleography.main([
+                "import", "--root", str(root), "--bundle", str(bundle_dir), "--verdicts", str(partial),
+                "--dry-run", "--allow-same-family"
+            ]), 1)
             updated_claims = json.loads((pub / "claims" / "gimmick.json").read_text(encoding="utf-8"))
             self.assertEqual(len(updated_claims["claims"][0]["reviews"]), 2)
+            dissent = record_args.copy()
+            dissent[dissent.index("uphold")] = "revise"
+            dissent[dissent.index("Pass 2 Red-Team")] = "Another reviewer"
+            dissent.extend(["--objection", "Reinspect the printed date."])
+            self.assertEqual(record_claim_review.main(dissent), 0)
+            disputed = json.loads(ledger_file.read_bytes())["claims"][0]
+            self.assertEqual(disputed["review_status"], "unreviewed")
+            self.assertEqual(disputed["reviews"][:-1], updated_claims["claims"][0]["reviews"])
+            self.assertEqual(disputed["reviews"][-1]["recommendation"], "revise")
+            self.assertEqual(disputed["reviews"][-1]["objections"], ["Reinspect the printed date."])
 
 
     def test_astro_frontmatter_schema_gate_rejects_missing_fields_and_passes_live_cases(self):
@@ -1079,6 +1133,27 @@ Look closely at the [column](/citations/cert-9100-101/).
                     self.assertEqual(calls, [])
                     client.session.post.assert_not_called()
 
+            # An offline review that refers to a provisional fingerprint must fail
+            # before claiming a run, uploading evidence, or rewriting the review.
+            with ZipFile(story_bundle(article)) as original:
+                staged = {name: original.read(name) for name in original.namelist()}
+            changed = json.loads(staged["claims.json"])
+            reviewed = changed["claims"][0]
+            reviewed["content_fingerprint"] = "0" * 64
+            reviewed["reviews"] = [dict(review_id="REV-9100-001-01", reviewer_kind="independent_agent",
+                claim_revision=1, material_fingerprint_at_review=reviewed["content_fingerprint"],
+                evidence_fingerprints_at_review={})]
+            staged["claims.json"] = json.dumps(changed).encode()
+            frozen = root / "frozen.dragnet.zip"
+            with ZipFile(frozen, "w") as zf:
+                for name, body in staged.items():
+                    zf.writestr(name, body)
+            client, calls = make_mock_client()
+            with self.assertRaisesRegex(ValueError, "review snapshot"):
+                process_local_bundle(frozen, client, repo_root, root / "stale_review")
+            self.assertFalse(any(name in ("upsert_citations", "save_run_artifacts_and_advance") for name, *_ in calls))
+            client.session.post.assert_not_called()
+
             # The production CLI must package the exact validated story only in the final volume.
             with ZipFile(story_bundle(article)) as zf:
                 zf.extractall(root / "inputs")
@@ -1108,13 +1183,13 @@ Look closely at the [column](/citations/cert-9100-101/).
             process_local_bundle(out, client, repo_root, root / "deferred")
             self.assertEqual(calls[-1][0], "save_run_artifacts_and_advance")
             self.assertEqual(calls[-1][1]["article_markdown"], article)
-            for stage in ("preflight_val", "postupsert_val"):
+            for stage in ("preflight_val", "preupsert_val"):
                 self.assertEqual((root / "deferred" / stage / "src/content/articles/testword.md").read_text(), article)
 
             # Run the scheduled command with a relative checkout and the reconciled claim file.
             checkout = root / "deferred" / "preflight_val"
             for source in ("scripts/validate_claims.py", "scripts/validate-claims.mjs",
-                           "scripts/workspace-hygiene.mjs", "src/lib/scan-fingerprints.mjs",
+                           "scripts/workspace-hygiene.mjs", "src/lib/scan-fingerprints.mjs", "src/lib/evidenceMentions.mjs", "src/lib/reviewPolicy.mjs", "src/lib/reviewMaterial.mjs",
                            "scripts/validate-article.mjs", "scripts/article-validation.mjs",
                            "src/lib/article-schema.mjs"):
                 (checkout / source).parent.mkdir(parents=True, exist_ok=True)

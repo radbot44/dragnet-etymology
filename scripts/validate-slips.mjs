@@ -26,6 +26,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { reviewIssues } from '../src/lib/reviewPolicy.mjs';
 import { readScanManifest } from '../src/lib/scan-fingerprints.mjs';
 import {
   canonicalJson,
@@ -229,9 +230,8 @@ export function checkSlipResearch(entry, { submission = false } = {}) {
       if (![author?.model_version, author?.prompt_version].every(versionSpecified))
         fail('missing proposer model_version or prompt_version');
       if (entry.status === 'published_slip') {
-        const scopes = ['transcription', 'archival'];
-        if (c.type === 'antedating') scopes.push('baseline');
-        const refs = (c.evidence ?? []).filter(e => e.relationship === 'supports').map(e => e.ref);
+        const contested = (c.reviews ?? []).some(r =>
+          r.claim_revision === c.revision && r.recommendation !== 'uphold');
         const context = sha256Hex(canonicalJson([entry.headword, entry.pos, entry.sense_gloss,
           entry.prior_art_baselines, entry.citations, author]));
         const approved = (c.reviews ?? []).some(r =>
@@ -241,8 +241,8 @@ export function checkSlipResearch(entry, { submission = false } = {}) {
           r.reviewer_id?.trim().toLowerCase() !== author?.author?.trim().toLowerCase() &&
           (r.reviewer_kind === 'human' || (r.reviewer_kind === 'independent_agent' &&
             versionSpecified(r.model_version) && versionSpecified(r.prompt_version))) &&
-          scopes.every(scope => r.review_scopes?.includes(scope)) &&
-          refs.length && refs.every(ref => r.inspected_evidence_refs?.includes(ref)));
+          !contested && !reviewIssues(c, r).length &&
+          c.evidence?.some(e => e.relationship === 'supports'));
         if (!approved) fail('requires independent review of the current revision, context fingerprint, supporting evidence and applicable scopes');
       }
     }

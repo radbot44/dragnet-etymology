@@ -45,9 +45,12 @@ python3 scripts/record_human_verification.py \
   --id CERT-900-102 \
   --verifier "Joshua Callahan"
 
+# Before inspection, capture review_snapshot with --print-fingerprint (see docs/review-workflow.md).
 python3 scripts/record_claim_review.py \
   --slug gimmick \
   --id CLM-1100-001 \
+  --expected-snapshot "$REVIEW_SNAPSHOT" --recommendation "$VERDICT" \
+  --scopes "$SCOPES" --inspected-refs "$INSPECTED_REFS" \
   --status human_reviewed \
   --reviewer "Joshua Callahan" \
   --findings "Verified March 11, 1893 Electrical Review p. 36 reprint credit against OED3 Feb. 24, 1893 Bangor Daily News baseline."

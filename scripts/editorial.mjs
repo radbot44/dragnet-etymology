@@ -5,7 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as citation from '../src/lib/citationEditorial.mjs';
 import * as claim from '../src/lib/claimEditorial.mjs';
-import { digest } from '../src/lib/editorialBatch.mjs';
+import { digest, relationshipIssues, priority } from '../src/lib/editorialBatch.mjs';
+import { checkCampaign, loadDesk, requireComplete, verifyReceipt, receiptPath } from './editorial-campaign.mjs';
+import { missingEvidence } from '../src/lib/evidenceMentions.mjs';
 
 function desk(batch) {
   return typeof batch === 'string' && batch.startsWith('claims-')
@@ -29,31 +31,35 @@ export function prepare(root, batch, dir) {
     const c = sources.get(id);
     if (!c) throw new Error('Unknown ' + kind + ' ' + id);
     if (kind === 'claim') return {
-      ...c, record_url: 'https://dragnet.callahan.here/claims/' + c.claim.slug + '/',
+      ...c, missing_evidence: missingEvidence(c.claim),
+      record_url: 'https://dragnet.callahan.here/claims/' + c.claim.slug + '/',
       image_urls: Object.fromEntries(c.evidence.filter(e => e.scan?.hosted_path)
         .map(e => [e.id, 'https://dragnet.callahan.here' + e.scan.hosted_path])),
     };
     return { ...c, record_url: 'https://dragnet.callahan.here/citations/' + c.slug + '/',
       image_url: c.scan.hosted_path ? 'https://dragnet.callahan.here' + c.scan.hosted_path : null };
   });
-  const proposals = ids.map(id => ({
-    id, source: digest(sources.get(id)), decision: '', changes: {}, ...(kind === 'citation' ? { show_note: false } : {}), flag: '',
-  }));
+  const proposals = ids.map(id => {
+    const source = sources.get(id);
+    const issues = kind === 'claim' ? relationshipIssues(source.claim) : [];
+    return { id, source: digest(source), decision: issues.length ? 'flag' : '', changes: {},
+      ...(kind === 'citation' ? { show_note: false } : {}), flag: issues[0]?.detail ?? '', issues };
+  });
   save(path.join(dir,'sources.json'), records);
   save(path.join(dir,'proposals.json'), { batch, writer: '', proposals });
-  return { batch, records: ids.length };
+  return { batch, records: ids.length, missingLinks: proposals.filter(p => p.issues.length).map(p => p.id) };
 }
 
 export function review(root, dir) {
   const { batch, writer, proposals } = read(path.join(dir,'proposals.json'));
   if (!writer?.trim()) throw new Error('Enter a writer ID before independent review');
-  const { catalog, checkProposal, reviewKey, roster } = desk(batch);
+  const { catalog, validateRow, roster } = desk(batch);
   const sources = catalog(root);
   const assigned = new Set(roster(root, batch));
   const reviews = proposals.map(row => {
     if (!assigned.delete(row.id)) throw new Error('Unexpected or repeated proposal ' + row.id);
-    checkProposal(row, sources.get(row.id));
-    return { id: row.id, digest: reviewKey(batch, writer, row), reviewer: '', verdict: '', findings: '' };
+    const key = validateRow(batch, writer, row, sources.get(row.id));
+    return { id: row.id, digest: key, reviewer: '', verdict: '', findings: '' };
   });
   if (assigned.size) throw new Error('Missing proposals for ' + [...assigned].join(', '));
   save(path.join(dir,'reviews.json'), reviews);
@@ -67,7 +73,7 @@ export function pack(root, dir) {
   if (byId.size !== reviews.length || reviews.length !== proposals.length) throw new Error('Review roster mismatch');
   const rows = proposals.map(proposal => ({ proposal, review: byId.get(proposal.id) }));
   const { kind, catalog, validatePacket, loadEditorial } = desk(batch);
-  const packet = { job_type: kind + '_editorial', version: 1, batch, writer, rows };
+  const packet = { job_type: kind + '_editorial', version: 2, batch, writer, rows };
   const sources = catalog(root);
   validatePacket(root, packet, sources, loadEditorial(root, sources));
   const file = path.join(dir, 'editorial__' + batch + '.outbox.json');
@@ -75,9 +81,9 @@ export function pack(root, dir) {
   return { file, records: rows.length };
 }
 
-export function inspect(root, file, stage = false) {
-  if (fs.statSync(file).size > 4 * 1024 * 1024) throw new Error('Oversized editorial packet');
-  const packet = read(file);
+export function inspect(root, file, stage = false, bytes = fs.readFileSync(file)) {
+  if (bytes.length > 4 * 1024 * 1024) throw new Error('Oversized editorial packet');
+  const packet = JSON.parse(bytes);
   const { batch, rows } = packet;
   const { kind, catalog, roster, directory, loadEditorial, validatePacket } = desk(batch);
   roster(root, batch);
@@ -91,9 +97,18 @@ export function inspect(root, file, stage = false) {
     if (digest(read(target)) !== digest(packet)) throw new Error('Batch already exists with different data');
   } else {
     validatePacket(root, packet, sources, prior);
-    if (stage) save(target, packet);
+    if (stage) {
+      if (fs.existsSync(path.join(root, 'editorial/queues.json'))) {
+        requireComplete(checkCampaign(root, loadDesk(root).packets));
+        if (packet.version === 2) verifyReceipt(bytes, packet, read(receiptPath(root, batch)));
+      }
+      fs.mkdirSync(path.dirname(target), { recursive:true });
+      fs.writeFileSync(target, bytes, { flag:'wx' });
+    }
   }
   return { kind, batch, destination, exists, edits: rows.filter(r => r.proposal.decision === 'edit').length,
+    issues: rows.flatMap(({proposal}) => (proposal.issues ?? []).map(({target,category}) =>
+      ({id:proposal.id, target, category, priority:priority[category]}))),
     flags: rows.filter(r => r.proposal.decision === 'flag').map(r => r.proposal.id), records: rows.length };
 }
 

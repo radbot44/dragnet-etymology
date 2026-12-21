@@ -8,6 +8,7 @@ import { witnesses } from '../src/lib/claimEvidence.ts';
 import { recordClippings } from '../src/lib/recordClippings.ts';
 import { catalog, publishedCopy, roster, validatePacket } from '../src/lib/claimEditorial.mjs';
 import { prepare, review, pack, inspect } from '../scripts/editorial.mjs';
+import { backlog, hold } from '../scripts/editorial-backlog.mjs';
 import { esc } from '../src/lib/archivalEvidence.ts';
 
 const read = file => JSON.parse(fs.readFileSync(file,'utf8'));
@@ -96,6 +97,7 @@ test('mixed editorial batch binds review to linked evidence, text, highlights an
   route.changes = {highlights:[{ref:'CERT-900-102',label:'Clamp'},{ref:'CERT-1100-207',label:'Brake'}]};
   dispute.decision = 'flag';
   dispute.flag = 'Verify the final letter of the word.';
+  dispute.issues = [{ target: dispute.id, category: 'transcription', detail: dispute.flag }];
   keep.decision = 'keep';
   write('proposals.json',draft);
   review(root,root);
@@ -113,6 +115,8 @@ test('mixed editorial batch binds review to linked evidence, text, highlights an
     assert.throws(()=>validatePacket(root,changed,raw), pattern);
   }
   rejects((c,p)=>p.job_type='citation_editorial', /Unknown editorial/);
+  rejects((c,p)=>p.version=1, /frozen historical/);
+  rejects((c,p)=>p.rows[2].proposal.issues[0].detail='Changed finding.', /outdated/);
   rejects((c,p)=>p.rows.pop(), /incomplete/);
   rejects((c,p)=>p.writer='Someone else', /outdated/);
   rejects((c,p)=>p.rows[0].review.reviewer='TEST WRITER', /independent/);
@@ -125,8 +129,15 @@ test('mixed editorial batch binds review to linked evidence, text, highlights an
   rejects(c=>c.reasoning='<b>Test</b>', /plain text/);
   rejects(c=>c.disputed_reading='Anything', /disputed reading/);
   assert.equal(inspect(root,packetFile).kind,'claim');
+  write('editorial/legacy-issues.json',{});
+  write('editorial/resolutions.json',{});
+  assert.equal(hold(root,packetFile),'held');
+  assert.equal(hold(root,packetFile),'unchanged');
+  assert.deepEqual(backlog(root).held,[batch]);
   assert.equal(publishedCopy(root).size,0);
   assert.deepEqual(inspect(root,packetFile,true).flags,[dispute.id]);
+  assert.deepEqual(backlog(root).held,[]);
+  assert.equal(backlog(root).open.filter(x=>x.target===dispute.id).length,1);
   assert.equal(inspect(root,packetFile,true).exists,true);
   const copy = publishedCopy(root);
   assert.equal(copy.get(ad.id).headline,ad.changes.headline);

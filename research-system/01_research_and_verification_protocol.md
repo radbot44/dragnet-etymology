@@ -50,9 +50,12 @@ Verifying that an archival page prints a specific string on a given date (`CERT-
    - `is_stale` is never stored statically on disk; validators and UI loaders recompute staleness dynamically and `--merge-existing` automatically downgrades `review_status` to `"unreviewed"` while preserving historical `reviews[]` whenever material content or upstream evidence changes.
 
 ```bash
+# Before inspection, capture review_snapshot with --print-fingerprint (see docs/review-workflow.md).
 python3 scripts/record_claim_review.py \
   --slug shill-shillaber \
   --id CLM-1400-001 \
+  --expected-snapshot "$REVIEW_SNAPSHOT" --recommendation "$VERDICT" \
+  --scopes "$SCOPES" --inspected-refs "$INSPECTED_REFS" \
   --status human_reviewed \
   --reviewer "Your Name" \
   --findings "Inspected 24 January 1883 Chicago Inter Ocean scan and verified 49-day advance against Green's 14 March 1883 baseline."

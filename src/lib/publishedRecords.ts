@@ -30,7 +30,7 @@ function collectPublishedRecords() {
       claimBySlug.set(claim.slug, {
         ...claim,
         has_stale_reviews: claim.reviews.some(
-          (review) => computeReviewStaleness(review, content, evidence).is_stale,
+          (review) => computeReviewStaleness(review, content, evidence, claim.revision).is_stale,
         ),
       });
     }

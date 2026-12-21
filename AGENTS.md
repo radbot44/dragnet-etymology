@@ -46,17 +46,24 @@ This repository powers **DRAgNEt** (**Deep Research Agent Network for Etymology*
   Never self-promote claims to `agent_reviewed`, `independently_agent_reviewed`, or `human_reviewed` during ingestion. Record structured reviews exclusively via `scripts/record_claim_review.py`, which snapshots exact SHA-256 `material_fingerprint_at_review` and `evidence_fingerprints_at_review` digests:
   ```bash
   # Named human philological review (enforces model_version: null):
+  # Before inspection, capture review_snapshot with --print-fingerprint (see docs/review-workflow.md).
   python3 scripts/record_claim_review.py \
     --slug gimmick \
     --id CLM-1100-001 \
+    --expected-snapshot "$REVIEW_SNAPSHOT" --recommendation "$VERDICT" \
+    --scopes "$SCOPES" --inspected-refs "$INSPECTED_REFS" \
     --status human_reviewed \
     --reviewer "Joshua Callahan" \
     --findings "Verified 1893 Electrical Review reprint attribution against OED3 Bangor Daily News baseline."
 
   # Independent audit-agent review (requires distinct auditor ID and --model-version):
+  # Before inspection, capture review_snapshot with --print-fingerprint (see docs/review-workflow.md).
   python3 scripts/record_claim_review.py \
     --slug gimmick \
     --id CLM-1100-001 \
+    --expected-snapshot "$REVIEW_SNAPSHOT" --recommendation "$VERDICT" \
+    --scopes "$SCOPES" --inspected-refs "$INSPECTED_REFS" \
+    --prompt-version "$PROMPT_VERSION" \
     --status independently_agent_reviewed \
     --reviewer "DRAgNEt Scholarly Audit Pass" \
     --model-version "gemini-3-pro" \

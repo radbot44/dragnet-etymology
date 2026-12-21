@@ -25,7 +25,7 @@ The tests execute the actual SQL and tool dispatcher against a transactional SQL
 
 ## Red-team phase
 
-- A genuinely independent reviewer conversation acquires the existing AUDITING_REDTEAM lock with a distinct name. Do not set allow_same_agent.
+- A genuinely independent reviewer conversation acquires the existing AUDITING_REDTEAM lock with a distinct name. The Hub enforces distinct identities. Follow the [review workflow](review-workflow.md) before certification.
 - Reviewer creates phase="redteam" assignments, round=1, using its locked agent_name. The coordinator may help prepare the prompts and synthesize reports, but only the independent locked reviewer should make the canonical red-team decisions.
 - At least one blind assignment should contain only the headword, established baseline and search instructions, not the proposer conclusions. Other workers may receive distinct candidate claims and proof references.
 - Workers use only assignment tools and independent public sources. For blind assignments, do not call get_target_brief, search_corpus, or browse the private research dossier. Return adversarial findings, not canonical writes.

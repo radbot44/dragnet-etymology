@@ -4,6 +4,8 @@ These batches change the reader-facing copy on citation pages and in the citatio
 
 ## Assignment
 
+[Issue rules](editorial-issues.md)
+
 You may divide the roster among writers. Merge proposals into one form before generating reviews. Keep each record with an independent reviewer who can inspect its sources. Hold research corrections for the final pass. Never change the evidence to make an edit pass validation.
 
 Use only the assigned IDs. A slip may have several citations. Review each assigned citation separately, distinguishing the advancing witness from contextual evidence. Preserve the quoted form, sense and date precision. Do not infer a dictionary advance from the slip title. Do not run a research pass, change research files or schedules, write D1 or R2, or submit an article or case bundle.
@@ -34,6 +36,7 @@ An example of the editable portion of one proposal follows.
     "linguistic_note": "The two prices put a $40 value on the gimmick. The ad promises control of the wheel but does not explain how the mechanism worked."
   },
   "show_note": true,
+  "issues": [],
   "flag": ""
 }
 ```
@@ -62,6 +65,8 @@ node scripts/citation-editorial.mjs check work/editorial__<batch>.outbox.json
 Return only `work/editorial__<batch>.outbox.json` in this conversation, with the edit, keep and flag totals and each flagged ID and reason. Do not submit to Drive, open a pull request or publish. Stop after this batch.
 
 ## Repository operation
+
+Follow the [queue and reconciliation workflow](editorial-workflow.md) when collecting batches for a joint research pass.
 
 The citation catalog reads case ledgers and every citation in each `published_slip` entry under `public/slips/packs/`. Staged and withdrawn entries are excluded. Use the permanent certificate ID for each assignment. The kit includes only assigned witnesses. Source digests cover the original citation, so an unrelated change to another citation in the same pack will not retire the edit.
 

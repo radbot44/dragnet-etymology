@@ -209,9 +209,8 @@ def validate_candidate_entries_offline(
                         raise ValueError(f"{slug}/{clm_id}: Invalid reviewer_kind '{rev.get('reviewer_kind')}'.")
                     if not isinstance(rev.get("inspected_evidence_refs"), list) or not rev.get("inspected_evidence_refs"):
                         raise ValueError(f"{slug}/{clm_id}: review must list at least 1 inspected_evidence_refs item.")
-                    author = ""
-                    if isinstance(rhist[-1], dict):
-                        author = str(rhist[-1].get("author") or "").strip().lower()
+                    revision = next((item for item in rhist if item.get("revision") == rev.get("claim_revision")), {})
+                    author = str(revision.get("author") or "").strip().lower()
                     reviewer = str(rev.get("reviewer_id") or "").strip().lower()
                     if rev.get("reviewer_kind") == "independent_agent" and author and author == reviewer:
                         raise ValueError(f"{slug}/{clm_id}: independent_agent reviewer '{reviewer}' must differ from author '{author}'.")

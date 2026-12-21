@@ -29,17 +29,17 @@ def verify(archive):
                     if entry.get("status") == "published_slip":
                         all_packaged_claims.extend(entry.get("claims", []))
         for claim in all_packaged_claims:
-            if True:
-                cid = claim["id"]
-                if fingerprints[cid] != claim["content_fingerprint"]:
-                    raise ValueError(f"{cid}: release content fingerprint mismatch")
-                for review in claim["reviews"]:
-                    is_stale = (
-                        review["material_fingerprint_at_review"] != fingerprints[cid]
-                        or review["evidence_fingerprints_at_review"] != evidence[cid]
-                    )
-                    if is_stale != stale[(cid, review["review_id"])]:
-                        raise ValueError(f"{cid}: review provenance differs from packaged evidence")
+            cid = claim["id"]
+            if fingerprints[cid] != claim["content_fingerprint"]:
+                raise ValueError(f"{cid}: release content fingerprint mismatch")
+            for review in claim["reviews"]:
+                is_stale = (
+                    review["claim_revision"] != claim["revision"]
+                    or review["material_fingerprint_at_review"] != fingerprints[cid]
+                    or review["evidence_fingerprints_at_review"] != evidence[cid]
+                )
+                if is_stale != stale[(cid, review["review_id"])]:
+                    raise ValueError(f"{cid}: review provenance differs from packaged evidence")
         if not fingerprints:
             raise ValueError("Empty release claim corpus")
 

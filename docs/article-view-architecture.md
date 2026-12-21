@@ -21,12 +21,14 @@ The **Article View (`src/content/articles/<slug>.md`)** adds a parallel, plain-E
 
 Use the [Word Story editorial standards](word-story-editorial-standards.md) for both new cases and backfills. The canonical packer is `scripts/10_dragnet_batch_sync.py`. Pass 1 can use the standalone Python file. For daily editorial packaging, use one complete repository snapshot from `main`, Python 3, Node 22 and `npm ci`. Keep private schedules and outbox configuration outside Git.
 
+Use the actual Pass 1 proposer identity and a separate Pass 2 conversation. Keep its reviewer identity consistent through the audit lock, red-team citation updates, certification and draft PR. When a bundle includes formal claim reviews, follow the [frozen review workflow](review-workflow.md) before inspection. Reserve the permanent target and block and freeze the final hosted scan paths and digests. Only unreviewed drafts can use provisional identifiers. If a reviewed source changes, preserve the verdict and review the new revision.
+
 After the blind audit locks the evidence, a dedicated writer drafts `article.md`. An independent Pass 3 reviewer checks both manuscripts. Stage the approved files, ledgers, claims and scan metadata together in the checkout. Run the full validators below. From the checkout root, with the approved files in `$packet`, package the final submission.
 
 ```bash
 python3 scripts/10_dragnet_batch_sync.py pack-outbox-pass2 \
   --target-id "$target" --run-id "$run" --case-slug "$slug" --agent-name "$reviewer" \
-  --shard-zips "$packet"/shards/*.zip --repo-dir . \
+  --proposer-agent "$proposer" --shard-zips "$packet"/shards/*.zip --repo-dir . \
   --case-md-file "$packet/case.md" --article-md-file "$packet/article.md" \
   --monograph-md-file "$packet/monograph.md" --claims-json-file "$packet/claims.json" \
   --audit-md-file "$packet/audit_report.md" --oed-md-file "$packet/oed_slips.md" \

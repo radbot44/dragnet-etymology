@@ -8,8 +8,8 @@ from `failed/` (`--requeue-failed`), normalizes citation schemas to match Astro'
 `page_and_column`, `scan.rights_note`), preserves content-addressed R2 `.<sha256>.webp`
 paths across split multi-volume bundles (`part1..partN` + `final`), retries transient
 Cloudflare R2 `(10001)` errors with exponential backoff, circuit-breaks per target/run
-on failure so downstream volumes are not cascaded into `failed/`, re-stamps SHA-256
-claim & agent-review fingerprints against the exact post-upsert R2 scan manifest, and
+on failure so downstream volumes are not cascaded into `failed/`, checks immutable
+review snapshots against the exact post-upsert R2 scan manifest, and
 moves each user-owned Drive file into `processed/` (or `failed/` on error) without ever
 calling `drive.files().create()`.
 """
@@ -494,7 +494,6 @@ def reconcile_and_validate_claims(
     *,
     claims_raw: str,
     case_md_raw: Optional[str],
-    raw_citations_before_norm: Optional[List[Dict[str, Any]]] = None,
     citations: List[Dict[str, Any]],
     role: str,
     case_slug: str,
@@ -509,7 +508,7 @@ def reconcile_and_validate_claims(
 ) -> str:
     """Stage an isolated PR-equivalent tree (`public/data/r2-scan-manifest.json`,
     Worker-normalized `public/ledgers/{slug}.json`, `public/claims/{slug}.json`,
-    Case File and optional Word Story), re-stamp claim & fresh non-human review
+    Case File and optional Word Story), verify incoming reviews without altering them and stamp unreviewed claim
     SHA-256 digests against the normalized citations and real R2 WebP hashes, and
     verify 0 errors via `validate_claims.py`.
     """
@@ -529,16 +528,10 @@ def reconcile_and_validate_claims(
         shutil.copytree(repo_schemas, stage_root / "schemas")
 
     merged_manifest: Dict[str, Dict[str, Any]] = _load_repo_r2_manifest(repo_dir)
-    legacy_manifest: Dict[str, Dict[str, Any]] = dict(merged_manifest)
-    cert_hash_re = re.compile(r"^(/scans/[^/]+/CERT-\d{3,}-\d{3}[A-Za-z]?)\.[0-9a-fA-F]{64}(\.webp)$")
     for k, v in r2_entries.items():
         norm_key = "/" + k.lstrip("/")
         entry_val = {"bytes": int(v["bytes"]), "sha256": str(v["sha256"]).lower()}
         merged_manifest[norm_key] = entry_val
-        legacy_manifest[norm_key] = entry_val
-        m_leg = cert_hash_re.match(norm_key)
-        if m_leg:
-            legacy_manifest[f"{m_leg.group(1)}{m_leg.group(2)}"] = entry_val
 
     (data_dir / "r2-scan-manifest.json").write_text(
         json.dumps(merged_manifest, indent=2, ensure_ascii=False) + "\n",
@@ -612,67 +605,16 @@ def reconcile_and_validate_claims(
 
     vc = _load_validate_claims_module(repo_dir)
     citation_by_id = {str(c["id"]): c for c in norm_citations if isinstance(c.get("id"), str)}
-    raw_by_id = (
-        {str(c["id"]): c for c in raw_citations_before_norm if isinstance(c.get("id"), str)}
-        if raw_citations_before_norm
-        else citation_by_id
-    )
-    raw_norm_by_id = {
-        str(c["id"]): normalize_citation_for_worker(c, role)
-        for c in (raw_citations_before_norm or [])
-        if isinstance(c, dict) and isinstance(c.get("id"), str)
-    } or citation_by_id
     claim_by_id = {
         str(clm["id"]): clm
         for clm in claims_data.get("claims", [])
         if isinstance(clm, dict) and isinstance(clm.get("id"), str)
     }
 
-    empty_pub = stage_root / "empty_public"
-    empty_pub.mkdir(parents=True, exist_ok=True)
-    legacy_pub = stage_root / "legacy_public"
-    (legacy_pub / "data").mkdir(parents=True, exist_ok=True)
-    (legacy_pub / "data" / "r2-scan-manifest.json").write_text(
-        json.dumps(legacy_manifest, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-
-    offline_norm_ctx = vc.FingerprintContext(citation_by_id, claim_by_id, empty_pub)
-    offline_raw_ctx = vc.FingerprintContext(raw_by_id, claim_by_id, empty_pub)
-    offline_raw_norm_ctx = vc.FingerprintContext(raw_norm_by_id, claim_by_id, empty_pub)
-    r2_raw_ctx = vc.FingerprintContext(raw_by_id, claim_by_id, legacy_pub)
-    r2_raw_norm_ctx = vc.FingerprintContext(raw_norm_by_id, claim_by_id, legacy_pub)
-
-    previous_file = repo_dir / "public" / "claims" / f"{case_slug}.json"
-    published_reviews = {}
-    if previous_file.is_file():
-        for claim in json.loads(previous_file.read_text(encoding="utf-8"))["claims"]:
-            published_reviews[claim["id"]] = {r["review_id"] for r in claim.get("reviews", [])}
-    fresh_review_keys: set[Tuple[str, int]] = set()
-    for clm in claims_data.get("claims", []):
-        if not isinstance(clm, dict):
-            continue
-        cid = str(clm.get("id") or "")
-        candidate_fps = {
-            str(clm.get("content_fingerprint") or ""),
-            vc.compute_claim_content_fingerprint(clm, offline_norm_ctx),
-            vc.compute_claim_content_fingerprint(clm, offline_raw_ctx),
-            vc.compute_claim_content_fingerprint(clm, offline_raw_norm_ctx),
-            vc.compute_claim_content_fingerprint(clm, r2_raw_ctx),
-            vc.compute_claim_content_fingerprint(clm, r2_raw_norm_ctx),
-        }
-        candidate_fps.discard("")
-        for idx, rev in enumerate(clm.get("reviews") or []):
-            if not isinstance(rev, dict):
-                continue
-            if rev.get("review_id") in published_reviews.get(cid, ()):
-                continue
-            if rev.get("reviewer_kind") not in {"agent", "independent_agent"}:
-                continue
-            mfp = str(rev.get("material_fingerprint_at_review") or "")
-            if mfp and mfp in candidate_fps:
-                fresh_review_keys.add((cid, idx))
-
+    from validate_claim_history import compare
+    prior_file = repo_dir / "public" / "claims" / f"{case_slug}.json"
+    previous = json.loads(prior_file.read_bytes())["claims"] if prior_file.exists() else []
+    prior_by_id = {c["id"]: c for c in previous}
     r2_ctx = vc.FingerprintContext(citation_by_id, claim_by_id, pub_dir)
     for clm in claims_data.get("claims", []):
         if not isinstance(clm, dict):
@@ -680,22 +622,25 @@ def reconcile_and_validate_claims(
         cid = str(clm.get("id") or "")
         new_fp = vc.compute_claim_content_fingerprint(clm, r2_ctx)
         new_ev = vc.compute_claim_evidence_fingerprints(clm, r2_ctx)
-        clm["content_fingerprint"] = new_fp
-
-        rev_hist = clm.get("revision_history")
-        if isinstance(rev_hist, list) and rev_hist:
-            matched = False
-            for entry in rev_hist:
-                if isinstance(entry, dict) and entry.get("revision") == clm.get("revision"):
+        prior = prior_by_id.get(cid, {})
+        # A published review can become stale, but it must remain byte-for-byte
+        # equivalent as parsed JSON. Never transfer approval across normalization.
+        reviews = clm.get("reviews") or []
+        fresh = [r for r in reviews[len(prior.get("reviews", [])):]
+                 if r.get("claim_revision") == clm.get("revision")]
+        if fresh and (clm.get("content_fingerprint") != new_fp or any(
+                rev.get("material_fingerprint_at_review") != new_fp or
+                rev.get("evidence_fingerprints_at_review") != new_ev for rev in fresh)):
+            raise ValueError(f"{cid}: review snapshot differs from final evidence. Prepare and review again.")
+        if not fresh and clm.get("review_status") == "unreviewed":
+            clm["content_fingerprint"] = new_fp
+            for entry in clm.get("revision_history") or []:
+                if entry.get("revision") == clm.get("revision") and clm["revision"] > prior.get("revision", 0):
                     entry["content_fingerprint"] = new_fp
-                    matched = True
-            if not matched and isinstance(rev_hist[-1], dict):
-                rev_hist[-1]["content_fingerprint"] = new_fp
 
-        for idx, rev in enumerate(clm.get("reviews") or []):
-            if (cid, idx) in fresh_review_keys and isinstance(rev, dict):
-                rev["material_fingerprint_at_review"] = new_fp
-                rev["evidence_fingerprints_at_review"] = new_ev
+    history_errors = compare(previous, claims_data.get("claims", []), f"public/claims/{case_slug}.json")
+    if history_errors:
+        raise ValueError("Invalid review history: " + " | ".join(history_errors))
 
     claims_out = json.dumps(claims_data, indent=2, ensure_ascii=False) + "\n"
     claims_file = claims_dir / f"{case_slug}.json"
@@ -1157,7 +1102,7 @@ def process_local_bundle(
     case_slug = str(job["case_slug"]).strip().lower()
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", case_slug):
         raise ValueError("Invalid case_slug in outbox bundle")
-    agent_name = str(job["agent_name"])
+    agent_name = str(job["agent_name"] or "").strip()
     role = str(job.get("role") or ("proposer" if stage == "pass1" else "redteam"))
     raw_citations_in = json.loads((work_dir / "citations.json").read_text(encoding="utf-8"))
     citations = [normalize_citation_for_worker(c, role) for c in raw_citations_in]
@@ -1193,6 +1138,13 @@ def process_local_bundle(
     assert_bundle_public_hygiene(texts, citations)
 
     has_article = texts["article.md"] is not None
+    reviewed = any(c.get("reviews") for c in json.loads(texts["claims.json"] or "{}").get("claims", []))
+    if reviewed and (not repo_dir or stage != "pass2" or planned_next_status != "STAGE_B_PACK_READY"):
+        raise ValueError("Reviewed cases require a final Pass 2 checkout and frozen evidence.")
+    if stage == "pass1" and role != "proposer":
+        raise ValueError("Pass 1 requires the proposer role.")
+    if stage == "pass2" and (role != "redteam" or not agent_name.strip()):
+        raise ValueError("Pass 2 requires a named red-team reviewer.")
     if "article.md" in (job.get("included_artifacts") or []) and not has_article:
         raise ValueError("Declared article.md is missing from the bundle.")
     if has_article:
@@ -1220,7 +1172,7 @@ def process_local_bundle(
             )
 
     # Only inherited plates require a read-only brief before local validation.
-    needs_prior = has_article and any(
+    needs_prior = (has_article or reviewed) and any(
         c["scan"]["hosted_path"] and c["id"] not in scans_map for c in citations
     )
     brief = _try_get_brief_for_slug_or_id(mcp, case_slug, target_id) if needs_prior else None
@@ -1229,7 +1181,6 @@ def process_local_bundle(
     if repo_dir and (texts["claims.json"] or texts["case.md"]):
         pf_tid = target_id if re.match(r"^TGT-\d{3,}$", target_id) else "TGT-999"
         pf_cits, pf_texts = remap_target_id(target_id, pf_tid, citations, texts)
-        pf_raw_cits, _ = remap_target_id(target_id, pf_tid, raw_citations_in, {})
         if pf_texts["claims.json"] or texts["claims.json"]:
             local_r2_preview = {
                 f"/scans/{case_slug}/{cid}.webp": {
@@ -1238,12 +1189,11 @@ def process_local_bundle(
                 }
                 for cid, wp in scans_map.items()
             }
-            if has_article:
+            if has_article or reviewed:
                 preview_article_scans(pf_cits, scans_map, local_r2_preview, repo_dir, brief or {}, prov_block, mcp)
             reconcile_and_validate_claims(
                 claims_raw=pf_texts["claims.json"] or texts["claims.json"] or "{}",
                 case_md_raw=pf_texts["case.md"],
-                raw_citations_before_norm=pf_raw_cits,
                 citations=pf_cits,
                 role=role,
                 case_slug=case_slug,
@@ -1254,7 +1204,7 @@ def process_local_bundle(
                 repo_dir=repo_dir,
                 stage_root=work_dir / "preflight_val",
                 extra_docs=pf_texts,
-                run_full_submission_validator=has_article,
+                run_full_submission_validator=has_article or reviewed,
             )
         elif pf_texts["case.md"]:
             vs = _load_validate_submission_module(repo_dir)
@@ -1282,6 +1232,22 @@ def process_local_bundle(
     latest_run = (brief or {}).get("latest_run") or {}
     run_id = str(latest_run.get("run_id") or job.get("run_id") or "")
     auth_block: Optional[int] = int(latest_run["block_number"]) if latest_run.get("block_number") else None
+
+    if reviewed and (not auth_block or auth_block != prov_block or target_id != auth_target_id or
+                     t_status == "QUEUED"):
+        raise ValueError("Reviewed bundles require reserved final target and block IDs before review.")
+    if reviewed:
+        for cit in citations:
+            cid = cit["id"]
+            hosted = cit.get("scan", {}).get("hosted_path")
+            if not hosted:
+                continue
+            if cid in scans_map:
+                digest = local_r2_preview[f"/scans/{case_slug}/{cid}.webp"]["sha256"]
+                if hosted != f"/scans/{case_slug}/{cid}.{digest}.webp":
+                    raise ValueError(f"{cid}: upload and freeze the final scan path before review")
+            elif existing_scan_paths.get(cid) != hosted:
+                raise ValueError(f"{cid}: inherited scan changed after review")
 
     def _claim_offboard_or_queued(claim_agent: str, req_label: str) -> Tuple[str, str, int]:
         hw, b_yr, cat = _extract_case_metadata(job, citations, texts["case.md"])
@@ -1326,15 +1292,15 @@ def process_local_bundle(
             auth_block = int(latest_run["block_number"])
             prop_owner = str(latest_run.get("proposer_agent") or "").strip()
             if prop_owner and prop_owner != agent_name:
-                agent_name = prop_owner
+                raise ValueError("Pass 1 agent does not own the existing run.")
         else:
             raise RuntimeError(f"Target {auth_target_id or case_slug} status is '{t_status}', cannot ingest Pass 1.")
     elif stage == "pass2":
         r_status = str(latest_run.get("status") or "")
         if brief is None or t_status == "QUEUED":
-            prop_agent = str(job.get("proposer_agent") or f"{case_slug}-proposer")
-            if prop_agent == agent_name:
-                prop_agent = f"{agent_name}-proposer"
+            prop_agent = str(job.get("proposer_agent") or "").strip()
+            if not prop_agent or prop_agent.casefold() == agent_name.strip().casefold():
+                raise ValueError("Pass 2 requires an explicit proposer distinct from the reviewer.")
             auth_target_id, run_id, auth_block = _claim_offboard_or_queued(prop_agent, "claim_offboard_p2")
             mcp.call_tool(
                 "save_run_artifacts_and_advance",
@@ -1349,8 +1315,8 @@ def process_local_bundle(
         elif r_status == "CLAIMING_DISCOVERY":
             if not run_id:
                 raise ValueError("Pass 2 bundle missing run_id.")
-            prop_owner = str(latest_run.get("proposer_agent") or job.get("proposer_agent") or f"{case_slug}-proposer")
-            if prop_owner == agent_name:
+            prop_owner = str(latest_run.get("proposer_agent") or job.get("proposer_agent") or "")
+            if not prop_owner.strip() or prop_owner.strip().casefold() == agent_name.strip().casefold():
                 raise RuntimeError(
                     f"Reviewer independence violation on {run_id}: Pass 2 agent '{agent_name}' matches proposer_agent."
                 )
@@ -1393,14 +1359,10 @@ def process_local_bundle(
             raise RuntimeError(f"Run {run_id} status is '{r_status}', expected AWAITING_AUDIT or AUDITING_REDTEAM.")
 
     if auth_target_id and auth_target_id != target_id:
-        raw_citations_in, _ = remap_target_id(target_id, auth_target_id, raw_citations_in, {})
         citations, texts = remap_target_id(target_id, auth_target_id, citations, texts)
         target_id = auth_target_id
 
     if prov_block is not None and auth_block is not None and prov_block != auth_block:
-        raw_citations_in, _, _ = remap_block_prefix(
-            prov_block, auth_block, raw_citations_in, {}, {}, work_dir / "remapped_raw"
-        )
         citations, scans_map, texts = remap_block_prefix(
             prov_block, auth_block, citations, scans_map, texts, work_dir / "remapped"
         )
@@ -1430,23 +1392,6 @@ def process_local_bundle(
                 if body and name.endswith(".md"):
                     texts[name] = body.replace(legacy_path, uploaded_path)
 
-    # Chunk `upsert_citations` (<= 25 per Worker invocation) to avoid 60+ sequential R2 `.head()` calls in one request.
-    upsert_chunk_size = 25
-    for offset in range(0, len(citations), upsert_chunk_size):
-        cit_slice = citations[offset:offset + upsert_chunk_size]
-        req_tag = "upsert" if len(citations) <= upsert_chunk_size else f"upsert_{offset // upsert_chunk_size + 1}"
-        mcp.call_tool(
-            "upsert_citations",
-            {
-                "target_id": target_id,
-                "run_id": run_id,
-                "agent_name": agent_name,
-                "role": role,
-                "citations": cit_slice,
-            },
-            req_tag,
-        )
-
     if repo_dir and texts["claims.json"]:
         base_manifest: Dict[str, Any] = _load_repo_r2_manifest(repo_dir)
 
@@ -1463,7 +1408,6 @@ def process_local_bundle(
         texts["claims.json"] = reconcile_and_validate_claims(
             claims_raw=texts["claims.json"],
             case_md_raw=texts["case.md"],
-            raw_citations_before_norm=raw_citations_in,
             citations=citations,
             role=role,
             case_slug=case_slug,
@@ -1472,9 +1416,26 @@ def process_local_bundle(
             provisional_block=prov_block,
             r2_entries=r2_manifest_entries,
             repo_dir=repo_dir,
-            stage_root=work_dir / "postupsert_val",
+            stage_root=work_dir / "preupsert_val",
             extra_docs=texts,
             run_full_submission_validator=(stage == "pass2" and planned_next_status == "STAGE_B_PACK_READY"),
+        )
+
+    # Chunk `upsert_citations` (<= 25 per Worker invocation) to avoid 60+ sequential R2 `.head()` calls in one request.
+    upsert_chunk_size = 25
+    for offset in range(0, len(citations), upsert_chunk_size):
+        cit_slice = citations[offset:offset + upsert_chunk_size]
+        req_tag = "upsert" if len(citations) <= upsert_chunk_size else f"upsert_{offset // upsert_chunk_size + 1}"
+        mcp.call_tool(
+            "upsert_citations",
+            {
+                "target_id": target_id,
+                "run_id": run_id,
+                "agent_name": agent_name,
+                "role": role,
+                "citations": cit_slice,
+            },
+            req_tag,
         )
 
     next_status = str(job.get("next_status") or ("AWAITING_AUDIT" if stage == "pass1" else "STAGE_B_PACK_READY"))

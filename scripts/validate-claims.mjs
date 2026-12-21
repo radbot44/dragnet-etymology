@@ -14,9 +14,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readScanManifest, scanFingerprint } from '../src/lib/scan-fingerprints.mjs';
+import { canonicalJson, compareCodePoints, normalizeText, citationMaterial, claimMaterial, contentMaterial } from '../src/lib/reviewMaterial.mjs';
+export { canonicalJson, compareCodePoints, normalizeText };
+import { reviewIssues, recommendations, reviewerKinds, reviewScopes } from '../src/lib/reviewPolicy.mjs';
+import { missingEvidence } from '../src/lib/evidenceMentions.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = path.resolve(__dirname, '..');
+// Exact prior records only. Never infer a policy exemption from dates, versions
+// or missing metadata. A later verdict must independently meet today's rules.
+const legacyPath = path.join(__dirname, 'legacy-review-digests.json');
+const legacyReviews = fs.existsSync(legacyPath) ? JSON.parse(fs.readFileSync(legacyPath, 'utf8')) : {};
 
 export const DOCUMENTARY_TYPES = new Set([
   'attestation',
@@ -83,22 +91,9 @@ export const VALID_INSPECTION_MODES = new Set([
   'directly_inspected',
   'inherited_from_existing_research',
 ]);
-export const VALID_REVIEWER_KINDS = new Set(['agent', 'independent_agent', 'human']);
-export const VALID_REVIEW_SCOPES = new Set([
-  'structural',
-  'transcription',
-  'archival',
-  'baseline',
-  'linguistic_argument',
-]);
-export const VALID_RECOMMENDATIONS = new Set([
-  'uphold',
-  'revise',
-  'downgrade',
-  'contradict',
-  'withdraw',
-  'needs_human_review',
-]);
+export const VALID_REVIEWER_KINDS = reviewerKinds;
+export const VALID_REVIEW_SCOPES = reviewScopes;
+export const VALID_RECOMMENDATIONS = recommendations;
 
 export const VERIFIED_CITATION_LEVELS = new Set([
   'agent_verified',
@@ -259,43 +254,6 @@ const RAW_SCORE_RE =
 const PCT_CONFIDENCE_RE = /\b\d{1,3}(?:\.\d+)?%\s*(?:confidence|certain|probability|likely)\b/i;
 const NON_HUMAN_REVIEWER_RE =
   /\b(?:agent|bot|claude|gpt|gemini|llm|openai|anthropic|dragnet|pipeline|automated|system)\b/i;
-
-const WHITESPACE_COLLAPSE_RE = /[\t\n\v\f\r \u00a0\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+/g;
-
-export function normalizeText(value) {
-  return String(value ?? '').normalize('NFC').replace(WHITESPACE_COLLAPSE_RE, ' ').trim();
-}
-
-export function compareCodePoints(a, b) {
-  if (a === b) return 0;
-  const pa = Array.from(a);
-  const pb = Array.from(b);
-  const len = Math.min(pa.length, pb.length);
-  for (let i = 0; i < len; i++) {
-    const ca = pa[i].codePointAt(0);
-    const cb = pb[i].codePointAt(0);
-    if (ca !== cb) return ca - cb;
-  }
-  return pa.length - pb.length;
-}
-
-export function canonicalJson(value) {
-  if (value === null || value === undefined) return 'null';
-  if (typeof value === 'boolean') return value ? 'true' : 'false';
-  if (typeof value === 'number') {
-    if (!Number.isFinite(value)) throw new Error(`Non-finite number in canonicalJson: ${value}`);
-    return String(value);
-  }
-  if (typeof value === 'string') return JSON.stringify(value);
-  if (Array.isArray(value)) {
-    return `[${value.map((item) => canonicalJson(item)).join(',')}]`;
-  }
-  if (typeof value === 'object') {
-    const keys = Object.keys(value).sort(compareCodePoints);
-    return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalJson(value[k])}`).join(',')}}`;
-  }
-  throw new Error(`Unsupported value type in canonicalJson: ${typeof value}`);
-}
 
 export function sha256Hex(input) {
   return crypto.createHash('sha256').update(input).digest('hex');
@@ -520,140 +478,13 @@ export function computeChronologicalAdvance(
 }
 
 export function computeCitationMaterialFingerprint(citation, publicDir, scanHashCache = new Map(), scanManifest) {
-  const hostedPath = citation?.scan?.hosted_path
-    ? normalizeText(String(citation.scan.hosted_path))
-    : null;
-  const rightsStatus = citation?.scan?.rights_status
-    ? normalizeText(String(citation.scan.rights_status))
-    : null;
-
-  const fileSha256 = hostedPath ? scanFingerprint(hostedPath, publicDir, scanHashCache, scanManifest) : null;
-
-  const payload = {
-    schema: 'dragnet-citation-material-v1',
-    id: normalizeText(String(citation.id ?? '')),
-    case_slug: normalizeText(String(citation.case_slug ?? '')),
-    attested_form: normalizeText(String(citation.attested_form ?? '')),
-    record_type: normalizeText(String(citation.record_type ?? '')),
-    publication_year: citation.publication_year ?? null,
-    date_display: normalizeText(String(citation.date_display ?? '')),
-    sort_date: normalizeText(String(citation.sort_date ?? '')),
-    source_publication: normalizeText(String(citation.source_publication ?? '')),
-    source_url: normalizeText(String(citation.source_url ?? '')),
-    page_and_column: normalizeText(String(citation.page_and_column ?? '')),
-    verbatim_quote: normalizeText(String(citation.verbatim_quote ?? '')),
-    masthead_date_verified: Boolean(citation.masthead_date_verified),
-    catalog_year: citation.catalog_year == null ? null : normalizeText(String(citation.catalog_year)),
-    masthead_year:
-      citation.masthead_year == null ? null : normalizeText(String(citation.masthead_year)),
-    scan: {
-      hosted_path: hostedPath,
-      rights_status: rightsStatus,
-      file_sha256: fileSha256,
-    },
-  };
-
-  return sha256Hex(canonicalJson(payload));
+  const hosted = normalizeText(citation?.scan?.hosted_path);
+  const scan = hosted ? scanFingerprint(hosted, publicDir, scanHashCache, scanManifest) : null;
+  return sha256Hex(canonicalJson(citationMaterial(citation, scan)));
 }
 
 export function computeIntrinsicClaimFingerprint(claim) {
-  const normalizedEvidence = Array.isArray(claim.evidence)
-    ? claim.evidence
-        .filter((e) => e && typeof e === 'object')
-        .map((e) => ({
-          ref: normalizeText(String(e.ref ?? '')),
-          relationship: normalizeText(String(e.relationship ?? '')),
-          directness: normalizeText(String(e.directness ?? '')),
-          reason: normalizeText(String(e.reason ?? '')),
-          witness_note: e.witness_note == null ? null : normalizeText(String(e.witness_note)),
-        }))
-        .sort(
-          (a, b) => compareCodePoints(a.ref, b.ref) || compareCodePoints(a.relationship, b.relationship)
-        )
-    : [];
-
-  const ab =
-    claim.antedating_baseline && typeof claim.antedating_baseline === 'object'
-      ? claim.antedating_baseline
-      : null;
-  const normalizedAntedating = ab
-    ? {
-        authority: normalizeText(String(ab.authority ?? '')),
-        entry_and_sense: normalizeText(String(ab.entry_and_sense ?? '')),
-        edition_or_revision: normalizeText(String(ab.edition_or_revision ?? '')),
-        baseline_date: normalizeText(String(ab.baseline_date ?? '')),
-        baseline_date_precision: normalizeText(String(ab.baseline_date_precision ?? '')),
-        source_url_or_ref: normalizeText(String(ab.source_url_or_ref ?? '')),
-        checked_date: normalizeText(String(ab.checked_date ?? '')),
-        comparison_kind: normalizeText(String(ab.comparison_kind ?? '')),
-        advancing_citation_ref: normalizeText(String(ab.advancing_citation_ref ?? '')),
-        attested_date: normalizeText(String(ab.attested_date ?? '')),
-        attested_date_precision: normalizeText(String(ab.attested_date_precision ?? '')),
-        computed_advance_display: normalizeText(String(ab.computed_advance_display ?? '')),
-        inspection_mode: normalizeText(String(ab.inspection_mode ?? '')),
-      }
-    : null;
-
-  const neb =
-    claim.negative_evidence_bounds && typeof claim.negative_evidence_bounds === 'object'
-      ? claim.negative_evidence_bounds
-      : null;
-  const normalizedNegativeBounds = neb
-    ? {
-        corpus_identity: normalizeText(String(neb.corpus_identity ?? '')),
-        search_date: normalizeText(String(neb.search_date ?? '')),
-        search_period: normalizeText(String(neb.search_period ?? '')),
-        query_terms: Array.isArray(neb.query_terms)
-          ? neb.query_terms.map((q) => normalizeText(String(q))).sort(compareCodePoints)
-          : [],
-        search_method: normalizeText(String(neb.search_method ?? '')),
-        corpus_coverage:
-          neb.corpus_coverage == null ? null : normalizeText(String(neb.corpus_coverage)),
-        known_limitations: Array.isArray(neb.known_limitations)
-          ? neb.known_limitations.map((k) => normalizeText(String(k))).sort(compareCodePoints)
-          : [],
-        qualifying_results_count:
-          typeof neb.qualifying_results_count === 'number' ? neb.qualifying_results_count : null,
-      }
-    : null;
-
-  const eb =
-    claim.evidence_boundary && typeof claim.evidence_boundary === 'object'
-      ? claim.evidence_boundary
-      : {};
-
-  const payload = {
-    schema: 'dragnet-claim-intrinsic-v1',
-    id: normalizeText(String(claim.id ?? '')),
-    case_slug: normalizeText(String(claim.case_slug ?? '')),
-    headword: normalizeText(String(claim.headword ?? '')),
-    target_lexeme: claim.target_lexeme == null ? null : normalizeText(String(claim.target_lexeme)),
-    type: normalizeText(String(claim.type ?? '')),
-    assessment: normalizeText(String(claim.assessment ?? '')),
-    statement: normalizeText(String(claim.statement ?? '')),
-    rationale: normalizeText(String(claim.rationale ?? '')),
-    lifecycle_status: normalizeText(String(claim.lifecycle_status ?? '')),
-    supersedes: Array.isArray(claim.supersedes)
-      ? claim.supersedes.map((s) => normalizeText(String(s))).sort(compareCodePoints)
-      : [],
-    superseded_by: claim.superseded_by == null ? null : normalizeText(String(claim.superseded_by)),
-    evidence_boundary: {
-      establishes: normalizeText(String(eb.establishes ?? '')),
-      does_not_establish: normalizeText(String(eb.does_not_establish ?? '')),
-      remaining_uncertainty: normalizeText(String(eb.remaining_uncertainty ?? '')),
-    },
-    limitations: Array.isArray(claim.limitations)
-      ? claim.limitations.map((s) => normalizeText(String(s))).sort(compareCodePoints)
-      : [],
-    resolution_criteria: Array.isArray(claim.resolution_criteria)
-      ? claim.resolution_criteria.map((s) => normalizeText(String(s))).sort(compareCodePoints)
-      : [],
-    evidence: normalizedEvidence,
-    antedating_baseline: normalizedAntedating,
-    negative_evidence_bounds: normalizedNegativeBounds,
-  };
-
-  return sha256Hex(canonicalJson(payload));
+  return sha256Hex(canonicalJson(claimMaterial(claim)));
 }
 
 export function computeClaimEvidenceFingerprints(claim, ctx, visiting = new Set()) {
@@ -722,11 +553,7 @@ export function computeClaimContentFingerprint(claim, ctx, visiting = new Set())
     ? ctx.intrinsicFpCache.get(cid)
     : computeIntrinsicClaimFingerprint(claim);
   const evidenceFps = computeClaimEvidenceFingerprints(claim, ctx, visiting);
-  const payload = {
-    schema: 'dragnet-claim-content-v1',
-    intrinsic_fingerprint: intrinsicFp,
-    evidence_fingerprints: evidenceFps,
-  };
+  const payload = contentMaterial(intrinsicFp, evidenceFps);
   const digest = sha256Hex(canonicalJson(payload));
   if (visiting.size === 0 && cid) {
     ctx.contentFpCache.set(cid, digest);
@@ -1115,6 +942,8 @@ export function stampClaimLedgerFingerprints(targetPaths, options = {}) {
     let cnt = 0;
     for (const c of claimsArr ?? []) {
       const digest = computeClaimContentFingerprint(c, ctx);
+      if (c.reviews?.some(r => r.claim_revision === c.revision && r.material_fingerprint_at_review !== digest))
+        throw new Error(c.id + ': append a revision before changing reviewed material');
       c.content_fingerprint = digest;
       if (Array.isArray(c.revision_history) && c.revision_history.length > 0) {
         const matchingEntry = c.revision_history.find((r) => r.revision === c.revision);
@@ -1605,6 +1434,12 @@ export function validateClaims(options = {}) {
         }
       }
 
+      // Keep existing research readable while the copy desk holds affected claims.
+      if (clm.lifecycle_status === 'active') {
+        for (const { ref, fields } of missingEvidence(clm)) {
+          warnings.push(`${label}: ${ref} in ${fields.join(', ')} missing from evidence[]`);
+        }
+      }
       // Evidence boundary
       if (!clm.evidence_boundary || typeof clm.evidence_boundary !== 'object' || Array.isArray(clm.evidence_boundary)) {
         errors.push(`${label}: Missing evidence_boundary object`);
@@ -1929,6 +1764,7 @@ export function validateClaims(options = {}) {
 
       // Reviews & dynamic staleness
       const nonStaleUpholdingKinds = new Set();
+      let disputed = false;
       if (!Array.isArray(clm.reviews)) {
         errors.push(`${label}: reviews must be an array`);
       } else {
@@ -2026,31 +1862,30 @@ export function validateClaims(options = {}) {
             rev.evidence_fingerprints_at_review && typeof rev.evidence_fingerprints_at_review === 'object'
               ? canonicalJson(rev.evidence_fingerprints_at_review)
               : '';
-          const isStale =
+          const issues = reviewIssues(clm, rev);
+          const isStale = rev.claim_revision !== clm.revision ||
             rev.material_fingerprint_at_review !== expectedContentFp ||
             evMapJson !== canonicalJson(expectedEvidenceFps);
-
+          if (isStale && rev.claim_revision === clm.revision)
+            issues.push('changed evidence requires a new revision, never restamp a review');
+          if (issues.length) {
+            const revision = clm.revision_history?.[rev.claim_revision - 1];
+            const historical = legacyReviews[rid] === sha256Hex(canonicalJson([clm.id, revision, rev]));
+            (historical ? warnings : errors).push(
+              rLabel + (historical ? ' (historical review, requires reassessment)' : '') + ': ' + issues.join(', ')
+            );
+          }
           if (isStale) {
             staleReviews += 1;
+          } else if (rev.recommendation === 'uphold') {
+            nonStaleUpholdingKinds.add(rev.reviewer_kind);
           } else {
-            if (claimEvidenceRefs.size > 0 && Array.isArray(rev.inspected_evidence_refs)) {
-              if (rev.inspected_evidence_refs.length === 0) {
-                errors.push(`${rLabel}: Current non-stale review must list at least 1 inspected_evidence_refs item`);
-              }
-              for (const iref of rev.inspected_evidence_refs) {
-                if (!claimEvidenceRefs.has(iref)) {
-                  errors.push(
-                    `${rLabel}: inspected_evidence_refs '${iref}' is not present in ${clm.id}.evidence`
-                  );
-                }
-              }
-            }
-            if (rev.recommendation === 'uphold' && (!isSlipPack || rev.claim_revision === clm.revision)) {
-              nonStaleUpholdingKinds.add(rev.reviewer_kind);
-            }
+            disputed = true;
           }
         }
       }
+      if (disputed && clm.review_status !== 'unreviewed')
+        errors.push(label + ': unresolved objection on this revision requires unreviewed status');
 
       if (clm.review_status === 'human_reviewed' && !nonStaleUpholdingKinds.has('human')) {
         errors.push(
@@ -2157,6 +1992,7 @@ function parseCliArgs(argv) {
     else if (a === '--require-all-cases') opts.requireAllCases = true;
     else if (a === '--json') opts.json = true;
     else if (a === '--compute-fingerprints-json') opts.computeFingerprintsJson = true;
+    else if (a === '--review-policy-stdin') opts.reviewPolicyStdin = true;
     else if (a === '--eval-context-stdin') opts.evalContextStdin = true;
     else if (a === '--help' || a === '-h') opts.help = true;
     else throw new Error(`Unknown CLI argument: ${a}`);
@@ -2185,6 +2021,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         'Usage: node scripts/validate-claims.mjs [--root DIR] [--public-dir DIR] [--claims-dir DIR] [--ledgers-dir DIR] [--cases-dir DIR] [--open-questions-path PATH] [--file PATH] [--stamp-fingerprints PATH] [--compute-fingerprints-json] [--eval-context-stdin] [--allow-empty] [--require-all-cases] [--json]',
         0
       );
+    } else if (cli.reviewPolicyStdin) {
+      const { pairs } = JSON.parse(fs.readFileSync(0, 'utf-8'));
+      writeStdoutAndSetExit(JSON.stringify(pairs.map(({claim, review}) => reviewIssues(claim, review))));
     } else if (cli.evalContextStdin) {
       const stdinRaw = fs.readFileSync(0, 'utf-8');
       const payload = JSON.parse(stdinRaw || '{}');
@@ -2205,6 +2044,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       }
     } else {
       const res = validateClaims(cli);
+      if (!cli.json && res.warnings.length) {
+        console.warn(`${res.warnings.length} claim warnings (use --json for details)`);
+      }
       if (cli.json) {
         writeStdoutAndSetExit(JSON.stringify(res, null, 2), res.ok ? 0 : 1);
       } else if (!res.ok) {

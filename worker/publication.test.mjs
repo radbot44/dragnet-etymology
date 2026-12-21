@@ -47,6 +47,7 @@ function publicationFixture() {
   let pinnedCommit;
   const run = {
     run_id: 'R100', slug: 'test', target_id: 'T1', block_number: 100, headword: 'test',
+    proposer_agent: 'writer', redteam_agent: 'reviewer',
     status: 'STAGE_B_PACK_READY', case_markdown: '---\nledgerSlug: test\nauthorCitation: Last, First\n---\n',
   };
   const DB = {
@@ -150,6 +151,7 @@ test('off-board publish leaves open-questions.json untouched', async t => {
   let treeBody;
   const run = {
     run_id: 'RUN-8500-sleazy', slug: 'sleazy', target_id: 'TGT-167', block_number: 8500, headword: 'sleazy',
+    proposer_agent: 'writer', redteam_agent: 'reviewer',
     status: 'STAGE_B_PACK_READY', case_markdown: '---\nledgerSlug: sleazy\nauthorCitation: Last, First\n---\n',
   };
   const DB = {

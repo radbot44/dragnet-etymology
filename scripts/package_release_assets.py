@@ -193,7 +193,7 @@ def build_review_provenance_summary(
                     mfp = str(rev.get("material_fingerprint_at_review") or "")
                     efp_map = rev.get("evidence_fingerprints_at_review")
                     efp_json = validate_claims.canonical_json(efp_map) if isinstance(efp_map, dict) else ""
-                    stale_flag = mfp != live_fp or efp_json != live_ev_json
+                    stale_flag = rev.get("claim_revision") != clm.get("revision") or mfp != live_fp or efp_json != live_ev_json
                     if stale_flag:
                         stale_reviews += 1
                     else:
@@ -201,6 +201,7 @@ def build_review_provenance_summary(
                     rev_summaries.append(
                         {
                             "review_id": rev.get("review_id"),
+                            "claim_revision": rev.get("claim_revision"),
                             "reviewer_id": rev.get("reviewer_id"),
                             "reviewer_kind": rev.get("reviewer_kind"),
                             "model_version": rev.get("model_version"),
@@ -305,9 +306,10 @@ def build_review_provenance_summary(
                         mfp = str(rev.get("material_fingerprint_at_review") or "")
                         efp_map = rev.get("evidence_fingerprints_at_review")
                         efp_json = validate_claims.canonical_json(efp_map) if isinstance(efp_map, dict) else ""
-                        stale_flag = mfp != live_fp or efp_json != live_ev_json
+                        stale_flag = rev.get("claim_revision") != clm.get("revision") or mfp != live_fp or efp_json != live_ev_json
                         rev_summaries.append({
                             "review_id": rev.get("review_id"),
+                            "claim_revision": rev.get("claim_revision"),
                             "reviewer_id": rev.get("reviewer_id"),
                             "reviewer_kind": rev.get("reviewer_kind"),
                             "model_version": rev.get("model_version"),
@@ -399,8 +401,9 @@ def main(argv: list[str] | None = None) -> int:
     if (slips_dir / "packs").exists():
         for pf in sorted((slips_dir / "packs").glob("pack-*.json")):
             include_files.append((pf, f"slips/packs/{pf.name}"))
-    if claim_arch_doc.exists():
-        include_files.append((claim_arch_doc, "docs/claim-architecture.md"))
+    for doc in (claim_arch_doc, root / "docs/review-workflow.md", root / "docs/slip-ingestion.md"):
+        if doc.exists():
+            include_files.append((doc, f"docs/{doc.name}"))
     include_files.append((provenance_path, "provenance/review-provenance.json"))
     hosted_manifest = dict(sorted(validate_claims.read_scan_manifest(root / "public").items()))
     merged_scan_manifest_bytes = (

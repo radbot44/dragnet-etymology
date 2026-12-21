@@ -14,6 +14,8 @@
  *                       (Contents: Read & write, Pull requests: Read & write)
  */
 
+import { verifyRunReviews } from './review-snapshots.mjs';
+import { actorKey } from '../src/lib/reviewPolicy.mjs';
 import { ASSIGNMENT_TOOLS, dispatchAssignmentTool } from './agent-assignments.ts';
 import { handleSlipsRestQuery, maybeHandleSlipEdgeRoute } from './slips-edge.ts';
 import {
@@ -1387,6 +1389,8 @@ async function opUpsertCitations(
     }
   }
 
+  if (params.role === 'redteam' && !associatedRun)
+    throw new Error('Red-Team citations require an independently claimed run.');
   if (params.role === 'redteam' && associatedRun) {
     const rStatus = String(associatedRun.status);
     if (rStatus !== 'AUDITING_REDTEAM') {
@@ -1395,7 +1399,8 @@ async function opUpsertCitations(
       );
     }
     const rtOwner = String(associatedRun.redteam_agent || '').trim();
-    if (callerAgent && rtOwner && callerAgent !== rtOwner) {
+    if (!callerAgent || !rtOwner || callerAgent !== rtOwner || !actorKey(associatedRun.proposer_agent) ||
+        actorKey(callerAgent) === actorKey(associatedRun.proposer_agent)) {
       throw new Error(
         `Single-reviewer lock mismatch: run '${associatedRun.run_id}' is locked in AUDITING_REDTEAM by '${rtOwner}', not '${callerAgent}'.`
       );
@@ -1512,7 +1517,6 @@ async function opSaveRunArtifactsAndAdvance(
       | 'STAGE_B_PACK_READY'
       | 'NEEDS_PHASE_2';
     agent_name?: string;
-    allow_same_agent?: boolean;
     dossier_markdown?: string;
     monograph_markdown?: string;
     audit_report_markdown?: string;
@@ -1570,7 +1574,7 @@ async function opSaveRunArtifactsAndAdvance(
     if (!agentName) {
       throw new Error(`agent_name is required to acquire the single-reviewer 'AUDITING_REDTEAM' lock on '${params.run_id}'.`);
     }
-    if (proposerAgent && agentName === proposerAgent && !params.allow_same_agent) {
+    if (!actorKey(proposerAgent) || actorKey(agentName) === actorKey(proposerAgent)) {
       throw new Error(
         `Reviewer independence violation: redteam agent_name '${agentName}' cannot match proposer_agent '${proposerAgent}'. ` +
           `Execute Pass 2 from an independent task/session with a distinct reviewer agent_name.`
@@ -1600,7 +1604,9 @@ async function opSaveRunArtifactsAndAdvance(
         `Invalid state transition '${currentStatus}' -> '${params.next_status}' for '${params.run_id}': acquire the 'AUDITING_REDTEAM' lock first.`
       );
     }
-    if (redteamAgent && redteamAgent !== agentName) {
+    if (!actorKey(proposerAgent) || actorKey(agentName) === actorKey(proposerAgent))
+      throw new Error('Reviewer independence violation at certification.');
+    if (!redteamAgent || redteamAgent !== agentName) {
       throw new Error(
         `Single-reviewer lock conflict: run '${params.run_id}' is locked by '${redteamAgent}', not '${agentName}'.`
       );
@@ -1615,7 +1621,7 @@ async function opSaveRunArtifactsAndAdvance(
   if (params.article_markdown !== undefined && params.next_status !== 'STAGE_B_PACK_READY') {
     throw new Error('article_markdown belongs to the final STAGE_B_PACK_READY submission.');
   }
-  if (params.case_markdown || params.next_status === 'STAGE_B_PACK_READY') {
+  if (params.claims_json != null || params.case_markdown || params.next_status === 'STAGE_B_PACK_READY') {
     const md = params.case_markdown || String(run.case_markdown || '');
     if (!md) {
       throw new Error('Advancing to STAGE_B_PACK_READY requires case_markdown (src/content/cases/{slug}.md).');
@@ -1633,6 +1639,7 @@ async function opSaveRunArtifactsAndAdvance(
     if (mdErrs.length > 0) {
       throw new Error(`Run artifacts failed validation:\n- ${mdErrs.join('\n- ')}`);
     }
+    await verifyRunReviews(params.claims_json ?? run.claims_json, citeRows.results);
   }
 
   const ts = nowIso();
@@ -1830,6 +1837,10 @@ async function opOpenCasePullRequest(
   if (lintErrors.length > 0) {
     throw new Error(`Pre-PR validation failed:\n- ${lintErrors.join('\n- ')}`);
   }
+
+  if (!actorKey(rtOwner) || !actorKey(run.proposer_agent) || actorKey(rtOwner) === actorKey(run.proposer_agent))
+    throw new Error('Reviewer independence violation at publication.');
+  await verifyRunReviews(run.claims_json, citeRows.results);
 
   // Acquire atomic PR lock in pipeline_meta (compatible with existing D1 runs.status CHECK constraint)
   const prLockKey = `opening_pr_lock:${params.run_id}`;
@@ -2301,10 +2312,6 @@ const MCP_TOOLS = [
           type: 'string',
           description:
             'Required for AUDITING_REDTEAM, STAGE_B_PACK_READY, and NEEDS_PHASE_2; must match the redteam_agent lock holder and differ from proposer_agent.',
-        },
-        allow_same_agent: {
-          type: 'boolean',
-          description: 'Coordinator manual override only; omit or set false in automated Proposer/Red-Team runs.',
         },
         dossier_markdown: { type: 'string' },
         monograph_markdown: { type: 'string' },

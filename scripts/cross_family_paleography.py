@@ -71,7 +71,7 @@ def _non_stale_upholding_families(
     for rev in claim.get("reviews") or []:
         if not isinstance(rev, dict):
             continue
-        if rev.get("recommendation") != "uphold":
+        if rev.get("claim_revision") != claim.get("revision") or rev.get("recommendation") != "uphold":
             continue
         if rev.get("reviewer_kind") == "human":
             continue
@@ -137,6 +137,7 @@ bibliographic coordinates, and verbatim diplomatic quotes—without assuming pri
 Copy `verdicts.template.json` to `verdicts.json` and fill every record:
 - `reviewer_id`: Non-empty audit identifier (e.g. `"Cross-Family Paleography Audit (Claude)"`).
 - `model_version`: Exact non-Gemini model version string (e.g. `"claude-opus-4-6"`, `"o3-2026-04"`).
+- `prompt_version`, `review_scopes`, `inspected_evidence_refs`: identify instructions, checks and inspected witnesses explicitly.
 - `recommendation`: One of `"uphold"`, `"revise"`, `"downgrade"`, `"contradict"`, `"withdraw"`, `"needs_human_review"`.
 - `findings`: Specific paleographic and bibliographic observations grounded in the inspected witnesses.
 - `objections`: Empty array `[]` on clean `"uphold"`, or concrete paleographic/date discrepancies.
@@ -254,8 +255,8 @@ def cmd_export(args: argparse.Namespace) -> int:
                     "material_fingerprint_at_export": live_fp,
                     "evidence_fingerprints_at_export": live_ev,
                     "existing_upholding_families": fams,
-                    "inspected_evidence_refs_default": cert_refs
-                    or [str(e.get("ref")) for e in (clm.get("evidence") or []) if isinstance(e, dict)],
+                    "review_snapshot": record_claim_review.review_snapshot(clm, live_fp, live_ev),
+                    "evidence_refs": [e["ref"] for e in clm["evidence"]],
                     "witnesses": witnesses,
                 }
             )
@@ -275,14 +276,13 @@ def cmd_export(args: argparse.Namespace) -> int:
     template = [
         {
             "claim_id": it["claim_id"],
-            "reviewer_id": "Cross-Family Paleography Audit",
-            "model_version": "REPLACE_WITH_NON_GEMINI_MODEL_VERSION",
-            "review_date": dt.date.today().isoformat(),
-            "review_scopes": ["archival", "transcription", "baseline"]
-            if it["claim_type"] == "antedating"
-            else ["archival", "transcription"],
-            "inspected_evidence_refs": it["inspected_evidence_refs_default"],
-            "recommendation": "uphold",
+            "reviewer_id": "",
+            "model_version": "",
+            "prompt_version": "",
+            "review_date": "",
+            "review_scopes": [],
+            "inspected_evidence_refs": [],
+            "recommendation": "",
             "findings": "",
             "objections": [],
         }
@@ -373,12 +373,18 @@ def cmd_import(args: argparse.Namespace) -> int:
 
     errors: list[str] = []
     staged: list[tuple[dict[str, Any], str]] = []
+    policy_checks = []
+    seen = set()
 
     for idx, v in enumerate(verdicts):
         if not isinstance(v, dict):
             errors.append(f"verdicts[{idx}]: Must be an object")
             continue
         cid = str(v.get("claim_id") or "").strip().upper()
+        if cid in seen:
+            errors.append(f"verdicts[{idx}]: duplicate verdict for {cid}")
+            continue
+        seen.add(cid)
         if cid not in by_claim_id:
             errors.append(f"verdicts[{idx}] ({cid}): Claim ID not present in exported bundle manifest")
             continue
@@ -415,7 +421,7 @@ def cmd_import(args: argparse.Namespace) -> int:
             )
             continue
 
-        rec = str(v.get("recommendation") or "uphold").strip()
+        rec = str(v.get("recommendation") or "").strip()
         if rec not in validate_claims.VALID_RECOMMENDATIONS:
             errors.append(f"verdicts[{idx}] ({cid}): Invalid recommendation {rec!r}")
             continue
@@ -424,8 +430,17 @@ def cmd_import(args: argparse.Namespace) -> int:
             errors.append(f"verdicts[{idx}] ({cid}): 'findings' must be a non-empty string")
             continue
 
+        if item.get("review_snapshot") != record_claim_review.review_snapshot(live_clm, live_fp, live_ev):
+            errors.append(f"verdicts[{idx}]: stale or missing review snapshot")
+        if not all(str(v.get(k) or "").strip() for k in ("reviewer_id", "prompt_version")):
+            errors.append(f"verdicts[{idx}]: supply reviewer and prompt version")
+        policy_checks.append({"claim": live_clm, "review": {
+            **v, "reviewer_kind": "independent_agent", "claim_revision": live_clm["revision"]}})
         staged.append((v, slug))
 
+    for pair, issues in zip(policy_checks, validate_claims.review_policy_issues(policy_checks), strict=True):
+        if issues:
+            errors.append(f"{pair['claim']['id']}: {', '.join(issues)}")
     if errors:
         print(f"IMPORT_VALIDATION_FAILED with {len(errors)} error(s):", file=sys.stderr)
         for e in errors:
@@ -439,16 +454,7 @@ def cmd_import(args: argparse.Namespace) -> int:
             continue
 
         cid = str(v["claim_id"]).strip().upper()
-        _, live_clm = live_claims[cid]
-        cur_status = str(live_clm.get("review_status") or "unreviewed")
-        rec = str(v.get("recommendation") or "uphold").strip()
-
-        if cur_status == "human_reviewed":
-            target_status = "independently_agent_reviewed"
-        elif rec == "uphold":
-            target_status = "independently_agent_reviewed"
-        else:
-            target_status = cur_status if cur_status != "unreviewed" else "agent_reviewed"
+        rec = str(v.get("recommendation") or "").strip()
 
         cli_args = [
             "--root",
@@ -457,12 +463,12 @@ def cmd_import(args: argparse.Namespace) -> int:
             slug,
             "--id",
             cid,
-            "--status",
-            target_status,
+            "--expected-snapshot", by_claim_id[cid]["review_snapshot"],
+            "--prompt-version", v["prompt_version"],
             "--reviewer-kind",
             "independent_agent",
             "--reviewer",
-            str(v.get("reviewer_id") or "Cross-Family Paleography Audit").strip(),
+            v["reviewer_id"].strip(),
             "--model-version",
             str(v["model_version"]).strip(),
             "--recommendation",

@@ -59,6 +59,7 @@ jobs:
       - name: Run Node.js claim validator & test suite
         run: |
           node scripts/validate-claims.mjs
+          node scripts/corrections.mjs status
           npm test --if-present
 
       - name: Build Astro static site (runs Node build-gate + generates static pages)

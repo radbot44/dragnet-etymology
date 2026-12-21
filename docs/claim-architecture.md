@@ -202,8 +202,11 @@ To detect silent drift whenever a claim, an upstream premise, a citation transcr
 ### 8.3 Dynamic `is_stale` Computation & Review Provenance
 
 `is_stale` is **never** stored on disk in `public/claims/*.json`. At load and validation time, a `ClaimReviewRecord` is marked `is_stale = true` if and only if:
+- `review.claim_revision !== claim.revision`, **or**
 - `review.material_fingerprint_at_review !== claim.content_fingerprint`, **or**
 - `review.evidence_fingerprints_at_review` does not match the claim's current `evidence_fingerprints` map key-for-key and digest-for-digest.
+
+Follow the [frozen review workflow](review-workflow.md) before recording any decision. A current objection requires `unreviewed` status until a fresh revision is reviewed.
 
 If `claim.review_status !== "unreviewed"` and no **non-stale** review satisfies the required `reviewer_kind` and `recommendation === "uphold"`, validation fails with an explicit stale/missing-review error until the claim is re-reviewed or reset to `"unreviewed"`.
 

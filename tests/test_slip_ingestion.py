@@ -51,7 +51,11 @@ class SlipIntake(unittest.TestCase):
         self.assertEqual(claim["reviews"], [])
         self.assertEqual(claim["review_status"], "unreviewed")
         self.assertEqual(claim["antedating_baseline"]["advancing_citation_ref"], "CERT-20000-001")
-        args = ["--root", str(self.review), "--id", claim["id"], "--status", "independently_agent_reviewed",
+        fp, ev = record_claim_review.validate_claims.compute_all_fingerprints(root_dir=self.review)
+        cid = claim["id"]
+        snapshot = record_claim_review.review_snapshot(claim, fp[cid], ev[cid], load(self.pack)["entries"][0])
+        args = ["--root", str(self.review), "--expected-snapshot", snapshot, "--recommendation", "uphold",
+                "--scopes", "archival,transcription,baseline", "--inspected-refs", ",".join(ev[cid]), "--id", claim["id"], "--status", "independently_agent_reviewed",
                 "--reviewer", "Test auditor", "--model-version", "test-model-1", "--prompt-version", "test-1",
                 "--expected-fingerprint", claim["content_fingerprint"], "--findings", "Synthetic intake test."]
         self.assertEqual(record_claim_review.main(args), 0)
@@ -70,6 +74,9 @@ class SlipIntake(unittest.TestCase):
             shutil.copyfile(ROOT / "scripts" / script, self.repo / "scripts" / script)
         (self.repo / "src/lib").mkdir(parents=True)
         shutil.copyfile(ROOT / "src/lib/scan-fingerprints.mjs", self.repo / "src/lib/scan-fingerprints.mjs")
+        shutil.copyfile(ROOT / "src/lib/evidenceMentions.mjs", self.repo / "src/lib/evidenceMentions.mjs")
+        shutil.copyfile(ROOT / "src/lib/reviewPolicy.mjs", self.repo / "src/lib/reviewPolicy.mjs")
+        shutil.copyfile(ROOT / "src/lib/reviewMaterial.mjs", self.repo / "src/lib/reviewMaterial.mjs")
         (self.repo / "scripts/validate-site.mjs").write_text("import './validate-claims.mjs';")
         def upload(pack, cid, year, image):
             digest = hashlib.sha256(image.read_bytes()).hexdigest()

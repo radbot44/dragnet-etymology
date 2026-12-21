@@ -532,9 +532,13 @@ export function computeClaimContentFingerprint(
 export function computeReviewStaleness(
   review: ClaimReviewRecord,
   currentContentFingerprint: string,
-  currentEvidenceFingerprints: Record<string, string>
+  currentEvidenceFingerprints: Record<string, string>,
+  currentRevision: number
 ): { is_stale: boolean; stale_reasons: string[] } {
   const reasons: string[] = [];
+  if (review.claim_revision !== currentRevision) {
+    reasons.push(`Review covers revision ${review.claim_revision}, now at revision ${currentRevision}.`);
+  }
   if (review.material_fingerprint_at_review !== currentContentFingerprint) {
     reasons.push(
       `Claim content fingerprint changed since ${review.review_id} (${review.material_fingerprint_at_review.slice(0, 12)}… -> ${currentContentFingerprint.slice(0, 12)}…).`
@@ -1099,7 +1103,7 @@ export function loadClaimGraph(options?: ClaimGraphOptions): LoadedClaimGraph {
       const contentFp = computeClaimContentFingerprint(raw, fpCtx);
 
       const hydratedReviews: HydratedClaimReview[] = (raw.reviews ?? []).map((rev) => {
-        const staleness = computeReviewStaleness(rev, contentFp, evidenceFps);
+        const staleness = computeReviewStaleness(rev, contentFp, evidenceFps, raw.revision);
         return {
           ...rev,
           is_stale: staleness.is_stale,
@@ -1121,6 +1125,13 @@ export function loadClaimGraph(options?: ClaimGraphOptions): LoadedClaimGraph {
         new Set((raw.evidence ?? []).filter((e) => e.ref.startsWith('CERT-')).map((e) => e.ref))
       ).sort(compareCodePoints);
 
+      const currentReviews = hydratedReviews.filter((r) => !r.is_stale);
+      const contested = currentReviews.some((r) => r.recommendation !== 'uphold');
+      const families = new Set(currentReviews
+        .filter((r) => r.recommendation === 'uphold' && r.reviewer_kind !== 'human')
+        .map((r) => inferModelFamily(r.model_version))
+        .filter((f): f is string => Boolean(f)));
+
       const hydrated: HydratedClaimRecord = {
         ...raw,
         epistemic_kind: getClaimEpistemicKind(raw.type),
@@ -1130,22 +1141,9 @@ export function loadClaimGraph(options?: ClaimGraphOptions): LoadedClaimGraph {
         fingerprint_matches_stored: raw.content_fingerprint === contentFp,
         reviews: hydratedReviews,
         has_stale_reviews: hydratedReviews.some((r) => r.is_stale),
-        non_stale_reviews_count: hydratedReviews.filter((r) => !r.is_stale).length,
-        upholding_model_families: Array.from(
-          new Set(
-            hydratedReviews
-              .filter((r) => !r.is_stale && r.recommendation === 'uphold' && r.reviewer_kind !== 'human')
-              .map((r) => inferModelFamily(r.model_version))
-              .filter((f): f is string => Boolean(f))
-          )
-        ).sort(compareCodePoints),
-        is_cross_family_verified:
-          new Set(
-            hydratedReviews
-              .filter((r) => !r.is_stale && r.recommendation === 'uphold' && r.reviewer_kind !== 'human')
-              .map((r) => inferModelFamily(r.model_version))
-              .filter((f): f is string => Boolean(f))
-          ).size >= 2,
+        non_stale_reviews_count: currentReviews.length,
+        upholding_model_families: Array.from(families).sort(compareCodePoints),
+        is_cross_family_verified: raw.review_status !== 'unreviewed' && !contested && families.size >= 2,
         upstream_claim_ids: upstreamIds,
         downstream_claim_ids: downstreamIds,
         cross_ref_claim_ids: crossIds,

@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Receipt fingerprints bind the exact returned UTF-8 bytes on all platforms.
+editorial/pending/*.json -text
+src/data/citation-editorial/*.json -text
+src/data/claim-editorial/*.json -text

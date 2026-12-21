@@ -64,6 +64,7 @@ test('prepare, review, pack and stage isolate edits and reject unsafe, stale or 
   keep.decision = 'keep';
   flag.decision = 'flag';
   flag.flag = 'The issue date needs a separate audit.';
+  flag.issues = [{ target: flag.id, category: 'metadata', detail: flag.flag }];
   write('proposals.json',draft);
   review(tmp,tmp);
   const decisions = read(file('reviews.json'));

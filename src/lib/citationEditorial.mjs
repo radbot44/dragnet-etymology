@@ -41,7 +41,7 @@ export function reviewKey(batch, writer, row) {
     row.changes.linguistic_note ?? null, row.show_note, row.flag]);
 }
 
-export const { directory, roster, validatePacket, loadEditorial } = editorialBatch({
+export const { directory, roster, validateRow, validatePacket, loadEditorial } = editorialBatch({
   kind: 'citation', idPattern: /^CERT-\d+-\d+[A-Za-z]?$/, checkProposal, reviewKey,
   display: proposal => ({ ...proposal.changes, show_note: proposal.show_note }),
 });

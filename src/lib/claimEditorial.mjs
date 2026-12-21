@@ -80,7 +80,7 @@ export function reviewKey(batch, writer, row) {
   return digest(['claim_editorial', batch, writer, row.id, row.source, row.decision, values, highlights, row.flag]);
 }
 
-export const { directory, roster, validatePacket, loadEditorial } = editorialBatch({
+export const { directory, roster, validateRow, validatePacket, loadEditorial } = editorialBatch({
   kind: 'claim', idPattern: /^CLM-\d+-\d{3}$/, checkProposal, reviewKey,
   display: proposal => proposal.changes,
 });

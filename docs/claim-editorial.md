@@ -2,6 +2,8 @@
 
 ## Assignment
 
+[Issue rules](editorial-issues.md)
+
 You may divide the roster among writers. Merge proposals into one form before generating reviews. Keep each record with an independent reviewer who can inspect its sources. Hold research corrections for the final pass. Never change the evidence to make an edit pass validation.
 
 Work from the frozen roster in `editorial/assignments/<batch>.json`. Use only the assigned IDs. The kit contains the public record snapshots, a source guide, and an empty proposal form. Node.js 22 is sufficient. Run commands from the extracted kit root. No package installation, credentials, or research-system access is needed.
@@ -72,6 +74,8 @@ node scripts/editorial.mjs check work/editorial__<batch>.outbox.json
 Return only `work/editorial__<batch>.outbox.json` in this conversation, with the edit, keep and flag totals and each flagged ID and reason. Do not submit to Drive, open a pull request or publish. Stop after this batch.
 
 ## Repository operations
+
+Follow the [queue and reconciliation workflow](editorial-workflow.md) when collecting batches for a joint research pass.
 
 Use batch names beginning with `claims-` and a reviewed JSON list of permanent IDs under `editorial/assignments/`. For example, run `python scripts/prepare_editorial_kit.py claims-wave-1 claims-wave-1.zip` from a checkout, or `node scripts/editorial.mjs prepare claims-wave-1 scratch/work`. Future batches can mix active case and published slip claims. Keep the citation roster and packet type separate.
 

@@ -22,14 +22,14 @@ Preparation assigns IDs, derives the scan paths and computes the claim fingerpri
 
 ## Record the independent decision
 
-Run the following for each claim, substituting the actual review values. Include only scopes and evidence personally inspected by the reviewer. State the specific reading, printed date evidence, sense and remaining limits in the findings. Use `--recommendation revise` when the claim fails. A rejected or incomplete review blocks publication.
+Before inspection, run `python scripts/record_claim_review.py --root scratch/review --id "$CLAIM_ID" --print-fingerprint` and save the returned `review_snapshot` as `REVIEW_SNAPSHOT`. Follow the [review workflow](review-workflow.md) for each claim. Include only scopes and evidence personally inspected by the reviewer. State the specific reading, printed date evidence, sense and remaining limits in the findings. Use `--recommendation revise --objection "$OBJECTION"` when the claim fails. A rejected or incomplete review blocks publication.
 
 ```sh
 python scripts/record_claim_review.py --root scratch/review --id "$CLAIM_ID" \
-  --expected-fingerprint "$REVIEWED_DIGEST" --reviewer "$REVIEWER" \
+  --expected-snapshot "$REVIEW_SNAPSHOT" --reviewer "$REVIEWER" \
   --reviewer-kind independent_agent --model-version "$MODEL_VERSION" \
-  --prompt-version "$PROMPT_VERSION" --inspected-refs "$CERT_ID" \
-  --scopes archival,transcription,baseline --findings "$FINDINGS" --recommendation uphold
+  --prompt-version "$PROMPT_VERSION" --inspected-refs "$INSPECTED_REFS" \
+  --scopes archival,transcription,baseline --findings "$FINDINGS" --recommendation "$VERDICT"
 ```
 
 The recorder binds the review to the revision, citation evidence, scan bytes, slip gloss, part of speech and dictionary references. A substantive correction requires a fresh review. Preserve historical reviews on existing published slips and append a new revision. Never feed an existing published entry back into draft preparation.

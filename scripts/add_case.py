@@ -885,6 +885,7 @@ def _has_non_stale_upholding_review(
     reviews: list[dict[str, Any]],
     expected_content_fp: str,
     expected_ev_fps: dict[str, str],
+    revision: int,
 ) -> bool:
     if review_status == "unreviewed":
         return True
@@ -898,7 +899,11 @@ def _has_non_stale_upholding_review(
         if not isinstance(efp_map, dict):
             continue
         is_stale = mfp != expected_content_fp or validate_claims.canonical_json(efp_map) != expected_ev_json
-        if not is_stale and rev.get("recommendation") == "uphold":
+        if rev.get("claim_revision") != revision:
+            continue
+        if not is_stale and rev.get("recommendation") != "uphold":
+            return False
+        if not is_stale:
             rkind = rev.get("reviewer_kind")
             if isinstance(rkind, str):
                 upholding_kinds.add(rkind)
@@ -1177,7 +1182,7 @@ def ingest_claims_ledger(
             else:
                 clm["revision"] = old_rev
                 clm["revision_history"] = old_rev_hist
-                if _has_non_stale_upholding_review(old_status, clm.get("reviews") or [], new_content_fp, new_ev_fps):
+                if _has_non_stale_upholding_review(old_status, clm.get("reviews") or [], new_content_fp, new_ev_fps, clm["revision"]):
                     clm["review_status"] = old_status
                 else:
                     if old_status != "unreviewed":
@@ -1284,7 +1289,7 @@ def resync_existing_claim_ledgers_after_citation_change(
                     clm["review_status"] = "unreviewed"
                 modified = True
             elif old_status != "unreviewed" and not _has_non_stale_upholding_review(
-                old_status, clm.get("reviews") or [], new_fp, new_ev
+                old_status, clm.get("reviews") or [], new_fp, new_ev, clm["revision"]
             ):
                 clm["review_status"] = "unreviewed"
                 modified = True
