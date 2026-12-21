@@ -1,16 +1,17 @@
 ---
 import { POS_LABELS, type SlipCatalogRow } from '../lib/slips';
+import { meaning } from '../lib/slipEvidence';
 import { comparisonLabel } from '../lib/slipExplorer';
 
 const { slip: s } = Astro.props as { slip: SlipCatalogRow };
 const href = `/slips/${s.slug}/`;
-const groups = [...new Set(s.comparisons.map(c => c.group))];
+const gloss = meaning(s.gloss);
 const shortQuote = s.quote.length > 148 ? s.quote.slice(0, 146).replace(/\s+\S*$/, '') + '…' : s.quote;
 const comparisons = s.comparisons.map(item => ({ ...item, ...comparisonLabel(item) }));
 ---
 <tr class="slip-summary-row" role="row" data-slug={s.slug} data-pack={s.pack} data-number={s.n}
     data-cert={s.cert} data-word={s.hw} data-pos={s.pos} data-date={s.date}
-    data-advances={comparisons.map(item => item.claim_id).join(" ")} data-groups={groups.join(' ')} data-years={s.best_yrs} data-quote={s.quote}>
+    data-comparisons={JSON.stringify(s.comparisons)} data-years={s.best_yrs} data-quote={s.quote}>
   <td class="slip-word" role="cell">
     {s.scan && (
       <a href={s.scan} class="slip-thumbnail" aria-label={`Zoom original scan for ${s.hw}`} aria-haspopup="dialog">
@@ -26,7 +27,7 @@ const comparisons = s.comparisons.map(item => ({ ...item, ...comparisonLabel(ite
       <a href={href} class="slip-hw-link" data-open-slip={s.slug}>{s.hw}</a>
       <span>{POS_LABELS[s.pos] ?? s.pos}</span>
     </div>
-    <div class="slip-gloss">{s.gloss}</div>
+    <div class="slip-gloss">{gloss || `“${s.form}” in print · ${s.year}`}</div>
   </td>
   <td class="slip-witness" role="cell">
     <div class="slip-date">{s.date_disp}</div>

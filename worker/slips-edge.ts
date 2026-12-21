@@ -8,56 +8,12 @@
 
 import type { Env } from './index.ts';
 
-interface SlipCatalogRow {
-  n: number;
-  slug: string;
-  hw: string;
-  pos: string;
-  form: string;
-  gloss: string;
-  date: string;
-  date_disp: string;
-  year: number | null;
-  pub: string;
-  page: string;
-  quote: string;
-  src_url: string;
-  oed_base: string | null;
-  oed_adv: string | null;
-  oed_yrs: number | null;
-  mw_base: string | null;
-  mw_adv: string | null;
-  mw_yrs: number | null;
-  best_yrs: number;
-  best_auth: string;
-  rungs: number | null;
-  cohort: string;
-  ver: string;
-  rev: string;
-  cert: string;
-  clm: string;
-  scan: string | null;
-  pack: string;
-}
-
-interface SlipCatalog {
-  schema_version: string;
-  generated_at: string;
-  counts: Record<string, number>;
-  slips: SlipCatalogRow[];
-}
-
-function esc(s: unknown): string {
-  return String(s ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
+import type { SlipCatalog, SlipCatalogRow, SlipPack } from '../src/lib/slips.ts';
+import { esc } from '../src/lib/slipPresentation.ts';
+import { renderSlipEntryPage } from './slip-page.ts';
 
 let _cachedCatalog: { etag: string; data: SlipCatalog; bySlug: Map<string, SlipCatalogRow> } | null = null;
-const _packCache = new Map<string, { etag: string; data: Record<string, any> }>();
+const _packCache = new Map<string, { etag: string; data: SlipPack }>();
 
 async function loadEdgeCatalog(originUrl: URL, env: Env): Promise<{ data: SlipCatalog; bySlug: Map<string, SlipCatalogRow> } | null> {
   const assetUrl = new URL('/slips/catalog.min.json', originUrl.origin);
@@ -76,7 +32,7 @@ async function loadEdgeCatalog(originUrl: URL, env: Env): Promise<{ data: SlipCa
   return _cachedCatalog;
 }
 
-async function loadEdgePack(packId: string, originUrl: URL, env: Env): Promise<Record<string, any> | null> {
+async function loadEdgePack(packId: string, originUrl: URL, env: Env): Promise<SlipPack | null> {
   if (!/^pack-\d{5,}$/.test(packId)) return null;
   const assetUrl = new URL(`/slips/packs/${packId}.json`, originUrl.origin);
   const resp = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: 'GET' }));
@@ -84,7 +40,7 @@ async function loadEdgePack(packId: string, originUrl: URL, env: Env): Promise<R
   const etag = resp.headers.get('ETag') || '';
   const hit = _packCache.get(packId);
   if (hit && etag && hit.etag === etag) return hit.data;
-  const data = (await resp.json()) as Record<string, any>;
+  const data = (await resp.json()) as SlipPack;
   if (_packCache.size > 32) _packCache.clear();
   _packCache.set(packId, { etag, data });
   return data;
@@ -137,156 +93,6 @@ async function renderShellHtml(opts: SlipPage, url: URL, env: Env): Promise<Resp
       'Cache-Control': 'public, max-age=300, s-maxage=3600',
     },
   });
-}
-
-function renderSlipEntryPage(entry: Record<string, any>, packId: string, canonicalOrigin: string): SlipPage {
-  const cits: Record<string, any>[] = Array.isArray(entry.citations) ? entry.citations : [];
-  const clms: Record<string, any>[] = (entry.claims || []).filter((c: any) => c.lifecycle_status === 'active');
-  const primaryCit = cits.find((c) => c.record_type === 'attestation') || cits[0] || {};
-  const st = entry.staircase_telemetry || null;
-  const canonicalUrl = `${canonicalOrigin}/slips/${entry.slug}/`;
-  const ogImage = primaryCit.scan?.hosted_path ? `${canonicalOrigin}${primaryCit.scan.hosted_path}` : null;
-
-  const baselineBadges = clms
-    .filter((c) => c.antedating_baseline)
-    .map(
-      (c) =>
-        `<span class="pill">−${esc(c.antedating_baseline.computed_advance_display)} vs. ${esc(c.antedating_baseline.authority)} (${esc(c.antedating_baseline.baseline_date)})</span>`
-    )
-    .join(' ');
-
-  const oedSlipLines = [
-    `Box 1 (Word or phrase): ${entry.headword}, ${entry.pos} (attested form: "${primaryCit.attested_form}")`,
-    `Box 2 (Date of quotation): ${primaryCit.date_display} (${primaryCit.sort_date})`,
-    `Box 3 (Full text of quotation): "${primaryCit.verbatim_quote}"`,
-    `Box 4 (Bibliographical details): ${primaryCit.source_publication}, ${primaryCit.date_display}, ${primaryCit.page_and_column}. Scan: ${primaryCit.source_url}`,
-    `Box 5 (Notes & baseline comparison): ${clms
-      .filter((c) => c.antedating_baseline)
-      .map((c) => `${c.antedating_baseline.authority} (${c.antedating_baseline.entry_and_sense}, ${c.antedating_baseline.baseline_date}) antedated by ${c.antedating_baseline.computed_advance_display} [${c.id}]`)
-      .join('; ')}. Permalink: ${canonicalUrl}`,
-  ].join('\n');
-
-  const claimsHtml = clms
-    .map((clm) => {
-      const ab = clm.antedating_baseline;
-      const rev = (clm.reviews || [])[clm.reviews.length - 1] || null;
-      return `<div class="card">
-        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.45rem;">
-          <a href="/claims/${esc(clm.slug)}/" style="font-family: var(--font-mono); font-weight: 700;">${esc(clm.id)}</a>
-          <span class="pill">${esc(clm.assessment)}</span>
-          <span class="tag">${esc(String(clm.review_status || '').replace(/_/g, ' '))}</span>
-          ${ab ? `<span class="tag">Baseline: ${esc(ab.authority)} (${esc(ab.baseline_date)})</span>` : ''}
-        </div>
-        <h3 style="font-family: var(--font-serif); margin: 0.2rem 0 0.45rem; font-size: 1.18rem;">${esc(clm.short_label)}</h3>
-        <p style="margin: 0 0 0.5rem; font-size: 0.94rem;">${esc(clm.statement)}</p>
-        <div class="boundary">
-          <div><strong>Establishes:</strong> ${esc(clm.evidence_boundary?.establishes)}</div>
-          <div><strong>Does not establish:</strong> ${esc(clm.evidence_boundary?.does_not_establish)}</div>
-          <div><strong>Remaining uncertainty:</strong> ${esc(clm.evidence_boundary?.remaining_uncertainty)}</div>
-        </div>
-        <div style="margin-top: 0.6rem; font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem;">
-          <span>SHA-256: <code>${esc(clm.content_fingerprint)}</code></span>
-          ${rev ? `<span>Review: <code>${esc(rev.review_id)}</code> (${esc(rev.recommendation)} by ${esc(rev.reviewer_id)}, ${esc(rev.review_date)})</span>` : ''}
-          ${ab?.source_url_or_ref ? `<a href="${esc(ab.source_url_or_ref)}" target="_blank" rel="noopener noreferrer">${esc(ab.authority)} entry ↗</a>` : ''}
-        </div>
-      </div>`;
-    })
-    .join('');
-
-  const extraCitationsHtml =
-    cits.length > 1
-      ? `<section style="margin-top: 1.5rem;">
-          <h2 style="font-family: var(--font-serif); font-size: 1.35rem;">All Evaluated Slip Citations (${cits.length})</h2>
-          ${cits
-            .map(
-              (c) => `<div class="card">
-                <div style="font-family: var(--font-mono); font-size: 0.8rem; margin-bottom: 0.35rem;">
-                  <a href="/citations/${esc(c.slug)}/"><strong>${esc(c.id)}</strong></a> · ${esc(c.date_display)} · <span class="tag">${esc(c.record_type)}</span> · <span class="tag">${esc(c.verification_level)}</span>
-                </div>
-                <div><strong>${esc(c.source_publication)}</strong> (${esc(c.page_and_column)}) — “${esc(c.verbatim_quote)}”</div>
-                <div style="margin-top: 0.35rem; font-size: 0.84rem;"><a href="${esc(c.source_url)}" target="_blank" rel="noopener noreferrer">Open archival source ↗</a>${c.scan?.hosted_path ? ` · <a href="${esc(c.scan.hosted_path)}" aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">Zoom scan</a>` : ''}</div>
-              </div>`
-            )
-            .join('')}
-        </section>`
-      : '';
-
-  const bodyHtml = `
-    <nav style="font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 1rem;">
-      <a href="/slips/">← All Antedating Slips</a>
-      <span> · </span>
-      <span>${esc(entry.slip_id)}</span>
-      <span> · </span>
-      <a href="/slips/packs/${esc(packId)}.json" target="_blank" rel="noopener noreferrer">Raw Pack JSON (${esc(packId)}.json)</a>
-    </nav>
-
-    <div class="kicker">${esc(entry.slip_id)} · ${esc(entry.target_id)} · Primary-Ink Verified Antedating Slip</div>
-    <h1>${esc(entry.headword)} <span style="font-weight: 400; font-style: italic; font-size: 0.72em; color: var(--ink-muted);">(${esc(entry.pos)})</span></h1>
-    <p style="font-size: 1.05rem; color: var(--ink-muted); max-width: 72ch; margin: 0 0 0.75rem;">${esc(entry.sense_gloss)}</p>
-    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">${baselineBadges}</div>
-
-    <div class="spread">
-      <div class="card">
-        <div class="kicker" style="margin-bottom: 0.5rem;">3-Panel Pre-1931 Archival Proof Plate (<a href="/citations/${esc(primaryCit.slug)}/">${esc(primaryCit.id)}</a>)</div>
-        ${
-          primaryCit.scan?.hosted_path
-            ? `<a class="plate-link" href="${esc(primaryCit.scan.hosted_path)}" aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">
-                 <img src="${esc(primaryCit.scan.hosted_path)}" alt="3-panel archival proof plate for ${esc(entry.headword)} (${esc(primaryCit.date_display)})" />
-               </a>
-               <div style="font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.45rem; display: flex; justify-content: space-between; flex-wrap: wrap;">
-                 <span>2400×1650 RGB WebP · Printed masthead + column context + zoomed letterpress</span>
-                 <a href="${esc(primaryCit.scan.hosted_path)}" aria-haspopup="dialog" target="_blank" rel="noopener noreferrer">Zoom scan</a>
-               </div>`
-            : `<p><a href="${esc(primaryCit.source_url)}" target="_blank" rel="noopener noreferrer">Open original archival page scan ↗</a></p>`
-        }
-      </div>
-
-      <div class="card">
-        <div class="kicker" style="margin-bottom: 0.5rem;">Diplomatic Transcription &amp; Provenance</div>
-        <blockquote>“${esc(primaryCit.verbatim_quote)}”</blockquote>
-        <dl>
-          <dt>Attested Form</dt>
-          <dd><strong>${esc(primaryCit.attested_form)}</strong></dd>
-          <dt>Date</dt>
-          <dd><strong>${esc(primaryCit.date_display)}</strong> (<code>${esc(primaryCit.sort_date)}</code>)</dd>
-          <dt>Publication</dt>
-          <dd>${esc(primaryCit.source_publication)} (${esc(primaryCit.page_and_column)})</dd>
-          <dt>Masthead Gate</dt>
-          <dd>${primaryCit.masthead_date_verified ? 'Printed masthead / running-head date verified on physical scan' : 'Pending'}</dd>
-          <dt>Archival Scan</dt>
-          <dd><a href="${esc(primaryCit.source_url)}" target="_blank" rel="noopener noreferrer">${esc(primaryCit.source_archive)} ↗</a></dd>
-          ${
-            st
-              ? `<dt>Reverse Trawl</dt>
-                 <dd>${st.pre1931_rungs ? `${esc(st.pre1931_rungs)} pre-1931 rungs` : 'Verified'}${st.second_witness_date ? ` · 2nd rung: ${esc(st.second_witness_date)}` : ''}${st.breakout_year ? ` · breakout: ${esc(st.breakout_year)}` : ''}</dd>`
-              : ''
-          }
-        </dl>
-        ${primaryCit.linguistic_note ? `<p style="font-size: 0.88rem; color: var(--ink-muted); margin: 0.8rem 0 0;"><strong>Philological note:</strong> ${esc(primaryCit.linguistic_note)}</p>` : ''}
-      </div>
-    </div>
-
-    <section style="margin-top: 1.25rem;">
-      <h2 style="font-family: var(--font-serif); font-size: 1.4rem; margin: 0 0 0.75rem;">Structured Claims &amp; Review Fingerprints (${clms.length})</h2>
-      ${claimsHtml}
-    </section>
-
-    <section style="margin-top: 1.25rem;">
-      <h2 style="font-family: var(--font-serif); font-size: 1.35rem; margin: 0 0 0.55rem;">Ready-to-Submit OED / ADS-L Box 1–5 Quotation Slip</h2>
-      <pre class="oed-box">${esc(oedSlipLines)}</pre>
-    </section>
-    ${extraCitationsHtml}
-  `;
-
-  return {
-    title: `${entry.headword} (${primaryCit.date_display}) — ${entry.slip_id} Antedating Slip | DRAgNEt`,
-    description: `${primaryCit.short_gloss || entry.sense_gloss} (${primaryCit.source_publication}, ${primaryCit.date_display}). Verified in DRAgNEt.`,
-    canonicalUrl,
-    ogImage,
-    pubDateIso: String(entry.updated_at || '2026-12-11'),
-    keywords: [entry.headword, primaryCit.attested_form, entry.slip_id, primaryCit.id, 'antedating', 'historical lexicography'],
-    bodyHtml,
-  };
 }
 
 function renderSlipChildCitationPage(
@@ -353,7 +159,8 @@ function renderSlipChildClaimPage(
   canonicalOrigin: string
 ): SlipPage {
   const canonicalUrl = `${canonicalOrigin}/claims/${clm.slug}/`;
-  const ab = clm.antedating_baseline;
+  const ab = clm.type === 'antedating' && clm.assessment === 'supported' &&
+    clm.antedating_baseline?.comparison_kind !== 'earliest_in_search_scope' ? clm.antedating_baseline : null;
   const rev = (clm.reviews || [])[clm.reviews.length - 1] || null;
   const bodyHtml = `
     <nav style="font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 1rem;">
@@ -370,7 +177,7 @@ function renderSlipChildClaimPage(
       <p style="font-size: 0.9rem; color: var(--ink-muted);"><strong>Rationale:</strong> ${esc(clm.rationale)}</p>
       ${
         ab
-          ? `<p style="font-family: var(--font-mono); font-size: 0.85rem;"><span class="pill">−${esc(ab.computed_advance_display)}</span> vs. <a href="${esc(ab.source_url_or_ref)}" target="_blank" rel="noopener noreferrer">${esc(ab.authority)} (${esc(ab.entry_and_sense)}, baseline ${esc(ab.baseline_date)}) ↗</a></p>`
+          ? `<p style="font-family: var(--font-mono); font-size: 0.85rem;"><span class="pill">${esc(ab.computed_advance_display)} earlier</span> · <a href="${esc(ab.source_url_or_ref)}" target="_blank" rel="noopener noreferrer">${esc(ab.authority)} (${esc(ab.entry_and_sense)}, baseline ${esc(ab.baseline_date)}) ↗</a></p>`
           : ''
       }
       <div id="supporting-evidence">
@@ -428,14 +235,16 @@ export async function maybeHandleSlipEdgeRoute(
     const slug = slipMatch[1];
     const cat = await loadEdgeCatalog(url, env);
     const row = cat?.bySlug.get(slug);
-    if (row) {
+    if (row && cat) {
       const pack = await loadEdgePack(row.pack, url, env);
       const entry = (pack?.entries || []).find((e: any) => e.slug === slug || e.slip_number === row.n);
       if (entry) {
         if (entry.status === 'withdrawn' && entry.promoted_to_case_slug) {
           return Response.redirect(`${canonicalOrigin}/cases/${entry.promoted_to_case_slug}/`, 301);
         }
-        return renderShellHtml(renderSlipEntryPage(entry, row.pack, canonicalOrigin), url, env);
+        if (entry.status === 'published_slip') {
+          return renderShellHtml(renderSlipEntryPage(entry, row, cat.data.slips, canonicalOrigin), url, env);
+        }
       }
     }
     // Check pack-20000 fallback if withdrawn & promoted (absent from published catalog)

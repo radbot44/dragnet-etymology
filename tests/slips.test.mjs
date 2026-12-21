@@ -4,6 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import worker from '../worker/index.ts';
+import { formats, witnesses } from '../src/lib/slipEvidence.ts';
+import { esc, renderWitnesses } from '../src/lib/slipPresentation.ts';
+import { relatedSlips } from '../src/lib/relatedSlips.ts';
 import { comparisonLabel, selectSlips } from '../src/lib/slipExplorer.ts';
 import { validateSlips } from '../scripts/validate-slips.mjs';
 import { validateClaims } from '../scripts/validate-claims.mjs';
@@ -50,6 +53,80 @@ test('explorer filters agree with the catalog totals and include joint and separ
   assert.equal(find({ sort: 'number' })[0], index.reduce((a, b) => a.number < b.number ? a : b).slug);
 });
 
+test('every published slip renders its original quotations and scopes exports to the right witness', () => {
+  const entries = new Map();
+  const folder = path.join(ROOT, 'public/slips/packs');
+  for (const file of fs.readdirSync(folder).filter(f => f.endsWith('.json'))) {
+    for (const entry of JSON.parse(fs.readFileSync(path.join(folder, file), 'utf8')).entries) {
+      if (entry.status === 'published_slip') entries.set(entry.slug, entry);
+    }
+  }
+  for (const row of catalog.slips) {
+    const entry = entries.get(row.slug);
+    const records = witnesses(entry, row);
+    const html = renderWitnesses(entry, row, 'https://dragnet.callahan.here');
+    assert.equal(records.length, entry.citations.length);
+    assert.equal(records.flatMap(w => w.comparisons).length, row.comparisons.length, row.slug);
+    const quotes = [...html.matchAll(/<span data-text="quotation">([\s\S]*?)<\/span>/g)];
+    assert.deepEqual(quotes.map(m => m[1].replace(/<\/?mark>/g, '')),
+      records.map(w => esc(w.citation.verbatim_quote)), row.slug);
+    assert.ok(!html.includes('undefined'), row.slug);
+    for (const w of records) {
+      const url = 'https://dragnet.callahan.here/slips/' + row.slug + '/' +
+        (records.length > 1 ? '#' + w.citation.slug : '');
+      const { quotation, submission, bibtex } = formats(entry, w, url);
+      assert.equal(quotation, w.citation.verbatim_quote);
+      assert.ok(bibtex.includes(w.citation.id));
+      assert.ok(html.includes('id="' + w.citation.slug + '"'));
+      assert.ok(html.includes(esc(bibtex)), row.slug);
+      if (w.citation.record_type !== 'attestation') {
+        assert.equal(submission, '');
+        continue;
+      }
+      assert.ok(submission.includes(w.citation.verbatim_quote));
+      for (const comparison of row.comparisons) {
+        const claim = entry.claims.find(c => c.id === comparison.claim_id);
+        assert.equal(submission.includes(claim.id), claim.antedating_baseline.advancing_citation_ref === w.citation.id, row.slug);
+      }
+      if (!w.comparisons.length) {
+        assert.match(submission, /No earlier date established/);
+        assert.doesNotMatch(submission, /baseline 1900|antedated by/);
+      }
+    }
+  }
+});
+
+test('standalone slips separate senses, flag disputed prose and keep contextual evidence distinct', async () => {
+  const env = { ASSETS: makeStaticAssetsFetcher(), SITE_ORIGIN: 'https://dragnet.callahan.here' };
+  async function getSlip(slug) {
+    const response = await worker.fetch(new Request(env.SITE_ORIGIN + '/slips/' + slug + '/'), env, {});
+    assert.equal(response.status, 200);
+    return response.text();
+  }
+  const pint = await getSlip('pint-sized');
+  const [jars, manager] = pint.split('<section class="slip-witness-detail"').slice(1);
+  assert.match(jars, /fruit jars/);
+  assert.match(jars, /1 year earlier/);
+  assert.doesNotMatch(jars, /CLM-20008-001/);
+  assert.match(manager, /leader of the New York Yankees/);
+  assert.match(manager, /2 years earlier/);
+  assert.doesNotMatch(manager, /CLM-20008-002/);
+  const library = await getSlip('library-card');
+  assert.match(library, /<mark>library cards<\/mark>/);
+  assert.match(library, /“library cards” appeared in print/);
+  const ground = await getSlip('ground-rule');
+  assert.match(ground, /Documented in 1837/);
+  assert.match(ground, /Comparison needs review/);
+  assert.doesNotMatch(ground.split('<details class="w-research">')[0], /53 years|1900/);
+  const bistro = await getSlip('bistro');
+  assert.equal((bistro.match(/data-format="submission"/g) ?? []).length, 1);
+  assert.match(bistro, /Contextual evidence/);
+  const row = bySlug('sacrifice-fly');
+  const related = relatedSlips(row, catalog.slips);
+  assert.equal(new Set(related.map(r => r.slug)).size, 3);
+  assert.ok(related.every(r => r.slug !== row.slug && /baseball/i.test(r.gloss)));
+});
+
 function makeStaticAssetsFetcher() {
   return {
     async fetch(input) {
@@ -57,7 +134,11 @@ function makeStaticAssetsFetcher() {
       if (u.pathname === '/previews/slip/') {
         // Exercise the real layout slots without requiring a preceding Astro build.
         const layout = fs.readFileSync(path.join(ROOT, 'src/pages/previews/slip.astro'), 'utf8');
-        return new Response(layout.replace('script is:inline', 'script'));
+        const base = fs.readFileSync(path.join(ROOT, 'src/layouts/BaseLayout.astro'), 'utf8');
+        const head = layout.match(/<Fragment slot="head">([\s\S]+?)<\/Fragment>/)[1];
+        const body = layout.match(/<div class="slip-record">[\s\S]+?<\/div>/)[0];
+        return new Response(base.replace(/<slot name="head">.*?<\/slot>/, head)
+          .replace('<slot />', body).replace('script is:inline', 'script'));
       }
       const cleanPath = u.pathname === '/404.html' ? 'public/data/open-questions.json' : `public${u.pathname}`;
       const diskPath = path.join(ROOT, cleanPath);

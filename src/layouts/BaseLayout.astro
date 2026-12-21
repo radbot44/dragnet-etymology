@@ -23,7 +23,7 @@ interface Props {
 }
 
 const props = Astro.props;
-const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const currentPath = (props.canonicalPath ?? Astro.url.pathname).replace(/\/$/, '') || '/';
 const editorialWidth = ['/', '/articles', '/slips'].includes(currentPath);
 const active = (path: string) =>
   path === '/'
@@ -44,7 +44,7 @@ const researchLinks = [
 <!doctype html>
 <html lang="en">
   <head>
-    <ScholarHead {...props} canonicalUrl={canonicalUrl} />
+    <slot name="head"><ScholarHead {...props} canonicalUrl={canonicalUrl} /></slot>
     <link rel="stylesheet" href="/scan-viewer.css" />
     <script is:inline type="module" src="/scan-viewer.js"></script>
     {props.noindex && <meta name="robots" content="noindex" />}

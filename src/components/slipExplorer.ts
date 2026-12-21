@@ -1,4 +1,5 @@
 import { selectSlips, type SlipView } from '../lib/slipExplorer';
+import type { SlipComparison } from '../lib/slips';
 import { showEvidence } from './slipEvidence';
 
 const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -23,11 +24,11 @@ const controls = {
 // their native links, labels, and reference-preview behavior in all layouts.
 const items = Array.from(body.querySelectorAll<HTMLTableRowElement>('.slip-summary-row'), row => {
   const d = row.dataset;
+  const comparisons: SlipComparison[] = JSON.parse(d.comparisons!);
   return {
     row, slug: d.slug!, word: d.word!, date: d.date!, number: Number(d.number),
-    pos: d.pos!, years: Number(d.years), groups: d.groups!.split(' ').filter(Boolean),
-    advances: d.advances!.split(' '),
-    text: [...Array.from(row.querySelectorAll('.slip-head, .slip-gloss, .slip-witness, .slip-comparisons, .slip-ids'), el => el.textContent), d.quote, d.date].join(' ').toLowerCase(),
+    pos: d.pos!, years: Number(d.years), groups: comparisons.map(c => c.group), comparisons,
+    text: [...Array.from(row.querySelectorAll('.slip-head, .slip-gloss, .slip-witness, .slip-comparisons, .slip-ids'), el => el.textContent), d.quote, d.date, ...comparisons.map(c => c.citation_id)].join(' ').toLowerCase(),
     cert: d.cert!, pack: d.pack!,
     button: row.querySelector<HTMLButtonElement>('[data-toggle-slip]')!,
   };

@@ -5,6 +5,7 @@ import SlipResult from '../../components/SlipResult.astro';
 import { SITE_ACRONYM } from '../../consts';
 import { getSlipCatalog, POS_LABELS } from '../../lib/slips';
 import '../../styles/slips.css';
+import '../../styles/slipWitness.css';
 
 const { counts, slips } = getSlipCatalog();
 const posList = Array.from(new Set(slips.map(s => s.pos))).sort();
