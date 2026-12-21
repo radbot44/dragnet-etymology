@@ -3,9 +3,9 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CitationControls from '../../components/CitationControls.astro';
 import { SITE_ACRONYM } from '../../consts';
-import { renderCitation } from '../../lib/citationRecord';
+import { citationDescription, renderCitation } from '../../lib/citationRecord';
 import { recordClippings } from '../../lib/recordClippings';
-import { loadEditorial } from '../../lib/citationEditorial.mjs';
+import { publishedCopy } from '../../lib/citationEditorial.mjs';
 import { getAllCitations, getCitationById, isCertReprintRef, type CitationRecord } from '../../lib/ledgers';
 import { getClaimsForCitation } from '../../lib/claims';
 
@@ -14,7 +14,8 @@ export async function getStaticPaths() {
   const citations = getAllCitations();
   const byId = new Map(citations.map(c => [c.id,c]));
   const clippings = recordClippings(byId);
-  const editorial = loadEditorial(process.cwd(), byId);
+  // Validate mixed batches together. Slip permalinks are served by the Worker.
+  const editorial = publishedCopy(process.cwd());
   const children = new Map<string, CitationRecord[]>();
   const clusters = new Map<string, CitationRecord[]>();
   for (const c of citations) {
@@ -45,7 +46,7 @@ const record = renderCitation(c, {
 ---
 <BaseLayout
   title={`${c.id}: "${c.attested_form}" (${c.date_display}) | ${SITE_ACRONYM} Citation Record`}
-  description={[editorial?.short_gloss ?? c.short_gloss, c.source_publication, c.date_display].filter(Boolean).join(' — ')}
+  description={citationDescription(c, editorial)}
   ogImage={c.scan.hosted_path || undefined}
 >
   <Fragment set:html={record} />

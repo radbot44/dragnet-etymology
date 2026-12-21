@@ -2,7 +2,7 @@ import { publishedRecords } from './publishedRecords.ts';
 import { recordClippings } from './recordClippings.ts';
 import { claimPresentation, witnesses } from './claimEvidence.ts';
 import { publishedCopy } from './claimEditorial.mjs';
-import { loadEditorial } from './citationEditorial.mjs';
+import { publishedCopy as citationCopy } from './citationEditorial.mjs';
 import { previewPackKey } from './referencePreview.ts';
 import type { IndexKind, SearchRow, Result, Link } from './researchSearch.ts';
 
@@ -38,7 +38,7 @@ function buildCatalog() {
   const clippings = recordClippings(citationById);
   const excerpts = new Map([...clippings].map(([id, c]) => [id, c.excerpt]));
   const copy = publishedCopy(process.cwd());
-  const glosses = loadEditorial(process.cwd(), citationById);
+  const glosses = citationCopy(process.cwd(), citationById);
   const rows: Record<IndexKind, SearchRow[]> = { claims: [], citations: [] };
   const packs = new Map<string, Record<string, Result>>();
   const backlinks = new Map<string, Link[]>();

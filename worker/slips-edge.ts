@@ -10,7 +10,7 @@ import { renderClaim } from '../src/lib/claimRecord.ts';
 import type { ClaimCopy } from '../src/lib/claimEvidence.ts';
 import type { ClaimRecord } from '../src/lib/claims.ts';
 import { SITE_AUTHOR, SITE_AUTHOR_CITATION } from '../src/consts.ts';
-import { renderCitation } from '../src/lib/citationRecord.ts';
+import { citationDescription, renderCitation, type CitationCopy } from '../src/lib/citationRecord.ts';
 import type { CitationRecord } from '../src/lib/ledgers.ts';
 import type { SlipEntry } from '../src/lib/slips.ts';
 import type { Env } from './index.ts';
@@ -102,11 +102,23 @@ async function renderShellHtml(opts: SlipPage, url: URL, env: Env): Promise<Resp
   });
 }
 
+type SlipCopy = { claim: ClaimCopy; citation: CitationCopy };
+
+async function loadSlipCopy<K extends keyof SlipCopy>(
+  kind: K, packId: string, id: string, url: URL, env: Env
+): Promise<SlipCopy[K] | undefined> {
+  const asset = await env.ASSETS.fetch(new Request(new URL(`/previews/${kind}-copy/${packId}.json`, url)));
+  if (!asset.ok || !asset.headers.get('content-type')?.includes('application/json')) return;
+  const copy = await asset.json() as Record<string, SlipCopy[K]>;
+  return copy[id];
+}
+
 function renderSlipChildCitationPage(
   cit: CitationRecord,
   entry: SlipEntry,
   packId: string,
-  canonicalOrigin: string
+  canonicalOrigin: string,
+  editorial?: CitationCopy
 ): SlipPage {
   const canonicalUrl = `${canonicalOrigin}/citations/${cit.slug}/`;
   const ogImage = cit.scan?.hosted_path ? canonicalOrigin + cit.scan.hosted_path : null;
@@ -115,11 +127,11 @@ function renderSlipChildCitationPage(
       claim, edge, isAdvancingBaselineWitness: claim.antedating_baseline?.advancing_citation_ref === cit.id,
     })));
   const bodyHtml = renderCitation(cit, {
-    url: canonicalUrl, links, slip: { slug: entry.slug, pack: packId, id: entry.slip_id },
+    url: canonicalUrl, links, editorial, slip: { slug: entry.slug, pack: packId, id: entry.slip_id },
   });
   return {
     title: `${cit.id}: "${cit.attested_form}" (${cit.date_display}) | DRAgNEt Slip Citation`,
-    description: `${cit.short_gloss} — ${cit.source_publication} (${cit.date_display}).`,
+    description: citationDescription(cit, editorial),
     canonicalUrl,
     ogImage,
     pubDateIso: String(entry.updated_at || '2026-12-11'),
@@ -128,18 +140,15 @@ function renderSlipChildCitationPage(
   };
 }
 
-async function renderSlipChildClaimPage(
-  clm: ClaimRecord, entry: SlipEntry, packId: string, canonicalOrigin: string, url: URL, env: Env
-): Promise<SlipPage> {
+function renderSlipChildClaimPage(
+  clm: ClaimRecord, entry: SlipEntry, packId: string, canonicalOrigin: string, copy?: ClaimCopy
+): SlipPage {
   const canonicalUrl = `${canonicalOrigin}/claims/${clm.slug}/`;
-  const asset = await env.ASSETS.fetch(new Request(new URL(`/previews/claim-copy/${packId}.json`, url)));
-  const overlays = asset.ok && asset.headers.get('content-type')?.includes('application/json')
-    ? await asset.json() as Record<string, ClaimCopy> : {};
   const record = renderClaim(clm, {
     citations: new Map(entry.citations.map(c => [c.id,c])),
     claims: new Map(entry.claims.map(c => [c.id,c])),
     incoming: entry.claims.filter(c => c.evidence.some(e => e.ref === clm.id)),
-    slip: true, copy: overlays[clm.id],
+    slip: true, copy,
     publication: {
       parentUrl: `/slips/${entry.slug}/`, canonicalUrl, claimLedgerPath: `/slips/packs/${packId}.json`,
       caseNumber: entry.slip_id, targetId: entry.target_id, caseTitle: entry.headword,
@@ -213,7 +222,8 @@ export async function maybeHandleSlipEdgeRoute(
       const entry = (pack?.entries || []).find((e: any) => e.slip_number === slipNum && e.status === 'published_slip');
       const cit = (entry?.citations || []).find((c: any) => String(c.slug || '').toLowerCase() === certSlug);
       if (entry && cit) {
-        return renderShellHtml(renderSlipChildCitationPage(cit, entry, packId, canonicalOrigin), url, env);
+        const copy = await loadSlipCopy('citation', packId, cit.id, url, env);
+        return renderShellHtml(renderSlipChildCitationPage(cit, entry, packId, canonicalOrigin, copy), url, env);
       }
       const nf = await env.ASSETS.fetch(new Request(new URL('/404.html', url.origin).toString()));
       return new Response(nf.body, { status: 404, headers: nf.headers });
@@ -232,7 +242,8 @@ export async function maybeHandleSlipEdgeRoute(
       const entry = (pack?.entries || []).find((e: any) => e.slip_number === slipNum && e.status === 'published_slip');
       const clm = (entry?.claims || []).find((c: any) => String(c.slug || '').toLowerCase() === clmSlug);
       if (entry && clm) {
-        return renderShellHtml(await renderSlipChildClaimPage(clm, entry, packId, canonicalOrigin, url, env), url, env);
+        const copy = await loadSlipCopy('claim', packId, clm.id, url, env);
+        return renderShellHtml(renderSlipChildClaimPage(clm, entry, packId, canonicalOrigin, copy), url, env);
       }
       const nf = await env.ASSETS.fetch(new Request(new URL('/404.html', url.origin).toString()));
       return new Response(nf.body, { status: 404, headers: nf.headers });

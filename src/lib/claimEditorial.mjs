@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { editorialSources } from './editorialSources.mjs';
 import { digest, fields, prose, requireThat, editorialBatch } from './editorialBatch.mjs';
 
 const certId = /^CERT-\d+-\d+[a-z]?$/i;
@@ -23,23 +24,7 @@ export function claimSources(claims, citations) {
 }
 
 export function catalog(root) {
-  const claims = [], citations = new Map();
-  function collect(records) {
-    claims.push(...(records.claims ?? []));
-    for (const c of records.citations ?? []) {
-      requireThat(!citations.has(c.id), 'Duplicate citation ' + c.id);
-      citations.set(c.id, c);
-    }
-  }
-  for (const name of ['claims','ledgers','slips/packs']) {
-    const dir = path.join(root, 'public', name);
-    if (!fs.existsSync(dir)) continue;
-    for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
-      const data = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
-      if (name !== 'slips/packs') collect(data);
-      else for (const entry of data.entries) if (entry.status === 'published_slip') collect(entry);
-    }
-  }
+  const { claims, citations } = editorialSources(root, true);
   return claimSources(claims, citations);
 }
 

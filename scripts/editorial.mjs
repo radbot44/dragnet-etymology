@@ -10,7 +10,7 @@ import { digest } from '../src/lib/editorialBatch.mjs';
 function desk(batch) {
   return typeof batch === 'string' && batch.startsWith('claims-')
     ? { ...claim, kind: 'claim' }
-    : { ...citation, kind: 'citation', catalog: citationCatalog };
+    : { ...citation, kind: 'citation' };
 }
 
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -19,17 +19,7 @@ function save(file, data) {
   fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n', { flag: 'wx' });
 }
 
-export function citationCatalog(root) {
-  const dir = path.join(root, 'public/ledgers');
-  const sources = new Map();
-  for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
-    for (const c of read(path.join(dir, file)).citations) {
-      if (sources.has(c.id)) throw new Error('Duplicate citation ' + c.id);
-      sources.set(c.id, c);
-    }
-  }
-  return sources;
-}
+export { catalog as citationCatalog } from '../src/lib/citationEditorial.mjs';
 
 export function prepare(root, batch, dir) {
   const { kind, catalog, roster } = desk(batch);

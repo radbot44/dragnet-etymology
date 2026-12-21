@@ -4,6 +4,16 @@ import { SITE_GITHUB_URL } from '../consts.ts';
 import { esc, external, quotation, scan } from './archivalEvidence.ts';
 
 type Link = ClaimBacklink | { claim: ClaimRecord; edge: EvidenceLink; isAdvancingBaselineWitness: boolean };
+export interface CitationCopy {
+  short_gloss?: string;
+  linguistic_note?: string;
+  show_note: boolean;
+}
+
+export function citationDescription(c: CitationRecord, editorial?: CitationCopy) {
+  return [editorial?.short_gloss ?? c.short_gloss, c.source_publication, c.date_display].filter(Boolean).join(' — ');
+}
+
 interface Options {
   url: string;
   links: Link[];
@@ -12,7 +22,7 @@ interface Options {
   excerpt?: number[];
   credit?: string;
   lineage?: { parent?: CitationRecord | null; children: CitationRecord[]; peers: CitationRecord[] };
-  editorial?: { short_gloss?: string; linguistic_note?: string; show_note: boolean };
+  editorial?: CitationCopy;
 }
 
 const types = {

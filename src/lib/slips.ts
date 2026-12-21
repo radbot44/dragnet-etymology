@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { publishedSlipPacks } from './editorialSources.mjs';
 import type { CitationRecord } from './ledgers';
 import type { ClaimRecord } from './claims';
 
@@ -152,12 +153,7 @@ export function getAllPublishedSlipRows(): SlipCatalogRow[] {
 }
 
 export function getPublishedSlipEntries(): SlipEntry[] {
-  const files = new Set(getAllPublishedSlipRows().map(row => row.pack));
-  return [...files].flatMap(file => {
-    const packPath = path.join(path.dirname(CATALOG_PATH), 'packs', file + '.json');
-    const pack: SlipPack = JSON.parse(fs.readFileSync(packPath, 'utf8'));
-    return pack.entries.filter(entry => entry.status === 'published_slip');
-  });
+  return [...publishedSlipPacks(process.cwd())].flatMap(pack => pack.entries);
 }
 
 export const POS_LABELS: Record<SlipPos, string> = {

@@ -1,18 +1,18 @@
 # Citation copy desk
 
-These batches change what readers see on individual case citation pages. Each batch has a fixed assignment in `editorial/assignments/<batch>.json`. Editorial work never grants research verification or changes a diplomatic transcription. The original source record stays in the ledger. The site keeps its original gloss and notes in the expandable record when the display text differs.
+These batches change the reader-facing copy on citation pages and in the citation index. A single assignment in `editorial/assignments/<batch>.json` can include case citations and published antedating slip citations. Editorial work never grants research verification or changes a diplomatic transcription. The source stays in its ledger or slip pack. Readers can expand the archival notes to see the original copy.
 
 ## Assignment
 
 You may divide the roster among writers. Merge proposals into one form before generating reviews. Keep each record with an independent reviewer who can inspect its sources. Hold research corrections for the final pass. Never change the evidence to make an edit pass validation.
 
-Use the frozen assignment even if the homepage rotation changes. Do not add other records, slip-pack citations, manuscripts or scans. Do not run a research pass, modify schedules, write D1 or R2, or submit an article or case bundle.
+Use only the assigned IDs. A slip may have several citations. Review each assigned citation separately, distinguishing the advancing witness from contextual evidence. Preserve the quoted form, sense and date precision. Do not infer a dictionary advance from the slip title. Do not run a research pass, change research files or schedules, write D1 or R2, or submit an article or case bundle.
 
 Use Node.js 22 from the root of the extracted kit. No install or credentials are needed. The kit includes the generated `work/sources.json`, `work/proposals.json` and a read-only subset of the public records used to validate them. Work in a fresh directory. Keep the supplied files until the submission is accepted.
 
 ### 1. Write
 
-Read each source, including the original quotation, printed date, record type, limits and notes. Inspect the hosted plate using `image_url` and follow `source_url` when necessary. Read the printed date, page and column. Locate the words in the page context and enlarged passage. Check line breaks and the beginning and end of the quotation. Flag a wrong page, unrelated crop or incomplete passage even if the masthead matches. Do not assume that a catalog year is the printed year. Preserve approximate dates and distinguish spelling, sense, transmission and origin.
+Read each source, including the original quotation, printed date, record type, limits and notes. Inspect the hosted plate using `image_url` and follow `source_url` when necessary. For a link-only witness, inspect the original through `source_url` and flag it if the required evidence is inaccessible. Read the printed date, page and column. Locate the words in the page context and enlarged passage. Check line breaks and the beginning and end of the quotation. Flag a wrong page, unrelated crop or incomplete passage even if the masthead matches. Do not assume that a catalog year is the printed year. Preserve approximate dates and distinguish spelling, sense, transmission and origin.
 
 In `work/proposals.json`, set `writer` to the actual writer or coordinating editorial team. Leave `batch`, every `id` and every `source` digest unchanged. Keep all assigned rows together. Set one decision per record.
 
@@ -62,6 +62,10 @@ node scripts/citation-editorial.mjs check work/editorial__<batch>.outbox.json
 Return only `work/editorial__<batch>.outbox.json` in this conversation, with the edit, keep and flag totals and each flagged ID and reason. Do not submit to Drive, open a pull request or publish. Stop after this batch.
 
 ## Repository operation
+
+The citation catalog reads case ledgers and every citation in each `published_slip` entry under `public/slips/packs/`. Staged and withdrawn entries are excluded. Use the permanent certificate ID for each assignment. The kit includes only assigned witnesses. Source digests cover the original citation, so an unrelated change to another citation in the same pack will not retire the edit.
+
+The site validates whole packets before generating the index, static case pages and per-pack `/previews/citation-copy/<pack>.json` files. The Worker pairs these display fields with the published slip citation. Flags and review findings stay out of those files. The raw pack and claim review fingerprints remain unchanged.
 
 To generate a fresh assignment kit from a checkout, run `python scripts/prepare_editorial_kit.py wave-1 /path/to/kit.zip`. Alternatively run `node scripts/citation-editorial.mjs prepare wave-1 scratch/work` and use `scratch/work` in place of `work`. Future batches require their own reviewed roster of permanent IDs. An active editorial entry cannot be silently superseded by another batch.
 

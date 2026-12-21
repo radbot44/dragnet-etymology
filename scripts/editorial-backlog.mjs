@@ -1,14 +1,13 @@
 // Read-only with respect to research, publication and delivery packets.
 import fs from 'node:fs';
 import path from 'node:path';
-import { citationCatalog } from './editorial.mjs';
 import * as claims from '../src/lib/claimEditorial.mjs';
 import * as citations from '../src/lib/citationEditorial.mjs';
 import { digest } from '../src/lib/editorialBatch.mjs';
 
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const claimSources = claims.catalog('.');
-const citationSources = citationCatalog('.');
+const citationSources = citations.catalog('.');
 const resolved = read('editorial/resolutions.json');
 const references = new Map();
 for (const [id, { evidence }] of claimSources) {

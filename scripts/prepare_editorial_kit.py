@@ -34,7 +34,8 @@ def prepare_kit(root: Path, batch: str, destination: Path) -> None:
                 citations[record["id"]] = record
         with ZipFile(destination, "x", compression=ZIP_DEFLATED) as archive:
             for name in ["scripts/citation-editorial.mjs", "scripts/editorial.mjs",
-                         "src/lib/editorialBatch.mjs", "src/lib/claimEditorial.mjs", "scripts/workspace-hygiene.mjs",
+                         "src/lib/editorialBatch.mjs", "src/lib/editorialSources.mjs",
+                         "src/lib/claimEditorial.mjs", "scripts/workspace-hygiene.mjs",
                          "src/lib/citationEditorial.mjs", f"editorial/assignments/{batch}.json"]:
                 archive.write(root / name, name)
             archive.writestr("README.md", kit_instructions(root, kind, batch, len(records)))

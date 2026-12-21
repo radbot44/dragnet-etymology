@@ -54,6 +54,40 @@ class PublicationTests(unittest.TestCase):
                 self.assertEqual(parse_outbox_filename_meta(f"editorial__{batch}.outbox.json"),
                                  ("editorial-" + batch, 7, 0))
 
+    def test_portable_mixed_citation_kit_matches_every_published_slip_witness(self):
+        from prepare_editorial_kit import prepare_kit
+        root = Path(__file__).resolve().parents[1]
+        with TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            for folder in ("scripts", "src/lib", "docs"):
+                (repo / folder).mkdir(parents=True)
+                for file in (root / folder).glob("*.md" if folder == "docs" else "*.mjs"):
+                    shutil.copyfile(file, repo / folder / file.name)
+            packs = repo / "public/slips/packs"
+            shutil.copytree(root / "public/slips/packs", packs)
+            ledger = Path("public/ledgers/gimmick.json")
+            (repo / ledger).parent.mkdir()
+            shutil.copyfile(root / ledger, repo / ledger)
+            records = [json.loads((repo / ledger).read_text(encoding="utf-8"))["citations"][0]]
+            for file in sorted(packs.glob("*.json")):
+                for entry in json.loads(file.read_text(encoding="utf-8"))["entries"]:
+                    if entry["status"] == "published_slip":
+                        records.extend(entry["citations"])
+            roster = repo / "editorial/assignments/mixed.json"
+            roster.parent.mkdir(parents=True)
+            roster.write_text(json.dumps([r["id"] for r in records]), encoding="utf-8")
+            bundle = Path(tmp) / "mixed.zip"
+            prepare_kit(repo, "mixed", bundle)
+            dest = Path(tmp) / "unpacked"
+            with ZipFile(bundle) as archive:
+                archive.extractall(dest)
+            snapshot = json.loads((dest / "public/ledgers/snapshot.json").read_text(encoding="utf-8"))
+            self.assertEqual(snapshot["citations"], records)
+            subprocess.run(["node", "scripts/editorial.mjs", "prepare", "mixed", "check"],
+                           check=True, cwd=dest)
+            for file in ("proposals.json", "sources.json"):
+                self.assertEqual((dest / "check" / file).read_bytes(), (dest / "work" / file).read_bytes())
+
     def test_editorial_packet_isolated_branch_retry_and_local_validation(self):
         from ingest_editorial import _push_branch
         from poll_drive_outbox import parse_outbox_filename_meta

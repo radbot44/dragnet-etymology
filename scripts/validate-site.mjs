@@ -22,7 +22,7 @@
  */
 
 import * as claimDesk from '../src/lib/claimEditorial.mjs';
-import { loadEditorial } from '../src/lib/citationEditorial.mjs';
+import * as citationDesk from '../src/lib/citationEditorial.mjs';
 import { validateArticleMarkdown } from './article-validation.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -549,7 +549,7 @@ export function validateSite(rootDir = ROOT) {
   }
 
   try {
-    loadEditorial(rootDir, new Map([...ledgerRecordsBySlug.values()].flatMap(records => [...records])));
+    citationDesk.publishedCopy(rootDir);
   } catch (error) {
     errors.push('[citation editorial] ' + error.message);
   }

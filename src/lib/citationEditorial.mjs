@@ -1,5 +1,14 @@
 import { digest, fields, prose, requireThat, editorialBatch } from './editorialBatch.mjs';
+import { editorialSources } from './editorialSources.mjs';
 export { digest } from './editorialBatch.mjs';
+
+export function catalog(root) {
+  return editorialSources(root).citations;
+}
+
+export function publishedCopy(root, sources = catalog(root)) {
+  return loadEditorial(root, sources);
+}
 
 export function checkProposal(row, citation, historical = false) {
   fields(row, ['id','source','decision','changes','show_note','flag'], 'proposal');
