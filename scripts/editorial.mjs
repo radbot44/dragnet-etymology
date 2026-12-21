@@ -19,7 +19,7 @@ function save(file, data) {
   fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n', { flag: 'wx' });
 }
 
-function citationCatalog(root) {
+export function citationCatalog(root) {
   const dir = path.join(root, 'public/ledgers');
   const sources = new Map();
   for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {

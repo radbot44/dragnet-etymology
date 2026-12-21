@@ -33,13 +33,19 @@ class PublicationTests(unittest.TestCase):
         from prepare_editorial_kit import prepare_kit
         from poll_drive_outbox import parse_outbox_filename_meta
         root = Path(__file__).resolve().parents[1]
-        for batch in ("claims-wave-1", "wave-1"):
+        for batch in ("claims-wave-1", "wave-1", "claims-wave-2", "wave-3"):
             with self.subTest(batch=batch), TemporaryDirectory() as tmp:
                 dest = Path(tmp)
                 kit = dest / "kit.zip"
                 prepare_kit(root, batch, kit)
                 with ZipFile(kit) as archive:
                     archive.extractall(dest)
+                guide = (dest / "README.md").read_text(encoding="utf-8")
+                ids = json.loads((dest / "editorial/assignments" / f"{batch}.json").read_text())
+                self.assertIn(f"({len(ids)} records)", guide)
+                self.assertIn(f"work/editorial__{batch}.outbox.json", guide)
+                self.assertNotIn("<batch>", guide)
+                self.assertNotIn("## Repository operation", guide)
                 subprocess.run(["node", "scripts/editorial.mjs", "prepare", batch, "snapshot"],
                                check=True, cwd=dest)
                 for filename in ("proposals.json", "sources.json"):

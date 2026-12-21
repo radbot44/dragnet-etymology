@@ -1,14 +1,16 @@
 # DRAgNEt claim copy desk
 
-## Wave 1
+## Assignment
 
-Work from the frozen roster in `editorial/assignments/claims-wave-1.json`. It covers a principal claim for each published investigation, all ten claim types, the disputed readings, a transmission hypothesis, and a sample of slip claims. Use only the assigned IDs. The kit contains the public record snapshots, a source guide, and an empty proposal form. Node.js 22 is sufficient. Run commands from the extracted kit root. No package installation, credentials, or research-system access is needed.
+You may divide the roster among writers. Merge proposals into one form before generating reviews. Keep each record with an independent reviewer who can inspect its sources. Hold research corrections for the final pass. Never change the evidence to make an edit pass validation.
+
+Work from the frozen roster in `editorial/assignments/<batch>.json`. Use only the assigned IDs. The kit contains the public record snapshots, a source guide, and an empty proposal form. Node.js 22 is sufficient. Run commands from the extracted kit root. No package installation, credentials, or research-system access is needed.
 
 The assignment is editorial. Preserve each proposition, evidence link, assessment, review status, date precision, transcription and fingerprint. Do not change ledgers, create new research, modify schedules, upload scans or run a case publishing job. Editorial approval cannot grant scientific review status.
 
 ## Read and write
 
-Use `work/sources.json`. Each item has a claim, its directly linked citations and premise claims in evidence order, the page URL and any hosted plate URLs. Read the statement, rationale, boundaries, limitations, review findings, and reasons for each link. Inspect relevant scans through `image_urls` and external originals through `source_url`. Distinguish the printed date from a catalog date. Do not claim an inspection you couldn't make.
+Use `work/sources.json`. Each item has a claim, its directly linked citations and premise claims in evidence order, the page URL and any hosted plate URLs. Read the statement, rationale, boundaries, limitations, review findings, and reasons for each link. Inspect relevant scans through `image_urls` and external originals through `source_url`. Distinguish the printed date from a catalog date. Check that each highlight shows the cited passage and that the evidence links support the exact assertion. Flag missing support or a mismatched crop. Do not claim an inspection you couldn't make.
 
 In `work/proposals.json`, set `writer` to the actual writer or coordinating editorial team. Preserve the batch name, every ID and every source digest. Keep one proposal per assigned claim.
 
@@ -64,10 +66,10 @@ If a row needs revision, save the old reviews under a different filename and reg
 
 ```sh
 node scripts/editorial.mjs pack work
-node scripts/editorial.mjs check work/editorial__claims-wave-1.outbox.json
+node scripts/editorial.mjs check work/editorial__<batch>.outbox.json
 ```
 
-Return only `work/editorial__claims-wave-1.outbox.json` and a short report listing decision totals and flagged IDs. Use the normal Drive outbox only after the new poller and Worker are deployed. Otherwise return the file directly to the coordinator. Stop after Wave 1.
+Return only `work/editorial__<batch>.outbox.json` in this conversation, with the edit, keep and flag totals and each flagged ID and reason. Do not submit to Drive, open a pull request or publish. Stop after this batch.
 
 ## Repository operations
 

@@ -7,6 +7,15 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
 
 
+def kit_instructions(root: Path, kind: str, batch: str, count: int) -> str:
+    guide = (root / f"docs/{kind}-editorial.md").read_text(encoding="utf-8")
+    instructions, separator, _ = guide.partition("\n## Repository operation")
+    if not separator or "editorial__<batch>.outbox.json" not in instructions:
+        raise ValueError(f"Missing kit instructions for {kind}")
+    heading = f"## Assignment for `{batch}` ({count} records)"
+    return instructions.replace("## Assignment", heading, 1).replace("<batch>", batch)
+
+
 def prepare_kit(root: Path, batch: str, destination: Path) -> None:
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -28,7 +37,7 @@ def prepare_kit(root: Path, batch: str, destination: Path) -> None:
                          "src/lib/editorialBatch.mjs", "src/lib/claimEditorial.mjs", "scripts/workspace-hygiene.mjs",
                          "src/lib/citationEditorial.mjs", f"editorial/assignments/{batch}.json"]:
                 archive.write(root / name, name)
-            archive.write(root / f"docs/{kind}-editorial.md", "README.md")
+            archive.writestr("README.md", kit_instructions(root, kind, batch, len(records)))
             for name in ["sources.json", "proposals.json"]:
                 archive.write(work / name, "work/" + name)
             archive.writestr("public/ledgers/snapshot.json", json.dumps({"citations": list(citations.values())}))
