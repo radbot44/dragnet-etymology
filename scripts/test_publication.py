@@ -1,5 +1,8 @@
 """Regression checks for Gemini outbox uploads and publication comparisons."""
 import hashlib
+import shutil
+import subprocess
+import sys
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -704,7 +707,27 @@ reuseKit:
 Verified 32 years earlier via CERT-9100-101 (CLM-9100-001) against CERT-9100-102.
 """
 
-        def build_bundle(dest_zip: Path, *, case_md_text: str, audit_text: str, att_ver_level: str) -> None:
+        article = """---
+title: The unexpected testword
+deck: A printer left a clue.
+caseSlug: testword
+headword: testword
+author: Joshua Callahan
+authorCitation: 'Callahan, Joshua'
+pubDate: '2026-12-20'
+heroCertId: CERT-9100-101
+featuredCertIds: [CERT-9100-101]
+claimRefs: [CLM-9100-001]
+atAGlanceStrip:
+  - {year: '1888', label: First, detail: Gazette, certId: CERT-9100-101}
+  - {year: '1920', label: Later, detail: Dictionary, certId: CERT-9100-102}
+---
+The [Gazette](/citations/cert-9100-101/) predates the [dictionary](/citations/cert-9100-102/).
+Look closely at the [column](/citations/cert-9100-101/).
+"""
+
+        def build_bundle(dest_zip: Path, *, case_md_text: str, audit_text: str, att_ver_level: str,
+                         story=None, open_pr=True, include_scan=True) -> None:
             citations = [
                 {
                     "id": cid,
@@ -717,6 +740,7 @@ Verified 32 years earlier via CERT-9100-101 (CLM-9100-001) against CERT-9100-102
                     "date_display": "May 1, 1888",
                     "record_type": "attestation",
                     "verification_level": att_ver_level,
+                    "masthead_date_verified": True,
                     "short_gloss": "target lexical sense",
                     "source_publication": "Test Gazette",
                     "source_archive": "Internet Archive",
@@ -821,7 +845,7 @@ Verified 32 years earlier via CERT-9100-101 (CLM-9100-001) against CERT-9100-102
                             "provisional_block": 9100,
                             "agent_name": "gemini-scheduled-redteam",
                             "next_status": "STAGE_B_PACK_READY",
-                            "open_draft_pr": True,
+                            "open_draft_pr": open_pr,
                         }
                     ),
                 )
@@ -831,7 +855,10 @@ Verified 32 years earlier via CERT-9100-101 (CLM-9100-001) against CERT-9100-102
                 zf.writestr("audit_report.md", audit_text)
                 zf.writestr("monograph.md", "# Testword Monograph\n\nClean public monograph prose.\n")
                 zf.writestr("oed_slips.md", "# OED Submission Slip\n\n1888 May 1 Test Gazette p. 2.\n")
-                zf.writestr(f"scans/{cid}.webp", plate)
+                if story is not None:
+                    zf.writestr("article.md", story)
+                if include_scan:
+                    zf.writestr(f"scans/{cid}.webp", plate)
 
         def make_mock_client():
             c = McpBatchClient.__new__(McpBatchClient)
@@ -848,6 +875,8 @@ Verified 32 years earlier via CERT-9100-101 (CLM-9100-001) against CERT-9100-102
                 recorded.append((name, args))
                 if name == "get_target_brief":
                     return {"latest_run": {"run_id": "RUN-9100-testword", "block_number": 9100, "status": "AWAITING_AUDIT"}}
+                if name == "save_run_artifacts_and_advance":
+                    return {"article_saved": bool(args.get("article_markdown"))}
                 if name == "open_case_pull_request":
                     return {"pr_number": 165}
                 return {}
@@ -855,7 +884,7 @@ Verified 32 years earlier via CERT-9100-101 (CLM-9100-001) against CERT-9100-102
             c.call_tool = call
             return c, recorded
 
-        with TemporaryDirectory() as directory:
+        with TemporaryDirectory(dir=repo_root) as directory:
             root = Path(directory)
 
             # 1. Workspace path in audit_report.md fails pre-flight with zero MCP calls
@@ -922,6 +951,108 @@ Verified 32 years earlier via CERT-9100-101 (CLM-9100-001) against CERT-9100-102
             res_ok = process_local_bundle(b_clean, client_ok, repo_root, root / "stage_ok")
             self.assertEqual(res_ok["pull_request"]["pr_number"], 165)
             self.assertEqual(calls_ok[-1][0], "open_case_pull_request")
+
+            # Validate each article before taking the review lock, uploading or upserting.
+            def story_bundle(story, **options):
+                path = root / "with_story.dragnet.zip"
+                build_bundle(path, case_md_text=valid_frontmatter, audit_text="Clean audit.",
+                             att_ver_level="agent_verified", story=story, **options)
+                return path
+
+            for bad, reason in [
+                ("", "Empty article"),
+                (article.replace("atAGlanceStrip:", "wrongKey:"), "atAGlanceStrip"),
+                (article.replace("CLM-9100-001", "CLM-9100-999"), "claimRefs"),
+                (article.replace("cert-9100-102", "cert-9100-999"), "cert-9100-999"),
+                (article.replace("featuredCertIds: [CERT-9100-101]", "featuredCertIds: [CERT-9100-102]"), "featuredCertIds"),
+                (article + " Raw CLM-9100-001", "raw claim"),
+            ]:
+                with self.subTest(reason=reason):
+                    client, calls = make_mock_client()
+                    with self.assertRaisesRegex(ValueError, reason):
+                        process_local_bundle(story_bundle(bad), client, repo_root, root / "bad_story")
+                    self.assertEqual(calls, [])
+                    client.session.post.assert_not_called()
+
+            # The production CLI must package the exact validated story only in the final volume.
+            with ZipFile(story_bundle(article)) as zf:
+                zf.extractall(root / "inputs")
+            inputs = root / "inputs"
+            out = root / "packed.dragnet.zip"
+            cmd = [
+                sys.executable, str(repo_root / "scripts" / "10_dragnet_batch_sync.py"), "pack-outbox-pass2",
+                "--case-slug", "testword", "--agent-name", "auditor", "--target-id", "TGT-910",
+                "--run-id", "RUN-9100-testword", "--case-md-file", str(inputs / "case.md"),
+                "--claims-json-file", str(inputs / "claims.json"), "--article-md-file", str(inputs / "article.md"),
+                "--shard-zips", str(root / "with_story.dragnet.zip"), "--out", str(out),
+                "--scratch-dir", str(root / "pack-work"),
+            ]
+            for bad in (article + " Raw CERT-9100-101", article.replace("CLM-9100-001", "CLM-9100-999")):
+                (inputs / "article.md").write_text(bad, encoding="utf-8")
+                proc = subprocess.run(cmd, capture_output=True, text=True)
+                self.assertNotEqual(proc.returncode, 0)
+                self.assertIn("article.md failed", proc.stderr)
+                self.assertFalse(out.exists())
+            (inputs / "article.md").write_text(article, encoding="utf-8")
+            proc = subprocess.run(cmd, capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            with ZipFile(out) as zf:
+                self.assertEqual(zf.read("article.md").decode(), article)
+                self.assertIn("article.md", json.loads(zf.read("outbox_job.json"))["included_artifacts"])
+            client, calls = make_mock_client()
+            process_local_bundle(out, client, repo_root, root / "deferred")
+            self.assertEqual(calls[-1][0], "save_run_artifacts_and_advance")
+            self.assertEqual(calls[-1][1]["article_markdown"], article)
+            for stage in ("preflight_val", "postupsert_val"):
+                self.assertEqual((root / "deferred" / stage / "src/content/articles/testword.md").read_text(), article)
+
+            # Run the scheduled command with a relative checkout and the reconciled claim file.
+            checkout = root / "deferred" / "preflight_val"
+            for source in ("scripts/validate_claims.py", "scripts/validate-claims.mjs",
+                           "scripts/workspace-hygiene.mjs", "src/lib/scan-fingerprints.mjs",
+                           "scripts/validate-article.mjs", "scripts/article-validation.mjs",
+                           "src/lib/article-schema.mjs"):
+                (checkout / source).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(repo_root / source, checkout / source)
+            staged = cmd + ["--repo-dir", str(checkout.relative_to(root))]
+            staged[staged.index("--claims-json-file") + 1] = str(checkout / "public/claims/testword.json")
+            scheduled = subprocess.run(staged, cwd=root, capture_output=True, text=True)
+            self.assertEqual(scheduled.returncode, 0, scheduled.stderr)
+
+            split = subprocess.run(cmd + ["--max-volume-bytes", "181000"], capture_output=True, text=True)
+            self.assertEqual(split.returncode, 0, split.stderr)
+            volumes = json.loads(split.stdout)["volumes"]
+            self.assertGreater(len(volumes), 1)
+            for i, volume in enumerate(volumes):
+                with ZipFile(volume["path"]) as zf:
+                    self.assertEqual("article.md" in zf.namelist(), i == len(volumes) - 1)
+
+            # An older Worker may silently ignore new input fields. Never drop a story on retry.
+            client, calls = make_mock_client()
+            client.call_tool = Mock(return_value={"latest_run": {
+                "run_id": "RUN-9100-testword", "block_number": 9100, "status": "STAGE_B_PACK_READY",
+            }})
+            with self.assertRaisesRegex(RuntimeError, "no saved Word Story"):
+                process_local_bundle(story_bundle(article), client, repo_root, root / "missing-saved")
+            self.assertEqual(client.call_tool.call_count, 1)
+
+            # A previous scan volume may have been assigned a different block by the Worker.
+            client, calls = make_mock_client()
+            prior = client.call_tool
+            def remapped(name, args, request_id):
+                if name == "get_target_brief":
+                    return {"latest_run": {"run_id": "RUN-12000-testword", "block_number": 12000,
+                                           "status": "AUDITING_REDTEAM"},
+                            "existing_citations": [{"id": "CERT-12000-101", "scan_bytes": len(plate),
+                                "scan_sha256": digest, "scan_hosted_path": published.replace("9100", "12000")}]}
+                return prior(name, args, request_id)
+            client.call_tool = remapped
+            client.fetch_public_scan_entry = Mock(return_value={"bytes": len(plate), "sha256": digest})
+            process_local_bundle(story_bundle(article, include_scan=False), client, repo_root, root / "remapped")
+            self.assertEqual(calls[-2][1]["article_markdown"], article.replace("9100", "12000"))
+            self.assertEqual(calls[-1][0], "open_case_pull_request")
+            self.assertNotIn("article_markdown", calls[-1][1])
+            client.session.post.assert_not_called()
 
 
 if __name__ == "__main__":

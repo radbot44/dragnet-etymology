@@ -2,7 +2,7 @@
 /**
  * validate-site.mjs (DRAgNEt v3 + Claim Architecture v1.0 + Article View v4.3.1)
  * ------------------------------------------------------------------------------
- * Zero-dependency Node.js validator executed automatically before/during `astro build`
+ * Node.js validator executed automatically before/during `astro build`
  * (including inside Cloudflare Workers Builds, GitHub Actions, and local `npm run build`).
  *
  * Enforces:
@@ -21,6 +21,7 @@
  *   6. Claim-Level Architecture v1.0: Delegates to validateClaims() across public/claims/*.json.
  */
 
+import { validateArticleMarkdown } from './article-validation.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -65,7 +66,6 @@ const REQUIRED_NESTED_OBJECT_KEYS = {
   originHypothesis: ['label', 'summary', 'boundaryNote'],
   reuseKit: ['wikipediaPrimaryRef', 'wikipediaGuidance', 'wiktionaryQuote', 'adsLDispatch', 'oedSlipSummary'],
 };
-const VERIFIED_LEVELS = new Set(['agent_verified', 'human_verified', 'externally_recognized']);
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 const WORKSPACE_LEAK_RE = new RegExp(
@@ -90,7 +90,6 @@ const DECIMAL_YEAR_RE = /(?:-?\b\d+\.\d+\s*(?:yrs?|years?)\b)/i;
 const CERT_ID_RE = /\bCERT-\d{3,}-\d{3}[A-Za-z]?\b/g;
 const CERT_ID_EXACT_RE = /^CERT-\d{3,}-\d{3}[A-Za-z]?$/;
 const CLAIM_ID_RE = /\bCLM-\d{3,}-\d{3}\b/g;
-const INLINE_CERT_URL_RE = /\/citations\/(cert-\d{3,}-\d{3}[a-z]?)\//gi;
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function walkFiles(dir, exts) {
@@ -181,39 +180,6 @@ export function validateAstroFrontmatterText(fmText, cf) {
     }
   }
   return errs;
-}
-
-function extractFrontmatterList(fmText, key) {
-  const lines = fmText.split(/\r?\n/);
-  const out = [];
-  let inList = false;
-  for (const line of lines) {
-    if (!inList) {
-      const m = line.match(new RegExp(`^${key}:\\s*(.*)$`));
-      if (m) {
-        const inline = m[1].trim();
-        if (inline.startsWith('[') && inline.endsWith(']')) {
-          const inner = inline.slice(1, -1).trim();
-          if (inner) {
-            for (const part of inner.split(',')) {
-              const cleaned = part.trim().replace(/^['"]|['"]$/g, '');
-              if (cleaned) out.push(cleaned);
-            }
-          }
-          return out;
-        }
-        inList = true;
-      }
-      continue;
-    }
-    if (/^\s*-\s+/.test(line)) {
-      const item = line.replace(/^\s*-\s+/, '').trim().replace(/^['"]|['"]$/g, '');
-      if (item && !item.includes(':')) out.push(item);
-    } else if (/^\S/.test(line)) {
-      break;
-    }
-  }
-  return out;
 }
 
 export function detectReprintCycles(reprintParentByCertId) {
@@ -587,127 +553,17 @@ export function validateSite(rootDir = ROOT) {
   for (const af of articleFiles) {
     const ap = path.join(articlesDir, af);
     const artSlug = path.basename(af, '.md');
-    const label = `articles/${af}`;
-    const raw = fs.readFileSync(ap, 'utf-8');
-    if (!raw.startsWith('---')) {
-      errors.push(`${label}: Missing YAML frontmatter block`);
+    const ledgerSlug = caseLedgerBySlug.get(artSlug);
+    const records = ledgerRecordsBySlug.get(ledgerSlug);
+    if (!records) {
+      errors.push(`articles/${af}: No matching Case File for '${artSlug}'`);
       continue;
     }
-    const endIdx = raw.indexOf('\n---', 3);
-    if (endIdx === -1) {
-      errors.push(`${label}: Unclosed YAML frontmatter block`);
-      continue;
+    const active = new Set();
+    for (const [id, claim] of globalClaimStatusById) {
+      if (claim.case_slug === artSlug && claim.lifecycle_status === 'active') active.add(id);
     }
-    const fmText = raw.slice(4, endIdx);
-    const bodyText = raw.slice(endIdx + 4);
-    const caseSlug = extractFrontmatterField(fmText, 'caseSlug');
-    if (caseSlug !== artSlug) {
-      errors.push(`${label}: caseSlug '${caseSlug}' must match filename slug '${artSlug}'`);
-      continue;
-    }
-    const ledgerSlug = caseLedgerBySlug.get(caseSlug);
-    if (!ledgerSlug || !ledgerRecordsBySlug.has(ledgerSlug)) {
-      errors.push(`${label}: caseSlug '${caseSlug}' has no matching Case File in src/content/cases/${caseSlug}.md`);
-      continue;
-    }
-    const recordMap = ledgerRecordsBySlug.get(ledgerSlug);
-
-    const authorCite = extractFrontmatterField(fmText, 'authorCitation');
-    if (!authorCite.includes(',')) {
-      errors.push(`${label}: authorCitation '${authorCite}' must use 'Last, First' format`);
-    }
-    if (RAW_SCORE_RE.test(raw)) {
-      errors.push(`${label}: Contains raw 4-decimal harness score; remove uncalibrated string scores from public prose`);
-    }
-    if (DECIMAL_YEAR_RE.test(raw)) {
-      const m = raw.match(DECIMAL_YEAR_RE);
-      errors.push(`${label}: Uses decimal years ('${m[0]}'); express antedatings in years, months, and days`);
-    }
-
-    // Prose cleanliness gate: article body must not leak raw CERT-* or CLM-* identifiers into visible sentences
-    const bodyCertLeaks = bodyText.match(CERT_ID_RE) || [];
-    if (bodyCertLeaks.length > 0) {
-      errors.push(
-        `${label}: Article prose body contains raw citation ID '${bodyCertLeaks[0]}'; use quiet lowercase /citations/cert-.../ inline links instead`
-      );
-    }
-    const bodyClaimLeaks = bodyText.match(CLAIM_ID_RE) || [];
-    if (bodyClaimLeaks.length > 0) {
-      errors.push(
-        `${label}: Article prose body contains raw claim ID '${bodyClaimLeaks[0]}'; keep CLM-* references in frontmatter claimRefs`
-      );
-    }
-
-    const heroCertId = extractFrontmatterField(fmText, 'heroCertId');
-    if (!heroCertId) {
-      errors.push(`${label}: Missing frontmatter field 'heroCertId'`);
-    } else {
-      const hc = recordMap.get(heroCertId);
-      if (!hc) {
-        errors.push(`${label}: heroCertId '${heroCertId}' does not exist in ${ledgerSlug}.json`);
-      } else {
-        if (!VERIFIED_LEVELS.has(hc.verification_level)) {
-          errors.push(`${label}: heroCertId '${heroCertId}' must be verified (got '${hc.verification_level}')`);
-        }
-        if (!hc.scan?.hosted_path) {
-          errors.push(`${label}: heroCertId '${heroCertId}' must have a hosted pre-1931 R2 scan`);
-        }
-      }
-    }
-
-    const featuredCertIds = extractFrontmatterList(fmText, 'featuredCertIds');
-    for (const fcid of featuredCertIds) {
-      const fc = recordMap.get(fcid);
-      if (!fc) {
-        errors.push(`${label}: featuredCertIds entry '${fcid}' does not exist in ${ledgerSlug}.json`);
-      } else {
-        if (!VERIFIED_LEVELS.has(fc.verification_level)) {
-          errors.push(`${label}: featuredCertIds entry '${fcid}' must be verified (got '${fc.verification_level}')`);
-        }
-        if (!fc.scan?.hosted_path) {
-          errors.push(`${label}: featuredCertIds entry '${fcid}' must have a hosted pre-1931 R2 scan`);
-        }
-      }
-    }
-
-    const fmCertIds = new Set(fmText.match(CERT_ID_RE) || []);
-    for (const cid of [...fmCertIds].sort()) {
-      const rec = recordMap.get(cid);
-      if (!rec) {
-        errors.push(`${label}: Frontmatter references citation '${cid}' absent from ${ledgerSlug}.json`);
-      } else if (!VERIFIED_LEVELS.has(rec.verification_level)) {
-        errors.push(`${label}: Frontmatter citation '${cid}' must be verified (got '${rec.verification_level}')`);
-      }
-    }
-
-    const inlineUrlMatches = [...bodyText.matchAll(INLINE_CERT_URL_RE)];
-    if (inlineUrlMatches.length < 3) {
-      errors.push(`${label}: Article body must include at least 3 inline /citations/cert-.../ source links`);
-    }
-    for (const m of inlineUrlMatches) {
-      const cid = m[1].toUpperCase();
-      const rec = recordMap.get(cid);
-      if (!rec) {
-        errors.push(`${label}: Inline link '${m[0]}' does not resolve to a citation in ${ledgerSlug}.json`);
-      } else if (!VERIFIED_LEVELS.has(rec.verification_level)) {
-        errors.push(`${label}: Inline-linked citation '${cid}' must be verified (got '${rec.verification_level}')`);
-      }
-    }
-
-    const claimRefs = extractFrontmatterList(fmText, 'claimRefs');
-    if (claimRefs.length === 0) {
-      errors.push(`${label}: Frontmatter 'claimRefs' must list at least 1 active CLM-* proposition`);
-    }
-    for (const clmId of claimRefs) {
-      const clmMeta = globalClaimStatusById.get(clmId);
-      if (!clmMeta) {
-        errors.push(`${label}: claimRefs entry '${clmId}' is absent from public/claims/*.json`);
-      } else if (clmMeta.case_slug !== caseSlug) {
-        errors.push(`${label}: claimRefs entry '${clmId}' belongs to '${clmMeta.case_slug}', not '${caseSlug}'`);
-      } else if (clmMeta.lifecycle_status !== 'active') {
-        errors.push(`${label}: claimRefs entry '${clmId}' is not active (lifecycle_status='${clmMeta.lifecycle_status}')`);
-      }
-    }
+    errors.push(...validateArticleMarkdown(fs.readFileSync(ap, 'utf8'), artSlug, records, active));
   }
 
   const allowEmptyClaims = caseFiles.length < 18 && claimFiles.length === 0;
@@ -757,7 +613,11 @@ export function validateSite(rootDir = ROOT) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const res = validateSite(ROOT);
+  const args = process.argv.slice(2);
+  if (args.length && (args[0] !== '--root' || args.length !== 2)) {
+    throw new Error('Usage: node scripts/validate-site.mjs [--root path]');
+  }
+  const res = validateSite(args.length ? path.resolve(args[1]) : ROOT);
   if (!res.ok) {
     console.error(`VALIDATION FAILED with ${res.errors.length} error(s):`);
     for (const e of res.errors) console.error(`  - ${e}`);

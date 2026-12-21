@@ -7,6 +7,8 @@
  * fingerprinting, and sanitization rules to scripts/validate_claims.py.
  */
 
+import { findWorkspaceOrDriveLeak } from './workspace-hygiene.mjs';
+export { findWorkspaceOrDriveLeak };
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -237,37 +239,6 @@ const PARTIAL_ISO_DATE_RE = /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/;
 
 const FORBIDDEN_SCORE_KEY_RE =
   /(?:confidence|probability|likelihood|certainty_score|bayesian|posterior|prior_score|slpl_score|jw_score)/i;
-const WORKSPACE_LEAK_RE = new RegExp(
-  [
-    'drive[.]google[.]com',
-    'docs[.]google[.]com',
-    'googledrive[:][/][/]',
-    'workspace[_]drive[_]folder[_]id',
-    'evidence[_]scans[_]folder[_]id',
-    'scan[_]evidence[_]drive[_]id',
-    '\\bDrive\\s+ID\\b',
-    '[/]working[_]dir[/]',
-    '[/]home[/]spark[/]',
-    '\\bwt-agent-\\d+\\b',
-    '\\bc_[0-9a-f]{12,}\\b',
-  ].join('|'),
-  'i'
-);
-const RAW_GDRIVE_ID_RE =
-  /(?<![A-Za-z0-9_/-])(?:1[A-Za-z0-9_-]{27,49}|0B[A-Za-z0-9_-]{26,48})(?![A-Za-z0-9_/-])/g;
-
-export function findWorkspaceOrDriveLeak(text) {
-  const m = String(text ?? '').match(WORKSPACE_LEAK_RE);
-  if (m) return m[0];
-  for (const gm of String(text ?? '').matchAll(RAW_GDRIVE_ID_RE)) {
-    const tok = gm[0];
-    if (/[A-Z]/.test(tok) && /[a-z]/.test(tok) && /\d/.test(tok)) {
-      return tok;
-    }
-  }
-  return null;
-}
-
 function walkCheckedTextFiles(dirPath) {
   const out = [];
   if (!fs.existsSync(dirPath)) return out;

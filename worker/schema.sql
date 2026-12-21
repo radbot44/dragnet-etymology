@@ -81,6 +81,7 @@ CREATE TABLE IF NOT EXISTS runs (
   monograph_markdown TEXT,
   audit_report_markdown TEXT,
   case_markdown TEXT,
+  article_markdown TEXT,
   oed_slips_markdown TEXT,
   claims_json TEXT,
   prior_art_baselines_json TEXT NOT NULL DEFAULT '{}',

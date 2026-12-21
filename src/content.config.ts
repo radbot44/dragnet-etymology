@@ -1,3 +1,4 @@
+import { articleSchema } from './lib/article-schema.mjs';
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
@@ -92,41 +93,7 @@ const cases = defineCollection({
 
 const articles = defineCollection({
   loader: glob({ base: './src/content/articles', pattern: '**/*.md' }),
-  schema: z.object({
-    title: z.string(),
-    deck: z.string(),
-    caseSlug: z.string(),
-    headword: z.string(),
-    pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
-    author: z.string().default('Joshua Callahan'),
-    authorCitation: z.string().default('Callahan, Joshua'),
-    readingMinutes: z.number().int().positive().default(4),
-    heroCertId: z.string(),
-    featuredCertIds: z.array(z.string()).default([]),
-    claimRefs: z.array(z.string()).min(1),
-    atAGlanceStrip: z
-      .array(
-        z.object({
-          year: z.string(),
-          label: z.string(),
-          detail: z.string(),
-          certId: z.string().optional(),
-          isBaseline: z.boolean().default(false),
-        })
-      )
-      .min(2),
-    mythsTested: z
-      .array(
-        z.object({
-          title: z.string(),
-          verdict: z.string(),
-          summary: z.string(),
-          certId: z.string(),
-        })
-      )
-      .default([]),
-  }),
+  schema: articleSchema,
 });
 
 export const collections = { cases, articles };

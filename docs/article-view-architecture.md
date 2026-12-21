@@ -15,7 +15,33 @@ The **Article View (`src/content/articles/<slug>.md`)** adds a parallel, plain-E
    - Homepage case cards display an `Article + Monograph` badge and a `"Readable articles first"` sort mode.
    - `/rss.xml` serves the readable Article prose when present, with direct footer links to `?view=monograph` and `?view=slips`.
 
-## Authoring a New Word Story (Pass 4 Editorial Desk)
+## Daily case publication
+
+Use the [Word Story editorial standards](word-story-editorial-standards.md) for both new cases and backfills. The canonical packer is `scripts/10_dragnet_batch_sync.py`. Pass 1 can use the standalone Python file. For daily editorial packaging, use one complete repository snapshot from `main`, Python 3, Node 22 and `npm ci`. Keep private schedules and outbox configuration outside Git.
+
+After the blind audit locks the evidence, a dedicated writer drafts `article.md`. An independent Pass 3 reviewer checks both manuscripts. Stage the approved files, ledgers, claims and scan metadata together in the checkout. Run the full validators below. From the checkout root, with the approved files in `$packet`, package the final submission.
+
+```bash
+python3 scripts/10_dragnet_batch_sync.py pack-outbox-pass2 \
+  --target-id "$target" --run-id "$run" --case-slug "$slug" --agent-name "$reviewer" \
+  --shard-zips "$packet"/shards/*.zip --repo-dir . \
+  --case-md-file "$packet/case.md" --article-md-file "$packet/article.md" \
+  --monograph-md-file "$packet/monograph.md" --claims-json-file "$packet/claims.json" \
+  --audit-md-file "$packet/audit_report.md" --oed-md-file "$packet/oed_slips.md" \
+  --next-status STAGE_B_PACK_READY --open-draft-pr --out "$packet/pass2__${run}.dragnet.zip"
+```
+
+Upload the resulting volumes in order. Only the final volume carries the manuscripts. Legacy case-only submissions remain valid. If evidence needs more work, use `NEEDS_PHASE_2` and omit both the article and PR flags. To defer publication of a completed packet, omit `--open-draft-pr`. Never request publication during an embargo.
+
+For bundles with a story, the poller stages the case and article together for Python and Node validation before mutating the submitted run or uploading its scans. It reconciles provisional identifiers, including lowercase links, and repeats the checks with the final evidence. The Worker verifies the story against the run and saves it with the case. Opening a PR rechecks the stored story against current evidence. Retry a failed GitHub operation with `open_case_pull_request` and the same run ID. If storage was never confirmed, inspect the run and recover the approved manuscript before requesting a PR.
+
+### Deployment order
+
+1. Check `PRAGMA table_info(runs)` on the target database. For an existing database missing `article_markdown`, apply [migration 0005](../worker/migrations/0005_run_article_markdown.sql) once before deploying the Worker. Fresh databases created from `worker/schema.sql` already include the column.
+2. Deploy the matching Worker and repository poller. Confirm a test packet saves the story, opens one draft containing both manuscripts and retains the story on retry.
+3. Enable the revised scheduled prompts only after those checks pass. The noon job keeps gathering evidence. The afternoon job adds writing and independent review. If the checkout or validator dependencies are unavailable, hold the packet and report the failure.
+
+## Backfilling an already published case (Pass 4 Editorial Desk)
 
 1. **Generate the Closed-World Editorial Brief**:
    ```bash
@@ -37,14 +63,14 @@ The **Article View (`src/content/articles/<slug>.md`)** adds a parallel, plain-E
    npm run build
    ```
 
-## 5. Zero-Zip Automated Publishing (Hub MCP & 5-Minute Drive Outbox)
+## Hub publication and the Drive outbox
 
 Once deployed, plain-English Word Stories never require manual `.zip` downloads:
 
 1. **Hub MCP (`dragnet.tch.one/mcp`) & REST API (`/api/v1/articles/*`)**:
    - `get_article_brief` (`GET /api/v1/articles/{caseSlug}/brief`): Compiles the closed-world Pass 4 Editorial Brief (`active_claims`, `verified_attestations` with `/citations/cert-.../` links and R2 proof scan paths, `verified_contextual_and_hypotheses`, `verified_rejected_leads`, and hygiene rules) from static assets or GitHub `main`.
    - `publish_articles` (`POST /api/v1/articles/publish`): Validates 1..25 `src/content/articles/<slug>.md` files against the live `public/ledgers/<slug>.json` and `public/claims/<slug>.json` on `main` before touching Git, then either opens a GitHub Pull Request (`mode: "pr"`, default) or fast-forwards `main` (`mode: "commit"`).
-   - `open_case_pull_request`: Accepts optional `article_markdown` to bundle `src/content/articles/<slug>.md` directly inside a Pass 2 Case PR.
+   - `save_run_artifacts_and_advance` persists `article_markdown` on the final case submission. `open_case_pull_request` uses the saved story by default and accepts an explicit validated article for legacy callers.
 2. **Google Drive Outbox (`scripts/poll_drive_outbox.py` + `scripts/pack_article_outbox.py`)**:
    - Drop either a single raw `<slug>.article.md` file or a batch `articlepack__<batch_id>.articlepack.zip` archive into the configured `dragnet_outbox` folder.
-   - Within 5 minutes, GitHub Actions pulls `main`, runs `validate_submission.py` and `validate-site.mjs` (rolling back on any error), commits `src/content/articles/<slug>.md`, pushes straight to `main` (or opens a PR if `mode: "pr"`), and moves the outbox item to `processed/`.
+   - On the next successful poll, GitHub Actions pulls `main`, runs `validate_submission.py` and `validate-site.mjs` (rolling back on any error), commits `src/content/articles/<slug>.md`, pushes straight to `main` (or opens a PR if `mode: "pr"`), and moves the outbox item to `processed/`.

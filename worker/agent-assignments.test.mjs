@@ -1,5 +1,6 @@
 // Node 22.13+; executes production SQL through a transactional SQLite D1 adapter.
 // Run: node --experimental-strip-types --test worker/agent-assignments.test.mjs
+import { testD1 } from './test-d1.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
@@ -17,19 +18,7 @@ function fixture() {
     sqlite.prepare(`INSERT INTO runs(run_id,block_number,target_id,slug,headword,status,proposer_agent,started_at,updated_at)
       VALUES (?,?,?,?,?,'CLAIMING_DISCOVERY',?,'now','now')`).run('R'+block,block,id,slug,slug,owner);
   }
-  function prepare(sql, args=[]) {
-    return {
-      bind: (...values)=>prepare(sql,values),
-      async run(){ const r=sqlite.prepare(sql).run(...args); return {success:true,meta:{changes:r.changes}}; },
-      async first(){ return sqlite.prepare(sql).get(...args)??null; },
-      async all(){ return {success:true,results:sqlite.prepare(sql).all(...args),meta:{}}; },
-    };
-  }
-  const env = {DB:{prepare,async batch(stmts){
-    sqlite.exec('BEGIN');
-    try { const result=[]; for(const stmt of stmts) result.push(await stmt.run()); sqlite.exec('COMMIT'); return result; }
-    catch(e){sqlite.exec('ROLLBACK');throw e;}
-  }}};
+  const env = {DB: testD1(sqlite)};
   return {sqlite,call:(name,args)=>dispatchAssignmentTool(name,args,env)};
 }
 const request = {run_id:'R100',phase:'proposer',round:1,agent_name:'lead',assignments:[

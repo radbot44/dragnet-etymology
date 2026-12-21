@@ -509,7 +509,7 @@ def reconcile_and_validate_claims(
 ) -> str:
     """Stage an isolated PR-equivalent tree (`public/data/r2-scan-manifest.json`,
     Worker-normalized `public/ledgers/{slug}.json`, `public/claims/{slug}.json`,
-    and `src/content/cases/{slug}.md`), re-stamp claim & fresh non-human review
+    Case File and optional Word Story), re-stamp claim & fresh non-human review
     SHA-256 digests against the normalized citations and real R2 WebP hashes, and
     verify 0 errors via `validate_claims.py`.
     """
@@ -725,13 +725,14 @@ def reconcile_and_validate_claims(
 
     if extra_docs:
         doc_targets = {
+            "article.md": stage_root / "src" / "content" / "articles" / f"{case_slug}.md",
             "monograph.md": stage_root / "docs" / "monographs" / f"{case_slug}_monograph.md",
             "audit_report.md": stage_root / "docs" / "audits" / f"{case_slug}_redteam_audit.md",
             "oed_slips.md": stage_root / "docs" / "oed-slips" / f"{case_slug}.md",
         }
         for key, dest_path in doc_targets.items():
             txt_val = extra_docs.get(key)
-            if txt_val:
+            if txt_val is not None:
                 dest_path.parent.mkdir(parents=True, exist_ok=True)
                 dest_path.write_text(txt_val, encoding="utf-8")
 
@@ -764,21 +765,16 @@ def reconcile_and_validate_claims(
             )
 
     if run_full_submission_validator and case_md_raw:
-        sub_proc = subprocess.run(
-            [
-                sys.executable,
-                str(repo_dir / "scripts" / "validate_submission.py"),
-                "--root",
-                str(stage_root),
-            ],
-            cwd=str(repo_dir),
-            capture_output=True,
-            text=True,
-        )
-        if sub_proc.returncode != 0:
-            raise RuntimeError(
-                f"Staged bundle failed validate_submission.py pre-PR check:\n{sub_proc.stdout}\n{sub_proc.stderr}"
+        validators = [(sys.executable, "validate_submission.py")]
+        if extra_docs and extra_docs.get("article.md") is not None:
+            validators.append(("node", "validate-site.mjs"))
+        for runtime, script in validators:
+            proc = subprocess.run(
+                [runtime, str(repo_dir / "scripts" / script), "--root", str(stage_root)],
+                cwd=repo_dir, capture_output=True, encoding="utf-8",
             )
+            if proc.returncode:
+                raise ValueError(f"Staged bundle failed {script} in {stage_root.name}:\n{proc.stdout}\n{proc.stderr}")
 
     return claims_out
 
@@ -928,6 +924,51 @@ def _extract_existing_scan_paths(brief: Dict[str, Any]) -> Dict[str, str]:
         if cid and isinstance(shost, str) and shost.strip():
             out[cid] = "/" + shost.strip().lstrip("/")
     return out
+
+
+def preview_article_scans(
+    citations: List[Dict[str, Any]],
+    scans_map: Dict[str, Path],
+    preview: Dict[str, Dict[str, Any]],
+    repo_dir: Path,
+    brief: Dict[str, Any],
+    provisional_block: Optional[int],
+    mcp: McpBatchClient,
+) -> None:
+    """Resolve proof from earlier volumes under the provisional IDs used in preflight."""
+    manifest = _load_repo_r2_manifest(repo_dir)
+    existing = {c["id"]: c for c in brief.get("existing_citations") or []}
+    prior_paths = _extract_existing_scan_paths(brief)
+    block = (brief.get("latest_run") or {}).get("block_number")
+    for c in citations:
+        cid = c["id"]
+        hosted = c["scan"]["hosted_path"]
+        if not hosted:
+            continue
+        prefix = f"/scans/{c['case_slug']}/{cid}"
+        if not re.fullmatch(re.escape(prefix) + r"(?:\.[a-f0-9]{64})?\.webp", hosted):
+            raise ValueError(f"{cid}: invalid scan path for article submission")
+        if cid in scans_map:
+            with scans_map[cid].open("rb") as image:
+                header = image.read(12)
+            if header[:4] != b"RIFF" or header[8:12] != b"WEBP":
+                raise ValueError(f"{cid}: invalid packaged WebP")
+            entry = preview[prefix + ".webp"]
+            if hosted not in {prefix + ".webp", prefix + "." + entry["sha256"] + ".webp"}:
+                raise ValueError(f"{cid}: packaged scan digest mismatch")
+            preview[hosted] = entry
+            continue
+        actual_id = cid.replace(f"CERT-{provisional_block}-", f"CERT-{block}-") if block else cid
+        prior = prior_paths.get(actual_id)
+        if not prior:
+            if hosted not in manifest:
+                raise ValueError(f"{cid}: missing packaged or previously uploaded WebP")
+            continue
+        row = existing[actual_id]
+        if row.get("scan_bytes") and row.get("scan_sha256"):
+            preview[hosted] = {"bytes": row["scan_bytes"], "sha256": row["scan_sha256"]}
+        else:
+            preview[hosted] = manifest.get(prior) or mcp.fetch_public_scan_entry(prior)
 
 
 def _try_get_brief_for_slug_or_id(
@@ -1107,6 +1148,8 @@ def process_local_bundle(
         )
     target_id = str(job.get("target_id") or "AUTO").strip().upper()
     case_slug = str(job["case_slug"]).strip().lower()
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", case_slug):
+        raise ValueError("Invalid case_slug in outbox bundle")
     agent_name = str(job["agent_name"])
     role = str(job.get("role") or ("proposer" if stage == "pass1" else "redteam"))
     raw_citations_in = json.loads((work_dir / "citations.json").read_text(encoding="utf-8"))
@@ -1142,6 +1185,17 @@ def process_local_bundle(
     planned_next_status = str(job.get("next_status") or ("AWAITING_AUDIT" if stage == "pass1" else "STAGE_B_PACK_READY"))
     assert_bundle_public_hygiene(texts, citations)
 
+    has_article = texts["article.md"] is not None
+    if "article.md" in (job.get("included_artifacts") or []) and not has_article:
+        raise ValueError("Declared article.md is missing from the bundle.")
+    if has_article:
+        if any(c["case_slug"] != case_slug for c in citations):
+            raise ValueError("Article citation does not belong to the submitted case.")
+        if not repo_dir or stage != "pass2" or planned_next_status != "STAGE_B_PACK_READY":
+            raise ValueError("article.md requires a final Pass 2 bundle and --repo-dir.")
+        if not (texts["article.md"] or "").strip():
+            raise ValueError("Empty article.md in final Pass 2 bundle.")
+
     if repo_dir and stage == "pass2" and planned_next_status == "STAGE_B_PACK_READY":
         if not texts["case.md"]:
             raise ValueError("Bundle schema check failed: Pass 2 STAGE_B_PACK_READY bundle is missing required case.md.")
@@ -1158,6 +1212,12 @@ def process_local_bundle(
                 f"verification_level='discovered': {', '.join(disc_attestations)}"
             )
 
+    # Only inherited plates require a read-only brief before local validation.
+    needs_prior = has_article and any(
+        c["scan"]["hosted_path"] and c["id"] not in scans_map for c in citations
+    )
+    brief = _try_get_brief_for_slug_or_id(mcp, case_slug, target_id) if needs_prior else None
+
     # Pre-flight structural & schema check BEFORE mutating R2 / D1
     if repo_dir and (texts["claims.json"] or texts["case.md"]):
         pf_tid = target_id if re.match(r"^TGT-\d{3,}$", target_id) else "TGT-999"
@@ -1171,6 +1231,8 @@ def process_local_bundle(
                 }
                 for cid, wp in scans_map.items()
             }
+            if has_article:
+                preview_article_scans(pf_cits, scans_map, local_r2_preview, repo_dir, brief or {}, prov_block, mcp)
             reconcile_and_validate_claims(
                 claims_raw=pf_texts["claims.json"] or texts["claims.json"] or "{}",
                 case_md_raw=pf_texts["case.md"],
@@ -1185,7 +1247,7 @@ def process_local_bundle(
                 repo_dir=repo_dir,
                 stage_root=work_dir / "preflight_val",
                 extra_docs=pf_texts,
-                run_full_submission_validator=False,
+                run_full_submission_validator=has_article,
             )
         elif pf_texts["case.md"]:
             vs = _load_validate_submission_module(repo_dir)
@@ -1204,7 +1266,8 @@ def process_local_bundle(
                     "Staged case.md failed Astro content-schema validation:\n - " + "\n - ".join(case_errs)
                 )
 
-    brief = _try_get_brief_for_slug_or_id(mcp, case_slug, target_id, "brief")
+    if not needs_prior:
+        brief = _try_get_brief_for_slug_or_id(mcp, case_slug, target_id)
     existing_scan_paths = _extract_existing_scan_paths(brief) if brief else {}
     t_obj = (brief or {}).get("target") or {}
     auth_target_id = str(t_obj.get("target_id") or (target_id if re.match(r"^TGT-\d{3,}$", target_id) else ""))
@@ -1303,6 +1366,8 @@ def process_local_bundle(
                 "lock_rt",
             )
         elif r_status in {"STAGE_B_PACK_READY", "PR_OPENED"} and job.get("open_draft_pr"):
+            if has_article and not latest_run.get("article_saved"):
+                raise RuntimeError("The ready run has no saved Word Story. Refusing to open an incomplete PR.")
             pr_res = mcp.call_tool(
                 "open_case_pull_request",
                 {"run_id": run_id, "agent_name": agent_name, "draft": bool(job.get("draft", True))},
@@ -1411,6 +1476,8 @@ def process_local_bundle(
         adv_args["dossier_markdown"] = texts["dossier.md"]
     if texts["case.md"]:
         adv_args["case_markdown"] = texts["case.md"]
+    if has_article:
+        adv_args["article_markdown"] = texts["article.md"]
     if texts["monograph.md"]:
         adv_args["monograph_markdown"] = texts["monograph.md"]
     if texts["audit_report.md"]:
@@ -1429,6 +1496,8 @@ def process_local_bundle(
         adv_args["notes"] = job["notes"]
 
     adv_res = mcp.call_tool("save_run_artifacts_and_advance", adv_args, "advance")
+    if has_article and not adv_res.get("article_saved"):
+        raise RuntimeError("Worker did not confirm Word Story storage. Check the Worker migration before retrying.")
     pr_res = None
     if job.get("open_draft_pr") and next_status == "STAGE_B_PACK_READY":
         pr_open_args: Dict[str, Any] = {
@@ -1436,8 +1505,6 @@ def process_local_bundle(
             "agent_name": agent_name,
             "draft": bool(job.get("draft", True)),
         }
-        if texts.get("article.md"):
-            pr_open_args["article_markdown"] = texts["article.md"]
         pr_res = mcp.call_tool("open_case_pull_request", pr_open_args, "pr")
 
     return {

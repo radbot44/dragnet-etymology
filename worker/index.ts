@@ -1,7 +1,7 @@
 /**
  * DRAgNEt Unified Cloudflare Worker Hub (worker/index.ts)
  * =======================================================
- * Single-repo, zero-extra-dependency Worker deployed alongside Astro Static Assets:
+ * Single-repo Worker deployed alongside Astro Static Assets:
  *   1. Stateless MCP Streamable HTTP server at `/mcp` (Claude, Cursor, MCP clients)
  *   2. Matching REST + OpenAPI 3.1 API at `/api/v1/*` (ChatGPT Actions, Gemini, CLI)
  *   3. Edge-cached R2 + Static Assets proof-scan router at `/scans/*`
@@ -30,8 +30,8 @@ import {
   isArticleTool,
   opGetArticleBrief,
   opPublishArticles,
-  validateArticleMarkdown,
 } from './articles-mcp.ts';
+import { activeArticleClaims, validateArticleMarkdown } from '../scripts/article-validation.mjs';
 
 export interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
@@ -826,7 +826,7 @@ async function opGetTargetBrief(env: Env, slugOrId: string, opts: { blind_audit?
          json_extract(record_json, '$.page_and_column') AS page_and_column,
          json_extract(record_json, '$.verbatim_quote') AS verbatim_quote,
          source_url,
-         scan_hosted_path
+         scan_hosted_path, scan_bytes, scan_sha256
        FROM citations WHERE target_id = ? ORDER BY sort_date ASC, id ASC`
     : `SELECT
          id, attested_form, record_type, verification_level, publication_year, sort_date,
@@ -842,7 +842,7 @@ async function opGetTargetBrief(env: Env, slugOrId: string, opts: { blind_audit?
          json_extract(record_json, '$.linguistic_note') AS linguistic_note,
          json_extract(record_json, '$.analysis_notes') AS analysis_notes,
          source_url,
-         scan_hosted_path
+         scan_hosted_path, scan_bytes, scan_sha256
        FROM citations WHERE target_id = ? ORDER BY sort_date ASC, id ASC`;
 
   const existingCites = await env.DB.prepare(citeSelectSql)
@@ -852,7 +852,7 @@ async function opGetTargetBrief(env: Env, slugOrId: string, opts: { blind_audit?
   const runSelectSql = blindAudit
     ? `SELECT run_id, block_number, status, proposer_agent, redteam_agent, pr_url, updated_at
        FROM runs WHERE target_id = ? ORDER BY block_number DESC LIMIT 1`
-    : `SELECT run_id, block_number, status, proposer_agent, redteam_agent, dossier_markdown, monograph_markdown, audit_report_markdown, notes, pr_url, updated_at
+    : `SELECT run_id, block_number, status, proposer_agent, redteam_agent, dossier_markdown, monograph_markdown, audit_report_markdown, notes, pr_url, updated_at, article_markdown IS NOT NULL AS article_saved
        FROM runs WHERE target_id = ? ORDER BY block_number DESC LIMIT 1`;
 
   const latestRunRaw = await env.DB.prepare(runSelectSql)
@@ -1470,6 +1470,37 @@ async function opUpsertCitations(
   };
 }
 
+async function loadRunCitations(env: Env, slug: string) {
+  return env.DB.prepare(
+    `SELECT id, scan_hosted_path, scan_bytes, scan_sha256, record_json
+     FROM citations WHERE case_slug = ? ORDER BY sort_date ASC, id ASC`
+  )
+    .bind(slug)
+    .all<RunCitation>();
+}
+
+interface RunCitation {
+  id: string;
+  scan_hosted_path: string | null;
+  scan_bytes: number | null;
+  scan_sha256: string | null;
+  record_json: string;
+}
+
+// Use the same D1 evidence at certification and publication. An unuploaded
+// scan path in record_json cannot stand in for an R2 upload.
+function validateRunArticle(
+  article: unknown, slug: string, rows: RunCitation[], claims: unknown
+): string[] {
+  if (typeof article !== 'string' || !article.trim()) return ['article_markdown must be nonempty Markdown.'];
+  const records = new Map(rows.map(row => {
+    const record = JSON.parse(row.record_json);
+    return [row.id, { ...record, scan: { ...record.scan, hosted_path: row.scan_hosted_path } }] as const;
+  }));
+  const ledger = typeof claims === 'string' ? JSON.parse(claims) : claims;
+  return validateArticleMarkdown(article, slug, records, activeArticleClaims(ledger, slug));
+}
+
 async function opSaveRunArtifactsAndAdvance(
   env: Env,
   params: {
@@ -1486,6 +1517,7 @@ async function opSaveRunArtifactsAndAdvance(
     monograph_markdown?: string;
     audit_report_markdown?: string;
     case_markdown?: string;
+    article_markdown?: string;
     oed_slips_markdown?: string;
     claims_json?: Record<string, unknown> | string;
     prior_art_baselines?: Record<string, unknown>;
@@ -1580,21 +1612,26 @@ async function opSaveRunArtifactsAndAdvance(
     throw new Error(`Unsupported next_status '${params.next_status}'.`);
   }
 
+  if (params.article_markdown !== undefined && params.next_status !== 'STAGE_B_PACK_READY') {
+    throw new Error('article_markdown belongs to the final STAGE_B_PACK_READY submission.');
+  }
   if (params.case_markdown || params.next_status === 'STAGE_B_PACK_READY') {
     const md = params.case_markdown || String(run.case_markdown || '');
     if (!md) {
       throw new Error('Advancing to STAGE_B_PACK_READY requires case_markdown (src/content/cases/{slug}.md).');
     }
-    const citeRows = await env.DB.prepare('SELECT id FROM citations WHERE case_slug = ?')
-      .bind(slug)
-      .all<{ id: string }>();
+    const citeRows = await loadRunCitations(env, slug);
     const knownIds = new Set(citeRows.results.map((r) => r.id));
     if (knownIds.size === 0) {
       throw new Error(`Cannot mark STAGE_B_PACK_READY: zero citations stored for case_slug '${slug}'.`);
     }
     const mdErrs = validateCaseMarkdown(md, slug, knownIds);
+    const article = params.article_markdown ?? run.article_markdown;
+    if (article != null && params.next_status === 'STAGE_B_PACK_READY') {
+      mdErrs.push(...validateRunArticle(article, slug, citeRows.results, params.claims_json ?? run.claims_json));
+    }
     if (mdErrs.length > 0) {
-      throw new Error(`Case Markdown failed DRAgNEt v3 lint:\n- ${mdErrs.join('\n- ')}`);
+      throw new Error(`Run artifacts failed validation:\n- ${mdErrs.join('\n- ')}`);
     }
   }
 
@@ -1607,6 +1644,7 @@ async function opSaveRunArtifactsAndAdvance(
       monograph_markdown = COALESCE(?, monograph_markdown),
       audit_report_markdown = COALESCE(?, audit_report_markdown),
       case_markdown = COALESCE(?, case_markdown),
+      article_markdown = COALESCE(?, article_markdown),
       oed_slips_markdown = COALESCE(?, oed_slips_markdown),
       claims_json = COALESCE(?, claims_json),
       prior_art_baselines_json = COALESCE(?, prior_art_baselines_json),
@@ -1622,6 +1660,7 @@ async function opSaveRunArtifactsAndAdvance(
       params.monograph_markdown ?? null,
       params.audit_report_markdown ?? null,
       params.case_markdown ?? null,
+      params.article_markdown ?? null,
       params.oed_slips_markdown ?? null,
       params.claims_json
         ? typeof params.claims_json === 'string'
@@ -1644,7 +1683,7 @@ async function opSaveRunArtifactsAndAdvance(
 
   await env.DB.prepare(
     `UPDATE targets SET
-      status = ?,
+      status = CASE WHEN status = 'EMBARGOED_UNDER_REVIEW' THEN status ELSE ? END,
       best_verified_year = COALESCE(?, best_verified_year),
       years_antedated = CASE
         WHEN ? IS NOT NULL AND baseline_year > ? THEN baseline_year - ?
@@ -1671,6 +1710,7 @@ async function opSaveRunArtifactsAndAdvance(
     status: params.next_status,
     proposer_agent: proposerAgent || null,
     redteam_agent: nextRedteamAgent || redteamAgent || null,
+    article_saved: Boolean(params.article_markdown ?? run.article_markdown),
     updated_at: ts,
   };
 }
@@ -1734,50 +1774,16 @@ async function opOpenCasePullRequest(
   const caseMd = String(run.case_markdown || '');
   if (!caseMd) throw new Error(`Run '${params.run_id}' has no case_markdown; call save_run_artifacts_and_advance first.`);
 
-  const citeRows = await env.DB.prepare(
-    `SELECT id, scan_hosted_path, scan_bytes, scan_sha256, record_json
-     FROM citations WHERE case_slug = ? ORDER BY sort_date ASC, id ASC`
-  )
-    .bind(slug)
-    .all<{
-      id: string;
-      scan_hosted_path: string | null;
-      scan_bytes: number | null;
-      scan_sha256: string | null;
-      record_json: string;
-    }>();
-
+  const citeRows = await loadRunCitations(env, slug);
   if (citeRows.results.length === 0) {
     throw new Error(`No citations found in D1 for case_slug '${slug}'.`);
   }
 
   const knownIds = new Set(citeRows.results.map((r) => r.id));
   const lintErrors = validateCaseMarkdown(caseMd, slug, knownIds);
-  const articleMd = typeof params.article_markdown === 'string' ? params.article_markdown.trim() : '';
-  if (articleMd) {
-    const recMap = new Map<string, any>();
-    for (const row of citeRows.results) {
-      const parsed = JSON.parse(row.record_json || '{}');
-      recMap.set(row.id, {
-        ...parsed,
-        id: row.id,
-        scan: parsed.scan || (row.scan_hosted_path ? { hosted_path: row.scan_hosted_path } : null),
-      });
-    }
-    const activeClaims = new Set<string>();
-    if (run.claims_json) {
-      try {
-        const parsedClaims = JSON.parse(String(run.claims_json));
-        for (const clm of parsedClaims.claims || []) {
-          if (clm && typeof clm.id === 'string' && clm.lifecycle_status === 'active') {
-            activeClaims.add(clm.id);
-          }
-        }
-      } catch {
-        // Defer malformed claims JSON reporting to downstream claim validator
-      }
-    }
-    lintErrors.push(...validateArticleMarkdown(articleMd, slug, recMap, activeClaims));
+  const articleMd = params.article_markdown ?? run.article_markdown;
+  if (articleMd != null) {
+    lintErrors.push(...validateRunArticle(articleMd, slug, citeRows.results, run.claims_json));
   }
   if (lintErrors.length > 0) {
     throw new Error(`Pre-PR validation failed:\n- ${lintErrors.join('\n- ')}`);
@@ -1949,7 +1955,7 @@ async function opOpenCasePullRequest(
       content: rawClaims.endsWith('\n') ? rawClaims : `${rawClaims}\n`,
     });
   }
-  if (articleMd) {
+  if (typeof articleMd === 'string' && articleMd) {
     filesToCommit.push({
       path: `src/content/articles/${slug}.md`,
       content: articleMd.endsWith('\n') ? articleMd : `${articleMd}\n`,
@@ -2262,6 +2268,7 @@ const MCP_TOOLS = [
         monograph_markdown: { type: 'string' },
         audit_report_markdown: { type: 'string' },
         case_markdown: { type: 'string' },
+        article_markdown: { type: 'string', description: 'Audited Word Story saved with STAGE_B_PACK_READY for immediate or deferred publication.' },
         oed_slips_markdown: { type: 'string' },
         claims_json: { type: 'object' },
         prior_art_baselines: { type: 'object' },
@@ -2499,7 +2506,7 @@ async function handleSingleJsonRpc(msg: Record<string, any>, env: Env): Promise<
       const text =
         pName === 'proposer_pass1'
           ? 'Call claim_next_target, calibrate modern scholarly baselines first, sweep newspapers/serials/cant/hinges, upload composite pre-1931 WebP proof plates via upload_proof_scan, upsert candidates via upsert_citations with role="proposer", and advance status to AWAITING_AUDIT with dossier_markdown.'
-          : 'Call get_pipeline_status and select a specific AWAITING_AUDIT run from active_runs. Acquire that run\'s single-reviewer lock via save_run_artifacts_and_advance (next_status="AUDITING_REDTEAM", distinct agent_name); other runs remain available to other agents. Call get_target_brief with blind_audit=true to verify primary scans and mastheads against Traps A-D before reading that run\'s Pass 1 dossier prose, update records via upsert_citations with role="redteam", save Case File Markdown via save_run_artifacts_and_advance (STAGE_B_PACK_READY), and call open_case_pull_request (draft=true).';
+          : 'Call get_pipeline_status and select a specific AWAITING_AUDIT run from active_runs. Acquire that run\'s single-reviewer lock via save_run_artifacts_and_advance (next_status="AUDITING_REDTEAM", distinct agent_name); other runs remain available to other agents. Call get_target_brief with blind_audit=true to verify primary scans and mastheads against Traps A-D before reading that run\'s Pass 1 dossier prose, update records via upsert_citations with role="redteam", lock the evidence, and have a dedicated writer draft the Word Story. After independent Pass 3 checks of both manuscripts, save case_markdown, claims_json and article_markdown together via save_run_artifacts_and_advance (STAGE_B_PACK_READY). Call open_case_pull_request (draft=true) only for publication-ready, non-embargoed cases.';
       return {
         jsonrpc: '2.0',
         id,
@@ -2829,6 +2836,8 @@ function buildOpenApiSpec(origin: string) {
                     monograph_markdown: { type: 'string' },
                     audit_report_markdown: { type: 'string' },
                     case_markdown: { type: 'string' },
+                    article_markdown: { type: 'string' },
+                    claims_json: { type: 'object', additionalProperties: true },
                     oed_slips_markdown: { type: 'string' },
                     prior_art_baselines: {
                       type: 'object',
@@ -2865,6 +2874,9 @@ function buildOpenApiSpec(origin: string) {
                   properties: {
                     run_id: { type: 'string' },
                     pr_title: { type: 'string' },
+                    agent_name: { type: 'string' },
+                    draft: { type: 'boolean' },
+                    article_markdown: { type: 'string' },
                   },
                 },
               },

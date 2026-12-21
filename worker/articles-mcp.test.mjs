@@ -1,3 +1,6 @@
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync } from 'node:fs';
+import { testD1 } from './test-d1.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import worker from './index.ts';
@@ -110,6 +113,9 @@ featuredCertIds:
   - 'CERT-7400-112'
 claimRefs:
   - 'CLM-7400-001'
+atAGlanceStrip:
+  - { year: '1906', label: Paddle, detail: Bakery, certId: CERT-7400-109 }
+  - { year: '1911', label: Puller, detail: Circus, certId: CERT-7400-111 }
 ---
 In [July 1906 in Sim Greene](/citations/cert-7400-109/), bakers used a wooden paddle, followed by [an April 15, 1911 issue of The Billboard](/citations/cert-7400-111/) and [a September 1911 Bisbee Daily Review report](/citations/cert-7400-112/).
 `;
@@ -222,50 +228,76 @@ test('publish_articles supports both PR creation (mode="pr") and direct commit (
   assert.deepEqual(commitRes.live_urls, ['https://dragnet.callahan.here/cases/hootenanny/']);
 });
 
-test('open_case_pull_request bundles optional article_markdown into the Case PR tree', async (t) => {
-  let pinnedCommit;
+function auditFixture(t, migrate = false) {
+  const sql = new DatabaseSync(':memory:');
+  t.after(() => sql.close());
+  const schema = readFileSync(new URL('./schema.sql', import.meta.url), 'utf8');
+  sql.exec(migrate ? schema.replace('article_markdown TEXT,', '') : schema);
+  sql.exec(`INSERT INTO targets(target_id,queue_rank,priority_band,headword,slug,category,etymology_status,
+    baseline_year,updated_at,status) VALUES ('TGT-017',1,'OFF_BOARD','hootenanny','hootenanny','test',
+    'uncertain',1920,'now','AUDITING_REDTEAM')`);
+  sql.prepare(`INSERT INTO runs(run_id,target_id,block_number,slug,headword,status,proposer_agent,redteam_agent,
+    started_at,updated_at,case_markdown,claims_json) VALUES ('R7400','TGT-017',7400,'hootenanny','hootenanny',
+    'AUDITING_REDTEAM','writer','judge','now','now',?,?)`).run(
+    '---\nledgerSlug: hootenanny\nauthorCitation: Callahan, Joshua\n---\nBody cites CERT-7400-111.\n',
+    JSON.stringify(sampleClaims)
+  );
+  if (migrate) sql.exec(readFileSync(new URL('./migrations/0005_run_article_markdown.sql', import.meta.url), 'utf8'));
+  for (const c of sampleLedger.citations) {
+    sql.prepare(`INSERT INTO citations(id,target_id,case_slug,headword,attested_form,record_type,
+      verification_level,sort_date,scan_hosted_path,scan_bytes,scan_sha256,record_json,updated_at)
+      VALUES (?,'TGT-017','hootenanny','hootenanny',?,?,?,'1906',?,1024,?,?,'now')`).run(
+      c.id, c.attested_form, c.record_type, c.verification_level, c.scan.hosted_path, 'a'.repeat(64), JSON.stringify(c)
+    );
+  }
+  const env = { DB: testD1(sql), GITHUB_PAT: 'fixture' };
+  const auth = { run_id: 'R7400', agent_name: 'judge' };
+  return {
+    sql,
+    save: args => callMcp('save_run_artifacts_and_advance', { ...auth, next_status: 'STAGE_B_PACK_READY', ...args }, env),
+    publish: args => callMcp('open_case_pull_request', { ...auth, ...args }, env),
+  };
+}
+
+test('certification rejects invalid stories before changing run state and preserves embargoes', async t => {
+  const { sql, save, publish } = auditFixture(t);
+  sql.exec("UPDATE targets SET status='EMBARGOED_UNDER_REVIEW'");
+  const article = { article_markdown: validArticleMd };
+  await assert.rejects(save({ ...article, claims_json: { claims: [] } }), /claimRefs/);
+  await assert.rejects(save({ ...article, claims_json: { ...sampleClaims, case_slug: 'other' } }), /claim ledger/);
+  await assert.rejects(save({ article_markdown: validArticleMd.replace('2026-12-20', '2026-02-31') }), /pubDate/);
+  await assert.rejects(save({ article_markdown: validArticleMd.replace('deck:', 'title:') }), /YAML/);
+  await assert.rejects(save({ article_markdown: ' ' }), /nonempty/);
+  assert.equal(sql.prepare('SELECT status FROM runs').get().status, 'AUDITING_REDTEAM');
+  assert.equal(sql.prepare('SELECT article_markdown FROM runs').get().article_markdown, null);
+  assert.equal((await save(article)).article_saved, true);
+  assert.equal(sql.prepare('SELECT status FROM targets').get().status, 'EMBARGOED_UNDER_REVIEW');
+  await assert.rejects(publish(), /EMBARGOED_UNDER_REVIEW/);
+});
+
+test('recheck stored story against current D1 evidence before locking a PR', async t => {
+  const { sql, save, publish } = auditFixture(t);
+  await save({ article_markdown: validArticleMd, claims_json: sampleClaims });
+  sql.exec("UPDATE citations SET scan_hosted_path=NULL WHERE id='CERT-7400-111'");
+  await assert.rejects(publish(), /heroCertId/);
+  assert.equal(sql.prepare("SELECT count(*) n FROM pipeline_meta WHERE key LIKE 'opening_pr_lock:%'").get().n, 0);
+});
+
+for (const deferred of [true, false]) test('case PR includes ' + (deferred ? 'saved story after retry' : 'legacy inline story'), async t => {
+  const { sql, save, publish } = auditFixture(t, deferred);
+  await save(deferred ? { article_markdown: validArticleMd } : {});
+  const stored = sql.prepare('SELECT article_markdown FROM runs').get().article_markdown;
+  assert.equal(stored, deferred ? validArticleMd : null);
   let treeBody;
-  const run = {
-    run_id: 'RUN-7400-hootenanny',
-    slug: 'hootenanny',
-    target_id: 'TGT-017',
-    block_number: 7400,
-    headword: 'hootenanny',
-    status: 'STAGE_B_PACK_READY',
-    case_markdown: '---\nledgerSlug: hootenanny\nauthorCitation: Callahan, Joshua\n---\nBody cites CERT-7400-111.\n',
-    claims_json: JSON.stringify(sampleClaims),
-  };
-  const DB = {
-    prepare(sql) {
-      return {
-        bind(...args) {
-          if (sql.includes('ON CONFLICT(key) DO NOTHING')) pinnedCommit ??= args[1];
-          return this;
-        },
-        first() {
-          if (sql.includes('FROM runs')) return run;
-          if (sql.includes('FROM pipeline_meta')) return { value: pinnedCommit };
-          return { target_id: 'TGT-017', priority_band: 'OFF_BOARD', status: 'STAGE_B_PACK_READY' };
-        },
-        all: () => ({
-          results: sampleLedger.citations.map((c) => ({
-            id: c.id,
-            scan_hosted_path: c.scan?.hosted_path || null,
-            scan_bytes: c.scan?.hosted_path ? 1024 : null,
-            scan_sha256: c.scan?.hosted_path ? 'a'.repeat(64) : null,
-            record_json: JSON.stringify(c),
-          })),
-        }),
-        run: () => ({ meta: { changes: 1 } }),
-      };
-    },
-    batch() {
-      run.status = 'PR_OPENED';
-    },
-  };
+  let rejectOnce = deferred;
+  const blobs = [];
   t.mock.method(globalThis, 'fetch', async (url, init) => {
     const path = new URL(url).pathname;
     const method = init?.method ?? 'GET';
+    if (rejectOnce) {
+      rejectOnce = false;
+      return Response.json({ message: 'busy' }, { status: 503 });
+    }
     if (path.endsWith('/pulls') && method === 'GET') return Response.json([]);
     if (path.endsWith('/git/ref/heads/main')) return Response.json({ object: { sha: 'base' } });
     if (path.endsWith('/git/commits/base')) return Response.json({ tree: { sha: 'baseTree' } });
@@ -273,7 +305,11 @@ test('open_case_pull_request bundles optional article_markdown into the Case PR 
       const data = path.endsWith('open-questions.json') ? { targets: [{ target_id: 'TGT-017' }] } : {};
       return Response.json({ content: Buffer.from(JSON.stringify(data)).toString('base64') });
     }
-    if (path.endsWith('/git/blobs')) return Response.json({ sha: 'blobsha' });
+    if (path.endsWith('/git/blobs')) {
+      const { content, encoding } = JSON.parse(init.body);
+      blobs.push(Buffer.from(content, encoding).toString('utf8'));
+      return Response.json({ sha: 'blobsha' });
+    }
     if (path.endsWith('/git/trees')) {
       treeBody = JSON.parse(init.body);
       return Response.json({ sha: 'treesha' });
@@ -286,11 +322,9 @@ test('open_case_pull_request bundles optional article_markdown into the Case PR 
     assert.fail('Unexpected request ' + method + ' ' + path);
   });
 
-  const res = await callMcp(
-    'open_case_pull_request',
-    { run_id: 'RUN-7400-hootenanny', article_markdown: validArticleMd },
-    { DB, GITHUB_PAT: 'fixture' }
-  );
+  if (deferred) await assert.rejects(publish(), /503/);
+  const res = await publish(deferred ? {} : { article_markdown: validArticleMd });
+  assert.ok(blobs.includes(validArticleMd));
   assert.equal(res.pr_number, 171);
   assert.ok(treeBody.tree.some((entry) => entry.path === 'src/content/articles/hootenanny.md'));
 });

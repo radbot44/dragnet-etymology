@@ -6,18 +6,11 @@
  * Word Stories (`src/content/articles/<slug>.md`) without manual `.zip` shuttles or D1 schema changes.
  */
 
+import { VERIFIED_LEVELS, activeArticleClaims, validateArticleMarkdown } from '../scripts/article-validation.mjs';
+export { validateArticleMarkdown };
 import type { Env } from './index.ts';
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const VERIFIED_LEVELS = new Set(['agent_verified', 'human_verified', 'externally_recognized']);
-const WORKSPACE_LEAK_RE =
-  /(?:drive\.google\.com|docs\.google\.com|googledrive:\/\/|workspace_drive_folder_id|evidence_scans_folder_id|scan_evidence_drive_id|10\.5281\/zenodo)/i;
-const RAW_SCORE_RE = /\b(?:SLPL|JW|jaro[_ -]?winkler|skeleton_similarity)\s*=\s*\d\.\d{3,4}\b/i;
-const DECIMAL_YEAR_RE = /(?:-?\b\d+\.\d+\s*(?:yrs?|years?)\b)/i;
-const CERT_ID_RE = /\bCERT-\d{3,}-\d{3}[A-Za-z]?\b/g;
-const CLAIM_ID_RE = /\bCLM-\d{3,}-\d{3}\b/g;
-const INLINE_CERT_URL_RE = /\/citations\/(cert-\d{3,}-\d{3}[a-z]?)\//gi;
-
 const READ_ONLY_ANNOTATIONS = {
   readOnlyHint: true,
   destructiveHint: false,
@@ -77,7 +70,7 @@ export const ARTICLE_TOOLS = [
     annotations: READ_ONLY_ANNOTATIONS,
     _meta: READ_SECURITY_META,
     description:
-      'Compile a closed-world Pass 4 Editorial Desk brief for a published DRAgNEt Case File (verified attestations, hosted pre-1931 R2 proof scan paths, active independently_agent_reviewed claims, rejected leads, and editorial hygiene rules) to draft src/content/articles/{case_slug}.md without open-web hallucination.',
+      'Compile a closed-world Pass 4 Editorial Desk brief for a published DRAgNEt Case File (verified attestations, hosted pre-1931 R2 proof scan paths, active claims with their review status, rejected leads, and editorial hygiene rules) to draft src/content/articles/{case_slug}.md without open-web hallucination.',
     inputSchema: {
       type: 'object',
       required: ['case_slug'],
@@ -211,195 +204,6 @@ async function githubRepoRequest(
   return { status: resp.status, data };
 }
 
-function extractYamlScalar(fm: string, key: string): string {
-  const re = new RegExp(`^${key}:\\s*(.+)$`, 'm');
-  const m = fm.match(re);
-  if (!m) return '';
-  let val = m[1].trim();
-  if ((val.startsWith("'") && val.endsWith("'")) || (val.startsWith('"') && val.endsWith('"'))) {
-    val = val.slice(1, -1).replace(/''/g, "'");
-  }
-  return val.trim();
-}
-
-function extractYamlStringList(fm: string, key: string): string[] {
-  const out: string[] = [];
-  const lines = fm.split(/\r?\n/);
-  let inList = false;
-  for (const line of lines) {
-    const topMatch = line.match(/^([A-Za-z0-9_]+):\s*(.*)$/);
-    if (topMatch) {
-      if (topMatch[1] === key) {
-        const rest = topMatch[2].trim();
-        if (!rest) {
-          inList = true;
-          continue;
-        }
-        inList = false;
-        if (rest.startsWith('[') && rest.endsWith(']')) {
-          const inner = rest.slice(1, -1).trim();
-          if (inner) {
-            for (const part of inner.split(',')) {
-              let item = part.trim();
-              if ((item.startsWith("'") && item.endsWith("'")) || (item.startsWith('"') && item.endsWith('"'))) {
-                item = item.slice(1, -1).replace(/''/g, "'");
-              }
-              if (item) out.push(item);
-            }
-          }
-        }
-      } else if (inList) {
-        break;
-      }
-      continue;
-    }
-    if (inList) {
-      const itemMatch = line.match(/^\s*-\s+(.+)$/);
-      if (itemMatch) {
-        let item = itemMatch[1].trim();
-        if (!item.includes(':')) {
-          if ((item.startsWith("'") && item.endsWith("'")) || (item.startsWith('"') && item.endsWith('"'))) {
-            item = item.slice(1, -1).replace(/''/g, "'");
-          }
-          if (item) out.push(item);
-        }
-      }
-    }
-  }
-  return out;
-}
-
-export function validateArticleMarkdown(
-  rawMd: string,
-  expectedSlug: string,
-  recordMap: Map<string, ArticleCitationSummary>,
-  activeClaimIds?: Set<string> | null
-): string[] {
-  const label = `articles/${expectedSlug}.md`;
-  const errors: string[] = [];
-  if (!rawMd.startsWith('---')) {
-    return [`${label}: Article Markdown must start with YAML frontmatter (---).`];
-  }
-  const endIdx = rawMd.indexOf('\n---', 3);
-  if (endIdx === -1) {
-    return [`${label}: Unclosed YAML frontmatter block.`];
-  }
-  const fm = rawMd.slice(4, endIdx);
-  const body = rawMd.slice(endIdx + 4);
-
-  const caseSlug = extractYamlScalar(fm, 'caseSlug');
-  if (caseSlug !== expectedSlug) {
-    errors.push(`${label}: Frontmatter caseSlug '${caseSlug}' must match '${expectedSlug}'.`);
-  }
-  for (const reqField of ['title', 'deck', 'headword', 'pubDate', 'author']) {
-    if (!extractYamlScalar(fm, reqField)) {
-      errors.push(`${label}: Missing required frontmatter field '${reqField}'.`);
-    }
-  }
-  const pubDate = extractYamlScalar(fm, 'pubDate');
-  if (pubDate && !/^\d{4}-\d{2}-\d{2}$/.test(pubDate)) {
-    errors.push(`${label}: pubDate '${pubDate}' must use YYYY-MM-DD format.`);
-  }
-  const authorCitation = extractYamlScalar(fm, 'authorCitation');
-  if (!authorCitation || !authorCitation.includes(',')) {
-    errors.push(`${label}: Frontmatter authorCitation '${authorCitation}' must use 'Last, First' format.`);
-  }
-
-  const leak = rawMd.match(WORKSPACE_LEAK_RE);
-  if (leak) {
-    errors.push(`${label}: Disallowed workspace/Zenodo token '${leak[0]}' found.`);
-  }
-  if (RAW_SCORE_RE.test(rawMd)) {
-    errors.push(`${label}: Contains raw 4-decimal harness score; strip uncalibrated string scores.`);
-  }
-  const decYr = rawMd.match(DECIMAL_YEAR_RE);
-  if (decYr) {
-    errors.push(`${label}: Uses decimal years ('${decYr[0]}'); express spans in years, months, and days.`);
-  }
-
-  const bodyCerts = body.match(CERT_ID_RE);
-  if (bodyCerts && bodyCerts.length > 0) {
-    errors.push(
-      `${label}: Article prose body contains raw citation ID '${bodyCerts[0]}'; use quiet /citations/cert-.../ links.`
-    );
-  }
-  const bodyClaims = body.match(CLAIM_ID_RE);
-  if (bodyClaims && bodyClaims.length > 0) {
-    errors.push(
-      `${label}: Article prose body contains raw claim ID '${bodyClaims[0]}'; keep CLM-* in frontmatter claimRefs.`
-    );
-  }
-
-  const heroCertId = extractYamlScalar(fm, 'heroCertId');
-  if (!heroCertId) {
-    errors.push(`${label}: Missing required frontmatter field 'heroCertId'.`);
-  } else {
-    const heroRec = recordMap.get(heroCertId);
-    if (!heroRec) {
-      errors.push(`${label}: heroCertId '${heroCertId}' does not exist in ${expectedSlug}.json.`);
-    } else {
-      if (!VERIFIED_LEVELS.has(String(heroRec.verification_level || ''))) {
-        errors.push(`${label}: heroCertId '${heroCertId}' must be verified.`);
-      }
-      if (!heroRec.scan?.hosted_path) {
-        errors.push(`${label}: heroCertId '${heroCertId}' must have a hosted pre-1931 R2 scan.`);
-      }
-    }
-  }
-
-  const featuredIds = extractYamlStringList(fm, 'featuredCertIds');
-  for (const fcid of featuredIds) {
-    const frec = recordMap.get(fcid);
-    if (!frec) {
-      errors.push(`${label}: featuredCertIds entry '${fcid}' does not exist in ${expectedSlug}.json.`);
-    } else {
-      if (!VERIFIED_LEVELS.has(String(frec.verification_level || ''))) {
-        errors.push(`${label}: featuredCertIds entry '${fcid}' must be verified.`);
-      }
-      if (!frec.scan?.hosted_path) {
-        errors.push(`${label}: featuredCertIds entry '${fcid}' must have a hosted pre-1931 R2 scan.`);
-      }
-    }
-  }
-
-  const allFmCerts = new Set(fm.match(CERT_ID_RE) || []);
-  for (const cid of allFmCerts) {
-    const rec = recordMap.get(cid);
-    if (!rec) {
-      errors.push(`${label}: Frontmatter references citation '${cid}' absent from ${expectedSlug}.json.`);
-    } else if (!VERIFIED_LEVELS.has(String(rec.verification_level || ''))) {
-      errors.push(`${label}: Frontmatter citation '${cid}' must be verified.`);
-    }
-  }
-
-  const inlineMatches = [...body.matchAll(INLINE_CERT_URL_RE)];
-  if (inlineMatches.length < 3) {
-    errors.push(`${label}: Article body must include at least 3 inline /citations/cert-.../ source links.`);
-  }
-  for (const m of inlineMatches) {
-    const cid = m[1].toUpperCase();
-    const rec = recordMap.get(cid);
-    if (!rec) {
-      errors.push(`${label}: Inline link '/citations/${m[1]}/' does not exist in ${expectedSlug}.json.`);
-    } else if (!VERIFIED_LEVELS.has(String(rec.verification_level || ''))) {
-      errors.push(`${label}: Inline-linked citation '${cid}' must be verified.`);
-    }
-  }
-
-  const claimRefs = extractYamlStringList(fm, 'claimRefs');
-  if (claimRefs.length === 0) {
-    errors.push(`${label}: Frontmatter 'claimRefs' must list at least 1 active CLM-* proposition.`);
-  } else if (activeClaimIds && activeClaimIds.size > 0) {
-    for (const clmId of claimRefs) {
-      if (!activeClaimIds.has(clmId)) {
-        errors.push(`${label}: claimRefs entry '${clmId}' is absent or non-active in public/claims/${expectedSlug}.json.`);
-      }
-    }
-  }
-
-  return errors;
-}
-
 async function loadAssetOrGithubJson(env: Env, assetPath: string, repoPath: string): Promise<any | null> {
   if (env.ASSETS && typeof env.ASSETS.fetch === 'function') {
     try {
@@ -511,9 +315,10 @@ export async function opGetArticleBrief(env: Env, caseSlugRaw: string) {
     verified_contextual_and_hypotheses: contextual,
     verified_rejected_leads: rejected,
     editorial_rules: [
-      'Closed-world grounding only: cite exclusively from verified records in this brief.',
+      'Follow docs/word-story-editorial-standards.md. Use only verified records in this brief.',
+      'Choose headings to suit the story and reference only the active claims it uses. Have an independent reader audit the evidence and the narrative.',
       'Never print raw CERT-* or CLM-* tokens in article body prose; weave >= 3 quiet [publication/phrase](/citations/cert-xxxx-xxx/) links.',
-      'heroCertId and every featuredCertIds entry must be verified and have a non-null scan_hosted_path.',
+      'heroCertId and every featuredCertIds entry must be verified pre-1931 records with hosted scans.',
       'Keep active CLM-* IDs in frontmatter claimRefs, authorCitation in "Last, First" format, and express spans in natural years/months/days (no decimal years).',
     ],
   };
@@ -613,16 +418,9 @@ export async function opPublishArticles(env: Env, params: PublishArticlesParams)
       {},
       true
     );
-    const activeClaimIds = new Set<string>();
-    if (claimsRes.status === 200 && claimsRes.data?.content) {
-      const claimsData = JSON.parse(decodeBase64Utf8(claimsRes.data.content));
-      for (const clm of claimsData.claims || []) {
-        if (clm && typeof clm.id === 'string' && clm.lifecycle_status === 'active') {
-          activeClaimIds.add(clm.id);
-        }
-      }
-    }
-
+    const activeClaimIds = claimsRes.status === 200 && claimsRes.data?.content
+      ? activeArticleClaims(JSON.parse(decodeBase64Utf8(claimsRes.data.content)), slug)
+      : new Set<string>();
     const errs = validateArticleMarkdown(content, slug, recordMap, activeClaimIds);
     allValidationErrors.push(...errs);
   }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DRAgNEt v2.6 Offline Phonetics, Archive Packager, Read-Only Queue Client & Batch Sync CLI.
+"""DRAgNEt Offline Phonetics, Archive Packager, Read-Only Queue Client & Batch Sync CLI.
 
 Supports both seeded Open Questions board targets and unseeded off-board headwords
 end-to-end through Google Drive dragnet_outbox without requiring open-questions.json seeding.
@@ -12,8 +12,8 @@ Subcommands:
   - pack-outbox-claim: Writes a compact .outbox.json claim/lock ticket for Google Drive.
   - pack-outbox-pass1 / pack-outbox-pass2: Offline cross-shard & Markdown validator that builds a
     self-contained .dragnet.zip archive inside ./scratch for Drive outbox ingestion.
-  - ingest-outbox: Automated CI pull ingester for .dragnet.zip and .outbox.json bundles.
-  - sync-pass1 / sync-pass2: Direct JSON-RPC 2.0 batch sync for local CLI workflows.
+    With --article-md-file, use the repository checkout with Node dependencies installed.
+    scripts/poll_drive_outbox.py handles ingestion separately.
 """
 
 from __future__ import annotations
@@ -664,7 +664,7 @@ def validate_v3_citations_and_scans(
             errors.append(f"{cid}: verbatim_quote must be >= 40 chars (got {len(quote)})")
 
         serialized = json.dumps(c, ensure_ascii=False)
-        if FORBIDDEN_TEXT_RE.search(serialized):
+        if find_disallowed_workspace_token(serialized, check_raw_drive_ids=True):
             errors.append(f"{cid}: contains disallowed Google Drive, sandbox, or Zenodo reference")
         if FLOAT_4DEC_RE.search(serialized):
             errors.append(f"{cid}: contains raw 4-decimal float score (use natural prose instead)")
@@ -680,7 +680,8 @@ def validate_v3_citations_and_scans(
                 errors.append(f"{cid}: post-1930 source ({pub_year}) must set scan.hosted_path = null")
             if hp is not None:
                 expected_hp = f"/scans/{case_slug}/{cid}.webp"
-                if hp != expected_hp:
+                hashed = re.fullmatch(re.escape(expected_hp[:-5]) + r"\.[a-f0-9]{64}\.webp", str(hp))
+                if hp != expected_hp and not hashed:
                     errors.append(f"{cid}: expected scan.hosted_path '{expected_hp}', got {hp!r}")
             if pub_year <= 1930 and require_all_pre1931_scans and hp is not None and cid not in scans_by_cert_id:
                 errors.append(f"{cid}: missing pre-1931 WebP file {cid}.webp")
@@ -731,8 +732,11 @@ def validate_case_markdown_local(raw_md: str, expected_slug: str, known_cert_ids
                 f"Astro frontmatter 'publicationStatus' must be one of {sorted(VALID_PUBLICATION_STATUSES)} (got {pub_status!r})."
             )
         pdate = fm.get("pubDate")
-        if not isinstance(pdate, (dt.date, dt.datetime)) and not (isinstance(pdate, str) and pdate.strip()):
-            errors.append("Missing required Astro frontmatter date 'pubDate'.")
+        if not isinstance(pdate, dt.date):
+            try:
+                dt.date.fromisoformat(str(pdate))
+            except ValueError:
+                errors.append("Invalid required Astro frontmatter date 'pubDate'.")
 
         eka = fm.get("earliestKnownAttestation")
         if not isinstance(eka, dict):
@@ -984,7 +988,40 @@ def pack_outbox_claim(args: argparse.Namespace) -> Dict[str, Any]:
     return {"ok": True, "outbox_ticket": str(out_path), "outbox_drive_folder_id": OUTBOX_FOLDER_ID}
 
 
+def validate_article_for_bundle(
+    article: str,
+    slug: str,
+    claims: Dict[str, Any],
+    citations: List[Dict[str, Any]],
+    scan_manifest: Dict[str, Dict[str, Any]],
+    repo_dir: Path,
+) -> None:
+    """Validate the final story before writing even the first scan volume."""
+    validator = repo_dir / "scripts" / "validate-article.mjs"
+    node = shutil.which("node")
+    if not node or not validator.is_file():
+        raise ValueError("article.md requires Node.js and a repository checkout with npm ci (see --repo-dir).")
+    scans = set(scan_manifest)
+    for entry in scan_manifest.values():
+        scans.add(f"/scans/{slug}/{entry['cert_id']}.{entry['sha256']}.webp")
+    data = repo_dir / "public" / "data"
+    for path in (data / "r2-scan-manifest.json", data / "r2-scan-manifests" / f"{slug}.json"):
+        if path.is_file():
+            for key, entry in json.loads(path.read_text(encoding="utf-8")).items():
+                if 0 < entry.get("bytes", 0) <= MAX_WEBP_BYTES and re.fullmatch(r"[a-f0-9]{64}", str(entry.get("sha256"))):
+                    scans.add(key)
+    proc = subprocess.run(
+        [node, str(validator)],
+        input=json.dumps(dict(article=article, slug=slug, citations=citations, claims=claims, scans=sorted(scans))),
+        capture_output=True, encoding="utf-8",
+    )
+    if proc.returncode:
+        raise ValueError(f"article.md failed offline validation:\n{proc.stderr.strip()}")
+
+
 def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any]:
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", args.case_slug):
+        raise ValueError("Invalid case_slug in outbox submission")
     work_dir = Path(args.scratch_dir)
     if work_dir.exists():
         shutil.rmtree(work_dir, ignore_errors=True)
@@ -1005,6 +1042,8 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
         if errs:
             raise ValueError("Outbox citation/scan validation failed:\n - " + "\n - ".join(errs))
 
+        if any(c["case_slug"] != args.case_slug for c in citations):
+            raise ValueError("Packaged citations must all belong to --case-slug.")
         known_ids = {str(c["id"]) for c in citations}
         if args.existing_cert_ids_file and Path(args.existing_cert_ids_file).exists():
             extra = json.loads(Path(args.existing_cert_ids_file).read_text(encoding="utf-8"))
@@ -1039,7 +1078,7 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
 
         if getattr(args, "repo_dir", None) and getattr(args, "claims_json_file", None):
             repo_dir = Path(args.repo_dir)
-            val_script = repo_dir / "scripts" / "validate_claims.py"
+            val_script = repo_dir.resolve() / "scripts" / "validate_claims.py"
             if val_script.exists():
                 proc = subprocess.run(
                     [sys.executable, str(val_script), "--root", str(repo_dir.resolve()), "--file", str(Path(args.claims_json_file).resolve())],
@@ -1064,6 +1103,7 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
         optional_files = {
             "dossier.md": getattr(args, "dossier_md_file", None),
             "case.md": getattr(args, "case_md_file", None),
+            "article.md": getattr(args, "article_md_file", None),
             "monograph.md": getattr(args, "monograph_md_file", None),
             "audit_report.md": getattr(args, "audit_md_file", None),
             "oed_slips.md": getattr(args, "oed_md_file", None),
@@ -1073,7 +1113,9 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
         }
         opt_payloads: Dict[str, str] = {}
         for arc_name, src_path in optional_files.items():
-            if src_path and Path(src_path).exists():
+            if src_path:
+                if not Path(src_path).is_file():
+                    raise ValueError(f"Missing input for {arc_name}: {src_path}")
                 txt_payload = Path(src_path).read_text(encoding="utf-8")
                 bad_tok = find_disallowed_workspace_token(txt_payload, check_raw_drive_ids=True)
                 if bad_tok:
@@ -1089,6 +1131,14 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
             floor_errs = validate_claims_verification_floor_local(claims_payload, citations)
             if floor_errs:
                 raise ValueError("Claim verification floor check failed:\n - " + "\n - ".join(floor_errs))
+
+        if "article.md" in opt_payloads:
+            if stage != "pass2" or next_status != "STAGE_B_PACK_READY":
+                raise ValueError("article.md is only accepted with a final Pass 2 submission.")
+            validate_article_for_bundle(
+                opt_payloads["article.md"], args.case_slug, json.loads(claims_payload), citations, scan_manifest,
+                Path(args.repo_dir).resolve() if args.repo_dir else Path(__file__).resolve().parent.parent,
+            )
 
         # Google Drive MCP create_file enforces a 10,000,000-byte Base64 request limit (~7.2 MB binary).
         # Auto-split > 6.2 MB bundles into ordered <= 6.2 MB .dragnet.zip volumes (upload sequentially with waitForPreviousTools=true):
@@ -1497,12 +1547,12 @@ Verified 2 years and 4 months earlier via CERT-9900-101 and calibrated against C
     finally:
         shutil.rmtree(test_dir, ignore_errors=True)
 
-    print("ALL_SELF_TESTS_PASSED (v2.4 phonetics + Astro CitationRecord normalizer, ./scratch shard+outbox packagers, Case Markdown lint, block remapper)")
+    print("ALL_SELF_TESTS_PASSED (phonetics + Astro CitationRecord normalizer, ./scratch shard+outbox packagers, Case Markdown lint, block remapper)")
     return 0
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    ap = argparse.ArgumentParser(description="DRAgNEt v2.4 Zero-Network Outbox Packager & Read-Only Queue Tool")
+    ap = argparse.ArgumentParser(description="DRAgNEt Zero-Network Outbox Packager & Read-Only Queue Tool")
     sub = ap.add_subparsers(dest="cmd")
     ap.add_argument("--self-test", action="store_true", help="Run offline unit tests inside ./scratch")
 
@@ -1559,6 +1609,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         po.add_argument("--next-status", default=None)
         po.add_argument("--dossier-md-file", default=None)
         po.add_argument("--case-md-file", default=None)
+        if stg == "pass2":
+            po.add_argument("--article-md-file", help="Audited companion Word Story for the final case bundle")
         po.add_argument("--monograph-md-file", default=None)
         po.add_argument("--audit-md-file", default=None)
         po.add_argument("--oed-md-file", default=None)
@@ -1566,7 +1618,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         po.add_argument("--prior-art-json-file", default=None)
         po.add_argument("--corpus-summary-json-file", default=None)
         po.add_argument("--existing-cert-ids-file", default=None)
-        po.add_argument("--repo-dir", default=None, help="Optional local repo checkout to run validate_claims.py")
+        po.add_argument("--repo-dir", default=None, help="Repository with staged claims and installed article validator dependencies")
         po.add_argument("--best-verified-year", type=int, default=None)
         po.add_argument("--notes", default=None)
         po.add_argument("--open-draft-pr", action="store_true")
