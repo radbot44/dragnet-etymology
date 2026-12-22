@@ -19,6 +19,7 @@ Compare the packet name, file ID and byte size against the assigned team's Gover
 ```sh
 node scripts/corrections.mjs collect scratch/returns/editorial__BATCH.outbox.json scratch/returns/BATCH.done.json
 node scripts/corrections.mjs status
+node scripts/corrections.mjs words
 node scripts/corrections.mjs report
 node scripts/corrections.mjs json
 node scripts/editorial-backlog.mjs --write
@@ -28,7 +29,9 @@ Substitute the assigned batch in both filenames. Collection checks file size, SH
 
 The status command reports verified and outstanding waves. The report is a human-readable worklist. JSON carries exact issue details, provenance, dependent claims and revision snapshots. The [backlog](../editorial/backlog.md) is the underlying packet report. Its raw item counts differ because the correction desk adds historical review exceptions and groups full investigations.
 
-The hold covers all teams together. Check every assignment against either the campaign or the pinned legacy register. Each campaign packet requires a matching receipt. A pilot only counts once. Missing waves keep export, decision review, recording and campaign copy staging locked. Damaged packets, conflicting assignments and changed receipts fail validation. CI runs the status check. Reaching completion does not initiate a correction or a deployment.
+Correction review opens one word at a time. The words command groups current CERT and active CLM records by case slug, including published slip records. It looks up every ID in the complete assignment inventory, including undelivered waves. A campaign wave needs both its validated packet and matching receipt. A legacy wave needs its pinned packet. A new unassigned record holds its word. An assigned ID that cannot be located fails validation. Evidence linking cases joins their coverage requirements because a claim reviewer can flag another case’s source.
+
+The same check applies to export, decision review and recording. The full campaign hold still applies to staging display copy. CI checks packet integrity, the assignment inventory and receipts. Readiness never publishes research or authorizes changes.
 
 ## Three queues
 
@@ -42,7 +45,20 @@ Priority and assignment are separate. Reports from both desks on a target stay t
 
 Use `locators` only after determining a metadata issue is confined to page or column numbering. Supply the exact finding group’s `resolutionKey` from the JSON report and the reason for that classification. An additional report invalidates the classification. A material reading, disputed date, uncertain edition or unavailable proof requires scholarly review. Never infer that a missing reference supports a proposition.
 
-## After the hold
+## Hand off complete words
+
+List each assigned slug once under its team in `editorial/corrections/teams.json`. Keep that roster fixed until returns are processed. Use fresh folders per round. Exclude cases requiring blind investigation and words with previous adjudications.
+
+```sh
+node scripts/correction-words.mjs prepare scratch/round
+node scripts/correction-words.mjs unpack scratch/returns/WORD.return.json scratch/decisions/WORD
+```
+
+Prepare builds each team’s ordered guide, source snapshots and consolidated reports. Check that every file fits Governance readback before distribution. Upload to separate team folders with overwrite disabled and verify each saved file. Follow the [handoff guide](word-correction-handoff.md). Keep private delivery information and returned proposals outside version control.
+
+Unpack validates the team, word, current coverage, source and task snapshot, and exactly one disposition per target. It writes candidate decisions only after validating the entire return. Review each candidate independently with the commands below. A changed snapshot requires a fresh handoff. Never change a digest to accept a stale return.
+
+## Review eligible assignments
 
 Run these steps separately. Give each assignment to one investigator. Use the ID from the report, a CERT, a CLM or a case slug.
 

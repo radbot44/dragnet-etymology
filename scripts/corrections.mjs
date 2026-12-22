@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { digest, requireThat } from '../src/lib/editorialBatch.mjs';
 import { loadDesk, hold } from './editorial-backlog.mjs';
-import { campaign, checkCampaign, read, receiptPath, requireComplete, verifyReceipt } from './editorial-campaign.mjs';
+import { campaign, checkCampaign, read, receiptPath, requireWord, verifyReceipt, wordCoverage } from './editorial-campaign.mjs';
 import { blankDecision, buildTasks, historicalFindings, instructions, sourceIndex, validateDecision, validateReview } from './correction-queues.mjs';
 
 function save(file, data) {
@@ -30,16 +30,24 @@ export function collect(root, file, receipt) {
 
 export function plan(root) {
   const desk = loadDesk(root);
-  const state = checkCampaign(root, desk.packets);
+  const roster = campaign(root);
+  const state = checkCampaign(root, desk.packets, roster);
   const config = path.join(root, 'editorial/corrections');
   const routing = read(path.join(config, 'routing.json'));
   const sources = sourceIndex(root, desk);
+  const words = wordCoverage(roster, state, sources, desk.claimSources);
   desk.advisories = historicalFindings(root, desk.claimSources);
   // Bare resolution strings are historical. New decisions require two people
   // and a matching task snapshot, even if a row was manually marked resolved.
   desk.resolved = Object.fromEntries(Object.entries(desk.resolved).filter(([key]) =>
     key.includes('/') && key.split('/')[1].match(/^(CLM|CERT)-/)));
   const tasks = buildTasks(desk, sources, routing);
+  for (const task of tasks) {
+    task.slug = sources.get(task.targets[0])?.record.case_slug;
+    requireThat(task.slug && task.targets.every(id => sources.get(id)?.record.case_slug === task.slug),
+      'Cannot establish word ownership for ' + task.id);
+    task.ready = words[task.slug].ready;
+  }
   const byId = new Map(tasks.map(t => [t.id, t]));
   const archived = [];
   const dir = path.join(config, 'decisions');
@@ -53,21 +61,22 @@ export function plan(root) {
         archived.push(name);
         continue;
       }
-      requireComplete(state);
+      requireWord(words, task.slug);
       const status = validateReview(task, decision, review);
       requireThat(!task.status, 'Conflicting adjudications ' + task.id);
       task.status = status;
     }
   }
   const queues = Object.fromEntries(Object.keys(instructions).map(q => [q, tasks.filter(t => t.queue === q)]));
-  return { state, queues, archived };
+  return { state, words, queues, archived };
 }
 
-export function summary({ state, queues, archived }) {
+export function summary({ state, words, queues, archived }) {
   const lines = [
     '# Correction desk',
     state.ready ? 'All waves accounted for. Independent review can begin.' :
-      '**HOLD** — collection only. No correction work orders may be issued.',
+      'Publication held. Only words with complete coverage may enter correction review.',
+    Object.values(words).filter(w => w.ready).length + ' of ' + Object.keys(words).length + ' words covered.',
     state.complete.length + ' of ' + state.total + ' campaign waves verified.',
     'Outstanding: ' + (state.missing.map(m => m.batch + ' (' + m.reason + ')').join(', ') || 'None'),
     'Prior adjudications outside the current snapshot: ' + archived.length,
@@ -76,7 +85,7 @@ export function summary({ state, queues, archived }) {
     lines.push('## ' + queue + ' · ' + tasks.length, instructions[queue]);
     lines.push(tasks.map(t => '- P' + t.priority + ' · ' + t.headword + ' · ' + t.id + ' · ' +
       t.findings.reduce((n,g) => n + g.reports.length, 0) + ' reports · ' + t.downstream.length +
-      ' dependent claims · ' + (t.status ?? (state.ready ? 'open' : 'locked'))).join('\n'));
+      ' dependent claims · ' + (t.status ?? (t.ready ? 'open' : 'locked'))).join('\n'));
   }
   return lines.join('\n\n') + '\n';
 }
@@ -85,16 +94,18 @@ export function execute(root, args) {
   const [cmd = 'status', arg, file] = args;
   if (cmd === 'collect' && args.length === 3) return collect(root, arg, read(file));
   const report = plan(root);
-  const { state, queues } = report;
+  const { state, words, queues } = report;
   if (cmd === 'status' && args.length <= 1) return { ...state,
+    words:{ ready:Object.values(words).filter(w => w.ready).length, total:Object.keys(words).length },
     counts:Object.fromEntries(Object.entries(queues).map(([k,v]) => [k,v.length])) };
+  if (cmd === 'words' && args.length === 1) return words;
   if (cmd === 'report' && args.length <= 1) return summary(report);
   if (cmd === 'json' && args.length <= 1) return report;
-  requireComplete(state);
   const tasks = Object.values(queues).flat();
   const find = id => {
     const task = tasks.find(t => t.id === id);
     requireThat(task, 'Unknown or retired task ' + id);
+    requireWord(words, task.slug);
     return task;
   };
   if (cmd === 'export' && args.length === 3) {
@@ -130,7 +141,7 @@ export function execute(root, args) {
     }
     return { id:task.id, status };
   }
-  throw new Error('Use status, report, json, collect PACKET RECEIPT, export ID DIR, review DECISION FILE or record DECISION REVIEW');
+  throw new Error('Use status, words, report, json, collect PACKET RECEIPT, export ID DIR, review DECISION FILE or record DECISION REVIEW');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

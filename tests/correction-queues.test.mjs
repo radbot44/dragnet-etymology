@@ -5,11 +5,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { digest, validateRow } from '../src/lib/citationEditorial.mjs';
 import { inspect } from '../scripts/editorial.mjs';
-import { read, receiptFor, verifyReceipt } from '../scripts/editorial-campaign.mjs';
+import { read, receiptFor, verifyReceipt, wordCoverage } from '../scripts/editorial-campaign.mjs';
+import { ownership, wordKit, unpack } from '../scripts/correction-words.mjs';
 import { classify, sourceIndex, validateReview } from '../scripts/correction-queues.mjs';
 import { collect, execute, plan } from '../scripts/corrections.mjs';
 
-function fixture(t) {
+function fixture(t, split = false) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'correction-'));
   t.after(() => fs.rmSync(root, { recursive:true, force:true }));
   const save = (name, data) => {
@@ -20,7 +21,7 @@ function fixture(t) {
   };
   const batches = ['wave-a','wave-b'];
   const citations = batches.map((batch, i) => ({
-    id:'CERT-700-00' + (i+1), case_slug:'word', headword:'word', scan:{hosted_path:'/scans/test.webp'},
+    id:'CERT-700-00' + (i+1), case_slug:split && i ? 'other' : 'word', headword:'word', scan:{hosted_path:'/scans/test.webp'},
     verbatim_quote:'Original reading.', source_url:'https://example.org/'
   }));
   const ledger = save('public/ledgers/word.json', { citations });
@@ -139,4 +140,66 @@ test('a held packet changed after receipt cannot release the desk', t => {
   for (const args of deliveries) collect(root,...args);
   fs.appendFileSync(path.join(root,'editorial/pending/wave-a.json'),' ');
   assert.throws(()=>plan(root),/receipt mismatch/);
+});
+
+test('a ready word can be reviewed and recorded while campaign publication stays locked', t => {
+  const {root, deliveries:[a,b],save} = fixture(t,true);
+  collect(root,...a);
+  save('editorial/pending/wave-b.json',read(b[0]));
+  const words = execute(root,['words']);
+  assert.equal(words.word.ready,true);
+  assert.deepEqual(words.other.missing,['wave-b']);
+  const dir = path.join(root,'work');
+  assert.throws(()=>execute(root,['export','CERT-700-002',dir]),/locked/);
+  assert.throws(()=>inspect(root,a[0],true),/locked/);
+  execute(root,['export','CERT-700-001',dir]);
+  const d = read(path.join(dir,'adjudication/decision.json'));
+  d.investigator = 'Reader';
+  d.evidence = ['Full page'];
+  d.impact = 'No claim changes.';
+  Object.assign(d.findings[0],{outcome:'retain',rationale:'Text visible.'});
+  const file = save('proposal.json',d);
+  const {digest:key} = execute(root,['review',file,path.join(root,'review.json')]);
+  const review = save('verified.json',{digest:key,reviewer:'Independent',verdict:'approve',findings:'Agreed.'});
+  execute(root,['record',file,review]);
+  assert.equal(plan(root).queues.mechanical[0].status,'retain-proposed');
+  collect(root,...b);
+  assert.equal(plan(root).queues.mechanical[0].status,'retain-proposed');
+});
+
+test('coverage includes missing legacy, claim, cross-case and unassigned records', () => {
+  const a={id:'CERT-1-001',case_slug:'a'}, b={id:'CLM-2-001',case_slug:'b'};
+  const c={id:'CERT-3-001',case_slug:'c'};
+  const sources = new Map([a,b,c].map(record=>[record.id,{record}]));
+  const roster = { assignments:new Map([[a.id,'legacy'],[b.id,'claims-wave-4']]) };
+  for(const batch of ['legacy','claims-wave-4']) {
+    const words = wordCoverage(roster,{missing:[{batch}]},sources,new Map([[b.id,{evidence:[a]}]]));
+    assert.deepEqual(words.a.missing,[batch]);
+    assert.equal(words.b.ready,false);
+    assert.deepEqual(words.c.unassigned,[c.id]);
+    assert.equal(words.c.ready,false);
+  }
+});
+
+test('word handoffs enforce scope, full coverage, current sources and independent review', t => {
+  const {root, deliveries, save} = fixture(t);
+  const owners = ownership({alpha:['word']});
+  assert.throws(()=>ownership({alpha:['word'],beta:['word']}),/Duplicate/);
+  collect(root,...deliveries[0]);
+  assert.throws(()=>wordKit(root,plan(root),owners,'word'),/locked/);
+  collect(root,...deliveries[1]);
+  const report = plan(root);
+  const kit = wordKit(root,report,owners,'word');
+  const {team,slug,snapshot,targets} = kit.assignment;
+  const findings = targets.map(({target})=>({target,outcome:'retain',rationale:'Confirmed.',
+    impact:'No change.',evidence:['Printed page two.']}));
+  const result = {team,slug,snapshot,investigator:'Reader',findings};
+  assert.equal(unpack(kit,result).length,2);
+  assert.throws(()=>unpack(kit,{...result,team:'beta'}),/misassigned/);
+  assert.throws(()=>unpack(kit,{...result,findings:findings.slice(1)}),/Incomplete/);
+  assert.throws(()=>unpack(kit,{...result,findings:[findings[0],findings[0]]}),/Duplicate/);
+  save('src/content/articles/word.md','Changed text.');
+  assert.throws(()=>unpack(wordKit(root,report,owners,'word'),result),/Stale/);
+  save('editorial/corrections/routing.json',{reinvestigations:{word:'Review editions.'},locators:{}});
+  assert.throws(()=>wordKit(root,plan(root),owners,'word'),/blind/);
 });
