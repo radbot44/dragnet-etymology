@@ -1,6 +1,6 @@
 ---
 title: "The Bad Buckaroo from Beowawe"
-deck: "A man walks into a Reno saloon and announces what he does for a living. To find out how a Spanish cowherd got that name, listen to a man explaining how to stay on a horse."
+deck: "A man walks into a Reno saloon and calls himself a bad buckaroo. Why did the newspaper put quotation marks around just one word of his boast?"
 caseSlug: 'buckaroo'
 headword: 'buckaroo'
 pubDate: '2026-12-21'
@@ -12,13 +12,17 @@ featuredCertIds: ["CERT-10900-007","CERT-10900-011","CERT-10900-015","CERT-10900
 claimRefs: ["CLM-10900-001","CLM-10900-002","CLM-10900-003","CLM-10900-004","CLM-10900-005"]
 atAGlanceStrip:
   - year: '1852'
-    label: "Herdsmen in Texas"
+    label: "Herdsmen in Mexico"
     detail: "The Dewees collection first appears. The 1858 edition shows bakharas."
     certId: 'CERT-10900-007'
   - year: '1874'
     label: "Sam swings a rope"
     detail: "A California magazine prints buckayro beside vaquero."
     certId: 'CERT-10900-011'
+  - year: '1881'
+    label: "The double o in Oregon"
+    detail: "On June 24, the State Rights Democrat in Albany prints the spelling buckaroo."
+    certId: 'CERT-10900-024'
   - year: '1887'
     label: "A saloon in Reno"
     detail: "The Gazette prints buckaroo twice in the same story."
@@ -33,17 +37,17 @@ A man rushed into a crowded saloon on Commercial Row in Reno and declared at the
 
 There it is again a little farther down [the second column of the Reno *Evening Gazette*](/citations/cert-10900-016/), when another man comes out of the back room to approach the “buckaroo.” Same marks, same eight letters, right down to the double *o*. The date on the paper is September 15, 1887.
 
-The fellow from Beowawe has an excellent claim to being the earliest person in print under that exact spelling of the western job title. He has a considerably weaker claim to being able to do the job. There isn't a steer in sight.
+The fellow from Beowawe was not the first; [an Oregon paper](/citations/cert-10900-024/) had printed the same spelling in June 1881. He also has a weak claim to being able to do the job. There isn't a steer in sight.
 
 What did he want those people in the saloon to picture? And how did a word that began as Spanish *vaquero* come to sound so much like something a horse might do to him?
 
 ## A herdsman with several dates
 
-Go back to Texas and you can see how much trouble English writers had fitting the word to the page. W. B. Dewees is describing the way people live in the country between the towns. A few rich ranchers own enormous herds. Around each of them live a number of poor families, along with [“peons and bakharas, or herdsmen.”](/citations/cert-10900-007/)
+Go to Mexico with a Texas settler and you can see how much trouble English writers had fitting the word to the page. W. B. Dewees is describing the way people live in the country between the towns. A few rich ranchers own enormous herds. Around each of them live a number of poor families, along with [“peons and bakharas, or herdsmen.”](/citations/cert-10900-007/)
 
 It would take a pretty adventurous reader to spot *buckaroo* in *bakharas* without help. Luckily Dewees gives us both the work and the people who employ the men. If you were hunting for the oldest English attempt at the Spanish word, this would be an excellent place to start. If you were hunting for the oldest *buckaroo* spelled the way the Reno paper spelled it, you'd have to keep looking.
 
-And there's a small matter of twenty-five years to settle before leaving Texas. The letter containing that passage bears a San Antonio date of January 6, 1827. That's how 1827 gets into accounts of the word's history. An original letter in Dewees's hand would be a fine way to check what he wrote that January. No such manuscript is known for this letter.
+And there's a small matter of twenty-five years to settle before leaving Mexico. The letter containing that passage is headed Saltillo, Mexico, January 6, 1827. That's how 1827 gets into accounts of the word's history. An original letter in Dewees's hand would be a fine way to check what he wrote that January. We did not find one.
 
 What we have is a book. Cara Cardelle compiled the letters, and the collection first appeared in 1852, the year the *Oxford English Dictionary* gives the passage. The page you can read here comes from the second edition, published in 1858. We can name the people who prepared the book and point to the spelling on page 66. We can't put those particular letters of the alphabet under Dewees's pen in 1827.
 
@@ -67,7 +71,7 @@ That's a lovely bit of evidence for the part English played in the borrowing. A 
 
 ## The quotation marks come off
 
-The last vowel still had some traveling to do. The Reno man's boast gives us the full modern spelling 26 years before the 1913 example in *Dialect Notes* and 28 years before the 1915 example the Oxford dictionary cites for that spelling. Who first gave the ending its emphatic *oo* is harder to say. A reporter can put a word in a man's mouth without telling us precisely how he said it.
+The last vowel still had some traveling to do. The Reno man's boast gives us the full modern spelling in 1887, but an Oregon paper had it 32 years before the 1913 example in *Dialect Notes*. Jonathan Lighter shared that 1881 example with the American Dialect Society’s mailing list in 2026. Who first gave the ending its emphatic *oo* is harder to say. A reporter can put a word in a man's mouth without telling us precisely how he said it.
 
 For a good look at what the word meant around Reno, try a paper with very little interest in a fight. On November 3, 1888, the San Francisco *Pacific Rural Press* carried [a short item about cattle coming down from Oregon](/citations/cert-10900-020/). George W. Mapes of Reno was moving stock from his Warner Valley ranch. Through Alturas went “his buckaroos” with 870 beef steers.
 

@@ -1,6 +1,6 @@
 ---
-title: 'From Californio Vaquero to Great Basin Buckaroo: Calibrating the 1852 Dewees Baseline, Antedating Buckayro (1874) and Canonical Buckaroo (1887), and Resolving the Gullah Buckra Dispute'
-subtitle: A two-pass blind-verified primary-scan investigation calibrating Dewees’s “1827” letter header to 1852, advancing medial-diphthong buckayro by 15 calendar years to December 1874 and exact canonical buckaroo by 26 to 28 calendar years to September 15, 1887, and tracing unbroken Spanish-to-English phonological adaptation across eighteen pre-1931 proof plates (Case 10900).
+title: 'From Vaquero to Buckaroo: Dewees’s Bakharas, Buckayro in 1874 and Exact Buckaroo in Oregon by June 1881'
+subtitle: A primary-source investigation that separates the 1827 heading, the 1852 dictionary date and the inspected 1858 copy of Dewees’s letter, finds buckayro 15 calendar years before the 1889 Century Dictionary date, and finds exact buckaroo in print by June 24, 1881, 32 calendar years before the 1913 Dialect Notes example (Case 10900).
 headword: buckaroo
 relatedForms:
 - buckaroo
@@ -20,13 +20,14 @@ relatedForms:
 - bucker
 - bukkarer
 - bakharas
+- Buckhara
 targetId: TGT-039
 caseNumber: Case 10900
 ledgerSlug: buckaroo
 publicationStatus: working_paper
-publicationStatusNote: Working paper; all 23 Schema v3.0 citation records, 18 pre-1931 composite 2400x1650 RGB R2 WebP proof plates, and 6 SHA-256 Claim Architecture v1.0 claims independently verified via blind Pass 2 Red-Team inspection (gemini-redteam-buckaroo != gemini-proposer-buckaroo) and calibrated against OED Online, Green's Dictionary of Slang, Merriam-Webster, Etymonline, Wordorigins.org, and American Speech (1960, 1978, 1979).
+publicationStatusNote: Working paper. The December 2026 corrections revised citation records, proof plates and every claim after a blind re-investigation; the revised claims await a new independent review.
 pubDate: '2026-12-10'
-updatedDate: '2026-12-10'
+updatedDate: '2026-12-22'
 author: Joshua Callahan
 authorCitation: Callahan, Joshua
 reviewedBy: DRAgNEt Pass 2 Blind Red-Team (gemini-redteam-buckaroo)
@@ -41,97 +42,119 @@ keywords:
 - Californio Spanish
 - Owen Wister
 - historical lexicography
-priorArtSummary: The Oxford English Dictionary (buckaroo, n., first published 1933 Suppl.; modified June 2024) derives the word as a variant or alteration of Spanish vaquero, opening with W. B. Dewees and 'C. Cardelle', Letters from an Early Settler of Texas (1852, p. 66, 'bakharas', correcting OED 1933's '1827' internal letter date), followed by The Century Dictionary (1889, 'buckayro') and Harry Leon Wilson's Ruggles of Red Gap (1915, 'buckaroo'). By contrast, Merriam-Webster, Etymonline, Green's Dictionary of Slang, and Dave Wilton (Wordorigins.org, August 26, 2026) still open with the uncalibrated January 6, 1827 internal letter header in Dewees, while Etymonline places buckayro at 1889 and canonical -oo spellings at 1907 (Stewart Edward White's Arizona Nights, 'buckeroo'), and Green's and Wilton date the exact spelling buckaroo to Bartle T. Harvey's 1913 Dialect Notes glossary (IV:i, p. 26). In peer-reviewed scholarship, Julian Mason (American Speech 35.1, February 1960, pp. 51–55) argued for Gullah buckra (< Efik/Ibibio mbakara, 'white man, master') carried to Texas by Black Seminole scouts in 1849–1850, an account refuted phonologically and geographically in favor of Spanish vaquero by Frederic G. Cassidy (AS 53.1, 1978, pp. 49–51) and Cassidy & Archibald A. Hill (AS 54.2, 1979, pp. 151–153).
+priorArtSummary: The OED Online public factsheet describes buckaroo as a variant or alteration of Spanish vaquero and gives 1852 as its earliest evidence, from W. B. Dewees and C. Cardelle. The 1933 Supplement had dated the same passage 1829. Green's Dictionary of Slang and Dave Wilton (Wordorigins.org, August 26, 2026) give the letter's own date, 1827, for bakharas, and date the exact spelling buckaroo to Bartle T. Harvey's 1913 Dialect Notes glossary (IV:i, p. 26). Merriam-Webster and Etymonline are recorded here as also giving 1827. The Century Dictionary, dated 1889 by the 1933 OED Supplement, enters buckayro and derives it from Spanish vaquero. Jonathan Lighter posted an 1881 Oregon example of buckaroo to ADS-L on May 29, 2026. Articles in American Speech by Julian Mason (1960), Frederic G. Cassidy (1978) and Cassidy and Archibald A. Hill (1979) also discuss the word; they were not read for this case.
 earliestKnownAttestation:
-  label: OED 1852 Calibrated Print Baseline for Early Adaptation bakharas (Exposing the 25-Year “Jan. 6, 1827” Epistolary Header Gap)
+  label: OED 1852 Date for bakharas, in a Letter Headed 1827 and Read in the 1858 Edition
   form: bakharas
-  dateDisplay: 1852 (1st ed.; verified on 1858 2nd ed., copyright 1853; letter headed Jan. 6, 1827)
+  dateDisplay: 1852 (OED date; read in the 1858 2nd ed., copyright 1853; letter headed Jan. 6, 1827)
   year: 1852
-  source: 'W. B. Dewees, compiled by Cara Cardelle [Emaretta C. Kimball], Letters from an Early Settler of Texas, 2nd ed. (Louisville, KY: Morton & Griswold, 1858; copyright 1853; 1st ed. 1852), Letter X, pp. 65–66'
-  citedIn: OED Online (buckaroo, n., rev. June 2024 as 1852); cited under internal letter date '1827' in Merriam-Webster, Etymonline, Green's Dictionary of Slang, and Wordorigins.org
+  source: W. B. Dewees, compiled by Cara Cardelle [Emaretta C. Kimball], Letters from an Early Settler of Texas, 2nd ed. (Louisville, KY, 1858; New Albany Tribune Print; copyright 1853), Letter X, pp. 65–66
+  citedIn: OED Online public factsheet (as 1852); cited under the letter date 1827 in Merriam-Webster, Etymonline, Green's Dictionary of Slang, and Wordorigins.org
   url: https://archive.org/download/lettersfromanea00kimbgoog/page/n70_w1800.jpg
   certId: CERT-10900-007
 earliestNewDiscovery:
-  label: September 15, 1887 Exact Canonical “buckaroo” (26–28 Calendar Years Ahead of 1913–1915 Baselines) & December 1874 “buckayro [vaquero]” (15 Calendar Years Ahead of 1889)
-  summaryLabel: Dec. 1874 Overland Monthly ('buckayro [vaquero]', -15 calendar years vs. 1889) & Sept. 15, 1887 Reno Evening Gazette ('buckaroo', -26 calendar years vs. 1913 GDoS / -28 calendar years vs. 1915 OED)
-  summaryNote: Advances printed medial-diphthong buckayro by 15 calendar years ahead of the 1889 Century Dictionary and OED Online in the December 1874 Overland Monthly ('as good a buckayro [vaquero] as ever swung a lass-rope at a rodero [rodeo]'), and pushes exact canonical modern spelling buckaroo back 26 calendar years ahead of Green's Dictionary of Slang and Wordorigins.org (1913) and 28 calendar years ahead of OED Online (1915) to a September 15, 1887 Reno Evening Gazette report ('a bad "buckaroo" from Beowawe'), immediately corroborated by Nov. 1887 'buccaroos' (The Cosmopolitan), Nov. 3, 1888 unquoted plural 'buckaroos' (Pacific Rural Press), and Mar. 1, 1889 'sheep buckaroo's hat' (San Francisco Examiner / Charlotte Democrat).
-  form: buckayro (Dec. 1874) / buckaroo (Sept. 15, 1887)
-  dateDisplay: December 1874 & September 15, 1887
+  label: June 24, 1881 Exact “buckaroo” (32 Calendar Years Before the 1913 Example) & December 1874 “buckayro [vaquero]” (15 Calendar Years Before 1889)
+  summaryLabel: Dec. 1874 Overland Monthly ('buckayro [vaquero]', -15 calendar years vs. 1889) & June 24, 1881 State Rights Democrat ('buckaroo', -32 calendar years vs. 1913 Dialect Notes)
+  summaryNote: The Overland Monthly of December 1874 prints 'as good a buckayro [vaquero] as ever swung a lass-rope at a rodero [rodeo]', 15 calendar years before the 1889 date assigned to buckayro in the Century Dictionary. The exact spelling buckaroo is in the State Rights Democrat of Albany, Oregon, on June 24, 1881, 32 calendar years before the 1913 Dialect Notes example. Jonathan Lighter posted the 1881 example to ADS-L on May 29, 2026. Later examples are in the Reno Evening Gazette (September 15, 1887), the Pacific Rural Press (November 3, 1888) and the Charlotte Democrat (March 1, 1889).
+  form: buckayro (Dec. 1874) / buckaroo (June 24, 1881)
+  dateDisplay: December 1874 & June 24, 1881
   year: 1874
-  source: The Overland Monthly, Vol. XIII, No. 6 (San Francisco, December 1874), p. 526, col. 1; Reno Evening Gazette, Vol. XXIII, No. 143 (Reno, NV, September 15, 1887), [p. 3], col. 2
-  location: San Francisco, California & Reno / Beowawe, Nevada
-  antedatingSummary: Transitional medial-diphthong buckayro antedated by 15 calendar years ahead of 1889 baselines (OED Online, Century Dictionary, Etymonline); exact canonical spelling buckaroo antedated by 26 calendar years ahead of 1913 baselines (Green's Dictionary of Slang & Wordorigins.org), 28 calendar years ahead of OED Online (1915), and 20 calendar years ahead of Etymonline's 1907 -oo horizon.
-  archiveUrl: https://archive.org/download/per_reno-gazette-journal_reno-evening-gazette_1887-09-15_23_143/page/n2_w1800.jpg
-  certId: CERT-10900-016
+  source: The Overland Monthly, Vol. XIII, No. 6 (San Francisco, December 1874), p. 526, col. 1; State Rights Democrat (Albany, Oregon, June 24, 1881), p. 3, col. 6
+  location: San Francisco, California & Albany / Camp Creek, Oregon
+  antedatingSummary: Buckayro is 15 calendar years earlier than the 1889 Century Dictionary date. Exact buckaroo is 32 calendar years earlier than the 1913 Dialect Notes example cited by Green's Dictionary of Slang and Wordorigins.org.
+  archiveUrl: https://oregonnews.uoregon.edu/lccn/sn84022644/1881-06-24/ed-1/seq-3/
+  certId: CERT-10900-024
 establishedFacts:
-- Title-page and copyright-verso verification of W. B. Dewees's Letters from an Early Settler of Texas (compiled by Cara Cardelle [Emaretta C. Kimball], 2nd ed. 1858, copyright 1853, 1st ed. 1852, Letter X, pp. 65–66, CERT-10900-007) confirms that 'peons and bakharas, or herdsmen' sits inside a retrospective book compiled in 1852—validating OED Online's June 2024 correction to 1852 (CERT-10900-001) against the uncalibrated '1827' epistolary header retained in Green's Dictionary of Slang (CERT-10900-002), Merriam-Webster and Etymonline (CERT-10900-003), and Wordorigins.org (CERT-10900-004).
-- San Francisco's The Overland Monthly (Vol. XIII, No. 6, December 1874, 'Shackle-Foot Sam', p. 526, col. 1, CERT-10900-011) prints 'about as good a buckayro [vaquero] as ever swung a lass-rope at a rodero [rodeo]', antedating the 1889 Century Dictionary (CERT-10900-021), OED Online, and Etymonline baselines for buckayro by 15 calendar years within a continuous frontier sequence of 'bukkarer' (1862, CERT-10900-008), Colorado 'buck-aros / buckaros' (July 1, 1872, CERT-10900-010), Mariposa 'Mexican buckeros' (July 19, 1879, CERT-10900-013), Santa Clara 'vaqueros (buckaros)' (1881 [quoting Dec. 1865], CERT-10900-014), and Montana 'Bucheros / buckero' (March 4, 1885, CERT-10900-015).
-- 'Four primary-ink 1887–1889 witnesses along the Nevada–California–Oregon Great Basin ranching triangle—the Reno Evening Gazette (September 15, 1887, [p. 3], col. 2, CERT-10900-016: ''a bad "buckaroo" from Beowawe''), Ella Sterling Cummins in The Cosmopolitan (November 1887, p. 221, col. 1, CERT-10900-017: ''passing through a sort of degradation into "buccaros," and lastly "buccaroos"''), San Francisco''s Pacific Rural Press (November 3, 1888, p. 373, col. 2, CERT-10900-020: unquoted plural ''his buckaroos passed through Alturas with a band of 870 beef steers. They go to Reno.''), and The Charlotte Democrat [ex San Francisco Examiner] (March 1, 1889, [p. 1], col. 7, CERT-10900-018: ''a sheep buckaroo''''s hat'')—advance exact canonical buckaroo by 26 calendar years ahead of Green''s Dictionary of Slang (1913) and 28 calendar years ahead of OED Online (1915).'
-- Pre-1887 dirty-OCR and phonetic regex sweeps across Chronicling America and Internet Archive yield 0 authentic North American cowherd/broncobuster tokens of canonical -aroo once primary scans quarantine Atlantic Creole dactylic 'Buckara!' ('white plantation overseer', 1829, CERT-10900-006), the Indigenous Australian Wiradjuri mountain toponym 'Buckaroo' near Mudgee, New South Wales (1866, CERT-10900-009), and Internet Archive's raw DjVu OCR truncation 'Bashing Buckaroo' for physical ink 'Basking Buckaroon' in San Francisco's The Argonaut (September 1878, CERT-10900-012).
+- The second edition of W. B. Dewees's Letters from an Early Settler of Texas (Louisville, 1858, CERT-10900-007) prints bakharas on pages 65 and 66 in Letter X, headed Saltillo, Mexico, January 6, 1827. OED gives 1852 for the passage (CERT-10900-001). The 1852 first edition and any manuscript were not inspected.
+- The Overland Monthly of December 1874 (p. 526, CERT-10900-011) prints 'as good a buckayro [vaquero] as ever swung a lass-rope at a rodero [rodeo]', 15 calendar years before the 1889 date assigned to buckayro in the Century Dictionary (CERT-10900-021).
+- The State Rights Democrat of Albany, Oregon (June 24, 1881, p. 3, CERT-10900-024) prints the exact spelling buckaroo, used of a young man, in a letter from Camp Creek dated June 8. It is 32 calendar years earlier than the 1913 Dialect Notes example.
+- The exact spelling recurs in the Reno Evening Gazette (September 15, 1887, CERT-10900-016), the Pacific Rural Press (November 3, 1888, CERT-10900-020) and the Charlotte Democrat (March 1, 1889, CERT-10900-018).
+- The Argonaut of San Francisco (July 26, 1879, p. 7, CERT-10900-025) says that vaquero is pronounced Buckhara by those who have or breed cattle.
+- 'Three lookalikes are not the cattle worker: Buckara in The New Forest (1829, CERT-10900-006), Mount Buckaroo near Mudgee, New South Wales (1866, CERT-10900-009), and the comic Basking Buckaroon in The Argonaut (September 21, 1878, CERT-10900-012).'
 originHypothesis:
-  label: Anglo-Californian and Great Basin Adaptation of Mexican/Californio Spanish Vaquero (/baˈkeɾo/) Reshaped by Folk-Etymological Buck ('Bucking Horse') and Final-Stressed -oo
-  summary: 'Eighteen pre-1931 primary proof plates trace every phonological, prosodic, and geographic link from Spanish vaquero ([baˈkeɾo ~ βaˈkeɾo], ''cowherd'') to English buckaroo (/ˌbʌkəˈruː/): English speakers mapped Spanish initial bilabial [b ~ β] + pretonic /a/ first to bakharas (1852, CERT-10900-007) and bukkarer (1862, CERT-10900-008), reanalyzed initial /bʌk-/ via transparent folk-etymological attraction to buck / bucking horse (''buck-aros'', 1872, CERT-10900-010; ''goes with a "bucking" horse'', March 4, 1885, CERT-10900-015; ''simulating bucker¹'', 1889, CERT-10900-021), rendered stressed Spanish /e/ as English /eɪ/ in buckayro (December 1874, CERT-10900-011), and shifted primary stress onto a raised final /uː/ (''buckaroo'' / ''buccaroos'', Sept.–Nov. 1887, CERT-10900-016, CERT-10900-017) in the California–Nevada–Oregon cattle country where ''cowboy'' was actively rejected as an easternism.'
-  boundaryNote: Seven pre-1900 witnesses (1862, 1874, 1881, 1885, 1887, 1888, 1897) explicitly equate the word in situ with Spanish vaquero (CLM-10900-005), whereas Atlantic Creole buckra / Buckara! (< Efik/Ibibio mbakara, CERT-10900-006) exhibits incompatible initial dactylic stress (/ˈbʌk(ə)rə/), 'white plantation overseer' semantics, and Sea Islands/Caribbean geography. Whether terminal -oo arose primarily via English oxytones in -oon / -oo (picaroon, quadroon, kangaroo) or expressive western -oo / -eroo suffixation remains a secondary phonological detail within the established Spanish derivation.
+  label: English Adaptation of Spanish Vaquero, With Influence From Buck; Any Influence From Buckra Remains Open
+  summary: Contemporary writers connect the related forms with Spanish vaquero. The Overland Monthly glosses buckayro as vaquero in 1874 (CERT-10900-011), The Argonaut reports vaquero pronounced Buckhara in 1879 (CERT-10900-025), a county history prints vaqueros (buckaros) in 1881 (CERT-10900-014), and The Cosmopolitan gives vaqueros, buccaros and buccaroos in 1887 (CERT-10900-017). The Century Dictionary derives buckayro from vaquero with influence from bucker (CERT-10900-021), and an 1885 letter links buckero with a bucking horse (CERT-10900-015).
+  boundaryNote: The spellings are scattered examples, not a proved sequence of sound changes. The date and cause of the final -oo remain open, as does any secondary influence from buckra (CLM-10900-005). Thier, on the OUP blog in 2012, favours vaquero but calls the origin difficult to establish and allows interaction with buckra. The 1829 Buckara page (CERT-10900-006) gives no gloss or stress mark.
 chronologyTimeline:
 - date: '1829'
-  form: Buckara! (quarantined)
-  source: 'Horace Smith, The New Forest, Vol. I (New York: J. & J. Harper, ch. IV, p. 81)'
-  note: 'Atlantic Creole negative control: initial-stressed dactylic ''Buckara!'' = white plantation overseer (< Efik/Ibibio mbakara).'
+  form: Buckara! (rejected lead)
+  source: 'Horace Smith, The New Forest, Vol. I (London: Henry Colburn, ch. IV, p. 81)'
+  note: Refrain of an imitation West Indian song. The page does not explain the word, and it has no cattle-herding sense.
   certId: CERT-10900-006
-- date: 1858 [1st ed. 1852]
+- date: '1858 [OED: 1852]'
   form: bakharas
   source: W. B. Dewees (comp. Cara Cardelle), Letters from an Early Settler of Texas, 2nd ed. (Louisville, pp. 65–66)
-  note: 'Calibrated earliest print adaptation (''peons and bakharas, or herdsmen''), exposing the 25-year ''Jan. 6, 1827'' Trap A header gap.'
+  note: '''Peons and bakharas, or herdsmen'', in a letter headed Saltillo, Mexico, January 6, 1827.'
   certId: CERT-10900-007
 - date: '1862'
   form: bukkarer
   source: 'Theodore Winthrop, John Brent (Boston: Ticknor and Fields, ch. III, p. 21)'
-  note: 'Earliest Anglo-Californian labial-stop + /ʌ/ witness: ''The bukkarer, as Gerrian''s Spanish entitled Hozay''.'
+  note: '''The bukkarer, as Gerrian''s Spanish entitled Hozay''. The word vaquero is not printed here.'
   certId: CERT-10900-008
 - date: '1866'
-  form: Mount Buckaroo (quarantined)
+  form: Mount Buckaroo (rejected lead)
   source: '[Robert P. Whitworth], Bailliere''s New South Wales Gazetteer (Sydney, s.v. MUDGEE, p. 376)'
-  note: 'Trap C homograph quarantine: Indigenous Australian (Wiradjuri) peak near Mudgee, NSW.'
+  note: Name of a mountain near Mudgee; the page gives no origin for the name.
   certId: CERT-10900-009
 - date: July 1, 1872
-  form: buck-aros / buckaros
+  form: buckaros
   source: Titusville Morning Herald, Vol. IX, No. 14 ([p. 1], col. 9, reprinting June 1 Fort Collins corr. of Denver News)
-  note: Earliest verified newsprint witness with folk-etymological buck- stem in a Colorado branding roundup.
+  note: Earliest buck- form inspected here, in a Colorado branding roundup; one of the two examples is divided at a line end.
   certId: CERT-10900-010
 - date: Dec. 1874
   form: buckayro [vaquero]
   source: The Overland Monthly, Vol. XIII, No. 6 (San Francisco, 'Shackle-Foot Sam', p. 526, col. 1)
-  note: Antedates 1889 Century Dictionary / OED Online buckayro baseline by 15 calendar years with bracketed '[vaquero]' gloss.
+  note: Glossed '[vaquero]' by the magazine, 15 calendar years before the 1889 Century Dictionary date for buckayro.
   certId: CERT-10900-011
-- date: Sept. 1878 & July 19, 1879
-  form: Buckaroon (ghost) / buckeros
-  source: The Argonaut (San Francisco), Vol. III (Sept. 1878, p. 3/1) & Vol. V, No. 3 (July 19, 1879, p. 2/1)
-  note: Quarantines IA dirty-OCR ghost 'Bashing Buckaroo' (ink 'Basking Buckaroon') alongside genuine Mariposa 'Mexican buckeros'.
+- date: Sept. 21, 1878
+  form: Buckaroon (rejected lead)
+  source: The Argonaut (San Francisco), Vol. III, No. 11 (p. 5, col. 1)
+  note: A comic beast, the 'Basking Buckaroon'; machine-read text gives 'Bashing Buckaroo'.
+  certId: CERT-10900-012
+- date: July 19, 1879
+  form: buckeros
+  source: The Argonaut (San Francisco), Vol. V, No. 3 (p. 2, col. 1)
+  note: '''Mexican buckeros'' in E. H. Clough''s story ''A Mariposa Courtship''.'
   certId: CERT-10900-013
-- date: 1881 & Mar. 4, 1885
-  form: vaqueros (buckaros) / buckero
-  source: Munro-Fraser, History of Santa Clara County (p. 65); The Peabody Press, Vol. 26, No. 9 (p. 4/4–5 [IA catalog 1886])
-  note: Californio 'vaqueros (buckaros)' (quoting Dec. 1865) and Montana horse-breaker 'pronounced buckero... goes with a "bucking" horse'.
+- date: July 26, 1879
+  form: Buckhara
+  source: The Argonaut (San Francisco), Vol. V, No. 4 (p. 7, 'Nomenclature of California')
+  note: Says vaquero is pronounced Buckhara by those who have or breed cattle.
+  certId: CERT-10900-025
+- date: '1881'
+  form: vaqueros (buckaros)
+  source: '[J. P. Munro-Fraser], History of Santa Clara County (San Francisco, p. 65)'
+  note: Quotes a December 1865 San Jose Mercury account that has not been seen, so the form is dated 1881.
+  certId: CERT-10900-014
+- date: June 24, 1881
+  form: buckaroo
+  source: State Rights Democrat (Albany, Oregon, p. 3, col. 6)
+  note: Earliest exact modern spelling inspected here, 32 calendar years before the 1913 Dialect Notes example. Lead credited to Jonathan Lighter.
+  certId: CERT-10900-024
+- date: Mar. 4, 1885
+  form: Bucheros / buckero
+  source: The Peabody Press, Vol. 26, No. 9 (p. 4, cols. 4–5)
+  note: A letter about Montana horse breakers gives the pronunciation buckero, calls it Spanish and links it with a bucking horse.
   certId: CERT-10900-015
 - date: Sept. 15, 1887
   form: buckaroo
   source: Reno Evening Gazette, Vol. XXIII, No. 143 (Reno, NV, [p. 3], col. 2, 'The Bad Man from Beowawe.')
-  note: 'Earliest verified exact canonical spelling (''a bad "buckaroo" from Beowawe'', 2x), 26–28 calendar years ahead of 1913–1915 baselines.'
+  note: '''A bad "buckaroo" from Beowawe'', twice in one item, 26 calendar years before the 1913 example.'
   certId: CERT-10900-016
-- date: Nov. 1887 & Sept. 1888
-  form: buccaroos / buck-a-ro
-  source: Ella Sterling Cummins, The Cosmopolitan IV:3 (p. 221/1); S. Heydenfeldt, North American Review 147:382 (p. 348)
-  note: California evolution 'vaqueros -> buccaros -> buccaroos' rejecting 'cowboy', and Justice Heydenfeldt's 'buck-a-ro' (< Sp. vaquero) note.
+- date: Nov. 1887
+  form: buccaros / buccaroos
+  source: Ella Sterling Cummins, The Cosmopolitan IV:3 (p. 221, col. 1)
+  note: One writer reports vaqueros passing into 'buccaros' and lastly 'buccaroos', and says California cattle men resent 'cowboys'.
   certId: CERT-10900-017
 - date: Nov. 3, 1888 & Mar. 1, 1889
   form: buckaroos / buckaroo's
   source: Pacific Rural Press XXXVI:19 (p. 373/2); The Charlotte Democrat ([p. 1]/7, ex San Francisco Examiner)
-  note: Earliest unquoted canonical plural ('his buckaroos passed through Alturas... to Reno') and possessive ('sheep buckaroo''s hat').
+  note: Unquoted plural for cattle drovers ('his buckaroos passed through Alturas') and 'a sheep buckaroo's hat'.
   certId: CERT-10900-020
 - date: Apr. 20, 1897 & June 13, 1908
   form: Buccaroos / Buckarooing
   source: Owen Wister, The Scranton Tribune (p. 5/1–3); Daily East Oregonian (Pendleton, OR, p. 2)
-  note: Wister's 1897 newspaper serialization (-3 calendar years vs. 1900 book) and 1908 Pendleton 'Grand Buckarooing Contest'.
+  note: Dialogue in Wister's story has 'Buccaroos in Oregon'; a Pendleton advertisement announces a 'Grand Buckarooing Contest'.
   certId: CERT-10900-023
 featuredScanIds:
 - CERT-10900-007
@@ -139,7 +162,9 @@ featuredScanIds:
 - CERT-10900-010
 - CERT-10900-011
 - CERT-10900-013
+- CERT-10900-025
 - CERT-10900-014
+- CERT-10900-024
 - CERT-10900-015
 - CERT-10900-016
 - CERT-10900-017
@@ -154,74 +179,92 @@ rejectedLeadIds:
 - CERT-10900-009
 - CERT-10900-012
 openQuestions:
-- Does physical microfilm of the December 1865 San Jose Mercury preserve Yadnus's parenthetical gloss 'horsemen, or vaqueros (buckaros)' verbatim as reprinted in Munro-Fraser's 1881 History of Santa Clara County (CERT-10900-014), pushing the buck- stem back another 7 calendar years before July 1, 1872?
-- Do unindexed 1880–1887 northern Nevada or eastern Oregon county weeklies (such as the Eureka Sentinel, Elko Independent, or Grant County News) record terminal -aroo spellings prior to the September 15, 1887 Reno Evening Gazette (CERT-10900-016)?
+- Does the December 1865 San Jose Mercury print 'horsemen, or vaqueros (buckaros)', as quoted in the 1881 History of Santa Clara County (CERT-10900-014)?
+- Do newspapers before June 24, 1881 (CERT-10900-024) print the exact spelling buckaroo?
+- Does the 1852 first edition of Dewees's Letters print bakharas as the 1858 second edition does (CERT-10900-007)?
+- When and why did the ending -oo arise, and did buckra have any secondary influence?
 reuseKit:
-  wikipediaPrimaryRef: <ref>{{cite news |title=The Bad Man from Beowawe |newspaper=Reno Evening Gazette |location=Reno, NV |volume=23 |issue=143 |date=September 15, 1887 |page=3 |url=https://archive.org/download/per_reno-gazette-journal_reno-evening-gazette_1887-09-15_23_143/page/n2_w1800.jpg |quote=An individual who had evidently been indulging too freely in Carson muddle-head rushed into a crowded saloon on Commercial Row last night and declared in stentorian tones that he was a bad 'buckaroo' from Beowawe, and a bruiser by birth...}}</ref>
-  wikipediaGuidance: Cite the December 1874 Overland Monthly ('buckayro [vaquero]', p. 526), September 15, 1887 Reno Evening Gazette ('buckaroo', p. 3), November 1887 Cosmopolitan ('vaqueros ... into "buccaros," and lastly "buccaroos"', p. 221), and November 3, 1888 Pacific Rural Press ('buckaroos', p. 373) alongside OED Online (1852 Dewees 'bakharas') and Cassidy & Hill (American Speech 1979) to document the California–Great Basin evolution from Spanish vaquero.
-  wiktionaryQuote: '* ''''''1887'''''' September 15, “The Bad Man from Beowawe”, in ''''Reno Evening Gazette'''', volume XXIII, number 143, Reno, Nev., [https://archive.org/download/per_reno-gazette-journal_reno-evening-gazette_1887-09-15_23_143/page/n2_w1800.jpg page 3, column 2]: An individual who had evidently been indulging too freely in Carson muddle-head rushed into a crowded saloon on Commercial Row last night and declared in stentorian tones that he was a bad ‘''''''buckaroo''''''’ from Beowawe, and a bruiser by birth'
-  adsLDispatch: 'Buckaroo primary-scan antedatings & baseline audit (Case 10900): (1) Exact canonical spelling ''buckaroo'' antedated 26 calendar years vs. 1913 Dialect Notes (GDoS / Wilton 2026) and 28 calendar years vs. 1915 Ruggles of Red Gap (OED Online) to Reno Evening Gazette XXIII:143 (Sept. 15, 1887), [p. 3]/2 (''declared in stentorian tones that he was a bad "buckaroo" from Beowawe'', 2x), corroborated by Ella Sterling Cummins, The Cosmopolitan IV:3 (Nov. 1887), p. 221/1 (''The term vaqueros... passing through a sort of degradation into "buccaros," and lastly "buccaroos"''), Pacific Rural Press XXXVI:19 (Nov. 3, 1888), p. 373/2 (unquoted plural ''his buckaroos passed through Alturas with a band of 870 beef steers. They go to Reno.''), and Charlotte Democrat [ex S. F. Examiner] (Mar. 1, 1889), [p. 1]/7 (''sheep buckaroo''s hat''); (2) Transitional ''buckayro'' antedated 15 calendar years vs. 1889 Century Dictionary / OED to The Overland Monthly XIII:6 (Dec. 1874), p. 526/1 (''as good a buckayro [vaquero] as ever swung a lass-rope at a rodero [rodeo]''); (3) Owen Wister''s ''Buccaroos in Oregon'' antedated 3 calendar years vs. his 1900 book (cited by Mason 1960) in The Scranton Tribune (Apr. 20, 1897), p. 5, plus Pendleton Daily East Oregonian (June 13, 1908), p. 2 (''Grand Buckarooing Contest'').'
-  oedSlipSummary: 'buckaroo, n. (OED 1852 bakharas; 1889 buckayro; 1915 buckaroo): Antedate variant buckayro by 15 calendar years from 1889 Cent. Dict. to Dec. 1874 Overland Monthly XIII:6, p. 526/1 (''as good a buckayro [vaquero] as ever swung a lass-rope at a rodero [rodeo]''); add pre-1889 intermediate forms 1862 T. Winthrop John Brent p. 21 (''bukkarer''), July 1, 1872 Titusville Morning Herald [p. 1]/9 (''buck-aros / buckaros''), July 19, 1879 S. F. Argonaut V:3, p. 2/1 (''Mexican buckeros''), and Mar. 4, 1885 Peabody Press XXVI:9, p. 4/4–5 (''Bucheros / buckero''); antedate exact canonical spelling buckaroo by 28 calendar years from 1915 Ruggles of Red Gap to Sept. 15, 1887 Reno Evening Gazette [p. 3]/2 (''buckaroo'', 2x), Nov. 1887 Cosmopolitan IV:3, p. 221/1 (''buccaroos''), Nov. 3, 1888 Pacific Rural Press XXXVI:19, p. 373/2 (''buckaroos''), and Mar. 1, 1889 Charlotte Democrat [ex S. F. Examiner] [p. 1]/7 (''sheep buckaroo''s hat''); add June 13, 1908 Daily East Oregonian p. 2 verbal noun ''Buckarooing''.'
+  wikipediaPrimaryRef: <ref>{{cite news |title=Crooked River News |newspaper=State Rights Democrat |location=Albany, Oregon |date=June 24, 1881 |page=3 |url=https://oregonnews.uoregon.edu/lccn/sn84022644/1881-06-24/ed-1/seq-3/ |quote=Rumor has it that, a certain young. “buckaroo” will stop “batching” and take unto himself a cook}}</ref>
+  wikipediaGuidance: Cite the December 1874 Overland Monthly ('buckayro [vaquero]', p. 526), the June 24, 1881 State Rights Democrat ('buckaroo', p. 3), the September 15, 1887 Reno Evening Gazette ('buckaroo', p. 3), the November 1887 Cosmopolitan ('buccaros' and 'buccaroos', p. 221) and the November 3, 1888 Pacific Rural Press ('buckaroos', p. 373). Credit Jonathan Lighter's ADS-L post of May 29, 2026 for the 1881 example, and describe these as early examples rather than first use.
+  wiktionaryQuote: '* ''''''1881'''''' June 24, “Crooked River News”, in ''''State Rights Democrat'''', Albany, Ore., [https://oregonnews.uoregon.edu/lccn/sn84022644/1881-06-24/ed-1/seq-3/ page 3, column 6]: Rumor has it that, a certain young. “''''''buckaroo''''''” will stop “batching” and take unto himself a cook'
+  adsLDispatch: 'Buckaroo, early examples (Case 10900): (1) exact ''buckaroo'' in the State Rights Democrat (Albany, Oregon), June 24, 1881, p. 3/6, 32 calendar years before the 1913 Dialect Notes example; this was posted here by Jonathan Lighter on May 29, 2026. Later examples: Reno Evening Gazette, Sept. 15, 1887, p. 3/2 (''a bad "buckaroo" from Beowawe''); Pacific Rural Press, Nov. 3, 1888, p. 373/2 (''his buckaroos passed through Alturas''); Charlotte Democrat, Mar. 1, 1889, p. 1/7, credited to the San Francisco Examiner (''a sheep buckaroo''s hat''). (2) ''buckayro [vaquero]'' in the Overland Monthly, Dec. 1874, p. 526/1, 15 calendar years before the 1889 Century Dictionary date. (3) The Argonaut, July 26, 1879, p. 7, says vaquero is pronounced Buckhara by cattle people. (4) ''Buccaroos in Oregon'' in Owen Wister''s story, Scranton Tribune, Apr. 20, 1897, p. 5, and ''Grand Buckarooing Contest'' in the Daily East Oregonian, June 13, 1908, p. 2.'
+  oedSlipSummary: 'buckaroo, n.: exact spelling June 24, 1881 State Rights Democrat (Albany, Oregon) p. 3/6; Sept. 15, 1887 Reno Evening Gazette p. 3/2; Nov. 3, 1888 Pacific Rural Press p. 373/2 (''buckaroos''); Mar. 1, 1889 Charlotte Democrat p. 1/7 (''sheep buckaroo''s hat''). Variant buckayro Dec. 1874 Overland Monthly p. 526/1, 15 calendar years before the 1889 Century Dictionary date. Other forms: 1862 T. Winthrop, John Brent p. 21 (''bukkarer''); July 1, 1872 Titusville Morning Herald p. 1/9 (''buckaros''); July 19, 1879 Argonaut p. 2/1 (''Mexican buckeros''); July 26, 1879 Argonaut p. 7 (''pronounced Buckhara''); Mar. 4, 1885 Peabody Press p. 4/4–5 (''Bucheros'', ''buckero''); Nov. 1887 Cosmopolitan p. 221/1 (''buccaros'', ''buccaroos''). Also June 13, 1908 Daily East Oregonian p. 2 (''Buckarooing'').'
 ---
 
-## 1. Historiographical Baseline and the 1852 Dewees Epistolary Compilation Calibration
+## 1. The Dewees Letter: Headed 1827, Read in the 1858 Edition
 
-Across the high sagebrush valleys of northern Nevada, northeastern California, southeastern Oregon, and western Idaho, a mounted ranch hand or bronco-breaker is not a *cowboy*—a Texas and Great Plains compound long resisted on the Pacific slope—but a **buckaroo** (`CERT-10900-017`, `CERT-10900-020`, `CERT-10900-022`). Despite its iconic status in American regional English, historical dictionaries have remained divided over both its earliest printed baseline and the twenty-five-year gap preceding its modern `-aroo` spelling. In June 2024, the *Oxford English Dictionary* (`buckaroo, n.`, first published in the 1933 Supplement; `CERT-10900-001`) silently corrected its earliest quotation date from `"1827"` to **1852** for William B. Dewees and `"C. Cardelle"`, *Letters from an Early Settler of Texas* (`"peons and bakharas, or herdsmen"`), while leaving **1889** (*The Century Dictionary*, `CERT-10900-021`) as its earliest witness for medial-diphthong **`buckayro`** and **1915** (Harry Leon Wilson's *Ruggles of Red Gap*) as its earliest quotation for the exact canonical spelling **`buckaroo`**. By contrast, *Green's Dictionary of Slang* (`CERT-10900-002`), *Merriam-Webster* and the *Online Etymology Dictionary* (`CERT-10900-003`), and Dave Wilton's August 26, 2026 *Wordorigins.org* essay (`CERT-10900-004`) all still lead with `"1827"`, jumping from Alfred Doten's holographic diary entry of April 15, 1851 (`"Chinn and his buckiero"`, which remained unpublished in manuscript until Walter Van Tilburg Clark's 1973 University of Nevada Press edition, `CERT-10900-002`) to 1889 `buckayro`, Stewart Edward White's 1907 *Arizona Nights* (`"buckeroo"`), and Bartle T. Harvey's 1913 *Dialect Notes* glossary (`IV:i, p. 26`, `"buckaroo, n. A broncho buster, cowpuncher, cowboy"`, `CERT-10900-002`, `CERT-10900-004`). Meanwhile, a celebrated mid-twentieth-century scholarly debate (`CERT-10900-005`) pitted Julian Mason (*American Speech* `35.1`, February 1960, pp. 51–55)—who derived *buckaroo* from Gullah *buckra* (`< Efik/Ibibio mbakara`, `'white man, master'`) via Black Seminole scouts in Texas—against Frederic G. Cassidy (*American Speech* `53.1`, Spring 1978, pp. 49–51) and Cassidy & Archibald A. Hill (*American Speech* `54.2`, Summer 1979, pp. 151–153), who defended Mexican and Californio Spanish *vaquero* (`/baˈkeɾo/`).
-
-Direct scan verification of Dewees's *Letters from an Early Settler of Texas* (`CERT-10900-007`, Louisville: Morton & Griswold, 2nd ed. **1858**; copyright leaf `n8` dated **1853**; 1st ed. **1852**) settles the `"1827"` baseline discrepancy at once (`CLM-10900-001`). On pages 65–66 (leaves `n69`–`n70`), inside Letter X carrying the internal narrative header `"San Antonio, Texas, Jan. 6, 1827"`, the text describes rural Coahuila and Saltillo ranching:
+W. B. Dewees's *Letters from an Early Settler of Texas* has an English version of Spanish *vaqueros*: `bakharas`. The copy read here is the second edition, printed with a Louisville title page in **1858** and a copyright notice dated **1853** (`CERT-10900-007`). Letter X begins on page 63 under the heading *Saltillo, Mexico, January 6, 1827*. On page 66 it says:
 
 > *A few wealthy rancheros dwell in the country, who own vast herds of stock, of all kinds. These, usually, are surrounded by ten or fifteen families of poor people, who reside near them, together with peons and bakharas, or herdsmen.* (`CERT-10900-007`)
 
-As the title leaf (`"COMPILED BY CARA CARDELLE"` `[Emaretta C. Kimball]`) and 1853 copyright registration demonstrate, Cardelle assembled and edited Dewees's retrospective reminiscences for book publication in **1852**—twenty-five calendar years after the internal epistolary heading. Under DRAgNEt Trap A (which forbids dating retrospective compilations by internal narrative headers without a surviving contemporary holograph), **1852** stands confirmed as the true earliest printed English adaptation of Spanish *vaqueros*, rendering both the pre-1889 evolution of `buckayro` and the pre-1913 emergence of exact canonical `buckaroo` wide open to archival recovery.
+Three dates need to be kept apart (`CLM-10900-001`). The letter claims 1827. The *Oxford English Dictionary* gives **1852** for the passage (`CERT-10900-001`), after its 1933 Supplement had dated it 1829. The inspected copy is dated 1858. *Green's Dictionary of Slang* (`CERT-10900-002`), *Merriam-Webster* and *Etymonline* (`CERT-10900-003`) and Dave Wilton at *Wordorigins.org* (`CERT-10900-004`) give the letter date.
 
-## 2. Frontier Phonological Adaptation (1862–1885) and the 15-Year Antedating of Buckayro (December 1874)
+The letters were compiled by Cara Cardelle, a pen name of Emaretta C. Kimball. No manuscript was located in this investigation, and no systematic archive search was made. The 1852 first edition was not inspected either. The 1827 heading therefore cannot show that Dewees wrote this spelling in that year.
 
-Why did nineteenth-century dictionaries jump thirty-seven years from Dewees's `bakharas` (`1852`) to Whitney's `buckayro` (`1889`)? Because standard lexical searches looked only for modern `-aroo` or `-eroo` endings, missing the transitional orthoepic spellings in which Anglo-American settlers along the California, Colorado, and Montana cattle trails progressively assimilated Spanish *vaquero* (`[baˈkeɾo ~ βaˈkeɾo]`) into English phonotactics (`CLM-10900-002`).
+## 2. Related Forms, 1862–1885, and Buckayro in December 1874
 
-| Date | Primary Witness & Verified Locus | Attested Form | Phonological / Lexicographical Milestone | Citation |
+Several related spellings appear between Dewees and the modern form (`CLM-10900-002`). They are scattered examples, and the list does not prove that one spelling developed directly from another.
+
+| Date | Source | Form | What the page shows | Citation |
 | :--- | :--- | :--- | :--- | :--- |
-| 1858 [1st ed. 1852] | W. B. Dewees / C. Cardelle, *Early Settler of Texas*, p. 66 | `bakharas` | Calibrated earliest print baseline (exposing `'1827'` Trap A header) | `CERT-10900-007` |
-| 1862 | Theodore Winthrop, *John Brent* (Boston), ch. III, p. 21 | `bukkarer` | Anglo-Californian `/bʌk-/` adaptation + intrusive `-er` | `CERT-10900-008` |
-| 1 July 1872 | *Titusville Morning Herald* `[p. 1]`/9 [ex *Rocky Mountain News*] | `buck-aros` / `buckaros` | Earliest verified newsprint `buck-` stem (Colorado roundup) | `CERT-10900-010` |
-| Dec 1874 | *The Overland Monthly* (San Francisco) XIII:6, p. 526/1 | `buckayro [vaquero]` | Antedates 1889 *OED* / *Century Dict.* `buckayro` by `15 calendar years` | `CERT-10900-011` |
-| 19 July 1879 | E. H. Clough, *The Argonaut* (San Francisco) V:3, p. 2/1 | `Mexican buckeros` | Rural Mariposa dialect dialogue alongside denominal verb `rodeod` | `CERT-10900-013` |
-| 1881 [quoting Dec 1865] | [J. P. Munro-Fraser], *Hist. Santa Clara County*, p. 65 | `vaqueros (buckaros)` | Explicit Californio rodeo gloss (conservative 1881 Trap A date) | `CERT-10900-014` |
-| 4 Mar 1885 | *The Peabody Press* XXVI:9, p. 4/4–5 `[IA catalog 1886]` | `Bucheros` / `buckero` | Explicit `'Spanish origin'` + folk-etymological `'bucking' horse` link | `CERT-10900-015` |
-| 15 Sept 1887 | *Reno Evening Gazette* (Reno, NV) XXIII:143, `[p. 3]`/2 | `buckaroo` (`2x`) | Earliest exact canonical spelling (`26–28 calendar years` earlier) | `CERT-10900-016` |
-| Nov 1887 | Ella Sterling Cummins, *The Cosmopolitan* IV:3, p. 221/1 | `buccaros` / `buccaroos` | Three-stage California chain `vaqueros -> buccaros -> buccaroos` | `CERT-10900-017` |
-| 3 Nov 1888 | *Pacific Rural Press* (San Francisco) XXXVI:19, p. 373/2 | `buckaroos` | Earliest unquoted canonical plural (Oregon–Modoc–Reno cattle drive) | `CERT-10900-020` |
-| 1 Mar 1889 | *The Charlotte Democrat* `[p. 1]`/7 [ex *S. F. Examiner*] | `buckaroo's` | Nationally syndicated possessive (`'sheep buckaroo's hat'`, Lassen Co.) | `CERT-10900-018` |
-| 20 Apr 1897 | Owen Wister, *The Scranton Tribune*, p. 5/1–3 | `Buccaroos` | Antedates Wister's 1900 book (cited by Mason 1960) by `3 calendar years` | `CERT-10900-022` |
-| 13 June 1908 | *Daily East Oregonian* (Pendleton, OR), p. 2 | `Buckarooing` | Denominal rodeo gerund `'Grand Buckarooing Contest'` before 1910 Round-Up | `CERT-10900-023` |
+| 1858 [*OED*: 1852] | W. B. Dewees, *Letters from an Early Settler of Texas*, pp. 65–66 | `bakharas` | Letter headed Saltillo, Mexico, January 6, 1827 | `CERT-10900-007` |
+| 1862 | Theodore Winthrop, *John Brent*, p. 21 | `bukkarer` | Called Gerrian's Spanish; vaquero is not printed | `CERT-10900-008` |
+| 1 July 1872 | *Titusville Morning Herald*, p. 1/9, credited to the *Denver News* | `buckaros` | Colorado roundup; earliest *buck-* form inspected here | `CERT-10900-010` |
+| Dec 1874 | *The Overland Monthly*, p. 526/1 | `buckayro` | Glossed *[vaquero]* by the magazine | `CERT-10900-011` |
+| 19 July 1879 | E. H. Clough, *The Argonaut*, p. 2/1 | `buckeros` | *Mexican buckeros* in a Mariposa story | `CERT-10900-013` |
+| 26 July 1879 | *The Argonaut*, p. 7 | `Buckhara` | Reported as the pronunciation of *vaquero* | `CERT-10900-025` |
+| 1881 | *History of Santa Clara County*, p. 65 | `buckaros` | *Vaqueros (buckaros)*; quotes an 1865 newspaper not seen | `CERT-10900-014` |
+| 24 June 1881 | *State Rights Democrat* (Albany, Oregon), p. 3/6 | `buckaroo` | Exact modern spelling, used of a young man | `CERT-10900-024` |
+| 4 Mar 1885 | *The Peabody Press*, p. 4/4–5 | `Bucheros; buckero` | Montana horse breakers | `CERT-10900-015` |
+| 15 Sept 1887 | *Reno Evening Gazette*, p. 3/2 | `buckaroo` | Twice in a saloon item | `CERT-10900-016` |
+| Nov 1887 | Ella Sterling Cummins, *The Cosmopolitan*, p. 221/1 | `buccaros; buccaroos` | Reported series beginning with *vaqueros* | `CERT-10900-017` |
+| 3 Nov 1888 | *Pacific Rural Press*, p. 373/2 | `buckaroos` | Cattle drovers | `CERT-10900-020` |
+| 1 Mar 1889 | *The Charlotte Democrat*, p. 1/7, credited to the *San Francisco Examiner* | `buckaroo's` | A sheep worker | `CERT-10900-018` |
+| 20 Apr 1897 | Owen Wister, *The Scranton Tribune*, p. 5 | `Buccaroos` | Fictional dialogue set in Oregon | `CERT-10900-022` |
+| 13 June 1908 | *Daily East Oregonian* (Pendleton), p. 2 | `Buckarooing` | Modifies *Contest* in an advertisement | `CERT-10900-023` |
 
-Ten years after Dewees, Theodore Winthrop—who rode through California and Oregon in 1853 and died in battle in June 1861—captured the first unmistakable Anglo-Californian `/bʌk-/` stem in his posthumous novel *John Brent* (Boston: Ticknor and Fields, **1862**, ch. III, `"Gerrian's Ranch"`, p. 21, `CERT-10900-008`), depicting Pike County ranchero Jake Gerrian's mangled California Spanish: *"The bukkarer, as Gerrian's Spanish entitled Hozay, comprehended enough of the order to know that he was to drive up the horses."* By **July 1, 1872**, folk-etymological respelling of the first syllable as **`buck-`** had reached national newsprint: reprinting a June 1, 1872 Fort Collins, Colorado dispatch from Denver's *Rocky Mountain News*, Pennsylvania's *Titusville Morning Herald* (Vol. IX, No. 14, `[p. 1]`, col. 9, `CERT-10900-010`) described a Larimer County branding roundup in diplomatic ink verified directly on the front-page scan: *"Six or eight men are designated as buck-aros, whose duty it is to ride into the herd, and like so many wild Indians in a herd of buffalo, they dash among them whip in hand, select each an animal bearing the proper brand... while the buckaros return to the herd and go through with another ex-citing chase."* (An even earlier California witness may lie in J. P. Munro-Fraser's *History of Santa Clara County, California*, **1881**, p. 65, `CERT-10900-014`, which reprints a December 1865 *San José Mercury* letter referring to *"the horsemen, or vaqueros (buckaros), of the different stockmen"*; per Trap A, `CERT-10900-014` is conservatively anchored to its verified 1881 imprint pending physical 1865 microfilm inspection.)
+In Theodore Winthrop's novel *John Brent* (1862), *"The bukkarer, as Gerrian's Spanish entitled Hozay"* is told to drive up the horses (`CERT-10900-008`). The page calls the word Spanish but does not print *vaquero*. Ten years later, the *Titusville Morning Herald* reprinted Fort Collins correspondence credited to the *Denver News*, in which `buckaros` ride into a herd to select cattle by brand (`CERT-10900-010`). The Denver original has not been seen.
 
-Most decisively, primary-scan inspection of San Francisco's *The Overland Monthly* (Vol. XIII, No. 6, **December 1874**, `"Shackle-Foot Sam"`, p. 526, col. 1, `CERT-10900-011`, with issue masthead p. 489 verified on leaf `n0`) yields a **15-calendar-year antedating** of *OED Online*, *The Century Dictionary* (`1889`, `CERT-10900-021`), and *Etymonline* on the diagnostic medial-diphthong form **`buckayro`** (`CLM-10900-002`):
+The *Overland Monthly* of December 1874 supplies a direct explanation:
 
 > *I kep' on at the business as I growed up and got stronger, until I thought I was about as good a buckayro [vaquero] as ever swung a lass-rope at a rodero [rodeo].* (`CERT-10900-011`)
 
-Because the *Overland Monthly* editor explicitly inserted `[vaquero]` and `[rodeo]` in square brackets beside `buckayro` and `rodero`, this 1874 California page furnishes contemporary primary proof of Cassidy & Hill's (1979) core phonological argument: English stressed `/eɪ/` (`-ay-`) directly reproduces the stressed mid-front vowel `/e/` of Spanish *vaquero* (`/baˈkeɾo/`). Five years later, E. H. Clough's `"A Mariposa Courtship"` in San Francisco's *The Argonaut* (Vol. V, No. 3, **July 19, 1879**, p. 2, col. 1, `CERT-10900-013`, exact Saturday issue date verified on front-page masthead leaf `n38`) paired `"Mexican buckeros"` with the denominal verb `"rodeod"`, and on **March 4, 1885**, a Montana correspondent in Massachusetts's *The Peabody Press* (Vol. 26, No. 9, p. 4, cols. 4–5, `CERT-10900-015`—correcting Internet Archive's `PeabodyPressNewspaper1886` catalog year `1886` to the printed `1885` masthead verified on leaf `n47`) caught the folk-etymological reanalysis in real time: *"Bucheros are young men whose business is to break horses... The word is pronounced buckero, is of Spanish origin and goes with a 'bucking' horse."*
+The brackets are the magazine's. This is **15 calendar years** before the 1889 date assigned to `buckayro` in the *Century Dictionary* (`CERT-10900-021`). The part of that dictionary inspected here has no printed date; 1889 comes from the 1933 *OED* Supplement and *Wordorigins.org*.
 
-## 3. The 1887–1889 Great Basin Crystallization of Canonical Buckaroo (26 to 28 Calendar Years Earlier)
+San Francisco's *Argonaut* printed *"Mexican buckeros"* on July 19, 1879 (`CERT-10900-013`). A week later it said that *vaquero*, among those who have or breed cattle, *"by such is pronounced Buckhara"* (`CERT-10900-025`). The 1881 *History of Santa Clara County* prints *"vaqueros (buckaros)"* while quoting a December 1865 *San Jose Mercury* account (`CERT-10900-014`). That newspaper has not been seen, and the parenthesis could be an 1881 addition, so the form is dated 1881 here.
 
-When and where did the final vowel of `buckaro / buckero` raise and attract secondary-to-primary oxytone stress as **`-aroo`** (`/ˌbʌkəˈruː/`)? Reference works previously dated exact canonical **`buckaroo`** to **1913** (*Dialect Notes* IV:i, p. 26, in *Green's Dictionary of Slang* and Wilton 2026, `CERT-10900-002`, `CERT-10900-004`) or **1915** (*Ruggles of Red Gap*, in *OED Online*, `CERT-10900-001`), after Stewart Edward White's **1907** `"buckeroo"` (`CERT-10900-003`). Primary newspaper and magazine scans push the exact canonical spelling **`buckaroo`** back **26 calendar years** ahead of *Green's* (`28 calendar years` ahead of *OED Online*, and `20 calendar years` ahead of *Etymonline*'s 1907 horizon) to **September 15, 1887**, revealing an immediate 1887–1889 Great Basin cluster (`CLM-10900-003`):
+## 3. Exact Buckaroo by June 24, 1881, 32 Calendar Years Before the 1913 Example
 
-1. **September 15, 1887 (`Reno Evening Gazette`, Vol. XXIII, No. 143, `[p. 3]`, col. 2, `"The Bad Man from Beowawe."`, `CERT-10900-016`)**: Verified against both the Vol. XXIII, No. 143 front masthead (`n0`) and the printed page-3 running header (`RENO EVENING GAZETTE: THURSDAY, SEPTEMBER 15, 1887`), a local Reno police-beat report prints the exact modern canonical spelling **`buckaroo`** twice, identifying a rowdy hand from **Beowawe**—the Eureka County cattle-shipping station on Nevada's Humboldt River:
-   > *An individual who had evidently been indulging too freely in Car-son muddle-head rushed into a crowded saloon on Commercial Row last night and declared in stentorian tones that he was a bad 'buckaroo' from Beowawe, and a bruiser by birth... walked de-liberately up to the 'buckaroo' and without a word planted his immense fist square on the latter's nose...* (`CERT-10900-016`)
-2. **November 1887 (Ella Sterling Cummins, `"The California Ranch."`, *The Cosmopolitan*, Vol. IV, No. 3, p. 221, col. 1, `CERT-10900-017`)**: Within two months of the Reno witness, California journalist Ella Sterling Cummins independently documented both the three-stage phonetic progression to `-aroos` and the fierce regional boundary separating Pacific-slope ranchmen from eastern `"cowboys"` (`CLM-10900-003`, `CLM-10900-004`):
-   > *The term vaqueros is applied, however, all over the State to the cattle herders, passing through a sort of degradation into 'buc-caros,' and lastly 'buccaroos.' We have no 'cowboys.' They are a product of re-gions further east and south, and this term is resented by the California cattle men.* (`CERT-10900-017`)
-3. **November 3, 1888 (`Pacific Rural Press`, San Francisco, Vol. XXXVI, No. 19, p. 373, col. 2, `CERT-10900-020`)**: Dropping scare-quotes altogether, California's premier agricultural weekly printed lowercase canonical plural **`buckaroos`**—antedating 1913 *Dialect Notes* `"buckaroos"` by **25 calendar years**—in a Modoc County dispatch tracing an actual cattle drive down the exact Oregon–California–Nevada corridor where modern buckaroo culture lives today:
-   > *CATTLE EN ROUTE. - George W. Mapes of Reno is making a big drive of cattle from his Warner valley ranch, in Oregon. Last Satur-day his buckaroos passed through Alturas with a band of 870 beef steers. They go to Reno.* (`CERT-10900-020`)
-4. **March 1, 1889 (`The Charlotte Democrat`, `[p. 1]`, col. 7, reprinting the *San Francisco Examiner*, `CERT-10900-018`)**: Within sixteen months of the Reno debut, unquoted canonical possessive **`buckaroo's`** entered national newspaper syndication in a story set on the Madeline Plains of Lassen County, northeastern California: *"Didn't ye never notice the notches cut in the rim of a sheep buckaroo's hat? That is what it means."*
+The earliest exact `buckaroo` inspected here is in the *State Rights Democrat* of Albany, Oregon, on **June 24, 1881** (`CLM-10900-003`). A letter from Camp Creek, dated June 8, begins with news of cattle, horses and grass, then turns to gossip:
 
-From this Warner Valley–Alturas–Madeline Plains–Reno–Beowawe hearth, the `-aroo / -arooing` paradigm radiated northward across eastern Oregon (`CLM-10900-004`). In **April 20, 1897** syndicated newsprint (*The Scranton Tribune*, p. 5, cols. 1–3, `CERT-10900-022`), Owen Wister serialized `"The Jimmyjohn Boss"`—**3 calendar years** before the 1900 Harper book edition relied upon by Julian Mason (1960, `CERT-10900-005`)—having his eastern Oregon ranch foreman explain: *"'Buccaroos?' said Bolles. 'Yep. Cow punchers. Vaqueros. Buccaroos in Oregon. Bastard Spanish word, you see, drifted up from Mexico.'"* Eleven years later—and two calendar years before the founding of the 1910 Pendleton Round-Up—Pendleton's *Daily East Oregonian* (**June 13, 1908**, p. 2, `CERT-10900-023`) advertised *"a Grand Buckarooing Contest for \$40 worth of prizes"*, attesting the denominal rodeo gerund **`Buckarooing`** (`'bronco-busting, exhibition rodeo riding'`) five to seven calendar years before *Green's* (`1913`) and *OED* (`1915`) even register the canonical noun.
+> *Rumor has it that, a certain young. "buckaroo" will stop "batching" and take unto himself a cook* (`CERT-10900-024`)
 
-## 4. Phonological Resolution of Vaquero vs. Gullah Buckra and Archival Trap A–C Quarantines
+The page is worn, and the mark after *young* may be a damaged comma. The item does not explain `buckaroo` or give the young man's occupation. Jonathan Lighter posted this example to the American Dialect Society's mailing list, ADS-L, on May 29, 2026.
 
-Assembling eighteen primary pre-1931 proof plates resolves the Mason (1960) versus Cassidy & Hill (1978, 1979) etymological dispute on four independent empirical axes (`CLM-10900-005`):
+This is **32 calendar years** before the 1913 *Dialect Notes* example cited by *Green's* and *Wordorigins.org* (`CERT-10900-002`, `CERT-10900-004`). It is an early example, not proof of first use. The spelling next appears in this file in the *Reno Evening Gazette* of September 15, 1887, where a man in a saloon declares himself *"a bad 'buckaroo' from Beowawe"* (`CERT-10900-016`). That item does not state his occupation.
 
-- **Unbroken Contemporary Metalinguistic Testimony (`1862–1897`)**: Seven independent nineteenth-century observers in direct contact with western ranch speech—Winthrop (`1862`, `CERT-10900-008`), *The Overland Monthly* (`1874`, `CERT-10900-011`), Munro-Fraser (`1881`, `CERT-10900-014`), *The Peabody Press* (`1885`, `CERT-10900-015`), Cummins (`1887`, `CERT-10900-017`), Whitney's *Century Dictionary* (`1889`, `CERT-10900-021`), and Wister (`1897`, `CERT-10900-022`)—explicitly identify *bukkarer / buckayro / buckaros / buckero / buccaroos* as the Anglo-western pronunciation of Spanish *vaquero*. Even more remarkably, in **September 1888**, Charleston-born former California Supreme Court Justice Solomon Heydenfeldt (*The North American Review*, Vol. 147, No. 382, p. 348, `CERT-10900-019`)—a bicultural jurist raised around South Carolina Lowcountry *buccra* who had lived in San Francisco since 1850—wrote: *"I suggest 'buccra' is from the Spanish 'vaquero,' a cowherder, and by the common people pronounced 'buck-a-ro.'"* Heydenfeldt's playful inversion (72 calendar years before Mason!) proves that nineteenth-century speakers who knew both words treated the Spanish *vaquero* origin of California `buck-a-ro` as an everyday fact.
-- **Prosodic and Vocalic Incompatibility of Atlantic Creole `Buckara!` (`1829`)**: In Horace Smith's *The New Forest* (Vol. I, New York: J. & J. Harper, **1829**, ch. IV, p. 81, `CERT-10900-006`), a West Indian plantation song prints an epenthetic trisyllabic variant of Gullah/Caribbean *buckra* (`< Efik/Ibibio mbakara`): *"Da sun begin from da sea to peep, / Buckara! buckara! cracko! / Da oberseer, him smack him whip, / Buckara! buckara! cracko!"* Even when trisyllabic, Creole `Buckara` carries initial dactylic stress (`/ˈbʌkərə/`, scanning metrically with `"Da oberseer"`) and means strictly `'white plantation master/overseer'`, never `'cattle herder'` or `'horse-breaker'`. By contrast, `buckayro` (`/bʌˈkeɪroʊ/`, `CERT-10900-011`, `CERT-10900-021`) preserves Spanish penultimate stress and mid-front `/e/` until terminal vowel raising shifts stress rightward onto `-oo` (`/ˌbʌkəˈruː/`).
-- **Geographic Disconnect**: Whereas Mason (1960) posited Black Seminole transmission along the 1849–1850 Eagle Pass Texas border, Texas ranching overwhelmingly standardized *cowboy*, *cowpuncher*, and Spanish *vaquero*, while every early `-ayro` and `-aroo` breakthrough (`1874` San Francisco, `Sept. 1887` Reno/Beowawe, `Nov. 1887` California, `Nov. 1888` Warner Valley/Alturas/Reno, `Mar. 1889` Madeline Plains, `1897` eastern Oregon) clusters in the Far Western Californio vaquero sphere (`CERT-10900-017`).
+Two months later, Ella Sterling Cummins wrote in *The Cosmopolitan* that *"vaqueros"* had passed through *"a sort of degradation into 'buccaros,' and lastly 'buccaroos'"* (`CERT-10900-017`). She also said that California cattle men resented the term *cowboys*. Her account is valuable testimony, but one writer's report does not establish a regional boundary.
 
-Finally, systematic negative-control audits across pre-1887 *Chronicling America* (`1770–1886`), BigQuery newsprint caches, and *Internet Archive* (`1650–1886`) confirm **zero authentic pre-1887 canonical `-aroo` cowherd tokens** once three archival mirages are quarantined on physical scans (`CLM-10900-006`): (1) **Trap C Indigenous Australian Toponym (`CERT-10900-009`)**: dozens of pre-1887 Sydney and Melbourne newspaper and gazetteer hits for `"Buckaroo"` (*Bailliere's New South Wales Gazetteer*, **1866**, p. 376: *"mounts Frome, Buckaroo, and Sugar Loaf"*) refer to the Wiradjuri mountain, parish, and pastoral station of Buckaroo near Mudgee, New South Wales; (2) **Trap B Dirty-OCR Truncation (`CERT-10900-012`)**: an apparent September 1878 San Francisco *Argonaut* full-text hit for `"Bashing Buckaroo"` prints in zoomed letterpress ink (Vol. III, p. 3, col. 1) as *"the Author's Sister's Young Man's Basking Buckaroon that climbed up its own nose"*—a comic nonsense menagerie beast in `-oon` whose final `-n` was dropped by raw DjVu OCR; and (3) **Trap A Masthead & Compilation Calibrations (`CERT-10900-007`, `CERT-10900-014`, `CERT-10900-015`)**: calibrating Dewees's `"1827"` header to `1852`, Munro-Fraser's embedded `"1865"` newspaper quote to `1881`, and `PeabodyPressNewspaper1886` from reel catalog year `1886` to its verified March 4, 1885 masthead leaves the September 15, 1887 *Reno Evening Gazette* (`CERT-10900-016`) standing unchallenged as the earliest verified canonical *buckaroo* in print.
+Other examples show a range of work (`CLM-10900-004`):
+
+- The *Peabody Press* of March 4, 1885 says of Montana that *"Bucheros are young men whose business is to break horses"* and gives the pronunciation as `buckero` (`CERT-10900-015`).
+- The *Pacific Rural Press* of November 3, 1888 has *"his buckaroos"* passing through Alturas with 870 beef steers (`CERT-10900-020`).
+- The *Charlotte Democrat* of March 1, 1889, crediting the *San Francisco Examiner*, mentions *"a sheep buckaroo's hat"* (`CERT-10900-018`). The story names the Pine Creek country, the "Madaline" plains and the Siskiyou range. Placing it in Lassen County, California, is our inference.
+- In Owen Wister's story in the *Scranton Tribune* of April 20, 1897, a character says *"Buccaroos in Oregon. Bastard Spanish word, you see, drifted up from Mexico"* (`CERT-10900-022`). This is fictional dialogue.
+- The *Daily East Oregonian* of June 13, 1908 advertises *"a Grand Buckarooing Contest"* after a baseball game in Pendleton (`CERT-10900-023`). The advertisement does not describe the contest.
+
+## 3. Exact Buckaroo by June 24, 1881, 32 Calendar Years Before the 1913 Example
+
+The evidence for Spanish *vaquero* comes from writers who had reason to explain the word (`CLM-10900-005`). The *Overland Monthly* glosses `buckayro` as *vaquero* (`CERT-10900-011`), and the *Argonaut* reports the pronunciation `Buckhara` (`CERT-10900-025`). The county history pairs *vaqueros* with `buckaros` (`CERT-10900-014`), and Cummins gives a series that begins with *vaqueros* (`CERT-10900-017`). The *Century Dictionary* derives `buckayro` from *vaquero* and sees the influence of *bucker*, a horse that bucks (`CERT-10900-021`). The 1885 Montana letter makes a similar link between a Spanish word and a bucking horse (`CERT-10900-015`).
+
+Solomon Heydenfeldt's note of September 1888 needs separate treatment (`CERT-10900-019`). He suggested that *buccra* came from *vaquero*, which he said was popularly pronounced `buck-a-ro`. He was not proposing a source for *buckaroo*.
+
+A connection with *buckra*, a word for a white man, remains possible as a secondary influence. Three articles in *American Speech* discuss the etymology: Julian Mason in 1960, Frederic G. Cassidy in 1978, and Cassidy and Archibald A. Hill in 1979 (`CERT-10900-005`). They were not read for this case, so their arguments are not judged here. Thier, writing on the OUP blog in 2012, favours *vaquero* but calls the origin difficult to establish and allows interaction with *buckra*. The date and cause of the final *-oo* also remain open.
+
+Three early lookalikes are not the cattle worker (`CLM-10900-006`):
+
+- Horace Smith's *The New Forest* (London: Henry Colburn, 1829) has *"Buckara! buckara! cracko!"* as the refrain of an imitation West Indian song (`CERT-10900-006`). It may represent *buckra*, but the page does not say so and has no stress marks.
+- *Bailliere's New South Wales Gazetteer* (1866) names Mount Buckaroo near Mudgee (`CERT-10900-009`). The page gives no origin for the name.
+- The *Argonaut* of September 21, 1878 has a comic *"Basking Buckaroon"* on page 5 (`CERT-10900-012`). Machine-read text turns it into *"Bashing Buckaroo"*.
+
+Setting these aside does not show that `buckaroo` was absent before 1887. The Oregon newspaper has it by June 24, 1881 (`CERT-10900-024`).

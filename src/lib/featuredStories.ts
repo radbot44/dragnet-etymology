@@ -1154,8 +1154,9 @@ export const articleStories: Story[] = [
     credit: 'Memoirs of James Hardy Vaux, 1819',
     detail: 'The final page of Vaux’s vocabulary and its entry for “YOUKELL”',
     palette: 'sage',
-    page: [134, 89, 140, 230],
-    excerpt: [438, 201, 313, 137],
+    layout: 'title',
+    page: [13, 88, 186, 328],
+    excerpt: [822, 207, 329, 98],
   },
   {
     slug: 'cockamamie',
