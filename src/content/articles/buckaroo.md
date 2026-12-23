@@ -8,13 +8,13 @@ author: 'Joshua Callahan'
 authorCitation: 'Callahan, Joshua'
 readingMinutes: 5
 heroCertId: 'CERT-10900-016'
-featuredCertIds: ["CERT-10900-007","CERT-10900-011","CERT-10900-015","CERT-10900-020"]
+featuredCertIds: ["CERT-10900-026","CERT-10900-011","CERT-10900-024","CERT-10900-027"]
 claimRefs: ["CLM-10900-001","CLM-10900-002","CLM-10900-003","CLM-10900-004","CLM-10900-005"]
 atAGlanceStrip:
   - year: '1852'
     label: "Herdsmen in Mexico"
-    detail: "The Dewees collection first appears. The 1858 edition shows bakharas."
-    certId: 'CERT-10900-007'
+    detail: "Dewees prints bakharas twice. The title page says 1852, the copyright notice 1853."
+    certId: 'CERT-10900-026'
   - year: '1874'
     label: "Sam swings a rope"
     detail: "A California magazine prints buckayro beside vaquero."
@@ -31,6 +31,10 @@ atAGlanceStrip:
     label: "On the road to Reno"
     detail: "The Pacific Rural Press follows a crew of buckaroos through Alturas."
     certId: 'CERT-10900-020'
+  - year: '1891'
+    label: "Two riders from Oregon"
+    detail: "A newspaper calls their work on horseback buckarooing."
+    certId: 'CERT-10900-027'
 ---
 
 A man rushed into a crowded saloon on Commercial Row in Reno and declared at the top of his voice that he was a bad “buckaroo” from Beowawe and “a bruiser by birth.” The first thing to notice is where the newspaper put the quotation marks. The man could be bad on his own authority. *Buckaroo* got special handling.
@@ -43,13 +47,15 @@ What did he want those people in the saloon to picture? And how did a word that 
 
 ## A herdsman with several dates
 
-Go to Mexico with a Texas settler and you can see how much trouble English writers had fitting the word to the page. W. B. Dewees is describing the way people live in the country between the towns. A few rich ranchers own enormous herds. Around each of them live a number of poor families, along with [“peons and bakharas, or herdsmen.”](/citations/cert-10900-007/)
+Go to Mexico with a Texas settler and you can see how much trouble English writers had fitting the word to the page. On page 65 of W. B. Dewees’s *Letters from an Early Settler of Texas*, the narrator wakes in the mountains to the sound of bleating calves and lowing cows. He watches “the bakharas herding the cattle, the horses and mules.” Turn the page and he translates the word for us. The families on the ranches live alongside [“peons and bakharas, or herdsmen.”](/citations/cert-10900-026/)
 
 It would take a pretty adventurous reader to spot *buckaroo* in *bakharas* without help. Luckily Dewees gives us both the work and the people who employ the men. If you were hunting for the oldest English attempt at the Spanish word, this would be an excellent place to start. If you were hunting for the oldest *buckaroo* spelled the way the Reno paper spelled it, you'd have to keep looking.
 
-And there's a small matter of twenty-five years to settle before leaving Mexico. The letter containing that passage is headed Saltillo, Mexico, January 6, 1827. That's how 1827 gets into accounts of the word's history. An original letter in Dewees's hand would be a fine way to check what he wrote that January. We did not find one.
+So when did he write it? Letter X begins in Saltillo, Mexico, on January 6, 1827. That’s how 1827 gets into accounts of the word’s history. Now turn to the front of the book.
 
-What we have is a book. Cara Cardelle compiled the letters, and the collection first appeared in 1852, the year the *Oxford English Dictionary* gives the passage. The page you can read here comes from the second edition, published in 1858. We can name the people who prepared the book and point to the spelling on page 66. We can't put those particular letters of the alphabet under Dewees's pen in 1827.
+The title page says 1852, the year the *Oxford English Dictionary* gives the passage. Flip that leaf over and the copyright entry says 1853. Neither tells us exactly when the first copy reached a reader. In the [second edition](/citations/cert-10900-007/), dated 1858, *bakharas* appears on the same two pages.
+
+There’s another clue on the title page. Under the author’s name is a second credit, “Compiled by Cara Cardelle.” According to the [*Handbook of Texas*](/citations/cert-10900-028/), Dewees dictated his memories to Emmaretta Kimball, who wrote them up in the early 1850s. We can put *bakharas* on two pages of the first edition. We still can’t put it under Dewees’s pen in 1827.
 
 ## Sam gets a little help in brackets
 
@@ -71,7 +77,9 @@ That's a lovely bit of evidence for the part English played in the borrowing. A 
 
 ## The quotation marks come off
 
-The last vowel still had some traveling to do. The Reno man's boast gives us the full modern spelling in 1887, but an Oregon paper had it 32 years before the 1913 example in *Dialect Notes*. Jonathan Lighter shared that 1881 example with the American Dialect Society’s mailing list in 2026. Who first gave the ending its emphatic *oo* is harder to say. A reporter can put a word in a man's mouth without telling us precisely how he said it.
+The last vowel still had some traveling to do. The Reno man's boast gives us the full modern spelling in 1887, but an Oregon paper had it 32 years before the 1913 example in *Dialect Notes*. D Krueger pointed out the Oregon find in [a 2017 discussion of *switcheroo*](/citations/cert-10900-029/), where Sven Yargs quoted the passage. Jonathan Lighter shared it with the American Dialect Society’s mailing list in 2026. Who first gave the ending its emphatic *oo* is harder to say. A reporter can put a word in a man's mouth without telling us precisely how he said it.
+
+Yargs also found a story about two young women from Oregon driving cattle through Wheatland. They rode so well, the writer said, that either could match “the most accomplished vaquero.” The paper called what they were doing [“buckarooing.”](/citations/cert-10900-027/) The Spanish word and its American cousin had caught up with each other in one paragraph of *The Dalles Daily Chronicle* on December 4, 1891.
 
 For a good look at what the word meant around Reno, try a paper with very little interest in a fight. On November 3, 1888, the San Francisco *Pacific Rural Press* carried [a short item about cattle coming down from Oregon](/citations/cert-10900-020/). George W. Mapes of Reno was moving stock from his Warner Valley ranch. Through Alturas went “his buckaroos” with 870 beef steers.
 
