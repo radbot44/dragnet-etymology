@@ -5,7 +5,7 @@
   "case_number": "Case 5500",
   "target_id": "TGT-119",
   "headword": "scuttlebutt",
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-23",
   "summary_note": "SR1 calibrated claim ledger for Case 5500 (scuttlebutt): establishes a 33-year primary-ink antedating of OED's 1801 scuttlebutt, n. baseline via Nathaniel Hulme (1768, CLM-5500-010), calibrates the OED/Green's June 1901 Smoking Lamp baseline, adds the April 5, 1909 U.S.S. Wisconsin 'scuttle-butt rumor committee' bridge and 1918–1922 primary metonymy accounts, and verifies 15 pre-1931 R2 proof plates.",
   "claims": [
     {
@@ -17,19 +17,19 @@
       "case_section": "The literal cask",
       "short_label": "Forster's related scuttled-cask form",
       "statement": "Forster's 1777 voyage text contains the related compound scuttled-cask; it does not attest the exact form scuttle-butt.",
-      "rationale": "Verified on printed p. 86 (image n115) of Forster's 1777 Voyage Round the World Vol. I, including Forster's p. 86 footnote ('* An open butt placed on the quarter-deck...'); because Hulme (1768, CERT-5500-109) already attests ſcuttle-butt nine years earlier, 1777 scuttled-cask is a contemporary synonym rather than a chronological precursor.",
+      "rationale": "Verified on printed p. 86 (image n115) of Forster's 1777 Voyage Round the World Vol. I, including Forster's p. 86 footnote ('* An open butt placed on the quarter-deck...'); because Hulme (1768, CERT-5500-109) already attests ſcuttle-butt nine years earlier, 1777 scuttled-cask is a related name for an open drinking-water cask rather than a chronological precursor.",
       "type": "attestation",
       "assessment": "supported",
       "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
         "establishes": "The 1777 text contains the form scuttled-cask.",
-        "does_not_establish": "That scuttle-butt was already in use in 1777, or that the word then meant rumor or gossip.",
+        "does_not_establish": "This passage does not itself attest scuttle-butt or any rumor sense. CERT-5500-109 separately shows scuttle-butt in print in 1768.",
         "remaining_uncertainty": "This passage alone does not show how scuttled-cask and scuttle-butt are related."
       },
       "limitations": [
@@ -43,11 +43,18 @@
           "directness": "direct",
           "reason": "The verified 1777 passage prints “scuttled-cask.”",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-5500-109",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Hulme (1768) prints ſcuttle-butt nine years before Forster, so scuttled-cask is not the earlier form.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "67c87ba0f7017fd64a3161af9d1ab085348b99df4fba6aa68a4301f991412e07",
+      "content_fingerprint": "2988eb86002530d74cd35727d353c66650ffb3b84ad6831e1ea9205d72ddee4b",
       "revision_history": [
         {
           "revision": 1,
@@ -69,6 +76,13 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Rechecked the 1777 Forster title page, page 86 and its footnote. Corrected the scan locators and clarified the limit of the related form scuttled-cask.",
           "content_fingerprint": "67c87ba0f7017fd64a3161af9d1ab085348b99df4fba6aa68a4301f991412e07"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "2988eb86002530d74cd35727d353c66650ffb3b84ad6831e1ea9205d72ddee4b"
         }
       ],
       "reviews": [
@@ -207,11 +221,11 @@
       "rationale": "The passage associates conversation with the cask's vicinity, but does not use scuttle-butt as a noun meaning rumor or gossip.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -234,7 +248,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "9050675b39a5d999d9f741c69f4154aea747efa39177b97ad2ccd6619ec2d442",
+      "content_fingerprint": "bdd99f41f34115c7e11b968303fbbb668f038bef83303f590282f11ef74f04dd",
       "revision_history": [
         {
           "revision": 1,
@@ -249,6 +263,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 verification of 1850 Melville White-Jacket p. 332 R2 proof plate.",
           "content_fingerprint": "9050675b39a5d999d9f741c69f4154aea747efa39177b97ad2ccd6619ec2d442"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "bdd99f41f34115c7e11b968303fbbb668f038bef83303f590282f11ef74f04dd"
         }
       ],
       "reviews": [
@@ -293,11 +314,11 @@
       "rationale": "The passage connects the form with people who promulgate rumors, but its grammatical referent is a group of rumor spreaders rather than rumor itself.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -327,7 +348,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c1fa11dc5405c4c8d8f9fbbed1bfa5acf58eb4c9c7d845d93867696913dc9398",
+      "content_fingerprint": "8ecc6252c10848530ff5314c47eaa6024fc988d82d126f4aa7cdaa1d2906ba79",
       "revision_history": [
         {
           "revision": 1,
@@ -342,6 +363,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 addition of earlier pp. 44-45 & p. 49 occurrences, Nov. 21, 1898 Massillon Independent serialization, and Wilton (2021) credit.",
           "content_fingerprint": "c1fa11dc5405c4c8d8f9fbbed1bfa5acf58eb4c9c7d845d93867696913dc9398"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "8ecc6252c10848530ff5314c47eaa6024fc988d82d126f4aa7cdaa1d2906ba79"
         }
       ],
       "reviews": [
@@ -396,11 +424,11 @@
       "rationale": "The verified phrase shows scuttle butt modifying rumors; it is contextual evidence for the rumor association, not a standalone rumor/gossip noun.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -431,7 +459,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c0c351aa138bfd7e4efbd46ed5e48ba88e2c68d80b9f6bbeae9f040060368fee",
+      "content_fingerprint": "002ed274872a9acc956865aa3c371903cdff2ba33565d4302e30a178c786181c",
       "revision_history": [
         {
           "revision": 1,
@@ -446,6 +474,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 addition of open-scan April 5, 1909 Portsmouth Daily Herald ('The scuttle-butt rumor committee', -17 mos vs. Sept. 1910 Our Navy).",
           "content_fingerprint": "c0c351aa138bfd7e4efbd46ed5e48ba88e2c68d80b9f6bbeae9f040060368fee"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "002ed274872a9acc956865aa3c371903cdff2ba33565d4302e30a178c786181c"
         }
       ],
       "reviews": [
@@ -492,11 +527,11 @@
       "rationale": "Verified across printed pp. 6–7 (images n9–n10) of Richmond's 1912 Nine Months on a Cruise (CERT-5500-106), structurally parallel to OED's June 1901 The Smoking Lamp miscellany column heading 'Scuttle butt' (p. 55/2).",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -519,7 +554,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "96854947ef0b58ad1d26ecc55d610cd7d83d798520323c57b3444bb2ebede129",
+      "content_fingerprint": "3583eea77fedc237d57585be4726bb823b6554038bf76ab1a50ba266cc44a236",
       "revision_history": [
         {
           "revision": 1,
@@ -534,6 +569,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 verification of 1912 Richmond pp. 6-7 R2 proof plate and comparison with OED's June 1901 Smoking Lamp column heading.",
           "content_fingerprint": "96854947ef0b58ad1d26ecc55d610cd7d83d798520323c57b3444bb2ebede129"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "3583eea77fedc237d57585be4726bb823b6554038bf76ab1a50ba266cc44a236"
         }
       ],
       "reviews": [
@@ -578,11 +620,11 @@
       "rationale": "The phrase makes scuttle butt a standalone noun naming a source of shipboard information. In this context it denotes rumor or gossip as an information channel.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -613,7 +655,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f0a7a7375496f18c9ef244cbccecfe6677e1c85ad3b14ee4de6d988ebf983c53",
+      "content_fingerprint": "60c6e00f0529ba5b4ba387cacf0e35e0518e1e10277948e9cd6bffadc575910e",
       "revision_history": [
         {
           "revision": 1,
@@ -628,6 +670,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 correction of '1901' to OED's June 1901 Smoking Lamp column heading and addition of open-scan 1919 solid standalone 'scuttlebutt' (CERT-5500-117).",
           "content_fingerprint": "f0a7a7375496f18c9ef244cbccecfe6677e1c85ad3b14ee4de6d988ebf983c53"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "60c6e00f0529ba5b4ba387cacf0e35e0518e1e10277948e9cd6bffadc575910e"
         }
       ],
       "reviews": [
@@ -674,11 +723,11 @@
       "rationale": "Full-page inspection of seq-61.pdf recovered Wharton's complete 5-paragraph naval-slang feature beyond Pass 1's 7-word snippet.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -701,7 +750,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "db690750a7f6d879be1c0ab635c490e689baf8809bcab0abb0efc06237ea5198",
+      "content_fingerprint": "2a889320b1b27d07bae14e3a74eb16009f683f5b038599f8cf06c2b7e54fac83",
       "revision_history": [
         {
           "revision": 1,
@@ -716,6 +765,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 full-page recovery of Wallace S. Wharton's Dec. 3, 1922 standalone 'by the scuttle-butt' and metonymy explanation.",
           "content_fingerprint": "db690750a7f6d879be1c0ab635c490e689baf8809bcab0abb0efc06237ea5198"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "2a889320b1b27d07bae14e3a74eb16009f683f5b038599f8cf06c2b7e54fac83"
         }
       ],
       "reviews": [
@@ -756,29 +812,29 @@
       "target_lexeme": "scuttlebutt, n. (proposed semantic development)",
       "case_section": "Hypothesis and limits",
       "short_label": "Cask/fountain-to-gossip metonymy corroborated by 1850–1909 transitional contexts and 1918–1922 primary naval testimony",
-      "statement": "While no pre-1901 primary text yet inspected captures the exact moment 'Scuttle butt' became a miscellany column title in June 1901, primary naval witnesses document every structural link in the gathering-place metonymy—shipboard gossip beside the cask (1850 Melville), smoking-lamp co-location and 'Scuttle-butt Navigators' = Rumor Committee (1898 Doubleday), sanitary fountain transfer (1907), 'scuttle-butt rumor committee' (1909), and explicit WWI-era naval explanations by Kauffman (1918) and Wharton (1922).",
+      "statement": "While no pre-1901 primary text yet inspected captures the exact moment 'Scuttle butt' became a miscellany column title in June 1901, later writers explain, and earlier uses are consistent with, the gathering-place metonymy—shipboard gossip beside the cask (1850 Melville), smoking-lamp co-location and 'Scuttle-butt Navigators' = Rumor Committee (1898 Doubleday), sanitary fountain transfer (1907), 'scuttle-butt rumor committee' (1909), and explicit WWI-era naval explanations by Kauffman (1918) and Wharton (1922).",
       "rationale": "Replaces the inaccurate statement that no cited witness narrates the transition: both Kauffman (1918, CERT-5500-116: 'rumors, at sea, originate in talk exchanged around the scuttle-butt, or drinking-barrel') and Wharton (1922, CERT-5500-107) explicitly narrate it, though post-hoc WWI explanations remain distinct from pre-1901 real-time proof.",
       "type": "semantic",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
         "establishes": "The verified evidence set contains an early literal cask sense, contextual association with sailors' conversation, a rumor-agent nickname, and a later noun use for an information source.",
         "does_not_establish": "The causal path, date, or social process by which the literal cask term acquired the rumor/gossip sense.",
-        "remaining_uncertainty": "No cited witness explicitly narrates or documents the semantic transition."
+        "remaining_uncertainty": "Kauffman (1918) and Wharton (1922) explain the rumor use by talk at the drinking cask. Both write at least seventeen years after the 1901 headings reported by OED, so they show how the use was then understood, not how or when it began. No contemporary account of the change has been found."
       },
       "limitations": [
-        "The cited witnesses are separated in time and do not directly document a continuous semantic bridge.",
-        "The reported 1901 Smoking Lamp item remains uninspected."
+        "The cited witnesses are separated in time and do not document the change as it happened.",
+        "Both reported 1901 Smoking Lamp items in OED (May 1901 'Scuttle butt gossip' and June 1901 'Scuttle butt') remain uninspected."
       ],
       "resolution_criteria": [
-        "Locate a dated primary witness that explains or clearly connects the cask or gathering place with scuttlebutt meaning rumor or gossip.",
-        "Inspect the reported 1901 Smoking Lamp item and relevant intervening naval sources for an earlier explicit noun use or evidence of the semantic bridge."
+        "Locate a contemporary pre-1901 or 1901 primary witness that documents the semantic shift from cask or gathering place to rumor as it happened (currently met only by retrospective 1918 and 1922 accounts).",
+        "Inspect the reported May and June 1901 Smoking Lamp items and relevant intervening naval sources for an earlier explicit noun use or contemporary evidence of the semantic bridge."
       ],
       "evidence": [
         {
@@ -833,7 +889,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "2d60fd12262fa137a3db5ed40f3dcbd7f24f597fb00c8d32519ef79fecb87fd1",
+      "content_fingerprint": "1ce80d4309c5e0d43aa01879a5eb686c23a04a8c54df3842b7b575bcd21f1d79",
       "revision_history": [
         {
           "revision": 1,
@@ -848,6 +904,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 upgrade incorporating 1907 fountain transfer, 1909 syntactic bridge, and 1918 Kauffman / 1922 Wharton metonymy accounts.",
           "content_fingerprint": "2d60fd12262fa137a3db5ed40f3dcbd7f24f597fb00c8d32519ef79fecb87fd1"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "1ce80d4309c5e0d43aa01879a5eb686c23a04a8c54df3842b7b575bcd21f1d79"
         }
       ],
       "reviews": [
@@ -904,11 +967,11 @@
       "rationale": "OED Online (scuttlebutt, n., 1982/2025) opens at J. J. Moore's 1801 British Mariner's Vocabulary. Hulme's M.DCC.LXVIII (1768) London imprint leaf (n0) and Appendix p. 103 (n210) establish exact compound usage and explicit appositive definition 33 years earlier.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 1,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -968,7 +1031,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "7afe4cab7b25db98d2e14b7ffbf67bcd16130ca8e87415b8ee373e0ba4281db4",
+      "content_fingerprint": "547b9b21595839a70bb551474ea5114632318170fc72d058b5b5bd2930ea369d",
       "revision_history": [
         {
           "revision": 1,
@@ -976,6 +1039,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Added principal 33-year OED headword antedating claim for 1768 Nathaniel Hulme (ſcuttle-butt) corroborated by 1798 Stewart and 1799 Vocabulary of Sea Phrases.",
           "content_fingerprint": "7afe4cab7b25db98d2e14b7ffbf67bcd16130ca8e87415b8ee373e0ba4281db4"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "547b9b21595839a70bb551474ea5114632318170fc72d058b5b5bd2930ea369d"
         }
       ],
       "reviews": [

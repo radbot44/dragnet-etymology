@@ -77,6 +77,15 @@ def findings(word, report):
     return rows
 
 
+def sync_plate_metadata(scan, sha, size, dimensions):
+    """Keep optional metadata on older ledgers in sync with replacement bytes."""
+    width, height = dimensions
+    for key, value in (("sha256", sha), ("bytes", size), ("width", width),
+                       ("height", height), ("dimensions", f"{width}x{height}")):
+        if key in scan:
+            scan[key] = value
+
+
 def plate(record, file, slug):
     from PIL import Image
     target = record["id"]
@@ -88,10 +97,12 @@ def plate(record, file, slug):
     raw = file.read_bytes()
     with Image.open(file, formats=["WEBP"]) as image:
         image.load()
+        dimensions = image.size
     sha = digest(raw)
     hosted = f"/scans/{slug}/{target}.{sha}.webp"
     require(scan.get("hosted_path") != hosted, "Unchanged plate " + target)
     scan["hosted_path"] = hosted
+    sync_plate_metadata(scan, sha, len(raw), dimensions)
     record["scan"] = scan
     for field, value in (("scan_hosted_path", hosted), ("hosted_path", hosted),
                          ("scan_sha256", sha), ("scan_bytes", len(raw))):

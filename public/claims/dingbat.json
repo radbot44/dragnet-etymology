@@ -5,7 +5,7 @@
   "case_number": "Case 12400",
   "target_id": "TGT-069",
   "headword": "dingbat",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-23",
   "summary_note": "Documents early monetary use and later uses, with no new headword antedating. The proposed Ding Bot match is an OCR error.",
   "claims": [
     {
@@ -20,11 +20,11 @@
       "rationale": "Physical masthead and zoomed letterpress ink on CERT-12400-101 (1853-03-02) and CERT-12400-104 (1856-06-07) independently confirm both issues and expose the Carlisle Democrat reprint chain; CERT-12400-102 (1858-05-13) remains an unplated contextual marker pending LOC scan retry.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -71,6 +71,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis following blind Pass 2 Red-Team primary-scan verification.",
           "content_fingerprint": "c4ad598595dde1965d5c51d281aada2f355c801310d8e5b0a8ab6fcf53717d0a"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "b25e250a5e947858d4d8ad14ed5e70c5ff85763860edc493a4eace40cf520579"
         }
       ],
       "reviews": [
@@ -103,7 +110,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "c4ad598595dde1965d5c51d281aada2f355c801310d8e5b0a8ab6fcf53717d0a"
+      "content_fingerprint": "b25e250a5e947858d4d8ad14ed5e70c5ff85763860edc493a4eace40cf520579"
     },
     {
       "id": "CLM-12400-002",
@@ -196,11 +203,11 @@
       "rationale": "The expanded plate shows both the presentation of the watch and ding bats and their description as valuable ornaments. It does not identify the specific objects or establish a link to type ornaments.",
       "type": "semantic",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -218,13 +225,13 @@
           "relationship": "supports",
           "directness": "direct",
           "reason": "The expanded plate shows both the presentation of the watch and ding bats and their description as valuable ornaments. It does not identify the specific objects or establish a link to type ornaments.",
-          "witness_note": "Quote trimmed to visible proof-plate crop."
+          "witness_note": "Quotation checked against the expanded crop."
         },
         {
           "ref": "CERT-12400-204",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "Unplated 1904 china dingbat lead; contextual only.",
+          "reason": "Later use for a small china prize, read on the original page. Contextual only; it does not identify the 1866 objects.",
           "witness_note": null
         }
       ],
@@ -252,6 +259,13 @@
           "author": "DRAgNEt editorial review",
           "summary": "Add verified proof-plate evidence and preserve the earlier review history.",
           "content_fingerprint": "b12e0a4c6146cc7fdf48efd7433ad60a4067181201ca7072efbad3051bdd7618"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "3355a43c3020ccea3fa245153994b5214916b0a5450e64dfa3edddd2b54d28d6"
         }
       ],
       "reviews": [
@@ -306,7 +320,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "b12e0a4c6146cc7fdf48efd7433ad60a4067181201ca7072efbad3051bdd7618"
+      "content_fingerprint": "3355a43c3020ccea3fa245153994b5214916b0a5450e64dfa3edddd2b54d28d6"
     },
     {
       "id": "CLM-12400-004",
@@ -314,17 +328,17 @@
       "case_slug": "dingbat",
       "headword": "dingbat",
       "target_lexeme": "ding-bats, n. (headache)",
-      "case_section": "4. Late-Nineteenth-Century Polysemy & Malaise Sense (1895–1899)",
+      "case_section": "4. Late-Nineteenth-Century Polysemy & Headache Sense (1895–1899)",
       "short_label": "A reported headache use in 1899",
       "statement": "The Monticellonian (July 21, 1899, p. 4) reprints a passage that explicitly glosses one use of ding-bats as a headache.",
       "rationale": "CERT-12400-202 gives the headache gloss in the page-four article; CERT-12400-202A anchors the issue date.",
       "type": "semantic",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -348,7 +362,7 @@
           "ref": "CERT-12400-201",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Contemporary commentary on variable regional senses, not another headache witness.",
+          "reason": "An 1895 editorial listing spanking, biscuit, money and missile senses. It gives no headache sense.",
           "witness_note": null
         },
         {
@@ -383,6 +397,13 @@
           "author": "DRAgNEt editorial review",
           "summary": "Add verified proof-plate evidence and preserve the earlier review history.",
           "content_fingerprint": "e488ffd1a13db58a84835211a2db1cf48f2c5915407272f614d4e692227b483e"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "413d40a3a77a189c5cbb32d9163eec38fd91b6964d5f5ad6c1dc4d1aee3ac128"
         }
       ],
       "reviews": [
@@ -439,7 +460,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "e488ffd1a13db58a84835211a2db1cf48f2c5915407272f614d4e692227b483e"
+      "content_fingerprint": "413d40a3a77a189c5cbb32d9163eec38fd91b6964d5f5ad6c1dc4d1aee3ac128"
     },
     {
       "id": "CLM-12400-005",
@@ -450,14 +471,14 @@
       "case_section": "5. Donor & Rival Hypothesis Evaluation",
       "short_label": "The Ding Bot reading is an OCR error",
       "statement": "The scanned 1811 and 1823 cant dictionaries print Ding Boy, not Ding Bot.",
-      "rationale": "The scanned 1811 and 1823 cant dictionaries print Ding Boy, not Ding Bot.",
-      "type": "derivation",
-      "assessment": "contradicted",
-      "review_status": "independently_agent_reviewed",
+      "rationale": "Both printed pages were read. The final letter is Y in each. The proposed donor Ding Bot is a text-recognition error and has no standing as evidence.",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -472,14 +493,14 @@
       "evidence": [
         {
           "ref": "CERT-12400-301",
-          "relationship": "contradicts",
+          "relationship": "supports",
           "directness": "direct",
           "reason": "The original scan prints Ding Boy.",
           "witness_note": null
         },
         {
           "ref": "CERT-12400-302",
-          "relationship": "contradicts",
+          "relationship": "supports",
           "directness": "direct",
           "reason": "The original scan prints Ding Boy.",
           "witness_note": null
@@ -502,6 +523,13 @@
           "author": "DRAgNEt editorial review",
           "summary": "Correct interpretation using the cited scans; retain earlier review history.",
           "content_fingerprint": "56d43a035ddd375c60f2ac84aee71c3f5b1fc7104a7fee4f97307371c76f08a6"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "cd1b890d4d48ab337e64ddd4d466bc31df37cac93ea03f6f46c47b994f6bdab0"
         }
       ],
       "reviews": [
@@ -556,7 +584,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "56d43a035ddd375c60f2ac84aee71c3f5b1fc7104a7fee4f97307371c76f08a6"
+      "content_fingerprint": "cd1b890d4d48ab337e64ddd4d466bc31df37cac93ea03f6f46c47b994f6bdab0"
     },
     {
       "id": "CLM-12400-006",
@@ -565,21 +593,21 @@
       "headword": "dingbat",
       "target_lexeme": "dingbat (Trap B/C negative controls)",
       "case_section": "6. Trap A–D Disambiguation & Negative Controls",
-      "short_label": "Trap B/C exclusion of fictional names ('Ding Bat', 'Mr. Dingbat') and 'Spal-ding Bat'",
-      "statement": "Three candidate hits matching dirty-OCR or exact token queries are formally excluded as non-attestations: 'Ding Bat' (July 13, 1871, comedic fictional given name, Trap C), 'Mr. Dingbat' (January 27, 1890, humorous surname, Trap C), and 'Boys Spal-ding Bat' (June 17, 1904, column-wrap split of sporting-goods brand Spalding Bat, Trap B/C).",
+      "short_label": "Exclusion of character names ('Ding Bat', 'Mr. Dingbat') and line-end divided brand 'Spal-|ding Bat'",
+      "statement": "Three matches are excluded as evidence for the common noun: Ding Bat, a character's name in an 1871 puzzle; Mr. Dingbat, a surname in an 1890 comic sketch; and Boys' Spalding Bat, divided after Spal- at a line end in a 1904 news report.",
       "rationale": "Excluding proper-noun homographs and hyphenated line-break brand names prevents false-positive contamination of the dingbat chronology.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
         "establishes": "Covers the three Trap B/C false-positive candidates audited in Shard D.",
-        "does_not_establish": "Any unverified pre-1838 headword or pre-1848 monetary priority over established OED/World Wide Words baselines.",
+        "does_not_establish": "These records do not show the meaning, frequency or origin of the noun, or whether the comic names allude to it.",
         "remaining_uncertainty": "Pre-1853 American Stories scans yielded 30 additional OCR word-break false positives (e.g., 'sending bat', 'finding bat', 'bedding bath', 'Riding BATS')."
       },
       "limitations": [
@@ -593,21 +621,21 @@
           "ref": "CERT-12400-401",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Comedic fictional given name 'Ding Bat' (Trap C exclusion).",
+          "reason": "A Chinaman died, leaving his property to his three sons, as follows: To Fum-Hum, his eldest, one-half thereof; Nu-Pin, his second son, one-third thereof; and to Ding Bat, his youngest, one-ninth thereof. ... “Now, Ding-Bat,” said the wise man, “take your ninth and begone.”",
           "witness_note": null
         },
         {
           "ref": "CERT-12400-402",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Humorous surname 'Mr. Dingbat' (Trap C exclusion).",
+          "reason": "“My dear,” said Mr. Dingbat, as he answered the call at the telephone, “some one wants to speak to you.” “Gracious!” exclaimed Mrs. Dingbat; “to me? Why, I don't believe I can talk through it. See who it is.”",
           "witness_note": null
         },
         {
           "ref": "CERT-12400-404",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Line-break brand split 'Spal-ding Bat' (Trap B/C exclusion).",
+          "reason": "His private detectives had taken the bat (which was a broken “Boys' Spal-|ding Bat”) among the boys of the city and tried to find out whom it belonged to, and follow up the clue in this way.",
           "witness_note": null
         }
       ],
@@ -621,6 +649,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis following blind Pass 2 Red-Team primary-scan verification.",
           "content_fingerprint": "f60ca601a41b0710dca1b343e81d732a1882f2a7bf7f429c272413c1e1b3fc00"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "d5b4352d5aa280551d7851eb69fb60ab2f7e1611c43e5a54f1ea179f3920e2b7"
         }
       ],
       "reviews": [
@@ -652,7 +687,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "f60ca601a41b0710dca1b343e81d732a1882f2a7bf7f429c272413c1e1b3fc00"
+      "content_fingerprint": "d5b4352d5aa280551d7851eb69fb60ab2f7e1611c43e5a54f1ea179f3920e2b7"
     }
   ]
 }

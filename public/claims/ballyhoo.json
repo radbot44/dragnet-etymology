@@ -5,7 +5,7 @@
   "case_number": "Case 1800",
   "target_id": "TGT-033",
   "headword": "ballyhoo / ballahoo",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-23",
   "summary_note": "Pilot claim ledger (16 claims covering 69/69 citation records): separates 1777–1834 Caribbean ship names, the June 16, 1810 generic nautical 'ballahou' antedating (May 15 Kingston dispatch), the 1846 Trinidad countable common noun, 1847–1889 naval pejoration, 1877–1884 terrestrial US 'ballahoo'/'ballyhoo', the July 1, 1893 midway platform antedating, 1898 personal barker, Dec. 8, 1900 transitive verb, 1905–1906 'bally' clipping, 1899 midway 'ballahoo stage' spelling, shared cross-register orthography, Carib-to-French maritime donor, partially supported nautical-to-colloquial transmission, 'Ballyhooly' evaluation, and the 5.91M-character 1893–1894 Midway negative-corpus rebuttal of the Arabic origin myth.",
   "claims": [
     {
@@ -20,11 +20,11 @@
       "rationale": "Separating capitalized vessel names (1777 HMS Roebuck's tender Ballahoo; 1795 Philadelphia 'Schooner Ballahoo' at Willing's Wharf; 1796–1834 Royal Navy gun-brigs, schooners, and literary vessels) from lowercase common-noun rig designations prevents conflating onomastic ship naming with generic lexicalization while documenting late-eighteenth-century Caribbean and Atlantic maritime currency.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -96,7 +96,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f03d73f1f900ca0345cea38c53349b8f2db0330d7de9f53879f2d2998b90e4a2",
+      "content_fingerprint": "369de7ef45534332cf398f59d18e7853796d9adb662ed9ace7844ccb0f9bc2d6",
       "revision_history": [
         {
           "revision": 1,
@@ -111,6 +111,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected CERT-1800-024 (HMS Roebuck, NDAR Vol. 9, pp. 3–4), CERT-1800-025 (Pickering War Office letter Doc. 51885, now R2-plated), CERT-1800-007 (Gazette of the United States), CERT-1800-009 (p. 102), and CERT-1800-014 (Blackwood's serialization).",
           "content_fingerprint": "f03d73f1f900ca0345cea38c53349b8f2db0330d7de9f53879f2d2998b90e4a2"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "369de7ef45534332cf398f59d18e7853796d9adb662ed9ace7844ccb0f9bc2d6"
         }
       ],
       "reviews": [
@@ -169,11 +176,11 @@
       "rationale": "Masthead-verified inspection of CERT-1800-010 captures uncapitalized 'ballahou' classifying a West Indian schooner rig in routine Anglo-Caribbean marine intelligence five calendar years ahead of OED3's 1815 London Times baseline, corroborated on January 7, 1815 in Baltimore's Niles' Weekly Register ('a balahoo schooner', CERT-1800-013), in William James's 1826 Naval History of Great Britain ('a beautiful ballahou-schooner', CERT-1800-015), and in The Knickerbocker's August 1836 'Ballyhoo coasting-brig' (CERT-1800-301).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -253,7 +260,7 @@
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "4b0c3429776f0ae0c2ec5059159111b4c4b8b4e49bcc3afcf43cb5bf13ba164e",
+      "content_fingerprint": "c9643c98ecd7aa4f5d21c3902c8919c3c3e65baddbf7f3a4d92c88ab59266768",
       "revision_history": [
         {
           "revision": 1,
@@ -275,6 +282,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected CERT-1800-015 attribution to William James's Naval History Vol. III (pp. 295, 553), Smyth p. 71, Russell p. 10, and linked scan-verified OED3 ballyhoo, n.1 baseline CERT-1800-301 (Aug. 1836 Knickerbocker).",
           "content_fingerprint": "4b0c3429776f0ae0c2ec5059159111b4c4b8b4e49bcc3afcf43cb5bf13ba164e"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "c9643c98ecd7aa4f5d21c3902c8919c3c3e65baddbf7f3a4d92c88ab59266768"
         }
       ],
       "reviews": [
@@ -451,67 +465,69 @@
       "headword": "ballyhoo / ballahoo",
       "target_lexeme": "ballyhoo, n.1 / ballyhoo of blazes",
       "case_section": "3. Naval Pejoration and the 1877–1889 Ballahoo Slang Bridge",
-      "short_label": "1847–1889 naval pejoration ('ballyhoo of blazes') and metaphorical 'catching ballyhoo' / 'knocked to Ballyhoo'",
-      "statement": "Between 1836, 1847, and 1889, Anglo-American nautical and colloquial print reduced unstressed medial /ə/ to <y> ('Ballyhoo coasting-brig' 1836; 'ballyhoo of blazes' 1847) and extended disdain for lubberly schooners into American colloquial idioms of severe reprimand ('catching ballyhoo', May 7, 1889, 29 calendar years before OED's 1918 note) and violent ruin ('knocked to Ballyhoo', May 13, 1889, 16 calendar years before OED's 1905 note).",
-      "rationale": "William James's 1826 Naval History (CERT-1800-015) already recorded Royal Navy ridicule of crank Bermuda Ballahoo schooners; after The Knickerbocker's August 1836 'Ballyhoo coasting-brig' (CERT-1800-301), Melville's 1847 Omoo (CERT-1800-016) fixed 'ballyhoo of blazes' for a dilapidated ship, and May 1889 Galveston and Pittsburgh newspaper witnesses show 'ballyhoo' functioning alone in 'blazes/hell' euphemism frames.",
+      "short_label": "1836–1889 'Ballyhoo coasting-brig', 'ballyhoo of blazes', OED's 1858 'hell' sense, and 1889 'knocked to Ballyhoo'",
+      "statement": "Ballyhoo coasting-brig is recorded in 1836 and ballyhoo of blazes in 1847. OED has ballyhoo in place of hell from 1858. The Pittsburg Dispatch has knocked to Ballyhoo on May 13, 1889.",
+      "rationale": "William James's 1826 Naval History (Vol. III, p. 533, note i, CERT-1800-015) recorded Royal Navy ridicule of crank Bermuda schooners; The Knickerbocker recorded 'Ballyhoo coasting-brig' in August 1836 (CERT-1800-301), and Melville's 1847 Omoo (CERT-1800-016) gave 'this ballyhoo of blazes' to a Belfast sailor. OED3 records ballyhoo as a substitute for hell from 1858, and the Pittsburg Dispatch (May 13, 1889, p. 4, col. 6, CERT-1800-023) attests 'knocked to Ballyhoo' earlier than OED's 1905 example of to ballyhoo, though no source directly links the ship word to the slang.",
       "type": "semantic",
-      "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "assessment": "partially_supported",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Medial-<y> spelling 'ballyhoo' and pejorative/euphemistic semantic extension ('dilapidated ship' -> 'blazes, reprimand, ruin') between 1847 and 1889.",
-        "does_not_establish": "Direct semantic equivalence with a carnival sideshow platform without further terrestrial bridge evidence.",
-        "remaining_uncertainty": "How widely inland speakers using 'knocked to Ballyhoo' in 1889 retained any conscious maritime association with 'ballyhoo of blazes'."
+        "establishes": "Attestations of 'Ballyhoo coasting-brig' (1836), 'ballyhoo of blazes' (1847), OED's 'hell' sense from 1858, and 'knocked to Ballyhoo' on May 13, 1889.",
+        "does_not_establish": "A direct documentary link or sound-change proof joining the ship word to terrestrial slang, or verification of the pending May 7, 1889 Galveston example.",
+        "remaining_uncertainty": "Whether terrestrial 'ballyhoo' ('hell, ruin') developed from maritime 'ballyhoo of blazes' and confirmation of CERT-1800-022 (May 7, 1889 Galveston Daily News, pending)."
       },
       "limitations": [
         "Idioms like 'knocked to Ballyhoo' may also reflect secondary attraction to Anglo-Irish 'Bally-' place-name euphemisms (cf. CLM-1800-014)."
       ],
-      "resolution_criteria": [],
+      "resolution_criteria": [
+        "Find dated uses that distinguish a nautical metaphor from a place-name euphemism in the transition to the ‘hell’ sense."
+      ],
       "evidence": [
         {
           "ref": "CERT-1800-301",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "August 1836 The Knickerbocker (Vol. VIII, p. 203) attesting medial-<y> 'a Ballyhoo coasting-brig' in an impoverished-berth context.",
+          "reason": "August 1836 The Knickerbocker (Vol. VIII, p. 203) attesting 'a Ballyhoo coasting-brig'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-016",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Herman Melville's 1847 Omoo (Ch. LXXVI, p. 295) attesting 'this ballyhoo of blazes' for a slovenly, unseaworthy vessel.",
+          "reason": "Herman Melville's 1847 Omoo (Ch. LXXVI, p. 295) giving 'this ballyhoo of blazes' to a Belfast sailor.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-022",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "May 7, 1889 Galveston Daily News (p. 4) attesting 'catching ballyhoo', 29 calendar years ahead of OED's 1918 note.",
-          "witness_note": null
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "May 7, 1889 Galveston Daily News (p. 4, 'catching ballyhoo') — pending verification (not opened in review; OED dates the 'hell' sense from 1858).",
+          "witness_note": "Pending scan verification."
         },
         {
           "ref": "CERT-1800-023",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "May 13, 1889 Pittsburg Dispatch (p. 4) attesting 'knocked to Ballyhoo', 16 calendar years ahead of OED's 1905 note.",
+          "reason": "May 13, 1889 Pittsburg Dispatch (p. 4, col. 6) attesting 'knocked to Ballyhoo', earlier than OED's 1905 example of to ballyhoo (sense recorded from 1858).",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-015",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "William James's 1826 Naval History of Great Britain (Vol. III, p. 553) documenting Royal Navy ridicule of crank Bermuda Ballahoo-class schooners.",
+          "reason": "William James's 1826 Naval History of Great Britain (Vol. III, p. 295 & p. 533, note i) documenting 'ballahou-schooner' and ridicule of crank Bermuda schooners.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "137fb15c4e23c6d5424f99fab6d8c528508819454f36d53bfa344ce326513676",
+      "content_fingerprint": "e2276cd76a46efc34d2b740fe621e2185d62098840cd07280adbebe7a28ae8ca",
       "revision_history": [
         {
           "revision": 1,
@@ -526,6 +542,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected newspaper titles on CERT-1800-022 (Galveston Daily News), CERT-1800-023 (Pittsburg Dispatch), and CERT-1800-015 (William James Naval History), and added August 1836 Knickerbocker medial-<y> witness CERT-1800-301.",
           "content_fingerprint": "137fb15c4e23c6d5424f99fab6d8c528508819454f36d53bfa344ce326513676"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "e2276cd76a46efc34d2b740fe621e2185d62098840cd07280adbebe7a28ae8ca"
         }
       ],
       "reviews": [
@@ -578,11 +601,11 @@
       "rationale": "These five 1877–1884 scans fall directly inside OED3's 1873–1911 Sense 2 quotation gap and establish that terrestrial American English used both <ballyhoo> and maritime-spelled <ballahoo> for loud political uproar, reprimand, and public clamor nine to sixteen years before the 1893 Chicago World's Fair.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -633,7 +656,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a2a1636841864fe2be9422a855365b553bece9dab138114cf0db471767d4f73d",
+      "content_fingerprint": "005d00ff8b37504fd23682f9a1c1052fc53b101ca1de2643657079f3fc961153",
       "revision_history": [
         {
           "revision": 1,
@@ -648,6 +671,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Replaced misattributed newspaper titles and quotes across all five 1877–1884 witnesses (CERT-1800-208 Atlanta Daily Constitution, 019 Brenham Daily Banner, 101 Harper's Magazine, 021 Bellefonte Republican, 210 St. Louis Post-Dispatch).",
           "content_fingerprint": "a2a1636841864fe2be9422a855365b553bece9dab138114cf0db471767d4f73d"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "005d00ff8b37504fd23682f9a1c1052fc53b101ca1de2643657079f3fc961153"
         }
       ],
       "reviews": [
@@ -695,16 +725,16 @@
       "headword": "ballyhoo / ballahoo",
       "target_lexeme": "ballyhoo, n.2 (Sense 3: midway free show / sideshow attraction)",
       "case_section": "4. Emergence and Diffusion on the American Midway (1893–1911)",
-      "short_label": "July 1, 1893 New York Clipper 'Ballyhoo Freaks' antedates OED3 midway Sense 3 (Nov. 19, 1895) by 2 yrs, 4 mos, 18 days",
-      "statement": "The New York Clipper (July 1, 1893, p. 274, col. 2) prints 'GOOD SIDESHOW TALKERS AND Ballyhoo Freaks Wanted. State lowest wages with board; twenty weeks' engagement at the World's Fair. Address International Amusement Company, Chicago, Ill.', advancing OED3 ballyhoo, n.2 Sense 3 (November 19, 1895, Atlanta Journal) by 2 years, 4 months, and 18 days (and predating HDAS and Green's August 1901 baseline by 8 years and 1 month).",
-      "rationale": "Direct scan inspection of CERT-1800-103 (p. 274, col. 2) places unglossed show-trade 'Ballyhoo' in International Amusement Company's Chicago World's Fair sideshow recruiting on July 1, 1893, followed by 'MUSICAL NOVELTY for Ballyhoo purposes' (Sept. 28, 1895), plural 'ballyhoos' at the Atlanta Exposition (Nov. 20 & 25, 1895), 'Ballyhoo Music' in Buffalo Bill's 1896 souvenir, ''Bally Hoo' Stage' (Sept. 26, 1896), and 'ballyhoo gong' / 'Fine Ballyhoo Umbrellas' (March–April 1898).",
+      "short_label": "July 1, 1893 New York Clipper 'Ballyhoo Freaks' probably antedates OED3 midway Sense 3 (Nov. 19, 1895) by 2 yrs, 4 mos, 18 days",
+      "statement": "The New York Clipper (July 1, 1893, p. 274, col. 2) prints 'GOOD SIDESHOW TALKERS AND Ballyhoo Freaks Wanted. State lowest wages with board; twenty weeks' engagement at the World's Fair. Address International Amusement Company, Chicago, Ill.', the earliest show use found in this case, probably antedating OED3 ballyhoo, n.2 Sense 3 (November 19, 1895, Atlanta Journal) by 2 years, 4 months, and 18 days (and Green's August 1901 baseline by 8 years and 1 month), though the notice does not define the term.",
+      "rationale": "Direct scan inspection of CERT-1800-103 (p. 274, col. 2) places show-trade 'Ballyhoo Freaks' in International Amusement Company's Chicago World's Fair sideshow recruiting on July 1, 1893 (probably the same show sense as OED3's Nov. 19, 1895 'discontinue their ballyhoos', though undefined in the notice), followed by 'MUSICAL NOVELTY for Ballyhoo purposes' (Sept. 28, 1895, col. 4), plural 'ballyhoos' at the Atlanta Exposition (Nov. 20, col. 5 & Nov. 25, 1895), 'Ballyhoo Music' in Buffalo Bill's 1896 souvenir, '\"Bally Hoo\" Stage' (Sept. 26, 1896, col. 3), 'ballyhoo gong' (Mar. 19, 1898, col. 1), and 'Fine Ballyhoo Umbrellas' (Apr. 23, 1898, col. 3).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -713,7 +743,8 @@
         "remaining_uncertainty": "International Amusement Company's unquoted trade classified ad implies pre-July 1893 oral sideshow/dime-museum currency whose exact starting year remains undocumented."
       },
       "limitations": [
-        "Pre-July 1893 New York Clipper tokens (>150 hits in 1889–1892) refer to the racehorse Ballyhoo or the song 'Ballyhooly' rather than sideshow platforms (see CLM-1800-016)."
+        "The July 1, 1893 classified advertisement does not explicitly define 'Ballyhoo Freaks'; HDAS Vol. 1 (1994) was not rechecked in review.",
+        "Pre-July 1893 New York Clipper tokens refer to the racehorse Ballyhoo or the song 'Ballyhooly' rather than sideshow platforms (see CLM-1800-016)."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -721,21 +752,21 @@
           "ref": "CERT-1800-103",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "July 1, 1893 New York Clipper p. 274, col. 2 International Amusement Company Chicago World's Fair ad ('GOOD SIDESHOW TALKERS AND Ballyhoo Freaks Wanted') — advancing witness.",
+          "reason": "July 1, 1893 New York Clipper p. 274, col. 2 International Amusement Company Chicago World's Fair ad ('GOOD SIDESHOW TALKERS AND Ballyhoo Freaks Wanted') — earliest show use found here (term undefined in notice).",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-104",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "September 28, 1895 New York Clipper (p. 478, col. 2: 'MUSICAL NOVELTY for Ballyhoo purposes'), predating OED3's Nov. 19, 1895 baseline by 52 days.",
+          "reason": "September 28, 1895 New York Clipper (p. 478, col. 4: 'MUSICAL NOVELTY for Ballyhoo purposes'; Dallas address, no fair named), 52 days before OED3's Nov. 19, 1895 baseline.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-302",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "November 20, 1895 Birmingham State-Herald (p. 1, col. 4) Atlanta Cotton States Exposition raid dispatch ('the ballyhoos or actresses used in front of the shows to draw crowds').",
+          "reason": "November 20, 1895 Birmingham State Herald (p. 1, col. 5) Atlanta Cotton States Exposition dispatch ('the ballyhoos or actresses used in front of the shows' and 'to discontinue the ballyhoos').",
           "witness_note": null
         },
         {
@@ -756,7 +787,7 @@
           "ref": "CERT-1800-106",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "September 26, 1896 New York Clipper (p. 478, col. 2) architectural compound '\"Bally Hoo\" Stage, outside the Fair Ground Show'.",
+          "reason": "September 26, 1896 New York Clipper (p. 478, col. 3, F. R. Blitz) architectural compound '\"Bally Hoo\" Stage, outside the Fair Ground Show'.",
           "witness_note": null
         },
         {
@@ -770,14 +801,14 @@
           "ref": "CERT-1800-108",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "April 23, 1898 New York Clipper (p. 134, col. 2) pitchman supply ad 'Fine Ballyhoo Umbrellas'.",
+          "reason": "April 23, 1898 New York Clipper (p. 134, col. 3, R. H. Armbruster) show-goods ad 'Fine Ballyhoo Umbrellas'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-113",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "August 1901 World's Work ('ballyhooer' / 'ballyhoo'), the former HDAS and Green's Dictionary of Slang baseline.",
+          "reason": "August 1901 The World's Work (p. 1100, col. 2: plain noun 'First there is the ballyhoo—any sort of a performance outside the show', alongside 'ballyhooer').",
           "witness_note": null
         }
       ],
@@ -797,7 +828,7 @@
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "676f106c224c41f1bcd84432abf7d5735b2348759c85f390d3a58aa50083361f",
+      "content_fingerprint": "75325c7af3093c04e85197dfb01a6f279fa89af47365da21624d153b1d549f59",
       "revision_history": [
         {
           "revision": 1,
@@ -819,6 +850,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected verbatim quotes on CERT-1800-104, 106, 107, 108 and added CERT-1800-302 (20 Nov. 1895 Birmingham State-Herald) and CERT-1800-303 (1896 Buffalo Bill 'Ballyhoo Music').",
           "content_fingerprint": "676f106c224c41f1bcd84432abf7d5735b2348759c85f390d3a58aa50083361f"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "75325c7af3093c04e85197dfb01a6f279fa89af47365da21624d153b1d549f59"
         }
       ],
       "reviews": [
@@ -875,15 +913,15 @@
       "target_lexeme": "ballyhoo, n.2 (personal barker) / ballyhoo man",
       "case_section": "4. Emergence and Diffusion on the American Midway (1893–1911)",
       "short_label": "Oct. 6 & Dec. 10, 1898 street-fair items antedate personal barker 'Ballyhoo' and 'BALLYHOO MAN'",
-      "statement": "Show-trade and fairground reports attest metonymic transfer from the outside platform attraction to human performers and pitchmen—recording 'ballyhoos or actresses' on November 20, 1895, personal barker '\"Ballyhoo\"' on October 6, 1898 in the St. Louis Post-Dispatch (2 months and 9 days ahead of OED3's December 15, 1898 personal-barker witness), and agent compound 'BALLYHOO MAN' on December 10, 1898 in The New York Clipper (15 calendar years ahead of Etymonline's 1913 date for ballyhoo man).",
-      "rationale": "Five years of event/platform usage (1893–1898) preceded the late-1898 street-fair shift where the outside lecturer himself was dubbed 'a Ballyhoo' or 'the ballyhoo man', establishing the personal-agent bridge that directly enabled transitive verbal conversion in 1900 (CLM-1800-008).",
+      "statement": "Show-trade and fairground reports attest transfer from the outside platform attraction to human performers and pitchmen—calling performers 'ballyhoos or actresses' on November 20, 1895 (p. 1, col. 5), defining personal barker '\"Ballyhoo\"' on October 6, 1898 in the St. Louis Post-Dispatch (2 months and 9 days ahead of OED3's December 15, 1898 personal-barker witness), and advertising for a 'BALLYHOO MAN' on December 10, 1898 in The New York Clipper (p. 700, col. 5).",
+      "rationale": "Five years of event/platform and performer usage (1893–1898) preceded the autumn 1898 street-fair usage where the outside lecturer himself was defined as 'a Ballyhoo' (Oct. 6, 1898; corroborated June 28, 1901 in the Scranton Tribune, p. 4, col. 3) or 'BALLYHOO MAN' (Dec. 10, 1898, col. 5).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -892,7 +930,7 @@
         "remaining_uncertainty": "None beyond standard regional newspaper survival in summer–autumn 1898 street-fair coverage."
       },
       "limitations": [
-        "Etymonline's secondary reference date for 'ballyhoo man' ('1913') is year-only (15 calendar years after December 10, 1898)."
+        "Etymonline's secondary date for 'ballyhoo man' ('1913') was not rechecked in this review."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -907,35 +945,35 @@
           "ref": "CERT-1800-111",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "December 10, 1898 The New York Clipper (p. 700, col. 4) store-show classified notice seeking a 'BALLYHOO MAN'.",
+          "reason": "December 10, 1898 The New York Clipper (p. 700, col. 5) store-show classified notice seeking a 'BALLYHOO MAN'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-302",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "November 20, 1895 Birmingham State-Herald (p. 1, col. 4) appositional performer plural ('the ballyhoos or actresses used in front of the shows').",
+          "reason": "November 20, 1895 Birmingham State Herald (p. 1, col. 5) calling midway performers 'the ballyhoos or actresses used in front of the shows'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-115",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "March 2, 1901 The Billboard (p. 5, col. 2) equating carnival outside 'ballyhoo' talker usage.",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "March 2, 1901 The Billboard (p. 5, col. 2: 'the ballyhoo of the circus'), showing the ballyhoo as a familiar institution of circus life rather than a human talker.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-112",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "June 28, 1901 Scranton Tribune (p. 4, col. 2, 'Some of the Scenes on Buffalo's Midway') plural agent noun 'ballyhoos'.",
+          "reason": "June 28, 1901 The Scranton Tribune (p. 4, col. 3, 'Some of the Scenes on Buffalo's Midway') defining 'a \"ballyhoo\"' and plural '\"ballyhoos\"'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-308",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1903 Ringling Brothers Circus Annual (p. 70, col. 1, Oct. 1 diary entry) occupational compound ''ballyhoo' artists'.",
+          "reason": "1903 Ringling Brothers Circus Annual (p. 70, col. 1, Sept. 30 and Oct. 1, 1903 joint diary entry) occupational compound ''ballyhoo' artists'.",
           "witness_note": null
         },
         {
@@ -969,7 +1007,7 @@
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "6963748095c43ef9faa39be14109c3b2f20e46de94bd5f556874ee701aaf06ba",
+      "content_fingerprint": "037c8c917f691dfab7f85b346a7ac186c2a2cb94c4e71536673d5b50d11f9811",
       "revision_history": [
         {
           "revision": 1,
@@ -991,6 +1029,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected fabricated newspaper attributions on CERT-1800-110 (St. Louis Post-Dispatch), CERT-1800-111 (New York Clipper), and CERT-1800-112 (Scranton Tribune), and linked CERT-1800-302 and CERT-1800-308.",
           "content_fingerprint": "6963748095c43ef9faa39be14109c3b2f20e46de94bd5f556874ee701aaf06ba"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "037c8c917f691dfab7f85b346a7ac186c2a2cb94c4e71536673d5b50d11f9811"
         }
       ],
       "reviews": [
@@ -1042,27 +1087,27 @@
       "slug": "clm-1800-008",
       "case_slug": "ballyhoo",
       "headword": "ballyhoo / ballahoo",
-      "target_lexeme": "ballyhoo, v. / ballyhooing, n. / ballyhooed, adj.",
+      "target_lexeme": "ballyhoo, v. / ballyhooed, adj.",
       "case_section": "4. Emergence and Diffusion on the American Midway (1893–1911)",
       "short_label": "1899 Pawnee Bill route book 'he bally hoos' and Dec. 8, 1900 Billboard 'to \"bally-hoo\"' antedate Green's (1903) and OED3 (1911) verb baselines",
-      "statement": "The Official Route Book of the Pawnee Bill Wild West Show, Season 1899 (p. 56, diary entry for June 1, 1899) attests finite verbal 'the way he bally hoos to-day', advancing Green's Dictionary of Slang baseline for ballyhoo, v. (November 4, 1903) by 4 calendar years and OED3 ballyhoo, v. (1911) by 12 calendar years—followed by transitive 'to \"bally-hoo\" the crowd' in The Billboard (December 8, 1900, p. 10, col. 2; 2 years, 10 months, and 27 days ahead of Green's 1903), 'ballyhoo-ing' (April 20, 1901, 1 calendar year before OED3 1902), 'bally-hooed' (September 28, 1901), 'ballyho' (May 3, 1902), 'the group \"ballyhoos\" en-masse' (September 5, 1902), political 'ballyhoo' (October 17, 1908), and participial adjective 'loudly ballyhooed releases' in The Nickelodeon (February 18, 1911, 8 calendar years before OED3 1919).",
-      "rationale": "Primary scans in Pawnee Bill's 1899 route book, The Billboard, The Saint Paul Globe, The Saturday Evening Post, and The Nickelodeon document complete verbal inflection ('bally hoos', 'to bally-hoo', 'ballyhoo-ing', 'bally-hooed') across 1899–1902 and attributive participial 'loudly ballyhooed releases' by February 1911, confirming denominal conversion from the 1893–1898 midway noun.",
+      "statement": "The Official Route Book of the Pawnee Bill Wild West Show, Season 1899 (pp. 54, 56, diary entry for June 1, 1899; only the season is printed, with no imprint month) attests finite verbal 'the way he bally hoos to-day', 4 calendar years before Green's Dictionary of Slang first verb form (November 4, 1903) and 12 calendar years before OED3 ballyhoo, v. (1911)—followed by transitive 'to \"bally-hoo\" the crowd' in The Billboard (December 8, 1900, p. 10, col. 3; 2 years, 10 months, and 27 days ahead of Green's 1903 verb form), verbal participle 'bands \"ballyhoo-ing\" the streets' (April 20, 1901, p. 12, col. 3), 'bally-hooed' (September 28, 1901, p. 11, col. 2), 'to ballyho' (May 3, 1902, p. 8, col. 3), 'as the group \"ballyhoos\" en masse' (September 5, 1902, p. 3, col. 6), and participial adjective 'loudly ballyhooed releases' in The Nickelodeon (February 18, 1911, p. 195, col. 2, leaf n220; 8 calendar years before OED3 1919).",
+      "rationale": "Primary scans in Pawnee Bill's 1899 route book, The Billboard, The Saint Paul Globe, and The Nickelodeon document verbal inflection ('bally hoos', 'to bally-hoo', 'ballyhoo-ing' as a verb, 'bally-hooed') across 1899–1902 and attributive participial 'loudly ballyhooed releases' by February 1911, following the 1893–1898 midway noun in time.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Finite intransitive verbal conversion ('he bally hoos') in the 1899 Pawnee Bill route book, transitive 'to \"bally-hoo\" the crowd' on December 8, 1900, gerund/preterite 'ballyhoo-ing' and 'bally-hooed' in 1901, and attributive 'ballyhooed' on February 18, 1911.",
-        "does_not_establish": "Pre-1893 verbal usage (disproving any verb-first origin story).",
-        "remaining_uncertainty": "None regarding post-1898 denominal conversion order."
+        "establishes": "Finite intransitive verb 'he bally hoos' in the Season 1899 Pawnee Bill route book, transitive 'to \"bally-hoo\" the crowd' on December 8, 1900 (col. 3), verbal 'ballyhoo-ing' and 'bally-hooed' in 1901, and attributive 'ballyhooed' on February 18, 1911 (leaf n220).",
+        "does_not_establish": "Pre-1893 verbal usage or an exact printing month for the Season 1899 route book.",
+        "remaining_uncertainty": "Exact month of printing for Pawnee Bill's Season 1899 route book."
       },
       "limitations": [
-        "Pawnee Bill's Season 1899 route book was printed at the close of the 1899 touring season (recording the June 1, 1899 diary entry), so formal comparison against both Green's November 4, 1903 baseline (4 calendar years) and OED3's 1911 baseline (12 calendar years) is bounded conservatively to year precision (while Dec. 8, 1900 Billboard CERT-1800-114 gives a day-precise 2-year, 10-month, 27-day advance over Green's 1903)."
+        "Pawnee Bill's Official Route Book prints 'Season 1899' on its cover with no imprint date seen in the leaves opened, so formal comparison against Green's first verb form of November 4, 1903 (4 calendar years; Green's verb entry opens with a 1901 noun, 'ballyhooer') and OED3's 1911 verb baseline (12 calendar years) is bounded to year precision."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -1070,21 +1115,21 @@
           "ref": "CERT-1800-304",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1899 Pawnee Bill Wild West Official Route Book p. 56 (June 1, 1899 diary entry: 'the way he bally hoos to-day') — earliest verbal advancing witness.",
-          "witness_note": "Printed at close of 1899 season; anchored at year precision (1899)."
+          "reason": "Season 1899 Pawnee Bill Wild West Official Route Book pp. 54, 56 (June 1, 1899 diary entry: 'the way he bally hoos to-day') — earliest verbal advancing witness.",
+          "witness_note": "Printed for the 1899 season (no imprint date seen); anchored at year precision (1899)."
         },
         {
           "ref": "CERT-1800-114",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "December 8, 1900 The Billboard p. 10, col. 2 ('to \"bally-hoo\" the crowd') — earliest day-dated transitive verbal witness.",
+          "reason": "December 8, 1900 The Billboard p. 10, col. 3 ('to \"bally-hoo\" the crowd') — earliest day-dated transitive verbal witness.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-116",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "April 20, 1901 The Billboard (p. 12, col. 3: 'ballyhoo-ing'), predating OED3 ballyhooing, n. (1902) by 1 calendar year.",
+          "reason": "April 20, 1901 The Billboard (p. 12, col. 3: 'with two to three bands \"ballyhoo-ing\" the streets all the time') — participial verb form.",
           "witness_note": null
         },
         {
@@ -1098,35 +1143,28 @@
           "ref": "CERT-1800-118",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "May 3, 1902 The Billboard (p. 8, col. 2) orthographic variant 'to ballyho the population'.",
+          "reason": "May 3, 1902 The Billboard (p. 8, col. 3) orthographic variant 'to ballyho the population'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-307",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "September 5, 1902 Saint Paul Globe (p. 3, col. 3) finite verb ('as the group \"ballyhoos\" en-masse on a platform').",
-          "witness_note": null
-        },
-        {
-          "ref": "CERT-1800-121",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "October 17, 1908 The Saturday Evening Post (p. 31, col. 2) extension to political campaigning.",
+          "reason": "September 5, 1902 The Saint Paul Globe (p. 3, col. 6) finite verb ('one of whom, as the group \"ballyhoos\" en masse on a platform').",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-123",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "February 18, 1911 The Nickelodeon (Vol. 5, No. 7, p. 195, col. 2) attributive participial adjective ('loudly ballyhooed releases'), 8 calendar years ahead of OED3 ballyhooed, adj. (1919).",
+          "reason": "February 18, 1911 The Nickelodeon (Vol. 5, No. 7, p. 195, col. 2, leaf n220) attributive participial adjective ('loudly ballyhooed releases'), 8 calendar years ahead of OED3 ballyhooed, adj. (1919).",
           "witness_note": null
         },
         {
           "ref": "CLM-1800-007",
           "relationship": "depends_on",
-          "directness": "direct",
-          "reason": "Follows chronologically and syntactically from the 1895–1898 performer/barker sense.",
+          "directness": "contextual",
+          "reason": "Follows the 1895–1898 performer and talker uses in time.",
           "witness_note": null
         }
       ],
@@ -1146,7 +1184,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "5a5fb04a97e25a6dccd457a4c07250c7c1695222a3cd1ee10fe920bdaf3a270b",
+      "content_fingerprint": "a43324aec5f9309c9d73cc5a807b8c00fc4ccd9ffcec5fe173ba6cd2c328a33a",
       "revision_history": [
         {
           "revision": 1,
@@ -1168,6 +1206,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Advanced ballyhoo, v. antedating to Season 1899 Pawnee Bill route book CERT-1800-304 ('he bally hoos', -12 calendar yrs vs. OED3 1911; -4 calendar yrs vs. Green's 1903), added CERT-1800-307 (5 Sep. 1902 St. Paul Globe), and corrected journal titles on CERT-1800-117 (The Billboard), CERT-1800-121 (Saturday Evening Post), and CERT-1800-123 (The Nickelodeon).",
           "content_fingerprint": "5a5fb04a97e25a6dccd457a4c07250c7c1695222a3cd1ee10fe920bdaf3a270b"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "a43324aec5f9309c9d73cc5a807b8c00fc4ccd9ffcec5fe173ba6cd2c328a33a"
         }
       ],
       "reviews": [
@@ -1223,95 +1268,95 @@
       "headword": "ballyhoo / ballahoo",
       "target_lexeme": "bally, n.1 & v. (American carnival back-clipping)",
       "case_section": "4. Emergence and Diffusion on the American Midway (1893–1911)",
-      "short_label": "1901 John Robinson route book 'that bally's' and Aug. 18, 1906 'to bally' antedate Green's (1929/1942) and exclude British 'bally'",
-      "statement": "John Robinson's Route, Personnel and Incidents, Season of 1901 (p. 17) attests clipped American circus/carnival noun 'O that bally's the thing'—advancing Green's Dictionary of Slang February 24, 1929 baseline by 28 calendar years and HDAS 1909 by 8 calendar years—followed in The Billboard by 'on the bally' (April 15, 1905) and infinitive 'to bally on front' (August 18, 1906, 35 years and 8 months ahead of Green's April 1942 verbal baseline), confirming that carnival 'bally' arose as a post-1900 back-clipping of 'ballyhoo' rather than from the 1884–1889 British minced oath 'bally' ('bloody').",
-      "rationale": "Chronology and syntactic category separate British intensifier/adjective 'bally' (coined in London's Sporting Times in 1884–1885 as a euphemism for 'bloody', Barrère & Leland 1889 p. 71, CERT-1800-211) from American circus/midway noun and verb 'bally', which emerges eight years after 1893 'ballyhoo' inside circus route-book verse ('that bally's', 1901) and Billboard carnival columns ('on the bally' 1905, 'to bally on front' 1906, 'collapsible bally stage' 1907, 'for bally' 1910).",
+      "short_label": "Apr. 15, 1905 Billboard 'on the bally' and Aug. 18, 1906 'to bally' antedate Green's (1929/1942)",
+      "statement": "The Billboard attests the American carnival noun 'on the bally' on April 15, 1905 (p. 21, col. 3, leaf n20)—23 years, 10 months, and 9 days before Green's Dictionary of Slang February 24, 1929 noun baseline—and infinitive 'to bally on front' on August 18, 1906 (p. 46, col. 4; 35 years and 8 months ahead of Green's April 1942 verb baseline); carnival 'bally' is probably short for 'ballyhoo' (both appear in the April 15, 1905 issue) and is likely separate from the British intensive 'bally' (recorded from 1883 in OED).",
+      "rationale": "In the 1901 John Robinson route-book poem ('And how many gals in a row? O that bally's the thing where my old heart is sot', CERT-1800-305), 'bally' most naturally means 'ballet' and is doubtful for carnival 'bally'. The earliest clear noun witness here is The Billboard's April 15, 1905 'handle the announcement on the bally' (p. 21, leaf n20, alongside 'Bally-hoo' on p. 35 and 'Bally hoo' on p. 41, CERT-1800-212), followed by verbal 'to bally on front' (Aug. 18, 1906, p. 46, col. 4, CERT-1800-119), 'collapsible bally stage' (May 25, 1907, p. 24, col. 4, CERT-1800-120), and 'for bally' (Apr. 30, 1910, p. 25, col. 4 & p. 46, col. 2, CERT-1800-122). British 'bally' (from 1883 in OED; mostly a euphemism for 'bloody' in Barrère & Leland 1889, pp. 71–72, CERT-1800-211) shows no evidence linking it to the American noun.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Clipped American circus/carnival noun 'bally' in 1901 (CERT-1800-305) and April 15, 1905 (CERT-1800-212), and verb 'to bally' on August 18, 1906 (CERT-1800-119) as trade back-clippings of 'ballyhoo'.",
-        "does_not_establish": "Any derivation of 'ballyhoo' from British slang 'bally'.",
-        "remaining_uncertainty": "None regarding post-1893 back-clipping chronology."
+        "establishes": "Clear American carnival noun 'bally' on April 15, 1905 (p. 21, CERT-1800-212) and verb 'to bally' on August 18, 1906 (p. 46, col. 4, CERT-1800-119), probably short for 'ballyhoo'.",
+        "does_not_establish": "That 1901 'that bally's' (CERT-1800-305, probably 'ballet') attests carnival 'bally'.",
+        "remaining_uncertainty": "HDAS Vol. 1 (1994) was not rechecked in review."
       },
       "limitations": [
-        "John Robinson's Season of 1901 route book is dated at year precision (yielding a 28-calendar-year advance over Green's February 24, 1929 nominal baseline and 8 calendar years over HDAS 1909, alongside a day-precise 23-year, 10-month, 9-day advance from April 15, 1905 Billboard CERT-1800-212)."
+        "CERT-1800-305 (1901, 'And how many gals in a row? O that bally's the thing') is excluded as an advancing witness because 'bally' there most naturally represents dialectal 'ballet'; HDAS was not rechecked."
       ],
       "resolution_criteria": [],
       "evidence": [
         {
-          "ref": "CERT-1800-305",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "1901 John Robinson's Route, Personnel and Incidents (p. 17: 'O that bally's the thing where my old heart is sot') — earliest clipped nominal witness.",
-          "witness_note": null
-        },
-        {
           "ref": "CERT-1800-212",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "April 15, 1905 The Billboard (p. 20, col. 2: 'handle the announcement on the bally') — earliest day-dated trade-paper witness.",
+          "reason": "April 15, 1905 The Billboard (p. 21, col. 3, leaf n20: 'handle the announcement on the bally', alongside 'Bally-hoo' on p. 35 and 'Bally hoo' on p. 41) — earliest clear noun advancing witness.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-119",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "August 18, 1906 The Billboard (p. 46, col. 2: 'good man to bally on front') — earliest clipped verbal witness.",
+          "reason": "August 18, 1906 The Billboard (p. 46, col. 4: 'good man to bally on front') — earliest clipped verbal witness found here.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-120",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "May 25, 1907 The Billboard (p. 24, col. 2) architectural compound 'collapsible bally stage'.",
+          "reason": "May 25, 1907 The Billboard (p. 24, col. 4) compound 'Bally stage' / 'collapsible bally stage'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-122",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "April 30, 1910 The Billboard (p. 25, col. 2 & p. 46: 'any good act for bally' / '1 platform, 6x12, for bally').",
+          "reason": "April 30, 1910 The Billboard (p. 25, col. 4: 'any good act for bally' & p. 46, col. 2: '1 platform, 6x12, for bally').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1800-305",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "1901 John Robinson's Route, Personnel and Incidents (p. 17: 'And how many gals in a row? O that bally's the thing') — doubtful as carnival 'bally'; most naturally means 'ballet'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-211",
           "relationship": "qualifies",
-          "directness": "direct",
-          "reason": "Barrère & Leland's 1889 Dictionary of Slang, Jargon & Cant (Vol. I, p. 71) documenting British adjectival minced-oath 'Bally' (1884–1885 Sporting Times), syntactically distinct from US circus/carnival 'bally'.",
+          "directness": "contextual",
+          "reason": "Barrère & Leland's 1889 Dictionary of Slang, Jargon & Cant (Vol. I, pp. 71–72) on British 'Bally' (recorded from 1883 in OED; mostly a euphemism for 'bloody'), with no evidence linking it to the American noun.",
           "witness_note": null
         },
         {
           "ref": "CLM-1800-006",
           "relationship": "depends_on",
           "directness": "direct",
-          "reason": "Demonstrates eight prior years of unclipped midway 'ballyhoo' (1893–1901) from which 'bally' was clipped.",
+          "reason": "Establishes prior show-trade 'ballyhoo' (from 1893) of which 'bally' is probably a shortening.",
           "witness_note": null
         }
       ],
       "antedating_baseline": {
         "authority": "Green's Dictionary of Slang",
         "entry_and_sense": "bally, n.1 ('sideshow barker's pitch or free outside attraction')",
-        "edition_or_revision": "Green's Dictionary of Slang online edition (consulted December 2026); cf. HDAS Vol. 1 (1994: 1909, 8 calendar years advance)",
+        "edition_or_revision": "Green's Dictionary of Slang online edition (consulted December 2026)",
         "baseline_date": "1929-02-24",
         "baseline_date_precision": "day",
         "source_url_or_ref": "https://greensdictofslang.com/entry/faz6cwy",
-        "checked_date": "2026-12-08",
+        "checked_date": "2026-12-22",
         "comparison_kind": "earlier_same_sense",
-        "advancing_citation_ref": "CERT-1800-305",
-        "attested_date": "1901",
-        "attested_date_precision": "year",
-        "computed_advance_display": "28 calendar years (1901 vs. 24 February 1929; 8 calendar years vs. HDAS 1909)",
+        "advancing_citation_ref": "CERT-1800-212",
+        "attested_date": "1905-04-15",
+        "attested_date_precision": "day",
+        "computed_advance_display": "23 years, 10 months, and 9 days (15 April 1905 vs. 24 February 1929)",
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "ad1c9965e0b8d27f6923c15e1fe1937634c1d0d46299d9401e038957baab6b60",
+      "content_fingerprint": "986092713a99d0c22923be32d9d6077daca979fed6a5ca372ff26a6e2f6532ea",
       "revision_history": [
         {
           "revision": 1,
@@ -1333,6 +1378,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Advanced back-clipped carnival bally, n.1 to 1901 John Robinson circus route book CERT-1800-305 ('O that bally's the thing', -28 calendar yrs vs. Green's 1929; -8 calendar yrs vs. HDAS 1909), fixed CERT-1800-122 journal title (The Billboard) and CERT-1800-211 page (p. 71).",
           "content_fingerprint": "ad1c9965e0b8d27f6923c15e1fe1937634c1d0d46299d9401e038957baab6b60"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "986092713a99d0c22923be32d9d6077daca979fed6a5ca372ff26a6e2f6532ea"
         }
       ],
       "reviews": [
@@ -1389,11 +1441,11 @@
       "rationale": "Isolating CERT-1800-109 as its own documentary witness preserves the distinction between empirical orthographic attestation ('in front of the ballahoo stage' in December 1899 carnival reporting) and the separate interpretive question of whether that spelling reflects inherited nautical orthography or unstressed schwa respelling.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1430,7 +1482,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "b92a13ae6dc65c00bbe3c8aab9972625b03b029dc8080b4594ec4a2bc1fc7517",
+      "content_fingerprint": "dce2f116670a2fd277a1dd22fa506e1c66d3e112645ebd365acfbc7e54b1af38",
       "revision_history": [
         {
           "revision": 1,
@@ -1452,6 +1504,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Added 1901 Ringling Bros. ''bally hoo' stage' witness (CERT-1800-306) and exact quote on CERT-1800-106.",
           "content_fingerprint": "b92a13ae6dc65c00bbe3c8aab9972625b03b029dc8080b4594ec4a2bc1fc7517"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "dce2f116670a2fd277a1dd22fa506e1c66d3e112645ebd365acfbc7e54b1af38"
         }
       ],
       "reviews": [
@@ -1500,11 +1559,11 @@
       "rationale": "Before DRAgNEt's 1879, 1884, and 1899 newsprint discoveries, lexicographers split OED's 'ballahoo, n.' / 'ballyhoo, n.1' (maritime) from 'ballyhoo, n.2' (slang/midway) partly on orthographic grounds. Documenting that maritime English adopted <ballyhoo> by 1847 while terrestrial and midway American English retained <ballahoo> in 1879, 1884, and 1899 establishes formal orthographic overlap independent of any etymological hypothesis.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 110,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1604,7 +1663,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "1b46168dbe6bcd8b52bbe7c0482249e6def2b7811fc67746e52f3b23dde359ed",
+      "content_fingerprint": "ef7457c1dcac31e4d174b97629c9c6c809392f85be2982aeb7343062035249a8",
       "revision_history": [
         {
           "revision": 1,
@@ -1626,6 +1685,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Added August 1836 Knickerbocker nautical medial-<y> 'Ballyhoo coasting-brig' (CERT-1800-301) to bidirectional orthographic overlap table.",
           "content_fingerprint": "1b46168dbe6bcd8b52bbe7c0482249e6def2b7811fc67746e52f3b23dde359ed"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "ef7457c1dcac31e4d174b97629c9c6c809392f85be2982aeb7343062035249a8"
         }
       ],
       "reviews": [
@@ -1687,81 +1753,83 @@
       "headword": "ballyhoo / ballahoo",
       "target_lexeme": "ballahoo, n. (< French Antillean balaou < Island Carib Bálaoû)",
       "case_section": "2. Caribbean Ichthyonym to Anglo-American Schooner (1665–1846)",
-      "short_label": "Nautical 'ballahoo' derives from Island Carib 'Bálaou' (1665) via French Antillean 'balaou' and Spanish 'balahú'",
-      "statement": "Nautical English 'ballahou' / 'ballahoo' derives from French Antillean 'balaou' ('halfbeak pelagic fish', Labat 1722, pp. 480–481; extended metaphorically to sleek Antillean schooners, Moreau de Saint-Méry 1798 / Jal 1848) and ultimately Island Carib 'Bálaou' (Breton 1665, p. 67), with intervocalic '-h-' resolving vocalic hiatus alongside Eastern Caribbean Spanish 'balahú' (Diccionario marítimo español 1831, p. 73; absent in Pichardo's 1836 Cuban lexicon).",
-      "rationale": "Primary seventeenth- to nineteenth-century Caribbean dictionaries trace the exact semantic transfer ('slender darting halfbeak fish' -> 'fast-sailing Lesser Antillean schooner') and geographic distribution (Windward/Leeward Islands and Puerto Rico, contrasting with western Cuban 'bajonao'), explaining how British and American mariners borrowed 'ballahou' in West Indian ports by 1777–1810.",
+      "short_label": "Nautical 'ballahoo' probably comes from French 'balaou' or Spanish 'balahú'; fish-to-ship link possible but unexplained",
+      "statement": "Ballahoo, a West Indian schooner, probably comes from French balaou or Spanish balahú. The same form names a fish in Breton (1665) and Labat (1722). A link between fish and ship is possible but not explained in these sources.",
+      "rationale": "Moreau de Saint-Méry (1798, pp. 506–507, describing March 1787, CERT-1800-003) and Madrid's Diccionario marítimo español (1831, p. 73, CERT-1800-004) attest Antillean French 'balaou' and Spanish 'balahú' for a small West Indian schooner, while Breton (1665, p. 67, CERT-1800-001) and Labat (1722, Tome VI, pp. 480–481, CERT-1800-002) record the identical form for a Caribbean halfbeak fish. However, Auguste Jal (1848, p. 222, CERT-1800-006) explicitly marks the vessel name's origin unknown, and Pichardo's omission (1836, p. 25, CERT-1800-005) shows only that he did not list 'balahú' there.",
       "type": "derivation",
-      "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "assessment": "partially_supported",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 120,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Lesser Antillean Carib ('Bálaou') -> French Antillean ('balaou') and Spanish ('balahú') maritime etymology of English nautical 'ballahoo, n.'",
-        "does_not_establish": "That American carnival 'ballyhoo' borrowed directly from Carib or French without passing through nineteenth-century English slang.",
-        "remaining_uncertainty": "Whether English sailors inserted orthographic '-h-' independently at the /a.u/ hiatus or reinforced it via bilingual contact with Puerto Rican/Trinidadian Spanish 'balahú'."
+        "establishes": "Attestation of Antillean French 'balaou' (1798, for 1787) and Spanish 'balahú' (1831) for the schooner, and Carib/French 'Bálaou'/'Balaou' (1665, 1722) for the halfbeak fish.",
+        "does_not_establish": "An explicit documentary link explaining how or whether the fish name transferred to the vessel, how English acquired its medial -h-, or a bounded Eastern Caribbean transfer zone from Pichardo's omission.",
+        "remaining_uncertainty": "Whether and how the Antillean fish name transferred to the schooner (marked 'Étymol. incon.' in Jal 1848)."
       },
       "limitations": [
         "Applies strictly to the maritime vessel noun (ballahoo, n. / ballyhoo, n.1); downstream extension to midway ballyhoo, n.2 is graded separately in CLM-1800-013."
       ],
-      "resolution_criteria": [],
+      "resolution_criteria": [
+        "Identify early bilingual records connecting the French or Spanish term to the vessel name and clarifying whether the fish name intervened."
+      ],
       "evidence": [
         {
           "ref": "CERT-1800-001",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Raymond Breton's 1665 Dictionaire caraïbe-françois (p. 67, col. 2) recording Island Carib 'Bálaou' ('poisson, dit éguille de mer').",
+          "reason": "Raymond Breton's 1665 Dictionaire caraïbe-françois (p. 67, col. 2) recording Island Carib 'Bálaou' ('poisson, dit éguille de mer') for the fish.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-002",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Jean-Baptiste Labat's 1722 Nouveau voyage aux isles de l'Amérique (Tome VI, pp. 480–481) documenting French Antillean 'Balaou'.",
+          "reason": "Jean-Baptiste Labat's 1722 Nouveau voyage aux isles de l'Amérique (Tome VI, pp. 480–481) describing the fish 'Balaou' (without mentioning a ship).",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-003",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Moreau de Saint-Méry's 1798 Description... de l'isle Saint-Domingue (Tome II, p. 507) attesting schooner 'un petit balaou anglais de 6 canons de 4'.",
+          "reason": "Moreau de Saint-Méry's 1798 Description... de l'isle Saint-Domingue (Tome II, pp. 506–507) attesting 'un petit balaou anglais de 6 canons de 4' in a March 1787 capture.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-004",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Madrid's 1831 Diccionario marítimo español (p. 73, col. 2) attesting Antillean Spanish schooner 'BALAHÚ' ('aspirando la h, es muy comun el pronunciar balajú').",
+          "reason": "Madrid's 1831 Diccionario marítimo español (p. 73) attesting Antillean Spanish 'BALAHÚ' (= Fr. Balaou) and an aspirated Spanish pronunciation 'balajú' when speaking of these vessels.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-006",
-          "relationship": "supports",
+          "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Augustin Jal's 1848 Glossaire nautique (p. 219) explicitly connecting the Antillean fish 'BALAOU' to the Martinique/Guadeloupe schooner.",
+          "reason": "Defines the vessel and says its origin is unknown (p. 222, 'Étymol. incon.').",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-005",
-          "relationship": "qualifies",
+          "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Esteban Pichardo's 1836 Cuban dictionary negative control (p. 25, 'BAJONAO' -> 'BALANZA', lacking 'balahú'), localizing the maritime term to the Eastern Caribbean.",
+          "reason": "Esteban Pichardo's 1836 Diccionario provincial de voces cubanas (p. 25), showing only that Pichardo did not list 'balahú' between 'BAJONAO' and 'BALANZA'.",
           "witness_note": null
         },
         {
           "ref": "CLM-1800-002",
           "relationship": "depends_on",
           "directness": "direct",
-          "reason": "Accounts for the 1810 Anglo-Caribbean 'ballahou built schooner' borrowing.",
+          "reason": "Provides the 1810 English generic 'ballahou built schooner' witness.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "dda7e945f4fa0f9e49fccc5b24f31038a4a17cf0e81c863b9e324bafd6381611",
+      "content_fingerprint": "22fc8883386f3d7334c875c188497ec9c2b36dd9a410c246f9bd129d431855d5",
       "revision_history": [
         {
           "revision": 1,
@@ -1783,6 +1851,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected fabricated citations on CERT-1800-003 (Moreau de Saint-Méry 1798, not Académie française) and CERT-1800-004 (Madrid Diccionario marítimo español 1831, p. 73, not Córdova), plus Breton p. 67 ('Bálaou') and Labat pp. 480–481.",
           "content_fingerprint": "dda7e945f4fa0f9e49fccc5b24f31038a4a17cf0e81c863b9e324bafd6381611"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "22fc8883386f3d7334c875c188497ec9c2b36dd9a410c246f9bd129d431855d5"
         }
       ],
       "reviews": [
@@ -1839,11 +1914,11 @@
       "rationale": "Separating documented orthographic and chronological facts (CLM-1800-004, CLM-1800-005, CLM-1800-011) from the transmission inference keeps the epistemic boundary clear: the 1879–1884 'gives the colonel \"ballahoo\"' / 'raise another ballahoo' / 'getting ballahoo from the press' citations supply the terrestrial phonetic and orthographic bridge Hench (1945, 1965) hypothesized, yet no pre-1893 showman text explicitly explains why a freak-show outside platform attraction was called a 'ballyhoo', leaving room for secondary blending on the variety stage.",
       "type": "transmission",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 130,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1946,7 +2021,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "02651b6eba4ad031db991567c4da5cd5369d19211682cbe1f78633ac97a4f265",
+      "content_fingerprint": "8ca6f92bdc9f587bb3b086b30d8329caea4c7f7958a465e8e2ec64bdc45f71fb",
       "revision_history": [
         {
           "revision": 1,
@@ -1968,6 +2043,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected state/publication descriptions on CERT-1800-019, 101, 021, and 210.",
           "content_fingerprint": "02651b6eba4ad031db991567c4da5cd5369d19211682cbe1f78633ac97a4f265"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "8ca6f92bdc9f587bb3b086b30d8329caea4c7f7958a465e8e2ec64bdc45f71fb"
         }
       ],
       "reviews": [
@@ -2029,22 +2111,22 @@
       "headword": "ballyhoo / ballahoo",
       "target_lexeme": "Ballyhooly (Anglo-Irish toponym and 1886 Gaiety song)",
       "case_section": "5. Evaluating Competing Origins and Rejected Archival Leads",
-      "short_label": "Anglo-Irish 'Ballyhooly' and Martin's 1886 Gaiety song are chronologically excluded as primary origin, though plausible secondary convergers",
-      "statement": "Chronological comparison excludes County Cork 'Ballyhooly' and Robert J. Martin's December 1886 London Gaiety song 'Ballyhooly' as the primary etymon of either 1810 nautical 'ballahou' (76 years earlier) or 1877–1884 American colloquial 'ballyhoo'/'ballahoo' (2 to 9 years before Martin's song), while supporting plausible secondary convergence in idioms ('give \\'em Ballyhooly', May 26, 1880) and late-1880s variety-stage familiarity.",
-      "rationale": "Stephen Goranson and Farmer & Henley highlighted Irish 'Ballyhooly' ('faction-fighting village; noisy temperance band; tongue-lashing'). Primary scans confirm 'Ballyhooly' in Frank Tousey's Five Cent Wide Awake Library ('Cadger Con') on May 26, 1880 and American stage/press coverage of Martin's 'Ballyhooley' song in 1887–1888, but neither explains final /-li/ apocope nor accounts for pre-existing 1810–1884 <ballahoo>/<ballyhoo> forms.",
+      "short_label": "Martin's song 'Ballyhooly' (by early 1887) postdates 1858 'ballyhoo'; Irish 'give Ballyhooly' (1837) influence possible",
+      "statement": "Martin's song Ballyhooly, on stage by early 1887, is later than ballyhoo, which OED records from 1858. The Irish expression give Ballyhooly is recorded in 1837 and may have influenced the American word; no direct evidence is known.",
+      "rationale": "The New York Mirror of March 12, 1887 (p. 3, col. 5, CERT-1800-201) lists Robert J. Martin's 'The Ballyhooley Blue Ribbon Army' among new numbers added to Monte Cristo Jr. (familiar in Punch on Aug. 13, 1887, p. 62, CERT-1800-202, and on Broadway in Apr. 1888, p. 81, col. 2, CERT-1800-203), which is too late to originate 'ballyhoo' (recorded from 1858 in OED3, and in 1877 Atlanta newsprint, CERT-1800-208). By contrast, a place name can be much older than 1837 (while OED views nautical ballyhoo, n.1 as probably a variant of ballahoo), and Anglo-Irish 'give Ballyhooly' (Aug. 1837, CERT-1800-205) and 'raise Ballyhooly' (May 26, 1880, CERT-1800-207) may have influenced American usage, though no direct evidence is known.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 140,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Chronological impossibility of Robert J. Martin's 1886 song 'Ballyhooly' originating 1810 nautical 'ballahou' or 1877–1884 American 'ballyhoo'/'ballahoo'.",
-        "does_not_establish": "Absence of secondary folk-etymological reinforcement between 'Ballyhooly' and 'ballyhoo' among 1880s–1890s Irish-American variety performers.",
-        "remaining_uncertainty": "Extent of spoken blending between 'give \\'em Ballyhooly' (1880) and 'catching ballyhoo' / 'knocked to Ballyhoo' (1889)."
+        "establishes": "That R. J. Martin's song 'Ballyhooly' (in Monte Cristo Jr. by early 1887) postdates English 'ballyhoo' (recorded from 1858 in OED3).",
+        "does_not_establish": "Chronological exclusion of the County Cork place name by date, or direct proof for or against secondary influence from 'give/raise Ballyhooly' (1837, 1880).",
+        "remaining_uncertainty": "Whether Anglo-Irish 'give Ballyhooly' (1837) or 'raise Ballyhooly' (1880) influenced nineteenth-century American 'ballyhoo'."
       },
       "limitations": [
         "Treats 'Ballyhooly' respectfully as a plausible secondary stage/idiom converger rather than a falsified folk myth."
@@ -2053,58 +2135,58 @@
       "evidence": [
         {
           "ref": "CERT-1800-205",
-          "relationship": "supports",
+          "relationship": "qualifies",
           "directness": "direct",
-          "reason": "August 1837 Tait's Edinburgh Magazine (Vol. IV, p. 526) County Cork faction-fight reference to 'Ballyhooly'.",
+          "reason": "August 1837 Tait's Edinburgh Magazine (Vol. IV, p. 526) — OED's earliest example of the expression 'give Ballyhooly' (does not date the place name).",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-207",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "May 26, 1880 Five Cent Wide Awake Library (New York, No. 270, 'Cadger Con', p. 13) idiom with 'Ballyhooly', showing parallel US slang currency with intact '-ly'.",
+          "reason": "May 26, 1880 Five Cent Wide Awake Library (No. 270, 'Cadger Con', p. 13, col. 2) dialogue quoting 'I'll raise Ballyhooly'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-201",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "March 12, 1887 The New York Mirror (p. 3, col. 4) notice of R. J. Martin's Dec. 1886 London Gaiety hit 'Ballyhooley'.",
+          "reason": "March 12, 1887 The New York Mirror (p. 3, col. 5) listing R. J. Martin's 'The Ballyhooley Blue Ribbon Army' among new numbers added to Monte Cristo Jr. (on stage by early 1887).",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-202",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "August 13, 1887 Punch, or the London Charivari (Vol. 93, p. 63) reference to 'BALLYHOOLY'.",
+          "reason": "August 13, 1887 Punch, or the London Charivari (Vol. 93, p. 62) heading 'AIR—\"Ballyhooly\"', showing familiarity of the tune.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-203",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "April 14, 1888 New York Clipper (p. 81, col. 2) review of 'Ballyhooly' in Monte Cristo Jr. at Dockstader's Broadway Theatre.",
+          "reason": "April 14, 1888 New York Clipper (p. 81, col. 2) press extract on 'Ballyhooly' in Monte Cristo Jr. at Dockstader's Broadway Theatre.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-204",
-          "relationship": "qualifies",
+          "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Manus O'Conor's Irish Com-All-Ye's (New York, 1901, p. 73) printing the lyrics of 'Ballyhooley'.",
+          "reason": "Manus O'Conor's Irish Com-All-Ye's (New York, 1901, p. 73) printing the song's words as published in 1901.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-208",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "March 2, 1877 Atlanta Daily Constitution 'THE GRAND BALLYHOO', predating Martin's 1886 song by nearly ten years.",
+          "reason": "March 2, 1877 Atlanta Daily Constitution (p. 1, col. 3) 'THE GRAND BALLYHOO', ten years before the 1887 notice of Martin's song (alongside OED's 1858 baseline).",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-010",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "June 16, 1810 nautical 'ballahou' predating 1886 'Ballyhooly' by 76 years.",
+          "reason": "June 16, 1810 nautical 'ballahou built schooner' (OED views nautical ballyhoo, n.1 as probably a variant of ballahoo).",
           "witness_note": null
         },
         {
@@ -2118,13 +2200,13 @@
           "ref": "CLM-1800-005",
           "relationship": "depends_on",
           "directness": "direct",
-          "reason": "Establishes 1877–1884 terrestrial American 'ballyhoo'/'ballahoo' before the 1886 Gaiety song.",
+          "reason": "Documents 1877–1884 American 'ballyhoo'/'ballahoo' examples prior to Martin's song.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d53aca255b726e7904b593e225f7ba223e9a8ab97fb95d521875f5e3c7a4596d",
+      "content_fingerprint": "b2411176d68985e23763313a7ba646e97ede8ad94429181628fd537ca10a9d4d",
       "revision_history": [
         {
           "revision": 1,
@@ -2146,6 +2228,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected source titles across CERT-1800-205 (Tait's Edinburgh Magazine), 207 (Five Cent Wide Awake Library), 201 (New York Mirror), 202 (Punch), 203 (p. 81), 204 (Manus O'Conor Irish Com-All-Ye's), and 208 (Atlanta Daily Constitution).",
           "content_fingerprint": "d53aca255b726e7904b593e225f7ba223e9a8ab97fb95d521875f5e3c7a4596d"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "b2411176d68985e23763313a7ba646e97ede8ad94429181628fd537ca10a9d4d"
         }
       ],
       "reviews": [
@@ -2203,86 +2292,75 @@
       "headword": "ballyhoo / ballahoo",
       "target_lexeme": "ballyhoo (< alleged 1893 Midway Arabic bi-llāhi / 'B'Allah hoo')",
       "case_section": "5. Evaluating Competing Origins and Rejected Archival Leads",
-      "short_label": "15-volume (5.91M-character) 1893–1894 Midway Plaisance negative sweep refutes the Arabic 'B\\'Allah hoo' origin legend",
-      "statement": "A full-text sweep across 15 contemporaneous 1893–1894 World's Columbian Exposition Midway Plaisance guidebooks, photofolios, dialect novels, and souvenir histories (5,914,177 OCR characters; 5,879,738 characters in the 14-volume Street in Cairo core anchored by Bancroft 1893 plus Clara Louise Burnham's 1894 Sweet Clover) returns zero occurrences of 'ballyhoo', 'ballahoo', 'billahi', or 'Allah hoo', recording instead pidgin English cries ('Alla gooda bum-bum', 'Hot-hot-hot!', 'baksheesh') while English 'Ballyhoo Freaks' was already in print on July 1, 1893—contradicting the 1912 New York Clipper Oriental-origin assertion and the 1935–1936 Wolverton/Mencken 'B\\'Allah hoo' anecdote.",
-      "rationale": "H. L. Mencken (1936) popularized Charles Wolverton and W. O. Taylor's December 1935 recollection (reported Jan. 25, 1936 in The Billboard, CERT-1800-215) claiming 1893 Chicago Oriental theater barkers shouted 'B\\'Allah hoo'. Auditing nearly six million characters of actual 1893–1894 Midway eyewitness descriptions finds zero such cries, whereas 'ballyhoo'/'ballahoo' existed in American English in 1877–1889 and in Chicago sideshow recruiting ads on July 1, 1893.",
-      "type": "negative_evidence",
+      "short_label": "Ballyhoo is older than the 1893 fair",
+      "statement": "OED3's pre-1893 examples of ballyhoo (from 1858 in Sense 1 and 1868 in Sense 2, alongside 1865 and 1876 citations and 1877–1889 American newsprint) establish that the word was not coined at the 1893 Chicago World's Fair, where 'Ballyhoo Freaks' was already advertised on July 1, 1893. The October 19, 1912 New York Clipper writer who repeated the Oriental-dervish story still stated that 'the origin of the word is still a mystery', and W. O. Taylor's 'B'Allah hoo' recollection in The Billboard (January 25, 1936, p. 52; disputed in a rival memory on March 14, 1936, p. 48, col. 3) is a later story unsupported by earlier evidence. Showmen at the fair may have heard a similar cry, but it was not the origin of the word.",
+      "rationale": "Pre-1893 attestations in OED3 (1858, 1865, 1868, 1876) and verified 1877–1889 newspapers settle that ballyhoo predates the 1893 Columbian Exposition independently of any guidebook sweep. Bancroft's 1893 Book of the Fair (Part 5, p. 864, CERT-1800-213) describes the Street in Cairo and Clara Louise Burnham's 1894 novel Sweet Clover (p. 274, CERT-1800-214) gives a vendor's cry in broken English ('Alla gooda bum-bum'); a secondary 15-volume Midway search note was not accompanied by a title list or search log and is marked not reproduced.",
+      "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 150,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Zero tokens of 'ballyhoo', 'ballahoo', 'billahi', or 'Allah hoo' across 5,914,177 characters of contemporaneous 1893–1894 Midway Plaisance publications, refuting documentary support for the 1935–1936 Arabic origin story.",
-        "does_not_establish": "Verbatim phonetic transcripts of every unrecorded Arabic utterance on the 1893 Midway, though pre-1893 English 'ballyhoo' independently falsifies 1893 Arabic coinage.",
-        "remaining_uncertainty": "None regarding the retrospective post-hoc status of the 1912 and 1935–1936 Oriental/Arabic anecdotes."
+        "establishes": "That English 'ballyhoo' is decades older than the 1893 Chicago World's Fair (attested from 1858 in OED3) and was not coined from 1893 Midway street cries.",
+        "does_not_establish": "That showmen at the 1893 fair never heard a similar Arabic cry (showmen at the fair may have heard a similar cry, but it was not the origin of the word), or verified character totals for the unlogged 15-volume search.",
+        "remaining_uncertainty": "The 15-volume Midway search totals were not accompanied by a title list or log and were not reproduced in review."
       },
       "limitations": [
-        "CERT-1800-215 (January 25, 1936 The Billboard) is post-1930 and verified without a hosted scan.",
-        "ballyhoo.json corpus_search_summary reports the 15-volume total (5,914,177 characters), while CERT-1800-213 logs the initial 14-volume subset (5,879,738 characters) before adding Clara Louise Burnham's 1894 Sweet Clover (CERT-1800-214)."
+        "No list of titles or search log was supplied for the 15-volume Midway text sweep, so that secondary note is marked not reproduced.",
+        "Clara Louise Burnham's 1894 Sweet Clover (CERT-1800-214) is a novel rather than a non-fiction eyewitness transcript, and CERT-1800-215 (Jan. 25, 1936 The Billboard, p. 52) is post-1930."
       ],
       "resolution_criteria": [],
       "evidence": [
         {
-          "ref": "CERT-1800-213",
+          "ref": "CERT-1800-208",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Hubert Howe Bancroft's 1893 Book of the Fair (Vol. 5, p. 864) and 14-volume (5,879,738-char) Street in Cairo negative control.",
-          "witness_note": null
-        },
-        {
-          "ref": "CERT-1800-214",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Clara Louise Burnham's 1894 Sweet Clover: A Romance of the White City (p. 274) recording Cairo Street vendor pidgin ('Alla gooda bum-bum') with zero 'ballyhoo'/'Allah hoo' tokens.",
+          "reason": "March 2, 1877 Atlanta Daily Constitution ('THE GRAND BALLYHOO'), exemplifying pre-1893 American usage alongside OED3's 1858, 1865, 1868, and 1876 citations.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-103",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "July 1, 1893 New York Clipper showing International Amusement Company in Chicago already advertising English 'Ballyhoo Freaks'.",
+          "reason": "July 1, 1893 New York Clipper showing International Amusement Company in Chicago already advertising 'Ballyhoo Freaks'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-124",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "October 19, 1912 The New York Clipper (p. 6, col. 2) column containing the earliest retrospective assertion of an 'Oriental' World's Fair origin (19 years after 1893).",
+          "reason": "October 19, 1912 The New York Clipper (p. 6, col. 2) repeating the 1893 Oriental-dervish story nineteen years later while stating near the end that 'the origin of the word is still a mystery'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-215",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "January 25, 1936 The Billboard (p. 51, col. 3) item repeating Charles Wolverton and W. O. Taylor's Dec. 1935 'B\\'Allah hoo' tale (42 years after 1893).",
+          "reason": "January 25, 1936 The Billboard (p. 52, col. 3, leaf n51) reporting W. O. Taylor's 'B'Allah hoo' recollection via Charles Wolverton, disputed in a rival memory letter on March 14, 1936 (p. 48, col. 3).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1800-213",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Hubert Howe Bancroft's 1893 The Book of the Fair (Part 5, p. 864) description of the Street in Cairo (secondary 14/15-volume sweep log not supplied).",
+          "witness_note": "14/15-volume search log not supplied / not reproduced."
+        },
+        {
+          "ref": "CERT-1800-214",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Clara Louise Burnham's 1894 novel Sweet Clover (p. 274) giving a fictionalized vendor's cry in broken English ('Alla gooda bum-bum').",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
-      "negative_evidence_bounds": {
-        "corpus_identity": "15 digitized contemporaneous World's Columbian Exposition and Midway Plaisance guidebooks, photofolios, dialect novels, and histories (1893–1894) on Internet Archive and HathiTrust",
-        "search_date": "2026-11-26",
-        "search_period": "1893–1894",
-        "query_terms": [
-          "ballyhoo",
-          "ballahoo",
-          "bally hoo",
-          "billahi",
-          "b'allah",
-          "allah hoo"
-        ],
-        "search_method": "Case-insensitive full-text regex sweep across 15 contemporary Exposition volumes (5,914,177 OCR characters) paired with positive extraction of transcribed Cairo Street and Turkish Theater vendor cries",
-        "corpus_coverage": "5,914,177 OCR characters across 15 volumes (corpus_search_summary total; 5,879,738 characters across the initial 14 volumes logged in CERT-1800-213 plus Burnham 1894 in CERT-1800-214)",
-        "known_limitations": [
-          "Audits surviving Anglophone eyewitness guidebooks and dialect accounts of the 1893 Midway rather than Arabic-language manuscripts; character totals in frozen ledger reflect 14-volume (5,879,738) vs. 15-volume (5,914,177) aggregation."
-        ],
-        "qualifying_results_count": 0
-      },
-      "content_fingerprint": "235ac176785e32329f93d2f2040735af75a48ce041288826bc03fc5ebc9c9710",
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "27acd5cc903f56ff8737a5d6ca9e42245fa9c6efc6dc60ed7e9825c1c87215c4",
       "revision_history": [
         {
           "revision": 1,
@@ -2297,6 +2375,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected fabricated author/journal attributions on CERT-1800-214 (Clara Louise Burnham's Sweet Clover, not Marietta Holley), CERT-1800-124 (New York Clipper, not Variety), and CERT-1800-215 (The Billboard, not Editor & Publisher).",
           "content_fingerprint": "235ac176785e32329f93d2f2040735af75a48ce041288826bc03fc5ebc9c9710"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "27acd5cc903f56ff8737a5d6ca9e42245fa9c6efc6dc60ed7e9825c1c87215c4"
         }
       ],
       "reviews": [
@@ -2376,24 +2461,25 @@
       "headword": "ballyhoo / ballahoo",
       "target_lexeme": "ballyhoo / ballahoo (quarantined misdates, OCR ghosts, and proper-noun homographs)",
       "case_section": "5. Evaluating Competing Origins and Rejected Archival Leads",
-      "short_label": "Masthead and trade-press audits (65.74M chars) quarantine 8 misdates, OCR ghosts, racehorse 'Ballyhoo', and 'Mt. Ballyhoo'",
-      "statement": "Primary-scan verification across pre-1915 newsprint and 65.74 million characters of amusement-trade periodicals (1880–1915) quarantines eight non-qualifying leads: three serial metadata misdates ('1888' Collier's -> Jan. 8, 1916; '1898' Annual W Waukegan yearbook -> 1932; '1897' The Survey -> Feb. 1936), two OCR ghosts ('1856' The New Era 'battalion of Rifles' misread as 'ballahoo ot Killer'; '1861' The Columbia Spy 'babyhood' misread as 'ballyhoo\\''), two thoroughbred racehorse Ballyhoo turf items (1889 Los Angeles Times & 1891 New York Clipper, representative of >115 pre-1893 turf hits), and the Unalaska toponym Mt. Ballyhoo (October 1927 Yachting, named by USRC Bear sailors after Melville's nautical 'ballyhoo').",
-      "rationale": "Auditing every pre-1893 amusement-trade token in The New York Clipper and digitized serial runs ensures that thoroughbred turf reports, serial-start-year catalog bugs, and OCR corruptions of 'battalion' and 'babyhood' are cleanly excluded from lexical timelines.",
+      "short_label": "Scan audits quarantine misdated serials, an 1856 OCR ghost, racehorse 'Ballyhoo', and 'Mt. Ballyhoo' (1861 item pending)",
+      "statement": "Primary-scan verification across pre-1937 periodicals and newspapers supports seven of eight exclusions (with one 1861 item pending): three serial metadata misdates ('1888' Collier's -> Jan. 8, 1916, p. 64, leaf n609; '1898' Annual W Waukegan yearbook -> 1932, unnumbered page, leaf n200; '1897' The Survey -> Feb. 1936, pp. 61–62), one confirmed OCR ghost ('1856' The New Era '18th Regiment and a battalion of Rifles' misread as 'ballahoo ot Killer', alongside the pending March 23, 1861 Columbia Spy advertisement), two thoroughbred racehorse Ballyhoo turf items (Nov. 18, 1889 Los Angeles Times, p. 6, col. 1 & Nov. 14, 1891 New York Clipper, p. 607, col. 4), and the Unalaska toponym Mt. Ballyhoo (October 1927 Yachting, p. 53, leaf n22, named by the crew of USRC Bear).",
+      "rationale": "Direct scan inspection confirms that serial-start-year catalog dates, the 1856 OCR corruption of 'battalion', thoroughbred racing notices, and the 1927 Aleutian mountain caption do not represent early lexical uses of 'ballyhoo' (no search log was supplied for previously cited character or turf-hit totals).",
       "type": "source_relationship",
-      "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "assessment": "partially_supported",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 160,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Non-qualifying status of all eight quarantined misdates, OCR corruptions, racehorse names, and toponyms in ballyhoo.json.",
-        "does_not_establish": "Exhaustive absence of pre-1893 show-trade tokens in unindexed local handbills.",
-        "remaining_uncertainty": "None for the eight audited records."
+        "establishes": "Non-qualifying status of seven audited misdates, OCR corruptions, racehorse notices, and toponym records in ballyhoo.json.",
+        "does_not_establish": "Direct scan confirmation of the March 23, 1861 Columbia Spy advertisement (refused during review) or unlogged corpus character totals.",
+        "remaining_uncertainty": "The 1861 advertisement."
       },
       "limitations": [
+        "CERT-1800-017 (March 23, 1861 The Columbia Spy) could not be re-opened during review and remains pending; no search log was supplied for the 65.74M-character or >115 horse-report totals, which are removed.",
         "Post-1930 misdated serial volumes (1932 Annual W Waukegan yearbook CERT-1800-216; February 1936 The Survey CERT-1800-217) are verified without hosted WebP scans."
       ],
       "resolution_criteria": [],
@@ -2402,62 +2488,62 @@
           "ref": "CERT-1800-125",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes '1888' serial metadata misdate on January 8, 1916 Collier's: The National Weekly (Vol. 56, p. 64: 'Ballyhooing the Gasoline Side Show').",
+          "reason": "Exposes '1888' serial metadata misdate on January 8, 1916 Collier's: The National Weekly (Vol. 56, p. 64, leaf n609: 'Ballyhooing the Gasoline Side Show').",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-216",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes '1898' bound-serial metadata misdate on 1932 Waukegan High School Annual W (p. 195, referencing Norman Anthony's 1931 Ballyhoo magazine).",
+          "reason": "Exposes '1898' catalog misdate on 1932 Waukegan High School Annual W (unnumbered page, leaf n200: 'Read ballyhoo.', perhaps meaning the magazine Ballyhoo).",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-217",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes '1897' serial metadata misdate on February 1936 The Survey (Vol. LXXII, No. 2, pp. 61–62: 'Dental Ballyhoo').",
+          "reason": "Exposes '1897' serial metadata misdate on February 1936 The Survey (Vol. LXXII, No. 2, pp. 61–62, leaf n74: 'Dental Ballyhoo').",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-219",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes March 7, 1856 The New Era (Newmarket) newsprint OCR ghost reading printed 'battalion of Rifles' as 'ballahoo ot Killer'.",
+          "reason": "Exposes March 7, 1856 The New Era (Newmarket, p. 2, col. 6) OCR ghost reading printed '18th Regiment and a battalion of Rifles' as 'ballahoo ot Killer'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-017",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Exposes March 23, 1861 The Columbia Spy patent-medicine ad OCR ghost reading printed 'babyhood' as 'ballyhoo\\''.",
-          "witness_note": null
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "March 23, 1861 The Columbia Spy advertisement — pending confirmation (archive page refused during review).",
+          "witness_note": "Pending scan re-confirmation."
         },
         {
           "ref": "CERT-1800-220",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "November 18, 1889 Los Angeles Times (p. 5, col. 3) turf report on Lieut. T. J. Clay's 3-year-old thoroughbred filly 'Ballyhoo'.",
+          "reason": "November 18, 1889 Los Angeles Times (p. 6, col. 1) turf report on Lieut. T. J. Clay's 3-year-old thoroughbred filly 'Ballyhoo'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-102",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "November 14, 1891 New York Clipper (p. 607, col. 2) turf report on racehorse 'Ballyhoo', representative of >115 pre-1893 turf tokens.",
+          "reason": "November 14, 1891 New York Clipper (p. 607, col. 4) turf report on racehorse 'Ballyhoo'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1800-221",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "October 1927 Yachting (Vol. XLII, p. 52) record for Unalaska's 'Mt. Ballyhoo', named by the crew of USRC Bear.",
+          "reason": "October 1927 Yachting (Vol. XLII, p. 53, leaf n22) caption for Unalaska's 'Mt. Ballyhoo', named by the crew of USRC Bear (reason for name not stated).",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d4fb52a637392942761d1ac77113e2e10d30398bd6f4214af6524156a06cab4c",
+      "content_fingerprint": "946d49c36a6fa618d5166f7d843b60b5f40aba0bf6d72d7a2e3a72640cf2e63d",
       "revision_history": [
         {
           "revision": 1,
@@ -2472,6 +2558,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Replaced seven misattributed source titles/readings across CERT-1800-125 (Collier's), 216 (1932 Annual W), 217 (Feb. 1936 The Survey), 219 ('battalion of Rifles'), 017 (Columbia Spy 'babyhood'), 220, and 221 (Yachting / USRC Bear) and removed internal jargon.",
           "content_fingerprint": "d4fb52a637392942761d1ac77113e2e10d30398bd6f4214af6524156a06cab4c"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "946d49c36a6fa618d5166f7d843b60b5f40aba0bf6d72d7a2e3a72640cf2e63d"
         }
       ],
       "reviews": [

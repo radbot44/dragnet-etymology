@@ -5,7 +5,7 @@
   "case_number": "Case 1700",
   "target_id": "TGT-001",
   "headword": "shenanigans",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-23",
   "summary_note": "9-claim evidence ledger for Case 1700 (shenanigans, 64 citations): separates 14 April 1854 'chenanigan', 1854–1855 '<sh->' stabilization (including the 14 April 1855 Shasta Courier original behind OED's 25 April 1855 Town Talk quote), 1 October 1859 'shenaneganned' (-13y 18d vs. OED 1872), 3 February 1869 plural 'shenanigans' (-57y vs. OED 1926; -60y vs. GDoS 1929), competing donor pathways, and archival traps.",
   "claims": [
     {
@@ -20,11 +20,11 @@
       "rationale": "Eleven core stems (19 spelling/inflected variants) were swept across 33.8M OCR characters of the SF Picayune, 285 California Revealed manuscripts, 736 Spirit of the Times issues, Chronicling America american_stories, and Bartlett's 2nd edition (1859, contrasted with its 1877 entry).",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -72,7 +72,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "29c76f997c2d3770df1734825968fae87f9abc675ece670aabcb7edb5c74dde0",
+      "content_fingerprint": "5ce6a1e0265c37b57f872fa94994ed2c0bb21b04abe3801d041f6a9cc3ed829c",
       "revision_history": [
         {
           "revision": 1,
@@ -87,6 +87,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 calibration: aligned queried stem/variant counts with CERT-1700-124.",
           "content_fingerprint": "29c76f997c2d3770df1734825968fae87f9abc675ece670aabcb7edb5c74dde0"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "5ce6a1e0265c37b57f872fa94994ed2c0bb21b04abe3801d041f6a9cc3ed829c"
         }
       ],
       "reviews": [
@@ -268,11 +275,11 @@
       "rationale": "Separating unhosted prior-art newspaper baselines (CERT-1700-103..105, 107, 108, 110) from hosted 1854–1855 Wide West and Pioneer scans (CERT-1700-106, 109) credits prior scholars while verifying early metalinguistic commentary.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -358,7 +365,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "2c47d17f27bb9731ab72459dbefd5d21cc63afc8df709f0b27bbb66bc7aafda7",
+      "content_fingerprint": "8ca1dc6700d072424133c861fe2e6bb1b0bd20fce89c854fb6d95fc0afd7e329",
       "revision_history": [
         {
           "revision": 1,
@@ -373,6 +380,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 upgrade: added open LoC primary scans CERT-1700-127 (3 Feb. 1855 Sierra Citizen) and CERT-1700-126 (14 Apr. 1855 Shasta Courier), fixed 18 Aug. 1854 baseline attribution, and credited Sven Yargs (2016) and Wiktionary.",
           "content_fingerprint": "2c47d17f27bb9731ab72459dbefd5d21cc63afc8df709f0b27bbb66bc7aafda7"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "8ca1dc6700d072424133c861fe2e6bb1b0bd20fce89c854fb6d95fc0afd7e329"
         }
       ],
       "reviews": [
@@ -452,22 +466,22 @@
       "headword": "shenanigans",
       "target_lexeme": "shenanigan, n.",
       "case_section": "3. Prosopography of the 1854–1855 Press Network and Register Diffusion",
-      "short_label": "1856–1877 singular diffusion, antepenultimate stress, and Yankee–Midwestern press prosopography",
-      "statement": "Scan-verified texts from 1856 to 1877 trace singular mass-noun 'shenanigan' across transcontinental print, verify /ʃəˈnænɪɡən/ stress in an 1865 rhyme, and connect the earliest Gold Rush print shops to New England and St. Louis/Ohio editors.",
-      "rationale": "Fifteen literary/newspaper witnesses (CERT-1700-111..118, 214..218, 220, 317) and five county/city press directories (CERT-1700-204..208) confirm exclusively singular usage before 1869 and document the Yankee–Midwestern editorial exchange network.",
+      "short_label": "1856–1872 singular examples, 1865 rhyme with 'man', and newspaper editor directory records",
+      "statement": "Printed examples from 1856 to 1872, and a diary entry of June 14, 1856 printed in 1930, use singular shenanigan and variant spellings in several American regions. An 1865 song rhymes shenanigan with man. Biographical sources identify some newspaper editors but do not show how the word spread.",
+      "rationale": "Fourteen contemporary print examples and lexicons from 1856 to 1872 plus one 1856 diary entry printed in 1930 (CERT-1700-111..118, 214..218, 220, 317) are all singular among the examples collected before 1869, while five county/city directories and histories (CERT-1700-204..208) identify editors and local settings without establishing routes of transmission.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "National singular mass-noun spread (1856–1872), antepenultimate stress, and Gold Rush newsroom demographics.",
-        "does_not_establish": "Personal coinage by any named Gold Rush editor or contemporary 1856 publication of De Long's diary (printed March 1930).",
-        "remaining_uncertainty": "None beyond manuscript-to-print lag on De Long's 1856 journal."
+        "establishes": "Singular spread across the collected 1856–1872 American print examples, the 1865 rhyme with man (main stress is not established), and editor identifications in directory/county histories.",
+        "does_not_establish": "Personal coinage or transmission route via any named editor, primary stress placement, or contemporary 1856 publication of De Long's diary (printed March 1930).",
+        "remaining_uncertainty": "Pronunciation, routes of transmission, and examples not yet found."
       },
       "limitations": [
         "CERT-1700-112 (14 June 1856 De Long diary 'chinanigan') was first published in March 1930."
@@ -555,7 +569,7 @@
           "ref": "CERT-1700-217",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "16 September 1865 New York Clipper rhyme proving /ʃəˈnænɪɡən/ stress.",
+          "reason": "16 September 1865 New York Clipper comic song rhyming 'man, man' with 'And no shenanigan'.",
           "witness_note": null
         },
         {
@@ -611,13 +625,13 @@
           "ref": "CERT-1700-208",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "1856 SF directory identifying St. Louis editor W. H. Mantz at Town Talk.",
+          "reason": "1856 SF Business Directory listing W. H. Mantz as editor of Town Talk.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f372c8911f2e2d4f1aaf3725e0dbfc99c1956fd5a8a9ff16480238b8b7267c00",
+      "content_fingerprint": "babd3ee07c5ff2a9f0028946465aaa84df0015846123c192843d7ecd3b5c95c1",
       "revision_history": [
         {
           "revision": 1,
@@ -632,6 +646,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 calibration: credited Jonathan Lighter (ADS-L, 6 July 2015) for CERT-1700-112.",
           "content_fingerprint": "f372c8911f2e2d4f1aaf3725e0dbfc99c1956fd5a8a9ff16480238b8b7267c00"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "babd3ee07c5ff2a9f0028946465aaa84df0015846123c192843d7ecd3b5c95c1"
         }
       ],
       "reviews": [
@@ -718,24 +739,25 @@
       "target_lexeme": "shenanigan, v. (past participle shenaniganed)",
       "case_section": "4. Verbal Conversion (1859–1864) and the Count Plural *Shenanigans* (1869)",
       "short_label": "1 October 1859 Shasta Courier 'shenaneganned' and 27 August 1864 New York Clipper 'shenaniganed' verbal antedating vs. OED (1872 / 1894 / 1932)",
-      "statement": "The Shasta Courier (1 October 1859) attests passive participial 'shenaneganned' (reinforced in New York on 27 August 1864 by 'patronised and shenaniganed' in The New York Clipper), advancing OED's 19 October 1872 verbal entry by 13 years and 18 days, OED's 1894 transitive quotation by 35 calendar years, and OED's 1932 '-ed' participle by 73 calendar years.",
-      "rationale": "Open Chronicling America scan verification of 1 October 1859 Shasta Courier p. 2, col. 1 ('we would not wish to see him shenaneganned', CERT-1700-125) and 27 August 1864 New York Clipper p. 158 (CERT-1700-219) pushes scan-verified verbal inflection nearly five years earlier than previously hosted, while acknowledging Sven Yargs's unhosted 19 June 1855 Daily Alta California transitive infinitive (CERT-1700-110) and Jonathan Lighter's secondary 1859 Colorado gerund 'shenanaging' (ADS-L, 6 July 2015; Hafen & Hafen 1961, p. 195).",
+      "statement": "The Shasta Courier (1 October 1859) attests passive participial 'shenaneganned' (followed in New York on 27 August 1864 by 'patronised and shenaniganed' in The New York Clipper), 13 years and 18 days earlier than the reported OED opening verbal quotation (19 October 1872), 35 calendar years earlier than its reported 1894 transitive quotation, and 73 calendar years earlier than its reported 1932 '-ed' participle.",
+      "rationale": "Open Chronicling America scan verification of 1 October 1859 Shasta Courier p. 2, col. 1 ('we would not wish to see him shenaneganned', CERT-1700-125) and 27 August 1864 New York Clipper p. 158, col. 1 (CERT-1700-219) documents participial verbal usage earlier than the reported Oxford quotations, while explicitly linking Sven Yargs's reported 19 June 1855 Daily Alta California infinitive (CERT-1700-110, newspaper image not seen) and Jonathan Lighter's secondary 1859 Colorado gerund 'shenanaging' (ADS-L, 6 July 2015).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Earliest open-scan verbal inflection and '-ed' past participle on 1 October 1859 ('shenaneganned'), followed by Eastern sporting-press 'shenaniganed' on 27 August 1864.",
-        "does_not_establish": "Priority over Sven Yargs's un-scanned 19 June 1855 Daily Alta California infinitive ('trying to \"shenanigan\" him') or exact month priority relative to Lighter's 1859 Colorado 'shenanaging' letter.",
-        "remaining_uncertainty": "Hosted facsimile verification of the 1855 Alta court item remains pending."
+        "establishes": "Earliest '-ed' past participle found on an open scan on 1 October 1859 ('shenaneganned'), followed by New York 'shenaniganed' on 27 August 1864.",
+        "does_not_establish": "Priority over Sven Yargs's reported 19 June 1855 Daily Alta California infinitive ('trying to \"shenanigan\" him', CERT-1700-110) or direct inspection of the paywalled OED Online entry.",
+        "remaining_uncertainty": "Direct subscription confirmation of the OED Online shenanigan, v. entry and facsimile verification of the 1855 Alta item remain pending."
       },
       "limitations": [
-        "Qualified by Sven Yargs's unhosted 19 June 1855 Daily Alta California infinitive (CERT-1700-110) and Jonathan Lighter's secondary 1859 Colorado 'shenanaging' citation (ADS-L, 6 July 2015)."
+        "Qualified by Sven Yargs's reported 19 June 1855 Daily Alta California infinitive (CERT-1700-110; newspaper image not seen) and Jonathan Lighter's secondary 1859 Colorado 'shenanaging' citation (ADS-L, 6 July 2015).",
+        "OED Online's 1872, 1894, and 1932 verbal dates are cited from secondary summaries pending direct OED entry confirmation."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -744,20 +766,27 @@
           "relationship": "supports",
           "directness": "direct",
           "reason": "1 October 1859 The Shasta Courier p. 2, col. 1 open LoC scan ('we would not wish to see him shenaneganned').",
-          "witness_note": "Earliest open-scan verbal inflection (-13y 18d vs. OED 1872)."
+          "witness_note": "Earliest example of this participle found on an open scan (-13y 18d vs. reported OED 1872 date)."
         },
         {
           "ref": "CERT-1700-219",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "27 August 1864 New York Clipper p. 158 scan ('patronised and shenaniganed').",
+          "reason": "27 August 1864 New York Clipper p. 158, col. 1 scan ('patronised and shenaniganed').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1700-110",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "Reported 19 June 1855 Daily Alta California infinitive, trying to shenanigan him; newspaper image not seen.",
           "witness_note": null
         },
         {
           "ref": "CERT-1700-223",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "1894 Mary J. Jaques transitive baseline ('\"shenan-neganning\" me').",
+          "reason": "1894 Mary J. Jaques transitive example ('\"shenan-neganning\" me', Ch. XIII, p. 115).",
           "witness_note": null
         },
         {
@@ -771,7 +800,7 @@
       "antedating_baseline": {
         "authority": "Oxford English Dictionary Online (unrevised 1933/1986 entry)",
         "entry_and_sense": "shenanigan, v. (opening quotation 19 October 1872 Univ. of Michigan Chronicle; transitive 1894; -ed participle 1932)",
-        "edition_or_revision": "OED Online entry (consulted 7 December 2026)",
+        "edition_or_revision": "Reported OED Online entry dates (via prior research / Wiktionary summary; direct OED subscription verification pending)",
         "baseline_date": "1872-10-19",
         "baseline_date_precision": "day",
         "source_url_or_ref": "https://www.oed.com/dictionary/shenanigan_v",
@@ -781,10 +810,10 @@
         "attested_date": "1859-10-01",
         "attested_date_precision": "day",
         "computed_advance_display": "13 years and 18 days (1 October 1859 vs. 19 October 1872)",
-        "inspection_mode": "directly_inspected"
+        "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d8ce6b472eb88fcd4fc8e53728ee8338600838357f3a912fff6d1526c00caea1",
+      "content_fingerprint": "d37224f72d39524072dd31fa5e2685139a78c74e2bcae5cc9fa7dcc8a39e6903",
       "revision_history": [
         {
           "revision": 1,
@@ -799,6 +828,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 breakthrough upgrade: incorporated 1 Oct. 1859 Shasta Courier 'shenaneganned' (CERT-1700-125, 13y 18d before OED 1872) and credited Sven Yargs (2016) and Jonathan Lighter (2015).",
           "content_fingerprint": "d8ce6b472eb88fcd4fc8e53728ee8338600838357f3a912fff6d1526c00caea1"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "d37224f72d39524072dd31fa5e2685139a78c74e2bcae5cc9fa7dcc8a39e6903"
         }
       ],
       "reviews": [
@@ -849,11 +885,11 @@
       "rationale": "Masthead-verified eastern Pennsylvania scans in Reading (3 February 1869, CERT-1700-221) and Lehighton (8 September 1877, CERT-1700-222) prove '-s' pluralization emerged sixty years before standard dictionary citations.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -904,7 +940,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "784a75bef51f650d447a1cc9d121b181b56b3396a1475ae426a8cd4f170dac99",
+      "content_fingerprint": "1b9f8d18a93f3849e9fd50d4a7208e942016ad2b2977f6337f8a0981fd406b09",
       "revision_history": [
         {
           "revision": 1,
@@ -919,6 +955,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 calibration: corrected OED plural baseline from 1938 Rodale (69 yrs) to 1926 Edna Ferber Show Boat (57 calendar yrs) and noted Wiktionary's 1890 Kate Chopin plural (21 calendar yrs).",
           "content_fingerprint": "784a75bef51f650d447a1cc9d121b181b56b3396a1475ae426a8cd4f170dac99"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "1b9f8d18a93f3849e9fd50d4a7208e942016ad2b2977f6337f8a0981fd406b09"
         }
       ],
       "reviews": [
@@ -962,25 +1005,25 @@
       "headword": "shenanigans",
       "target_lexeme": "shenanigan, n.",
       "case_section": "5. Evaluating Competing Donor Hypotheses Against Primary Lexicons",
-      "short_label": "East Anglian nannicking / nonnaks + expressive ch-/sh- and Gold Rush -igan donor hypothesis",
-      "statement": "East Anglian dialect 'nannicking' ('trifling', 1815; cf. '*Nonnecking, full of apish monkey tricks', Goddard Johnson MS / Rye 1895) and 'nannaken' / 'nonnaks' ('none 'a yar nonnaks', 1823–1866), augmented by expressive 'ch-'/'sh-' prefixation and mock-Irish '-igan' remodeling (cf. 1903 'shenannikin'), provides the closest attested phonological and semantic donor base, though bare American '*nannick' remains unattested.",
-      "rationale": "Essex/Suffolk/Norfolk glossaries (CERT-1700-301..304) match both stem phonology and idiomatic syntax, while Farmer & Henley's 'SHENANNIKIN' (CERT-1700-305) preserves /-kɪn/, but Dialect Notes (1893, CERT-1700-305) confirms zero pre-1854 American print tokens of unprefixed '*nannick'.",
+      "short_label": "Proposed sound-and-sense comparison with East Anglian nannicking / nonnaks",
+      "statement": "East Anglian dialect 'nannicking' ('trifling', 1815; cf. '*Nonnecking. Full of apish monkey tricks [Johnson]', Rye 1895, p. 152) and 'nannaken' / 'nonnaks' ('none 'a yar nonnaks', 1823–1866), alongside proposed 'ch-'/'sh-' prefixation and '-igan' remodeling (cf. 1901 SHENANNIKIN, a later variant), offers a possible comparison in sound and sense; no linking form is known.",
+      "rationale": "Essex/Suffolk/Norfolk glossaries (CERT-1700-301..304) document 'Nannicking' ('Trifling', 1815), 'nannaken' / 'nonnaks' (1823, 1866), and '*Nonnecking' (1895), while Farmer & Henley (1903, p. 173, CERT-1700-305) quotes 1901 'SHENANNIKIN' as a later variant and Dialect Notes Part VII (1894, p. 333) records 'shenanigan [Known in N. E.]'; the checked searches reported no pre-1854 American 'nannick', so descent is unproved.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Pre-1854 British dialectal /ˈnænɪkɪn/ ('playing tricks') and idiomatic parallel 'none 'a yar nonnaks'.",
-        "does_not_establish": "Attested pre-1854 American print survival of bare '*nannick' prior to 'ch-'/'sh-' prefixation.",
-        "remaining_uncertainty": "Whether Yankee sailors or Gold Rush miners preserved oral 'nannicking' before prefixing 'ch-'/'sh-'."
+        "establishes": "Pre-1854 British dialectal 'Nannicking' ('trifling'; later sources also give tricks) and Moor's 1823 Suffolk phrase 'Come, none 'a yar nonnaks now'.",
+        "does_not_establish": "Historical descent of 'shenanigan' from 'nannicking' or any attested pre-1854 American intermediate form.",
+        "remaining_uncertainty": "Whether East Anglian 'nannicking' ever reached pre-1854 American speech or shares only coincidental similarity in sound and sense."
       },
       "limitations": [
-        "Zero pre-1854 American print tokens of bare '*nannick' are currently known."
+        "The checked searches reported no pre-1854 American print tokens of 'nannick', and 1901 'SHENANNIKIN' postdates 1854 'shenanigan' by 47 years."
       ],
       "resolution_criteria": [
         "Locate pre-1854 American print/manuscript 'nannick(ing)' or transitional '*sh-nannikin'."
@@ -1004,21 +1047,21 @@
           "ref": "CERT-1700-303",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1830 Forby 'NONNOCK' and 1895 Rye '*Nonnecking'.",
+          "reason": "1830 Forby p. 234 'NONNOCK' and 1895 Rye p. 152 '*Nonnecking' ('Full of apish monkey tricks [Johnson]').",
           "witness_note": null
         },
         {
           "ref": "CERT-1700-304",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1866 Nall 'Nonnaken' and 1903 Wright EDD 'NANNICK'.",
+          "reason": "1866 Nall p. 609 'Nonnaken' and 1903 Wright EDD p. 225 'NANNICK'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1700-305",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Records 1903 'SHENANNIKIN' and 1893 New England 'shenanigan' while noting zero bare American '*nannick' tokens.",
+          "reason": "Records 1894 Dialect Notes Part VII p. 333 'shenanigan [Known in N. E.]' and 1901 'SHENANNIKIN' (in Farmer & Henley 1903, p. 173); no pre-1854 American nannick reported.",
           "witness_note": null
         },
         {
@@ -1031,7 +1074,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "fde9a0b82d55ba60af766544b14e561651ddf23bdbe209715aa4ba33b958ec94",
+      "content_fingerprint": "956c3f1c78deb0a6f407998b1c3feaa4d12a9ac5bfe4e80355d9d7d964e60da8",
       "revision_history": [
         {
           "revision": 1,
@@ -1046,6 +1089,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 calibration: distinguished 1815 Narbal single-word gloss ('Trifling.') from Goddard Johnson / Rye 1895 ('full of apish monkey tricks').",
           "content_fingerprint": "fde9a0b82d55ba60af766544b14e561651ddf23bdbe209715aa4ba33b958ec94"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "956c3f1c78deb0a6f407998b1c3feaa4d12a9ac5bfe4e80355d9d7d964e60da8"
         }
       ],
       "reviews": [
@@ -1096,24 +1146,24 @@
       "target_lexeme": "shenanigan, n. (competing foreign donor hypotheses)",
       "case_section": "5. Evaluating Competing Donor Hypotheses Against Primary Lexicons",
       "short_label": "Critique of Irish 'sionnachuighim', German 'Schinagole'/'schinaggeln', Spanish 'chanada', French 'manigance', and Algonquian lore",
-      "statement": "Primary foreign lexicons expose Webster's Second's 'sionnachuighim' as a 1904 Dinneen 1sg headword absent in Hiberno-English, show German Rotwelsch 'Schinagel-'/'Schenigelei' meant 'hard labor/work' rather than 'trick', find zero Mexican Spanish currency for Peninsular 'chanada', confirm no French '*chicanigance' bridge, and refute Algonquian 'fox' lore.",
-      "rationale": "Inspection of O'Brien/O'Reilly/Dinneen/Joyce (CERT-1700-306..309), Pfister/Avé-Lallemant/Kluge (310..312), Salvá/RAE/Ramos i Duarte (313, 314), Académie française (315), and Trumbull's Natick Dictionary (316) isolates specific lexical, semantic, or geographic defects in each competing proposal while leaving mock-Irish '-igan' cadence open as secondary reinforcement.",
+      "statement": "The inspected dictionaries give an Irish verb meaning play the fox from 1768, but no form linking it to shenanigan. The cited German words mean work, servants or pushing a cart. Spanish chanada means a trick but is unlike shenanigan in its ending. The cited French entries show no linking form. Trumbull's Natick words for fox do not resemble shenanigan. These entries weaken the proposals but do not exclude every spoken source.",
+      "rationale": "Inspection of O'Brien, O'Reilly, Dinneen, Foley, and Joyce (CERT-1700-306..309), Pfister/Kluge, Schmeller, and Avé-Lallemant (310..312), Salvá, RAE, Velázquez, and Ramos i Duarte (313, 314), Académie française (315), and Trumbull's Natick Dictionary (316) demonstrates lack of support in the inspected entries for each competing foreign-donor proposal without claiming to exclude unrecorded speech.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Refutation of literal 1sg 'sionnachuighim' borrowing and Algonquian 'fox' myths, and demonstration of semantic/geographic gaps in German, Spanish, and French donor proposals.",
-        "does_not_establish": "Exclusion of secondary mock-Irish '-igan' suffixal reinforcement or minor bilingual convergence.",
-        "remaining_uncertainty": "Whether oral Pacific port Spanish ever contributed secondary '<ch->' reinforcement to 1854 'chenanigan'."
+        "establishes": "Lack of support in the inspected Irish, German, Spanish, French, and Natick dictionary entries for a direct linking form to 'shenanigan'.",
+        "does_not_establish": "Complete exclusion of unrecorded spoken contact in Irish, German, Spanish, French, or uninspected Indigenous languages.",
+        "remaining_uncertainty": "Whether unrecorded oral bilingual contact contributed secondary phonological or suffixal reinforcement."
       },
       "limitations": [
-        "Distinguishes refuted Algonquian/1sg-headword claims from weakened German, Spanish, and French scholarly hypotheses."
+        "Dictionary omissions in Foley (1855), Joyce (1910), Velázquez (1852), Ramos i Duarte (1895), and Trumbull (1903) weaken those proposals without proving complete absence from spoken usage."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -1121,83 +1171,83 @@
           "ref": "CERT-1700-308",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows 1sg 'Sionnachuighim' is Dinneen's 1904 lemma convention and absent in Foley (1855).",
+          "reason": "Shows the spelling and gloss 'Sionnachuighim... I play tricks, I act the fox' in Dinneen (1904, p. 645), while Foley (1855, pp. 144, 353) lists no fox-verb under Fox or Trick (earlier Irish verbs meaning 'play the fox' appear in 1768 and 1817).",
           "witness_note": null
         },
         {
           "ref": "CERT-1700-309",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Confirms zero Hiberno-English tokens in Joyce (1910).",
+          "reason": "Joyce's 1910 vocabulary of Anglo-Irish speech does not list shenanigan in its 'Sh-' section (pp. 320–321).",
           "witness_note": null
         },
         {
           "ref": "CERT-1700-306",
           "relationship": "qualifies",
           "directness": "contextual",
-          "reason": "Verifies 1768 O'Brien 'SEANNACHAÍGHIM' ('to play the fox').",
+          "reason": "Verifies 1768 O'Brien 'SEANACH' and 'SEANNACHAÍGHIM, to play the fox' (pp. 425–426; 1832 ed. p. 431).",
           "witness_note": null
         },
         {
           "ref": "CERT-1700-307",
           "relationship": "qualifies",
           "directness": "contextual",
-          "reason": "Verifies 1817 O'Reilly 'Seannachaighim' / 'Sionnach'.",
+          "reason": "Verifies 1817 O'Reilly 'seannachaighim, v. I play the fox' and separate 'sionnach' entries (combined in 1864 ed., p. 467).",
           "witness_note": null
         },
         {
           "ref": "CERT-1700-310",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows 1812 Pfister / 1836 Schmeller 'Schienägel' meant convict/farm toil.",
+          "reason": "Shows 1812 Pfister (in Kluge 1901, Item CXVIII, p. 305) and 1836 Schmeller (col. 368) give work, fortification work, a weaver, and servants.",
           "witness_note": null
         },
         {
           "ref": "CERT-1700-311",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows 1862 Avé-Lallemant 'Schinagole' / 'schinaggeln' meant post-1854 convict wheelbarrow labor.",
+          "reason": "Shows 1862 Avé-Lallemant (p. 600) glosses 'Schinagole' as wheelbarrow/cart and 'schinaggeln' as pushing a cart, including fortress labor.",
           "witness_note": null
         },
         {
           "ref": "CERT-1700-312",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Proves post-1873 Linke 'Schenigelei' meant 'Arbeit, Kunst' ('work, trade'), not 'trick'.",
+          "reason": "Shows Linke in Kluge (1901, pp. 430, 432) glosses 'Schenigelei' as 'Arbeit, auch Kunst genannt' (work or craft, not 'trick').",
           "witness_note": null
         },
         {
           "ref": "CERT-1700-313",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Verifies Peninsular Spanish 'CHANADA' ('trick', 1847/1852) lacking '-igan'.",
+          "reason": "Verifies Spanish 'CHANADA. f. Superchería, chasco' in Salvá (1847, p. 332) and RAE (1852, p. 212), unlike shenanigan in its ending.",
           "witness_note": null
         },
         {
           "ref": "CERT-1700-314",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Confirms zero entry for 'chanada' in Velázquez (1852) and Mexican Spanish Ramos i Duarte (1895).",
+          "reason": "Shows neither Ramos i Duarte (1895, p. 158) nor Velázquez (1852 copyright, p. 145) lists 'chanada' in the inspected CHAM-/CHAN- range.",
           "witness_note": null
         },
         {
           "ref": "CERT-1700-315",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows 1835 French 'CHICANE'/'MANIGANCE' lack any blended bridge to '-igan'.",
+          "reason": "Shows 1835 Académie française 'CHICANE'/'CHICANER' (Tome 1, p. 312) and 'MANIGANCE' (Tome 2, p. 161) provide no linking form.",
           "witness_note": null
         },
         {
           "ref": "CERT-1700-316",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Refutes Algonquian 'fox' conjecture via Trumbull's 1903 'wonkqussis'.",
+          "reason": "Shows the words for 'fox' listed in Trumbull's 1903 Natick Dictionary (p. 196, 'wonkqŭssis') do not resemble shenanigan.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "10506940cdd7f2176e37e83db93747adcba6faab78afacebc518a14776dc6171",
+      "content_fingerprint": "b6545cd699c8c4c8ce36efd4918e83153509f3d1cbf1ff72a73452c8f33dd64a",
       "revision_history": [
         {
           "revision": 1,
@@ -1212,6 +1262,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 CRITICAL calibration: replaced phantom 1862 lemma 'schinageln' with verified Fraktur 'Schinagole' / 'schinaggeln' and restored acute accent on O'Brien 1768 'SEANNACHAÍGHIM'.",
           "content_fingerprint": "10506940cdd7f2176e37e83db93747adcba6faab78afacebc518a14776dc6171"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "b6545cd699c8c4c8ce36efd4918e83153509f3d1cbf1ff72a73452c8f33dd64a"
         }
       ],
       "reviews": [
@@ -1273,23 +1330,23 @@
       "case_section": "1. Prior Scholarship and the 1854–1855 Baseline",
       "short_label": "Elimination of bound-serial misdates/1956 intro, dirty-OCR ghosts, and surname homographs",
       "statement": "Title-page and ink verification resolves apparent 1839–1855 catalog hits to 1866–1956 imprints and falsifies pre-1869 OCR ghosts and surname homographs ('Shanahan', 'Flanagan', 'Nimick').",
-      "rationale": "Direct scan checks correct Westminster Review to 1866 (CERT-1700-119), CA Senate Journal to 1883 (120), Punch/SEP to 1890–1916 (319), and Chamberlain to Butterfield's 1956 introduction (322), while eliminating 1776–1860 OCR noise (320, 121, 122, 224) and personal surnames (321, 123).",
+      "rationale": "Direct scan checks correct Westminster Review to October 1866 (CERT-1700-119), California Legislature Appendix Vol. IV to 1883 (120), Punch to 20 September 1890 and 25 June 1892 and Saturday Evening Post to 22 January 1916 (319), and Chamberlain to Butterfield's copyright-1956 introduction (322), while showing other words at the 1776, 1829, 1834, and 1860 false OCR hits (320/121, 122, 224) and personal surnames in 1852–1856 lists (321, 123).",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Post-1865 dates or non-lexical ink readings for all ten pre-1854/pre-1869 false-positive candidates.",
-        "does_not_establish": "Any genuine pre-April 1854 lexical attestation.",
-        "remaining_uncertainty": "None; all ten proof plates are verified in ink."
+        "establishes": "These sources show later dates for the misdated items (1866–1956) and other words or names at the inspected 1776–1860 false hits.",
+        "does_not_establish": "Any genuine pre-April 1854 lexical attestation, or verification of unlisted search results not individually linked here.",
+        "remaining_uncertainty": "CERT-1700-123 still needs its source page date checked independently beyond its hosted plate."
       },
       "limitations": [
-        "CERT-1700-320 and CERT-1700-121 share the 1 August 1829 Saturday Evening Post OCR check."
+        "CERT-1700-121 and CERT-1700-320 describe the same 1 August 1829 Saturday Evening Post crease and count as one check; CERT-1700-224 is a genuine 1860 newspaper page with an OCR misreading."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -1311,7 +1368,7 @@
           "ref": "CERT-1700-319",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Resolves '1841' Punch to 1890/1892 and '1839' SEP to 22 January 1916.",
+          "reason": "Resolves '1841' Punch catalog dates to 20 September 1890 and 25 June 1892, and '1839' SEP to 22 January 1916.",
           "witness_note": null
         },
         {
@@ -1353,7 +1410,7 @@
           "ref": "CERT-1700-321",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Isolates 1852 directory surnames 'Shanahan' and 'Flanagan'.",
+          "reason": "Isolates directory personal surnames 'Shanahan' (1853 Catholic Almanac) and 'Flanagan' (1852-53 Parker SF Directory, p. 54).",
           "witness_note": null
         },
         {
@@ -1366,7 +1423,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "6700faf53f383850d13f16a3a05a1bd7ff03dd3955032a6540c07c77cdac0f5a",
+      "content_fingerprint": "97b9af3a4d160cc2aa4744c27917fc0bbc2b656f20c2d3e8a3ef5d6f55f61825",
       "revision_history": [
         {
           "revision": 1,
@@ -1381,6 +1438,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 calibration: corrected CERT-1700-123 role from 'juror' to Eureka Insurance Company director 'W. K. Nimick'.",
           "content_fingerprint": "6700faf53f383850d13f16a3a05a1bd7ff03dd3955032a6540c07c77cdac0f5a"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "97b9af3a4d160cc2aa4744c27917fc0bbc2b656f20c2d3e8a3ef5d6f55f61825"
         }
       ],
       "reviews": [

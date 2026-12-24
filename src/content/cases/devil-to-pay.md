@@ -135,7 +135,7 @@ The 1703 London edition remains the standard early Modern English print citation
 
 ## 3. What the Nautical Sources Show
 
-George William Lemon’s [English Etymology (1783), under PAY the ship’s sides](https://archive.org/stream/englishetymolog00lemogoog/englishetymolog00lemogoog_djvu.txt), records the longer form with “no pitch hot” as common among sailors, and interprets the devil as a personage pitching the ship’s sides. [Pascal Tréguer](https://wordhistories.net/2017/09/28/devil-to-pay-origin/) previously discussed this evidence. The 1867 Sailor’s Word-Book instead names a seam in its phrase entry, although standalone DEVIL on the same page gives only a kind of gunpowder priming. The earlier non-caulking uses favor later nautical wordplay, but the sources do not establish the original coinage or rule out separate use of the seam name.
+Alexander Hamilton’s 1744 manuscript journal (*Itinerarium*, first printed in 1907, p. 101) records “the devil to pay, and no pitch hot?” and derives it from sailors paying ships’ bottoms with pitch, and George William Lemon’s [English Etymology (1783), under PAY the ship’s sides](https://archive.org/stream/englishetymolog00lemogoog/englishetymolog00lemogoog_djvu.txt), likewise records the longer form as common among sailors while interpreting the devil as a personage pitching the ship’s sides (prior art cited by Dave Wilton and [Pascal Tréguer](https://wordhistories.net/2017/09/28/devil-to-pay-origin/)). The 1867 Sailor’s Word-Book instead names a seam in its phrase entry, although standalone DEVIL on the same page gives only a kind of gunpowder priming. The earlier non-caulking uses favor later nautical wordplay, but the sources do not establish the original coinage or rule out separate use of the seam name.
 
 The *North-Carolina Standard* reprinted Gansevoort Melville’s mock-genteel paraphrase on April 3, 1844 (`CERT-12500-007`):
 
@@ -143,4 +143,4 @@ The *North-Carolina Standard* reprinted Gansevoort Melville’s mock-genteel par
 
 ## 4. Later Witnesses and the Remaining Scan Lead
 
-The 1731 opera’s printed title leaf carries the MDCCXXXI imprint (CERT-12500-004). An October 10, 1834 *Arkansas Advocate* plate shows the opening of a printer’s-devil origin story (CERT-12500-009), which documents the explanation’s circulation, not the phrase’s origin. The July 13, 1826 *Wilmingtonian* (CERT-12500-008) remains an OCR lead.
+The 1731 opera’s printed title leaf carries the MDCCXXXI imprint (CERT-12500-004). An October 10, 1834 *Arkansas Advocate* plate shows a humorous printer’s-devil origin joke reprinted with credit to the *Nantucket Enquirer* (CERT-12500-009), which documents the explanation’s circulation, not the phrase’s origin. The July 13, 1826 *Wilmingtonian* (CERT-12500-008) remains an OCR lead.

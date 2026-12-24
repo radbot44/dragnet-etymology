@@ -197,12 +197,12 @@ Charles Turner Thackrah's 1831 first edition describes rag sorters (CERT-4600-10
 | --- | --- | --- | --- |
 | shoddy fever | 1832, Thackrah, 2nd ed., p. 68 | 1851 | CERT-4600-108 |
 | shoddy-hole | July 1836, *Blackwood's*, p. 121 | May 1845 | CERT-4600-109 |
-| shoddy cloth | January 1837, Wing, p. xxii (report dated 14 June 1836) | 1847 | CERT-4600-111 |
+| shoddy cloth | 1837 (dedication dated January 1837), Wing, p. xxii (reprinting report dated 14 June 1836) | 1847 | CERT-4600-111 |
 | shoddy dealer | November 1842, White's directory, p. 197 | 1857 | CERT-4600-113 |
 
 The [July 1836 *Blackwood's* report](https://archive.org/details/sim_blackwoods-magazine_1836-07_40_249/page/n120/mode/1up) quotes the *Leeds Times* on a factory prosecution and explains *shoddy-hole* as a rag-tearing workplace (CERT-4600-109). Dust and poor air are features of the room, rather than its defining purpose. This is a more precise contemporary explanation than OED1's tentative dust-hole gloss based on Disraeli (CERT-4600-116). The original *Leeds Times* report has not been recovered in this packet.
 
-Wing's printed 1837 account reproduces an earlier official report, so the 1836 document date and 1837 printed witness must be distinguished (CERT-4600-111). Together with the directory evidence, these compounds show the word's productivity in the industrial vocabulary of the period.
+Wing's printed 1837 account (dedication dated January 1837) reproduces Robert Baker's 14 June 1836 official report, so the 1836 document date, January 1837 dedication, and 1837 printed witness must be distinguished (CERT-4600-111). Together with the directory evidence, these compounds show the word's productivity in the industrial vocabulary of the period.
 
 ## A possible Yorkshire textile etymology
 

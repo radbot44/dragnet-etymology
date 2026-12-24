@@ -5,7 +5,7 @@
   "case_number": "Case 2500",
   "target_id": "TGT-106",
   "headword": "jamboree",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-23",
   "summary_note": "SR1 calibrated claim-level evidence decomposition for Case 2500 (jamboree, working_paper): calibrates Christy's Panorama Songster to its directory terminus ante quem (c. 1850-1856, pre-May 1, 1856) with ADS-L prior art credited, demotes the 1878/1881 sheet-music medley claim (CLM-2500-008) from a bogus OED 1985 antedating to an attestation claim (leaving 6 verified antedating claims), notes Mark Twain's Dec. 1873 Gilded Age 'whoop-jamboree notions', and aligns all 18 claim evidence graphs 1-to-1 with verified primary scans across all 93 citations.",
   "claims": [
     {
@@ -20,11 +20,11 @@
       "rationale": "Collation of the secondary ADS-L thread (CERT-2500-905) with Temple University's digitized copy of White's New Ethiopian Song Book (CERT-2500-102) shows that T. B. Peterson reorganized as 'T. B. Peterson and Brothers' and renumbered 102 Chestnut Street to 306 Chestnut Street only in 1858, disqualifying the standalone Temple scan as pre-1858 evidence while bounding the 1850 newspaper report as an un-scanned proper-title lead.",
       "type": "attestation",
       "assessment": "inconclusive",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -65,7 +65,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "ec6ab21bfc097a1548c6607609c85057117c54f75dc6de0dcd4fba67367e9c70",
+      "content_fingerprint": "05c3896b3434824582ffd71b807f3fca917f2d2d4a75705987aa714e893af355",
       "revision_history": [
         {
           "revision": 1,
@@ -80,6 +80,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 alignment of CERT-2500-103 title (1848 White's New Illustrated Melodeon Song Book).",
           "content_fingerprint": "ec6ab21bfc097a1548c6607609c85057117c54f75dc6de0dcd4fba67367e9c70"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "05c3896b3434824582ffd71b807f3fca917f2d2d4a75705987aa714e893af355"
         }
       ],
       "reviews": [
@@ -123,96 +130,105 @@
       "headword": "jamboree",
       "target_lexeme": "Whoop, jam-bo-ree! (minstrel boatman jig refrain and tune title)",
       "case_section": "2. Antebellum Minstrelsy (`1849–1858`) and the June 1858 Brooklyn Murder Trial",
-      "short_label": "Pre-May 1, 1856 Christy's Panorama Songster print witness of Dan Emmett's 'Whoop, Jam-bo-ree!'",
-      "statement": "William H. Murphy's undated New York pocket songster Christy's Panorama Songster ('384 Pearl Street', pp. 135–136)—bounded by Trow's New York City Directories to a hard terminus ante quem of April 30, 1856 (a1856, c. 1850–1856, prior to Murphy's May 1, 1856 removal to 65 Fulton & 90 Chatham, h. 27 Oliver)—prints Dan Emmett's 7-stanza 'WHOOP, JAM-BO-REE,—Jig... (in imitation of the western boatmen,) at White's Melodeon', advancing the word-family print horizon at least 2 calendar years ahead of OED's June 1858 noun baseline.",
-      "rationale": "Collation of the songster's '384 Pearl Street' imprint and pre-1857 '12 1-2 Cents' wrapper with Doggett's, Rode's, and Trow's New York City Directories (1855–56 p. 605 at 384 Pearl vs. 1856–57 p. 605 at 65 Fulton) establishes a hard May 1, 1856 terminus ante quem ahead of OED Online's June 1858 baseline, while keeping the minstrel refrain strictly separated from common-noun saloon usage.",
+      "short_label": "Undated Christy's Panorama Songster (probably before May 1856) printing Dan Emmett's 'Whoop, Jam-bo-ree!'",
+      "statement": "An undated New York songster published by William H. Murphy, probably before May 1856, prints Whoop, Jam-bo-ree, a jig sung by Dan Emmett in imitation of western boatmen. If that date is right, it is earlier than the noun jamboree, recorded in June 1858.",
+      "rationale": "Trow's New York City Directories list William H. Murphy's printing shop at 65 Fulton in both 1855–56 and 1856–57 while his home address changes from 384 Pearl Street (1855–56, p. 605) to 27 Oliver (1856–57, effective May 1, 1856, p. 605). Because an older address can remain on stereotyped plates, April 30, 1856 is a probable limit rather than a fixed terminus ante quem for the eight-stanza song on pp. 135–136 (leaves n86–n87).",
       "type": "antedating",
-      "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "assessment": "partially_supported",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Scan-verified print attestation of trisyllabic oxytonic 'jam-bo-ree' as a western-boatman minstrel jig title and chorus at Charles White's Bowery Melodeon prior to May 1, 1856, with instrumental and clipped tune-title continuation in 1858 and 1864.",
-        "does_not_establish": "An exact calendar year of printing within William H. Murphy's 1848–April 1856 occupancy at 384 Pearl Street, or syntactic conversion of the refrain into a common count noun meaning 'noisy spree or brawl'.",
-        "remaining_uncertainty": "Exact year between 1849 and April 1856 in which Murphy first stereotyped pp. 135–136 of Christy's Panorama Songster."
+        "establishes": "Scan-verified print attestation of the eight-stanza song 'WHOOP, JAM-BO-REE,—Jig. As sung by the original DAN EMMETT, (in imitation of the western boatmen,) at White's Melodeon' in W. H. Murphy's undated Christy's Panorama Songster (384 Pearl St., pp. 135–136, leaves n86–n87), probably printed before May 1856, alongside Phil. Rice's 1858 banjo score and an 1864 songster naming 'AIR—\"Jamboree.\"'.",
+        "does_not_establish": "A fixed publication year—since an old address can persist on reused plates and the song heading gives no year—or common-noun conversion meaning 'a fight or drunk'.",
+        "remaining_uncertainty": "Exact printing year of Murphy's undated Christy's Panorama Songster and direct primary-scan verification of the reported July 3, 1850 Pittsburgh Daily Post advertisement (CLM-2500-001) and January 7, 1854 Forest City Democrat newspaper text (CERT-2500-905)."
       },
       "limitations": [
-        "Christy's Panorama Songster is undated on its wrapper and title page; chronology rests on NYC directory address bounds (384 Pearl Street occupied through April 30, 1856) rather than a printed imprint date.",
-        "Attests a vocal refrain and jig title ('Whoop, jam-bo-ree!') rather than OED Sense 1a ('noisy drinking bout')."
+        "Christy's Panorama Songster is undated on its wrapper and title page; Murphy worked at 65 Fulton in both 1855–56 and 1856–57 while his home changed from 384 Pearl Street to 27 Oliver, making pre-May 1856 printing probable rather than certain.",
+        "Attests a vocal refrain and jig title ('Whoop, jam-bo-ree!') rather than the June 1858 common noun ('a fight or drunk')."
       ],
-      "resolution_criteria": [],
+      "resolution_criteria": [
+        "Locate an explicitly dated pre-1858 printing or the July 3, 1850 Pittsburgh Daily Post newspaper page advertising 'Whoop! Jam-bo-ree!'."
+      ],
       "evidence": [
         {
           "ref": "CERT-2500-101",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Provides full-page scans of Christy's Panorama Songster (384 Pearl St., pp. 135–136) printing Dan Emmett's 'WHOOP, JAM-BO-REE,—Jig' paired with Trow's 1855–56 and 1856–57 NYC Directory proof.",
-          "witness_note": "Earliest scan-verified print witness in the word family; directory-bounded prior to May 1, 1856."
+          "reason": "Provides scans of Christy's Panorama Songster (384 Pearl St., pp. 135–136, leaves n86–n87) printing all eight stanzas of Dan Emmett's 'WHOOP, JAM-BO-REE,—Jig' paired with Trow's 1855–56 and 1856–57 NYC Directory entries.",
+          "witness_note": "Undated songster; directory home-address change suggests a probable date before May 1856."
         },
         {
           "ref": "CERT-2500-105",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests unhyphenated instrumental title 'Whoop Jamboree' in Phil. Rice's Correct Method for the Banjo (copyright 1858, p. 55, A major 2/4 banjo jig).",
+          "reason": "Attests unhyphenated instrumental title 'Whoop Jamboree' in Phil. Rice's Correct Method for the Banjo (copyright 1858, p. 55, leaf n54, 2/4 banjo jig).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-106",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests simplex tune designation 'AIR—\"Jamboree.\"' atop H. W. Egan's 'The Boat-Race' in Frank Brower's Black Diamond Songster / Universal Book of Songs (LoC deposit March 3, 1864, Part II, p. 40).",
+          "reason": "Attests tune designation 'AIR—\"Jamboree.\"' (probably referring to Emmett's song, though no tune is printed) atop H. W. Egan's 'The Boat-Race' in Frank Brower's Black Diamond Songster / Universal Book of Songs (1864, handwritten note March 3, 1864, Part II, p. 40, leaf n125).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-103",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Establishes absence (0 hits) of 'Whoop, Jam-bo-ree' across H. Long & Brother's 1848 White's New Illustrated Melodeon Song Book.",
+          "reason": "Shows that the unnumbered contents list (leaves n3–n4) of H. Long & Brother's 1848 White's New Illustrated Melodeon Song Book does not list 'Whoop, Jam-bo-ree'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-104",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Establishes absence (0 hits) of 'Whoop Jamboree' in Elias Howe's 1851 Complete Preceptor for the Banjo and Thomas F. Briggs's 1855 Banjo Instructor.",
+          "reason": "Shows that the contents list (leaf n58) of Thomas F. Briggs's Banjo Instructor (copyright 1855) does not list 'Whoop Jamboree'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-903",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Records OED Online's June 1858 word-family chronological horizon for jamboree, n.",
+          "reason": "Records OED Online's public 1858 earliest-evidence baseline (Brooklyn Daily Times) for jamboree, n.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-2500-905",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "Notes open leads reported on ADS-L: the July 3, 1850 Pittsburgh Daily Post advertisement and a 1930s WPA abstract of the January 7, 1854 Forest City Democrat (where 'jamboree' may be the abstractor's wording).",
           "witness_note": null
         },
         {
           "ref": "CLM-2500-001",
           "relationship": "qualifies",
           "directness": "contextual",
-          "reason": "Notes the earlier unverified July 3, 1850 Pittsburgh newspaper advertisement lead for the same minstrel jig.",
+          "reason": "Tracks the unverified July 3, 1850 Pittsburgh Daily Post newspaper advertisement lead.",
           "witness_note": null
         }
       ],
       "antedating_baseline": {
-        "authority": "Oxford English Dictionary Online (OED3)",
+        "authority": "Oxford English Dictionary Online",
         "entry_and_sense": "jamboree, n. (word-family print horizon; attested here as minstrel jig refrain 'Whoop, jam-bo-ree!')",
-        "edition_or_revision": "OED Online entry modified December 2024 (consulted November 2026)",
-        "baseline_date": "1858-06",
-        "baseline_date_precision": "month",
+        "edition_or_revision": "OED Online public entry summary (consulted December 2026)",
+        "baseline_date": "1858",
+        "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/jamboree_n",
-        "checked_date": "2026-12-07",
+        "checked_date": "2026-12-22",
         "comparison_kind": "earliest_in_search_scope",
         "advancing_citation_ref": "CERT-2500-101",
         "attested_date": "c. 1850-1856",
         "attested_date_precision": "circa",
-        "computed_advance_display": "at least 2 calendar years on terminus ante quem (c. 1850-1856 [pre-May 1, 1856] vs. 1858-06)",
+        "computed_advance_display": "not calculated",
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "531b2321b9a5343e4ed10f3fd38e7342b440ca3076b3a129a3adc7bb4a08e506",
+      "content_fingerprint": "554d9c167daad002842e02fee4d282d2b57c2d62bfd4bf7ba59e9114990a38ee",
       "revision_history": [
         {
           "revision": 1,
@@ -227,6 +243,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 calibration of Trow's NYC Directory terminus ante quem (pre-May 1, 1856 = at least 2 calendar years), evidence[1..3] titles/pages, and Peter Reitan (2019) prior-art credit.",
           "content_fingerprint": "531b2321b9a5343e4ed10f3fd38e7342b440ca3076b3a129a3adc7bb4a08e506"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "554d9c167daad002842e02fee4d282d2b57c2d62bfd4bf7ba59e9114990a38ee"
         }
       ],
       "reviews": [
@@ -322,26 +345,26 @@
       "headword": "jamboree",
       "target_lexeme": "jamboree, n. (Sense 1a: 'noisy drinking bout, drunken row, carousal')",
       "case_section": "2. Antebellum Minstrelsy (`1849–1858`) and the June 1858 Brooklyn Murder Trial",
-      "short_label": "June 16–17, 1858 NYT and NY Herald courtroom transcripts reconstructing OED's June 1858 baseline",
-      "statement": "Independent courtroom transcriptions in The New-York Times (June 16, 1858, 'jam- beree' / 'Jamberee') and The New York Herald (June 17, 1858, 'jamboree' twice) reconstruct OED Online's paywalled June 1858 Brooklyn Daily Times baseline as witness testimony from the June 15, 1858 Kings County trial of Patrick Lally for the murder of butcher George H. Simonson, explicitly glossing 'jamboree' as 'a fight or drunk' in Brooklyn saloon and volunteer fire-company vernacular prior to its 1861–1897 national newspaper and port-side diffusion.",
-      "rationale": "Collating the New-York Times and New York Herald transcripts proves two independent reporters recorded the same spoken courtroom exchange on June 15, 1858 (producing phonetic variant 'Jamberee' vs. 'jamboree' and recording '[Laughter]' at the slang gloss), anchoring common-noun emergence in New York metropolitan saloon/fireman speech and preceding Green's July 10, 1868 baseline by over ten years and OED1's 1872 baseline by fourteen years.",
+      "short_label": "June 16–17, 1858 NYT and NY Herald courtroom reports probably covering the same trial as OED's 1858 example",
+      "statement": "Courtroom reports in The New-York Times (June 16, 1858, 'jam- beree' / 'Jamberee') and The New York Herald (June 17, 1858, 'jamboree' twice) probably report the same trial as OED Online's 1858 Brooklyn Daily Times example—recording witness testimony from the June 15, 1858 Kings County trial of Patrick Lally for the murder of George H. Simonson, where The New-York Times glosses 'Jamberee' as 'a fight or drunk' and The New York Herald prints 'some meant a drunk by it', ahead of 1861–1897 newspaper, dictionary, and sailor uses.",
+      "rationale": "Comparing the New-York Times and New York Herald reports shows the Times spelling 'jam- beree' / 'Jamberee' ('\"Jamberee\" means a fight or drunk') and the Herald spelling 'jamboree' ('(Laughter.)' and 'some meant a drunk by it; don't know it is more common among firemen than any others') in reports of the same June 15, 1858 Brooklyn testimony, preceding Green's July 10, 1868 noun example by ten years and OED First Edition's 1872 opening quotation by fourteen years.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Exact event context, June 16–17, 1858 publication dates, explicit vernacular gloss ('a fight or drunk'), and subsequent 1861–1897 urban, frontier, and waterfront count-noun continuity of jamboree, n.",
-        "does_not_establish": "A pre-June 1858 chronological antedating of OED Online's June 1858 baseline for the common count noun, since the Times, Herald, and Brooklyn Daily Times all report the same June 15, 1858 trial.",
-        "remaining_uncertainty": "Exact wording and column date (June 15 or June 16, 1858) of the un-scanned Brooklyn Daily Times report cited via Lighter (1997) in OED Online."
+        "establishes": "June 16–17, 1858 Brooklyn courtroom testimony defining 'Jamberee' / 'jamboree' as 'a fight or drunk' ('some meant a drunk by it'), alongside 1861–1897 newspaper, dictionary, and maritime prose examples of the fight and drunken-spree senses.",
+        "does_not_establish": "An antedating of OED Online's 1858 baseline (since the Times and Herald probably report the same trial as OED's Brooklyn Daily Times quotation), or that firemen used the word more often than others.",
+        "remaining_uncertainty": "Exact text and month/day of OED's subscription-gated 1858 Brooklyn Daily Times quotation, and whether the uninspected January 7, 1854 Forest City Democrat used 'jamboree' in print or only in its 1930s WPA abstract (CERT-2500-905)."
       },
       "limitations": [
-        "CERT-2500-302 (New-York Times, June 16, 1858) and CERT-2500-303 (New York Herald, June 17, 1858) are independent stenographic reports of a single underlying courtroom event (the June 15, 1858 trial of Patrick Lally for murdering George H. Simonson) and must count as 1 spoken occurrence.",
-        "CERT-2500-401 (April 28, 1864 Chicago Daily Tribune) adapts the burlesque stanza first printed in CERT-2500-305 (January 25, 1862 Vanity Fair)."
+        "CERT-2500-302 (New-York Times, June 16, 1858) and CERT-2500-303 (New York Herald, June 17, 1858) report the same June 15, 1858 courtroom testimony in The People v. Patrick Lally and count as 1 underlying trial event.",
+        "In CERT-2500-905, the 1930s WPA abstract of the January 7, 1854 Forest City Democrat ('jamboree') remains an open newspaper lead until the 1854 issue is checked."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -349,56 +372,42 @@
           "ref": "CERT-2500-302",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Supplies the June 16, 1858 New-York Times transcript of People v. Patrick Lally ('a regular jam- beree [meaning a fight or drunk]').",
-          "witness_note": "Independent stenographer #1 covering the June 15, 1858 Kings County Oyer and Terminer trial (victim George H. Simonson)."
+          "reason": "Supplies the June 16, 1858 New-York Times report of People v. Patrick Lally ('a little \"jam- beree\"' and '\"Jamberee\" means a fight or drunk').",
+          "witness_note": "Report #1 of the June 15, 1858 Kings County trial; collapse with CERT-2500-303 as 1 trial event."
         },
         {
           "ref": "CERT-2500-303",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Supplies the June 17, 1858 New York Herald transcript spelling 'jamboree' twice, recording courtroom '[Laughter]', and adding volunteer-fireman cross-examination.",
-          "witness_note": "Independent stenographer #2 covering the same June 15, 1858 Patrick Lally trial; collapse with CERT-2500-302 as 1 historical trial event."
+          "reason": "Supplies the June 17, 1858 New York Herald report spelling 'jamboree' twice, recording '(Laughter.)', and quoting Wood ('some meant a drunk by it; don't know it is more common among firemen than any others').",
+          "witness_note": "Report #2 of the same June 15, 1858 trial as CERT-2500-302."
         },
         {
           "ref": "CERT-2500-304",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests unglossed New York saloon count-noun usage ('Blow me if I don't think you've been on a jamboree!') in Vanity Fair (New York, Vol. 4, No. 105, Dec. 28, 1861, p. 279, col. 1; noted by Peter Reitan 2018).",
+          "reason": "Attests prizefight sense ('Blow me if I don't think you've been on a jamboree!') for having been in a fight in Vanity Fair (New York, Dec. 28, 1861, p. 279, col. 1; noted by Peter Reitan 2018).",
           "witness_note": null
-        },
-        {
-          "ref": "CERT-2500-305",
-          "relationship": "supports",
-          "directness": "contextual",
-          "reason": "Attests expressive exclamation 'pummadiddle nat-bang sollygoggle jamboree!' in the January 25, 1862 New York Vanity Fair.",
-          "witness_note": "Parent stanza adapted in CERT-2500-401."
-        },
-        {
-          "ref": "CERT-2500-401",
-          "relationship": "supports",
-          "directness": "contextual",
-          "reason": "Documents Midwestern newspaper adaptation of Vanity Fair's 'jamboree!' stanza in the April 28, 1864 Chicago Daily Tribune.",
-          "witness_note": "Derivative wartime adaptation of CERT-2500-305."
         },
         {
           "ref": "CERT-2500-310",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests post-war New York City police-trial patrolman testimony ('After the jamboree was over') in The New-York Times (Sept. 1, 1865, p. 2, col. 3).",
+          "reason": "Attests drunken-brawl usage ('a terrible \"jamboree,\" as President ACTON styled it') in The New-York Times (Sept. 1, 1865, p. 2, cols. 2–3).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-311",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests plural usage ('on a jamboree') in Philadelphia's The Daily Evening Telegraph (July 7, 1866, p. 5, col. 1).",
+          "reason": "Attests singular heading 'ON A JAMBOREE' for men wrecking a saloon in Philadelphia's The Daily Evening Telegraph (July 7, 1866, p. 5, col. 1).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-402",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Attests hyphenated poem title and refrain 'JAM-BO-REE.' by John Happy in The Harrison Flag (Marshall, TX, Vol. 8, No. 9, Jan. 11, 1868, p. 4, col. 1).",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Attests comic euchre poem 'JAM-BO-REE.' naming a saloon barkeeper's son 'Young Jam-Bo-Ree' in The Harrison Flag (Marshall, TX, Jan. 11, 1868, p. 4, col. 1).",
           "witness_note": null
         },
         {
@@ -412,69 +421,76 @@
           "ref": "CERT-2500-408",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests Western mining-town usage in the Daily Nevada State Journal (Reno, NV, March 28, 1875, p. 2, col. 3, Winnemucca dispatch).",
+          "reason": "Attests 'on a jamboree' (probably meaning a spree, in a hostile news report) in the Daily Nevada State Journal (Reno, NV, March 28, 1875, p. 2, col. 3).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-202",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests Gulf waterfront carousal ('A General Jamboree' on Brick Wharf) in The Galveston Daily News (July 29, 1875, p. 4, col. 2).",
+          "reason": "Attests shore police-court report ('A General Jamboree' at a dance on the Brick Wharf) in The Galveston Daily News (July 29, 1875, p. 4, col. 2).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-708",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Documents inclusion of 'Jamboree. A frolic; a row; a jollification' in John Russell Bartlett's Dictionary of Americanisms (4th ed., 1877, p. 319).",
+          "reason": "Documents 'Jamboree. A frolic; a row; a jollification' (with first example spelled 'jimboree') in John Russell Bartlett's Dictionary of Americanisms (4th ed., 1877, p. 320).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-203",
           "relationship": "supports",
           "directness": "contextual",
-          "reason": "Shows Samuel C. Upham's 1878 retrospective California Gold Rush chapter heading 'Grand Jamboree' paraphrasing an 1849 diary entry that used 'jollification'.",
+          "reason": "Shows Samuel C. Upham's 1878 chapter summary 'Cabin passengers on a jamboree' (p. 107) corresponding to 'jollification' in the printed narrative (p. 112).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-806",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Records John S. Farmer & W. E. Henley's Slang and Its Analogues (Vol. IV, London, 1896, p. 36, col. 2: 'JAMBOREE (or JIMBOREE)').",
+          "reason": "Records Farmer & Henley's Slang and Its Analogues (Vol. IV, [London], 1896, p. 36, col. 2: 'JAMBOREE (or JIMBOREE), subs. (American).—A frolic; a SPREE').",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-206",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests merchant-marine shore-drinking usage in Herbert Elliott Hamblen's ('Frederick Benton Williams') 1897 On Many Seas (p. 186).",
+          "reason": "Attests sailor use ('the Calcutta \"jamboree\"') for a drunken mutiny by the crew off Calcutta in Herbert Elliott Hamblen's 1897 On Many Seas (p. 186).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-901",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Provides OED First Edition's (Oct. 1900 fascicle, Vol. V, p. 549) entry 'Jamboree. U.S. slang. A noisy revel; a carousal or spree' opening with 1872 Scribner's Mag. IV. 363.",
+          "reason": "Provides OED First Edition's (issued 1900, bound Vol. V 1901, p. 549) entry 'Jamboree·. U.S. slang. A noisy revel; a carousal or spree' opening in 1872.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-903",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Records OED Online's current June 1858 Brooklyn Daily Times baseline for Sense 1a.",
+          "reason": "Records OED Online's public 1858 Brooklyn Daily Times earliest-evidence statement.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-904",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Records Green's Dictionary of Slang's July 10, 1868 New York Herald noun baseline.",
+          "reason": "Records Green's Dictionary of Slang's July 10, 1868 ('spree') and 1872 ('disturbance or fight') noun dates.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-2500-905",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "Lists the unverified 1930s WPA abstract of the January 7, 1854 Forest City Democrat as an open lead.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a116e729f083a9cf7f5ace6cbdf89e1477134643a886d03d4e8c86e1dedab33e",
+      "content_fingerprint": "b6d0c64181ea56d1632142c0e565677ce13443bde2029bb93258839fa9bd1121",
       "revision_history": [
         {
           "revision": 1,
@@ -489,6 +505,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 repair of 11 drifted evidence[].reason source titles/pages and addition of Goranson/Reitan ADS-L prior-art recognition.",
           "content_fingerprint": "a116e729f083a9cf7f5ace6cbdf89e1477134643a886d03d4e8c86e1dedab33e"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "b6d0c64181ea56d1632142c0e565677ce13443bde2029bb93258839fa9bd1121"
         }
       ],
       "reviews": [
@@ -575,11 +598,11 @@
       "rationale": "Direct alphabetical inspection of J-entries and full-text OCR sweeps across canonical mid-19th-century underworld cant and British metropolitan slang lexicons demonstrate that jamboree was neither inherited British flash cant nor an established pre-1859 literary Americanism when it surfaced in 1850s Bowery minstrelsy and Brooklyn saloon speech.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -648,7 +671,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "fc15c7f0aa2d72908c6f9eed2321477881437a1a01cbe472ad134bbd08b0a4d9",
+      "content_fingerprint": "79229bb1032a4b6e24a1b49dc236db451a1691df2b4a7271d92c3e7cc7dc0486",
       "revision_history": [
         {
           "revision": 1,
@@ -663,6 +686,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 un-swapping of CERT-2500-705 (Matsell p. 46) and CERT-2500-706 (Bartlett 1859 p. 219) and page alignments on 707/708.",
           "content_fingerprint": "fc15c7f0aa2d72908c6f9eed2321477881437a1a01cbe472ad134bbd08b0a4d9"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "79229bb1032a4b6e24a1b49dc236db451a1691df2b4a7271d92c3e7cc7dc0486"
         }
       ],
       "reviews": [
@@ -710,26 +740,27 @@
       "headword": "jamboree",
       "target_lexeme": "jamboree, n. (Sense 2: euchre five-highest-trumps hand) and jambone, n.",
       "case_section": "3. Resolving Register Priority: Saloon Brawl vs. Euchre Card Table (`1862`) and Sea Shanty (`1913–1920`)",
-      "short_label": "March 1862 Meehan euchre manual antedating OED's 1864 baseline for euchre Jambone and Jamboree",
-      "statement": "Charles H. W. Meehan's The Law and Practice of the Game of Euchre (Philadelphia: T. B. Peterson & Brothers, Preface dated March 1862; reviewed in The New-York Times on May 4, 1862 as 'for the first time in print') attests both 8-point euchre Jambone and 16-point euchre Jamboree two calendar years before OED Online's 1864 American Hoyle baseline, exposes Internet Archive's cataloged '1864' American Hoyle scan as a c. 1868 Fourth Edition, and—together with 1850 and 1857 Hoyle negative controls (0 hits)—proves that minstrel and saloon jamboree (pre-1856 / June 1858) preceded the printed card-table terms.",
-      "rationale": "Direct page-scan inspection of Meehan's March 1862 manual (pp. 59–63, 74) and its May 4, 1862 New-York Times notice establishes the earliest printed codification of the euchre rules, while zero-hit checks of Bohn (1850) and Frere (1857) bound card-table adoption after 1857.",
+      "short_label": "1862 Meehan euchre manual (published by May 4, 1862; preface March 1862) predating OED dates for euchre Jambone (1864) and Jamboree (1880s)",
+      "statement": "The Law and Practice of the Game of Euchre, attributed to Charles H. W. Meehan (Philadelphia: T. B. Peterson & Brothers, published by May 4, 1862; preface March 1862), attests 8-point euchre Jambone (pp. 64–65) two calendar years before OED Online's 1864 jambone, n. date and 16-point euchre Jamboree (p. 74) at least eighteen years before OED Online's public 1880s label for the euchre sense of jamboree, n.; jamboree is recorded in general use in 1858, before the card terms were printed.",
+      "rationale": "Direct page-scan inspection of Meehan's manual (pp. 63–65, 74–75; preface signed March 1862) and its May 4, 1862 New-York Times review establishes publication by May 4, 1862, while Bohn's New Hand-Book of Games (1856 Philadelphia copy; notice June 1850) and Henry F. Anners's 1857 Hoyle's Games do not list either card term.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Two-calendar-year antedating (March 1862 vs. 1864) of OED Online's baselines for euchre jambone, n. and jamboree, n. (Sense 2), plus chronological priority of minstrel/saloon jamboree over printed euchre manuals.",
-        "does_not_establish": "Exact date of oral Southern/Mississippi River card-room coinage prior to Meehan's March 1862 codification.",
-        "remaining_uncertainty": "Whether undigitized 1858–1861 St. Louis, Natchez, or New Orleans sporting columns mention euchre 'jambone' or 'jamboree' ahead of March 1862."
+        "establishes": "Separate OED comparisons for Meehan's 1862 manual (published by May 4, 1862; preface March 1862): two calendar years earlier than OED's 1864 date for jambone, n., and at least eighteen years earlier than OED's public 1880s label for euchre jamboree, n., while general slang jamboree is in print in June 1858.",
+        "does_not_establish": "When players first used jambone or jamboree orally at the card table before 1862, or the printing year of the undated Fourth Edition of Dick's American Hoyle.",
+        "remaining_uncertainty": "Whether uninspected pre-1862 newspaper columns or early editions of Dick's American Hoyle (copyright 1864) print euchre jambone or jamboree."
       },
       "limitations": [
-        "OED Online's 1864 American Hoyle baseline is recorded at year precision, bounding computed advance display to 2 calendar years.",
-        "CERT-2500-503 (pp. 59–63 'Jambone'), CERT-2500-504 (p. 74 'Jamboree'), and CERT-2500-508 (1877 reissue) represent a single treatise by Charles H. W. Meehan."
+        "OED Online's public summary gives year precision (1864) for jambone, n. and decade precision (1880s) for the euchre sense of jamboree, n.",
+        "CERT-2500-503 (pp. 63–65, 75 'Jambone'), CERT-2500-504 (p. 74 'Jamboree'), and CERT-2500-508 (1877 reissue) represent one treatise attributed to Charles H. W. Meehan.",
+        "CERT-2500-506 is an undated Fourth Edition of Dick's American Hoyle (copyright 1864) and cannot test OED's 1864 date in either direction."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -737,97 +768,104 @@
           "ref": "CERT-2500-503",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests euchre 'Jambone' (pp. 59–63) in Meehan's March 1862 Law and Practice of the Game of Euchre.",
-          "witness_note": "Same March 1862 treatise as CERT-2500-504 (reissued 1877 in CERT-2500-508); count as 1 authorial manual."
+          "reason": "Attests euchre 'Jambone' (defined on p. 64 as 'of difficult etymology', awarded eight points on p. 65, with examples on pp. 63 and 75) in Meehan's 1862 Law and Practice of the Game of Euchre.",
+          "witness_note": "Same 1862 treatise as CERT-2500-504 (reissued 1877 in CERT-2500-508)."
         },
         {
           "ref": "CERT-2500-504",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests 16-point euchre 'Jamboree' (holding the five highest trumps, p. 74) in Meehan's March 1862 manual.",
-          "witness_note": "Same March 1862 treatise as CERT-2500-503."
+          "reason": "Attests 16-point euchre 'Jamboree' ('the five highest cards, namely, the two Bowers, Ace, King, and Queen of trumps, in one hand', p. 74) in Meehan's 1862 manual (preface March 1862).",
+          "witness_note": "Same 1862 treatise as CERT-2500-503."
         },
         {
           "ref": "CERT-2500-306",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Provides independent May 4, 1862 New-York Times publication timestamp noting Meehan's manual sets down 'Laps, Slam, Jambone and Jamboree' 'for the first time in print'.",
+          "reason": "Provides the May 4, 1862 New-York Times review proving the manual was published by May 4, 1862 and quoting 'Lap, Slam, Jambone and Jamboree.'",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-505",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests W. B. Dick's 1866 American Card-Player recording 'Laps, Slam, Jambone and Jamboree' as 'peculiarities of the game of Euchre, of Southern origin'.",
+          "reason": "Attests W. B. Dick's 1866 American Card-Player (pp. 82, 85) reporting a general belief that 'Lap, Slam, Jambone, and Jamboree' were of Southern origin.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-506",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Demonstrates that Internet Archive's cataloged '1864' scan of Dick's American Hoyle is actually a post-1866 Fourth Edition (c. 1868).",
+          "reason": "Shows that Internet Archive's cataloged '1864' scan of Dick's American Hoyle is an undated Fourth Edition carrying an 1864 copyright notice.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-507",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Documents newspaper rule-query diffusion of euchre 'jambone' in The New York Herald (Nov. 15, 1868, p. 10, col. 3).",
+          "reason": "Documents a November 15, 1868 New York Herald book review of Dick & Fitzgerald's Modern Pocket Hoyle listing 'jambone and jamboree'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-508",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Documents the 1877 reissue The Laws and Practice of the Game of Euchre. As Adopted by the Washington, D.C., Euchre Club (p. 74).",
-          "witness_note": "Plate reissue of CERT-2500-503/504."
+          "reason": "Documents the 1877 Washington, D.C., Euchre Club edition (p. 74, reusing the 1862 wording, with handwritten attribution to Charles H. W. Meehan on the title leaf).",
+          "witness_note": "Reissue of CERT-2500-503/504."
+        },
+        {
+          "ref": "CERT-2500-402",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Supplies John Happy's January 11, 1868 comic poem 'JAM-BO-REE.' naming a boy playing euchre 'Young Jam-Bo-Ree', probably punning on the card term.",
+          "witness_note": null
         },
         {
           "ref": "CERT-2500-501",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Confirms 0 occurrences of 'jambone' or 'jamboree' in Henry G. Bohn's 1850 Hand-Book of Games (earliest major Euchre chapter).",
+          "reason": "Shows an 1856 Philadelphia copy of Bohn's New Hand-Book of Games (American notice June 1850, pp. 378–380) without Jambone or Jamboree.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-502",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Confirms 0 occurrences of 'jambone' or 'jamboree' in Henry F. Anners's 1857 Hoyle's Games (Philadelphia, pp. 285–289).",
+          "reason": "Shows Henry F. Anners's 1857 Philadelphia Hoyle's Games (pp. 285–287) without Jambone or Jamboree.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-903",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Records OED Online's 1864 American Hoyle baseline for euchre jambone, n. and jamboree, n. Sense 2.",
+          "reason": "Records OED Online's public dates: 1864 for jambone, n. and 1880s for the euchre sense of jamboree, n.",
           "witness_note": null
         },
         {
           "ref": "CLM-2500-003",
           "relationship": "depends_on",
           "directness": "direct",
-          "reason": "Establishes June 1858 New York saloon count-noun currency nearly four years before Meehan's March 1862 euchre manual.",
+          "reason": "Shows jamboree recorded in general slang in June 1858 before the card terms were printed in 1862.",
           "witness_note": null
         }
       ],
       "antedating_baseline": {
-        "authority": "Oxford English Dictionary Online (OED3)",
-        "entry_and_sense": "jamboree, n., Sense 2 ('in Euchre, the holding of the five highest trump cards') and jambone, n.",
-        "edition_or_revision": "OED Online entry modified December 2024 (consulted November 2026)",
+        "authority": "Oxford English Dictionary Online",
+        "entry_and_sense": "jambone, n. (1864) and jamboree, n., euchre sense (1880s on public page)",
+        "edition_or_revision": "OED Online public entry summary and nearby-entry list (consulted December 2026)",
         "baseline_date": "1864",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/jamboree_n",
-        "checked_date": "2026-12-07",
+        "checked_date": "2026-12-22",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2500-504",
-        "attested_date": "1862-03",
-        "attested_date_precision": "month",
-        "computed_advance_display": "2 calendar years (1862-03 vs. 1864)",
+        "attested_date": "1862",
+        "attested_date_precision": "year",
+        "computed_advance_display": "2 calendar years for jambone, n. (1862 vs. 1864); at least 18 calendar years for euchre jamboree, n. (1862 vs. 1880s)",
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "66d9a97d23635dd1c2f03e92723b830d8c1f2a08e1e4368a4baf26fc95909622",
+      "content_fingerprint": "7d90bd02519e0a6fd2885a9a5afeb3e2ef5b056501079c577bc6212fe9e8a3a9",
       "revision_history": [
         {
           "revision": 1,
@@ -842,6 +880,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 repair of evidence[5,6,8] titles, CERT-2500-504 verbatim ink ('fortuna juvante'), and Goranson/O'Toole/Etymonline prior-art credit.",
           "content_fingerprint": "66d9a97d23635dd1c2f03e92723b830d8c1f2a08e1e4368a4baf26fc95909622"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "7d90bd02519e0a6fd2885a9a5afeb3e2ef5b056501079c577bc6212fe9e8a3a9"
         }
       ],
       "reviews": [
@@ -907,28 +952,28 @@
       "slug": "clm-2500-006",
       "case_slug": "jamboree",
       "headword": "jamboree",
-      "target_lexeme": "jamboree, n. (bleached sense: 'public merrymaking, festive entertainment, civic celebration')",
-      "case_section": "4. Semantic Bleaching, Word-Family Radiation, and the Boy Scout Jamboree (`1864–1920`)",
-      "short_label": "June 25, 1864 New York Clipper antedating of benign public-entertainment jamboree",
-      "statement": "Theatrical and civic reporting in The New York Clipper—starting June 25, 1864 (Johnny Lazarus's ticketed Stuyvesant Institute variety benefit 'his great \"jamboree\"'), August 6, 1864 ('jambaree' explicitly glossed 'singing, dancing, and merry-making generally'), August 13, 1864 ('Grand Emancipation \"Jamboree\"' family picnic), and May 6, 1865, followed by 1868–1875 Southern and national civic celebrations—antedates OED Online's 1870 baseline for benign 'merrymaking, celebration, entertainment' by six calendar years.",
-      "rationale": "Direct scans of summer-1864 New York Clipper columns demonstrate that semantic bleaching from violent saloon row ('a fight or drunk', 1858) to peaceful ticketed public concert, jubilee, and family picnic occurred in New York variety journalism during the Civil War rather than in 1870s magazine prose.",
-      "type": "antedating",
+      "target_lexeme": "jamboree, n. ('paid public entertainment, festive benefit, excursion, or civic celebration')",
+      "case_section": "4. Public Entertainments, Word-Family Radiation, and the Boy Scout Jamboree (`1864–1920`)",
+      "short_label": "June–August 1864 New York Clipper uses of jamboree for paid public entertainments and excursions",
+      "statement": "By June 25, 1864 the New York Clipper calls a paid boxing benefit a jamboree. In August 1864 it uses the word for an evening of singing and dancing and for a picnic excursion.",
+      "rationale": "Primary scans of The New York Clipper from June and August 1864 (followed by May 1865 and 1872–1875 convention and Centennial celebration reports) attest jamboree for paid public entertainments and civic festivities four years ahead of Green's July 10, 1868 'spree' citation, while brawl and spree reports continued in use alongside them (OED Online's reported 1870 sense date was not confirmed on the public page).",
+      "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Six-calendar-year antedating (June 25, 1864 vs. 1870) of benign public-entertainment and civic-festival jamboree, tracing continuous post-war expansion through 1875 Centennial rallies.",
-        "does_not_establish": "Disappearance of the older 'drunken brawl' sense, which persisted in parallel into the late 19th century.",
-        "remaining_uncertainty": "Whether theatrical handbills from 1860–1863 used 'jamboree' for ticketed minstrel benefits prior to June 1864."
+        "establishes": "June and August 1864 New York Clipper attestations of jamboree (and variant jambaree) for 50-cent sparring/variety benefits and an outdoor Emancipation picnic excursion, plus 1865–1875 variety and Centennial celebration examples.",
+        "does_not_establish": "A confirmed chronological advance over OED Online's subscription-gated 1870 sense date (not shown on OED's public page), or a linear replacement of the brawl sense, since both senses were in use together.",
+        "remaining_uncertainty": "Exact sense dates and quotations inside OED Online's subscription text, and whether earlier 1860–1863 variety handbills used jamboree for paid benefits."
       },
       "limitations": [
-        "OED Online's 1870 baseline (Putnam's Magazine) is recorded at year precision in the structured baseline summary, bounding computed advance display to 6 calendar years.",
-        "CERT-2500-803 (Dec. 27, 1875 Cincinnati Daily Star) and CERT-2500-804 (Dec. 31, 1875 Unionville, NV Silver State) report the Centennial jamboree celebration."
+        "OED Online's public entry summary does not display an 1870 date for a separate 'merrymaking' sense, so the baseline comparison against OED 1870 is not confirmed (compare Green's July 10, 1868 'spree' baseline).",
+        "CERT-2500-803 (Dec. 27, 1875 Cincinnati Daily Star) and CERT-2500-804 (Dec. 31, 1875 Winnemucca, NV Silver State) report the same Cincinnati Centennial Eve celebration."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -936,83 +981,69 @@
           "ref": "CERT-2500-307",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests 'Johnny Lazarus has his great \"jamboree\" at the Stuyvesant Institute' in the June 25, 1864 New York Clipper (p. 83, col. 4).",
+          "reason": "Attests 'Johnny Lazarus has his great \"jamboree\" at the Stuyvesant Institute' ('Fifty cents is the charge') in the June 25, 1864 New York Clipper (p. 83, col. 4).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-107",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Pairs headline 'JUBILEE' with body text 'jambaree' glossed 'singing, dancing, and merry-making generally' in the August 6, 1864 New York Clipper.",
+          "reason": "Calls the same 50-cent Stuyvesant Institute benefit 'JUBILEE' in the heading and 'jambaree' ('singing, dancing, and merry-making generally') in the August 6, 1864 New York Clipper (p. 135, col. 4, leaf n6).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-108",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests peaceful civic festival 'Grand Emancipation \"Jamboree.\"' at Hanft's Myrtle-Avenue Park (Brooklyn/Williamsburgh, NY) in the August 13, 1864 New York Clipper (p. 140).",
+          "reason": "Attests outdoor excursion 'Grand Emancipation \"Jamboree.\"' at Hanft's Myrtle-Avenue Park (Brooklyn/Williamsburgh, NY) in the August 13, 1864 New York Clipper (p. 140, col. 4).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-109",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests New York City variety-hall benefit notice in the May 6, 1865 New York Clipper (p. 27).",
-          "witness_note": null
-        },
-        {
-          "ref": "CERT-2500-403",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Attests civic/social 'jamboree' in The Daily Memphis Avalanche (March 26, 1868, p. 2).",
+          "reason": "Attests sparring and variety show ('the Hickey and Ford jamboree') in the May 6, 1865 New York Clipper (p. 27, col. 2, leaf n2).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-405",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests polite civic festivity ('Savannah Jamboree') in The Atlanta Constitution (March 3, 1872, p. 2).",
+          "reason": "Attests seven humorous uses of 'jamboree' for convention food, drink, and outings ('Savannah Jamboree') in The Atlanta Constitution (March 3, 1872, p. 2, col. 3).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-803",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests municipal patriotic planning for a 'Centennial jamboree' in the December 27, 1875 Cincinnati Daily Star.",
-          "witness_note": "Local Cincinnati report later telegraphed in CERT-2500-804."
+          "reason": "Heads a report on Cincinnati's Centennial Eve Celebration 'The Centennial Jamboree.' in the December 27, 1875 Cincinnati Daily Star (p. 1, col. 6).",
+          "witness_note": "Same Cincinnati event reported by telegraph in CERT-2500-804."
         },
         {
           "ref": "CERT-2500-804",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Documents Western newspaper diffusion ('the Centennial jamboree') in The Silver State (Unionville, NV, December 31, 1875, p. 2).",
-          "witness_note": "Telegraph dispatch reporting the same Cincinnati event as CERT-2500-803."
+          "reason": "Reports Cincinnati's 'Centennial jamboree' preparations in a December 30 Cincinnati dispatch printed in The Silver State (Winnemucca, NV, Vol. VII, No. 61, December 31, 1875, p. 2, col. 2).",
+          "witness_note": "Reports the same Cincinnati event as CERT-2500-803."
         },
         {
           "ref": "CERT-2500-903",
           "relationship": "contextualizes",
-          "directness": "direct",
-          "reason": "Records OED Online's 1870 baseline for the bleached 'merrymaking, festive celebration' sense.",
+          "directness": "contextual",
+          "reason": "Records OED Online's public entry summary (where a reported 1870 sense date is not confirmed on the public page).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-2500-904",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Records Green's Dictionary of Slang's July 10, 1868 baseline for Sense 1 ('a spree, a noisy revel').",
           "witness_note": null
         }
       ],
-      "antedating_baseline": {
-        "authority": "Oxford English Dictionary Online (OED3)",
-        "entry_and_sense": "jamboree, n. ('merrymaking, festive celebration, entertainment')",
-        "edition_or_revision": "OED Online entry modified December 2024 (consulted November 2026)",
-        "baseline_date": "1870",
-        "baseline_date_precision": "year",
-        "source_url_or_ref": "https://www.oed.com/dictionary/jamboree_n",
-        "checked_date": "2026-12-07",
-        "comparison_kind": "earlier_same_sense",
-        "advancing_citation_ref": "CERT-2500-307",
-        "attested_date": "1864-06-25",
-        "attested_date_precision": "day",
-        "computed_advance_display": "6 calendar years (1864-06-25 vs. 1870)",
-        "inspection_mode": "directly_inspected"
-      },
+      "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "1f81dba51d032cf065ca93aacaaa5628e8e46305818a7cdb792bae37221f17d3",
+      "content_fingerprint": "d63a8f394bd834daf9fe60d74b3660a36fa38cd16c6bce4d857da5519b0052ae",
       "revision_history": [
         {
           "revision": 1,
@@ -1027,6 +1058,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 alignment of CERT-2500-307 verbatim quote ('his great \"jamboree\"') and exact cities/newspapers across evidence[2,3,4,5,7].",
           "content_fingerprint": "1f81dba51d032cf065ca93aacaaa5628e8e46305818a7cdb792bae37221f17d3"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "d63a8f394bd834daf9fe60d74b3660a36fa38cd16c6bce4d857da5519b0052ae"
         }
       ],
       "reviews": [
@@ -1081,26 +1119,26 @@
       "case_slug": "jamboree",
       "headword": "jamboree",
       "target_lexeme": "jamboree, v. (intransitive: 'to carouse, go on a spree')",
-      "case_section": "4. Semantic Bleaching, Word-Family Radiation, and the Boy Scout Jamboree (`1864–1920`)",
+      "case_section": "4. Public Entertainments, Word-Family Radiation, and the Boy Scout Jamboree (`1864–1920`)",
       "short_label": "February 12, 1875 New Orleans Bulletin verbal antedating ('had jamboreed around')",
-      "statement": "Zero-derived intransitive verbal jamboree, v. is attested in The New Orleans Bulletin on February 12, 1875 ('had jamboreed around', crediting M. Quad in the Detroit Free Press and reprinted February 28, 1875 in the New York Dispatch) and in participial form in The Cincinnati Daily Star on January 4, 1876 ('went jamboreeing on New Year's eve'), antedating Green's Dictionary of Slang's June 4, 1905 verb baseline by 30 years, 3 months, and 23 days.",
-      "rationale": "Primary newsprint scans establish full morphological verbalization (-ed past participle and -ing complement of 'went') in Midwestern and Gulf press three decades prior to Green's 1905 Australian citation and supply a part of speech currently unlemmatized in OED Online.",
+      "statement": "Intransitive verbal jamboree, v. is attested in a Detroit Free Press joke reprinted in The New Orleans Bulletin on February 12, 1875 ('had jamboreed around', and reprinted February 28, 1875 in the New York Dispatch) and in participial form in The Cincinnati Daily Star on January 4, 1876 ('went jamboreeing on New Year's eve'), antedating Green's Dictionary of Slang's June 4, 1905 verb baseline by 30 years, 3 months, and 23 days.",
+      "rationale": "Primary newsprint scans establish verbal inflection (-ed in one Detroit joke printed in two papers in February 1875, and -ing after 'went' in January 1876) more than three decades prior to Green's June 4, 1905 Australian verb citation.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Scan-verified 1875–1876 American newspaper attestations of finite/participial jamboree, v. ('jamboreed', 'jamboreeing') more than thirty years before the June 4, 1905 dictionary baseline.",
-        "does_not_establish": "Exact January or early-February 1875 issue date of the parent Detroit Free Press sketch credited by the New Orleans Bulletin.",
-        "remaining_uncertainty": "Exact publication date of M. Quad's original Detroit Free Press column in early 1875."
+        "establishes": "Scan-verified 1875–1876 American newspaper attestations of verbal jamboree, v. ('had jamboreed around', 'went jamboreeing') 30 years, 3 months, and 23 days before Green's June 4, 1905 verb entry.",
+        "does_not_establish": "Two independent 1875 compositions—the February 12 New Orleans Bulletin and February 28 New York Dispatch items are two printings of one Detroit Free Press joke—or the exact Detroit Free Press issue date.",
+        "remaining_uncertainty": "Exact early-1875 issue date and authorship of the original Detroit Free Press item credited by the New Orleans Bulletin."
       },
       "limitations": [
-        "CERT-2500-801 (Feb. 12, 1875 New Orleans Bulletin) and CERT-2500-802 (Feb. 28, 1875 New York Dispatch) are exchange reprints of a single Detroit Free Press police-court sketch and count as 1 authorial witness."
+        "CERT-2500-801 (Feb. 12, 1875 New Orleans Bulletin, crediting the Detroit Free Press) and CERT-2500-802 (Feb. 28, 1875 New York Dispatch) are two printings of one joke and count as 1 text."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -1108,15 +1146,15 @@
           "ref": "CERT-2500-801",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests past-participial 'had jamboreed around' in the February 12, 1875 New Orleans Bulletin (crediting Detroit Free Press).",
-          "witness_note": "Earliest verified print witness of jamboree, v.; same syndicated M. Quad text as CERT-2500-802."
+          "reason": "Attests 'had jamboreed around' in the February 12, 1875 New Orleans Bulletin (crediting the Detroit Free Press).",
+          "witness_note": "Earliest verified printing of jamboree, v.; same Detroit joke as CERT-2500-802."
         },
         {
           "ref": "CERT-2500-802",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Documents New York exchange reprinting of the same 'had jamboreed around' sketch in the February 28, 1875 New York Dispatch.",
-          "witness_note": "Exchange reprint of CERT-2500-801; count as 1 authorial text."
+          "reason": "Provides a second printing of the same Detroit joke ('had jamboreed around') in the February 28, 1875 New York Dispatch.",
+          "witness_note": "Second printing of the same joke as CERT-2500-801; count as 1 text."
         },
         {
           "ref": "CERT-2500-805",
@@ -1129,18 +1167,18 @@
           "ref": "CERT-2500-904",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Records Green's Dictionary of Slang's June 4, 1905 Perth Sunday Times baseline for jamboree, v.",
+          "reason": "Records Green's Dictionary of Slang's June 4, 1905 Perth Sunday Times baseline for jamboree, v. ('A jamboreeing Jap's progress').",
           "witness_note": null
         }
       ],
       "antedating_baseline": {
         "authority": "Green's Dictionary of Slang (GDoS)",
-        "entry_and_sense": "jamboree, v. ('to go on a spree, carouse')",
-        "edition_or_revision": "GDoS online edition (consulted November 2026)",
+        "entry_and_sense": "jamboree, v. ('to go on a spree')",
+        "edition_or_revision": "GDoS online edition (consulted December 2026)",
         "baseline_date": "1905-06-04",
         "baseline_date_precision": "day",
-        "source_url_or_ref": "https://greensdictofslang.com/entry/wjohmpy",
-        "checked_date": "2026-12-07",
+        "source_url_or_ref": "https://greensdictofslang.com/entry/rdmx3ri",
+        "checked_date": "2026-12-22",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2500-801",
         "attested_date": "1875-02-12",
@@ -1149,7 +1187,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "bb6fdb5102dd60a25d240a8a8ac0368dbff796136354306818c76cdeda6671c6",
+      "content_fingerprint": "b5860b501e846c144af7ea52988cc005ead8c2b8e7e769cab28fad675171f474",
       "revision_history": [
         {
           "revision": 1,
@@ -1164,6 +1202,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 primary-scan upgrade to 2400x1650 R2 proof plate on Feb. 12, 1875 New Orleans Bulletin ('had jamboreed around').",
           "content_fingerprint": "bb6fdb5102dd60a25d240a8a8ac0368dbff796136354306818c76cdeda6671c6"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "b5860b501e846c144af7ea52988cc005ead8c2b8e7e769cab28fad675171f474"
         }
       ],
       "reviews": [
@@ -1207,27 +1252,27 @@
       "slug": "clm-2500-008",
       "case_slug": "jamboree",
       "headword": "jamboree",
-      "target_lexeme": "Jamboree, n. (musical 'medley, potpourri' title and genre subtitle)",
-      "case_section": "4. Semantic Bleaching, Word-Family Radiation, and the Boy Scout Jamboree (`1864–1920`)",
-      "short_label": "1878 and 1881 Boston sheet-music deposits deploying festive Jamboree for instrumental medleys",
-      "statement": "Library of Congress sheet-music copyright deposits published in Boston—Charles A. White's Jamboree: Medley for the Piano-Forte (White, Smith & Company, copyright 1878, CERT-2500-111) and E. Beyer's Musical 'Pow-Wow.' Serio-Comic Jamboree (Jean White, deposited August 5, 1881, CERT-2500-112)—deploy capitalized festive Jamboree as a multi-tune piano and band medley title/subtitle.",
-      "rationale": "SR1 baseline audit established that OED Online (jamboree, n.) lists only three senses and contains no 1985 'medley' entry (the 1985 'large selection or assortment' sense originates in HDAS Vol. II / Etymonline). Under Trap D sense discipline, C. A. White's 1878 title JAMBOREE with musical-form subtitle Medley for the Piano-Forte and Beyer's 1881 Serio-Comic Jamboree parallel to Musical 'Pow-Wow.' attest festive musical-potpourri titling rather than lowercase count-noun 'an assortment of objects'.",
+      "target_lexeme": "Jamboree (1878 and 1881 sheet-music title and subtitle)",
+      "case_section": "4. Public Entertainments, Word-Family Radiation, and the Boy Scout Jamboree (`1864–1920`)",
+      "short_label": "1878 and 1881 Boston sheet-music deposits using Jamboree in the titles of two pieces, one called a medley",
+      "statement": "Library of Congress sheet-music copyright deposits published in Boston—Charles A. White's Jamboree: Medley for the Piano-Forte (White, Smith & Company, copyright 1878, CERT-2500-111, naming component tunes on pp. 3–4) and E. Beyer's Musical \"Pow-Wow.\" Serio-Comic Jamboree (Jean White, wrapper stamped August [5], 1881, CERT-2500-112)—use Jamboree in the titles of two pieces, one called a medley.",
+      "rationale": "Both Boston sheet-music deposits are confirmed at the Library of Congress: C. A. White's 1878 piano piece is explicitly subtitled Medley for the Piano-Forte and names its tunes ('Hail Columbia', 'Red White & Blue', 'Take back the heart'), while Beyer's 1881 Piccolo part uses Serio-Comic Jamboree as a subtitle and shifts across several tempos without calling itself a medley. OED Online's public summary states that jamboree, n. has three meanings (naming euchre and scouting, making absence of a medley sense likely though not confirmed on the public page), and a 1985 'large selection or assortment' sense reported in HDAS was not rechecked here.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "1878 and 1881 Boston sheet-music title/subtitle deployments of capitalized Jamboree for festive multi-tune musical medleys.",
-        "does_not_establish": "An antedating of OED Online (which has no 1985 medley sense) or lowercase count-noun 'large assortment of things' (HDAS 1985).",
-        "remaining_uncertainty": "When lowercase non-musical prose 'medley/assortment' detached from musical program titles in 20th-century journalism."
+        "establishes": "Two dated Boston sheet-music printings using capitalized Jamboree: C. A. White's 1878 piano medley (naming its component tunes) and E. Beyer's August 1881 band part subtitled Serio-Comic Jamboree.",
+        "does_not_establish": "An earlier attestation of a lowercase count-noun 'assortment' sense (reported from 1985 in HDAS), or that Beyer's 1881 piece called itself a medley.",
+        "remaining_uncertainty": "Full sense definitions behind OED Online's subscription wall for jamboree, n."
       },
       "limitations": [
-        "Both 1878 and 1881 witnesses occur in capitalized musical-work titles/subtitles rather than ordinary lowercase running prose; comparison_kind is therefore bounded to earliest_in_search_scope."
+        "Both 1878 and 1881 witnesses occur in capitalized musical-work titles/subtitles rather than lowercase prose, and make no claim to antedate a later dictionary sense."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -1235,27 +1280,27 @@
           "ref": "CERT-2500-111",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Supplies the 1878 Library of Congress sheet-music deposit Jamboree: Medley for the Piano-Forte by C. A. White.",
+          "reason": "Supplies the 1878 Library of Congress sheet-music score Jamboree: Medley for the Piano-Forte by C. A. White (cover p. 1 and score p. 3 naming 'Hail Columbia', 'Red White & Blue', and 'Take back the heart').",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-112",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Supplies the August 5, 1881 LoC deposit Musical 'Pow-Wow.' Serio-Comic Jamboree by E. Beyer (published in Boston by Jean White).",
+          "reason": "Supplies the August [5], 1881 LoC deposit Musical \"Pow-Wow.\" Serio-Comic Jamboree by E. Beyer (Piccolo part no. 60, published in Boston by Jean White).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-903",
           "relationship": "contextualizes",
-          "directness": "direct",
-          "reason": "Confirms OED Online (jamboree, n.) has three senses (carousal; Euchre hand; Scouting/large rally) and no 1985 'medley' sense.",
+          "directness": "contextual",
+          "reason": "Notes OED Online's public summary listing three meanings for jamboree, n. (naming euchre and scouting; full definitions behind subscription).",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d257bd31d57eeb75beab4c1ff8074a8ffcfbedd6c9ee7e4e2f1590f862fbf12d",
+      "content_fingerprint": "8e7f7682b689e971eb3054a55fcafdee87b2988c9287b3348f10fefd0980abc5",
       "revision_history": [
         {
           "revision": 1,
@@ -1270,6 +1315,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 critical demotion in place from bogus '107-year OED 1985 antedating' to verified 1878/1881 musical-medley attestation.",
           "content_fingerprint": "d257bd31d57eeb75beab4c1ff8074a8ffcfbedd6c9ee7e4e2f1590f862fbf12d"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "8e7f7682b689e971eb3054a55fcafdee87b2988c9287b3348f10fefd0980abc5"
         }
       ],
       "reviews": [
@@ -1312,28 +1364,27 @@
       "case_slug": "jamboree",
       "headword": "jamboree",
       "target_lexeme": "whoopjamboreehoo, n. and Australian jamberoo, n.",
-      "case_section": "4. Semantic Bleaching, Word-Family Radiation, and the Boy Scout Jamboree (`1864–1920`)",
-      "short_label": "December 10, 1884 UK Huckleberry Finn first-edition priority for solid 'whoopjamboreehoo'",
-      "statement": "First-edition page scans of Mark Twain's The Adventures of Huckleberry Finn prove that Chapter XXXIX prints solid, unhyphenated italic 'whoopjamboreehoo' first in the London Chatto & Windus edition (December 10, 1884, p. 402 / leaf 424), two months and eight days ahead of the New York Charles L. Webster first American edition (February 18, 1885, p. 338), while Australian slang 'jamberoo' ('noisy drinking spree', cited from the 1889 Sydney Bulletin in Baker 1945 and AND 1988) reflects Antipodean remodeling of imported US jamboree onto the NSW Dharawal toponym Jamberoo and productive -eroo.",
-      "rationale": "Collating the British and American first editions establishes exact transatlantic publication priority and unhyphenated orthography for Twain's compound of Emmett's 'Whoop, jam-bo-ree!' refrain, while chronological comparison with Wells's 1848 NSW gazetteer confirms reverse folk-toponymic assimilation in Australia.",
-      "type": "antedating",
+      "case_section": "4. Public Entertainments, Word-Family Radiation, and the Boy Scout Jamboree (`1864–1920`)",
+      "short_label": "1884 London and 1885 New York Huckleberry Finn editions of Twain's compound and Baker's 1945 note on Australian jamberoo",
+      "statement": "Chapter XXXIX of Mark Twain's Huckleberry Finn prints Tom Sawyer's comic compound in the London Chatto & Windus edition dated 1884 on its title page (p. 402, leaf n424, where the copy read prints 'whoopjamborechoo', probably from a damaged e) and in the New York Charles L. Webster edition dated 1885 on its title page (p. 338, leaf n345, clearly printing 'whoopjamboreehoo'). Separately, Sidney J. Baker (1945, p. 168 n. 23) records Australian drinking-bout slang jamberoo as 'A local adaptation of the U.S. jamboree'.",
+      "rationale": "The London edition is dated a year earlier on its title page (1884, leaf n11, with an October 1884 bound catalogue) than the New York edition (1885, leaf n12), while the New York scan (leaf n345) confirms the 'ee' spelling of Twain's single literary passage. Because both editions print one text by Twain, the claim is classified as an attestation rather than an antedating. Baker (1945, p. 168 n. 23; NSW place name Jamberoo listed separately on p. 193) calls Australian slang jamberoo an adaptation of U.S. jamboree without giving a date or asserting influence from the town name.",
+      "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Exact 2-month, 8-day British first-edition priority (December 10, 1884 vs. February 18, 1885) and solid unhyphenated spelling of 'whoopjamboreehoo', plus secondary lexicographical calibration of Australian jamberoo (1889 AND vs. 1955 GDoS).",
-        "does_not_establish": "Independent coinage across two works—both Huckleberry Finn citations print the same Twain manuscript passage—or a direct primary page scan of the 1889 Sydney Bulletin issue.",
-        "remaining_uncertainty": "Exact month and day of the 1889 Sydney Bulletin occurrence of Australian 'jamberoo' cited secondarily by Baker (1945) and the Australian National Dictionary (1988)."
+        "establishes": "1884 London (p. 402, leaf n424, printing 'whoopjamborechoo' in the copy examined) and 1885 New York (p. 338, leaf n345, printing 'whoopjamboreehoo') printings of Twain's Ch. XXXIX compound, plus Baker's 1945 description of Australian jamberoo as an adaptation of U.S. jamboree.",
+        "does_not_establish": "Exact day-of-month publication dates for the 1884 London and 1885 New York editions, unconfirmed 1889/1898 Australian newspaper dates for jamberoo, or influence of the NSW town name Jamberoo on the slang word.",
+        "remaining_uncertainty": "Whether undamaged impressions of the 1884 London setting show an intact italic e on p. 402, and the earliest verified primary newsprint date of Australian slang jamberoo prior to Green's 1955 citation."
       },
       "limitations": [
-        "CERT-2500-410 (UK 1st ed., Dec. 10, 1884) and CERT-2500-411 (US 1st ed., Feb. 18, 1885) are transatlantic editions of one novel passage and count as 1 literary witness.",
-        "CERT-2500-809 (Baker 1945 citing 1889/1898 Sydney Bulletin) is a post-1930 secondary scholarly citation (verification_level: discovered) rather than a primary 1889 newsprint scan.",
-        "Twain & Warner had earlier printed hyphenated attributive 'whoop-jam- / boree notions' in The Gilded Age (copyright Dec. 1873 / 1874 imprint, Ch. I, p. 21, IA cu31924022010148), 11 years before solid 'whoopjamboreehoo'."
+        "CERT-2500-410 (London, dated 1884) and CERT-2500-411 (New York, dated 1885) print one novel passage by Mark Twain and count as 1 literary witness.",
+        "CERT-2500-809 (Baker 1945, p. 168 n. 23) is a post-1930 secondary monograph that gives no date for Australian jamberoo (Green's dates jamberoo, n. from 1955; reported 1889/1898 dates and influence from the NSW town name Jamberoo were not confirmed)."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -1341,48 +1392,34 @@
           "ref": "CERT-2500-410",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Provides the December 10, 1884 Chatto & Windus 1st UK edition scan (Ch. XXXIX, p. 402, leaf n425) printing solid italic 'whoopjamboreehoo'.",
-          "witness_note": "Transatlantic printing #1 of Twain's Ch. XXXIX passage; collapse with CERT-2500-411 as 1 authorial work."
+          "reason": "Provides the 1884 London Chatto & Windus edition scan (Ch. XXXIX, p. 402, leaf n424), where this copy reads 'whoopjamborechoo' (probably a damaged italic e).",
+          "witness_note": "London printing of Twain's Ch. XXXIX passage; collapse with CERT-2500-411 as 1 literary work."
         },
         {
           "ref": "CERT-2500-411",
-          "relationship": "contextualizes",
+          "relationship": "supports",
           "directness": "direct",
-          "reason": "Provides the February 18, 1885 Charles L. Webster 1st US edition scan (Ch. XXXIX, p. 338) traditionally cited by American dictionaries.",
-          "witness_note": "Transatlantic printing #2 of the same passage as CERT-2500-410."
+          "reason": "Provides the 1885 New York Charles L. Webster edition scan (Ch. XXXIX, p. 338, leaf n345) clearly printing solid italic 'whoopjamboreehoo'.",
+          "witness_note": "New York printing of the same passage as CERT-2500-410."
         },
         {
           "ref": "CERT-2500-809",
-          "relationship": "supports",
+          "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "Cites Sidney J. Baker's The Australian Language (1945, Ch. IX, p. 168 & n. 23; p. 232) and AND (1988) documenting Australian slang 'jamberoo' back to 1888–1889.",
+          "reason": "Cites Sidney J. Baker's The Australian Language (1945, p. 168 & n. 23; NSW place name Jamberoo on p. 193) calling Australian slang jamberoo 'A local adaptation of the U.S. jamboree'.",
           "witness_note": "Secondary scholarly source (verification_level: discovered)."
         },
         {
           "ref": "CERT-2500-911",
           "relationship": "contextualizes",
-          "directness": "direct",
-          "reason": "Attests the pre-existing NSW Dharawal toponym 'JAMBEROO' in William H. Wells's 1848 Geographical Dictionary of the Australian Colonies.",
+          "directness": "contextual",
+          "reason": "Records the New South Wales place name 'JAMBEROO' (about 4 miles from Kiama) in William H. Wells's 1848 Geographical Dictionary of the Australian Colonies (p. 214).",
           "witness_note": null
         }
       ],
-      "antedating_baseline": {
-        "authority": "Oxford English Dictionary Online / HDAS (1st US Edition baseline)",
-        "entry_and_sense": "whoopjamboreehoo, n. (expressive derivative under jamboree, n.)",
-        "edition_or_revision": "Standard US 1st edition Huckleberry Finn citation (18 February 1885)",
-        "baseline_date": "1885-02-18",
-        "baseline_date_precision": "day",
-        "source_url_or_ref": "https://archive.org/details/adventureshuckle00twaiiala/page/338/mode/1up",
-        "checked_date": "2026-12-07",
-        "comparison_kind": "earlier_derivative_or_inflected",
-        "advancing_citation_ref": "CERT-2500-410",
-        "attested_date": "1884-12-10",
-        "attested_date_precision": "day",
-        "computed_advance_display": "2 months and 8 days (1884-12-10 vs. 1885-02-18)",
-        "inspection_mode": "directly_inspected"
-      },
+      "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "cd1cce8528a99aec81d2380e8064775ece063f8c906cb7413d4c969ceda333eb",
+      "content_fingerprint": "a91d3395a9c66aa75d556409fcd5b6cb6833a197bf640ead9aeaa91de6a00e28",
       "revision_history": [
         {
           "revision": 1,
@@ -1397,6 +1434,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 addition of Twain's Dec. 1873 Gilded Age 'whoop-jamboree notions', leaf n425 (p. 402) fix, and Baker 1945 p. 168 citation alignment.",
           "content_fingerprint": "cd1cce8528a99aec81d2380e8064775ece063f8c906cb7413d4c969ceda333eb"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "a91d3395a9c66aa75d556409fcd5b6cb6833a197bf640ead9aeaa91de6a00e28"
         }
       ],
       "reviews": [
@@ -1442,89 +1486,93 @@
       "headword": "jamboree",
       "target_lexeme": "Whip Jamboree / Whoop Jamboree (maritime capstan shanty)",
       "case_section": "3. Resolving Register Priority: Saloon Brawl vs. Euchre Card Table (`1862`) and Sea Shanty (`1913–1920`)",
-      "short_label": "Zero-hit sweep of 1879–1928 sea-shanty collections proving 58-year minstrel-over-shanty print priority",
-      "statement": "Systematic audit of eleven canonical sea-shanty collections published between 1879 and 1928 returns zero occurrences of any 'Jamboree' / 'Whip Jamboree' shanty before December 12, 1913 (New-York Tribune), 1914 (Cecil Sharp), February 1920 (Capt. W. B. Whall's posthumous 4th ed., correcting 'Whall 1910' misdates and explicitly deriving the capstan shanty from a minstrel song), and 1926 (R. R. Terry), proving that maritime shanty usage followed rather than originated 1850s American minstrel and saloon jamboree.",
-      "rationale": "Whereas sailor memoirs from 1875–1897 use 'jamboree' exclusively for shore-side drinking sprees, the homeward-bound capstan shanty enters print 58 years after Christy's Panorama Songster, and Whall's 1st–3rd editions (1910–1913) omit it entirely before its posthumous 1920 insertion.",
+      "short_label": "Sea-shanty collection checks (1879–1928) finding no printing of Whoop/Whip Jamboree before December 1913",
+      "statement": "The song is not found in print before December 1913 in the sources checked—appearing in the New-York Tribune on December 12, 1913 (recalling the early 1860s from memory), Cecil Sharp's English Folk-Chanteys in 1914 (pp. x, 10–11, 67), the posthumous February 1920 fourth edition of Capt. W. B. Whall's Sea Songs and Shanties (p. 107, correcting 'Whall 1910' misdates), and R. R. Terry's The Shanty Book, Part II in 1926 (pp. ix, 20–21). The 1920 edition of Whall says it came from a minstrel song.",
+      "rationale": "Machine-text search of Laura Alexandrine Smith's The Music of the Waters (1888) and visual inspection of Whall's 1913 third-edition contents (p. xvi) find no trace of the shanty (with ten other 1879–1928 collections reported without it), while 1875–1897 maritime prose uses jamboree for wharfside disorder (1875) or a drunken shipboard mutiny at Calcutta (1897); however, absence from printed songbooks shows only when the song entered print, not when sailors first sang it.",
       "type": "negative_evidence",
-      "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "assessment": "partially_supported",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Zero occurrences of the 'Whip/Whoop Jamboree' sea shanty across 11 major shanty anthologies (1879–1928 outside Sharp 1914, Whall 4th ed. 1920, and Terry 1926), falsifying claims of a pre-1855 deep-water shanty origin and correcting '1910' secondary misdates.",
-        "does_not_establish": "Exact decade in the late 19th century when packet-ship shantymen orally adapted Emmett's minstrel chorus prior to Cecil Sharp's August 1912 fieldwork.",
-        "remaining_uncertainty": "Precise oral date between the 1860s and 1912 at which Atlantic sailors adapted 'Whoop, jam-bo-ree!' to capstan work."
+        "establishes": "Absence of the shanty from Smith's 1888 machine text and Whall's 1913 third-edition contents, first located shanty printings from December 12, 1913 onward, correction of 'Whall 1910' to the February 1920 fourth edition (p. 107), and that edition's unsigned statement that the shanty came from a minstrel song.",
+        "does_not_establish": "That sailors did not sing a version of the shanty at sea prior to December 1913 (the 1913 letter writer recalls hearing it in the early 1860s), or an exact year interval from Murphy's undated songster.",
+        "remaining_uncertainty": "Direct rechecking of the remaining ten 1879–1928 shanty collections listed in CERT-2500-204 and the exact fieldwork date of Cecil Sharp's Somerset collection from John Short."
       },
       "limitations": [
-        "Sea shanties circulated orally aboard ship before folkloric transcription; the sweep establishes print chronology and minstrel-to-maritime directionality (corroborated by Whall's explicit minstrel note) rather than denying pre-1912 shipboard singing."
+        "Absence from printed collections shows when the shanty was printed rather than when sailors sang it; the December 12, 1913 New-York Tribune correspondent recalls hearing it in the early 1860s.",
+        "In this review, only L. A. Smith (1888) was rechecked in full machine text alongside Whall's 1913 third-edition contents (p. xvi); the other reported 1879–1928 collections were not rechecked.",
+        "The February 1920 fourth-edition preface of Whall is signed by the publisher (James Brown & Son) and the p. 107 headnote is unsigned, so the minstrel statement belongs to the 1920 edition rather than Whall personally."
       ],
-      "resolution_criteria": [],
+      "resolution_criteria": [
+        "Locate any pre-1913 shipboard logbook, broadside, or rechecked shanty-collection printing containing the 'Whoop/Whip Jamboree' shanty lyrics."
+      ],
       "evidence": [
         {
           "ref": "CERT-2500-204",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Documents 0 hits across 11 canonical sea-shanty collections (Alden 1879, Davis & Tozer 1887, Smith 1888, Bullen & Arnold 1914, Whall 1st–3rd eds. 1910–1913, King 1918, Colcord 1924, Shay 1925, Harlow 1928).",
+          "reason": "Verifies no occurrence of jamboree in L. A. Smith's The Music of the Waters (1888, p. 34 illustrated) or Whall's 3rd ed. Contents (1913, p. xvi), and lists the reported 1879–1928 collection sweep (Adams 1879, Alden 1882, Luce 1883, Davis & Tozer 1887, Smith 1888, Masefield 1906, Whall 1910–1913, Bullen & Arnold 1914, Colcord 1924, C. Fox Smith 1927, Harlow 1928).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-207",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Supplies the earliest located newspaper printing of the homeward-bound shanty ('Jamboree, oh, jamboree') in the December 12, 1913 New-York Tribune.",
+          "reason": "Supplies the earliest printing of the shanty found in this case ('Jamboree, oh, jamboree') in a December 12, 1913 New-York Tribune letter recalling the early 1860s from memory.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-208",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Supplies Cecil J. Sharp's 1914 English Folk-Chanteys ('Whip Jamboree', collected Aug. 14, 1912 from John Short) and refutes 'Sharp 1910' misdates.",
+          "reason": "Supplies Cecil J. Sharp's 1914 English Folk-Chanteys (pp. x, 10–11, 67, 'Whip Jamboree', sung by John Short at Watchet; exact collecting date not printed on p. 67).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-211",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Proves 'Jamboree' entered Capt. W. B. Whall's Sea Songs and Shanties only in the Feb. 1920 4th ed. (pp. vi, xiv, 106–107), explicitly glossed 'originally a nigger minstrel song, altered by the seaman'.",
+          "reason": "Shows 'Jamboree' on p. 107 of the posthumous February 1920 fourth edition of Capt. W. B. Whall's Sea Songs and Shanties (pp. vi, xiv, 107), whose unsigned headnote states it 'was originally a nigger minstrel song, altered by the seaman to suit himself'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-212",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Supplies Sir Richard Runciman Terry's The Shanty Book, Part II (1926, pp. ix, 20–21, 'Whoop Jamboree').",
+          "reason": "Supplies Sir Richard Runciman Terry's The Shanty Book, Part II (1926, pp. ix, 20–21, printing 'Whoop Jamboree' because John Short's word sounded to him like 'Whup').",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-202",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Shows 1875 maritime prose using 'jamboree' strictly for a shore-leave drinking spree rather than a shanty.",
+          "reason": "Shows an 1875 Galveston police-court item using 'general jamboree' for drinking and disorder at a wharf dance.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-206",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Confirms veteran sailor Herbert Elliott Hamblen ('Frederick Benton Williams', On Many Seas, 1897, p. 186) used 'jamboree' solely for port-side carousing.",
+          "reason": "Shows sailor Herbert Elliott Hamblen (On Many Seas, 1897, p. 186) using 'the Calcutta \"jamboree\"' for a drunken mutiny by the crew on board off Calcutta.",
           "witness_note": null
         },
         {
           "ref": "CLM-2500-002",
           "relationship": "depends_on",
           "directness": "direct",
-          "reason": "Establishes the pre-May 1856 Bowery minstrel boatman jig ('Whoop, jam-bo-ree!') from which the 20th-century shanty chorus derived.",
+          "reason": "Documents Dan Emmett's minstrel boatman jig ('Whoop, jam-bo-ree!'), probably printed before May 1856 (and before 1858 in Rice's banjo tutor).",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": {
-        "corpus_identity": "Eleven canonical Anglo-American sea-shanty collections and folkloric anthologies (Alden 1879 through Harlow 1928, including Whall 1st–3rd eds. 1910–1913)",
-        "search_date": "2026-11-26",
+        "corpus_identity": "Laura Alexandrine Smith's The Music of the Waters (1888, full machine text) and W. B. Whall's Ships, Sea Songs and Shanties (3rd ed., 1913, Contents p. xvi), within a reported 11-work 1879–1928 shanty-collection list (Adams 1879 to Harlow 1928)",
+        "search_date": "2026-12-22",
         "search_period": "1879-1928",
         "query_terms": [
           "jamboree",
@@ -1532,15 +1580,15 @@
           "Whoop Jamboree",
           "jamberoo"
         ],
-        "search_method": "Table-of-contents, index, and full-text OCR page inspection across 11 digitized shanty editions on Internet Archive and HathiTrust.",
-        "corpus_coverage": "11 published sea-shanty collections and editions (1879–1928) prior to or independent of Sharp (1914) and Whall 4th ed. (1920).",
+        "search_method": "Machine-text search of Smith (1888) and contents-page inspection of Whall 3rd ed. (1913); ten additional 1879–1928 collections reported from prior sweep without recheck.",
+        "corpus_coverage": "Smith (1888) and Whall 3rd ed. (1913) directly verified; 11 shanty collections (1879–1928) listed.",
         "known_limitations": [
-          "19th-century work songs were inconsistently collected before the 1910s folk-song revival.",
-          "Bowdlerization by Victorian collectors occasionally suppressed rowdy shanty lyrics."
+          "19th-century work songs circulated orally before folkloric collection, so print absence does not rule out earlier singing at sea.",
+          "Only Smith (1888) and Whall 3rd ed. (1913, p. xvi) were directly rechecked in this review."
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "b1d1380055974ea727b2077a57c45ca544284e62a58cfcc8b3dc8ea5b1732352",
+      "content_fingerprint": "82d480750794f26d52bd3cc3b14d1d64f7ebbbfe421d3e382e5eee6c5a6e3e67",
       "revision_history": [
         {
           "revision": 1,
@@ -1555,6 +1603,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 alignment of Whall 4th ed. (1920, pp. 106-107) and Terry Part II (1926, pp. 20-21) titles and pagination.",
           "content_fingerprint": "b1d1380055974ea727b2077a57c45ca544284e62a58cfcc8b3dc8ea5b1732352"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "82d480750794f26d52bd3cc3b14d1d64f7ebbbfe421d3e382e5eee6c5a6e3e67"
         }
       ],
       "reviews": [
@@ -1606,27 +1661,27 @@
       "slug": "clm-2500-011",
       "case_slug": "jamboree",
       "headword": "jamboree",
-      "target_lexeme": "jamboree, n. (Sense 3: 'large national or international rally of Boy Scouts')",
-      "case_section": "4. Semantic Bleaching, Word-Family Radiation, and the Boy Scout Jamboree (`1864–1920`)",
-      "short_label": "May 14, 1919 Washington Evening Star antedating of Baden-Powell's Scouting jamboree",
-      "statement": "The Evening Star (Washington, D.C., May 14, 1919, p. 30, col. 2) reports Sir Robert Baden-Powell's announcement during his American tour of 'an \"international jamboree,\" in which scouts from all over the world would congregate'—antedating OED Online's July 1919 British Headquarters Gazette baseline by two months—before Baden-Powell inadvertently seeded the Native American folk etymology in Boys' Life (January 1920) while disclaiming personal coinage of the English word in United Empire (October 1920).",
-      "rationale": "Primary newsprint and magazine scans document Baden-Powell's public launch of the Scouting sense on American soil in May 1919 and trace both the origin of the 'Indian word' misconception and Baden-Powell's own explicit acknowledgment that jamboree already meant 'a joyful gathering' in prior slang.",
+      "target_lexeme": "jamboree, n. (Scouting sense: 'large national or international rally of Scouts')",
+      "case_section": "4. Public Entertainments, Word-Family Radiation, and the Boy Scout Jamboree (`1864–1920`)",
+      "short_label": "May 14, 1919 Washington Evening Star report of Baden-Powell's 'international jamboree' for Scouts",
+      "statement": "The Evening Star (Washington, D.C., No. 27,412, May 14, 1919, p. 30, col. 1) reports Sir Robert Baden-Powell's statement during his American visit that next year the Girl Scouts hoped to hold 'an \"international jamboree,\" in which scouts from all over the world would congregate' (OED Online's public page dates the Scouting sense to the 1910s; a specific advance over July 1919 is not confirmed on the public page), before James E. West in Boys' Life (January 1920, p. 40) quoted Baden-Powell comparing the event with Native American gatherings and Baden-Powell used the word in United Empire (1920, pp. 492–493).",
+      "rationale": "Primary newspaper and magazine scans confirm Baden-Powell's public use of 'international jamboree' in Washington on May 14, 1919 in reference to a planned Girl Scout gathering, record his January 1920 comparison of the World Scout rally with Native American gatherings as quoted by James E. West in Boys' Life (p. 40, leaf n41), and confirm his post-rally use of the established word in United Empire (pp. 492–493).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 110,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Two-month print antedating (May 1919 vs. July 1919) of OED Online's Scouting rally sense (Sense 3), plus primary documentation of Baden-Powell's January and October 1920 etymological remarks.",
-        "does_not_establish": "Unpublished internal British Boy Scouts committee minutes reportedly dated July 26, 1916 prior to public print announcement.",
-        "remaining_uncertainty": "Exact wording of the July 26, 1916 internal Boy Scouts committee minute referenced in the 1920 Official Jamboree Book."
+        "establishes": "May 14, 1919 Washington Evening Star attestation (p. 30, col. 1) of Baden-Powell's 'international jamboree' for a world Scout gathering, plus James E. West's January 1920 Boys' Life quotation (p. 40) comparing the rally with Native American gatherings.",
+        "does_not_establish": "A confirmed advance over OED Online's subscription-gated July 1919 quotation (OED's public page displays only '1910s'), or any statement on the word's origin in Baden-Powell's 1920 United Empire article.",
+        "remaining_uncertainty": "Exact earliest Scouting quotation date inside OED Online's subscription entry."
       },
       "limitations": [
-        "OED Online's July 1919 Headquarters Gazette baseline carries month precision ('1919-07'), bounding the computed advance display to 2 months without day subtraction."
+        "OED Online's public entry summary places the Scouting sense in the 1910s; a specific July 1919 baseline date is not confirmed on the public page."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -1634,48 +1689,48 @@
           "ref": "CERT-2500-807",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests Baden-Powell's public announcement of an 'international jamboree' for world Scouts in the May 14, 1919 Washington Evening Star.",
+          "reason": "Attests Baden-Powell's May 14, 1919 Washington Evening Star report (No. 27,412, p. 30, col. 1) that the Girl Scouts hoped to hold an '\"international jamboree,\" in which scouts from all over the world would congregate'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-808",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Documents Baden-Powell's January 1920 Boys' Life article ('after the example of the North American Indians, we call a \"Jamboree\"') that sparked the Native American origin myth.",
+          "reason": "Documents James E. West's January 1920 Boys' Life column (p. 40, leaf n41) quoting Baden-Powell's message comparing the planned demonstration 'after the example of the North American Indians'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-912",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Documents Baden-Powell's October 1920 United Empire lecture confirming he selected an existing slang word ('What else could you call it?') rather than coining jamboree ex nihilo.",
+          "reason": "Documents Baden-Powell's 1920 United Empire article 'Some Lessons from the Jamboree' (Vol. XI, pp. 492–493, leaves n543–n544) using the established word for the Olympia Scout rally.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-903",
           "relationship": "contextualizes",
-          "directness": "direct",
-          "reason": "Records OED Online's July 1919 Headquarters Gazette baseline for Sense 3 (Scouting rally).",
+          "directness": "contextual",
+          "reason": "Records OED Online's public entry summary placing the Scouting sense of jamboree, n. in the 1910s (July 1919 date not confirmed on the public page).",
           "witness_note": null
         }
       ],
       "antedating_baseline": {
-        "authority": "Oxford English Dictionary Online (OED3)",
-        "entry_and_sense": "jamboree, n., Sense 3 ('large rally or gathering of Scouts')",
-        "edition_or_revision": "OED Online entry modified December 2024 (consulted November 2026)",
-        "baseline_date": "1919-07",
-        "baseline_date_precision": "month",
+        "authority": "Oxford English Dictionary Online",
+        "entry_and_sense": "jamboree, n., Scouting sense ('1910s' on public summary)",
+        "edition_or_revision": "OED Online public entry summary (consulted December 2026)",
+        "baseline_date": "c. 1910-1919",
+        "baseline_date_precision": "circa",
         "source_url_or_ref": "https://www.oed.com/dictionary/jamboree_n",
-        "checked_date": "2026-12-07",
-        "comparison_kind": "earlier_same_sense",
+        "checked_date": "2026-12-22",
+        "comparison_kind": "earliest_in_search_scope",
         "advancing_citation_ref": "CERT-2500-807",
         "attested_date": "1919-05-14",
         "attested_date_precision": "day",
-        "computed_advance_display": "2 months (1919-05 vs. 1919-07)",
+        "computed_advance_display": "not confirmed (OED public page gives 1910s; July 1919 date not confirmed on public page)",
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "9a0bbbb2cec68e306971b1c1f535bce1833417c161ff04802624252218651a47",
+      "content_fingerprint": "488218f6ea9f92760f3367d95686250f3bb8754ed9196313873e9b8e40644e8a",
       "revision_history": [
         {
           "revision": 1,
@@ -1690,6 +1745,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 primary-scan upgrade to 2400x1650 R2 proof plate on May 14, 1919 Washington Evening Star ('international jamboree').",
           "content_fingerprint": "9a0bbbb2cec68e306971b1c1f535bce1833417c161ff04802624252218651a47"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "488218f6ea9f92760f3367d95686250f3bb8754ed9196313873e9b8e40644e8a"
         }
       ],
       "reviews": [
@@ -1735,26 +1797,26 @@
       "headword": "jamboree",
       "target_lexeme": "jamboree, n. (< Provençal jambaraia / Louisiana French Creole jambalaya)",
       "case_section": "5. Evaluating Origin Pathways, Folk-Myth Refutations, and Trap A–D Exclusions",
-      "short_label": "Provençal jambaraia / Gulf Creole jambalaya riverboat-to-minstrel contact hypothesis",
-      "statement": "Coastal Provençal preserved initial affricate [dʒ] (Honnorat 1847 jambineta), Marseille verse paired jambaraya ('drunken noisy rabble') with chavararin (Chailan 1837/1894; Mistral 1886 JAMBALAIA / JAMBARAIA 'méli-mélo, cohue'), Gulf Coast English borrowed jambalaya by May 1849, and Mobile oral vernacular 'Jumberlie' (Abby Fisher 1881) independently attests medial vowel reduction and final -ee remodeling—supporting Anthony F. Buccini's (2018) Romance/Gulf Creole donor pathway only if mediated northward via antebellum Mississippi-Ohio riverboat and Bowery minstrel performance rather than post-Civil War diffusion.",
-      "rationale": "Primary Romance and Gulf Coast scans confirm every phonetic and semantic building block of Buccini's hypothesis, yet pre-1858 New York print priority (Christy's Panorama Songster and the 1858 Brooklyn trial) combined with zero antebellum Southern print tokens of jamboree requires western-boatman/minstrel mediation or convergence with domestic English -oree templates.",
+      "short_label": "Anthony Buccini's proposal deriving jamboree from jambalaya / Provençal jambaraia",
+      "statement": "Anthony Buccini proposes that jamboree comes from jambalaya. The Provençal word could mean a mixture or crowd, and jambalaya was in print in 1849. No text shows jambalaya changing into jamboree.",
+      "rationale": "Mistral (Tome II, completed 1886, p. 152) gives mixture and crowd senses ('méli-mélo, cohue') for Provençal jambalaia / jambaraia (beside Chailan's 1894-edition gallery of red, drunken faces) and Solon Robinson's recipe from Alabama puts jambalaya in print in May 1849; however, no transitional attestation shows jambalaya becoming jamboree, and the June 1858 New York courtroom examples (plus the songster probably printed before 1858) conflict with Buccini's note 18 assumption of a post-Civil War northward spread.",
       "type": "derivation",
-      "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "assessment": "inconclusive",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 120,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Verified primary lexical support for Provençal initial [dʒ], Marseille jambaraya ('noisy rabble'), May 1849 New Orleans jambalaya, and 1881 Mobile oral 'Jumberlie' (-ee phonetic remodeling), alongside Emmett's explicit New Orleans / western-boatman stage framing.",
-        "does_not_establish": "Direct unmediated Gulf Creole transmission of 'jamboree' in the 'drinking spree' sense prior to 1850s New York print, or pre-1837 Provençal dictionary attestation of jambaraia.",
-        "remaining_uncertainty": "Whether oral Lower Mississippi boatman slang already used 'jamboree' / 'jamberlie' for a noisy frolic before Dan Emmett performed 'Whoop, Jam-bo-ree!' in New York."
+        "establishes": "Mistral's mixture and crowd senses ('méli-mélo, cohue') for Provençal jambalaia / jambaraia, Chailan's drunken-crowd context for jambaraya (1894 ed.), May 1849 American print presence of jambalaya in a recipe from Alabama, and the 1881 dictated spelling Jumberlie.",
+        "does_not_establish": "Phonological or lexical transition from jambalaya to jamboree in primary texts, or post-Civil War South-to-North diffusion (contradicted by 1858 New York usage).",
+        "remaining_uncertainty": "Whether pre-1858 Gulf Coast or Mississippi riverboat speech used an intermediate form linking jambalaya to jamboree."
       },
       "limitations": [
-        "jambaraia / jambalaia is absent from Boissier de Sauvages (1785), Avril (1839), and Honnorat (1847), appearing in Chailan's Marseille verse (1837/1894) and Mistral's Tresor (1886); Honnorat's chambard means only 'knock-kneed'.",
-        "Buccini's 2018 culinary essay (CERT-2500-612) is a modern secondary specialist source (verification_level: discovered) whose chronological assumption of post-Civil War diffusion is corrected by 1855–1858 New York print evidence."
+        "jambaraia / jambalaia does not appear in Boissier de Sauvages (1785), Avril (1839), or Honnorat (1847), being verified here in Mistral (completed 1886) and Chailan (1894 ed.; said to be in 1837/1840 printings).",
+        "Buccini (2018, n. 18) assumes jamboree spread to the northern United States after the Civil War, whereas jamboree is recorded in New York in June 1858 (and probably before 1858 in Murphy's songster)."
       ],
       "resolution_criteria": [
         "Locate pre-1855 New Orleans, Mobile, or Lower Mississippi Valley vernacular print or manuscript attestations of 'jamboree' / 'jamberlie' in the sense 'noisy crowd, revel, or spree'."
@@ -1764,83 +1826,90 @@
           "ref": "CERT-2500-612",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "Articulates Anthony F. Buccini's (2018) derivation linking Provençal jambaraia and Louisiana Creole jambalaya to American jamboree.",
+          "reason": "Presents Anthony F. Buccini's (2018) proposal deriving American jamboree from jambalaya (while positing post-Civil War northward spread in n. 18).",
           "witness_note": "Modern specialist scholarship (verification_level: discovered)."
         },
         {
-          "ref": "CERT-2500-604",
+          "ref": "CERT-2500-606",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Confirms coastal Provençal retention of initial affricate [dʒ] (jambineta) alongside JHIMBÊLÔTO ('confusion, mélange') while bounding absence of jambalaia in Honnorat (1847).",
+          "reason": "Provides Frédéric Mistral's Lou Tresor dóu Felibrige (Tome II, completed 1886, p. 152) glossing JAMBALAIA, JABALAIA, JAMBARAIA as rice-and-fowl stew, 'méli-mélo', and 'cohue' (crowd).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-605",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Supplies Fortuné Chailan's Marseille poem 'Leis Amours de Vanus' (Lou Gangui, 1837/1894, p. 32) pairing 'jambaraya' ('drunken, disorderly faces') directly with 'chavararin'.",
-          "witness_note": null
-        },
-        {
-          "ref": "CERT-2500-606",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Provides Frédéric Mistral's Lou Tresor dóu Felibrige (Vol. II, 1886, p. 152) pairing JAMBALAIA and rhotic JAMBARAIA ('méli-mélo, cohue, foule désordonnée').",
+          "reason": "Supplies Fortuné Chailan's 'Leis Amours de Vanus' (Lou Gangui, 4th ed., 1894, p. 32, lines 16–20; said to be in 1837/1840 editions) using 'jambaraya' of a mixed gallery with 'Figures rouges, avinées' (red, drunken faces).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-607",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies the earliest English print attestation of 'Jambalaya' in Solon Robinson's March 25, 1849 Alabama dispatch published in American Agriculturist (May 1849, p. 161, col. 1).",
+          "reason": "Verifies 'jambalaya' in print in May 1849 in Solon Robinson's recipe sent from Alabama on March 25, 1849 (The American Agriculturist, Vol. VIII, No. 5, p. 161, col. 1).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-608",
-          "relationship": "supports",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Shows the later 1881 dictated spelling 'Jumberlie' in Abby Fisher's What Mrs. Fisher Knows About Old Southern Cooking (pp. 57–58).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-2500-604",
+          "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Provides Abby Fisher's 1881 phonetic dictation 'Jumberlie' (Mobile, AL oral form of jambalaya), proving unstressed vowel reduction and final -ee substitution in Southern vernacular.",
+          "reason": "Shows Simon-Jude Honnorat (1847, Tome II, p. 467) recording Provençal JAMBINETA ('djambinéte') as a stew made with young birds, without a crowd sense or jambalaia entry.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-601",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Shows Languedocien lexicographer Boissier de Sauvages (Nîmes, 1785, Tome II, p. 14) recorded JHIMBÊLÔTO ('leftover ragout') but not yet jambalaia/jambaraia.",
+          "reason": "Shows Boissier de Sauvages (1785, Tome second, p. 14) recording Languedocien JHIMBÊLÔTO [first E mark uncertain] for a lamb stew, with no link demonstrated.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-603",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Shows J.-T. Avril (1839) recorded jhimboula ('crumple, jumble') and chambard ('knock-kneed'), refuting an early Provençal chambard ('uproar') etymon.",
+          "reason": "Shows J.-T. Avril (1839, pp. 84, 248) recording CHEREVELIN ('charivari') and JHAMBOUNO ('hurdy-gurdy', a musical instrument), while chambard means 'bow-legged, knock-kneed'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-2500-609",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Documents New Orleans 'sherri-varries' (< charivari), a noisy custom at the marriage of a widow, printed in May 1843 (p. 229).",
           "witness_note": null
         },
         {
           "ref": "CLM-2500-002",
-          "relationship": "depends_on",
+          "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Supplies the pre-May 1856 New York minstrel text explicitly set in New Orleans ('in imitation of the western boatmen') that bridges riverboat and Northern print.",
+          "reason": "Documents Emmett's New York songster text ('in imitation of the western boatmen'), probably printed before 1858.",
           "witness_note": null
         },
         {
           "ref": "CLM-2500-003",
-          "relationship": "depends_on",
+          "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Bounds any Gulf Creole pathway by demonstrating that common-noun 'jamboree' first appears in June 1858 New York courtroom testimony rather than post-Civil War Southern print.",
+          "reason": "Shows jamboree already in general use in Brooklyn/New York in June 1858, conflicting with a post-Civil War northward spread.",
           "witness_note": null
         },
         {
           "ref": "CLM-2500-013",
-          "relationship": "qualifies",
+          "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Presents the convergent domestic English jam/jamber + -oree expressive-template pathway.",
+          "reason": "Evaluates De Vere's inconclusive 1872 suggestion connecting jamboree with jam alongside words having similar endings.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "95314b6512996f321e86574ea4b5b6fc0671b88b189f0ec20a979c5214e01551",
+      "content_fingerprint": "61ff5e60a47622f7884d23aa374ada7de496d5e5757c87c3916291dbba8e7abd",
       "revision_history": [
         {
           "revision": 1,
@@ -1855,6 +1924,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 un-swapping of CERT-2500-605 (Chailan p. 32) and CERT-2500-606 (Mistral p. 152) and alignment of 601 (Boissier de Sauvages) and 607 (May 1849, p. 161).",
           "content_fingerprint": "95314b6512996f321e86574ea4b5b6fc0671b88b189f0ec20a979c5214e01551"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "61ff5e60a47622f7884d23aa374ada7de496d5e5757c87c3916291dbba8e7abd"
         }
       ],
       "reviews": [
@@ -1912,27 +1988,27 @@
       "slug": "clm-2500-013",
       "case_slug": "jamboree",
       "headword": "jamboree",
-      "target_lexeme": "jamboree, n. (< jam / jamber + -oree / -aree expressive template)",
+      "target_lexeme": "jamboree, n. (De Vere's 1872 jam suggestion and words with similar endings)",
       "case_section": "5. Evaluating Origin Pathways, Folk-Myth Refutations, and Trap A–D Exclusions",
-      "short_label": "Domestic English jam/jamber + American -oree/-aree expressive-template hypothesis",
-      "statement": "English and provincial jam / jamb ('crush, tight crowd', cited by Schele De Vere 1872 and Wright EDD 1902 beside jamber 'stammer, jaw') combined with the productive antebellum American oxytonic /-əˈriː/ noisy-commotion template established by Mississippi Valley charivari -> sherri-varries / shevaree (Watson 1843; Bartlett 1848), jigamarees (1844), and minstrel jubilee (explicitly paired with jambaree in 1864) provides a structurally well-supported domestic morphological pathway—either independently or in convergence with riverboat jambalaya/jambaraia—for Emmett's 'Whoop, Jam-bo-ree!'.",
-      "rationale": "Primary antebellum scans confirm that trisyllabic/tetrasyllabic words in stressed -aree/-oree denoting boisterous revels and mock-serenades were already active in Mississippi Valley and New York theatrical speech before 1850, accounting directly for the oxytone stress pattern of jamboree.",
+      "short_label": "De Vere's 1872 suggestion connecting jamboree with jam alongside American words in -aree/-oree",
+      "statement": "De Vere suggested in 1872 that jamboree may come from jam. Other American words ended in a similar way, such as shevaree. This is possible but there is no direct evidence.",
+      "rationale": "Schele De Vere (1872, p. 611) suggested that jamboree 'may possibly come from the same root' as to jam, and antebellum American print includes words with similar endings such as sherri-varries / shevaree (1843, 1848) and jigamarees ('fancy trimmings', 1844); however, no primary text documents jamboree being formed from jam plus a suffix.",
       "type": "derivation",
-      "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "assessment": "inconclusive",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 130,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Pre-1850 American availability of both base stems (jam 'crowd, squeeze'; dialectal jamber 'jaw, chatter') and the final-stressed -aree/-oree noisy-gathering suffixal template (charivari/shevaree, jigamarees, jubilee).",
-        "does_not_establish": "Exclusive domestic coinage ruling out phonetic reinforcement from Lower Mississippi jambalaya / jambaraia.",
-        "remaining_uncertainty": "Whether Dan Emmett coined 'Whoop, Jam-bo-ree!' directly on the -oree/-aree template or remodeled a phrase heard among Ohio-Mississippi flatboatmen."
+        "establishes": "De Vere's 1872 suggestion ('may possibly come from the same root' as jam), dialectal verb/noun jam ('to squeeze tightly; to press together', Wright EDD 1905, p. 345), and pre-1858 American spellings ending in -aree/-varrie (sherri-varries 1843, jigamarees 1844, shevaree 1848).",
+        "does_not_establish": "That jamboree was coined from jam or by analogy with shevaree or jigamarees.",
+        "remaining_uncertainty": "Whether any pre-1858 source records an intermediate formation or explicit coinage linking jam to jamboree."
       },
       "limitations": [
-        "Expressive slang blends and rhyming/prosodic remodelings rarely leave explicit metalinguistic coinage testimony; domestic template formation and Gulf riverboat contact are mutually reinforcing rather than mutually exclusive."
+        "De Vere (1872, p. 611) offers 'may possibly come from the same root' without citing a crowd sense or suffix, Wright's EDD (1905, p. 345) does not gloss jam as 'to crowd', and the 1844 'jigamarees' quotation refers to garment trimmings without marking stress."
       ],
       "resolution_criteria": [
         "Locate Dan Emmett's surviving manuscript songbooks or pre-1850 riverboat diaries documenting intermediate forms (*jam-aree, *jamber-ee) or explicit glossing."
@@ -1942,76 +2018,69 @@
           "ref": "CERT-2500-902",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Records Schele De Vere's (1872, p. 611) earliest published etymological proposal linking jamboree to 'a jam—a crowd in close contact'.",
+          "reason": "Records Schele De Vere's (1872, p. 611) suggestion under Jam up that 'Jamboree, a row, a disturbance, may possibly come from the same root'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-702",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Documents British regional JAM / JAMB ('crowd, crush') and JAMBER ('stammer, jaw') in Wright's English Dialect Dictionary (Vol. III, 1902, p. 357, col. 1).",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Documents dialectal JAM / JAMB ('To squeeze tightly; to press together; to wedge; to bruise or crush by compression') in Wright's English Dialect Dictionary (Vol. III, 1905, p. 345, leaf n356).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-609",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Establishes Mississippi Valley assimilation of French charivari into 'sherri-varries' (1804–1805 New Orleans) in John Fanning Watson's 'Notitia of Incidents at New Orleans', The American Pioneer (May 1843, p. 229).",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Documents New Orleans 'sherri-varries' (a noisy custom at the marriage of a widow) in John Fanning Watson's The American Pioneer (May 1843, p. 229).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-610",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Documents widespread American 'CHARIVARI' ('mock serenade with kettles, tin horns, and shouting') in Bartlett's 1848 Dictionary of Americanisms.",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Records 'shevaree' as the common American pronunciation of CHARIVARI in Bartlett's 1848 Dictionary of Americanisms (pp. 74–75).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-704",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Attests pre-1850 American colloquial -aree productivity in 'cutting up all sorts of jigamarees' (New-Haven Daily Herald, New Haven, CT, Feb. 5, 1844, p. 2, col. 3).",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Attests 'ruffles and jigamarees all round it' (fancy garment trimmings) in the New-Haven Daily Herald (Feb. 5, 1844, p. 2, col. 2).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-107",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Shows contemporary variety writers pairing headline 'JUBILEE' directly with body text 'jambaree' in the August 6, 1864 New York Clipper.",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Shows an August 6, 1864 New York Clipper writer calling the same benefit a 'JUBILEE' in the heading and a 'jambaree' in the text.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-101",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Displays hyphenated prosodic segmentation 'WHOOP, JAM-BO-REE' in Emmett's pre-May 1856 boatman jig.",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Displays hyphenated 'WHOOP, JAM-BO-REE' in Emmett's boatman jig (probably printed before 1858).",
           "witness_note": null
         },
         {
           "ref": "CLM-2500-002",
-          "relationship": "depends_on",
-          "directness": "direct",
-          "reason": "Grounds the morphological analysis in the earliest verified minstrel refrain form.",
-          "witness_note": null
-        },
-        {
-          "ref": "CLM-2500-006",
-          "relationship": "depends_on",
+          "relationship": "qualifies",
           "directness": "contextual",
-          "reason": "Demonstrates ongoing prosodic pairing of jubilee and jambaree/jamboree during 1864 public-festival expansion.",
+          "reason": "Documents the undated songster printing 'WHOOP, JAM-BO-REE', probably before 1858.",
           "witness_note": null
         },
         {
           "ref": "CLM-2500-012",
-          "relationship": "qualifies",
+          "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Represents the companion Romance/Gulf Creole riverboat contact pathway capable of converging on the same -oree template.",
+          "reason": "Evaluates Buccini's inconclusive proposal deriving jamboree from jambalaya.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "e621597d6e319f88cde10c9443d0a02741df2daa1323d44b0d42a17efe66947d",
+      "content_fingerprint": "62ce2ef4caefda116e8dc8bd717821993c8b06163920ad7fe7731d7ec1a816c8",
       "revision_history": [
         {
           "revision": 1,
@@ -2026,6 +2095,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 alignment of CERT-2500-702 (p. 357), CERT-2500-609 (American Pioneer May 1843, p. 229), and CERT-2500-704 (New-Haven Daily Herald).",
           "content_fingerprint": "e621597d6e319f88cde10c9443d0a02741df2daa1323d44b0d42a17efe66947d"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "62ce2ef4caefda116e8dc8bd717821993c8b06163920ad7fe7731d7ec1a816c8"
         }
       ],
       "reviews": [
@@ -2083,90 +2159,91 @@
       "headword": "jamboree",
       "target_lexeme": "jambone, n. and jamboree, n. (card-table vs. general slang directionality)",
       "case_section": "3. Resolving Register Priority: Saloon Brawl vs. Euchre Card Table (`1862`) and Sea Shanty (`1913–1920`)",
-      "short_label": "Secondary gaming formation of euchre Jambone modeled on pre-existing jamboree",
-      "statement": "Standard French jambon (Académie Française 1835: strictly literal 'salted/smoked ham', 0 card-playing senses) and the 1855/1858 vs. March 1862 print chronology weigh against deriving general American jamboree from French jambon or euchre jambone; instead, Southern euchre players secondarily coined 8-point jambone (blending French jambon and English bone/ham-bone on the shared jam- onset) as a subordinate gaming partner to 16-point jamboree ('supreme celebration hand').",
-      "rationale": "Because general minstrel and saloon jamboree precedes the first euchre rules by four to seven years and French jambon lacks any card-game sense in standard French dictionaries, the direction of lexical transfer runs from saloon slang into card-table scoring rather than the reverse.",
+      "short_label": "Print-chronology priority of 1858 general slang jamboree over 1862 euchre terms; origin of jambone unknown",
+      "statement": "Jamboree is recorded as slang in 1858 and as a euchre term in 1862, so the card game is unlikely to be its source. The origin of jambone is unknown.",
+      "rationale": "Because jamboree is recorded as general slang in June 1858 four years before Meehan's 1862 euchre manual (where Meehan calls jambone 'of difficult etymology' on p. 64 and jamboree of 'unknown etymological deduction' on p. 74), the card term may have been taken from the slang word rather than the reverse, while the derivation of jambone remains unsettled.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 140,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Absence of card-game senses under French jambon (1835) and chronological priority of saloon jamboree (1858) over printed euchre jambone/jamboree (1862), supporting secondary analogical coinage of euchre jambone.",
-        "does_not_establish": "Complete impossibility of unrecorded pre-1855 New Orleans French/English gaming slang.",
-        "remaining_uncertainty": "Exact Southern riverboat or saloon milieu in which 8-point 'Jambone' and 16-point 'Jamboree' were paired between 1857 and March 1862."
+        "establishes": "Earlier print attestation of general slang jamboree (June 1858) than printed euchre jambone and jamboree (by May 1862), together with Meehan's explicit 1862 statements that both card terms had obscure origins and French jambon's culinary ('ham') meaning in 1835.",
+        "does_not_establish": "How jambone was coined (no source shows players blending French jambon with English bone), or oral card-room chronology prior to 1862.",
+        "remaining_uncertainty": "Origin of euchre jambone and whether pre-1862 oral gaming speech used either declaration before Meehan's manual."
       },
       "limitations": [
-        "Relies on negative controls in 1850/1857 Hoyle editions and standard French lexicography; regional Louisiana French gaming ephemera before 1862 remain sparsely digitized."
+        "Rests on the order of dated print attestations (1858 vs. 1862); omission from Bohn (1856 copy; notice 1850) and Anners (1857) does not prove how players spoke before 1862.",
+        "French jambon ('ham', 1835) has the same shape as jambone, but any link is a conjecture."
       ],
       "resolution_criteria": [
         "Locate pre-1855 Louisiana French or Mississippi steamboat gaming sources attesting 'jambon(e)' or 'jamboree' as a card-hand score if card-table priority is to be revived."
       ],
       "evidence": [
         {
-          "ref": "CERT-2500-611",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Verifies in the Dictionnaire de l'Académie française (6th ed., 1835, Tome II, p. 63, col. 3) that French jambon carries strictly culinary ('ham') senses.",
-          "witness_note": null
-        },
-        {
-          "ref": "CERT-2500-501",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Confirms absence of jambone/jamboree from Bohn's 1850 Euchre rules.",
-          "witness_note": null
-        },
-        {
-          "ref": "CERT-2500-502",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Confirms absence of jambone/jamboree from Henry F. Anners's 1857 Philadelphia Hoyle's Games (pp. 285–289).",
-          "witness_note": null
-        },
-        {
           "ref": "CERT-2500-503",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows Meehan (March 1862) treating 8-point 'Jambone' as a companion declaration alongside 16-point 'Jamboree'.",
+          "reason": "Shows Meehan (1862, pp. 64–65) calling Jambone 'a euphonic term, of difficult etymology' (p. 64) and awarding eight points (p. 65).",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-504",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows 16-point 'Jamboree' crowning the euchre scoring hierarchy at double the value of 'Jambone'.",
+          "reason": "Shows Meehan (1862, p. 74) calling 16-point Jamboree 'another musical sound of unknown etymological deduction'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-505",
-          "relationship": "supports",
+          "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Records W. B. Dick's (1866) testimony that euchre Jambone and Jamboree were 'of Southern origin'.",
+          "reason": "Records W. B. Dick's (1866, p. 82) statement that the inventors of Lap, Slam, Jambone, and Jamboree were unknown, reporting a general belief in their Southern origin.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-2500-611",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Shows in the Dictionnaire de l'Académie française (6th ed., 1835, Tome II, p. 63, col. 3) that French jambon means 'salted pork leg/shoulder, ham', with no card-game sense.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-2500-501",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Shows an 1856 Philadelphia copy of Bohn's New Hand-Book of Games (notice June 1850, pp. 378–380) without Jambone or Jamboree.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-2500-502",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Shows Henry F. Anners's 1857 Philadelphia Hoyle's Games (pp. 285–287) without Jambone or Jamboree.",
           "witness_note": null
         },
         {
           "ref": "CLM-2500-003",
           "relationship": "depends_on",
           "directness": "direct",
-          "reason": "Establishes general saloon count-noun currency in June 1858 prior to euchre codification.",
+          "reason": "Establishes general slang jamboree in print in June 1858 prior to the 1862 card manual.",
           "witness_note": null
         },
         {
           "ref": "CLM-2500-005",
           "relationship": "depends_on",
           "directness": "direct",
-          "reason": "Establishes the March 1862 print debut and post-1857 window of euchre Jambone and Jamboree.",
+          "reason": "Establishes the 1862 print debut (by May 4, 1862; preface March 1862) of euchre Jambone and Jamboree.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "cb77212645d46c6cc15e520d59ac163b8835fcaa1ef53b85daa05d09a1039678",
+      "content_fingerprint": "2426101e9aa45a5f37f8680227ee30f5de5e105ae28cddd637ed0fac5353aa03",
       "revision_history": [
         {
           "revision": 1,
@@ -2181,6 +2258,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 alignment of CERT-2500-611 (Tome II, p. 63, col. 3) and CERT-2500-502 (Anners 1857 Philadelphia Hoyle).",
           "content_fingerprint": "cb77212645d46c6cc15e520d59ac163b8835fcaa1ef53b85daa05d09a1039678"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "2426101e9aa45a5f37f8680227ee30f5de5e105ae28cddd637ed0fac5353aa03"
         }
       ],
       "reviews": [
@@ -2232,24 +2316,24 @@
       "slug": "clm-2500-015",
       "case_slug": "jamboree",
       "headword": "jamboree",
-      "target_lexeme": "jamboree, n. (proposed Scots bourach/bourie and Irish geamaire donors)",
+      "target_lexeme": "jamboree, n. (proposed Scots bourach/bourie and Irish geamaire/geamhaire comparisons)",
       "case_section": "5. Evaluating Origin Pathways, Folk-Myth Refutations, and Trap A–D Exclusions",
       "short_label": "Phonological evaluation weakening single-source Scots bourach and Irish geamaire proposals",
-      "statement": "Primary-lexicon audit of John Jamieson's Etymological Dictionary of the Scottish Language (1808, BOURACH 'confused heap, crowd' and BOURIE 'rabbit burrow') and Patrick S. Dinneen's Foclóir Gaedhilge agus Béarla (1904, Geamaire [ˈɟamˠəɾʲə] 'buffoon, wedding mummer, prattler' and Geamaireacht) leaves single-source Scots or Irish Gaelic derivations of jamboree phonologically unsubstantiated: Scots bourach/bourie lacks the initial /dʒæmb-/ syllable (*jam-bourie is unattested), while Irish geamaire carries initial stress, palatalized /ɟ/, and no bilabial stop /b/.",
-      "rationale": "Evaluating both scholarly dialect/Celtic proposals directly against their historical dictionaries shows substantive prosodic and segmental mismatches with oxytonic /ˌdʒæmbəˈriː/, rendering standalone derivation unlikely without labeling serious comparative conjectures folk myths.",
+      "statement": "Dictionary checks of John Jamieson's Etymological Dictionary of the Scottish Language (1808, BOURACH, sense 2 'A crowd, a ring, a circle' and sense 3 'A confused heap' on leaf n223, and BOURIE 'burrow' on leaf n224) and Patrick S. Dinneen's Foclóir Gaedhilge agus Béarla (1904, pp. 355–356, Geamaire 'one of the masked mummers who went to houses on the occasion of marriages' and Geaṁaire [Geamhaire], with dotted m, 'a prattler') leave single-word Scots or Irish derivations of jamboree unsupported: Scots bourach lacks the initial jam- syllable, and Irish geamaire and geamhaire contain no b.",
+      "rationale": "Checking both dictionaries directly shows that although Scots bourach includes the sense 'A crowd, a ring, a circle' and Irish Geamaire denotes a wedding mummer, bourach lacks the first syllable of jamboree (with no *jam-bourie compound on those pages) and Dinneen's Irish headwords have no b.",
       "type": "phonological",
       "assessment": "inconclusive",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 150,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Exact phonological and semantic profiles of Scots bourach/bourie (Jamieson 1808) and Irish geamaire/geamaireacht (Dinneen 1904), demonstrating missing onset /dʒæmb-/ in Scots and missing /-b-/ plus initial stress in Irish.",
-        "does_not_establish": "Categorical impossibility of minor secondary reinforcement by Irish-American mumming vocabulary in 1850s Bowery/Five Points slang.",
-        "remaining_uncertainty": "Whether any unrecorded 1840s–1850s Hiberno-English epenthetic form (*gambery / *jambery) bridged Irish geamaire toward the American -oree stress pattern."
+        "establishes": "Exact 1808 and 1904 dictionary senses and spellings of Scots bourach (leaf n223) / bourie (leaf n224) and Irish Geamaire ('mummer') / Geaṁaire ('prattler', pp. 355–356), showing the missing jam- syllable in Scots and missing b in Irish.",
+        "does_not_establish": "Complete impossibility of unrecorded dialectal blending, or the spoken stress and phonetics of Irish Geamaire (Dinneen prints no pronunciation).",
+        "remaining_uncertainty": "Whether any pre-1858 Scots compound *jam-bourie or Hiberno-English bridging form with -b- ever existed."
       },
       "limitations": [
         "Evaluates single-source donor viability on phonological and lexicographical grounds; per DRAgNEt scholarly register rules, weakened academic proposals are graded inconclusive rather than contradicted folk myths."
@@ -2262,20 +2346,20 @@
           "ref": "CERT-2500-701",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Verifies in Jamieson (1808, Vol. I) that Scots BOURACH ('crowd, ring') and BOURIE ('burrow') lack initial /dʒæm-/ and any attested *jam-bourie compound.",
+          "reason": "Verifies in Jamieson (1808, Vol. I) that Scots BOURACH (leaf n223, sense 2 'A crowd, a ring, a circle'; sense 3 'A confused heap') and BOURIE (leaf n224, 'burrow') lack initial jam-, with no *jam-bourie compound seen on those pages.",
           "witness_note": null
         },
         {
           "ref": "CERT-2500-703",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Verifies in Dinneen (1904, p. 355) that Irish Geamaire ('fool, mummer at a wedding') has initial stress and lacks medial bilabial /b/.",
+          "reason": "Verifies in Dinneen (1904, pp. 355–356) two distinct entries—Geamaire ('masked wedding mummer') and Geaṁaire / Geamhaire (dotted m, 'a prattler')—neither containing b.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "bfd30be767bbcca342a8c94fb1f0ad8202ec8da4caa73608cbdf65ae573ce677",
+      "content_fingerprint": "b72ce92c79cb934126573bc9555f57967af9b37a38e1b2ce82bed276908bbc79",
       "revision_history": [
         {
           "revision": 1,
@@ -2290,6 +2374,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 blind primary-ink audit confirming Jamieson (1808) Scots bourach and Dinneen (1904) Irish geamaire phonological boundaries.",
           "content_fingerprint": "bfd30be767bbcca342a8c94fb1f0ad8202ec8da4caa73608cbdf65ae573ce677"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "b72ce92c79cb934126573bc9555f57967af9b37a38e1b2ce82bed276908bbc79"
         }
       ],
       "reviews": [
@@ -2336,11 +2427,11 @@
       "rationale": "Primary-lexicon and archival checks prove that Krapf's Swahili dictionary (1882) postdates American jamboree by over twenty-five years and lacks -ree; Urdu jumhūr (Shakespear 1834) lacks -b- and is absent from Anglo-Indian Hobson-Jobson (1886/1903); Choctaw (Byington 1915) and Natick/Algonquian (Trumbull 1903) lack native /dʒ/ and /r/ phonemes (tracing the myth to Baden-Powell's Jan. 1920 Boys' Life remark); NSW Jamberoo (1848) was borrowed in reverse into 1889 Australian slang; and Zola Sohna's 1854 Cleveland witness was a 1936 WPA abstractor's paraphrase rather than 1854 newspaper text.",
       "type": "rebuttal",
       "assessment": "contradicted",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 160,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -2419,7 +2510,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "1d64dd187743133fee0a0746cf797a7896ab75d27f822d46bb8cad804526380d",
+      "content_fingerprint": "2d3ff42dc84e4d6dc15829423c0ad24a82d34613c4134b3f686d1e8af8281334",
       "revision_history": [
         {
           "revision": 1,
@@ -2434,6 +2525,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 realignment of CERT-2500-909 (Hobson-Jobson), CERT-2500-910 (Byington Choctaw + Trumbull), and CERT-2500-905 (Jan. 7, 1854 WPA abstractor paraphrase).",
           "content_fingerprint": "1d64dd187743133fee0a0746cf797a7896ab75d27f822d46bb8cad804526380d"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "2d3ff42dc84e4d6dc15829423c0ad24a82d34613c4134b3f686d1e8af8281334"
         }
       ],
       "reviews": [
@@ -2494,11 +2592,11 @@
       "rationale": "Checking physical volume title pages, issue mastheads, and Foreign Office series bounds eliminates every catalog-induced chronological mirage between 1835 and 1857 that would otherwise distort the 1855–1858 emergence baseline.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 170,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -2556,7 +2654,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "4aefd32bab899320505bbb80dc5882e4c26a9a1436a39ccd225e42f86c362c10",
+      "content_fingerprint": "00bfc364eac5ba1c6996680fbbf2e73247a9e236a84a222c886fb7e0b7740de4",
       "revision_history": [
         {
           "revision": 1,
@@ -2571,6 +2669,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 alignment of exact printed pages and archival descriptions across CERT-2500-951, 952, 953, 962, and 203.",
           "content_fingerprint": "4aefd32bab899320505bbb80dc5882e4c26a9a1436a39ccd225e42f86c362c10"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "00bfc364eac5ba1c6996680fbbf2e73247a9e236a84a222c886fb7e0b7740de4"
         }
       ],
       "reviews": [
@@ -2625,11 +2730,11 @@
       "rationale": "Direct ink inspection confirms that 100% of machine-indexed tokens of jamboree/jamborees prior to 1850–1855 are OCR character-segmentation hallucinations or unrelated proper names.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 180,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -2694,7 +2799,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "00e908f92928cc54df918b2e152fb1b5cf17b149aedb349a9635ee51946bc849",
+      "content_fingerprint": "3b7eac2896d0d267acc2936623a0cc3bb48d97dd13af0bb6db6720687a8eaaf2",
       "revision_history": [
         {
           "revision": 1,
@@ -2709,6 +2814,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 alignment of CERT-2500-312 (Dr. Wickey's ad, p. 4) and CERT-2500-954 (Shelburne, NS, May 1894, p. 503).",
           "content_fingerprint": "00e908f92928cc54df918b2e152fb1b5cf17b149aedb349a9635ee51946bc849"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "3b7eac2896d0d267acc2936623a0cc3bb48d97dd13af0bb6db6720687a8eaaf2"
         }
       ],
       "reviews": [

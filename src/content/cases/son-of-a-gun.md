@@ -139,6 +139,6 @@ Independent inspection of the nine staged WebP proof plates caught three concret
 
 Two of the three Pass 1 transient Library of Congress timeouts resolved on Pass 2 retry via Vigrid:
 
-- `CERT-12300-112` (*New-York Tribune*, March 3, 1912, p. 16): retrieved and masthead OCR verified.
-- `CERT-12300-113` (*The Nome Daily Nugget*, March 14, 1912, p. 3): retrieved and masthead OCR verified.
-- `CERT-12300-115` (*Weekly Calaveras Chronicle*, April 20, 1867, p. 4): timed out on Vigrid retry; retained as external reference pending future plate recovery.
+- `CERT-12300-112` (*New-York Tribune*, March 3, 1912, Part II, p. 2, col. 2 [NDNP seq. 16]): primary scan plated and ink verified (`overboard`, `'Drown, you son of a gun, drown!'`).
+- `CERT-12300-113` (*The Nome Daily Nugget*, March 14, 1912, p. 3, col. 2): primary scan plated and ink verified.
+- `CERT-12300-115` (*Weekly Calaveras Chronicle*, April 20, 1867, p. 4, col. 2): seq. 1 masthead and seq. 4, col. 2 primary ink recovered, verified, and plated.

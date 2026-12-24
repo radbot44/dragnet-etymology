@@ -5,7 +5,7 @@
   "case_number": "Case 1300",
   "target_id": "TGT-038",
   "headword": "moolah",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-23",
   "summary_note": "Claim-level evidence ledger for Case 1300 (moolah): separates 1936-1941 monetary diffusion, 1943 'Moo' and 12 October 1943 'mazoola' antedating, and Fiddler & Shelton stage-Pidgin prosopography from oral stage-patter transmission and competing mazoola/donor hypotheses.",
   "claims": [
     {
@@ -20,11 +20,11 @@
       "rationale": "Verified witnesses in the Burlington Daily Times-News (15 Feb 1939), St. Louis Post-Dispatch (19 Feb 1939, 22 Feb 1940), The New Yorker (23 Dec 1939), Motion Picture Daily (23 May 1940), Cumberland News, Screenland, Variety (Apr–May 1941), Down Beat (May–Dec 1941), Newsweek, and Atlanta Constitution trace rapid Broadway-to-national diffusion.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -152,7 +152,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "99d5b6b2201cd2a90abb8712555f9a1640ca596746ac96312fa525f3e7d38877",
+      "content_fingerprint": "12d09d8308a868a9f8a85065f82960ac3ea70c5fc0887370855bf07b87f673d4",
       "revision_history": [
         {
           "revision": 1,
@@ -167,6 +167,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Aligned case_section with Section 5 and added 15 Feb. 1939 Winchell Daily Times-News scan (CERT-1300-078), 23 Dec. 1939 O'Hara New Yorker 'moola' debut (CERT-1300-080), and differentiated 15 Dec. 1941 Down Beat p. 4 witness (CERT-1300-038).",
           "content_fingerprint": "99d5b6b2201cd2a90abb8712555f9a1640ca596746ac96312fa525f3e7d38877"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "12d09d8308a868a9f8a85065f82960ac3ea70c5fc0887370855bf07b87f673d4"
         }
       ],
       "reviews": [
@@ -249,17 +256,17 @@
       "rationale": "Explicit source-relationship mapping prevents double-counting paired microfilm and index records as independent historical witnesses.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Exact witness count after collapsing 8 duplicate/analytical pairs and verifying the 23 December 1911 Variety issue boundary.",
-        "does_not_establish": "Any new lexical attestation beyond the primary member of each pair.",
-        "remaining_uncertainty": "None; issue covers and page coordinates are verified in the bound scans."
+        "establishes": "Exact witness count after collapsing 7 duplicate/analytical groups and verifying leaf differentiations CERT-1300-038 (15 Dec 1941 Down Beat p. 4) and CERT-1300-027 (23 Dec 1911 Variety).",
+        "does_not_establish": "Any new lexical attestation beyond the primary member of each pair or group.",
+        "remaining_uncertainty": "CERT-1300-076 remains pending direct LoC scan re-verification due to HTTP 403; all IA bound-volume leaves are verified."
       },
       "limitations": [
         "Applies to internal ledger witness counting across paired records."
@@ -268,7 +275,7 @@
       "evidence": [
         {
           "ref": "CERT-1300-001",
-          "relationship": "supports",
+          "relationship": "contextualizes",
           "directness": "direct",
           "reason": "Primary record for Mencken (1936) negative control, duplicated by CERT-1300-067.",
           "witness_note": "Same 1936 Mencken 4th ed. witness as CERT-1300-067."
@@ -356,11 +363,53 @@
           "directness": "direct",
           "reason": "Verifies Fiddler & Shelton Variety advertisement on p. 88 (leaf n193) belongs to Vol. 25, No. 3 (23 Dec 1911).",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-1300-038",
+          "relationship": "qualifies",
+          "directness": "direct",
+          "reason": "Differentiates 15 Dec 1941 Down Beat p. 4, col. 1 (Bob Locke Jack Teagarden 'coining moola' item, leaf n3) from same-issue p. 33 CERT-1300-040 and 1 May 1941 p. 9 CERT-1300-020.",
+          "witness_note": "Distinct same-issue witness alongside CERT-1300-040."
+        },
+        {
+          "ref": "CERT-1300-069",
+          "relationship": "qualifies",
+          "directness": "direct",
+          "reason": "Analytical summary record for 1943–1944 mazoola printings, grouped with CERT-1300-076 and CERT-1300-081 to prevent double-counting.",
+          "witness_note": "Analytical companion to CERT-1300-076 and CERT-1300-081."
+        },
+        {
+          "ref": "CERT-1300-076",
+          "relationship": "qualifies",
+          "directness": "direct",
+          "reason": "12 Oct 1943 Washington Evening Star AP mazoola record mapped against analytical record CERT-1300-069 (pending LoC HTTP 403 scan re-verification).",
+          "witness_note": "Mapped with CERT-1300-069."
+        },
+        {
+          "ref": "CERT-1300-081",
+          "relationship": "qualifies",
+          "directness": "direct",
+          "reason": "7 Nov 1944 Victoria Daily Times (p. 8, col. 3) Canadian Press mazoola record mapped against analytical record CERT-1300-069.",
+          "witness_note": "Mapped with CERT-1300-069."
+        },
+        {
+          "ref": "CERT-1300-020",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "The May 1941 issue distinguishes an earlier item from the December example.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-1300-040",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Page 33 of the December issue is separate from the item on page 4.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "54139e1a702456247296d7ddf412ac24c77de3b56bb61a95ed34fae9f4936ba8",
+      "content_fingerprint": "2578b7dcc36e64c2216b68a2258d3a6f55d5dd2968880d31c694db7ee40e8788",
       "revision_history": [
         {
           "revision": 1,
@@ -375,6 +424,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Aligned case_section with Section 1, scrubbed internal jargon, and reflected leaf differentiation on CERT-1300-067 (leaf n812), CERT-1300-047 (leaf n164), and CERT-1300-038 (15 Dec. 1941 Down Beat p. 4).",
           "content_fingerprint": "54139e1a702456247296d7ddf412ac24c77de3b56bb61a95ed34fae9f4936ba8"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "2578b7dcc36e64c2216b68a2258d3a6f55d5dd2968880d31c694db7ee40e8788"
         }
       ],
       "reviews": [
@@ -443,11 +499,11 @@
       "rationale": "Calibrating against OED3's July 2023 update prevents claiming an OED3 antedating on 'moo, n.2' while preserving the verified jazz-press witnesses.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -477,7 +533,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "8dcd9af7ca95b35af74f8070d3fb0a577229af7fcd7ceed6f493f4222abea833",
+      "content_fingerprint": "82e6618afa827c4e7cdfd6cf0dd21e0d68f2355c5874ee565e0449687cfa3805",
       "revision_history": [
         {
           "revision": 1,
@@ -492,6 +548,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Aligned case_section with moolah.md Section 5 heading.",
           "content_fingerprint": "8dcd9af7ca95b35af74f8070d3fb0a577229af7fcd7ceed6f493f4222abea833"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "82e6618afa827c4e7cdfd6cf0dd21e0d68f2355c5874ee565e0449687cfa3805"
         }
       ],
       "reviews": [
@@ -538,11 +601,11 @@
       "rationale": "Library of Congress IIIF inspection verifies 'mazoola' in print on 12 October 1943 (CERT-1300-076), followed by 14 May 1946 Lethbridge Herald usage (CERT-1300-077).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -600,7 +663,7 @@
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "7b16a766d6abf3810a5213550a7a21e6dad25fc9f2b760076af951ecc3a5bdcd",
+      "content_fingerprint": "da4a009a3746a451e49c6ee74bd7a61a66a3424dc31cccfe1f486ba88e1a58c7",
       "revision_history": [
         {
           "revision": 1,
@@ -615,6 +678,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Aligned case_section with Section 4 and added standalone 7 Nov. 1944 Victoria Daily Times certificate CERT-1300-081.",
           "content_fingerprint": "7b16a766d6abf3810a5213550a7a21e6dad25fc9f2b760076af951ecc3a5bdcd"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "da4a009a3746a451e49c6ee74bd7a61a66a3424dc31cccfe1f486ba88e1a58c7"
         }
       ],
       "reviews": [
@@ -693,11 +763,11 @@
       "rationale": "Variety and Billboard notices (1908–1936) verify the active career of 'Chinese Harry Fiddler' (Fiddler & Shelton), matching the demographic and act profile ('a colored vaudeville team, one of whom played \"Chinese\"') in CERT-1300-025; however, because CERT-1300-025 names no performers and Variety's 1905–1940 corpus records zero 'mulah'/'moolah' tokens in their act reviews (CLM-1300-008), the prosopographical identification remains 'partially_supported'.",
       "type": "historical_context",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -778,7 +848,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "98d9eabeea275c1d1b6a680f17b98dd4bdefe3b401b5808eb6949e29543110e4",
+      "content_fingerprint": "f87ebd3bb28550dc5930f2b791e124fc8f885274d3f86e1d6e13cfa03106cd3f",
       "revision_history": [
         {
           "revision": 1,
@@ -800,6 +870,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Aligned case_section with Section 3, corrected CERT-1300-032 column (p. 12, col. 3), and corrected Variety negative-control boundary from 'prior to July 1937' to 'prior to 23 April 1941'.",
           "content_fingerprint": "98d9eabeea275c1d1b6a680f17b98dd4bdefe3b401b5808eb6949e29543110e4"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "f87ebd3bb28550dc5930f2b791e124fc8f885274d3f86e1d6e13cfa03106cd3f"
         }
       ],
       "reviews": [
@@ -894,11 +971,11 @@
       "rationale": "The contemporary February 1936 attribution is prosopographically corroborated by Fiddler & Shelton's touring career and fits the word's Broadway/Winchell/Variety diffusion trajectory.",
       "type": "transmission",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -951,7 +1028,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a1337267c31e536cf52a6865ea1da5a555050c05d7d37be3df49abd10878ecc9",
+      "content_fingerprint": "c7057b85d038dbc7a38c58c3d5645c09de80b8e73cf8121d0ab0a0384231ab10",
       "revision_history": [
         {
           "revision": 1,
@@ -973,6 +1050,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Aligned case_section with Section 3, corrected Variety negative-control boundary from 'pre-July 1937' to 'pre-23 April 1941', and linked Mario Pei / William Safire 'Chuck Green' competing attribution (CERT-1300-079).",
           "content_fingerprint": "a1337267c31e536cf52a6865ea1da5a555050c05d7d37be3df49abd10878ecc9"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "c7057b85d038dbc7a38c58c3d5645c09de80b8e73cf8121d0ab0a0384231ab10"
         }
       ],
       "reviews": [
@@ -1025,11 +1109,11 @@
       "rationale": "Chronological order removes any barrier to 'mazuma' × 'moolah' blending (and rules out deriving 1936 'moolah' from 1943 'mazoola'), but expressive '-oola' suffixation on 1900s 'mazuma' requires no second donor.",
       "type": "derivation",
       "assessment": "inconclusive",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1068,7 +1152,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "4b166143333c0ca622f3aa15b5e5ef9e101020838a38389568b22f04e3802194",
+      "content_fingerprint": "a93c52182bbc6d7581828fff7536fae1441044c77131485c1e95bda8b4a18a85",
       "revision_history": [
         {
           "revision": 1,
@@ -1083,6 +1167,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Aligned case_section with Section 4 and calibrated O. Henry Whirligigs print date (1917 Garden City impression of 1910 edition).",
           "content_fingerprint": "4b166143333c0ca622f3aa15b5e5ef9e101020838a38389568b22f04e3802194"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "a93c52182bbc6d7581828fff7536fae1441044c77131485c1e95bda8b4a18a85"
         }
       ],
       "reviews": [
@@ -1131,11 +1222,11 @@
       "rationale": "Absence across turf papers, Broadway trade weeklies, and underworld glossaries (Matsell, Hotten, Farmer & Henley, Irwin, Ersine, Rose, Weseen, Mencken 1936, Maurer 1940) bounds 'moolah' as a mid-1930s innovation.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1245,7 +1336,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "8a0777f10dd607d0cd5b7c7857906657efb282c292320df82475bed287a7c6eb",
+      "content_fingerprint": "0e86f51afe15ad705115fe5026be8e584a6bb2da7cd7aec4b983a30a2f0331c5",
       "revision_history": [
         {
           "revision": 1,
@@ -1260,6 +1351,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Aligned case_section with Section 2 and updated imprint descriptions on CERT-1300-060 (c. 1877 Worthington stereotype reissue) and CERT-1300-075 (Velázquez copyright 1900, p. 456).",
           "content_fingerprint": "8a0777f10dd607d0cd5b7c7857906657efb282c292320df82475bed287a7c6eb"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "0e86f51afe15ad705115fe5026be8e584a6bb2da7cd7aec4b983a30a2f0331c5"
         }
       ],
       "reviews": [
@@ -1320,21 +1418,21 @@
       "target_lexeme": "moolah, n.",
       "case_section": "4. Convergent Phonology, Mazoola Chronology, and Evaluated Donors",
       "short_label": "Weakness or refutation of Irish, Chinook Jargon, Fijian, Romani, Shelta, Sanskrit, and Islamic mullah etymologies",
-      "statement": "Primary dictionary inspections contradict or severely weaken proposals deriving monetary 'moolah' from Irish 'moll'/'moll-achd' (Cassidy), Chinook Jargon 'moola' ('sawmill'), Fijian 'lavo', Romani, Shelta, Sanskrit 'mūlya', British dialect 'mool', or Islamic 'moolah' ('religious scholar').",
-      "rationale": "Audited donor lexicons either lack the alleged form entirely (Cassidy's pseudo-Irish '*moll-achd') or carry unrelated meanings ('sawmill', 'soil', 'scholar') with zero semantic or social bridge to 1930s New York slang.",
+      "statement": "Primary dictionary inspections contradict or severely weaken proposals deriving monetary 'moolah' from Daniel Cassidy's proposed Irish '*moll óir' ('mol'/'moll'), Chinook Jargon 'moola' ('sawmill'), Fijian 'lavo', Romani, Shelta, Sanskrit 'mūlya', British dialect 'mool', or Islamic 'moolah' ('religious scholar').",
+      "rationale": "Audited lexicons either lack the alleged donor compound entirely (Cassidy's unattested Irish '*moll óir', despite Dinneen 1927 s.v. mol noting 'airgead 'na mhol', 'money in heaps'), carry unrelated meanings ('sawmill', 'mould/soil', 'pewter', 'scholar'), or—where value/money semantics exist (Anglo-Romani 'moll' 'worth', Sanskrit 'mūlya' 'price, worth, wages, capital')—lack any attested disyllabic form or historical transmission pathway into 1930s American slang.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Absence of lexical or semantic support in primary dictionaries for eight proposed foreign/dialect etymologies of 'moolah'.",
+        "establishes": "Absence of an attested Irish compound '*moll óir' and absence of lexical or historical transmission support across eight proposed foreign/dialect etymologies of 'moolah'.",
         "does_not_establish": "Absolute impossibility of secondary punning once 'moolah' entered general slang.",
-        "remaining_uncertainty": "None regarding the non-existence of Cassidy's unattested Irish compound in O'Reilly and Dinneen."
+        "remaining_uncertainty": "None regarding the non-existence of Cassidy's unattested Irish compound '*moll óir' in O'Reilly and Dinneen."
       },
       "limitations": [
         "Dictionary checks evaluate documented donor meanings rather than hypothetical unrecorded bilingual puns."
@@ -1352,14 +1450,14 @@
           "ref": "CERT-1300-051",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows Dinneen (1904) 'moll' lacks any monetary sense or '*moll-achd' form.",
+          "reason": "Shows Dinneen (1904, pp. 494–495, 534) enters 'mol' ('beam, shaft; heap; flock') with no standalone 'moll' headword and zero '*moll óir' compound.",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-052",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Confirms Dinneen's 1927 revised edition likewise lacks any monetary 'moolah' donor.",
+          "reason": "Shows Dinneen (1927, pp. 758, 822 s.v. 'mol') notes 'airgead 'na mhol' ('money in heaps') under 'mol', but lacks any compound '*moll óir' or pathway to American 'moolah'.",
           "witness_note": null
         },
         {
@@ -1401,7 +1499,7 @@
           "ref": "CERT-1300-056",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows Borrow (1874) 'mollauvis' denotes 'pewter/lead', not money.",
+          "reason": "Shows Borrow (1874, p. 67) 'mollauvis' denotes 'pewter' (not money), alongside 'mol' ('wine') and p. 69 'mullo' ('dead').",
           "witness_note": null
         },
         {
@@ -1415,7 +1513,7 @@
           "ref": "CERT-1300-058",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Confirms Leland (1882) Romani vocabularies lack 'moolah'.",
+          "reason": "Confirms Shelta vocabulary ('Shelta, the Tinkers' Talk', Leland 1882, pp. 366–367, giving 'Gorheid = Money') lacks 'moolah'.",
           "witness_note": null
         },
         {
@@ -1436,7 +1534,7 @@
           "ref": "CERT-1300-074",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows Sanskrit 'mūlya' in Monier-Williams (1899 Oxford Clarendon Press ed., p. 827, col. 2) had no American slang bridge.",
+          "reason": "Shows Sanskrit 'mūlya' in Monier-Williams (1899 Oxford ed., p. 827, col. 1; Delhi reprint), while glossed 'original value, price, worth, wages, capital', lacks any historical transmission pathway into 1930s American slang.",
           "witness_note": null
         },
         {
@@ -1484,7 +1582,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "8b1cdb3d9439218f31c55e7d241e99d121c433945e217501d45f8bc329b613dd",
+      "content_fingerprint": "c1ed84482a809bb5040b94664bb44af49e8c7a6d000931ba048032ecc1fb377e",
       "revision_history": [
         {
           "revision": 1,
@@ -1499,6 +1597,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Aligned case_section with Section 4, updated CERT-1300-057 (p. 54 'sunakái'), 059 (MacRitchie p. 357), 074 (1899 Oxford p. 827), and 046 (p. 141), and added CERT-1300-082 (Meyer 1909) and CERT-1300-079 (Pei/Safire 2003).",
           "content_fingerprint": "8b1cdb3d9439218f31c55e7d241e99d121c433945e217501d45f8bc329b613dd"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "c1ed84482a809bb5040b94664bb44af49e8c7a6d000931ba048032ecc1fb377e"
         }
       ],
       "reviews": [
@@ -1577,24 +1682,24 @@
       "target_lexeme": "moolah, n.",
       "case_section": "2. Testing the \"c. 1920\" Claim Across 14,000+ Periodical Issues and Eight Slang Lexicons",
       "short_label": "Quarantine of Shriner Moolah Temple proper names, OCR ghosts, and misdated bound serials",
-      "statement": "Apparent pre-1936 and misdated hits in Oakland (1915, 1920), Billboard/Variety (1921, 1922, 1926, 1940), Daily Racing Form (1922), Boston/Chicago (1935), Cumberland (1940), and IA bound serials (Collier's, Rotunda, Post-Gazette) represent St. Louis Moolah Temple proper names, OCR misreads, or mis-cataloged post-1941 issues.",
-      "rationale": "Page-scan verification isolates proper nouns ('Moolah Temple'), racehorse/surname typos ('MISS BEULAH', 'Mulah'), and bound-volume catalog date errors.",
+      "statement": "Fifteen audited false-positive or misdated search hits across Oakland (1915, 1920), Billboard/Variety (1921, 1922, 1926, 1940), Daily Racing Form (1922), Boston/Chicago (1935), Scholastic (1939), Cumberland/St. Louis (1940), and IA bound serials (Collier's, Rotunda, Post-Gazette) separate cleanly into 6 dirty-OCR misreads, 4 St. Louis Moolah Temple proper nouns, 2 non-monetary printed expressions, and 3 genuine post-1941 monetary uses carrying early IA catalog misdates.",
+      "rationale": "Primary page-scan verification separates the 15 linked exclusions into four distinct mechanisms: 6 broken-type OCR ghosts of non-moolah words (043 'Millah', 014 'smooth', 007 'MISS BEULAH', 015 'see Tallulah', 016 'social', 009 'Lighter Moods'), 4 Shriner 'Moolah Temple' proper nouns (005, 006, 044, 049), 2 non-monetary printed expressions (048 'Pondero mulah giva' stage gibberish; 010 'moo-moo circuit' summer-stock slang), and 3 genuine post-1941 monetary uses mis-indexed under early catalog years (011 Jan. 24, 1942 Collier's stamped 1905; 012 Dec. 8, 1948 Rotunda stamped 1920; 013 July 16, 1959 Pittsburgh Post-Gazette stamped 1939).",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Exclusion of fourteen proper-name homographs, OCR errors, and catalog-misdated serials from monetary 'moolah' chronology.",
-        "does_not_establish": "Any positive monetary attestation.",
-        "remaining_uncertainty": "None; each excluded token is verified on its primary page or issue masthead."
+        "establishes": "Exclusion of fifteen audited records (6 dirty-OCR ghosts, 4 Shriner proper nouns, 2 non-monetary homographs/expressions, and 3 catalog-misdated post-1941 monetary printings) from pre-1936 monetary 'moolah' chronology.",
+        "does_not_establish": "Any pre-1936 positive monetary attestation.",
+        "remaining_uncertainty": "None; each of the fifteen excluded records is verified on its primary page scan or issue masthead."
       },
       "limitations": [
-        "Applies strictly to the fourteen audited false-positive records."
+        "Applies strictly to the fifteen audited false-positive and catalog-misdated records."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -1602,28 +1707,28 @@
           "ref": "CERT-1300-043",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 27 Dec 1915 Oakland Tribune OCR 'Mr. MUlah' as a broken-type misread of printed dialect surname 'Mr. Millah'.",
+          "reason": "Identifies 27 Dec 1915 Oakland Tribune (p. 5, col. 6, 'Virginian Bets On Race; Never Again!') OCR 'Mr. MUlah' as a broken-type misread of printed dialect surname 'Mr. Millah'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-014",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 13 Jan 1920 Oakland Tribune OCR 'moola' (p. 3, col. 2) as a broken-type misread of printed 'Just smooth, comfortable relief'.",
+          "reason": "Identifies 13 Jan 1920 Oakland Tribune (p. 3, col. 1, Podolax ad) OCR 'moola' as a broken-type misread of printed 'Just smooth, comfortable relief'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-005",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 17 Sep 1921 Billboard 'Moolah Temple' (p. 109, col. 3) as St. Louis's Shriner fraternal venue.",
+          "reason": "Identifies 17 Sep 1921 Billboard 'Moolah Temple' (p. 109, col. 2) as St. Louis's Shriner fraternal venue.",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-007",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 6 Jul 1922 Daily Racing Form OCR '4 mULAH' as broken-type ink for two-year-old filly 'MISS BEULAH'.",
+          "reason": "Identifies 6 Jul 1922 Daily Racing Form (p. 7, 2nd Race col. 2 below MACBETH) OCR '4 mULAH' as broken-type ink for two-year-old filly 'MISS BEULAH'.",
           "witness_note": null
         },
         {
@@ -1637,14 +1742,14 @@
           "ref": "CERT-1300-044",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 22 May 1926 Billboard 'Potentate Moola' (p. 60) as a Shriner band march title.",
+          "reason": "Identifies 22 May 1926 Billboard 'Potentate Moola' (p. 60, col. 2) as a Shriner band march title.",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-015",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 7 Feb 1935 Boston Evening American OCR 'to Mulah' as a broken-type misread of 'to see Tallulah' [Bankhead].",
+          "reason": "Identifies 7 Feb 1935 Boston Evening American (Second Section, col. 8) OCR 'to Mulah' as a broken-type misread of 'to see Tallulah' [Bankhead].",
           "witness_note": null
         },
         {
@@ -1665,14 +1770,14 @@
           "ref": "CERT-1300-009",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 12 Jan 1940 Cumberland News OCR 'Lighter Moola' as a broken-type misread of thoroughbred racehorse 'Lighter Moods'.",
+          "reason": "Identifies 12 Jan 1940 Cumberland News (p. 14, col. 3) OCR 'Lighter Moola' as a broken-type misread of thoroughbred racehorse 'Lighter Moods'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-049",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Identifies 22 Feb 1940 St. Louis Post-Dispatch (p. 11B) capitalized 'Moolah Temple' as the Shriner lodge in the same issue as Winchell's 'moo-lah'.",
+          "reason": "Identifies 22 Feb 1940 St. Louis Post-Dispatch (p. 11B, col. 4) capitalized 'Moolah Temple' as the Shriner lodge in the same issue as Winchell's p. 2C 'moo-lah'.",
           "witness_note": null
         },
         {
@@ -1686,27 +1791,27 @@
           "ref": "CERT-1300-011",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes '1905' founding-year catalog misdate on Collier's Vol. 109 (printed header January 24, 1942).",
+          "reason": "Exposes '1905' founding-year catalog misdate on genuine post-1941 monetary 'moola' in Collier's Vol. 109 (p. 54, col. 1, leaf n223; printed header January 24, 1942).",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-012",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes '1920' IA catalog misdate on Longwood College's The Rotunda (printed header December 8, 1948).",
+          "reason": "Exposes '1920' IA catalog misdate on genuine post-1941 monetary 'moola' in Longwood College's The Rotunda (p. 2, col. 4; printed header December 8, 1948).",
           "witness_note": null
         },
         {
           "ref": "CERT-1300-013",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes '1939' IA catalog misdate on the 16 July 1959 Pittsburgh Post-Gazette.",
+          "reason": "Exposes '1939' IA catalog misdate on genuine post-1941 monetary 'moolah' in the 16 July 1959 Pittsburgh Post-Gazette.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "2a7b7b0bcc970581e45be301d13d81b3b27195eeff5c7729d3edfea04422b7ee",
+      "content_fingerprint": "03d88cf840a08eb1c00a8d911a3480445a5275cd882e05199279fe1b2ad6717b",
       "revision_history": [
         {
           "revision": 1,
@@ -1721,6 +1826,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Aligned case_section with Section 2, corrected coordinates on CERT-1300-016 (col. 1), 048 (p. 26-E), and 010 (col. 4), and replaced misclassified 'proper name' descriptions on OCR ghosts CERT-1300-043, 014, 015, 016, 048, and 009.",
           "content_fingerprint": "2a7b7b0bcc970581e45be301d13d81b3b27195eeff5c7729d3edfea04422b7ee"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "03d88cf840a08eb1c00a8d911a3480445a5275cd882e05199279fe1b2ad6717b"
         }
       ],
       "reviews": [

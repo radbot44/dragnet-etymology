@@ -5,7 +5,7 @@
   "case_number": "Case 10800",
   "target_id": "TGT-036",
   "headword": "hullabaloo",
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-23",
   "summary_note": "Ten cryptographically fingerprinted, independently Red-Team-reviewed claims covering all 72 primary-verified citations for hullabaloo (Case 10800): 7-lexicon pre-1825 negative ceiling and 6 Trap A–C shields, June 1760 British Magazine serial editio princeps (-2 calendar years vs. OED 1762), 5-edition Smollett collation exposing the 1848 Roscoe/Bohn origin of OED's 'hollo-ballo' ghost, 1818–1828 British consolidation to canonical hullabaloo, 1833–1899 transatlantic diffusion, July 1843 lifetime Hood interjection antedating (-2 calendar years), 1884 Needham finite verb 'hullaballoed' antedating (-52 calendar years vs. OED 1936), 1892–1894 collegiate cheer evolution, Northern shouting-cry labial reduplication synthesis, and primary-scan rebuttals of Jamieson's 1825 'ho là bas loup', Gaelic 'ullaloo', and Anglo-Indian 'hallā bol' myths.",
   "claims": [
     {
@@ -15,22 +15,22 @@
       "headword": "hullabaloo",
       "target_lexeme": "hullabaloo / hollowballoo",
       "case_section": "2. Pre-1825 Lexicon Ceiling (0x) and Quarantine of Digital Corpus Mirages",
-      "short_label": "1611–1808 dictionary negative ceiling (0x across 7 benchmark lexicons) and primary-scan falsification of 6 Trap A–C corpus mirages",
-      "statement": "Alphabetical page inspection across seven French-English, cant, general, provincial, and Scottish dictionaries from Cotgrave (1611) through Jamieson's 1808 first edition yields zero entries for hollowballoo or hullabaloo, while six candidate pre-1760 or anomalous digital hits fail physical-ink audit as catalog misdatings (1852 and c. 1889/1892), literal 'hollow ball(s)' physics collocations (1727 and 1754), a surname pun ('Hullaballou', 1921), and a racehorse proper name ('Hullabaloo', 1922).",
-      "rationale": "Direct signature and leaf verification proves that pre-1760 print hits are OCR/phonetic collisions with literal 'hollow ball(s)' and that even Grose (1785, 1787) and Jamieson (1808 1st ed.) omitted Smollett's northernism prior to 1825.",
+      "short_label": "Zero headwords hollowballoo/hullabaloo at HOL and HUL across 7 named books (1611–1808), plus 6 rejected digital hits",
+      "statement": "Inspection of the HOL and HUL alphabetical positions across seven named French-English, cant, general, provincial, and Scottish dictionaries from Cotgrave (1611) through Jamieson's 1808 first edition—Cotgrave (1611, CERT-10800-301), B. E. ([c. 1699], CERT-10800-302), Bailey (1721, CERT-10800-303), Johnson (1755, CERT-10800-304), Grose (1785 & 1787, CERT-10800-305, CERT-10800-306), and Jamieson (1808 Vol. I, CERT-10800-307)—finds zero headword entries for hollowballoo or hullabaloo (spellings under HAL or HIL were not systematically checked), while six candidate digital hits fail physical-ink checks as catalog misdatings (August 1852 and late-Victorian December 1889 or later), literal 'hollow ball(s)' physics collocations (1727 and 1754), a surname pun ('Hullaballou', 1921), and a racehorse proper name ('Hullabaloo', 1922).",
+      "rationale": "Direct signature and leaf verification at both HOL and HUL across all seven 1611–1808 dictionaries shows that none enters hollowballoo or hullabaloo as a headword (which bounds only what those books record, not unspoken usage) and that the six inspected pre-1760 or anomalous digital candidates are misdated volumes, literal 'hollow ball(s)' phrases, or proper names.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Zero lexicographical entries for hollowballoo or hullabaloo across seven 1611–1808 benchmark dictionaries and physical-ink falsification of six digital-archive false positives.",
-        "does_not_establish": "Absence of unwritten Northern English or Lowland Scots oral use prior to June 1760.",
-        "remaining_uncertainty": "Unindexed pre-1760 Northern broadsides or manuscript diaries (analogous to Walter Gale's 1749/50 Sussex MS printed in 1857) could preserve earlier regional tokens."
+        "establishes": "Absence of headwords hollowballoo and hullabaloo at the HOL and HUL alphabetical positions of seven named dictionaries (1611–1808), alongside falsification of six specific digital false positives.",
+        "does_not_establish": "Systematic inspection of HAL/HIL positions across those dictionaries, coverage of other unsearched glossaries (1809–1824), or absence from spoken English or Scots.",
+        "remaining_uncertainty": "Unindexed pre-1760 regional print or manuscripts and HAL/HIL dictionary positions remain outside this seven-book HOL/HUL check."
       },
       "limitations": [
         "Published eighteenth-century metropolitan and provincial glossaries lag behind colloquial Northern speech."
@@ -131,26 +131,21 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": {
-        "corpus_identity": "7 digitized pre-1825 French, cant, general, provincial, and Scottish dictionaries (1611–1808) on Internet Archive plus BigQuery candidate_hits_cache & american_stories (1774–1832)",
+        "corpus_identity": "HOL and HUL alphabetical positions in 7 named digitized dictionaries (1611–1808: Cotgrave 1611, B. E. [c. 1699], Bailey 1721, Johnson 1755, Grose 1785, Grose 1787, Jamieson 1808 Vol. I)",
         "search_date": "2026-12-10",
-        "search_period": "1611–1824",
+        "search_period": "1611–1808",
         "query_terms": [
-          "hullabaloo",
           "hollowballoo",
-          "hollo-ballo",
-          "hallowballoo",
-          "halloobaloo",
-          "hilliebalow",
-          "hilly-ballow"
+          "hullabaloo"
         ],
-        "search_method": "Direct alphabetical signature inspection of HOL–HOO and HUL–HUM dictionary leaves paired with RE2 dirty-OCR regex sweeps and primary-scan Trap A–C verification",
-        "corpus_coverage": "7 complete benchmark reference lexicons (Cotgrave 1611, B. E. [c. 1699], Bailey 1721, Johnson 1755, Grose 1785, Grose 1787, Jamieson 1808 Vol. I) and 77.9M American Stories articles",
+        "search_method": "Direct alphabetical page inspection at HOL and HUL positions of seven named reference works (1611–1808); later newspaper/periodical checks through 1824 tracked separately",
+        "corpus_coverage": "HOL and HUL positions in Cotgrave (1611), B. E. ([c. 1699]), Bailey (1721), Johnson (1755), Grose (1785), Grose (1787), and Jamieson (1808 Vol. I)",
         "known_limitations": [
-          "Pre-1800 provincial British newspapers and unindexed Scottish chapbooks outside Internet Archive remain only partially digitized."
+          "Spellings under HAL or HIL were not systematically checked; dictionary silence bounds only headwords in these seven books and not spoken currency; later works (1809–1824) are separate from the 1611–1808 seven-book count."
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "1b56b531dedbc96b28ab2489862123a85be46c333c47ee62bc66f6904e722d70",
+      "content_fingerprint": "84fa747dde0e35e4055c196a87297ea57e80af30057c10c756b84d3c79da5db6",
       "revision_history": [
         {
           "revision": 1,
@@ -158,6 +153,13 @@
           "author": "gemini-proposer-hullabaloo",
           "summary": "Initial Pass 2 blind-audited claim synthesis for CLM-10800-001.",
           "content_fingerprint": "1b56b531dedbc96b28ab2489862123a85be46c333c47ee62bc66f6904e722d70"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "84fa747dde0e35e4055c196a87297ea57e80af30057c10c756b84d3c79da5db6"
         }
       ],
       "reviews": [
@@ -223,11 +225,11 @@
       "rationale": "Masthead-verified inspection of the June 1760 British Magazine issue (leaf n0 'For JUNE, 1760.'; leaf n4 p. 341) establishes contemporary London periodical publication of the identical Smollett passage twenty-one months ahead of John Coote's 1762 two-volume book edition, while preserving Smollett's adjacent col. 2 shouting verb 'and he hollowed, or rather bellowed'.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -285,7 +287,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "3483dd5ceec239d17f7e860c1c5b23a303b59117382a815d4a38ba5f43f5b1aa",
+      "content_fingerprint": "2d4347ccd0712b3072bd10c59f4be5c35b036861bdd80dad0ca28e9b85a13a44",
       "revision_history": [
         {
           "revision": 1,
@@ -293,6 +295,13 @@
           "author": "gemini-proposer-hullabaloo",
           "summary": "Initial Pass 2 blind-audited claim synthesis for CLM-10800-002.",
           "content_fingerprint": "3483dd5ceec239d17f7e860c1c5b23a303b59117382a815d4a38ba5f43f5b1aa"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "2d4347ccd0712b3072bd10c59f4be5c35b036861bdd80dad0ca28e9b85a13a44"
         }
       ],
       "reviews": [
@@ -341,11 +350,11 @@
       "rationale": "Primary leaf inspection eliminates two separate dictionary ghost spellings ('1762 hollo-ballo' in OED/Etymonline/World Wide Words and '1783 hollow-ballow' in SND) and reconstructs the exact nineteenth-century stereotype transmission into Murray's 1898–1899 Scriptorium.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -424,7 +433,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a8b39c69c59595adae7816b0596a75d1dd194660cc7351ac91081d3ef40a5864",
+      "content_fingerprint": "61dee513f26d2f8f169f1a78dcb5dfd1db5bb6f4eeb85c6e2f77572ee3d8b26d",
       "revision_history": [
         {
           "revision": 1,
@@ -432,6 +441,13 @@
           "author": "gemini-proposer-hullabaloo",
           "summary": "Initial Pass 2 blind-audited claim synthesis for CLM-10800-003.",
           "content_fingerprint": "a8b39c69c59595adae7816b0596a75d1dd194660cc7351ac91081d3ef40a5864"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "61dee513f26d2f8f169f1a78dcb5dfd1db5bb6f4eeb85c6e2f77572ee3d8b26d"
         }
       ],
       "reviews": [
@@ -489,11 +505,11 @@
       "rationale": "Primary-scan inspection shows that Cobbett (1818) did not print modern 'hullabaloo' (printing italicized 'halloobaloo'), pinpointing Moir's 1828 Mansie Wauch (p. 191, sig. H10r) as the earliest verified British book witness of the canonical ten-letter spelling.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -544,7 +560,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c9a135c654750b2459acb4878c884e533ee38bc52d212be2479fd1a7170b344a",
+      "content_fingerprint": "c6621048424df7f593ce69470e0c32210b0ad7d3d196735f94b2ce78216519df",
       "revision_history": [
         {
           "revision": 1,
@@ -552,6 +568,13 @@
           "author": "gemini-proposer-hullabaloo",
           "summary": "Initial Pass 2 blind-audited claim synthesis for CLM-10800-004.",
           "content_fingerprint": "c9a135c654750b2459acb4878c884e533ee38bc52d212be2479fd1a7170b344a"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "c6621048424df7f593ce69470e0c32210b0ad7d3d196735f94b2ce78216519df"
         }
       ],
       "reviews": [
@@ -596,22 +619,22 @@
       "headword": "hullabaloo",
       "target_lexeme": "hullabaloo / hellabaloo (North American & Victorian diffusion)",
       "case_section": "4. Scots-Northern Consolidation (1818–1828) and North American Diffusion (1833–1899)",
-      "short_label": "North American print diffusion from April 27, 1833 Manhattan newsprint through Bartlett's 1848 'HELLABALOO' and late-Victorian prose",
-      "statement": "Canonical 'hullabaloo' entered North American periodical print by April 27, 1833 in Manhattan's New-York Traveller, Spirit of the Times ('what a hullabaloo, stop the horse') and 1836 Boston maritime dialogue (Weld's Corrected Proofs), diffusing across regional U.S. newspapers (1837–1860) alongside lowered 'hellabaloo / HELLABALOO' (recorded in Bartlett's 1848 Dictionary of Americanisms and excised in 1859) and stabilizing across transatlantic literary fiction from Disraeli (1844) to Conrad (March 1899).",
-      "rationale": "Seventeen primary newsprint, lexicon, and literary scans map the rapid transatlantic naturalization and orthographic experimentation ('hullabulloo', 'HELLABALOO', 'hullabalu', 'hulla-baloo', 'hulla balloo', 'hella-balloo', 'hullaballoo') across eastern, southern, and California Gold Rush presses.",
+      "short_label": "Dated North American and British spellings from April 27, 1833 Manhattan newsprint through Bartlett's 1848 'HELLABALOO' and 1899 prose",
+      "statement": "Canonical 'hullabaloo' is found in a North American paper dated April 27, 1833 (Manhattan's New-York Traveller, Spirit of the Times: 'what a hullabaloo, stop the horse') and in 1836 Boston maritime dialogue (Weld's Corrected Proofs), appearing across regional U.S. newspapers (1837–1860) alongside 'hellabaloo / HELLABALOO' spelled with e (entered in Bartlett's 1848 Dictionary of Americanisms; not found by text search in two copies of the 1859/1860 enlarged edition, page check outstanding) and in transatlantic literary fiction from Disraeli (1844) to Conrad (March 1899).",
+      "rationale": "Seventeen primary newsprint, lexicon, and literary scans document dated nineteenth-century spellings ('hullabulloo', 'HELLABALOO', 'hullabalu', 'hellabaloo', 'hulla balloo', 'hullaballoo', plus line-end divisions 'hulla[-]baloo' and 'hella[-]balloo') across British and U.S. print.",
       "type": "transmission",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "North American print adoption by April 27, 1833 and nationwide U.S. newsprint and lexicographical diffusion through 1899.",
-        "does_not_establish": "Independent American coinage (Bartlett 1848 explicitly notes 'Provincial in England' before deleting the headword in 1859).",
-        "remaining_uncertainty": "Earlier 1825–1832 U.S. port-city theater playbills or unindexed penny sheets could preserve reprints of Scottish comic sketches."
+        "establishes": "Dated U.S. and British print occurrences and orthographic variants from April 27, 1833 through March 1899.",
+        "does_not_establish": "Measured rates of diffusion/stabilization, phonetic vowel values from e/u spellings alone, deliberate excision from Bartlett 1859 without page inspection, or that April 27, 1833 was the absolute first American printing.",
+        "remaining_uncertainty": "Visual page check of the HEL–HUL alphabetical slot in Bartlett's 1859 second edition."
       },
       "limitations": [
         "Physical newsprint inspection corrected raw OCR single-l misreadings on CERT-10800-207 ('hullabulloo') and CERT-10800-213 ('hulla balloo')."
@@ -740,7 +763,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f08d9786679edf6235908ab23e74fbe79ea8eb05e907bc28c038291fc1e49d95",
+      "content_fingerprint": "2d9b910391a95e7c9cf138bd65419b0a16a40ac4158a99991392dd9d05231cad",
       "revision_history": [
         {
           "revision": 1,
@@ -748,6 +771,13 @@
           "author": "gemini-proposer-hullabaloo",
           "summary": "Initial Pass 2 blind-audited claim synthesis for CLM-10800-005.",
           "content_fingerprint": "f08d9786679edf6235908ab23e74fbe79ea8eb05e907bc28c038291fc1e49d95"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "2d9b910391a95e7c9cf138bd65419b0a16a40ac4158a99991392dd9d05231cad"
         }
       ],
       "reviews": [
@@ -815,26 +845,26 @@
       "case_slug": "hullabaloo",
       "headword": "hullabaloo",
       "target_lexeme": "hullabaloo, int.",
-      "case_section": "5. Interjectional (1843), Verbal (1884), and Collegiate Cheer (1892–1894) Antedatings",
-      "short_label": "July 1843 New Monthly Magazine lifetime printing of Thomas Hood's 'And Hullabaloo!' antedates OED a1845 interjection baseline",
-      "statement": "Thomas Hood's lifetime periodical publication of 'The Forge: A Romance of the Iron Age, Part I' in The New Monthly Magazine and Humorist, Vol. LXVIII, No. CCLXXI (July 1843, p. 301: 'Hulloo! Hulloo! / And Hullabaloo!') antedates OED Online's posthumous a1845 baseline for interjectional hullabaloo! by at least 2 calendar years.",
-      "rationale": "Pinpointing the signed July 1843 serial issue ('July.—VOL. LXVIII. NO. CCLXXI.', leaf n295; p. 301, leaf n307) replaces OED's posthumous death-date estimate ('a 1845', reflecting post-1845 collected reprints such as Colburn's 1846 Comic Annual, CERT-10800-404) with an exact dated lifetime monthly imprint.",
-      "type": "antedating",
+      "case_section": "5. Interjectional Dating Refinement (1843), Verbal Antedating (1881), and Collegiate Cheers (1892–1894)",
+      "short_label": "July 1843 New Monthly Magazine printing supplies an exact lifetime publication date for Hood's interjection (quoted as a1845 in printed OED1)",
+      "statement": "Thomas Hood's lifetime periodical publication of 'The Forge: A Romance of the Iron Age, Part I' in The New Monthly Magazine and Humorist, Vol. LXVIII, No. CCLXXI (July 1843, p. 301: 'Hulloo! Hulloo! / And Hullabaloo!') supplies an exact publication date, July 1843, for Hood's interjection, which the printed OED1 quotes as a1845 (live OED Online quotation bank not inspected).",
+      "rationale": "In OED dating, 'a1845' means written or printed before 1845 (when Hood died), and July 1843 falls within that range; pinpointing the signed July 1843 serial issue ('July.—VOL. LXVIII. NO. CCLXXI.', p. 301, CERT-10800-403) refines the date of Hood's interjection to an exact lifetime monthly publication.",
+      "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Dated lifetime periodical publication of interjectional 'Hullabaloo!' in July 1843.",
-        "does_not_establish": "Pre-1843 standalone interjectional usage outside reduplicated 'halloo-baloo!' hunting cries.",
-        "remaining_uncertainty": "Earlier Regency songsters could preserve isolated musical refrain cries."
+        "establishes": "Exact July 1843 periodical publication date for Thomas Hood's interjectional 'Hullabaloo!' (quoted as a1845 in printed OED1).",
+        "does_not_establish": "An antedating prior to OED's 'before 1845' (a1845) range or verification of which edition OED Online currently cites behind its subscription wall.",
+        "remaining_uncertainty": "Inspection of OED Online's subscription quotation text for hullabaloo, n. (& int.)."
       },
       "limitations": [
-        "Antedates OED's posthumous a1845 dating of the same Thomas Hood poem via its original July 1843 serial appearance."
+        "Refines printed OED1's a1845 ('before 1845') Hood date to July 1843; OED Online's live quotation bank was not seen."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -860,23 +890,9 @@
           "witness_note": null
         }
       ],
-      "antedating_baseline": {
-        "authority": "Oxford English Dictionary Online (OED)",
-        "entry_and_sense": "hullabaloo, n. (& int.), interjectional sub-sense ('Hulloo! Hulloo! And Hullabaloo!')",
-        "edition_or_revision": "Unrevised OED1 entry (Oct. 1899), last modified September 2026",
-        "baseline_date": "c. 1845",
-        "baseline_date_precision": "circa",
-        "source_url_or_ref": "https://www.oed.com/dictionary/hullabaloo_n",
-        "checked_date": "2026-12-10",
-        "comparison_kind": "earlier_same_sense",
-        "advancing_citation_ref": "CERT-10800-403",
-        "attested_date": "1843-07",
-        "attested_date_precision": "month",
-        "computed_advance_display": "at least 2 calendar years (July 1843 vs. a. 1845)",
-        "inspection_mode": "directly_inspected"
-      },
+      "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "94c42ca5a25a02c1cafc0c0b5c34e048350d5ba5ccc9494b088a200793d78c9c",
+      "content_fingerprint": "9001733ff08db40447276964fad422e69acfd50ba7600d92608f78568ca26b79",
       "revision_history": [
         {
           "revision": 1,
@@ -884,6 +900,13 @@
           "author": "gemini-proposer-hullabaloo",
           "summary": "Initial Pass 2 blind-audited claim synthesis for CLM-10800-006.",
           "content_fingerprint": "94c42ca5a25a02c1cafc0c0b5c34e048350d5ba5ccc9494b088a200793d78c9c"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "9001733ff08db40447276964fad422e69acfd50ba7600d92608f78568ca26b79"
         }
       ],
       "reviews": [
@@ -930,11 +953,11 @@
       "rationale": "Verified 1884 title-page and copyright scans confirm genuine nineteenth-century finite verbal conversion ('they hullaballoed') while simultaneously exposing English Wiktionary's '1844' date for Needham as a forty-year typographical error.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1027,7 +1050,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "087b618d1e79fb57bddf0856ba383bae45ef21b7ddf62d1b679439e06496e3f7",
+      "content_fingerprint": "70f722086f8c4b4706345c05edbf0e358ab08f50f94b2663acebb711bbc94c7b",
       "revision_history": [
         {
           "revision": 1,
@@ -1035,6 +1058,13 @@
           "author": "gemini-proposer-hullabaloo",
           "summary": "Initial Pass 2 blind-audited claim synthesis for CLM-10800-007.",
           "content_fingerprint": "087b618d1e79fb57bddf0856ba383bae45ef21b7ddf62d1b679439e06496e3f7"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "70f722086f8c4b4706345c05edbf0e358ab08f50f94b2663acebb711bbc94c7b"
         }
       ],
       "reviews": [
@@ -1087,23 +1117,23 @@
       "case_slug": "hullabaloo",
       "headword": "hullabaloo",
       "target_lexeme": "Hullabaloo! Kanuck, Kanuck! (collegiate cheer formula)",
-      "case_section": "5. Interjectional (1843), Verbal (1884), and Collegiate Cheer (1892–1894) Antedatings",
-      "short_label": "1892–1894 World Almanac 'American College Cheers' document the stadium ritualization of 'Hullaballoo, Kanuck, Kanuck!'",
-      "statement": "Contemporary 'American College Cheers' rosters in The World Almanac (1892, p. 184; January 1894, p. 238) document the emergence of ritual collegiate 'Hullabaloo!' yells from Aristophanic frog-chorus adaptations at Dickinson College ('Co-ax—Hul-la-ba-loo! ... Kenick Kenick', 1892) and Lafayette ('Hullabaloo, hurrah', 1892) into Johns Hopkins University's 'Hullaballoo, Kanuck, Kanuck!' by January 1894.",
-      "rationale": "Primary almanac scans supply the late-nineteenth-century Mid-Atlantic collegiate precursor formula later reworked into Texas A&M's 1918 Aggie War Hymn ('Hullabaloo, Caneck! Caneck!').",
-      "type": "transmission",
+      "case_section": "5. Interjectional Dating Refinement (1843), Verbal Antedating (1881), and Collegiate Cheers (1892–1894)",
+      "short_label": "1892 and January 1894 World Almanac 'American College Cheers' list cheers with 'Hul-la-ba-loo!' and 'Hullaballoo, Kanuck, Kanuck!'",
+      "statement": "Contemporary 'American College Cheers' rosters in The World Almanac (1892, p. 184; January 1894, p. 238) list cheers containing the word at Dickinson College ('92: 'Bric-a-ty Brax Co-ax Co-ax—Hul-la-ba-loo!', where 'Co-ax' resembles the frog cry in Aristophanes; '95: 'Hul-la-ba-loo! Kenick Kenick') and Lafayette College ('94: 'Hullabaloo, hurrah') in 1892, and at Johns Hopkins University ('Hullaballoo, Kanuck, Kanuck!') in January 1894.",
+      "rationale": "The 1892 and January 1894 World Almanac pages attest the printed cheers and their dates in chronological order, including an earlier printed cheer ('Hullaballoo, Kanuck, Kanuck!') resembling the opening words of the 1918 Aggie War Hymn without proving direct borrowing across institutions.",
+      "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Print codification of 'Hul-la-ba-loo! Kenick Kenick' (1892) and 'Hullaballoo, Kanuck, Kanuck!' (January 1894) in U.S. intercollegiate cheer tables.",
-        "does_not_establish": "Exact student coiners at Dickinson or Johns Hopkins prior to the 1892 World Almanac compilation.",
-        "remaining_uncertainty": "Campus student weeklies from 1888–1891 at Dickinson, Lafayette, or Johns Hopkins may pinpoint the exact season the cheer was adopted."
+        "establishes": "Printed listing of cheers containing 'Hul-la-ba-loo!' / 'Hullabaloo' at Dickinson and Lafayette in 1892 and 'Hullaballoo, Kanuck, Kanuck!' at Johns Hopkins in January 1894.",
+        "does_not_establish": "Classical derivation from Aristophanes or historical transmission from Dickinson to Johns Hopkins or on to Texas A&M.",
+        "remaining_uncertainty": "Separate primary campus-archive research would be required to trace any direct relationship between 'Kanuck, Kanuck' and 'Caneck, Caneck'."
       },
       "limitations": [
         "Documents standardized national almanac cheer rosters rather than local campus ephemera."
@@ -1127,7 +1157,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "90e8968c2f83e42de42f00e50111e46d3ff53418f1cc616b02042047eb3f0ed0",
+      "content_fingerprint": "6bd3dee3c7bae21bda818bcda5c55a950e3a551a8e23e31c0305996b67b6205c",
       "revision_history": [
         {
           "revision": 1,
@@ -1135,6 +1165,13 @@
           "author": "gemini-proposer-hullabaloo",
           "summary": "Initial Pass 2 blind-audited claim synthesis for CLM-10800-008.",
           "content_fingerprint": "90e8968c2f83e42de42f00e50111e46d3ff53418f1cc616b02042047eb3f0ed0"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "6bd3dee3c7bae21bda818bcda5c55a950e3a551a8e23e31c0305996b67b6205c"
         }
       ],
       "reviews": [
@@ -1172,28 +1209,30 @@
       "case_slug": "hullabaloo",
       "headword": "hullabaloo",
       "target_lexeme": "hullabaloo (< hollow / halloo / hulloo + -balloo)",
-      "case_section": "6. Etymological Synthesis and Demolition of Competing Folk Myths",
-      "short_label": "Northern English and Lowland Scots labial reduplication of shouting hollow / halloo / hulloo, reinforced by Scots -balow and hurly-burly",
-      "statement": "Primary textual, phonological, and dialectal evidence establishes that hullabaloo originated in Northern English and Lowland Scots as an expressive labial (/b/) rhyming reduplication of the hailing/hunting stem hollo ~ hollow ~ halloo ~ hulloo (attested with u-vocalism by [1706] and o-vocalism verb 'To Ho'llow' in 1755), directly juxtaposed with 'he hollowed, or rather bellowed' on Smollett's June 1760 debut page and hunting-field 'halloo-bo-loo' in Oastler (1841), modeled on English B-reduplicative 'hurly-burly' (blended in Sussex 'hurley bolloo' / 'HURLEY-BULLOO', 1749/50 MS [1857] & 1875), and prosodically reinforced in Scots by nursery '-balow / -baloo'.",
-      "rationale": "Articulatory alignment matches target skeleton KLPL directly via halloo-baloo (KLPL) and Smollett's 1760 hollowballoo (KLWPL), while explaining both the Northern/Scots geographic distribution in Wright's EDD (1902) and Smollett's intratextual pairing on p. 341 of The British Magazine.",
+      "case_section": "6. Etymological Synthesis and Evaluation of Competing Conjectures",
+      "short_label": "Expressive rhyming formation on hollo/halloo/hullo (probable first element; second-element influences and regional birthplace uncertain)",
+      "statement": "Primary textual and lexicographical evidence supports an expressive rhyming formation on the shouting interjection or verb hollo, halloo, or hullo (probable first element; cf. [1706] 'Hulloo!' and Johnson 1755 'To Ho'llow', with nearby wordplay 'hollowed, or rather bellowed' on Smollett's June 1760 London magazine page and hunting context 'halloo-bo-loo' in Oastler 1841); early records include East Sussex ('hurley bolloo', 10 March 1749/50 diary printed 1857; cf. 1875 'HURLEY-BULLOO') and a 1760 London magazine before Scottish and northern dictionaries record the word from 1825, while secondary influence from 'hurly-burly' (subject to Langenfelt's stress objection) or Scots lullaby 'balow' remains possible but uncertain.",
+      "rationale": "An expressive reduplicated or rhyming formation built on a shout (hollo/halloo/hullo) matches the qualified proposals of OED1 and the Scottish National Dictionary; because the earliest dated print is a 1760 London magazine (representing a Yorkshire speaker) alongside an 1857 printing of a 1749/50 Sussex diary, a strictly Northern/Scots birthplace and secondary influences from hurly-burly or balow remain uncertain inferences rather than proved stages.",
       "type": "derivation",
-      "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "assessment": "partially_supported",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Native Northern English / Lowland Scots expressive labial reduplication of shouting hollow / halloo / hulloo, supported by contemporaneous structural templates and dialectal blends.",
-        "does_not_establish": "Derivation from semantically antonymous Scots lullaby 'balow' ('hush!') as a lexical semantic head rather than a secondary prosodic rhyme echo.",
-        "remaining_uncertainty": "Relative oral priority between Northern English hunting cries ('halloo-bo-loo') and Lowland Scots colloquial 'hillie-balow' prior to 1760 remains bounded by surviving print."
+        "establishes": "Probable derivation of the first element from shouting hollo/halloo/hullo within an expressive rhyming formation.",
+        "does_not_establish": "Certain geographic birthplace (earliest evidence is Southern/London print, with Northern/Scots glossaries from 1825) or proved blending with hurly-burly or Scots balow.",
+        "remaining_uncertainty": "Exact origin of the labial second element (-balloo/-balow) and pre-1760 regional spoken distribution."
       },
       "limitations": [
         "Walter Gale's March 1749/50 [1750/51] Sussex diary token 'hurley bolloo' (CERT-10800-113) is known from R. W. Blencowe's 1857 printed edition, corroborated by Parish's 1875 Sussex glossary (CERT-10800-313)."
       ],
-      "resolution_criteria": [],
+      "resolution_criteria": [
+        "Find early localized spellings or pronunciation evidence that explains the second element and the region of formation."
+      ],
       "evidence": [
         {
           "ref": "CERT-10800-107",
@@ -1261,7 +1300,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "b518f3774f42ef21c4f4a9f13b9417491aafec9d34f475a377528c4205e34d88",
+      "content_fingerprint": "ef844e6f4b122874dbe15371f926ac73ee4957c52c7f0839256b247dbadbc8d4",
       "revision_history": [
         {
           "revision": 1,
@@ -1269,6 +1308,13 @@
           "author": "gemini-proposer-hullabaloo",
           "summary": "Initial Pass 2 blind-audited claim synthesis for CLM-10800-009.",
           "content_fingerprint": "b518f3774f42ef21c4f4a9f13b9417491aafec9d34f475a377528c4205e34d88"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "ef844e6f4b122874dbe15371f926ac73ee4957c52c7f0839256b247dbadbc8d4"
         }
       ],
       "reviews": [
@@ -1320,83 +1366,85 @@
       "case_slug": "hullabaloo",
       "headword": "hullabaloo",
       "target_lexeme": "bas le loup / ullaloo / halla bol (rival etymologies)",
-      "case_section": "6. Etymological Synthesis and Demolition of Competing Folk Myths",
-      "short_label": "Primary-scan rebuttal of French 'ho là bas loup' (traced to Jamieson 1825), Gaelic 'ullaloo', and Anglo-Indian 'hallā bol' folk etymologies",
-      "statement": "Primary lexicographical and phonological inspection refutes three recurrent non-native etymologies for hullabaloo: (1) the French wolf-hunting cry conjecture ('ho là bas loup' / 'bas le loup!'), shown to have been coined speculatively by Dr. John Jamieson in 1825 and unattested in French hunting vocabulary (Cotgrave 1611 recording 'Harlou'); (2) direct derivation from Irish funeral keens ('ullaloo / whillaluh', skeleton L vs. KLPL, lacking initial aspiration and medial labial /b/); and (3) East India Company borrowing from Hindi/Urdu 'hallā bol' (0x in Yule & Burnell's 1903 Hobson-Jobson and incompatible with Smollett's 1760 domestic Yorkshire setting).",
-      "rationale": "Locating Jamieson's exact 1825 passage resolves the historiographical origin of the wolf-cry legend mentioned anonymously in OED1 (1899), while Cotgrave (1611), Edgeworth (1800), Croker (1824), Mackay (1877), Skeat (1882), Notes and Queries (1899), and Hobson-Jobson (1903) foreclose French, Gaelic, and Anglo-Indian donor claims.",
+      "case_section": "6. Etymological Synthesis and Evaluation of Competing Conjectures",
+      "short_label": "Lack of documentary support for French 'ho là bas loup' (earliest found in Jamieson 1825), Gaelic 'ullaloo', and Hindi 'hallā bol' derivations",
+      "statement": "Checked lexicographical sources find no documentary support for three non-native derivations of hullabaloo: (1) the French wolf-hunting phrase 'ho là bas loup' / 'bas le loup!' is first found in this file as a conjecture in John Jamieson's 1825 Supplement, and while Cotgrave (1611, leaf n513) does record a genuine French wolf-hunting cry 'Harlou' (from 'Hare-loup'), neither Cotgrave nor any source in this file attests 'ho là bas loup' or 'bas le loup' or its transfer into English; (2) Irish funeral cries ('Whillaluh.—Ullaloo' in Edgeworth 1800; keening chorus in Croker 1824) lack a documented transfer into eighteenth-century English hullabaloo (though absence of medial /b/ or Croker's 1824 date alone cannot exclude influence); and (3) derivation from Hindi/Urdu 'hallā bol' has no support in the inspected 1903 edition of Hobson-Jobson and is weakened, though not disproved, by the 1749/50 Sussex and 1760 Smollett domestic settings.",
+      "rationale": "Jamieson (1825) supplies the earliest statement of the 'ho là bas loup' conjecture found in this file (recorded by OED1 in July 1899 as made 'without any evidence'), Cotgrave (1611) attests 'Harlou' ('Hare-loup') rather than 'ho là bas loup', Jas. B. Morris's January 21, 1899 Notes and Queries contribution points to Sussex 'hurley bolloo', and Edgeworth (1800), Croker (1824), Skeat (1882), and Hobson-Jobson (1903) provide no documentary evidence for French, Irish-keen, or Hindi borrowing, leaving those proposals unsupported rather than disproved.",
       "type": "rebuttal",
-      "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "assessment": "partially_supported",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Historiographical origin of the 1825 French wolf-cry conjecture and phonological/lexicographical refutation of French, Gaelic-keen, and Anglo-Indian derivations.",
-        "does_not_establish": "Absence of late nineteenth-century secondary folk-phonetic blending between hullabaloo and Hiberno-English ullaloo in Ulster ('ulla-baloo', 'whulabaloo' in Wright 1902).",
-        "remaining_uncertainty": "No pre-1825 source prior to Jamieson's Supplement has been found advancing the French wolf-cry conjecture."
+        "establishes": "Absence of documentary evidence in the examined corpus for borrowing from French 'ho là bas loup', Irish 'ullaloo', or Hindi 'hallā bol', while confirming Cotgrave's 1611 French wolf-cry 'Harlou' ('Hare-loup') and Jamieson's 1825 conjecture.",
+        "does_not_establish": "Absolute impossibility of secondary Irish or Anglo-Indian contact influence, or that Jamieson was the first person ever to suggest the wolf-cry idea.",
+        "remaining_uncertainty": "Uninspected 1886 first edition of Hobson-Jobson and any pre-1825 antiquarian discussions."
       },
       "limitations": [
         "Evaluates Anglo-Indian print lexicalization via Hobson-Jobson (1903) and eighteenth-century British usage."
       ],
-      "resolution_criteria": [],
+      "resolution_criteria": [
+        "Document a proposed source phrase before the earliest English uses and trace a plausible borrowing through dated intermediate forms."
+      ],
       "evidence": [
         {
           "ref": "CERT-10800-117",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1825 Jamieson Supplement Vol. I p. 576 col. 1 originates 'q. ho là bas loup, q. Attend, keep quiet, the wolf!'.",
+          "reason": "1825 Jamieson Supplement Vol. I p. 576 col. 1 gives the earliest statement in this file of 'may be viewed q. ho là bas loup'.",
           "witness_note": null
         },
         {
           "ref": "CERT-10800-301",
-          "relationship": "supports",
+          "relationship": "qualifies",
           "directness": "direct",
-          "reason": "1611 Cotgrave sig. Yy5v & wolf-hunting entries record 'Harlou' ('Hare-loup'), 0x 'bas le loup' or 'hurluberlu'.",
+          "reason": "1611 Cotgrave records French wolf-hunting cry 'Harlou' ('Hare-loup') on leaf n513, while neither 'ho là bas loup' nor 'hurluberlu' appears at the places examined.",
           "witness_note": null
         },
         {
           "ref": "CERT-10800-311",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "1800 Edgeworth Castle Rackrent p. xvi documents Irish funeral cry 'Whillaluh.—Ullaloo' lacking medial /b/.",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "1800 Edgeworth Castle Rackrent p. xvi records Irish funeral cry 'Whillaluh.—Ullaloo' without mentioning hullabaloo.",
           "witness_note": null
         },
         {
           "ref": "CERT-10800-312",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "1824 Croker Researches in the South of Ireland p. 173 documents Irish Caóine / keen chorus.",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "1824 Croker Researches in the South of Ireland p. 173 describes the Irish Caóine / keen chorus.",
           "witness_note": null
         },
         {
           "ref": "CERT-10800-314",
-          "relationship": "supports",
+          "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Jan. 21, 1899 Notes and Queries 9th S. III p. 53 documents Murray's 1898–1899 correspondence and Sussex 'hurley bolloo'.",
+          "reason": "Jan. 21, 1899 Notes and Queries 9th S. III p. 53 note signed by Jas. B. Morris citing Sussex 'hurley bolloo' and 'Hurley-bulloo'.",
           "witness_note": null
         },
         {
           "ref": "CERT-10800-315",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "1877 Mackay Gaelic Etymology p. 233 omits hullabaloo (0x) while offering speculative Gaelic derivations for Hurly-burly and Balow.",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "1877 Mackay Gaelic Etymology p. 233 omits hullabaloo while offering speculative Gaelic derivations for Hurly-burly and Balow.",
           "witness_note": null
         },
         {
           "ref": "CERT-10800-316",
-          "relationship": "supports",
+          "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "1882 Skeat Etymological Dictionary 1st ed. p. 275 omits hullabaloo while deriving Halloo and Hurly-burly natively.",
+          "reason": "1882 Skeat Etymological Dictionary 1st ed. p. 275 does not enter hullabaloo.",
           "witness_note": null
         },
         {
           "ref": "CERT-10800-317",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1903 Yule, Burnell & Crooke Hobson-Jobson p. 429 & p. 410 confirm 0x hullabaloo and 0x halla bol in Anglo-Indian English.",
+          "reason": "1903 Yule, Burnell & Crooke Hobson-Jobson p. 429 & p. 410 do not enter hullabaloo or halla bol at the checked places.",
           "witness_note": null
         },
         {
@@ -1409,7 +1457,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "3d9e31e70b00b67842b06887ea23840844ad0a7d5e595f838668feb1ea2745c7",
+      "content_fingerprint": "1e586a72c53bae5545d6d8a8662dbe70999e1352e40202e14aad89526ea0fbfe",
       "revision_history": [
         {
           "revision": 1,
@@ -1417,6 +1465,13 @@
           "author": "gemini-proposer-hullabaloo",
           "summary": "Initial Pass 2 blind-audited claim synthesis for CLM-10800-010.",
           "content_fingerprint": "3d9e31e70b00b67842b06887ea23840844ad0a7d5e595f838668feb1ea2745c7"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "1e586a72c53bae5545d6d8a8662dbe70999e1352e40202e14aad89526ea0fbfe"
         }
       ],
       "reviews": [

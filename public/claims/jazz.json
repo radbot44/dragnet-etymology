@@ -5,43 +5,50 @@
   "claims": [
     {
       "antedating_baseline": null,
-      "assessment": "supported",
+      "assessment": "partially_supported",
       "case_section": "1. Pre-1912 Corpus Negative Controls & Trap B OCR Mirages",
       "case_slug": "jazz",
-      "content_fingerprint": "ead9b9d7d1155839eddcd1eb26a4751fece734f795398960998a72f3184ec184",
+      "content_fingerprint": "3ce030c55b5ea84370d4a01c6a7cda328c4df0cc873d07d3e8576816df1e3bd0",
       "evidence": [
         {
           "directness": "direct",
-          "reason": "Plated Dec. 22, 1911 Putnam Patriot scan proving raw OCR hit 'Trombone Jazz' actually reads 'Trombone Jag' in ink.",
+          "reason": "Plated Dec. 22, 1911 Putnam Patriot. scan proving project-reported search hit 'Trombone Jazz' reads 'Trombone Jag' in ink.",
           "ref": "CERT-11200-302",
           "relationship": "supports",
           "witness_note": null
         },
         {
-          "directness": "direct",
-          "reason": "Documents 1880 New-York Daily Tribune Trap B serif misreading ('A MAIL ROBBER IN JAIL' -> 'JAZZ') typical of pre-1912 american_stories noise.",
+          "directness": "indirect",
+          "reason": "Reported (unverified; page image and raw text row not yet inspected) 1880 New-York Daily Tribune 'A MAIL ROBBER IN JAIL' -> 'JAZZ' misreading.",
           "ref": "CERT-11200-301",
-          "relationship": "supports",
+          "relationship": "contextualizes",
           "witness_note": null
         },
         {
           "directness": "direct",
-          "reason": "Distinguishes June 3, 1905 Billboard personal vaudeville nickname '(Jasbo)' under Trap C from pre-1912 common-noun jazz.",
+          "reason": "Distinguishes June 3, 1905 Billboard personal performer nickname '(Jasbo)' under Trap C from pre-1912 common-noun jazz.",
           "ref": "CERT-11200-105",
           "relationship": "qualifies",
           "witness_note": null
         },
         {
           "directness": "direct",
-          "reason": "Confirms OED Online's earliest baseline remains April 2, 1912.",
+          "reason": "Confirms OED Online's earliest baseline for jazz remains April 2, 1912.",
           "ref": "CERT-11200-100",
+          "relationship": "contextualizes",
+          "witness_note": null
+        },
+        {
+          "directness": "direct",
+          "reason": "Confirms Green's Dictionary of Slang's earliest quotation for jazz ('energy, vigour, pep') is April 2, 1912.",
+          "ref": "CERT-11200-102",
           "relationship": "contextualizes",
           "witness_note": null
         }
       ],
       "evidence_boundary": {
-        "does_not_establish": "Absolute non-existence in unrecorded pre-1912 oral slang or undigitized local West Coast sporting ephemera.",
-        "establishes": "Complete absence of verified common-noun or musical jazz/jass in open digitized American newspapers (1850–1911) and positive Trap B identification of pre-1912 OCR mirages including December 1911 'Trombone Jag'.",
+        "does_not_establish": "Absolute non-existence in unrecorded pre-1912 oral slang, non-searchable scans, or undigitized West Coast sporting ephemera, nor exhaustive resolution of every raw hit until a full hit table with images is attached.",
+        "establishes": "Project-reported absence of jazz or jass before April 2, 1912 across searchable text of the three queried newspaper sets, consistent with OED Online and Green's Dictionary of Slang, alongside verified Trap B plate CERT-11200-302 ('Trombone Jag').",
         "remaining_uncertainty": "Unmicrofilmed 1909–1911 California minor-league baseball scorecards or Bay Area sporting weeklies could still preserve transitional oral-to-print tokens between jasm and April 1912 'Jazz ball'."
       },
       "external_recognition": [],
@@ -50,7 +57,7 @@
       "is_principal": false,
       "lifecycle_status": "active",
       "limitations": [
-        "Open-access Chronicling America and american_stories coverage of 1905–1911 Southern California and New Orleans neighborhood weeklies is incomplete."
+        "Full hit-by-hit verification log and page images are not yet attached, CERT-11200-301 remains uninspected, 77.9 million is the total american_stories collection size rather than pages inspected, and the sweep did not capture reported 1899/1911 'Jasbo' occurrences; open-access coverage of 1905–1911 California and New Orleans papers is also incomplete."
       ],
       "negative_evidence_bounds": {
         "corpus_coverage": "Covers digitized U.S. public-domain newspapers across all states represented in Chronicling America and American Stories prior to 1912.",
@@ -73,11 +80,11 @@
         "search_method": "Byte-capped RE2 dirty-OCR and orthographic variant sweeps across american_stories (1880–1911) and candidate_hits_cache (1850–1911) followed by Document AI primary-scan verification of pre-1912 candidates.",
         "search_period": "1850–1911"
       },
-      "rationale": "Inspection of every pre-1912 candidate surfaced by regex \\bj[aou][zs][zs]\\b across american_stories confirms systematic serif and classified-ad misreadings—exemplified by the January 17, 1880 New-York Daily Tribune headline 'A MAIL ROBBER IN JAIL' (CERT-11200-301) and the dangerously plausible December 22, 1911 Putnam Patriot dance notice 'Some of the Collins latest hits are \"Trombone Jag\", \"Knockout Rag\"' (CERT-11200-302, mis-OCR'd as 'Trombone Jazz')—establishing a hard pre-1912 print ceiling compatible with OED Online (CERT-11200-100) and Green's Dictionary of Slang (CERT-11200-102).",
+      "rationale": "Plated scan inspection of the December 22, 1911 Putnam Patriot. dance notice ('Some of the Collins latest hits are \"Trombone Jag\", \"Knockout Rag\", ...', CERT-11200-302, reported as a machine search hit for 'Trombone Jazz') confirms that OCR misreadings occur in pre-1912 newsprint (an 1880 New-York Daily Tribune 'JAIL' -> 'JAZZ' example, CERT-11200-301, is reported without an inspected plate, and a full hit log with images has not yet been attached). These negative results for jazz and jass are consistent with OED Online (CERT-11200-100) and Green's Dictionary of Slang (CERT-11200-102), though the sweep did not capture pre-1912 'Jasbo' items reported in scholarship (Nov. 7, 1899 Cleveland Plain Dealer; Aug. 12, 1911 San Angelo Standard).",
       "resolution_criteria": [
         "Inspect physical microfilm of 1910–1911 Pacific Coast League sporting pages in Los Angeles, Vernon, Portland, and Oakland for pre-April 1912 tokens of 'jazz' or 'jasm'."
       ],
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "reviews": [
         {
           "claim_id": "CLM-11200-001",
@@ -112,7 +119,7 @@
           "reviewer_kind": "independent_agent"
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "revision_history": [
         {
           "author": "Callahan, Joshua",
@@ -120,12 +127,19 @@
           "date": "2026-12-12",
           "revision": 1,
           "summary": "Initial v1.0 negative-evidence claim synthesis for pre-1912 jazz/jass corpus sweeps."
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "3ce030c55b5ea84370d4a01c6a7cda328c4df0cc873d07d3e8576816df1e3bd0"
         }
       ],
-      "short_label": "Zero genuine pre-1912 print occurrences of jazz/jass across 77.9M newspaper articles; 100% of raw hits are Trap B/C false positives",
+      "short_label": "Project-reported newspaper searches found no use of jazz or jass before April 2, 1912 (consistent with OED and Green's)",
       "slug": "clm-11200-001",
       "sort_order": 10,
-      "statement": "Dirty-OCR and orthographic variant sweeps across BigQuery american_stories (1880–1911), candidate_hits_cache (1850–1911), and Chronicling America yield zero genuine common-noun, adjectival, or verbal occurrences of jazz or jass prior to April 2, 1912; every raw pre-1912 hit resolves upon primary-scan inspection to Trap B OCR letterpress corruption (such as 'JAIL' -> 'JAZZ' in 1880 or 'Trombone Jag' -> 'Trombone Jazz' on December 22, 1911) or Trap C proper-name homographs (Jassy, Romania; personal moniker 'Jasbo').",
+      "statement": "The project reports that its searches of three digitized newspaper sets (BigQuery american_stories 1880–1911, candidate_hits_cache 1850–1911, and Chronicling America) for the listed query forms in searchable text found no genuine use of jazz or jass before April 2, 1912, consistent with OED Online and Green's Dictionary of Slang.",
       "superseded_by": null,
       "supersedes": [],
       "target_lexeme": "jazz / jass, n., adj. & v. (pre-1912 print absence)",
@@ -136,7 +150,7 @@
       "assessment": "partially_supported",
       "case_section": "2. Nineteenth-Century American Slang Precursors: Gism (1842) and Jasm (1860)",
       "case_slug": "jazz",
-      "content_fingerprint": "08bd23df3faf65c429f64f17a31eff9aefcd484f4a191c6a5683181bec67f12a",
+      "content_fingerprint": "486bb50a114b4428ea33f1c3a7a5ccc95203a36ed7f5c2523c3d012ae2657f5d",
       "evidence": [
         {
           "directness": "direct",
@@ -147,51 +161,65 @@
         },
         {
           "directness": "direct",
-          "reason": "1860 Miss Gilbert's Career proof plate attesting low-vowel 'jasm' ('thunder and lightning, and a steamboat and a buzz-saw').",
+          "reason": "1860 Miss Gilbert's Career proof plate attesting 'jasm' ('thunder and lightning, and a steamboat and a buzz-saw').",
           "ref": "CERT-11200-103",
           "relationship": "supports",
           "witness_note": null
         },
         {
           "directness": "direct",
-          "reason": "1889 Farmer Americanisms proof plate defining 'GISM. — A synonym for energy, spirit.'",
+          "reason": "1889 Farmer Americanisms proof plate recording 'GISM. — A synonym for energy, spirit. Probably from the Dutch geest.'",
           "ref": "CERT-11200-104",
           "relationship": "supports",
           "witness_note": null
         },
         {
           "directness": "direct",
-          "reason": "Sept. 22, 1913 San Francisco Call boxing scan ('shots of that old jazz tonic') preserving identical sporting 'vigor/mettle' semantics.",
+          "reason": "Apr. 2, 1912 Los Angeles Times baseball pitch report ('Ben's Jazz Curve' / 'Jazz ball').",
+          "ref": "CERT-11200-108",
+          "relationship": "supports",
+          "witness_note": null
+        },
+        {
+          "directness": "direct",
+          "reason": "Sept. 22, 1913 San Francisco Call boxing column ('shots of that old jazz tonic').",
           "ref": "CERT-11200-109",
           "relationship": "supports",
           "witness_note": null
         },
         {
           "directness": "direct",
-          "reason": "OED Online assessment ('Of uncertain origin; probably related to jasm, n. and jism, n.').",
+          "reason": "Oct. 22, 1913 San Francisco Call festival-parade anecdote about a visitor from Los Angeles ('THERE WITH THE JAZZ').",
+          "ref": "CERT-11200-110",
+          "relationship": "supports",
+          "witness_note": null
+        },
+        {
+          "directness": "direct",
+          "reason": "OED Online assessment ('Origin uncertain; perhaps originally a variant of jasm n.').",
           "ref": "CERT-11200-100",
           "relationship": "contextualizes",
           "witness_note": null
         },
         {
           "directness": "direct",
-          "reason": "Green's Dictionary of Slang derivation '[jism n. (2) via jasm]'.",
+          "reason": "Green's Dictionary of Slang linking jazz to mid-19C jism (and noting northeast US dialect jasm).",
           "ref": "CERT-11200-102",
           "relationship": "contextualizes",
           "witness_note": null
         },
         {
           "directness": "direct",
-          "reason": "Synthesizes Gerald Cohen's monograph evidence linking jasm/gism to 1912–1913 California baseball jazz.",
+          "reason": "Dave Wilton's synthesis calling derivation from 19th-century jasm ('energy or pep') the most likely explanation.",
           "ref": "CERT-11200-106",
           "relationship": "contextualizes",
           "witness_note": null
         }
       ],
       "evidence_boundary": {
-        "does_not_establish": "An explicit transitional attestation directly equating 'jasm' and 'jazz' in a single pre-1912 sentence.",
-        "establishes": "Direct primary-scan continuity of American slang gism (1842, 1889) -> jasm (1860) meaning 'energy, vitality, spirit' matching the exact phonological onset /dʒæz-/ and non-musical semantics of 1912–1913 California sporting jazz.",
-        "remaining_uncertainty": "Whether apocope of /ˈdʒæzəm/ -> /dʒæz/ occurred wholly within West Coast sporting speech or was reinforced by variety-stage 'Jasbo' / 'jasbo' (1905–1913)."
+        "does_not_establish": "An explicit transitional attestation equating 'jasm' and 'jazz' in a single pre-1912 sentence, or historical proof of how final -m was lost.",
+        "establishes": "Primary-scan continuity of American slang gism (1842, recorded 1889) and jasm (1860) meaning 'energy, vitality, spirit', where jasm (modern pronunciation JAZ-uhm) resembles 1912–1913 California jazz in opening sound and non-musical 'pep/energy' sense.",
+        "remaining_uncertainty": "Whether loss of final -m from jasm occurred wholly within West Coast speech or interacted with variety-stage 'Jasbo' / 'jasbo' (1905–1913)."
       },
       "external_recognition": [],
       "headword": "jazz",
@@ -202,11 +230,11 @@
         "A fifty-two-year gap separates Holland's 1860 'jasm' (with 1889 Farmer 'gism' midway) from Henderson's April 1912 'Jazz ball', though oral survival of jasm/jism in late 19th-century American dialect is independently documented in DARE and HDAS."
       ],
       "negative_evidence_bounds": null,
-      "rationale": "Primary scans verify 'the gism' paired with 'the starch' for equine stamina in the October 29, 1842 New York Spirit of the Times (CERT-11200-101), the low-vowel variant 'jasm' glossed as 'thunder and lightning, and a steamboat and a buzz-saw' in J. G. Holland's 1860 Miss Gilbert's Career (CERT-11200-103), and John S. Farmer's 1889 dictionary entry 'GISM. — A synonym for energy, spirit' (CERT-11200-104). When 'jazz' debuts in 1912–1913 California baseball and boxing columns ('Jazz ball', CERT-11200-108; 'that old jazz tonic', CERT-11200-109; 'THERE WITH THE JAZZ', CERT-11200-110), it exhibits identical 'pep, spirit, vigor' semantics before acquiring any musical sense, although lack of an explicit transitional gloss leaves a narrow documentary gap reflected in OED Online's 'probably related to jasm' qualification (CERT-11200-100).",
+      "rationale": "Primary scans verify 'the gism' paired with 'the starch' for equine stamina in the October 29, 1842 New York Spirit of the Times (CERT-11200-101), 'jasm' glossed as 'thunder and lightning, and a steamboat and a buzz-saw' in J. G. Holland's 1860 Miss Gilbert's Career (CERT-11200-103), and John S. Farmer's 1889 dictionary entry 'GISM. — A synonym for energy, spirit' (CERT-11200-104). Note that gism and jasm do not share a vowel (OED gives JIZ-uhm and JAZ-uhm); only jasm has the vowel of jazz on a modern pronunciation. Early California print shows 'jazz' across three non-musical contexts—a baseball pitch (April 2, 1912, CERT-11200-108), a boxing column (September 22, 1913, CERT-11200-109), and a festival-parade anecdote about a visitor from Los Angeles (October 22, 1913, CERT-11200-110)—though loss of final -m remains a hypothesis without a transitional example, reflected in OED Online's 'perhaps originally a variant of jasm n.' (CERT-11200-100) and Green's link to mid-19C jism (CERT-11200-102).",
       "resolution_criteria": [
         "Locate an 1890–1912 West Coast sporting column, theatrical glossary, or letter explicitly spelling or glossing 'jasm' alongside apocopated 'jaz' / 'jazz'."
       ],
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "reviews": [
         {
           "claim_id": "CLM-11200-002",
@@ -247,7 +275,7 @@
           "reviewer_kind": "independent_agent"
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "revision_history": [
         {
           "author": "Callahan, Joshua",
@@ -255,12 +283,19 @@
           "date": "2026-12-12",
           "revision": 1,
           "summary": "Initial v1.0 derivation claim modeling the gism (1842) -> jasm (1860) -> sporting jazz (1912–1913) lineage."
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "486bb50a114b4428ea33f1c3a7a5ccc95203a36ed7f5c2523c3d012ae2657f5d"
         }
       ],
-      "short_label": "Probable derivation of 1912 West Coast sporting jazz ('pep, vigor') by apocope from 19th-century American slang jasm (1860) < gism (1842)",
+      "short_label": "Plausible derivation of 1912 West Coast slang jazz ('pep, vigor') from 19th-century American slang jasm (1860; apparently a variant of 1842 gism)",
       "slug": "clm-11200-002",
       "sort_order": 20,
-      "statement": "Early West Coast sporting slang jazz ('pep, energy, fighting spirit, lively unpredictable motion', 1912–1913) most plausibly derives by nasal apocope from nineteenth-century American colloquial jasm ('explosive energy, vitality, spirit', 1860) and its earlier sporting-press variant gism ('stamina, mettle, energy', October 29, 1842; codified in Farmer 1889), sharing exact phonological onset and vowel quality /dʒæz-/, American sporting-journalism register, and non-musical 'vigor/spirit' semantics.",
+      "statement": "Early West Coast slang jazz ('pep, energy, fighting spirit, lively motion', 1912–1913) plausibly derives from nineteenth-century American colloquial jasm ('energy, vitality, spirit', 1860; apparently a variant of gism, 'stamina, mettle, energy', October 29, 1842, recorded in Farmer 1889): jasm resembles jazz in sound and sense; OED says perhaps originally a variant of jasm, and Wilton calls this the most likely explanation.",
       "superseded_by": null,
       "supersedes": [],
       "target_lexeme": "jazz, n. ('pep, vigor, spirit') < jasm, n. (1860) < gism, n. (1842)",
@@ -268,11 +303,18 @@
     },
     {
       "antedating_baseline": null,
-      "assessment": "supported",
+      "assessment": "partially_supported",
       "case_section": "3. From California Sporting Pep (1912–1915) to Chicago Cabaret 'Jazz Bands' (1915–1917)",
       "case_slug": "jazz",
-      "content_fingerprint": "48a05db853d2288dc9e06676aafde31dac960cff2945eb001a0ab342625873b6",
+      "content_fingerprint": "8eebb9ad5136480f869252620c88c6ff0d91244e7f52a6388c8a57e3d51bed8f",
       "evidence": [
+        {
+          "directness": "direct",
+          "reason": "Apr. 2, 1912 Los Angeles Times report ('Ben's Jazz Curve' / 'Jazz ball').",
+          "ref": "CERT-11200-108",
+          "relationship": "supports",
+          "witness_note": null
+        },
         {
           "directness": "direct",
           "reason": "Sept. 22, 1913 San Francisco Call plate ('that old jazz tonic') showing non-musical Bay Area sporting usage.",
@@ -289,7 +331,7 @@
         },
         {
           "directness": "direct",
-          "reason": "Sept. 2, 1915 Canon City Record [ex Aug. 27 San Francisco] plate ('a dash of the old jazz') showing non-musical West Coast usage persisting into late summer 1915.",
+          "reason": "Sept. 2, 1915 Canon City Record plate (reprinting a San Francisco Bulletin interview also printed Aug. 19, 1915 in the Wichita Daily Times) showing interviewer's 'a dash of the old jazz'.",
           "ref": "CERT-11200-113",
           "relationship": "supports",
           "witness_note": null
@@ -303,14 +345,14 @@
         },
         {
           "directness": "direct",
-          "reason": "Apr. 26, 1919 Literary Digest plate quoting Gorham's 1915 New Orleans notebook ('Brown's band, good rag orchestra ... before the connection of the word \"jazz\" with the wild harmony').",
+          "reason": "Apr. 26, 1919 Literary Digest plate preserving both Gorham's 1915 private notebook ('good rag orchestra') / Kelly's claim and Gorham's conflicting statement that 'Jazz' was used in the South for years.",
           "ref": "CERT-11200-206",
-          "relationship": "supports",
+          "relationship": "qualifies",
           "witness_note": null
         },
         {
           "directness": "direct",
-          "reason": "1917 M. Witmark sheet music plate Jazzin' The Cotton Town Blues fusing 'put on the jazz' with 'Jazz band'.",
+          "reason": "1917 M. Witmark sheet music plate Jazzin' The Cotton Town Blues ('Jazz band', 'put on the jazz notes heavy', refrain 'Is Jazzin\\' the Cotton Town').",
           "ref": "CERT-11200-116",
           "relationship": "supports",
           "witness_note": null
@@ -324,23 +366,30 @@
         },
         {
           "directness": "direct",
-          "reason": "Ben Zimmer's three-city lexical synthesis (California -> Chicago -> New York).",
+          "reason": "Ben Zimmer's three-city analysis (New Orleans, Chicago, San Francisco: 'Chicago likely borrowed the word jazz from another city: San Francisco', plus Nov. 14, 1916 Times-Picayune 'jas bands').",
           "ref": "CERT-11200-107",
           "relationship": "contextualizes",
           "witness_note": null
         },
         {
           "directness": "direct",
-          "reason": "Fred R. Shapiro's July 11, 1915 Chicago Sunday Tribune musical-sense baseline.",
+          "reason": "Dave Wilton's synthesis noting May 22, 1915 Chicago Examiner 'JAD ORCHESTRA' and Nov. 3, 1916 Variety report ('Jazz Bands had been popular in New Orleans for over two years').",
+          "ref": "CERT-11200-106",
+          "relationship": "qualifies",
+          "witness_note": null
+        },
+        {
+          "directness": "direct",
+          "reason": "Fred R. Shapiro's report of the July 11, 1915 Chicago Sunday Tribune musical-sense baseline (viii. 8/1).",
           "ref": "CERT-11200-112",
           "relationship": "contextualizes",
           "witness_note": null
         }
       ],
       "evidence_boundary": {
-        "does_not_establish": "That the musical style itself originated in California or Chicago; the musical idiom unequivocally originated among African American and Creole musicians in New Orleans and the Lower Mississippi Valley.",
-        "establishes": "Chronological precedence of West Coast non-musical 'jazz' (1912–1915) and Chicago cabaret attachment of the label 'jazz' / 'Jazz Band' (1915–1916) to New Orleans syncopated ensembles previously billed in New Orleans as 'rag' or 'spasm' bands.",
-        "remaining_uncertainty": "Whether Chicago cabaret promoters independently applied Midwestern/West Coast slang 'jazz' ('pep') in 1915 or drew secondarily on travelling variety-stage 'put in jaz' / 'jasbo' usage."
+        "does_not_establish": "That the musical style originated in California or Chicago, or that 'jazz' was certainly unknown in New Orleans before Chicago (given conflicting 1916 Variety and 1919 Gorham statements).",
+        "establishes": "Surviving print order from California non-musical 'jazz' (1912–1915) to Chicago musical 'jazz' / 'Jazz Bands' (1915–1916), alongside OED's judgment that early New Orleans lexical evidence is inconclusive and the word was apparently first applied to music in Chicago.",
+        "remaining_uncertainty": "Whether pre-July 1915 New Orleans ephemera or oral usage applied 'jazz' locally before Chicago print."
       },
       "external_recognition": [],
       "headword": "jazz",
@@ -351,11 +400,11 @@
         "Distinguishes strictly between lexical history (where and when the word 'jazz' attached to the music) and musicological history (where syncopated collective improvisation developed)."
       ],
       "negative_evidence_bounds": null,
-      "rationale": "In California, 'jazz' is attested solely in sporting and civic 'pep' contexts across 1912–1915: Ben Henderson's April 2, 1912 'Jazz ball' (CERT-11200-108), William Slattery's September 22, 1913 'shots of that old jazz tonic' (CERT-11200-109), L. W. Harris's October 22, 1913 'CHESTY LOS ANGELENO / THERE WITH THE JAZZ' (CERT-11200-110), and George Ade's August/September 1915 San Francisco Expo dispatch 'a dash of the old jazz' (CERT-11200-113). Conversely, Variety's October 27, 1916 cabaret dispatch (CERT-11200-114) explicitly credits Chicago with 'the so-called \"Jazz Bands\"', corroborating Shapiro's July 11, 1915 Chicago Tribune baseline (CERT-11200-112) and Gorham's 1915 Canal Street notebook entry ('Brown's band, good rag orchestra, can't read music, 1108 Camp Street. That was before the connection of the word \"jazz\" with the wild harmony', CERT-11200-206), followed by 1917 New York sheet music (CERT-11200-116) and Vachel Lindsay's 1920 London volume The Daniel Jazz (CERT-11200-120).",
+      "rationale": "In surviving California print (1912–1915), 'jazz' appears in sporting, party, and general slang contexts—Ben Henderson's April 2, 1912 'Jazz ball' (CERT-11200-108; plus OED's 1913 'nonsense' sense and a March 24, 1913 'jazz party' beside a hired band noted by Wilton), September 22, 1913 'shots of that old jazz tonic' (CERT-11200-109), October 22, 1913 'THERE WITH THE JAZZ' (CERT-11200-110), and a San Francisco Bulletin interview with George Ade reprinted August 19, 1915 in the Wichita Daily Times and September 2, 1915 in the Canon City Record ('a dash of the old jazz', CERT-11200-113)—aligned with Ben Zimmer's assessment that Chicago likely borrowed the word from San Francisco (CERT-11200-107). Musical application appears in print in Chicago in the July 11, 1915 Chicago Sunday Tribune (CERT-11200-112; cf. May 22, 1915 Chicago Examiner 'JAD ORCHESTRA' in CERT-11200-106) and October 27, 1916 Variety (CERT-11200-114). However, New Orleans testimony conflicts: while Bert Kelly claimed 'jazz band' was unknown in New Orleans and a 1919 writer cited Gorham's 1915 private notebook ('Brown\\'s band, good rag orchestra', CERT-11200-206), Variety (Nov. 3, 1916, in CERT-11200-106) reported Jazz Bands had been popular in New Orleans for over two years and Gorham himself stated in 1919 (CERT-11200-206) that the word had been used in the South for years. As OED Online concludes, early New Orleans evidence is inconclusive and the word was apparently first applied to music in Chicago.",
       "resolution_criteria": [
         "Audit unindexed 1914–1915 New Orleans club handbills, police blotters, and African American weekly columns to test whether any pre-July 1915 New Orleans print witness applied 'jazz' to music prior to Chicago."
       ],
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "reviews": [
         {
           "claim_id": "CLM-11200-003",
@@ -400,7 +449,7 @@
           "reviewer_kind": "independent_agent"
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "revision_history": [
         {
           "author": "Callahan, Joshua",
@@ -408,12 +457,19 @@
           "date": "2026-12-12",
           "revision": 1,
           "summary": "Initial v1.0 transmission claim establishing the California -> Chicago -> New York/London print trajectory."
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "8eebb9ad5136480f869252620c88c6ff0d91244e7f52a6388c8a57e3d51bed8f"
         }
       ],
-      "short_label": "Primary-scan verification of California sporting slang (1912–1915) -> Chicago cabaret 'Jazz Band' naming (1915–1916)",
+      "short_label": "California non-musical print precedence (1912–1915) and apparent first musical application in Chicago (1915), with inconclusive early New Orleans testimony",
       "slug": "clm-11200-003",
       "sort_order": 30,
-      "statement": "Primary newspaper, trade-journal, and sheet-music plates establish that 'jazz' circulated in California from 1912 through summer 1915 strictly as non-musical slang for 'pep, vigor, and punch' before transferring in Chicago cabarets in 1915–1916 to syncopated dance ensembles—including New Orleans bands such as Tom Brown's troupe, recorded in promoter Joseph K. Gorham's contemporary 1915 New Orleans notebook as a 'good rag orchestra' prior to its Chicago engagement—and diffusing nationwide via 1916–1920 trade press, Tin Pan Alley sheet music, and verse.",
+      "statement": "Surviving print places early non-musical uses of 'jazz' in California (1912–1915) before the word was apparently first applied to music in Chicago (summer 1915, with a possible May 22, 1915 'JAD ORCHESTRA' misprint), though early New Orleans lexical evidence is inconclusive given conflicting 1916–1919 testimony.",
       "superseded_by": null,
       "supersedes": [],
       "target_lexeme": "jazz, n. & adj. (three-city semantic & geographic shift: California sporting pep -> Chicago cabaret bands -> national music)",
@@ -424,32 +480,32 @@
         "advancing_citation_ref": "CERT-11200-111",
         "attested_date": "1913-11-30",
         "attested_date_precision": "day",
-        "authority": "Oxford English Dictionary Online & Green's Dictionary of Slang",
-        "baseline_date": "1914-03-10",
+        "authority": "Green's Dictionary of Slang (sense 1) & Oxford English Dictionary Online",
+        "baseline_date": "1914-08-17",
         "baseline_date_precision": "day",
-        "checked_date": "2026-12-12",
+        "checked_date": "2026-12-21",
         "comparison_kind": "earlier_same_sense",
-        "computed_advance_display": "3 months and 10 days",
-        "edition_or_revision": "OED Online (s.v. jazzbo, n.) & Green's Dictionary of Slang (s.v. jazzbo, n.), accessed Dec. 12, 2026",
-        "entry_and_sense": "jazzbo, n. (theatrical/vaudeville slang: 'jasbo', low slapstick comedy or burlesque turn)",
+        "computed_advance_display": "8 months and 18 days (vs. Green's sense 1; 3 months and 10 days vs. Mar. 10, 1914 sense 5 / OED entry start)",
+        "edition_or_revision": "Green's Dictionary of Slang (s.v. jazzbo, n., sense 1) & OED Online (s.v. jazzbo, n.), viewed Dec. 21, 2026",
+        "entry_and_sense": "jazzbo, n., sense 1 ('vaudeville slapstick comedy')",
         "inspection_mode": "directly_inspected",
         "source_url_or_ref": "https://greensdictofslang.com/entry/yhkltui"
       },
       "assessment": "supported",
       "case_section": "4. The Vaudeville Jasbo / Jazzbo & Hokum Bridge (1905–1913)",
       "case_slug": "jazz",
-      "content_fingerprint": "d08405376b97e6ad936068880ae8f194dbe5e5659cddc22ceb54af9b40d8763b",
+      "content_fingerprint": "95af38e51d8b03ba013cd95b525e133da583d8e4b723ef4c0a8b659221d59359",
       "evidence": [
         {
           "directness": "direct",
-          "reason": "Nov. 30, 1913 Washington Times proof plate printing 'Vulgar, slap-stick comedy is \"jasbo,\" \"hokum\" or \"gravy.\"'",
+          "reason": "Nov. 30, 1913 Washington Times proof plate printing 'Vulgar, slap-stick comedy is \"jasbo,\" \"hokum\" or \"gravy.\"' (first reported by P. J. Brown, Sept. 30, 2014).",
           "ref": "CERT-11200-111",
           "relationship": "supports",
           "witness_note": null
         },
         {
           "directness": "direct",
-          "reason": "June 3, 1905 Billboard proof plate recording earlier performer nickname 'Layfield, Frank (Jasbo)'.",
+          "reason": "June 3, 1905 Billboard proof plate recording earlier performer nickname 'Layfield, Frank / (Jasbo)'.",
           "ref": "CERT-11200-105",
           "relationship": "contextualizes",
           "witness_note": null
@@ -463,23 +519,23 @@
         },
         {
           "directness": "direct",
-          "reason": "Establishes OED Online's March 10, 1914 Edwardsville Intelligencer baseline for jazzbo, n.",
+          "reason": "Records OED Online's 1914 Edwardsville Intelligencer start for jazzbo, n. (sense not public) and 1917 Sun start for hokum, n.",
           "ref": "CERT-11200-100",
           "relationship": "contextualizes",
           "witness_note": null
         },
         {
           "directness": "direct",
-          "reason": "Establishes Green's Dictionary of Slang's March 10, 1914 baseline for jazzbo, n.",
+          "reason": "Establishes Green's Dictionary of Slang's Aug. 17, 1914 start for jazzbo sense 1 ('vaudeville slapstick comedy') and Mar. 10, 1914 start for sense 5 ('a fellow').",
           "ref": "CERT-11200-102",
           "relationship": "contextualizes",
           "witness_note": null
         }
       ],
       "evidence_boundary": {
-        "does_not_establish": "That vaudeville 'jasbo' preceded 1912 California sporting 'jazz'; rather, 1905 '(Jasbo)' and 1913 'jasbo' show parallel theatrical currency that converged with sporting 'jazz' in 1915–1917 cabaret usage.",
-        "establishes": "Verified November 30, 1913 common-noun print attestation of vaudeville 'jasbo' ('vulgar, slap-stick comedy'), 3 months and 10 days earlier than the March 10, 1914 OED Online and Green's baseline for jazzbo, n.",
-        "remaining_uncertainty": "Earlier 1906–1912 issues of Variety or The New York Clipper may preserve common-noun 'jasbo' between the 1905 nickname and November 1913 glossary."
+        "does_not_establish": "That vaudeville 'jasbo' preceded 1912 California sporting 'jazz', that CERT-11200-111 is a newly discovered quotation (first reported by P. J. Brown in 2014), or an unhypothetical bridge from 1905 stage nicknames.",
+        "establishes": "Verified November 30, 1913 open newspaper scan of vaudeville 'jasbo' ('vulgar, slap-stick comedy', first reported by P. J. Brown 2014), 8 months and 18 days earlier than Green's vaudeville-comedy sense (Aug. 17, 1914) and 3 months and 10 days earlier than the earliest any-sense quotation in OED/Green's (Mar. 10, 1914).",
+        "remaining_uncertainty": "Earlier 1906–1912 issues of Variety or The New York Clipper (alongside reported 1911 'Jasbo Dance' and 1912 'Jasbo Twins') may preserve further theatrical tokens."
       },
       "external_recognition": [],
       "headword": "jazz",
@@ -490,11 +546,11 @@
         "Attests the <jasbo> spelling (the same spelling as OED Online's and Green's March 10, 1914 first quotation under jazzbo, n.) rather than double-z <jazzbo>."
       ],
       "negative_evidence_bounds": null,
-      "rationale": "Direct primary-scan verification of The Washington Times Sunday Evening Edition (No. 8014, Nov. 30, 1913, p. 19, col. 1, CERT-11200-111) confirms common-noun 'jasbo' explicitly glossed as 'Vulgar, slap-stick comedy' and equated with 'hokum'—the exact variety-stage sense later described by Walter Kingsley in August 1917 ('\"Jasbo\" is a form of the word common in the varieties, meaning the same as \"hokum,\" or low comedy verging on vulgarity', CERT-11200-205)—bridging the June 3, 1905 Billboard stage nickname '(Jasbo)' (CERT-11200-105) to the March 10, 1914 baseline in OED Online (CERT-11200-100) and Green's Dictionary of Slang (CERT-11200-102).",
+      "rationale": "Primary-scan verification of The Washington Times (Sunday, Nov. 30, 1913, p. 19, col. 1, CERT-11200-111)—previously published with date and page by P. J. Brown (Early Sports and Pop Culture History Blog, 'Is Jasbo Jazz? - or Just Hokum and Gravy?', Sept. 30, 2014, who attributed the unsigned piece to Walter J. Kingsley; Brown and J. Lighter, ADS-L Sept. 14, 2022, msg. 162181, also note 'Jasbo Dance' in the Aug. 12, 1911 San Angelo Standard and 'Jasbo Twins' in Richmond, July 1912)—confirms common-noun 'jasbo' glossed as 'Vulgar, slap-stick comedy' and equated with 'hokum' (matching Kingsley's 1917 gloss in CERT-11200-205). Against Green's sense 1 ('vaudeville slapstick comedy', starting Aug. 17, 1914, CERT-11200-102) the interval is 8 months and 18 days (March 10, 1914 in Edwardsville is Green's sense 5, 'a fellow'; OED's 1914 quotation sense is not public, CERT-11200-100). Any link from the 1905 stage nickname '(Jasbo)' (CERT-11200-105) to the 1913 common noun remains a hypothesis.",
       "resolution_criteria": [
         "Sweep 1906–1913 Variety and New York Clipper vaudeville review columns for common-noun 'jasbo' or 'jazzbo' and 'hokum'."
       ],
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "reviews": [
         {
           "claim_id": "CLM-11200-004",
@@ -531,7 +587,7 @@
           "reviewer_kind": "independent_agent"
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "revision_history": [
         {
           "author": "Callahan, Joshua",
@@ -539,12 +595,19 @@
           "date": "2026-12-12",
           "revision": 1,
           "summary": "Initial v1.0 antedating claim for common-noun jasbo (jazzbo, n.) on November 30, 1913."
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "95af38e51d8b03ba013cd95b525e133da583d8e4b723ef4c0a8b659221d59359"
         }
       ],
-      "short_label": "November 30, 1913 Washington Times antedating of OED Online & Green's Dictionary of Slang jazzbo, n. ('jasbo') by 3 months and 10 days",
+      "short_label": "November 30, 1913 Washington Times vaudeville sense of 'jasbo' (first reported by P. J. Brown in 2014), 8 months and 18 days before Green's vaudeville sense",
       "slug": "clm-11200-004",
       "sort_order": 40,
-      "statement": "The Washington Times of Sunday, November 30, 1913 ('Vaudeville Has Its Own Private Slang', p. 19, col. 1: 'Vulgar, slap-stick comedy is \"jasbo,\" \"hokum\" or \"gravy\"') antedates both OED Online and Green's Dictionary of Slang for common-noun jazzbo, n. (baseline March 10, 1914 in the Edwardsville Intelligencer, also spelled 'jasbo') by 3 months and 10 days, while simultaneously antedating OED Online's 1917 baseline for hokum, n.",
+      "statement": "The Washington Times of Sunday, November 30, 1913 ('Vaudeville Has Its Own Private Slang', p. 19, col. 1: 'Vulgar, slap-stick comedy is \"jasbo,\" \"hokum\" or \"gravy\"') provides a 1913 explanation of the vaudeville sense of jasbo / jazzbo—first reported by P. J. Brown on September 30, 2014—preceding Green's Dictionary of Slang's vaudeville-comedy sense (August 17, 1914 Los Angeles Times) by 8 months and 18 days, the earliest quotation anywhere in OED Online and Green's jazzbo entries (March 10, 1914 Edwardsville Intelligencer, Green's sense 5 'a fellow') by 3 months and 10 days, and OED Online's 1917 baseline for hokum, n.",
       "superseded_by": null,
       "supersedes": [],
       "target_lexeme": "jazzbo, n. (orthographic variant <jasbo>, 'vulgar, slap-stick vaudeville comedy')",
@@ -569,7 +632,7 @@
       "assessment": "supported",
       "case_section": "5. Cultural Expansion: 'A Jazz Age' in June 1919 Before Fitzgerald",
       "case_slug": "jazz",
-      "content_fingerprint": "b844b6c3930a164df1b09c96d9732ef9311ce2d8022d15010c1317be86ced4a1",
+      "content_fingerprint": "f97daa52cf9a07532cd7ed7faf3d382de00eb6572c31dcafe5c4c5b4b63c6751",
       "evidence": [
         {
           "directness": "direct",
@@ -611,7 +674,7 @@
       "resolution_criteria": [
         "Search May 1–22, 1919 New York, Boston, and Philadelphia Monday sermon roundups for the Baptist minister quoted as calling contemporary culture 'a jazz age'."
       ],
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "reviews": [
         {
           "claim_id": "CLM-11200-005",
@@ -644,7 +707,7 @@
           "reviewer_kind": "independent_agent"
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "revision_history": [
         {
           "author": "Callahan, Joshua",
@@ -652,6 +715,13 @@
           "date": "2026-12-12",
           "revision": 1,
           "summary": "Initial v1.0 antedating claim for compound jazz age, n. on June 14, 1919 against OED Online's November 23, 1920 baseline."
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "f97daa52cf9a07532cd7ed7faf3d382de00eb6572c31dcafe5c4c5b4b63c6751"
         }
       ],
       "short_label": "June 14, 1919 Imperial Valley Press primary-scan antedating of OED Online's November 23, 1920 jazz age, n. baseline by 1 year, 5 months, and 9 days",
@@ -668,34 +738,34 @@
       "assessment": "supported",
       "case_section": "6. Primary-Lexicon Audit of Foreign-Donor & Folk-Etymology Claims",
       "case_slug": "jazz",
-      "content_fingerprint": "3046981f1a6d2f9792229d63d10a5b6e344275daa22b0029689d8d2a5a4b580b",
+      "content_fingerprint": "8b706e4dfabd9d98f271687a5acb42bb752a180059207bb38595f7f5558ac310",
       "evidence": [
         {
           "directness": "direct",
-          "reason": "1881 Christaller Asante/Fante Tshi phonological inventory (§ 10, p. XXI) proving absence of /z/ before /a/ and absence of sibilant codas.",
+          "reason": "1881 Christaller Asante/Fante Tshi grammar (p. XVIII § 5 & p. XXI § 10) showing syllables end in a vowel or nasal, Tshi lacks l, v, z, and Fante dz occurs only before front vowels (e) ẹ i.",
           "ref": "CERT-11200-203",
           "relationship": "supports",
           "witness_note": null
         },
         {
           "directness": "direct",
-          "reason": "Aug. 25, 1917 Literary Digest plate preserving Kingsley's fabricated Hearn attribution and anachronistic 'Jaz her up' plantation anecdote.",
+          "reason": "Aug. 25, 1917 Literary Digest p. 28 plate preserving Kingsley's unsourced Hearn and 'Jaz her up' story alongside specialist fabrication citations.",
           "ref": "CERT-11200-205",
           "relationship": "supports",
           "witness_note": null
         },
         {
           "directness": "direct",
-          "reason": "Confirms zero occurrences of jazz across Lafcadio Hearn's published Creole and New Orleans works.",
-          "ref": "CERT-11200-106",
+          "reason": "OED Online statement that the African origin story was later shown to have been invented by its author.",
+          "ref": "CERT-11200-100",
           "relationship": "contextualizes",
           "witness_note": null
         }
       ],
       "evidence_boundary": {
-        "does_not_establish": "Exclusion of all West or Central African rhythmic, musical, or areal verbal aesthetics from the cultural formation of jazz music in New Orleans.",
-        "establishes": "Definitive falsification of Kingsley's 1917 pseudo-Hearn citation and Gold Coast 'Jaz her up' etymology.",
-        "remaining_uncertainty": "Secondary areal reinforcement from Mandinka jasi or Bantu roots in oral Gulf Coast speech cannot be proven or disproven without pre-1912 Gulf Coast attestations, though California sporting chronology makes them unnecessary to explain the 1912 English word."
+        "does_not_establish": "Exclusion of all West or Central African languages or musical aesthetics from the broader cultural history of New Orleans jazz.",
+        "establishes": "Lack of any known source for Kingsley's 1917 story, specialist and OED consensus that the Hearn attribution was invented, and poor phonological fit of closed jaz with Christaller's 1881 description of Tshi.",
+        "remaining_uncertainty": "Other West African languages or English adaptation patterns are not decided by Christaller's Tshi grammar alone."
       },
       "external_recognition": [],
       "headword": "jazz",
@@ -706,11 +776,11 @@
         "Christaller (1881) tests Gold Coast Akan/Tshi specifically (the 'West-Coast' / Cape Coast Castle region invoked by Kingsley's variants) rather than every Niger-Congo language."
       ],
       "negative_evidence_bounds": null,
-      "rationale": "Collation of Kingsley's August 1917 text in The Literary Digest (CERT-11200-205) against Rev. J. G. Christaller's 1881 Dictionary of the Asante and Fante Language Called Tshi (CERT-11200-203, § 10, p. XXI) shows that Gold Coast Akan/Tshi permits voiced affricate [dz] solely as a Fante palatalization of /d/ before front vowels e, i (never before low /a/) and restricts syllable codas to vowels or nasals (m, n, ṅ), ruling out a closed voiced-sibilant stem *jaz /dʒæz/, while Cohen and Wilton (CERT-11200-106) independently confirm zero tokens of jazz in Lafcadio Hearn's writings.",
+      "rationale": "Kingsley's August 1917 account (reprinted in The Literary Digest, Aug. 25, 1917, p. 28, col. 2, CERT-11200-205) cites no source; OED Online states that the African origin was later shown to have been invented by the author (CERT-11200-100), and Gerald Cohen (ADS-L, Oct. 17–18, 2004, msg. 041927, and Aug. 22, 2018, msg. 152605, citing Holbrook 1973–74, Merriam & Garner 1968, p. 381, and Cohen's monograph pp. 22–29) documents that the Hearn attribution was fabricated. In Rev. J. G. Christaller's 1881 Dictionary of the Asante and Fante Language Called Tshi (CERT-11200-203), p. XVIII (§ 5) states that every syllable ends in a vowel or nasal consonant and that Tshi has no l, v, z, while p. XXI (§ 10) restricts Fante dz to positions before front vowels (e) ẹ i—showing that jaz is a poor fit with Christaller's Tshi (without by itself deciding every other West African language).",
       "resolution_criteria": [
         "Only a verified pre-1912 Louisiana Creole or Gulf Coast manuscript/print glossary recording 'jazz' / 'jass' ('speed up') would rehabilitate Kingsley's claim."
       ],
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "reviews": [
         {
           "claim_id": "CLM-11200-006",
@@ -743,7 +813,7 @@
           "reviewer_kind": "independent_agent"
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "revision_history": [
         {
           "author": "Callahan, Joshua",
@@ -751,12 +821,19 @@
           "date": "2026-12-12",
           "revision": 1,
           "summary": "Initial v1.0 rebuttal of Walter Kingsley's August 1917 pseudo-Hearn and Gold Coast 'Jaz her up' narrative."
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "8b706e4dfabd9d98f271687a5acb42bb752a180059207bb38595f7f5558ac310"
         }
       ],
-      "short_label": "Falsification of Walter Kingsley's August 1917 Lafcadio Hearn Creole and Gold Coast / West-Coast African 'Jaz her up' origin myth",
+      "short_label": "Unsubstantiated status of Walter Kingsley's August 1917 Lafcadio Hearn attribution and poor fit of 'jaz' with Christaller's 1881 Tshi",
       "slug": "clm-11200-006",
       "sort_order": 60,
-      "statement": "Walter Kingsley's influential August 1917 origin story—claiming that Lafcadio Hearn documented 'jazz' in New Orleans Creole patois from a West-Coast African slave-holiday cry 'Jaz her up'—is refuted both philologically (Hearn died in 1904 leaving zero occurrences of jazz/jass in his corpus, and 'jazz her up' is a characteristically twentieth-century American English particle-verb construction) and phonologically by J. G. Christaller's 1881 Asante/Fante Tshi grammar, which demonstrates that Gold Coast Tshi lacks phonemic /z/ before back or low vowels and forbids sibilant syllable codas.",
+      "statement": "Walter Kingsley's August 1917 origin story—claiming that Lafcadio Hearn found 'jazz' in New Orleans Creole patois and linking it to a West-Coast African plantation cry 'Jaz her up'—has no known source, its Hearn attribution is regarded by specialists and OED Online as invented, and a closed form jaz does not fit J. G. Christaller's 1881 description of Asante/Fante Tshi.",
       "superseded_by": null,
       "supersedes": [],
       "target_lexeme": "jazz (alleged West-Coast African & Lafcadio Hearn Creole patois origin)",
@@ -767,7 +844,7 @@
       "assessment": "inconclusive",
       "case_section": "6. Primary-Lexicon Audit of Foreign-Donor & Folk-Etymology Claims",
       "case_slug": "jazz",
-      "content_fingerprint": "b53fef348f287aa82e31df1e2e5be9525a537da356de101841092bba147d8944",
+      "content_fingerprint": "c655430c412efdba94e96ed6e63f690c3acbe7a399c0cd199acf3fdefb6fa208",
       "evidence": [
         {
           "directness": "direct",
@@ -816,7 +893,7 @@
       "resolution_criteria": [
         "Inspect pre-1912 Louisiana French and Creole glossaries (such as Alcée Fortier's 1895 Louisiana Studies and George Washington Cable's Creole dialogues) for any affricated /dʒæz/ form or 'pep/music' sense of jaser."
       ],
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "reviews": [
         {
           "claim_id": "CLM-11200-007",
@@ -851,7 +928,7 @@
           "reviewer_kind": "independent_agent"
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "revision_history": [
         {
           "author": "Callahan, Joshua",
@@ -859,6 +936,13 @@
           "date": "2026-12-12",
           "revision": 1,
           "summary": "Initial v1.0 phonological and semantic evaluation of the French jaser hypothesis."
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "c655430c412efdba94e96ed6e63f690c3acbe7a399c0cd199acf3fdefb6fa208"
         }
       ],
       "short_label": "Phonological, semantic, and geographic evaluation of the French jaser (/ʒaze/, 'to chatter') donor hypothesis",
@@ -872,51 +956,65 @@
     },
     {
       "antedating_baseline": null,
-      "assessment": "supported",
+      "assessment": "partially_supported",
       "case_section": "6. Primary-Lexicon Audit of Foreign-Donor & Folk-Etymology Claims",
       "case_slug": "jazz",
-      "content_fingerprint": "5fffbf8ab1fa761f4c73e277c7a687e3b46f112771d77e087be8b7b7a587fd5a",
+      "content_fingerprint": "6a777bc90e315f065a9b855854f6c9902368e64d78d5a2dd5ebb35cd49475e55",
       "evidence": [
         {
           "directness": "direct",
-          "reason": "Apr. 26, 1919 Literary Digest p. 28 plate recording Europe's post-war 'Razz's Band -> Jazz's Band' conjecture.",
+          "reason": "Apr. 26, 1919 Literary Digest p. 28 plate recording Europe's post-war 'Razz's Band -> Jazz's Band' conjecture (placed c. 1904, unsupported by contemporary records).",
           "ref": "CERT-11200-118",
           "relationship": "supports",
           "witness_note": null
         },
         {
           "directness": "direct",
-          "reason": "Apr. 26, 1919 Literary Digest p. 47 plate documenting Emile 'Stale Bread' Lacoume's 'Spasm Band' and Gorham's 1915 'rag orchestra' memo before Chicago 'jazz' naming.",
+          "reason": "Apr. 26, 1919 Literary Digest p. 47 plate reporting both Gorham's 1915 private 'rag orchestra' memo and Gorham's remark that 'Jazz' had been used in the South for years.",
           "ref": "CERT-11200-206",
+          "relationship": "qualifies",
+          "witness_note": null
+        },
+        {
+          "directness": "direct",
+          "reason": "Apr. 2, 1912 Los Angeles Times baseball pitch report ('Ben's Jazz Curve' / 'Jazz ball').",
+          "ref": "CERT-11200-108",
           "relationship": "supports",
           "witness_note": null
         },
         {
           "directness": "direct",
-          "reason": "Sept. 22, 1913 San Francisco Call plate proving non-musical 'jazz tonic' circulated in California years before 1915–1917 band-name legends.",
+          "reason": "Sept. 22, 1913 San Francisco Call boxing column ('that old jazz tonic').",
           "ref": "CERT-11200-109",
           "relationship": "supports",
           "witness_note": null
         },
         {
           "directness": "direct",
-          "reason": "Oct. 22, 1913 San Francisco Call plate ('THERE WITH THE JAZZ') confirming non-musical West Coast noun usage in 1913.",
+          "reason": "Oct. 22, 1913 San Francisco Call parade anecdote ('THERE WITH THE JAZZ').",
           "ref": "CERT-11200-110",
           "relationship": "supports",
           "witness_note": null
         },
         {
           "directness": "direct",
-          "reason": "Summarizes prior philological refutations of the 'Jasbo Brown' and 'Chas. Washington' sole-origin stories.",
+          "reason": "OED Online calling 'Jasbo Brown' apparently fictitious.",
+          "ref": "CERT-11200-100",
+          "relationship": "contextualizes",
+          "witness_note": null
+        },
+        {
+          "directness": "direct",
+          "reason": "Dave Wilton calling 'Jasbo Brown' fictitious and the tale invented.",
           "ref": "CERT-11200-106",
           "relationship": "contextualizes",
           "witness_note": null
         }
       ],
       "evidence_boundary": {
-        "does_not_establish": "Non-existence of historical New Orleans street bands such as Emile 'Stale Bread' Lacoume's Spasm Band or Razz's Band, whose musical innovations remain foundational.",
-        "establishes": "Chronological falsification of post-1917 eponymous bandleader stories ('Razz's Band', 'Jasbo Brown', 'Chas. Washington') as the primary origin of the English word 'jazz'.",
-        "remaining_uncertainty": "Once Chicago cabarets popularized 'Jazz Band' in 1915–1916, familiarity with vaudeville 'Jasbo' (1905–1913) and rhyming associations with 'Razz' naturally fostered retrospective eponymous legends."
+        "does_not_establish": "Chronological impossibility of a c. 1904 New Orleans band name, or non-existence of historical street bands such as Emile 'Stale Bread' Lacoume's Spasm Band.",
+        "establishes": "Absence of contemporary documentary evidence for post-1917 eponymous bandleader origin tales ('Razz's Band', 'Jasbo Brown'), alongside verified 1912–1913 California non-musical attestations.",
+        "remaining_uncertainty": "Once 'Jazz Band' spread in 1915–1917, familiarity with vaudeville 'Jasbo' (1905–1913) and rhymes like 'Razz' likely encouraged retrospective eponymous stories."
       },
       "external_recognition": [],
       "headword": "jazz",
@@ -927,11 +1025,11 @@
         "Evaluates eponymous narratives strictly as lexical etymologies for the word 'jazz', not as oral histories of New Orleans instrumental lineage."
       ],
       "negative_evidence_bounds": null,
-      "rationale": "Although Lieut. James Reese Europe's April 26, 1919 Literary Digest interview (CERT-11200-118) is an invaluable primary musicological witness on early brass/reed muting and improvisation, its lexical conjecture ('Somehow in the passage of time Razz's Band got changed into \"Jazz's Band,\" and from this corruption arose the term \"jazz\"') is refuted on p. 47 of the very same April 26, 1919 issue by Joseph K. Gorham's 1915 New Orleans notebook ('Brown's band, good rag orchestra ... That was before the connection of the word \"jazz\" with the wild harmony', CERT-11200-206) as well as by the 1912–1913 California sporting plates (CERT-11200-108, CERT-11200-109, CERT-11200-110).",
+      "rationale": "Lieut. James Reese Europe's April 26, 1919 Literary Digest interview (p. 28, CERT-11200-118) places 'Razz's Band' about fifteen years earlier (c. 1904) in New Orleans, so 1912 California print and Joseph K. Gorham's 1915 private notebook memo ('Brown\\'s band, good rag orchestra', p. 47, CERT-11200-206—where Gorham also remarks that 'Jazz' had been used in the South for years) do not chronologically falsify a c. 1904 name; rather, no contemporary record of Razz's Band or of a shift to Jazz's Band has been produced. Likewise, OED Online (CERT-11200-100) calls 'Jasbo Brown' apparently fictitious and Wilton (CERT-11200-106) calls the tale invented, while 1912–1913 California appearances in a baseball pitch (CERT-11200-108), a boxing column (CERT-11200-109), and a parade anecdote (CERT-11200-110) require no eponymous bandleader.",
       "resolution_criteria": [
         "Only a verified pre-1912 New Orleans newspaper notice advertising 'Jazz's Band' or 'Jasbo's Jazz' in a musical sense could overturn the 1912 California -> 1915 Chicago lexical sequence."
       ],
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "reviews": [
         {
           "claim_id": "CLM-11200-008",
@@ -968,7 +1066,7 @@
           "reviewer_kind": "independent_agent"
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "revision_history": [
         {
           "author": "Callahan, Joshua",
@@ -976,12 +1074,19 @@
           "date": "2026-12-12",
           "revision": 1,
           "summary": "Initial v1.0 rebuttal separating early New Orleans ensemble history from post-1917 eponymous word-origin myths."
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "6a777bc90e315f065a9b855854f6c9902368e64d78d5a2dd5ebb35cd49475e55"
         }
       ],
-      "short_label": "Chronological rebuttal of post-1917 eponymous performer origin legends ('Mr. Razz's Band', 'Jasbo Brown', 'Chas. Washington')",
+      "short_label": "Lack of contemporary evidence for post-1917 eponymous performer origin stories ('Razz's Band', 'Jasbo Brown')",
       "slug": "clm-11200-008",
       "sort_order": 80,
-      "statement": "Post-1917 anecdotal accounts deriving the word 'jazz' from the name of an individual Southern musician—including Lieut. James Reese Europe's April 1919 'Razz's Band -> Jazz's Band' hypothesis and competing 'Jasbo Brown' or Vicksburg 'Chas. Washington' legends—are chronologically falsified as sole-origin explanations by the pre-existing 1912–1913 California non-musical corpus ('Jazz ball', 'jazz tonic', 'there with the jazz') and by contemporary 1915 documentation that New Orleans bands performed under 'rag' or 'spasm' billing until reaching Chicago.",
+      "statement": "Post-1917 anecdotal stories deriving the word 'jazz' from an individual Southern musician—including Lieut. James Reese Europe's April 1919 'Razz's Band -> Jazz's Band' conjecture (placed c. 1904) and 'Jasbo Brown' tales—first appear in print after 1917 and lack contemporary documentary evidence, whereas 1912–1913 California print shows that no musician's name is needed to explain the 1912 word.",
       "superseded_by": null,
       "supersedes": [],
       "target_lexeme": "jazz (post-1917 eponymous musician myths: 'Razz's Band', 'Stale Bread', 'Jasbo Brown', 'Chas. Washington')",
@@ -992,5 +1097,5 @@
   "schema_version": "1.0",
   "summary_note": "Eight structured documentary and interpretive claims tracing jazz from 19th-century American slang gism (1842) / jasm (1860) through 1912–1915 California sporting pep and 1915–1916 Chicago cabaret 'Jazz Bands', antedating vaudeville jazzbo, n. ('jasbo', Nov. 30, 1913) and cultural jazz age, n. (June 14, 1919), and testing French jaser, Gold Coast Tshi phonology, and post-1917 eponymous myths.",
   "target_id": "TGT-042",
-  "updated_at": "2026-12-12"
+  "updated_at": "2026-12-23"
 }

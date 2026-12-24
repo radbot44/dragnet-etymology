@@ -84,7 +84,7 @@ Still, *lallygag* lived below the literary waterline for years. Page-by-page che
 
 ## How a Goldfield Slang Word Went to Yale and Changed Its Vowel
 
-When the word broke into campus glossaries and territorial newsprint in the early 1870s, it carried a sharp edge that modern dictionaries miss. On October 15, 1870, Auburn’s [*The Placer Herald*](/citations/cert-6900-201/) printed a dialect column complaining, “We are still here, lallygagging on the bache.” Then, in June 1871, Lyman Hotchkiss Bagg published [*Four Years at Yale*](/citations/cert-6900-202/), with the earliest printed glossary definition anywhere in English:
+When the word broke into campus glossaries and territorial newsprint in the early 1870s, it carried a sharp edge that modern dictionaries miss. On October 15, 1870, Auburn’s [*The Placer Herald*](/citations/cert-6900-201/) printed a dialect column complaining, “We are still here, lallygagging on the bache.” Then, in June 1871, Lyman Hotchkiss Bagg published [*Four Years at Yale*](/citations/cert-6900-202/), with the earliest printed glossary definition among the pre-1890 slang and Americanism dictionaries surveyed:
 
 > Lalligag, to fool about, get the better of, “come it over,” a man.
 
@@ -100,7 +100,7 @@ Plurals and agent nouns raced decades ahead of scholarly registries too. On Janu
 
 Why would one nineteenth-century American word carry three distinct meanings—empty chatter and wheedling, affectionate spooning, and lazy lounging—while drifting from *lally-* to *lolly-*? [Online Etymology Dictionary](/citations/cert-6900-105/) points to two English building blocks: dialectal *lolly* (“the tongue”) and slang *gag* (“deceive, trick”).
 
-Primary British lexicons verify every piece. In 1755, [Samuel Johnson’s dictionary](/citations/cert-6900-401/) paired both physical halves of *loll*: “To lean idly; to rest lazily against any thing,” and “To hang out. Used of the tongue.” William Dickinson’s [Cumberland dialect glossary](/citations/cert-6900-406/) lists *lallup* and *lollup* (“To hang out the tongue derisively, to lounge about”) right above *lolly* (“Tongue”), while Joseph Wright’s [*English Dialect Dictionary*](/citations/cert-6900-408/) unites lounging, fondling, and Northern English *lolly* under one family—yet records zero British attestations of *lallygag* or *lollygag*.
+Primary British lexicons verify every piece. In 1755, [Samuel Johnson’s dictionary](/citations/cert-6900-401/) paired both physical halves of *loll*: “To lean idly; to rest lazily against any thing,” and “To hang out. Used of the tongue.” William Dickinson’s [Cumberland dialect glossary](/citations/cert-6900-406/) lists *lallup* and *lollup* (“To hang out the tongue derisively, to lounge about”) right above *lolly* (“Tongue”), while Joseph Wright’s [*English Dialect Dictionary*](/citations/cert-6900-408/) unites lounging, fondling, and Northern English *lolly* under one family—yet records zero entries or quotations for *lallygag* or *lollygag* across its published six-volume British dialect corpus.
 
 The second half came from flash cant and theater slang. In his 1823 revision of Grose’s vulgar-tongue dictionary, [Pierce Egan](/citations/cert-6900-404/) defines *gaggers* both as stage players and as “Cheats who, by sham pretences, and wonderful stories of their sufferings, impose on the credulity of well meaning people.” Fuse *loll*/*lolly* with *gag* in the polyglot speech of California mining camps, and all three American meanings click into place.
 

@@ -6,7 +6,7 @@
   "headword": "hornswoggle",
   "publication_status": "working_paper",
   "publication_status_note": "Open working paper; primary-source citations and composite proof scans verified through DRAgNEt two-pass Proposer and Red-Team audit.",
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-23",
   "prior_art_baselines": {
     "target_id": "TGT-006",
     "headword": "hornswoggle",
@@ -105,7 +105,7 @@
       "slug": "cert-6600-416",
       "case_slug": "hornswoggle",
       "headword": "hornswoggle",
-      "attested_form": "Horn-work",
+      "attested_form": "Horn=work (normalized Horn-work)",
       "record_type": "rejected_lead",
       "record_subtype": "trap_b_ocr_and_fortification_homograph",
       "verification_level": "agent_verified",
@@ -116,17 +116,17 @@
       "publication_year": 1671,
       "sort_date": "1671-01-01",
       "date_display": "1671",
-      "short_gloss": "Trap B dirty-OCR and compound-homograph shield: John Ogilby's 1671 folio America prints military fortification term 'Horn-work' (calquing Dutch hoornwerk), which dirty OCR misreads as horn-swog*/horn-swag*.",
+      "short_gloss": "Trap B dirty-OCR and compound-homograph shield: John Ogilby's 1671 folio America prints military fortification term 'Horn=work' (normalized 'Horn-work', calquing Dutch hoornwerk), which dirty OCR misreads as horn-swog*/horn-swag*.",
       "source_publication": "John Ogilby [adapting Arnoldus Montanus], America: Being the Latest, and Most Accurate Description of the New World (London: Printed by the Author, 1671)",
       "source_url": "https://archive.org/details/americabeinglate02mont/page/n763/mode/1up",
       "source_archive": "Internet Archive",
       "page_and_column": "p. 566 (sig. [Fff3v], Book III, Chap. VII)",
-      "verbatim_quote": "They alſo rais’d two Batteries, from one of which they ſhot night and day with ſeven great Guns, and from the other with the like number of Field-pieces on the Caſtle Roſario, which the Portugueſe forſook; but going about to take a Horn-work on the top of the Carmelites Cloyſter, he loſt many Men in the Attempt; and amongſt the reſt the Captains Howin, Echbrecht, Boward, Hollinger, and the Engineer Berchem;",
+      "verbatim_quote": "They alſo rais’d two Batteries, from one of which they ſhot night and day with ſeven great Guns, and from the other with the like number of Field-pieces, on the Caſtle Roſario, which the Portugueſe forſook; but going about to take a Horn=work on the top of the Carmelites Cloyſter, he loſt many Men in the Attempt; and amongſt the reſt the Captains Howin, Echbrecht, Boward, Hollinger, and the Engineer Berchem;",
       "masthead_date_verified": true,
       "catalog_year": 1671,
       "masthead_year": 1671,
       "linguistic_note": "Early Modern English military engineering compound Horn-work (calquing Dutch hoornwerk / German Hornwerk, an outwork consisting of two half-bastions joined by a curtain wall), here translating Arnoldus Montanus's 1671 Dutch account of Johan Maurits van Nassau-Siegen's April-May 1638 siege of São Salvador de Bahia; wholly unrelated to American slang hornswoggle.",
-      "analysis_notes": "Blind Red-Team paleographic inspection of leaf n763 (p. 566) and title leaf n6 ('LONDON, Printed by the Author, and are to be had at his House in White Fryers, M.DC.LXXI.') remediated two diplomatic transcription errors in Proposer's record: (1) Corrected attested_form and verbatim_quote from 'Horn=work' to 'Horn-work' — Ogilby's 1671 folio is set in Roman type with italic proper nouns (not black-letter), and line 12 of p. 566 clearly prints a single Roman hyphen '-' ('Horn-work'), not a black-letter double hyphen '='; (2) Removed a phantom comma after 'Field-pieces' at the end of line 10 ('Field-pieces on the Caſtle Roſario'). Collated folio-in-fours gathering Fff across leaves n758..n763 (p. 561 signed 'Fff', p. 563 signed 'Fff 2', fixing p. 566 as sig. [Fff3v]).",
+      "analysis_notes": "Blind Red-Team paleographic inspection of leaf n763 (p. 566) and title leaf n6 ('LONDON, Printed by the Author, and are to be had at his House in White Fryers, M.DC.LXXI.') verified the printed comma after 'Field-pieces,' at the end of line 10 ('Field-pieces, on the Caſtle Roſario') and the printed double-stroke hyphen in 'Horn=work' on line 12 ('Horn=work on the top', normalized 'Horn-work'). Collated folio-in-fours gathering Fff across leaves n758..n763 (p. 561 signed 'Fff', p. 563 signed 'Fff 2', fixing p. 566 as sig. [Fff3v]).",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-416.cc92f6d0988046df5967b9941bd9b42e792120a5342e3a86515bcdeb271996ef.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -158,7 +158,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1785,
       "masthead_year": 1785,
-      "linguistic_note": "Confirms that British metropolitan slang and underworld cant of the late eighteenth century lacked 'hornswoggle' or any 'horn-' deception verb, supporting indigenous early-nineteenth-century American coinage rather than inherited London cant.",
+      "linguistic_note": "Grose's 1785 dictionary has no entry for hornswoggle or a similar horn- verb of deceiving. This is consistent with an American origin but does not prove one, and it does not exclude unrecorded British use.",
       "analysis_notes": "Independent blind Red-Team visual audit of IA 'grosevulgartongue' verified the 1785 1st-edition London title page ('M DCC LXXXV', leaf n4) and collated the unpaginated gathering leaf-by-leaf: leaf n110 prints signature 'N' (sig. N1r), leaf n111 is sig. N1v (catchword 'Hor-'), leaf n112 prints signature 'N 2' (sig. N2r, running header 'H O R', catchword 'HORNIFIED'), and leaf n113 is sig. N2v (bearing a compositor's premature running-header misprint 'H U M' above 'HORNIFIED'..'HUM'). Completed the truncated 'HORSE GODMOTHER' sentence in 'verbatim_quote' (with long-s 'ſ' normalized to modern 's' per diplomatic house convention).",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-309.124a7f92f2a31d5bbde00312dc4c9febbfa37d688194f74f69ba834499e3acb1.webp",
@@ -248,19 +248,19 @@
       "publication_year": 1808,
       "sort_date": "1808-01-01",
       "date_display": "1808",
-      "short_gloss": "Negative Scots donor-lexicon control in Jamieson's Etymological Dictionary, Vol. I (1808, sig. 3Z2v): Scots legal 'to put to the horn' ('to outlaw a rebel') appears with zero 'horn-swoggle' or '-swoggle' compounds.",
+      "short_gloss": "Negative Scots donor-lexicon control in Jamieson's Etymological Dictionary, Vol. I (1808, s.v. HORN, col. 1): Scots legal 'to put to the horn' ('to outlaw a rebel') appears with no 'hornswoggle' or 'swoggle' entry.",
       "source_publication": "John Jamieson, An Etymological Dictionary of the Scottish Language, Vol. I (Edinburgh: Printed at the University Press for W. Creech et al., 1808)",
       "source_url": "https://archive.org/details/etymologicaldict01jami/page/n681/mode/1up",
       "source_archive": "Internet Archive",
-      "page_and_column": "unpaginated, sig. 3Z2v, s.v. HORN / HORNING, col. 1 (IA leaf n681)",
+      "page_and_column": "unpaginated, s.v. HORN, col. 1 (IA leaf n681)",
       "verbatim_quote": "HORN, s. To put to the horn, to denounce as a rebel; to outlaw a person for not appearing in the court to which he is summoned; a forensic phrase, much used in our courts, S.",
       "masthead_date_verified": true,
       "catalog_year": 1808,
       "masthead_year": 1808,
-      "linguistic_note": "Tests and constrains Scots-Ulster donor hypotheses for the initial 'horn-' element: while Older and Modern Scots possessed the forensic phrase 'to put to the horn' (denouncing a debtor or outlaw via three blasts on the king's horn), Jamieson's comprehensive 1808 Scots lexicon records neither 'hornswoggle' nor any '*swoggle' verbal base, ruling out a ready-made Scots compound.",
-      "analysis_notes": "Independent blind Red-Team visual audit of IA 'etymologicaldict01jami' verified the 1808 Vol. I Edinburgh title page (leaf n4) and unpaginated two-column quarto leaf n681 ('HOR | HOR'). Remediated 'page_and_column' by supplying the exact quarto signature 'sig. 3Z2v', proved visually from leaf n678 (signed '3 Z' = sig. 3Z1r) and preceding recto leaf n680 (signed '3 Z 2' = sig. 3Z2r, mounted as a signature-proof strip on CERT-6600-312.webp).",
+      "linguistic_note": "Jamieson's 1808 dictionary records the legal phrase to put to the horn and no hornswoggle or swoggle. This does not exclude an unrecorded Scots word, and no evidence links the legal phrase to hornswoggle.",
+      "analysis_notes": "Independent blind Red-Team visual audit of IA 'etymologicaldict01jami' verified the 1808 Vol. I Edinburgh title page (leaf n4) and unpaginated two-column quarto leaf n681 ('HOR | HOR', s.v. HORN, col. 1).",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-312.e13c8a782445053978fa5f971bd218a74bf8aea081dac0c4261a47499730c744.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-312.eb4bf42ac3cda6426869fc799b50ae2ecd0ab38a7bdca0cd4d04d01cf12610d3.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1808; US public domain."
       }
@@ -290,10 +290,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1816,
       "masthead_year": 1816,
-      "linguistic_note": "Establishes the pre-Jacksonian Americanist baseline: in the earliest dedicated monograph on Americanisms (1816), Pickering records no 'horn-' colloquialisms whatsoever, corroborating that 'hornswoggle' emerged in the late-1820s Jacksonian frontier-humor wave rather than Federalist-era New England or Tidewater print.",
+      "linguistic_note": "Pickering's 1816 vocabulary has no entry for hornswoggle. This does not establish when or where the word arose.",
       "analysis_notes": "Independent blind Red-Team visual audit of IA 'vocabularyorcoll00pick' verified the 1816 Boston title page (leaf n6, 'Published by Cummings and Hilliard, No. 1 Cornhill, 1816') and printed p. 106 (single column, leaf n111), confirming exact contiguous ink fidelity across 'TO HOPE.', 'HORSE-COLT.', and 'HOUSEN (plur. of house).' with zero 'horn*' entries.",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-310.b94baacf9b7d171fa91dadf18bff13b348941f2717c634a8a451e16da3ab9526.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-310.5c168c759f5c7eba62ca180b739407af079a6110d7547d76a18c92f24ab81d49.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1816; US public domain."
       }
@@ -318,7 +318,7 @@
       "source_publication": "Edward Moor, Suffolk Words and Phrases; or, An Attempt to Collect the Lingual Localisms of That County (Woodbridge: Printed by J. Loder, for R. Hunter, London, 1823)",
       "source_url": "https://archive.org/details/suffolkwordsand00moorgoog/page/n456/mode/1up",
       "source_archive": "Internet Archive",
-      "page_and_column": "p. 414, single col. (IA leaf n456)",
+      "page_and_column": "p. 414, single col. (IA leaf n456; cf. p. 416, IA leaf n458, SWITCH–SYTHE, alphabetical place where swoggle would fall)",
       "verbatim_quote": "SWIDGE. See SWIG. SWIG—or SWIJ. A little water, beer, &c. (not a draught) running or being improperly on the floor, table, &c. The roof leaking, a room will be said to be \"all of a swidje\"—this is commoner than swig. If a beer-barrel leak, \"The siller is all of a swidje.\" Such a word is wanted in our language, and this is not a bad one. In the sense of guzzle, we have swig, both as a verb and substantive. Both, as well as the practice, are, I fancy, in pretty extensive usage. To swill is equivalent and appropriate. SWIJ. See SWIG. SWILL.",
       "masthead_date_verified": true,
       "catalog_year": 1823,
@@ -326,7 +326,7 @@
       "linguistic_note": "Provides an 1823 Suffolk baseline seven years before Forby's 1830 East Anglian 'swiggle' (CERT-6600-315): Moor documents the local 'swig/swidje/swij' liquid-spillage cluster but records neither frequentative 'swiggle' nor ablaut '*swoggle', and none of these liquid-sloshing verbs carry deceptive or swindling semantics.",
       "analysis_notes": "Independent blind Red-Team visual audit of IA 'suffolkwordsand00moorgoog' verified the 1823 Woodbridge/London title page (leaf n9) and printed p. 414 (single column, leaf n456). Caught and remediated a glaring dirty-OCR error in the Proposer's 'verbatim_quote': immediately above 'SWILL.', Moor prints small-caps 'SWIJ. See SWIG.' (cross-referencing 'SWIG—or SWIJ' above), which Google OCR and the Proposer misread as 'SWIL. See SWIG.'. Also replaced both '...' omissions with the complete, unspliced ink block from 'SWIDGE. See SWIG.' through 'SWIJ. See SWIG. SWILL.'.",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-313.fcdb1ecc04b7be96f44fca3e5d41b72c3bda72f26d90a3ef8aecaee959fdb326.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-313.88e89b8031f58adfab5f9e6925f1e68abff76c83dc4a0a4cf4b780c18feca250.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1823; US public domain."
       }
@@ -455,7 +455,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1829,
       "masthead_year": 1829,
-      "linguistic_note": "Establishes the lexicographical apparatus governing the earliest known glossary registration of Hornswoggle two weeks later in No. 29 (CERT-6600-202): by prefixing an asterisk to every headword absent from John Pickering's Vocabulary (1816) and omitting items already treated by Noah Webster (1828), Dunglison isolates newly gathered oral regionalisms—particularly Southern and trans-Appalachian Kentucky coinages—from inherited British provincialisms.",
+      "linguistic_note": "Explains that an asterisk in this glossary marks a word not found in Pickering. It does not state where the word was collected, whether it was oral, or whether it was coined in America. The Kentucky label on Hornswoggle comes from that entry itself in No. 29.",
       "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Verified IA BookReader leaf n1 opens printed p. 418, col. 1, and leaf n0 opens the unnumbered issue masthead p. [417] ('No. 27.—VOL. I. UNIVERSITY OF VIRGINIA. DEC. 16, 1829.', foot signature 'VOL. I. 40' and note '* From Museum p. 306.'). Note that the IA identifier mis-indexes Vol. I as '14'. Remediated the publisher/printer statement from 'Printed by F. Carr and Co.' to match the actual weekly fascicle colophon printed at the foot of p. 432, col. 2 [IA leaf n15] ('University Press.—James Alexander, Printer.') alongside Charlottesville publisher F. Carr (documented on No. 32 p. 512). Diplomatic transcription verified character-for-character against leaf n1 (soft end-of-line syllabic wraps 'depart- / ment.' and 'dis- / tinguished' joined).",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-201.ae3abc8f36f8eddc4a871617ccaaf74ce0ce597d7d16c72b5af45269c8177c02.webp",
@@ -524,7 +524,7 @@
       "linguistic_note": "Illustrates English dialectal '-le' frequentative formation on 'swig-' ('swiggle', consonant skeleton 'SWKL'), which shares only the final four-segment base of 'hornswoggle' ('KLNSWKL', edit distance three, unviable as a standalone phonetic match without an initial 'horn-' element; contrast full ablaut variant 'hornswiggle', which shares 'KLNSWKL' at edit distance zero). Semantically, East Anglian 'swiggle' denotes physical agitation of liquid rather than cheating or deception.",
       "analysis_notes": "Independent blind Red-Team visual audit of IA 'vocabularyeasta04forbgoog' verified the posthumous 1830 Vol. II London title page (leaf n7), printed p. 336 (leaf n220, 'SWIGGLE, v.'), and facing printed p. 337 (leaf n221, signed 'VOL. II.  2 G', running from 'SWIPE' through 'SWOB', 'SWOBBLE', 'SWOB-FULL', 'SWOTTLING', 'SWOUND', 'SWUDGE', 'SWULLOCKING', and 'SWURD' with 0x 'swoggle'). Remediated 'verbatim_quote' by restoring the truncated closing clause ('from which that is deduced. A. S. swilgan, ingurgitare.') and fixed 'SWULLOCK' to printed 'SWULLOCKING' in 'page_and_column'.",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-315.483f8a50fe4283c9b79dae51269ccd9ca8505d04abe35f45f5fed5608d4add02.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-315.2b2c826e5b17f8ba861f9c6ecf6101e83b8293944b0667b187a5ab850d4177b5.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1830; US public domain."
       }
@@ -545,7 +545,7 @@
       "publication_year": 1830,
       "sort_date": "1830-01-20",
       "date_display": "January 20, 1830",
-      "short_gloss": "Concluding methodological boundary statement in Dunglison's 'Americanisms' series classifying the preceding glossary items (including *Hornswoggle) as genuine American coinages distinct from British provincialisms.",
+      "short_gloss": "Concluding statement in Dunglison's 'Americanisms' series judging that the listed words arose in America, some by coinage and others by extension of meaning.",
       "source_publication": "[Robley Dunglison], \"Americanisms. [Continued from page 465.]\", The Virginia Literary Museum, and Journal of Belles Lettres, Arts, Sciences, &c., Vol. I, No. 32 (Charlottesville: University of Virginia, Published by F. Carr; University Press—James Alexander, Printer, January 20, 1830)",
       "source_url": "https://archive.org/details/sim_virginia-literary-museum-andes-lettres-arts-sciences-etc_1830-01-20_14_32/page/n0/mode/1up",
       "source_archive": "Internet Archive",
@@ -554,7 +554,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1830,
       "masthead_year": 1830,
-      "linguistic_note": "Trained in Cumberland, Edinburgh, London, and Erlangen—and having already published a separate multi-part study of English provincialisms in the same volume—Dunglison explicitly draws a sharp philological line here between indigenous American coinages (the A–Z glossary concluded on p. 465, containing *Hornswoggle and *Honeyfuggle) and 'Reputed Americanisms' traceable to English, Scots, or Irish dialect survival.",
+      "linguistic_note": "Dunglison concludes that the listed words may fairly be considered to have originated in this country, some by coinage and others by extension of meaning. This is his judgement on the list as a whole. It does not classify Hornswoggle individually or prove its origin. He then turns to Reputed Americanisms, which he treats separately.",
       "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Verified IA BookReader leaf n0 opens the unnumbered masthead front page p. [497], col. 1 ('No. 32.—VOL. I. UNIVERSITY OF VIRGINIA. JANUARY 20, 1830.', foot signature 'VOL. I. 44'; leaf n1 is numbered 498). Remediated pagination to bracketed unnumbered p. [497], trimmed col. 2's separate sub-heading ('Reputed Americanisms...') from the col. 1 installment title, and corrected the imprint using the explicit two-line colophon printed at the foot of p. 512, col. 2 [IA leaf n15]: 'PUBLISHED BY F. CARR. / University Press.—JAMES ALEXANDER, Printer.' Diplomatic quote verified verbatim against col. 1.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-203.1e516921085cea3d7d12365a40f58a60f4b13a00e883099a972979f008dd9188.webp",
@@ -578,7 +578,7 @@
       "publication_year": 1830,
       "sort_date": "1830-05-28",
       "date_display": "May 28, 1830 [inner editorial subhead dated Thursday, May 27, 1830]",
-      "short_gloss": "Early New England newspaper witness of open-compound 'polly woggles' ('tadpoles'), documenting the vernacular -woggle wriggling/phonesthemic element in 1830",
+      "short_gloss": "Early New England newspaper witness of two-word 'polly woggles' ('tadpoles'), a variant of pollywog offering a phonetic comparison for hornswoggle in May 1830",
       "source_publication": "Rhode Island American, Statesman and Providence Gazette (Providence, R.I.), Vol. I, New Series, No. 90",
       "source_url": "https://www.loc.gov/resource/sn83021402/1830-05-28/ed-1/?sp=4",
       "source_archive": "Library of Congress, Chronicling America",
@@ -587,7 +587,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1830,
       "masthead_year": 1830,
-      "linguistic_note": "Attests the two-word spelling 'polly woggles' (from Middle English polwygle 'tadpole', poll 'head' + wiggle/waggle) in Providence, R.I., five months after Dunglison's 1829 Kentucky gloss of hornswoggle. Demonstrates that -woggle was already active in American vernacular speech as an expressive labiovelar-velar-lateral (-wɒɡəl) phonestheme evoking erratic wriggling motion, providing structural scaffolding for fanciful formations in -swoggle/-swaggle without constituting an attestation of hornswoggle itself.",
+      "linguistic_note": "Attests the two-word spelling polly woggles, a variant of the long-established word pollywog (tadpole), in Providence in May 1830. The word contains an old wiggle element and is only a sound comparison for hornswoggle. It does not show a productive -woggle ending or any link between the two words.",
       "analysis_notes": "Primary scan audit across all 4 microfilm images of LoC sn83021402 (1830-05-28) confirms page-1 masthead 'RHODE ISLAND AMERICAN, STATESMAN / AND PROVIDENCE GAZETTE. / VOL. I. NEW SERIES. | PROVIDENCE, FRIDAY, MAY 28, 1830. | NO. 90.' (published Tuesdays and Fridays by D. Mowry, 3d; B. F. Hallett, Editor). Microfilm sequence 4 (?sp=4) is the misplaced inner editorial page [p. 2] carrying the col. 1 subhead 'PROVIDENCE. / THURSDAY, MAY 27, 1830.'; the paragraph stands at the very top of col. 2 on the 6-column page. Diplomatic remediation: Pass 1 silently normalized line 5-6 'improp- / ly educated' to 'improperly educated'; physical ink clearly sets 'improp-' at the right margin of line 5 and 'ly' flush left at the start of line 6 (compositor haplography omitting '-er-' across the line break), restored diplomatically as 'improp-ly'. Rebuilt 2400x1650 RGB WebP proof plate.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-108.34578051614fc9ac6b5a9e7cb79ccb71ee87cc48b01b669868976b15565fda6c.webp",
@@ -611,19 +611,19 @@
       "publication_year": 1832,
       "sort_date": "1832-06-09",
       "date_display": "June 9, 1832",
-      "short_gloss": "New York comic-weekly report by Asa Greene on actor James H. Hackett's performance of James Kirke Paulding's stage Kentuckian Nimrod Wildfire in Louisville, documenting the exact theatrical channel disseminating mock-Kentucky slang in summer 1832.",
+      "short_gloss": "New York comic-weekly report in The Constellation on actor James H. Hackett's denial of a Louisville newspaper report regarding his performance of Nimrod Wildfire.",
       "source_publication": "[Asa Greene, ed.], \"Nimrod and the Kentuckians.\", The Constellation, Vol. III, No. 30 (New-York: Published by Eustis Prescott & Co.; Printed by Garvin & Rogers, June 9, 1832)",
       "source_url": "https://archive.org/details/sim_constellation_1832-06-09_3_30/page/n3/mode/1up",
       "source_archive": "Internet Archive",
-      "page_and_column": "p. 236, col. 3 [IA leaf n3; masthead p. [233], col. 1, IA leaf n0]",
+      "page_and_column": "p. 236, col. 4 [IA leaf n3; masthead p. [233], col. 1, IA leaf n0]",
       "verbatim_quote": "NIMROD AND THE KENTUCKIANS.—Mr. Hackett has published an article in the Baltimore Gazette; wherein he denies the statement of the Louisville paper, that the Kentuckians were about \"rowing him up Salt River,\" provided he had not desisted from playing the character of Nimrod Wildfire; and he declares that his reception among them, from the commencement to the termination of his engagement, was of the most flattering character;",
       "masthead_date_verified": true,
       "catalog_year": 1832,
       "masthead_year": 1832,
-      "linguistic_note": "Contextualizes the abrupt New York literary uptake of Kentucky slang in mid-1832: James H. Hackett's touring hit The Lion of the West (written for him by James Kirke Paulding in late 1830–1831 around the backwoods boast-hero Nimrod Wildfire) popularized Kentucky frontier idioms such as 'rowing up Salt River' on the metropolitan stage immediately before Paulding introduced 'eternally onswoggled, as they say in Kentucky' in print four weeks later (CERT-6600-206).",
-      "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Verified IA BookReader leaf n0 opens unnumbered masthead p. [233] ('THE CONSTELLATION. VOLUME III. NEW-YORK, JUNE 9, 1832. NUMBER 30.') and leaf n3 opens printed p. 236, col. 3. Remediated a major imprint error in the blind brief: replaced the erroneous 'Published by Lewis Prescott & Co.; Printed by Sleight & Robinson' with the actual publisher and printer printed in the col. 1 masthead box on p. [233] [IA leaf n0]: 'PUBLISHED EVERY SATURDAY EVENING At No. 16 Merchants' Exchange, BY EUSTIS PRESCOTT & CO. ... PRINTED BY GARVIN & ROGERS, No. 76 1/2 Maiden Lane.' Full-issue DjVu OCR confirms 0x tokens of hornswoggle/onswoggle in this issue; diplomatic quote verified against p. 236, col. 3.",
+      "linguistic_note": "Reports Hackett's denial that Kentuckians had been about to row him up Salt River for playing Nimrod Wildfire. It documents the Louisville engagement and one Kentucky idiom in the press. It does not contain hornswoggle or onswoggled, and it does not show that the play used or spread either word.",
+      "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Verified IA BookReader leaf n0 opens unnumbered masthead p. [233] ('THE CONSTELLATION. VOLUME III. NEW-YORK, JUNE 9, 1832. NUMBER 30.') and leaf n3 opens printed p. 236, col. 4. Remediated a major imprint error in the blind brief: replaced the erroneous 'Published by Lewis Prescott & Co.; Printed by Sleight & Robinson' with the actual publisher and printer printed in the col. 1 masthead box on p. [233] [IA leaf n0]: 'PUBLISHED EVERY SATURDAY EVENING At No. 16 Merchants' Exchange, BY EUSTIS PRESCOTT & CO. ... PRINTED BY GARVIN & ROGERS, No. 76 1/2 Maiden Lane.' Full-issue DjVu OCR confirms 0x tokens of hornswoggle/onswoggle in this issue; diplomatic quote verified against p. 236, col. 4.",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-205.07a65609588ef4c442e4bc0551f8a440eeed98f299937fcf0318e41ebcea7d07.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-205.368725ecd5f94d43d92ea22d9d426a5e8e466014613e857ffcd304a2baf672ef.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1832; US public domain."
       }
@@ -686,7 +686,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1832,
       "masthead_year": 1832,
-      "linguistic_note": "Transmits the remarkable initial-cluster-reduced / r-less variant onswoggled (reflecting weak/dropped initial /h/ + non-rhotic /ɔːn-/ reanalyzed as on-swoggled) explicitly metalinguistically tagged 'as they say in Kentucky' in an optative/exclamatory passive construction ('may I be \"eternally onswoggled\"'), two years before Caruthers's 1834 'I'm hornswoggled' and tightly matching Dunglison's 1829 Kentucky sense 'to embarrass irretrievably / confound'.",
+      "linguistic_note": "Transmits the variant onswoggled (a form without initial h or r; the cause is not recorded: loss of h and r, reanalysis as on- plus swoggled, or a literary respelling are all possible), tagged 'as they say in Kentucky' by Paulding in an optative passive construction ('may I be \"eternally onswoggled\"'), two years before Caruthers's 1834 'I'm hornswoggled' and compatible with Dunglison's 1829 gloss, 'To embarrass irretrievably.' The Kentucky tag reflects what Paulding stated about usage rather than an independent observation by the Macon paper reprinting him.",
       "analysis_notes": "Primary scan audit via UGA/GALILEO IIIF (batch_gua_gamessenger_ver01, 5518x7295 native resolution, seq-1 masthead & seq-2 target) confirms page-1 masthead 'Georgia Messenger. / BY S. ROSE & CO. | MACON, THURSDAY, AUGUST 23, 1832. | VOLUME X.—No. 25.' (catalog metadata still lists earlier Ft. Hawkins, Ga. place of publication). Remediated Pass 1's truncated story title ('The History of Uncle Sam and Womankind') to match the exact col. 1 heading 'MISCELLANEOUS. / From the New-York Mirror. / THE HISTORY OF UNCLE SAM AND HIS WOMANKIND.—BY J. K. PAULDING.' Target verified in p. [2], col. 2 of the 6-column page, including the Macon compositor's authentic spelling 'eucidations' (omitting 'l') and spaced colon 'explain : for,'. Rebuilt 2400x1650 RGB WebP proof plate.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-109.c0d7b450cd5d11b66f29b64a028c6f2b10cffdad45b1b4d827c8e47a853c0b0c.webp",
@@ -719,7 +719,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1832,
       "masthead_year": 1832,
-      "linguistic_note": "Confirms that 'onswoggled' in the Southern exchange circulation of Paulding's tariff allegory was not a local Macon misprint: Milledgeville's compositor set directly from the New-York Mirror (preserving 'elucidations' where Macon set 'eucidations') while retaining single-quoted 'eternally onswoggled' intact.",
+      "linguistic_note": "The Georgia Journal reprint has onswoggled and elucidations, agreeing with the Mirror, while the earlier Macon reprint has eucidations. The form was therefore not a Macon misprint. The printed credit names the Mirror as the source, but the reprint could have been set from the Mirror or from an intervening exchange paper.",
       "analysis_notes": "Primary scan audit via UGA/GALILEO IIIF (batch_gua_gaj1832_ver01, 4547x6290 native resolution, seq-1) remediated TWO masthead errors in Pass 1: (1) banner title reads 'Georgia Journal.' (published by Prince & Ragland, State Printers; 'THE GEORGIA JOURNAL' appears only in the col. 1 rate box), and (2) the right ear clearly prints 'NUMBER 58.' alongside 'VOLUME XXIII. | MILLEDGEVILLE, THURSDAY, SEPTEMBER 27, 1832.', fixing Pass 1's erroneous 'No. 59'. Story begins near the bottom of p. [1], col. 5 under 'MISCELLANEOUS. / From the New-York Mirror. / THE HISTORY OF UNCLE SAM AND HIS WOMANKIND.—BY J. K. PAULDING.' and runs full-height down col. 6 of the 6-column front page, where the quote is verified character-for-character. Rebuilt 2400x1650 RGB WebP proof plate.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-110.d888f761fc7d9237bdc771c42f55749aa12a19d382b9469534aa666ce83922bb.webp",
@@ -741,19 +741,19 @@
       "human_verified_date": null,
       "external_recognition": null,
       "publication_year": 1832,
-      "sort_date": "1832-11-01",
-      "date_display": "1832 [autumn]",
+      "sort_date": "1832-07-08",
+      "date_display": "1832 [prefatory note dated May 1832]",
       "short_gloss": "Early novelistic attestation of unquoted onswoggled ('I wish I may be utterly onswoggled if...') in the mouth of Ohio–Mississippi flatboatman Captain Samuel Hugg in James Kirke Paulding's Kentucky novel Westward Ho!",
       "source_publication": "[James Kirke Paulding], Westward Ho! A Tale. By the Author of \"The Dutchman's Fireside,\" &c. &c. &c., Vol. I (New-York: Printed and Published by J. & J. Harper, No. 82 Cliff-Street, 1832)",
       "source_url": "https://archive.org/details/westwardhotale01paulrich/page/n124/mode/1up",
       "source_archive": "Internet Archive",
       "page_and_column": "Vol. I, Ch. XIV, p. 119 [IA leaf n124; title page IA leaf n6; copyright verso IA leaf n7]",
-      "verbatim_quote": "\"That Daniel Boone is a screamer,\" would he say; \"she beats the old man himself, and he was no fool, I tell you. I used to know him when he was sixty year old, and then he could beat any man in Old Kentuck shooting at a mark. I remember I stood once a hundred yards off, and let him shoot a rifle ball at a tin pint mug right on the top of my head, and I wish I may be utterly onswoggled if he didn't tip it off as slick as bear's grease, anyhow. Ah! there's no such screamers nowadays.\"",
+      "verbatim_quote": "That Daniel Boone is a screamer,\" would he say; \"she beats the old man himself, and he was no fool, I tell you. I used to know him when he was sixty year old, and then he could beat any man in Old Kentuck shooting at a mark. I remember I stood once a hundred yards off, and let him shoot a rifle ball at a tin pint mug right on the top of my head, and I wish I may be utterly onswoggled if he didn't tip it off as slick as bear's grease, anyhow. Ah! there's no such screamers nowadays.\"",
       "masthead_date_verified": true,
       "catalog_year": 1832,
       "masthead_year": 1832,
       "linguistic_note": "Placed in the dialogue of Mississippi broad-horn boatman Captain Samuel Hugg reminiscing about 'Old Kentuck' and Daniel Boone, Paulding drops the quotation marks he had placed around 'eternally onswoggled' in July 1832 (CERT-6600-206) and embeds 'I wish I may be utterly onswoggled if...' directly into backwoods tall-tale speech alongside screamer and slick as bear's grease.",
-      "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Verified IA BookReader leaf n6 is the Vol. I Title Page ('NEW-YORK: PRINTED AND PUBLISHED BY J. & J. HARPER, NO. 82 CLIFF-STREET ... 1832.'), leaf n7 is the 1832 Southern District of New-York copyright verso, and leaf n124 is printed p. 119 (Ch. XIV). Diplomatic audit caught a dropped closing double quotation mark after 'nowadays.' in the blind brief; restored the closing '\"' and expanded the quote to the start of Captain Hugg's speech ('\"That Daniel Boone is a screamer,\"...') so quotation marks are strictly balanced. Full-text DjVu sweep of Vol. II (westwardhotale02paulrich) confirms 0x additional occurrences.",
+      "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Verified IA BookReader leaf n6 is the Vol. I Title Page ('NEW-YORK: PRINTED AND PUBLISHED BY J. & J. HARPER, NO. 82 CLIFF-STREET ... 1832.'; prefatory note dated May, 1832; exact month of publication not established on title page), leaf n7 is the 1832 Southern District of New-York copyright verso, and leaf n124 is printed p. 119 (Ch. XIV; p. 118 identifies the speaker as Captain Samuel Hugg). Note on quotation marks: the excerpt begins inside Captain Hugg's ongoing speech at 'That Daniel Boone is a screamer,\" would he say; \"she beats...' (the printed opening quotation mark stands earlier at 'Transcendent...') and closes at 'nowadays.\"'. Full-text DjVu sweep of Vol. II (westwardhotale02paulrich) confirms 0x additional occurrences.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-207.426edf050675bdff51f17b15f0f5c37aa353db58a46738185f758a51948e0d7b.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -785,10 +785,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1833,
       "masthead_year": 1833,
-      "linguistic_note": "Demonstrates that although Clarke's wildly popular 1833 Crockett biography codified the canonical frontier brag register ('half-horse, half-alligator, a little touched with the snapping-turtle'), neither hornswoggle nor onswoggle entered the Crockett literary canon in 1833; its subsequent appearance in the 1839 Crockett Almanac (CERT-6600-213) reflects posthumous almanac absorption of Paulding/Kentucky slang rather than historical Crockett usage.",
-      "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Verified IA BookReader leaf n6 is the Title Page ('NEW EDITION. ... 1833.'), leaf n7 is the 1833 J. & J. Harper copyright verso, and leaf n169 is printed p. 164 (Ch. XIII). Exhaustive full-text regex sweep across the 428,379-char DjVu OCR of sketcheseccentri00jjharich and all six sibling 1833–1834 IA digitizations (sketcheseccentri00jjha, sketcheseccentri00fre, sketchesandecce00pringoog, sketchesandecce01pringoog, plus the 1834 London O. Rich reprint) confirms 0x occurrences of hornswoggle*, onswoggle*, swoggle*, or swaggle*. Diplomatic quote verified against leaf n169 (note unclosed outer double quote is intentional running multi-paragraph quotation).",
+      "linguistic_note": "Records the half-horse, half-alligator boast in 1833. A search of this copy's machine-readable text found no form of hornswoggle or onswoggled. That absence does not show how Crockett spoke, nor how the word reached the 1839 almanac.",
+      "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Verified IA BookReader leaf n6 is the Title Page ('NEW EDITION. ... 1833.'), leaf n7 is the 1833 J. & J. Harper copyright verso, and leaf n169 is printed p. 164 (Ch. XIII). Exhaustive full-text regex sweep across the DjVu OCR (428,379-character raw file length; exact counts vary with text cleaning) of sketcheseccentri00jjharich and all six sibling 1833–1834 IA digitizations (sketcheseccentri00jjha, sketcheseccentri00fre, sketchesandecce00pringoog, sketchesandecce01pringoog, plus the 1834 London O. Rich reprint) confirms 0x occurrences of hornswoggle*, onswoggle*, swoggle*, or swaggle*. Diplomatic quote verified against leaf n169 (note unclosed outer double quote is intentional running multi-paragraph quotation).",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-208.769dcdc8aa6ae547b257dbf02f0398ddcee1498fb3262d6744ee638241b5dcd7.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-208.a60f42be050f55beb3305df8da464e8ef842df02337d4878ee18fc0ca99e91cc.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1833; US public domain."
       }
@@ -809,7 +809,7 @@
       "publication_year": 1834,
       "sort_date": "1834-03-01",
       "date_display": "1834 [preface dated February 1, 1834]",
-      "short_gloss": "First-edition negative control across David Crockett's authenticated 1834 autobiography (written with Thomas Chilton to rebut Clarke's 1833 Sketches), confirming zero occurrences of hornswoggle or onswoggle in Crockett's own West Tennessee idiom.",
+      "short_gloss": "First-edition text check of David Crockett's 1834 autobiography, in whose machine-readable text no form of hornswoggle or onswoggled was found.",
       "source_publication": "David Crockett, A Narrative of the Life of David Crockett, of the State of Tennessee. Written by Himself [1st ed.] (Philadelphia: E. L. Carey and A. Hart; Baltimore: Carey, Hart & Co., 1834)",
       "source_url": "https://archive.org/details/narrativeoflifeo00crock/page/n159/mode/1up",
       "source_archive": "Internet Archive",
@@ -818,7 +818,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1834,
       "masthead_year": 1834,
-      "linguistic_note": "While Crockett's 1834 Narrative preserves genuine West Tennessee frontier colloquialisms such as 'took a blizzard at' ('fired a rifle blast at', p. 152) and 'half horse half alligator' (p. 117), full-text inspection confirms total absence of hornswoggle and onswoggle, corroborating that the verb belonged initially to central/northern Kentucky vernacular rather than Crockett's own speech.",
+      "linguistic_note": "While Crockett's 1834 Narrative includes frontier expressions such as 'took a blizzard at' (p. 152) and 'half horse half alligator' (p. 117), no form of hornswoggle or onswoggled was found in the machine-readable text. This says nothing certain about Crockett's own speech or about where the word was used.",
       "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Upgraded source_url and bibliographic witness from the Sixth Edition (narrativeoflifeo00crocrich/page/n157/mode/1up) to the digitized unmarked 1834 First Edition (narrativeoflifeo00crock/page/n159/mode/1up, 'PHILADELPHIA: E. L. CAREY AND A. HART. BALTIMORE: CAREY, HART & CO. 1834.', no edition statement on Title Page leaf n8; 1834 District of Columbia copyright entry by David Crockett and 'STEREOTYPED BY L. JOHNSON, PHILADELPHIA.' on verso leaf n9; Preface signed 'Washington City, February 1st, 1834' on p. 11 [leaf n18]; target passage on printed p. 152 [leaf n159]). Full-text DjVu sweeps across the Philadelphia/Baltimore 1st ed. (narrativeoflifeo00crock), Philadelphia/Boston Allen & Ticknor 1st-ed. co-issue (narrativeoflifeo00croc), and 6th stereotype printing (narrativeoflifeo00crocrich) all confirm 0x occurrences of hornswoggle*, onswoggle*, swoggle*, or swaggle*. URL verified 100% unique across all 72 case records.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-209.b3f7428f3dd8b40b2cac7e2fb3d28d0eaa2354bfe57aae343bb071c132a3ce89.webp",
@@ -842,7 +842,7 @@
       "publication_year": 1834,
       "sort_date": "1834-06-01",
       "date_display": "1834 [c. June]",
-      "short_gloss": "Earliest known continuous-prose attestation preserving the etymological initial horn- element, printed as open two-word 'horn swoggled' in Montgomery Damon's Kentucky speech in William Alexander Caruthers's The Kentuckian in New-York (Vol. I).",
+      "short_gloss": "Continuous-prose attestation preserving initial horn- in Montgomery Damon's Kentucky speech in William Alexander Caruthers's The Kentuckian in New-York (Vol. I, c. June 1834), divided at a line end without a visible hyphen.",
       "source_publication": "[William Alexander Caruthers], The Kentuckian in New-York. Or, The Adventures of Three Southerns. By a Virginian, Vol. I (New-York: Published by Harper & Brothers, No. 82 Cliff-Street, 1834)",
       "source_url": "https://archive.org/details/kentuckianinnewy01carurich/page/n64/mode/1up",
       "source_archive": "Internet Archive",
@@ -851,8 +851,8 @@
       "masthead_date_verified": true,
       "catalog_year": 1834,
       "masthead_year": 1834,
-      "linguistic_note": "Spoken by the genial Kentucky drover Montgomery Damon inside the identical optative mild-oath frame used by Paulding ('I wish I may be horn swoggled, if...'), Caruthers restores full initial horn- (mirroring fellow Virginian Robley Dunglison's 1829 Charlottesville headword *Hornswoggle rather than New Yorker Paulding's r-less onswoggled). Its open two-word spacing in Vol. I precedes solid univerbation in Vol. II (CERT-6600-211) and highlights speaker perception of horn as a separable first element.",
-      "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Verified IA BookReader leaf n4 is the Vol. I Title Page ('NEW-YORK: PUBLISHED BY HARPER & BROTHERS, NO. 82 CLIFF-STREET. 1834.'), leaf n5 is the 1834 Southern District of New-York copyright verso, leaf n6 is the Harper 'Nearly Ready' advertisement leaf confirming first-printing sheets, and leaf n64 is printed p. 61. Note that neither Vol. I nor Vol. II bears a dated preface (published c. June 1834). Paleographic inspection at 1:1 pixel zoom confirms that 'horn' stands at the right margin of line 20 on p. 61 with NO end-of-line hyphen before 'swoggled' on line 21, establishing genuine open two-word composition ('horn swoggled'), and 'sculp' is set in italics inside single quotation marks.",
+      "linguistic_note": "Spoken by the Kentucky drover Montgomery Damon ('I wish I may be horn swoggled, if...'), with a line break after horn and no hyphen visible. Because the word is divided at a line end, it is uncertain whether an open compound was intended. The same novel prints hornswoggled solid in Vol. II.",
+      "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Verified IA BookReader leaf n4 is the Vol. I Title Page ('NEW-YORK: PUBLISHED BY HARPER & BROTHERS, NO. 82 CLIFF-STREET. 1834.'), leaf n5 is the 1834 Southern District of New-York copyright verso, leaf n6 is the Harper 'Nearly Ready' advertisement leaf confirming first-printing sheets, and leaf n64 is printed p. 61. Note that neither Vol. I nor Vol. II bears a dated preface (published c. June 1834). Paleographic inspection at 1:1 pixel zoom confirms that 'horn' stands at the right margin of line 20 on p. 61 with a line break after 'horn' and no hyphen visible before 'swoggled' on line 21 (leaving it uncertain whether an open compound or an unprinted line-end hyphen was intended), and 'sculp' is set in italics inside single quotation marks.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-210.1f58c2dfe5ca1d88cfcdd1c9c42c8d1df955a29d4b82174fe750366c9f5fa44c.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -884,7 +884,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1834,
       "masthead_year": 1834,
-      "linguistic_note": "Marks two key morphosyntactic developments within Montgomery Damon's Kentucky vernacular in Vol. II: (1) univerbation of Vol. I's open 'horn swoggled' into solid single-word hornswoggled across two consecutive pages (p. 105: 'I'll agree to be hornswoggled if he don't be apt to catch it in his bread-basket'; p. 106: ''I'm hornswoggled,' said I, 'If I an't glad...'); and (2) shift from modal 'wish I may be' to indicative 'I'm hornswoggled ... If...' expressing astonished exasperation.",
+      "linguistic_note": "Prints hornswoggled solid on pp. 105 and 106 (p. 105: 'I'll agree to be hornswoggled if he don't be apt to catch it in his bread-basket'; p. 106: ''I'm hornswoggled,' said I, 'If I an't glad...'). The Vol. I example is divided at a line end, so no change from two words to one can be shown. Page 106 uses the indicative 'I'm hornswoggled' as a syntactic variation alongside modal 'wish I may be'.",
       "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Verified IA BookReader leaf n4 is the Vol. II Title Page ('1834.'), leaf n5 is the 1834 Harper & Brothers copyright verso, and leaf n107 is printed p. 106. Paleographic inspection at 1:1 native pixel resolution explicitly confirms that ''If I an't glad' is set with an uppercase 'I' ('If) following ''said I,', single quotation marks enclose the inner dialogue inside running epistolary double quotes, 'goin' lacks an apostrophe, and 'me' in 'horselaugh at me,' is italicized. Full-text DjVu and visual scan check also identified a second solid 'hornswoggled' on facing p. 105 [IA leaf n106] (embedded in Panel 3 of CERT-6600-211.webp for comparative verification).",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-211.262759d1c3e9a8032c9bf865e5a953299bb70f3310db9eeace44fa0bddadac71.webp",
@@ -908,7 +908,7 @@
       "publication_year": 1837,
       "sort_date": "1837-03-01",
       "date_display": "1837",
-      "short_gloss": "Negative control falsifying casual secondary assumptions that Robert Montgomery Bird's Kentucky ring-tailed roarer Ralph Stackpole uses hornswoggle in Nick of the Woods (1837, Vols. I–II: zero occurrences).",
+      "short_gloss": "Negative text check of Robert Montgomery Bird's Nick of the Woods (1837, Vols. I–II), finding no form of hornswoggle in the machine-readable text of either volume.",
       "source_publication": "[Robert Montgomery Bird], Nick of the Woods, or The Jibbenainosay. A Tale of Kentucky. By the Author of \"Calavar,\" \"The Infidel,\" &c., Vol. I (Philadelphia: Carey, Lea & Blanchard, 1837)",
       "source_url": "https://archive.org/details/nickofwoodsorjib01bird/page/n51/mode/1up",
       "source_archive": "Internet Archive",
@@ -917,7 +917,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1837,
       "masthead_year": 1837,
-      "linguistic_note": "Although Bird saturates horse-thief Ralph Stackpole's Kentucky frontier idiolect with extravagant Salt River roarer vocabulary ('ring-tailed squealer', 'screamer', 'absquatulate', 'catawampus'), full-text collation across both volumes proves complete absence of hornswoggle and onswoggle, demonstrating selective lexical partitioning among antebellum literary representations of Kentucky speech.",
+      "linguistic_note": "No form of hornswoggle was found in the machine-readable text of either 1837 volume. The sentence sometimes attributed to Ralph Stackpole stands in Caruthers's The Kentuckian in New-York, Vol. I, p. 61. How the misattribution arose has not been traced. The absence is a fact about this novel and not about Kentucky speech.",
       "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Visually verified IA BookReader leaf n4 is the Vol. I Title Page ('Philadelphia: CAREY, LEA & BLANCHARD. 1837.'), leaf n5 is the 1837 Eastern District of Pennsylvania copyright verso, and leaf n51 is printed p. 56 (note IA scandata.xml leafNum='52' is shifted by +1 due to deleted leaf 0). Exhaustive full-text DjVu sweeps across both Philadelphia 1st-edition volumes (nickofwoodsorjib01bird, 479,200 chars; nickofwoodsorjib02bird, 507,722 chars) and all three 1837 London Richard Bentley volumes (nickwoodsastory00..02ainsgoog) confirm 0x occurrences of hornswoggle*, onswoggle*, swoggle*, or swaggle*. Native-pixel inspection confirms the printed 2-em dash in 'strannger——What's'.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-212.e9991138012834a605c376ed40ed344640a011199bb961a1020f0f7d5cde7db8.webp",
@@ -940,9 +940,9 @@
       "external_recognition": null,
       "publication_year": 1839,
       "sort_date": "1839-01-01",
-      "date_display": "1839 [issued late 1838]",
+      "date_display": "for 1839; exact issue date not established",
       "short_gloss": "First attestation of the word family in the posthumous Davy Crockett comic almanac tradition ('I wish I may be utterly onswoggled if...'), carrying Paulding's exact r-less phraseology into mass-market Nashville/Boston backwoods print.",
-      "source_publication": "\"A Pretty Predicament.\", \"Go Ahead!!\" The Crockett Almanac 1839. Containing Adventures, Exploits, Sprees & Scrapes in the West, & Life and Manners in the Backwoods, Vol. II, No. 1 (Nashville, Tennessee: Published by Ben Harding, [1838] for 1839)",
+      "source_publication": "\"A Pretty Predicament.\", \"Go Ahead!!\" The Crockett Almanac 1839. Containing Adventures, Exploits, Sprees & Scrapes in the West, & Life and Manners in the Backwoods, Vol. II, No. 1 (Nashville, Tennessee: Published by Ben Harding, for 1839; exact issue date not established)",
       "source_url": "https://archive.org/details/davycrockettsalm1839croc/page/n19/mode/1up",
       "source_archive": "Internet Archive",
       "page_and_column": "p. 14 [IA leaf n19; illustrated wrapper title IA leaf n6]",
@@ -950,8 +950,8 @@
       "masthead_date_verified": true,
       "catalog_year": 1835,
       "masthead_year": 1839,
-      "linguistic_note": "Reproduces verbatim the collocation 'I wish I may be utterly onswoggled if...' coined/popularized in print by Paulding's Westward Ho! (1832, CERT-6600-207), demonstrating how anonymous almanac compilers grafted literary Kentucky boatman idioms onto the posthumous Crockett persona despite Crockett's own 1834 Narrative lacking the word (CERT-6600-209).",
-      "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Visually verified IA BookReader leaf n6 is the woodcut-illustrated wrapper title ('Vol. 2. \"GO AHEAD!!\" No. 1. THE CROCKETT ALMANAC 1839. ... Nashville, Tennessee.—Published by Ben Harding. See Page 2.') and leaf n19 is printed p. 14 ('A Pretty Predicament.'; note IA scandata.xml leafNum='20' is shifted by +1 due to deleted leaf 0). Catalog year 1835 reflects IA's series-level entry for the Crockett Almanacs (begun for 1835), whereas masthead_year 1839 reflects the calendar year of this issue (printed in late 1838 without statutory copyright notice). Extended verbatim_quote by one sentence through 'for your sake.'' so the opening single quotation mark before 'I wish' closes cleanly.",
+      "linguistic_note": "The clause 'I wish I may be utterly onswoggled if...' matches one in Paulding's Westward Ho! (1832, CERT-6600-207). The compilers may have borrowed it, directly or indirectly, or both may use a current oath. Neither source proves that Paulding coined it.",
+      "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Visually verified IA BookReader leaf n6 is the woodcut-illustrated wrapper title ('Vol. 2. \"GO AHEAD!!\" No. 1. THE CROCKETT ALMANAC 1839. ... Nashville, Tennessee.—Published by Ben Harding. See Page 2.') and leaf n19 is printed p. 14 ('A Pretty Predicament.'; note IA scandata.xml leafNum='20' is shifted by +1 due to deleted leaf 0). Catalog year 1835 reflects IA's series-level entry for the Crockett Almanacs (begun for 1835), whereas masthead_year 1839 reflects the calendar year of this issue (for 1839; exact issue date not established, without statutory copyright notice). Extended verbatim_quote by one sentence through 'for your sake.'' so the opening single quotation mark before 'I wish' closes cleanly.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-213.d56c432398c4ef08872556595be0c860257494a9b430211461f165248d8ad658.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -978,15 +978,15 @@
       "source_publication": "[Thomas Chandler Haliburton], \"The Unburied One.\", The Clockmaker; or The Sayings and Doings of Samuel Slick, of Slickville, Third Series (London: Richard Bentley, New Burlington Street, 1840)",
       "source_url": "https://archive.org/details/clockmakerorsayi00hali_8/page/n230/mode/1up",
       "source_archive": "Internet Archive",
-      "page_and_column": "Ch. XVII, p. 211 [IA leaf n230; title page IA leaf n8; printer verso IA leaf n7]",
+      "page_and_column": "Ch. XVII, p. 211 [IA leaf n230; title page IA leaf n8; printer's imprint IA leaf n5]",
       "verbatim_quote": "Nothin' makes me feel so onswoggled as one of them \"I guess-you-may-go kind of stares;\" it's horrid. But as for country folks, Lord, you can walk right into 'em like nothin'.",
       "masthead_date_verified": true,
       "catalog_year": 1840,
       "masthead_year": 1840,
-      "linguistic_note": "Transfers Paulding's r-less onswoggled from Kentucky backwoodsmen to Haliburton's fictional Connecticut clock-peddler Sam Slick, exporting the Americanism to British readers while preserving Dunglison's exact 1829 psychological sense ('embarrassed, disconcerted, nonplussed'—also seen on p. 96 of the same volume: 'I always feel kinder onswoggled like, at dead bodies') rather than active fraud.",
-      "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Visually verified IA BookReader leaf n8 is the London Richard Bentley Title Page ('M.DCCC.XL.'), leaf n7 bears Samuel Bentley's Shoe Lane printer colophon, and leaf n230 is printed p. 211 (Ch. XVII; scandata leafNum='231' shifted +1 by deleted leaf 0). Full transatlantic collation against the simultaneous November 1840 Philadelphia Lea & Blanchard edition (clockmakerorsayi00hali_9, CERT-6600-215) confirms both editions carry all three tokens across Chs. VII, VIII, and XVII: on p. 211 London correctly prints closing quotes after 'stares;\"', whereas Philadelphia (p. 158) drops the closing quote mark by compositorial error.",
+      "linguistic_note": "Gives onswoggled to Haliburton's fictional Connecticut clock-peddler Sam Slick, presenting the Americanism to British readers in a sense close to embarrassed or disconcerted, compatible with Dunglison's gloss (also seen on p. 96 of the same volume: 'I always feel kinder onswoggled like, at dead bodies') rather than active fraud. No evidence shows that Haliburton took the word from Paulding.",
+      "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Visually verified IA BookReader leaf n8 is the London Richard Bentley Title Page ('M.DCCC.XL.'), leaf n5 bears Samuel Bentley's Shoe Lane printer's imprint, and leaf n230 is printed p. 211 (Ch. XVII; scandata leafNum='231' shifted +1 by deleted leaf 0). Full transatlantic collation against the simultaneous November 1840 Philadelphia Lea & Blanchard edition (clockmakerorsayi00hali_9, CERT-6600-215) confirms both editions carry all three tokens across Chs. VII, VIII, and XVII: on p. 211 London correctly prints closing quotes after 'stares;\"', whereas Philadelphia (p. 158) drops the closing quote mark by compositorial error.",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-214.b67af476363d64c4b7ff7f4bd61f6595e9b251ccc18ed1e9adca78a2f4663fa4.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-214.210d0199564ff80c3bf95e7bdcfaf87864a2e523b321e09339ab792bcfaba11b.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1840; US public domain."
       }
@@ -1007,7 +1007,7 @@
       "publication_year": 1840,
       "sort_date": "1840-11-15",
       "date_display": "1840 [November]",
-      "short_gloss": "First attested lowered-vowel -swaggle- variant ('what you call fairly on-swaggled'), printed mid-line with an explicit hard hyphen in the authorized 1840 Philadelphia edition of Haliburton's Clockmaker (Third Series).",
+      "short_gloss": "Hyphenated spelling variant 'on-swaggled' ('what you call fairly on-swaggled'), printed mid-line with an explicit hyphen in the 1840 Philadelphia edition of Haliburton's Clockmaker (Third Series).",
       "source_publication": "[Thomas Chandler Haliburton], \"Too Knowing by Half.\", The Clockmaker; or, The Sayings and Doings of Samuel Slick, of Slickville, Third Series (Philadelphia: Lea and Blanchard, 1840)",
       "source_url": "https://archive.org/details/clockmakerorsayi00hali_9/page/n78/mode/1up",
       "source_archive": "Internet Archive",
@@ -1016,10 +1016,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1840,
       "masthead_year": 1840,
-      "linguistic_note": "Provides critical phonological and morphological evidence for the second constituent: within the same volume where Sam Slick twice uses solid onswoggled (pp. 79, 158), Ch. VIII prints mid-line hyphenated on-swaggled ('disillusioned/entrapped in a bad marriage bargain'), directly linking -swoggle to English dialectal swaggle ('to sway, splash, founder, stagger') with labial-conditioned vowel rounding /æ ~ ɑ/ > /ɒ ~ ɔ/ after /w/.",
+      "linguistic_note": "Prints on-swaggled with a mid-line hyphen in the same work that elsewhere has onswoggled (pp. 79, 158). This shows variation between -swaggled and -swoggled in print by 1840. It does not establish pronunciation, the direction of change, or descent from a verb swaggle.",
       "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Visually verified IA BookReader leaf n6 is the Philadelphia Lea and Blanchard Title Page ('1840.'), leaf n7 is a blank uncopyrighted verso (as a Nova Scotian British subject, Haliburton could not register U.S. copyright in 1840), and leaf n78 is printed p. 81 (Ch. VIII). Native-pixel scan inspection confirms 'on-swaggled.' sits squarely mid-line on line 8 from the bottom of p. 81 with an unambiguous hard hyphen. Transatlantic collation against London Bentley (clockmakerorsayi00hali_8, p. 98) shows London reads 'already,—what you called fairly on-swaggled.' (line-wrapped after 'on-'). Expanded verbatim_quote to start cleanly at the sentence boundary 'She is nothin' but wax-work...'.",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-215.c55be6e72dcaff4a4ef907bbd9613c67e4f740e96cc9a7b3d9df5e1a8a323943.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-215.50dbe5b874a0af3783b17ba58f3d5d5236ccf247208bfff90903de1b05fc0509.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1840; US public domain."
       }
@@ -1082,10 +1082,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1844,
       "masthead_year": 1844,
-      "linguistic_note": "Demonstrates that in 1844 — fifteen years after hornswoggle was already established in Kentucky/Virginia slang (1829) — Anglo-American observers of Southwestern cattle and horse roping had to introduce and etymologize basic Spanish roping loanwords (vaqueros, lazo, la reata, lazador, bozal), including roping cows or oxen 'about the horns instead of the neck' and dodging the lariat, with complete lexical absence of hornswoggle.",
-      "analysis_notes": "Blind Red-Team visual audit verified leaf n8 first-edition title page ('NEW YORK: HENRY G. LANGLEY, 8 ASTOR HOUSE. M DCCC XLIV.'), leaf n9 Southern District of New York 1844 copyright verso, and leaf n203 (Vol. I, p. 184, Ch. X 'EQUESTRIAN FEATS.'). Remediated Proposer's mid-passage '...' ellipsis splice and truncated footnote by restoring the continuous body paragraph (including the horn-roping and lariat-dodging sentences) and the complete text of footnote *. Full-text regex sweep across all 485,605 characters of GR_1659-1 confirmed zero occurrences of hornswog*, hornswagg*, swoggl*, or swaggl*.",
+      "linguistic_note": "Demonstrates that in 1844 — fifteen years after hornswoggle was recorded in Dunglison's 1829 glossary — Josiah Gregg introduced and explained basic Spanish roping loanwords (vaqueros, lazo, la reata, lazador, bozal), including roping cows or oxen 'about the horns instead of the neck' and dodging the lariat, with no form found in the machine-readable text of Vol. I.",
+      "analysis_notes": "Blind Red-Team visual audit verified leaf n10 first-edition title page ('NEW YORK: HENRY G. LANGLEY, 8 ASTOR HOUSE. M DCCC XLIV.'), leaf n11 Southern District of New York 1844 copyright verso, and leaf n203 (Vol. I, p. 184, Ch. X 'EQUESTRIAN FEATS.'). Remediated Proposer's mid-passage '...' ellipsis splice and truncated footnote by restoring the continuous body paragraph (including the horn-roping and lariat-dodging sentences) and the complete text of footnote *. Full-text regex sweep across all 485,605 characters of GR_1659-1 confirmed zero occurrences of hornswog*, hornswagg*, swoggl*, or swaggl*.",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-411.a85b05e7c2fda96f9858d0dcc49aec0e16b5af72491fa11a0f2f166a39890497.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-411.3995c410508c54d5a76e3bd20eff3df66802c5ff61b4cc615ee0c281a6a5b3d7.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1844; US public domain (pre-1931 imprint)."
       }
@@ -1151,7 +1151,7 @@
       "linguistic_note": "Provides an English provincial compound deception verb ('coney-fogle', 'to lay plots', from 'coney' [rabbit/dupe, cf. early modern 'coney-catch'] + cant/Germanic 'fogle' / 'fuggle') exhibiting the same bisyllabic-trochee + '-gle' verbal architecture as American 'honey-fuggle' and 'hornswoggle', while phonologically remaining far from 'hornswoggle' (skeleton 'SNWPKL' vs. 'KLNSWKL', edit distance four; even 'cornswoggle' 'SLNSWKL' is edit distance one from 'hornswoggle' but three from 'coney-fogle').",
       "analysis_notes": "Independent blind Red-Team visual audit of IA 'adictionaryarch00hallgoog' verified the 1847 1st-edition Vol. I London title page ('MDCCCXLVII', leaf n9) and two-column printed p. 267, col. 2 (leaf n305, running header 'CON  267  CON'). Confirmed exact contiguous ink fidelity and verified that Halliwell prints 'Linc.' (Lincolnshire), proving that Bartlett 1859 p. 200 (CERT-6600-302) misread 'Linc.' as 'Lancashire'.",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-316.91837c3b58c098e9393d008a9e22f915c2120fff21742009198cbe7652d96f30.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-316.fe33f5e34595276b87166262697311e94c7673fb130e9c540a08a8e2529309f4.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1847; US public domain."
       }
@@ -1280,7 +1280,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1858,
       "masthead_year": 1858,
-      "linguistic_note": "Notable for setting solid unhyphenated 'hornswoggle' WITHOUT scare quotes right beside scare-quoted frontierisms ('\"allows\"', '\"walk the log\"', '\"Injun Chief\"'), demonstrating full naturalization of transitive hornswoggle ('overmaster, outmatch, whip') in Northern California newspaper prose by February 1858.",
+      "linguistic_note": "Notable for setting solid unhyphenated 'hornswoggle' without quotation marks alongside quoted frontierisms ('\"allows\"', '\"walk the log\"', '\"Injun Chief\"'), showing that the Butte Record printed the transitive verb without quotation marks in February 1858, although it marked allows in the same sentence. The sense is to get the better of or beat. One paper's usage does not show how widely the word was accepted.",
       "analysis_notes": "Primary scan audit (LoC sn86058107, 1858-02-22, sp=1 masthead & sp=2 target) confirms page-1 banner 'THE DAILY BUTTE RECORD. / VOL. 2. | OROVILLE, MONDDAY MORNING, FEB. 22, 1858. | NO. 187.' (with authentic front-page masthead typo 'MONDDAY', corrected to 'MONDAY MORNING, FEB. 22, 1858.' on the p. [2], col. 1 running masthead). Target squib verified near the bottom of p. [2], col. 2 on the 5-column broadsheet; unusual punctuation ('NYE'S RANCHEROS,—' and comma outside quotation marks in '\"Nye's Rancheros\",') verified directly against physical ink. Rebuilt 2400x1650 RGB WebP proof plate.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-113.3566fc9e5876b755da1e20c0d31c0b4444dc8c60ff79849fdf2ad2afd1fcfcb0.webp",
@@ -1415,7 +1415,7 @@
       "linguistic_note": "Provides crystal-clear pre-1867 transactional/commercial swindling semantics ('defrauded out of goods and freight money under false pretenses'): an Oberlin correspondent orders 16 dozen campaign rails collect, pleading poverty ('nary a red'), and chops them up for free firewood. Spelled as an open two-word compound 'horn swaggled' inside eye-dialect satire.",
       "analysis_notes": "Primary scan audit (LoC sn83032199, 1860-08-15, ed-2, sp=1) confirms masthead 'Clearfield Republican. / BY G. B. GOODLANDER & CO. / VOL. XXXI.—NO. 1. | CLEARFIELD, PA. WEDNESDAY, AUGUST 15, 1860. | NEW SERIES—VOL. 1.—NO. 5.' Verified in p. [1], col. 6 (rightmost column of the 6-column sheet). Trap A calibration: the internal dateline 'Springfield Ill June 6 '60.' addressed to 'W W Armstrong.' (William W. Armstrong, Democratic editor of the Tiffin, Ohio Seneca Advertiser) is a partisan Democratic campaign burlesque; sort_date is strictly anchored to the verified masthead date 1860-08-15 (no surviving June–August 1860 issue of the Tiffin Seneca Advertiser is digitized). Every eye-dialect spelling ('rales', 'abrod', 'sum what horn swaggled', 'bizniz', 'dozzen', 'wich', 'had a nary a red', 'ole kuss', 'fore fire would & wonte', 'cum') verified against physical ink. Rebuilt 2400x1650 RGB WebP proof plate including both the header/dateline strip and target crop.",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-116.4a81c3d93c23e5d304490029dd33bd0a43246c642b967bdbca44d62e25d607c7.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-116.4731b8327d436adabe66270f109cb1c8bef7b28eb0c957224496e36ea0893a32.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1860; US public domain."
       }
@@ -1436,7 +1436,7 @@
       "publication_year": 1860,
       "sort_date": "1860-09-12",
       "date_display": "September 12, 1860 [fictitious burlesque dateline June 9, 1860]",
-      "short_gloss": "Ohio exchange resetting of the 1860 Seneca Advertiser rail-swindle burlesque with hyphenated 'horn-swaggled' and variant dateline 'June 9, 1860'",
+      "short_gloss": "Ohio companion reprint of the 1860 Seneca Advertiser rail-swindle burlesque with hyphenated 'horn-swaggled' and variant dateline 'June 9, 1860'",
       "source_publication": "The Weekly Portage Sentinel (Ravenna, Portage County, Ohio), New Series—Vol. 7, No. 5 (Whole Number 793) — 'Old Abe Writes us a Letter and Sends us a Stick' ('From the Seneca Advertiser'; fictitious dateline 'SPRINGFIELD, Ill., June 9, 1860.')",
       "source_url": "https://www.loc.gov/resource/sn83035102/1860-09-12/ed-1/?sp=1",
       "source_archive": "Library of Congress, Chronicling America",
@@ -1445,7 +1445,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1860,
       "masthead_year": 1860,
-      "linguistic_note": "Demonstrates orthographic Fluidity across 1860 exchange compositors: Ravenna's typesetter re-hyphenated Clearfield's open 'horn swaggled' into 'horn-swaggled' while standardizing 'sum what' -> 'somewhat', 'wich' -> 'which', 'ole kuss' -> 'old cuss', and setting a turned-n error in 'bizuis' ('biznis').",
+      "linguistic_note": "Shows that two surviving reprints of the same Seneca Advertiser letter spell the word differently: horn swaggled at Clearfield and horn-swaggled at Ravenna. The original printing has not been found, so it is unknown which spelling it used or which paper changed it. The Ravenna text also has bizuis for bizniz.",
       "analysis_notes": "Primary scan audit (LoC sn83035102, 1860-09-12, sp=1) caught and remediated THREE bibliographic/Trap A errors in Pass 1: (1) masthead right ear clearly prints 'WHOLE NUMBER 793.' alongside 'NEW SERIES.---VOL. 7, NO. 5. | RAVENNA, WEDNESDAY, SEPTEMBER 12, 1860.' (fixing Pass 1's 'Whole Number 795'); (2) the printed fictitious dateline in col. 7 reads 'SPRINGFIELD, Ill., June 9, 1860. / W. W. ARMSTRONG, Esq., Sir :', NOT Pass 1's copy-pasted 'Springfield Ill June 6 '60' / 'June 6, 1860' from CERT-6600-116; and (3) restored the printed credit and headline 'From the Seneca Advertiser. / Old Abe Writes us a Letter and Sends us a Stick.' Target verified in p. [1], col. 7 of the 7-column broadsheet; verbatim quote (including 'overun', 'horn-swaggled', 'bizuis', 'not nary red', 'fire would and won't need any more wood') matches physical ink 100%. Rebuilt 2400x1650 RGB WebP proof plate showing both the June 9, 1860 dateline header and target passage.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-117.0a121a82e353823cf2a632271a4360562ad6ce41074611eae9dfd6067bf7666d.webp",
@@ -1469,7 +1469,7 @@
       "publication_year": 1860,
       "sort_date": "1860-11-08",
       "date_display": "November 8, 1860",
-      "short_gloss": "Solid-spelled passive participle 'an election at which he had been \"hornswoggled\"' ('cheated out of victory via disputed returns') in a November 1860 Nebraska Territorial election editorial",
+      "short_gloss": "Solid-spelled passive participle 'an election at which he had been \"hornswoggled\"' (used of a candidate defeated at an election) in a November 1860 Nebraska Territorial election editorial",
       "source_publication": "Nebraska Advertiser (Brownville, Neb. Terr.), Vol. V, No. 18 — Editorial 'How do you Seem to Like it now?'",
       "source_url": "https://www.loc.gov/resource/sn84020109/1860-11-08/ed-1/?sp=2",
       "source_archive": "Library of Congress, Chronicling America",
@@ -1478,7 +1478,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1860,
       "masthead_year": 1860,
-      "linguistic_note": "Demonstrates both orthographic convergence on modern solid-spelled hornswoggled (within the same Brownville newspaper office that had printed hyphenated 'horn-swaggle' two years earlier in CERT-6600-114) and specifically fraudulent electoral semantics: the contiguous col. 2 commentary attacks 'unholy men' awarding the Congressional election certificate to J. Sterling Morton over Samuel G. Daily via bogus returns from unorganized counties ('cheated/defrauded of an election').",
+      "linguistic_note": "Demonstrates solid-spelled passive participle hornswoggled (within the same Brownville newspaper office that had printed hyphenated 'horn-swaggle' two years earlier in CERT-6600-114), used of a candidate defeated at an election. The punch line, licked by dogs, supports beaten or worsted. The editor applies the joke to the disputed award of a certificate to Morton, so an overtone of unfair treatment is possible, but the anecdote does not say that the defeat was fraudulent.",
       "analysis_notes": "Primary scan audit (LoC sn84020109, 1860-11-08, sp=1 masthead & sp=2 target) confirms masthead 'Nebraska Advertiser. / [V]OL. V. | BROWNVILLE, NEBRASKA, THURSDAY, NOVEMBER 8, 1860. | NO. 18.' (Furnas & Lyanna, publishers; remediated title by dropping initial 'The', which had been removed from the banner between Vol. III [1858] and Vol. V [1860]). Verified in p. [2], col. 1 of the 7-column sheet; single/double quotation marks and single-b 'abreviate' verified character-for-character against physical ink. Rebuilt 2400x1650 RGB WebP proof plate.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-118.e6d61431f299bc911a1c1def864482ac404a04e05dbdb417450ef83e1d1bd6eb.webp",
@@ -1502,8 +1502,8 @@
       "publication_year": 1864,
       "sort_date": "1864-01-01",
       "date_display": "1864",
-      "short_gloss": "Earliest known attestation of nominal 'hornswoggle' ('nonsense, humbug') and first dictionary registration of the word anywhere, newly added in Hotten's 1864 'New Edition' after its absence from his 1859 and 1860 editions.",
-      "source_publication": "John Camden Hotten, The Slang Dictionary; or, The Vulgar Words, Street Phrases, and \"Fast\" Expressions of High and Low Society, New Ed. (London: John Camden Hotten, 1864)",
+      "short_gloss": "Earliest noun entry and earliest slang-dictionary entry for 'hornswoggle' ('nonsense, humbug') found in this investigation, added in Hotten's 1864 Slang Dictionary after its absence from his 1859 and 1860 editions.",
+      "source_publication": "John Camden Hotten, The Slang Dictionary; or, The Vulgar Words, Street Phrases, and \"Fast\" Expressions of High and Low Society (London: John Camden Hotten, 1864)",
       "source_url": "https://archive.org/details/slangdictionary00hott/page/n189/mode/1up",
       "source_archive": "Internet Archive",
       "page_and_column": "p. 156, single col. (IA leaf n189)",
@@ -1511,10 +1511,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1864,
       "masthead_year": 1864,
-      "linguistic_note": "Retained as a primary 'attestation' because Hotten's 1864 entry provides the earliest verified witness to zero-derived nominal 'hornswoggle' meaning 'nonsense, humbug', predating Bartlett's 1877 American nominal gloss ('Foolery, deception') by thirteen years. Notably, a London slang compiler recorded the Americanism ('Believed to be of American origin') thirteen years before any American dictionary admitted it.",
-      "analysis_notes": "Independent blind Red-Team visual audit of IA 'slangdictionary00hott' verified the 1864 London title page (leaf n12), verso 'NEW EDITION' notice (leaf n13), Preface history (leaf n14), and printed p. 156 (leaf n189, verso running header 'A DICTIONARY OF MODERN'). Cross-collated Hotten's 1859 1st edition ('hottenmodernslang') and 1860 2nd edition ('dictionaryofmode00hottiala', where 'HORRID HORN' jumps straight to 'HORRORS' with 0x 'hornswoggle'), proving that 'HORNSWOGGLE' entered Hotten's lexicon specifically in the expanded 1864 edition.",
+      "linguistic_note": "Retained as 'attestation' because Hotten's 1864 entry is the earliest noun entry found in this investigation ('HORNSWOGGLE, nonsense, humbug. Believed to be of American origin'), 13 years before Bartlett's 1877 Addenda. Priority over all dictionaries has not been tested; Dunglison's American glossary had already listed the verb in 1829.",
+      "analysis_notes": "Independent blind Red-Team visual audit of IA 'slangdictionary00hott' verified the 1864 London title page (leaf n12), verso notice on interleaved copies, reading TENTH THOUSAND (leaf n13), Preface history (leaf n14), and printed p. 156 (leaf n189, verso running header 'A DICTIONARY OF MODERN'). Cross-collated Hotten's 1859 1st edition ('hottenmodernslang') and 1860 2nd edition ('dictionaryofmode00hottiala', where 'HORRID HORN' jumps straight to 'HORRORS' with 0x 'hornswoggle'), proving that 'HORNSWOGGLE' entered Hotten's lexicon specifically in the expanded 1864 edition.",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-303.6c5dc5e5e59519671203e66192d569dfbd63999545e291b0ca11f9bbc9fec891.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-303.1747e5a40efe6032a01fd17a8da55adeca199013efd667bbafdb086fc99a6dec.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1864; US public domain."
       }
@@ -1539,13 +1539,13 @@
       "source_publication": "[Charles Henry Smith], \"Bill Arp Addresses Artemus Ward.\", Bill Arp, So Called. A Side Show of the Southern Side of the War (New York: Metropolitan Record Office, 1866)",
       "source_url": "https://archive.org/details/billarpsocalled00arpbrich/page/n168/mode/1up",
       "source_archive": "Internet Archive",
-      "page_and_column": "p. 133 [IA leaf n168; letter header p. 132, IA leaf n166; title page IA leaf n10; copyright verso IA leaf n11]",
+      "page_and_column": "p. 133 [IA leaf n168; letter heading, IA leaf n165; title page IA leaf n10; copyright verso IA leaf n11]",
       "verbatim_quote": "I want to quarrel with sombody and then make friends. I ain't no giant-killer. I ain't no Norwegian bar. I ain't no boar-constrikter, but I'll be horn-swaggled if the talkin and the writin and the slanderin has got to be all done on one side any longer.",
       "masthead_date_verified": true,
       "catalog_year": 1866,
       "masthead_year": 1866,
-      "linguistic_note": "Combines full initial horn- with the lowered-vowel -swaggle- stem earlier seen in Haliburton's on-swaggled (1840, CERT-6600-215), proving that -swaggle- persisted in Southern dialectal speech (Rome, Georgia) alongside solid honeyfuggled ('I can't be honeyfuggled as to how my money comes and how it goes', p. 119 of the same volume).",
-      "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Verified IA BookReader leaf n10 is the Title Page ('NEW YORK: METROPOLITAN RECORD OFFICE. 1866.'), leaf n11 is the 1866 Southern District of New York copyright verso entered by Metropolitan Record proprietor John Mullaly, and leaf n168 is printed p. 133 (continuing the letter datelined 'ROME, GA., September 1, 1865' on p. 132). Critical paleographic finding on p. 133, lines 3–4: the word breaks right at the right-margin justification boundary as 'horn-' (end of line 3) / 'swaggled' (start of line 4). Because line 3 also prints mid-line compound 'boar-constrikter' (and line 2 mid-line 'giant-killer' alongside syllabic wrap 'Norwe- / gian'), whereas p. 119 sets 'honeyfuggled' solid mid-line, the end-of-line hyphen in 'horn- / swaggled' is paleographically ambiguous between an intentional compound hyphen ('horn-swaggled', cf. CERT-6600-215 'on-swaggled' and CERT-6600-216 'horn-swoggle') and a soft line-wrap division of solid 'hornswaggled'. Retained 'horn-swaggled' to preserve the printed hyphen at the morpheme boundary while recording both readings; also verified dialectal spelling 'sombody' on line 1.",
+      "linguistic_note": "Combines initial horn- with a -swaggle- spelling in a Georgia humorist's comic letter of 1865, printed in book form in 1866 (alongside solid honeyfuggled on p. 119 of the same volume). Because the word is divided at a line end, the hyphen may be only a line division. Comic spelling is not direct evidence of regional speech.",
+      "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Verified IA BookReader leaf n10 is the Title Page ('NEW YORK: METROPOLITAN RECORD OFFICE. 1866.'), leaf n11 is the 1866 Southern District of New York copyright verso entered by Metropolitan Record proprietor John Mullaly, and leaf n168 is printed p. 133 (continuing the letter datelined 'ROME, GA., September 1, 1865' at the letter heading on IA leaf n165). Critical paleographic finding on p. 133, lines 3–4: the word breaks right at the right-margin justification boundary as 'horn-' (end of line 3) / 'swaggled' (start of line 4). Because line 3 also prints mid-line compound 'boar-constrikter' (and line 2 mid-line 'giant-killer' alongside syllabic wrap 'Norwe- / gian'), whereas p. 119 sets 'honeyfuggled' solid mid-line, the end-of-line hyphen in 'horn- / swaggled' is paleographically ambiguous between an intentional compound hyphen ('horn-swaggled', cf. CERT-6600-215 'on-swaggled' and CERT-6600-216 'horn-swoggle') and a soft line-wrap division of solid 'hornswaggled'. Retained 'horn-swaggled' to preserve the printed hyphen at the morpheme boundary while recording both readings; also verified dialectal spelling 'sombody' on line 1.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-218.2fbddb65e0bffb534d1e8b886f7b4b2132db076fee60bcae8dbaf2a143ea0c17.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -1577,10 +1577,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1869,
       "masthead_year": 1869,
-      "linguistic_note": "Secures the biographical provenance of the anonymous December 1829 Charlottesville 'Americanisms' glossary: Robley Dunglison (1798–1869), recruited from England by Thomas Jefferson in 1825 as Professor of Medicine at the University of Virginia and co-editor (with George Long) of the Virginia Literary Museum, compiled the glossary from direct observation of Virginia and trans-Allegheny student and regional speech.",
+      "linguistic_note": "Secures the authorship attribution of the anonymous December 1829 Charlottesville 'Americanisms' glossary: Robley Dunglison (1798–1869), recruited from England by Thomas Jefferson in 1825 as Professor of Medicine at the University of Virginia and co-editor (with George Long) of the Virginia Literary Museum, is credited by Gross with an article titled Americanisms. Gross does not describe his informants or method.",
       "analysis_notes": "Blind Red-Team primary scan audit (gemini-redteam-6600): Visually verified that IA BookReader leaf n2 is the printed Title Page ('MEMOIR OF ROBLEY DUNGLISON, M.D., LL.D. ... BY S. D. GROSS, M.D., LL.D. [initial S. partly beneath Royal College of Surgeons / author presentation stamp] ... PHILADELPHIA: COLLINS, PRINTER, 705 JAYNE STREET. 1869.') and leaf n9 is printed p. 8 (note that IA scandata.xml leafNum='10' is offset by +1 because leaf 0 is flagged Delete). Calibrated date_display from 'October 20, 1869' (the oral reading date before the College of Physicians) to '1869 [read October 20, 1869]', and restored the truncated clause after 'Sanscrit Language;' through the true sentence period at 'Jeffersoniana.'",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-204.8a9ef579f56422bde8d2c96a95d21ba293b917f0e788709ea1cc4239e32e83d6.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-204.e917216fbf9d24afabf751dd1eccc290d7d64dbd51a0fddbd68f5357fa0570e1.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1869; US public domain."
       }
@@ -1625,7 +1625,7 @@
       "headword": "hornswoggle",
       "attested_form": "horn-swoggler",
       "record_type": "attestation",
-      "record_subtype": "agent_noun_antedating",
+      "record_subtype": "morphological_variant",
       "verification_level": "agent_verified",
       "verified_by_agent": "gemini-redteam-6600",
       "human_verified_by": null,
@@ -1634,17 +1634,17 @@
       "publication_year": 1871,
       "sort_date": "1871-04-28",
       "date_display": "April 28, 1871",
-      "short_gloss": "Albany, Oregon State Rights Democrat reprint of an Ohio legislative sketch dubbing Rep. William T. Acker 'the eminent horn-swoggler' ('political humbugger or bombastic stump trickster').",
+      "short_gloss": "Albany, Oregon State Rights Democrat reprint and hyphenated spelling variant ('the eminent horn-swoggler') of an early-February 1871 Ohio legislative sketch on Rep. William T. Acker.",
       "source_publication": "State Rights Democrat [Albany, Linn County, OR], Vol. VI, No. 37 — \"WESTERN ELOQUENCE.\" (quoting an Ohio newspaper)",
       "source_url": "https://www.loc.gov/resource/sn84022644/1871-04-28/ed-1/?sp=4",
       "source_archive": "Library of Congress, Chronicling America",
       "page_and_column": "[p. 4], col. 1",
-      "verbatim_quote": "WESTERN ELOQUENCE.—Western oratory has long been famous, but only Western writers can hope to do justice to its peculiar merits. We get both the oratory and the analysis thereof in the following paragraph from an Ohio paper, describing a member of the Legislature of that comparatively Eastern commonwealth while in the throes of delivery: “Mr. Acker, the eminent horn-swoggler, thrilled the house on Saturday with one of his most majestic efforts. A short-horn reporter describes the scene as indescribable.”",
+      "verbatim_quote": "WESTERN ELOQUENCE.—Western oratory has long been famous, but only Western writers can hope to do justice to its peculiar merits. We get both the oratory and the analysis thereof in the following paragraph from an Ohio paper, describing a member of the Legislature of that comparatively Eastern commonwealth while in the throes of delivery: “Mr. Acker, the eminent horn-swoggler, thrilled the house on Saturday with one of his most majestic efforts. A short-horn reporter describes the scene as indescribable.",
       "masthead_date_verified": true,
       "catalog_year": 1871,
       "masthead_year": 1871,
-      "linguistic_note": "Agentive noun horn-swoggler (-er suffix on rounded -o- stem horn-swoggle) denoting a bombastic legislative bloviator or political humbugger; paired playfully with 'short-horn reporter' ('greenhorn/novice legislative reporter'), exploiting humorous punning on the initial horn- element without any literal cattle-roping semantics.",
-      "analysis_notes": "Blind Red-Team audit verified sp=1 masthead ('VOL. VI. | ALBANY, OREGON, FRIDAY, APRIL 28, 1871. | NO. 37') and sp=4 ([p. 4], col. 1) ink. Restored the run-in small-caps heading 'WESTERN ELOQUENCE.—' and corrected attested_form from 'horn-swog-gler' to 'horn-swoggler': on sp=4 col. 1 lines 9-10, 'horn-' carries a hard intra-line hyphen whereas 'swog-' / 'gler' is a standard right-margin syllabic break (exactly parallel to 'or-' / 'atory' and 'common-' / 'wealth' in the same paragraph). Exchange-chain investigation traced the underlying Ohio item on Hocking County Rep. William T. Acker to early-Feb. 1871 Ohio State Journal [Columbus] reprints (paywalled Feb. 13, 1871 Richmond Daily Dispatch, p. 1, col. 5, 'hornswaggler', cited in Green s.v. hornswoggle, v. Sense 2, and Feb. 22, 1871 Winnsboro Fairfield Herald) and traced the 'comparatively Eastern commonwealth' intro to a Pacific Coast exchange (also reprinted in Wellington Independent Apr. 29, 1871 and San Francisco California Mail Bag summer 1871); confirmed no earlier 1871 Ohio or U.S. print is available in open-access Chronicling America or Internet Archive.",
+      "linguistic_note": "Hyphenated spelling variant horn-swoggler (-er suffix on -o- stem horn-swoggle), applied in context to a speech-making legislator (so 'bombastic legislative bloviator' or humbugger is a contextual reading rather than a separately defined sense) and paired playfully with 'short-horn reporter'. Reclassified as a later reprint and spelling variant because Green's Dictionary of Slang (under hornswoggle, v.) already cites the same Acker phrase ('hornswaggler') from the February 13, 1871 Richmond Daily Dispatch, 2 months and 15 days earlier.",
+      "analysis_notes": "Blind Red-Team audit verified sp=1 masthead ('VOL. VI. | ALBANY, OREGON, FRIDAY, APRIL 28, 1871. | NO. 37') and sp=4 ([p. 4], col. 1) ink. Restored the run-in small-caps heading 'WESTERN ELOQUENCE.—' and corrected attested_form from 'horn-swog-gler' to 'horn-swoggler': on sp=4 col. 1 lines 9-10, 'horn-' carries a hard intra-line hyphen whereas 'swog-' / 'gler' is a standard right-margin syllabic break (exactly parallel to 'or-' / 'atory' and 'common-' / 'wealth' in the same paragraph). Exchange-chain investigation traced the underlying Ohio item on Hocking County Rep. William T. Acker to early-Feb. 1871 Ohio State Journal [Columbus] reprints (paywalled Feb. 13, 1871 Richmond Daily Dispatch, p. 1, col. 5, 'hornswaggler', cited in Green s.v. hornswoggle, v. Sense 2, and Feb. 22, 1871 Winnsboro Fairfield Herald) and traced the 'comparatively Eastern commonwealth' intro to a Pacific Coast exchange (also reprinted in Wellington Independent Apr. 29, 1871 and San Francisco California Mail Bag summer 1871); confirmed no earlier 1871 Ohio or U.S. print is available in open-access Chronicling America or Internet Archive. Note: the excerpt stops inside the quoted Ohio paragraph after 'indescribable.', which continues on the page with 'Ladies on the back seats...'. Because Green's already records the Feb. 13, 1871 Richmond Daily Dispatch printing ('hornswaggler'), this April 28, 1871 Oregon printing is a later reprint and spelling variant rather than an antedating.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-404.0f8abc9f6f15bf0fe09f60ebc420158a17a79dbf5356a5ad368c1e75d1184323.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -1679,7 +1679,7 @@
       "linguistic_note": "Provides an exhaustive post-Civil War Abilene/Texas cattle-trail technical baseline: McCoy explicitly defines ranch, corral, cow boy, lasso, counterbranding, and road brand in Chapter I yet never records hornswoggle in any roping or stock-handling sense.",
       "analysis_notes": "Blind Red-Team visual audit of GR_2594 exposed bound-in mid-twentieth-century bookseller catalog leaves ('JOHN HOWELL BOOK SHOP, 434 POST STREET, SAN FRANCISCO 2') at leaves n4..n8 of the Newberry Library scan, isolated McCoy's authentic 1874 Kansas City title page (leaf n12: 'RAMSEY, MILLETT & HUDSON, KANSAS CITY, MO. ... 1874.') and 1874 Librarian of Congress copyright verso (leaf n13) for Panel 1 of CERT-6600-412.webp, and verified leaf n25 (p. 8, Ch. I) verbatim. Full-text regex audit across all 837,032 characters confirmed zero hits for hornswog*, hornswagg*, swoggl*, or swaggl*.",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-412.862ef37beadd28ef8975f66972b06a9489ac6c14fc03a77c390f1dd5b56395b1.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-412.294e0f5213f2387e293e604883b487f2be75c6617fa4539d3a4a50d2318b683b.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1874; US public domain (pre-1931 imprint)."
       }
@@ -1712,7 +1712,7 @@
       "linguistic_note": "Earliest known count-noun attestation of eventive horn-swaggle ('an act of overwhelmingly surpassing, routing, or trouncing an opponent', modified by sporting epithet 'scientific'), explicitly glossed in-text by the appositive 'or in other words the Vance's scored 4 to the Blue Stockings' 19'.",
       "analysis_notes": "Blind Red-Team visual audit of sp=1 masthead ('DODGE CITY TIMES. | VOL. III. | DODGE CITY, KANSAS, SEPT. 1, 1877. | NO. 16.') and sp=8 ([p. 8], cols. 1-3) remediated Proposer's misread column subtitle from 'Penographicumitumitems.' to the actual printed playful coinage 'Penographicinktumitems.' (col. 1 ink: 'Penographic-ink-tum-items.'). Internal correspondence chronology audited across cols. 1-2: the unsigned Camp Supply (Indian Territory) soldier-correspondent reports a storm on 'the 19th' (Aug. 19, 1877), the 4th U.S. Cavalry Co. 'I' Blue Stockings vs. Vance B. B. C. game 'on the 19th inst.' (Sunday, Aug. 19, 1877), and a post social hop 'on Thursday evening, the 23d inst.' (Thursday, Aug. 23, 1877), fixing composition between Aug. 24 and Aug. 30, 1877.",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-405.0e4399241b7a0eb33cc38c0cc2f3ee766636f012302f0e483ebb574686ea50bf.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-405.e0476417fd99eb345ba3360115b33fe4f2fe27ca29468c06e377e8f5304ebfa4.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1877; US public domain (pre-1931 imprint)."
       }
@@ -1776,9 +1776,9 @@
       "catalog_year": 1878,
       "masthead_year": 1878,
       "linguistic_note": "Verbal noun / gerund hornswoggling in Far Western horse-racing register denoting fraudulent track manipulation, thrown heats, or turf sharp practice ('No hornswoggling is permitted on our track'); demonstrates semantic entrenchment in sporting-fraud contexts rather than livestock-roping terminology even in Nevada ranching country.",
-      "analysis_notes": "Blind Red-Team visual audit across leaves n0..n8 confirmed two critical bibliographic details and fixed one column error: (1) Remediated page_and_column from '[p. 6], col. 5' to '[p. 6], col. 6' — the page is a 6-column broadsheet and 'THE APPROACHING FAIR.' occupies the rightmost 6th column; (2) Confirmed BookReader leaf n6 (rather than n5) represents physical [p. 6] of the 8-page weekly because leaf n3 is a duplicate microfilm exposure carrying the target placard 'Retake of Preceding Frame' (9 frames n0..n8 for 8 pages); (3) Exposed that front-page masthead n0 ('VOL. 2. ... NO. 15.') had 'JULY 19, 1878' left in standing type and corrected in contemporary pencil to '26', and independently verified the true July 26 publication date via the typeset editorial dateline 'RENO, Friday, July 26, 1878.' printed in col. 4 of leaf n6 alongside the col. 1 publisher block ('RENO WEEKLY GAZETTE. PUBLISHED EVERY FRIDAY BY ALEXANDER & HAYDEN').",
+      "analysis_notes": "Blind Red-Team visual audit across leaves n0..n8 confirmed two critical bibliographic details and fixed one column error: (1) Remediated page_and_column from '[p. 6], col. 5' to '[p. 6], col. 6' — the page is a 6-column broadsheet and 'THE APPROACHING FAIR.' occupies the rightmost 6th column; (2) Confirmed BookReader leaf n6 (rather than n5) represents physical [p. 6] of the 8-page weekly because leaf n3 is a duplicate microfilm exposure carrying the target placard 'Retake of Preceding Frame' (9 frames n0..n8 for 8 pages); (3) Exposed that front-page masthead n0 ('VOL. 2. ... NO. 15.') had 'JULY 19, 1878' left in standing type and corrected in contemporary pencil to '26', and independently verified the true July 26 publication date via the typeset editorial dateline 'RENO, Friday, July 26, 1878.' printed in col. 1 of leaf n6, below the publisher block and list of agents ('RENO WEEKLY GAZETTE. PUBLISHED EVERY FRIDAY BY ALEXANDER & HAYDEN').",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-406.9260f238171734da049add1670e0724fd51c0b3298515ff7cbda5b3acd3dc0ee.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-406.906660b11824cd8d1728003a0d5500674db1293700e3d6bad422c58854429312.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1878; US public domain (pre-1931 imprint)."
       }
@@ -1804,12 +1804,12 @@
       "source_url": "https://archive.org/details/sim_london-society_1881-03_39_231/page/n60/mode/1up",
       "source_archive": "Internet Archive",
       "page_and_column": "p. 267, col. 1 (in story on pp. 265-269)",
-      "verbatim_quote": "‘Waal, squire, if you’re satisfied, I am; but be mighty keerful them Beats down to Chicago don’t hornswoggle us both out of them five hundred and fifty dollars. It would come mighty hard on me just now, for I’m going to put up a new house on my place down to Kandiyohi County, and the old woman’s on the build too for her cheese fixings.’",
+      "verbatim_quote": "“Waal, squire, if you’re satisfied, I am; but be mighty keerful them Beats down to Chicago don’t hornswoggle us both out of them five hundred and fifty dollars. It would come mighty hard on me just now, for I’m going to put up a new house on my place down to Kandiyohi County, and the old woman’s on the build too for her cheese fixings.”",
       "masthead_date_verified": true,
       "catalog_year": 1881,
       "masthead_year": 1881,
-      "linguistic_note": "Transitive fraud construction [hornswoggle + NP_victim + out of + NP_money] paired with past-participial title HORNSWOGGLED, glossed by the British thieves'-cant subtitle 'A Western Plant' ('a prearranged swindle or confidence game'); marks British literary reception of hornswoggle specifically as an American Midwest urban/rural confidence-game verb ('them Beats down to Chicago').",
-      "analysis_notes": "Blind Red-Team visual audit of leaf n0 ('LONDON SOCIETY. MARCH 1881. ... VOL. XXXIX. NO. CCXXXI.'), leaf n58 (p. 265 story opening 'HORNSWOGGLED. A Western Plant.'), and leaf n60 (p. 267, col. 1) remediated Proposer's silent punctuation Americanization by restoring the original British single quotation marks (‘...’) printed throughout London Society.",
+      "linguistic_note": "Transitive fraud construction [hornswoggle + NP_victim + out of + NP_money] paired with past-participial title HORNSWOGGLED, glossed by the British thieves'-cant subtitle 'A Western Plant' ('a prearranged swindle or confidence game'); shows how a British monthly magazine presented American speech ('them Beats down to Chicago'), without constituting independent evidence of Chicago usage.",
+      "analysis_notes": "Blind Red-Team visual audit of leaf n0 ('LONDON SOCIETY. MARCH 1881. ... VOL. XXXIX. NO. CCXXXI.'), leaf n58 (p. 265 story opening 'HORNSWOGGLED. A Western Plant.'), and leaf n60 (p. 267, col. 1): this speech is enclosed in double quotation marks (“...”), inside a passage that otherwise uses single marks.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-407.ab9ee2fffda540854c90629ac0a7f7a9e838dd1b50ee53839f724b6abf8284bb.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -1831,8 +1831,8 @@
       "external_recognition": null,
       "publication_year": 1881,
       "sort_date": "1881-06-01",
-      "date_display": "June 1881 [Part III; general title-page 1879]",
-      "short_gloss": "Falsified dialectal donor lead: Georgina Jackson's Shropshire Word-Book, Part III (June 1881 [general title-page 1879], p. 426) records Bishop's Castle 'SWOGGLE, same as Strickle' (a wooden grain-leveling rod), postdating 1829 American 'hornswoggle' by fifty-two years and bearing unrelated noun semantics.",
+      "date_display": "closing note signed June 1881; month of issue not established [Part III; general title-page 1879]",
+      "short_gloss": "Unsupported dialectal donor lead: Georgina Jackson's Shropshire Word-Book, Part III (closing note signed June 1881; general title-page 1879, p. 426) records Bishop's Castle 'SWOGGLE, same as Strickle' (a wooden grain-leveling rod, defined on p. 417), about fifty-one and a half years after 1829 American 'hornswoggle' and bearing unrelated noun semantics.",
       "source_publication": "Georgina F. Jackson, Shropshire Word-Book: A Glossary of Archaic and Provincial Words, Etc., Used in the County [Part III, June 1881; bound with 1879 Part I general title-page] (London: Trübner & Co., 1881 [1879])",
       "source_url": "https://archive.org/details/shropshirewordb00jackgoog/page/n538/mode/1up",
       "source_archive": "Internet Archive",
@@ -1841,7 +1841,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1879,
       "masthead_year": 1879,
-      "linguistic_note": "Verified 'rejected_lead' on three independent grounds: (1) Chronology: Part III containing p. 426 appeared in June 1881—fifty-two years after the 1829 American baseline; (2) Morphosyntax & semantics: Shropshire 'swoggle' is a localized Bishop's Castle noun synonym of 'strickle' (defined on p. 416 as a straight wooden piece for leveling grain in a measure), not a verb of cheating or humbugging; and (3) Phonology: simplex 'swoggle' ('SWKL') stands at consonant-skeleton edit distance three from 'hornswoggle' ('KLNSWKL'), leaving the initial 'horn-' element unaccounted for.",
+      "linguistic_note": "Classified as 'rejected_lead' primarily on semantic and morphological grounds: (1) Semantics & morphosyntax: Shropshire 'swoggle' is a Bishop's Castle noun synonym of 'strickle' (defined on p. 417, leaf n529, as a straight wooden piece for leveling grain in a measure), unrelated to embarrassment or cheating; (2) Chronology: Part III containing p. 426 has a closing note signed June 1881 (month of issue not established)—about fifty-one and a half years (51 years and 5 months) after the December 30, 1829 American baseline, though a late glossary does not show that the dialect word itself was new; and (3) Phonology: simplex 'swoggle' ('SWKL') leaves the initial 'horn-' element unaccounted for.",
       "analysis_notes": "Independent blind Red-Team visual audit of IA 'shropshirewordb00jackgoog' uncovered a critical serial-part dating trap: although the bound general title page (leaf n11, bearing Bodleian receipt stamp 'JUL 19 79' from Part I) prints '1879', Georgina Jackson's own 'LAST WORDS' on p. 523 (leaf n635, signed 'White Friars, Chester, June, 1881') explicitly warns readers that 'Two years have elapsed between the issue of the First Part of the Word-Book and this last... whence has arisen the seeming anomaly that certain dates in the book itself are subsequent to that of 1879, which appears on the Title-page' (corroborated by internal '[1880]' s.v. 'PLEACH' and '[1881]' s.v. 'WINBERRY'). Remediated 'publication_year' from 1879 to 1881 ('sort_date: 1881-06-01'), preserved 'catalog_year: 1879' and 'masthead_year: 1879', verified '[swei·z]' midline dot on p. 426 (leaf n538), and mounted both leaf n11 (1879 title page) and leaf n635 (June 1881 'Last Words') in Panel 1 of CERT-6600-317.webp.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-317.a0b1883745e187a1417a73b8d5b31fb562c0284a009248c590733ad23d7462ec.webp",
@@ -1877,7 +1877,7 @@
       "linguistic_note": "Attributive participial adjective hornswoggling ('bamboozling, demagogic, speciously deceptive') modifying abstract nouns in 'The hornswoggling rot and nonsense', bridging Hotten's nominal gloss ('nonsense, humbug') and transitive verbal 'cheat, hoodwink'.",
       "analysis_notes": "Blind Red-Team visual audit of the 1883-1885 multi-year bound microfilm reel (auburncourier18800unse_0, catalog_year 1883) remediated three bibliographic omissions/errors: (1) Located the October 1, 1885 front-page banner masthead on leaf n1152 ('THE AUBURN COURIER. | VOLUME XV. | AUBURN, DE KALB COUNTY, INDIANA, THURSDAY, OCTOBER 1, 1885. | NUMBER 40.') and added 'Vol. XV, No. 40' to source_publication; (2) Fixed printed page number from 'p. 4' to 'p. 6' per the explicit running head on leaf n1157 ('6 | THE COURIER: AUBURN, DE KALB COUNTY, INDIANA, OCTOBER 1, 1885.'); (3) Fixed column count from 'col. 6' to 'col. 5' (5th of 6 columns on p. 6, immediately left of col. 6 'GROVER CLEVELAND. / ITEMS.'). Verified italic exchange credit '—Omaha Republican.' and contemporary 1885 historical context (John Sherman's 1885 Ohio legislative campaign against Gov. George Hoadly and shipbuilder John Roach's July 1885 naval-contract controversy).",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-408.8c91a7d41d9477a1287e93f4c4091b41147cd8e748e5feb3eb4f0133f6e9a3e0.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-408.0aaccd124b53d07ac804ee6970c808a87a1492ea1c9b80c7bbcd3214eabfb435.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1885; US public domain (pre-1931 imprint)."
       }
@@ -1898,7 +1898,7 @@
       "publication_year": 1885,
       "sort_date": "1885-10-03",
       "date_display": "October 3, 1885",
-      "short_gloss": "Canadian frontier attestation in the Edmonton Bulletin coining or deploying action-noun hornswogglement to gloss 'shenanagen' ('a sort of financial gerrymander, or more plainly, \"hornswogglement.\"').",
+      "short_gloss": "Canadian frontier attestation in the Edmonton Bulletin deploying action-noun hornswogglement (not found in OED Online or Green's Dictionary of Slang) to gloss 'shenanagen' ('a sort of financial gerrymander, or more plainly, \"hornswogglement.\"').",
       "source_publication": "Edmonton Bulletin [Edmonton, Alberta, N.W.T.], Vol. VI, No. 48",
       "source_url": "https://archive.org/details/EDD_1885100301/page/n3/mode/1up",
       "source_archive": "Internet Archive",
@@ -1907,8 +1907,8 @@
       "masthead_date_verified": true,
       "catalog_year": 1885,
       "masthead_year": 1885,
-      "linguistic_note": "Rare nominalized derivative hornswogglement (formed with mock-latinate/Romance abstract suffix -ment, parallel to nineteenth-century Americanisms bamboozlement, bedevilment, and flabbergastment) used in a deadpan metalinguistic gloss ('or more plainly, \"hornswogglement\"') to explain fellow American slang loan shenanagen in the Canadian North-West Territories.",
-      "analysis_notes": "Blind Red-Team visual audit verified leaf n0 front masthead ('Edmonton Bulletin. | Vol. VI. | EDMONTON, ALBERTA, SATURDAY, OCTOBER 3, 1885. | No. 48.') and leaf n3 ([p. 4], col. 1 of 3 columns) diplomatic ink. Standardized bracketed place-name to '[Edmonton, Alberta, N.W.T.]' to reflect the printed masthead 'EDMONTON, ALBERTA'. Demonstrates northward cross-border diffusion of both shenanigans and hornswoggle derivatives along the Montana-Alberta frontier press network by autumn 1885.",
+      "linguistic_note": "Nominalized derivative hornswogglement (with suffix -ment, not found in OED Online or Green's Dictionary of Slang) used in a deadpan metalinguistic gloss ('or more plainly, \"hornswogglement\"') to explain American slang shenanagen in the Edmonton Bulletin.",
+      "analysis_notes": "Blind Red-Team visual audit verified leaf n0 front masthead ('Edmonton Bulletin. | Vol. VI. | EDMONTON, ALBERTA, SATURDAY, OCTOBER 3, 1885. | No. 48.') and leaf n3 ([p. 4], col. 1 of 4 columns) diplomatic ink. Standardized bracketed place-name to '[Edmonton, Alberta, N.W.T.]' to reflect the printed masthead 'EDMONTON, ALBERTA'. Shows both words in print in Alberta in October 1885, in a comment on a Calgary Tribune headline. The route by which they reached Alberta is not known.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-409.8fb9a0dac1266d2edae1841b5c79edcbb057c917d537041c2161474a1694c8f5.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -1940,10 +1940,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1886,
       "masthead_year": 1886,
-      "linguistic_note": "Rich vernacular Texas trail-hand narrative preserving authentic 1870s-1880s range slang (cow puncher, mossy horn, short horn, Maverick, tied hard and fast to the saddle-horn) without a single token of hornswoggle, further falsifying claims that hornswoggle originated as working Texas cowpunchers' roping jargon.",
+      "linguistic_note": "Vernacular Texas trail-hand narrative preserving 1870s–1880s range vocabulary (cow puncher, mossy horn, short horn, Maverick, tied hard and fast to the saddle-horn). No form of hornswoggle was found in this memoir. That gives the roping story no support, but it does not disprove it. The 1829 Kentucky gloss is the stronger objection.",
       "analysis_notes": "Blind Red-Team visual audit of the Library of Congress copyright deposit copy (texascowboyorfif00siri) verified three crucial bibliographic facts: (1) Leaf n7 prints 'Copyrighted by CHAS. A. SIRINGO, 1886 / All rights reserved.' (refuting the ghost '1885' first-edition date repeated in secondary Western bibliographies); (2) Leaf n10 prints 'SIRINGO & DOBSON, Publishers, / CHICAGO, ILL. / 1886.' alongside the oval Copyright Office stamp 'LIBRARY OF CONGRESS, / COPYRIGHT / APR 22 1886 / 1963 R1 / CITY OF WASHINGTON.'; (3) Leaf n89 (despite scandata's 1-based leafNum 94) is physical p. 82 and matches the verbatim quote character-for-character. Full-text regex audit across all 439,379 characters confirmed zero occurrences of hornswog*, hornswagg*, swoggl*, or swaggl*.",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-413.9a370b1454a93ab019968ee25b1b8dd6a2c48797db8c0ea730a17e6a15c9bd5e.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-413.059da3bbd77c02757f7e7b13689f1a833e7e6371b78240b1b6d4f252bcdfc35e.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1886; US public domain (pre-1931 imprint)."
       }
@@ -1969,14 +1969,14 @@
       "source_url": "https://archive.org/details/centurydictiopt100whituoft/page/n196/mode/1up",
       "source_archive": "Internet Archive",
       "page_and_column": "p. 2887, col. 1, sig. 182 (IA leaf n196)",
-      "verbatim_quote": "horn-swivel (hôrn'swiv\"l), n. A hook-swivel made of horn. horntail (hôrn'tāl), n. A terebrant hymenopterous insect of the family Uroceridæ; a tailed wasp: so called from the prominent horn at the end of the abdomen of the female. It is related to the saw-fly. See Sirex and Urocerus.",
+      "verbatim_quote": "horn-swivel (hôrn'swiv\"l), n. A hook-swivel made of horn. horntail (hôrn'tāl), n. A terebrant hymenopterous insect of the family Uroceridæ; a tailed wasp: so called from the prominent horn at the end of the abdomen of the male. It is related to the saw-fly. See Sirex and Urocerus.",
       "masthead_date_verified": true,
       "catalog_year": 1889,
       "masthead_year": 1889,
-      "linguistic_note": "Provides the tightest possible alphabetical bracket in major nineteenth-century American general lexicography: on a 200,000-word encyclopedic plan explicitly promising 'all important provincial and colloquial words' (leaf n1 prospectus), Whitney's editors move directly from 'horn-swivel' ('h-o-r-n-s-w-i-') to 'horntail' ('h-o-r-n-t-'), confirming that 'hornswoggle' was still excluded as sub-literary slang in 1889.",
-      "analysis_notes": "Independent blind Red-Team visual audit of IA 'centurydictiopt100whituoft' verified the original stamped cloth cover of Part X ('HALVE — IGUVINE / PART X / THE CENTURY CO NEW YORK', leaf n0), inner Whitney prospectus leaf (leaf n1, with internal 1889 present-year marker s.v. 'heliochrome' in Part X), and three-column printed p. 2887, col. 1, sig. 182 (leaf n196). Remediated two defects in 'verbatim_quote': eliminated the spliced '...' jump from 'hornstone' by quoting the exact contiguous adjacent pair 'horn-swivel' -> 'horntail' (which directly brackets '*hornswoggle'), and restored the printed ligature 'Uroceridæ' (replacing ASCII 'Uroceridae').",
+      "linguistic_note": "Provides an alphabetical bracket in nineteenth-century American general lexicography: Whitney's Part X moves directly from 'horn-swivel' ('h-o-r-n-s-w-i-') to 'horntail' ('h-o-r-n-t-'), confirming that hornswoggle has no entry at this place. The editors' reason is not known.",
+      "analysis_notes": "Independent blind Red-Team visual audit of IA 'centurydictiopt100whituoft' verified the original stamped cloth cover of Part X ('HALVE — IGUVINE / PART X / THE CENTURY CO NEW YORK', leaf n0), p. 2776, col. 2 (leaf n85, s.v. 'heliochromotype', printing internal date marker 'Such photographs have not yet (1889) been obtained in permanent form by any direct process.'), and three-column printed p. 2887, col. 1, sig. 182 (leaf n196). Remediated two defects in 'verbatim_quote': eliminated the spliced '...' jump from 'hornstone' by quoting the exact contiguous adjacent pair 'horn-swivel' -> 'horntail' (which directly brackets '*hornswoggle'), and restored the printed ligature 'Uroceridæ' (replacing ASCII 'Uroceridae').",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-305.6aa967b6fcea5d0dc300f1ed29dcb514108b4b6980015f23b4ccb5338d97ebe9.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-305.364fe8baa1ee36537e828fe9668f178976bd74a52a4947aaae5845cc3c2f92f6.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1889; US public domain."
       }
@@ -2002,14 +2002,14 @@
       "source_url": "https://archive.org/details/mrsreynolds00townrich/page/n180/mode/1up",
       "source_archive": "Internet Archive",
       "page_and_column": "p. 169 (Ch. XVI)",
-      "verbatim_quote": "The oath Lieutenant Clingman uttered at the name of his Mari was too extravagant to be entirely printed. “Let wengeance fall upon that fickle roe!” he called. “Let hell horn-swaggle her! How tender I have been! And how indulgent! She’s played me the shakedown, the tetch crib, the ordinary, femiliar, redickelus panel foolery, fit for infants an’ collegians.”",
+      "verbatim_quote": "The oath Lieutenant Clingman uttered at the name of his Mari was too extravagant to be entirely printed. “Let wengeance fall upon that fickle roe!” he called. “Let hell horn-swaggle her! How tender I have been! And how indulgent! She’s played me the shakedown, the tetch crib, the ordinary, femiliar, redickelus panel foolery, fit for infants an’ collegians.",
       "masthead_date_verified": true,
       "catalog_year": 1890,
       "masthead_year": 1890,
       "linguistic_note": "Illustrates late-nineteenth-century literary retrojection (Trap A): Townsend stuffs Jacob Clingman's 1794 Whiskey Rebellion dialogue with Gilded Age urban underworld slang — horn-swaggle (attested 1829), shakedown ('extortion racket', post-Civil War), and panel foolery ('panel-house theft', 1840s-1880s) — together with Dickensian w-for-v eye-dialect ('wengeance', 'ewent'), disqualifying the novel as eighteenth-century evidence.",
-      "analysis_notes": "Blind Red-Team visual audit remediated two bibliographic errors in Proposer's record: (1) Fixed off-by-one IA BookReader leaf URL from n181 (which is printed p. 170) to leaf n180 (printed p. 169); (2) Fixed chapter number from 'Ch. XV' to 'Ch. XVI' (Chapter XVI runs from leaf n174 [p. 163] to leaf n185 [p. 174]). Verified 1890 Bonaventure title page (leaf n12) and 1890 copyright verso (leaf n13: 'COPYRIGHT, 1890, BY G. A. TOWNSEND.').",
+      "analysis_notes": "Blind Red-Team visual audit remediated two bibliographic errors in Proposer's record: (1) Fixed off-by-one IA BookReader leaf URL from n181 (which is printed p. 170) to leaf n180 (printed p. 169); (2) Fixed chapter number from 'Ch. XV' to 'Ch. XVI' (Chapter XVI runs from leaf n174 [p. 163] to leaf n185 [p. 174]). Verified 1890 Bonaventure title page (leaf n12) and 1890 copyright verso (leaf n13: 'COPYRIGHT, 1890, BY G. A. TOWNSEND.'). Note: verbatim_quote stops within Clingman's speech after 'collegians.' (the speech continues 'Me, that's fetched her up...' before closing at 'My genius,” added Mr. Clingman').",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-415.70ea9a350633d61577e892c85c1d2e83e901407da682bfc4a6069f3ce1bf2cc3.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-415.bb5ac676d6018b576f4ccfd3a38a9eaf5587cecac3de1f085cb4a66292cd3f7c.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1890; US public domain (pre-1931 imprint)."
       }
@@ -2042,7 +2042,7 @@
       "linguistic_note": "Retained as 'attestation' because Farmer and Henley consolidate both parts of speech—nominal 'Nonsense; HUMBUG' (continuing Hotten 1864) and transitive verbal 'To humbug; to delude; to seduce' (citing Barrère and Leland's 1889–1890 Dictionary of Slang, Jargon & Cant)—while explicitly proposing a phraseological link to the American negator 'in a horn'.",
       "analysis_notes": "Independent blind Red-Team visual audit of IA 'slangitsanalogue03farmuoft' verified the Vol. III subscriber title page (leaf n4, 'VOL. III.—Fla. to Hyps. / PRINTED FOR SUBSCRIBERS ONLY. / MDCCCXCIII.', confirming 'masthead_year: 1893' against the multi-volume series 'catalog_year: 1890') and two-column printed p. 356, col. 1 (leaf n361, running header 'Hornswoggle.  356  Horse.'). Bracketed '[London]' in 'source_publication' because no city of publication is printed on the subscriber title page, and verified the exact printed punctuation including 'Cf., IN A HORN.' with comma after period.",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-306.ec05f75ca48402870f23fa8b88123b82bc94c2091a0db05bbe14a84e971164cf.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-306.43f4589d084c16062c3ef23120bd5a7cce14b98dcb4368eeb02866ab2c5fba97.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1893; US public domain."
       }
@@ -2063,7 +2063,7 @@
       "publication_year": 1898,
       "sort_date": "1898-12-08",
       "date_display": "December 8, 1898",
-      "short_gloss": "New York trade editorial in The Wheel and Cycling Trade Review attesting indefinite count-noun 'a hornswoggle' paired directly with 'parasites and swindles' and 'confidence-man'.",
+      "short_gloss": "New York trade editorial in The Wheel and Cycling Trade Review attesting indefinite count-noun 'a hornswoggle', followed in the same sentence by 'parasites and swindles'.",
       "source_publication": "The Wheel and Cycling Trade Review [New York: F. P. Prial Co.], Vol. XXII, No. 17, Number 563 — \"TURN ABOUT.\"",
       "source_url": "https://archive.org/details/wheelcyc2218189891899newy/page/n492/mode/1up",
       "source_archive": "Internet Archive",
@@ -2072,7 +2072,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1888,
       "masthead_year": 1898,
-      "linguistic_note": "Unambiguous singular count-noun attestation ('more or less a hornswoggle' = 'a sham, racket, or swindle'), syntactically coordinated with 'parasites and swindles' and 'confidence-man'; bridges the gap in Green's Dictionary of Slang s.v. hornswoggle, n. Sense 2 (CERT-6600-401) between 1877 ('a scientific horn-swaggle', sporting rout) and 1974 ('a good hornswaggle', confidence game), antedating Green's first commercial-swindle count-noun quotation by 75 years and 1 month.",
+      "linguistic_note": "Singular count-noun attestation ('more or less a hornswoggle' = 'a sham or swindle'), followed in the same sentence by 'parasites and swindles' ('confidence-man' occurs in the next sentence and describes solicitors). It stands 75 years, 1 month, and 3 days earlier than Green's January 11, 1974 example of a confidence trick ('a good hornswaggle' in Green's Dictionary of Slang s.v. hornswoggle, n. Sense 2, CERT-6600-401), although Green's sense already opens on September 1, 1877.",
       "analysis_notes": "Blind Red-Team visual audit of leaf n492 (p. 15 of the Dec. 8, 1898 issue inside multi-volume reel wheelcyc2218189891899newy, catalog_year 1888) verified all three dating anchors on the same physical page: col. 1 masthead ('1898.', 'The Wheel AND CYCLING TRADE REVIEW / Copyright by F. P. Prial Co.', and issue box 'VOL. XXII.—NO. 17. NUMBER 563. / NEW YORK. December 8, 1898. CHICAGO.' — confirming No. 17 despite the IA slug's '2218'), top-right red oval library receipt stamp ('LIBRARY U. S. PATENT OFFICE / DEC 9 1898'), and col. 2 editorial 'TURN ABOUT.'.",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-410.de328650501feb5c787462d05cc31e7debfb2d5e27089f276068acf272cc6009.webp",
@@ -2162,7 +2162,7 @@
       "publication_year": 1905,
       "sort_date": "1905-01-01",
       "date_display": "1905",
-      "short_gloss": "Joseph Wright's English Dialect Dictionary, Vol. V (1905, p. 894, col. 1) confirms that British dialectal 'SWOGGLE' ('[swo·gl.]') is attested solely from Jackson's Shropshire glossary ('Shr.1') as a wooden corn-striking implement—accidentally mis-tagged 'v.' by EDD.",
+      "short_gloss": "Joseph Wright's English Dialect Dictionary, Vol. V (1905, p. 894, col. 1) cites only Jackson's Shropshire glossary ('Shr.1') for British dialectal 'SWOGGLE' ('[swo·gl.]') as a wooden corn-striking implement, tagged 'v.' (probably an error for sb.).",
       "source_publication": "Joseph Wright [ed.], The English Dialect Dictionary, Vol. V: R–S (Oxford, London, Edinburgh, New York, and Toronto: Henry Frowde, 1905)",
       "source_url": "https://archive.org/details/englishdialectdi05wrig/page/n905/mode/1up",
       "source_archive": "Internet Archive",
@@ -2171,7 +2171,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1898,
       "masthead_year": 1905,
-      "linguistic_note": "Provides pan-British dialectal closure across the entire English Dialect Society corpus: Wright's Vol. V (R–S) finds zero verbal or deceptive sense of 'swoggle' anywhere in the British Isles, citing solely 'Shr.1' (= Jackson's Shropshire Word-Book, CERT-6600-317) for the Bishop's Castle grain-leveling strickle. Crucially, EDD's part-of-speech label 'v.' before 'A wooden implement for striking off an even measure of corn' is an editorial slip by Wright's sub-editor (since Jackson's entry carried no POS tag and defined 'SWOGGLE' via noun 'Strickle'), explaining why casual look-ups might mistake Shropshire 'swoggle' for an attested British verb.",
+      "linguistic_note": "Wright's Vol. V (R–S) cites only Jackson's Shropshire evidence ('Shr.1' = CERT-6600-317) for this headword and records no deceptive sense; that is a limit of the dictionary's evidence, not proof that no other use existed. EDD's part-of-speech label 'v.' before 'A wooden implement for striking off an even measure of corn' is inconsistent with the definition and with Jackson's cross-reference to the noun Strickle, so probably an error for sb. The person responsible is not known.",
       "analysis_notes": "Independent blind Red-Team visual audit of IA 'englishdialectdi05wrig' verified the Vol. V title page (leaf n6, 'VOLUME V. R–S / HENRY FROWDE / OXFORD, LONDON, EDINBURGH / NEW YORK, TORONTO / 1905'; verso leaf n7 'Printed by Horace Hart at the University Press', against multi-volume IA 'catalog_year: 1898') and two-column printed p. 894, col. 1 (leaf n905). Remediated two Proposer errors: (1) Removed phantom 'New York: G. P. Putnam's Sons' from 'source_publication' (carried over from 1898 Vol. I catalog metadata, absent from the 1905 Vol. V title page); and (2) Corrected phonetic '[swo˙gl.]' (high dot-above U+02D9) to Wright's actual printed midline stress dot '[swo·gl.]' (U+00B7, matching '[swo·pəri.]' lower on the same column).",
       "scan": {
         "hosted_path": "/scans/hornswoggle/CERT-6600-318.4db20b9eb51b6507505141eb35d6098ea94b16f31a2f460f2cf40f6e62ca50c1.webp",
@@ -2228,7 +2228,7 @@
       "publication_year": 1922,
       "sort_date": "1922-04-01",
       "date_display": "April 1922",
-      "short_gloss": "Philip Ashton Rollins's encyclopedic treatise The Cowboy (April 1922) describing the exact scenario of a roped steer shaking off the noose or trailing off with a chagrined cowboy's reata without ever naming or knowing hornswoggle.",
+      "short_gloss": "Philip Ashton Rollins's treatise The Cowboy (April 1922) describing a roped beast shaking off a noose without using hornswoggle there (and with no form found in the book's machine-readable text).",
       "source_publication": "Philip Ashton Rollins, The Cowboy: His Characteristics, His Equipment, and His Part in the Development of the West (New York: Charles Scribner's Sons, April 1922)",
       "source_url": "https://archive.org/details/cowboyhischaract00rollrich/page/n249/mode/1up",
       "source_archive": "Internet Archive",
@@ -2237,10 +2237,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1922,
       "masthead_year": 1922,
-      "linguistic_note": "Decisive onomasiological negative control against Peter Watts's 1977 cowpunching etymology (see CERT-6600-402): Rollins devotes an entire technical chapter to roping mechanics, cowboy slang, and the exact mishap where a roped steer 'would soon shake off the noose' leaving 'a chagrined cowboy', yet employs no verb *hornswoggle — proving the concept carried no such technical label in authentic pre-1931 range usage.",
+      "linguistic_note": "Rollins describes an animal shaking off a noose and does not use hornswoggle there. No form was found in the book's machine-readable text. This shows what this author printed. It does not show that no cowboy knew or used the word.",
       "analysis_notes": "Blind Red-Team visual audit caught and fixed an off-by-one IA BookReader leaf error in Proposer's URL: leaf n250 is printed p. 229 ('LIVE STOCK 229'), whereas printed p. 228 ('228 THE COWBOY') is leaf n249 (remediated source_url to .../page/n249/mode/1up). Inspected leaf n8 ('NEW YORK: CHARLES SCRIBNER'S SONS, 1922') and leaf n9 copyright verso ('COPYRIGHT, 1922, BY CHARLES SCRIBNER'S SONS / Printed in the United States of America / Published April, 1922'), confirming a pure April 1922 first printing with zero post-1930 renewal or 1936 revised-edition wrapper. Full-text regex sweep across all 781,253 characters confirmed 0x hornswog*, hornswagg*, swoggl*, or swaggl*.",
       "scan": {
-        "hosted_path": "/scans/hornswoggle/CERT-6600-414.fce77a2207719a356acca90b953e5241fb48b88acd61154f55be6bc8d6919e20.webp",
+        "hosted_path": "/scans/hornswoggle/CERT-6600-414.67d8043974c71d00264242e0919da22f3d67cba4892d59348648af1153493214.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1922; US public domain (pre-1931 imprint)."
       }
@@ -2431,12 +2431,12 @@
       "source_url": "https://greensdictofslang.com/entry/s2cygzq",
       "source_archive": "Green's Dictionary of Slang",
       "page_and_column": "s.v. hornswoggle, n. (Senses 1-3)",
-      "verbatim_quote": "hornswoggle n. [hornswoggle v.] 1. (US) nonsense, humbug. 1864, 1867, 1870 Hotten Sl. Dict. 156: Hornswoggle nonsense, humbug. Believed to be of American origin. 1873 Sl. Dict. 1956 C. Neider Authentic Death of Hendry Jones 42: That’s hornswoggle. 2. (US) an act of surpassing or confusing; a confidence trick. 1877 Dodge City Times (KS) 1 Sept. 8/2: A social game of ball [...] which resulted in a scientific horn-swaggle of the Vances, or in other words the Vance’s scored 4 to the Blue Stockings’ 19. 1974 Akron Beacon Jrnl 11 Jan. 10/1: The Sting [...] Well, Paul Newman and Robert Redford [...] are just the boys to handle a good hornswaggle. 1991 L.A. Times 25 Aug. mag. 11/3: Vintage Pogo-ese locutions such as ’They done perpetrated a baldfaced hornswaggle’. 3. (US) a trickster, a charlatan. 1908 Times (Munster, IN) 2 Apr. 4/2: Some of them think Taft has been horswaggled. Nix. Bill knows a hornswaggle by heart and can juggle him without a net.",
+      "verbatim_quote": "hornswoggle n. [hornswoggle v.] 1. (US) nonsense, humbug. 1864, 1867, 1870 Hotten Sl. Dict. 156: Hornswoggle nonsense, humbug. Believed to be of American origin. 1873 Sl. Dict. 1956 C. Neider Authentic Death of Hendry Jones 42: That’s hornswoggle. 2. (US) an act of surpassing or confusing; a confidence trick. 1877 Dodge City Times (KS) 1 Sept. 8/2: A social game of ball [...] which resulted in a scientific horn-swaggle of the Vances, or in other words the Vance’s scored 4 to the Blue Stockings’ 19. 1974 Akron Beacon Jrnl 11 Jan. 10/1: The Sting [...] There’s a vain, bullying Irish mobster [...] who’s just begging to be taken by any confidence men nervy enough. Well, Paul Newman and Robert Redford [...] are just the boys to handle a good hornswaggle. 1991 L.A. Times 25 Aug. mag. 11/3: Vintage Pogo-ese locutions such as ’They done perpetrated a baldfaced hornswaggle’. 3. (US) a trickster, a charlatan. 1908 Times (Munster, IN) 2 Apr. 4/2: Some of them think Taft has been horswaggled. Nix. Bill knows a hornswaggle by heart and can juggle him without a net. [...]",
       "masthead_date_verified": true,
       "catalog_year": 2026,
       "masthead_year": 2026,
       "linguistic_note": "Documents zero-derived nominal conversion from verbal hornswoggle across three semantic branches: mass-noun 'nonsense, humbug' (first recorded in British slang lexicography via John Camden Hotten's 1864 Slang Dictionary, p. 156), count-noun eventive 'act of surpassing or confusing; confidence trick' (anchored to Sept. 1, 1877 Dodge City Times 'a scientific horn-swaggle', audited directly in CERT-6600-405), and personal agentive 'trickster, charlatan' (1908).",
-      "analysis_notes": "Blind Red-Team audit verified live HTML at greensdictofslang.com/entry/s2cygzq (copyright 2026). Cleaned non-printed CSS flag brackets from the quotation text and verified that Green's Sense 2 benchmark (Sept. 1, 1877 Dodge City Times) and derivative chronology omit the earlier verbal-noun/gerund 'hornswagglin'' (Mar. 28, 1870, CERT-6600-403), agentive 'horn-swoggler' (Apr. 28, 1871, CERT-6600-404), action-noun 'hornswogglement' (Oct. 3, 1885, CERT-6600-409), and count-noun Sense 2 'a hornswoggle' = 'swindle' (Dec. 8, 1898, CERT-6600-410).",
+      "analysis_notes": "Blind Red-Team audit verified live HTML at greensdictofslang.com/entry/s2cygzq (copyright 2026; excerpt stops after the 1908 Sense 3 example, before a 1983 Boston Globe quotation). Cleaned non-printed CSS flag brackets from the quotation text and verified that Green's Sense 2 benchmark (Sept. 1, 1877 Dodge City Times) and derivative chronology omit the earlier participial adjective 'hornswagglin'' (Mar. 28, 1870, CERT-6600-403), independent verbal noun 'hornswoggling' (July 26, 1878, CERT-6600-406), action-noun 'hornswogglement' (Oct. 3, 1885, CERT-6600-409), and count-noun Sense 2 'a hornswoggle' = 'swindle' (Dec. 8, 1898, CERT-6600-410), whereas Green's already records agentive 'hornswaggler' (Feb. 13, 1871) under hornswoggle, v.",
       "scan": {
         "hosted_path": null,
         "rights_status": "in_copyright_link_only",

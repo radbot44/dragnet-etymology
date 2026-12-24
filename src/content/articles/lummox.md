@@ -79,9 +79,9 @@ It’s hard to imagine a better test of whether *lummocks* is doing duty as an o
 
 Read Frank’s line aloud and you’ll see what an advantage the printer had over Ruth. She could hardly have told from the sound of the word whether the boy was using Forby’s spelling or the one that ended up on the page.
 
-An earlier American joke from 1837 gives a character the splendid name Lorenzo X Lummax. With Lorenzo we have to guess what the name was supposed to suggest. Frank leaves very little to the imagination.
+An earlier American joke from 1837 gives a character the splendid name Lorenzo Lummax, signed with a printed cross (*X*) as his mark. With Lorenzo we have to guess what the name was supposed to suggest. Frank leaves very little to the imagination.
 
-The Harper copy of Sargent’s book has 1842 on its title page, a year earlier than the date on the citation in Green’s. We can put Frank’s outburst in readers’ hands by then. How much longer the word had been familiar in American alleys is anybody’s guess.
+The Harper copy of Sargent’s book has 1842 on its title page, a year earlier than the 1843 date Green gives for Sargent’s passage (though Green also records a May 14, 1842 New York newspaper example spelled *lumix*). We can put Frank’s outburst in readers’ hands by then. How much longer the word had been familiar in American alleys is anybody’s guess.
 
 ## The family resemblance
 

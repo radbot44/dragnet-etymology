@@ -63,7 +63,7 @@ Get up, Ragamoffyn, and hand me all the bars. The little demon has a speaking pa
 
 What would you call a creature like that? The first half of the name offers a possibility that’s easy to miss if your mind goes straight to a pair of torn trousers. The Middle English word *raggi* could describe something shaggy or bristling. Think of a devil with a pelt.
 
-For the second half, the French spoken in medieval England offers *maufé*, a fiend, and *maufelon*, a word that could mean either a devil or a scoundrel. Put those suggestions together and you can make a good case for a shaggy little devil. There’s a stubborn gap in that explanation. We could do with an English writer of Isabella’s day using *muffyn* on its own to mean a devil. So far the name has kept its secret.
+For the second half, the *Anglo-Norman Dictionary* records *malfé* (also spelled *maufé*), meaning a demon, evil spirit, or wicked person—and already used as a surname, *Wido Malfeth*, in 1130 (a second word sometimes mentioned in dictionary summaries, *maufelon*, has no entry in the *Anglo-Norman Dictionary*). Put those suggestions together and you can make a good case for a shaggy little devil. There’s a stubborn gap in that explanation. We could do with an English writer of Isabella’s day using *muffyn* on its own to mean a devil. So far the name has kept its secret.
 
 And Langland, for all the help he gives us with the scenery, still calls for one particular Ragamoffyn. What we really want next is a writer who can call for several.
 

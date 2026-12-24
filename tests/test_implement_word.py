@@ -40,6 +40,8 @@ class ImplementationTest(unittest.TestCase):
 
     def test_sidecar_is_bound_to_its_bytes_and_rights(self):
         from PIL import Image
+        self.record["scan"] = {"sha256": "old", "bytes": 1, "width": 1, "height": 1,
+                               "dimensions": "1x1", "rights_status": "us_public_domain_pre_1931"}
         self.edits["CERT-100-001"] = {"plate": True}
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
@@ -47,6 +49,11 @@ class ImplementationTest(unittest.TestCase):
             Image.new("RGB", (2, 2)).save(file)
             writes = apply(self.word, self.data, self.edits, folder, packing=True)
             self.assertIn("public" + self.record["scan"]["hosted_path"], writes)
+            scan = self.record["scan"]
+            self.assertEqual(scan["sha256"], self.edits["CERT-100-001"]["plate"])
+            self.assertEqual(scan["bytes"], file.stat().st_size)
+            self.assertEqual((scan["width"], scan["height"], scan["dimensions"]), (2, 2, "2x2"))
+            self.assertEqual(scan["rights_status"], "us_public_domain_pre_1931")
             self.record.pop("scan")
             Image.new("RGB", (2, 2), "white").save(file)
             with self.assertRaisesRegex(ValueError, "mismatch"):

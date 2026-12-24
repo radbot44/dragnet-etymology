@@ -5,7 +5,7 @@
   "case_number": "Case 1400",
   "target_id": "TGT-120",
   "headword": "shill / shillaber",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-23",
   "summary_note": "Foundational claim ledger (18 claims covering 98 citation records after SR1 Wave 4 blind-first audit): separates the Jan. 24, 1883 Janesville 'shillaber' attestation (18 tokens: 17 shillaber/shillabers + 1 shallabers), the 49-day advance over Green's March 14, 1883 baseline, the '—Chicago Times.' attribution, 1882–1885 State & Clark St. mock-auction prosopography, the Sept. 9, 1888 Omaha Daily Bee 'Shillaber Joint' bridge, 1847 Berlin Rotwelsch 'Schlepper', 1891 Muret 'capper = Schlepper', the Stage-German 127:0 #ʃl- negative control, the 'Shillaber' mock-surname remodeling and Chicago contact-network hypotheses, ISU Milner circus route-book register bounds (>300 digitized route books), the Oct. 25, 1906 Bisbee Daily Review 'shilled' verb antedating (-8 calendar years vs. OED 1914), and 1910–1911 clipped 'shill' syndicate attributions.",
   "claims": [
     {
@@ -113,11 +113,11 @@
       "rationale": "Separating the pure attestation fact (CLM-1400-001) from the lexicographical baseline delta clarifies both reference benchmarks: Green's Dictionary of Slang already pushed OED3's 1913 baseline back to March 14, 1883 using a rural Pennsylvania reprint of the exact same mock-auction article, and CERT-1200-101 recovers an earlier January 24, 1883 Midwestern printing 49 days ahead of Green.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -168,7 +168,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "e5d0d5344becd3d32c4f3321568f938c252fe5f1cddce38a02f09410cbd09d01",
+      "content_fingerprint": "a47c36c2c2065f3341a7f14545686228a13a0ca688d80b424fd2d6b448e8c1a8",
       "revision_history": [
         {
           "revision": 1,
@@ -190,6 +190,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Verified Green's and OED3 baselines directly and recorded Jonathon Green external recognition.",
           "content_fingerprint": "e5d0d5344becd3d32c4f3321568f938c252fe5f1cddce38a02f09410cbd09d01"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "a47c36c2c2065f3341a7f14545686228a13a0ca688d80b424fd2d6b448e8c1a8"
         }
       ],
       "reviews": [
@@ -241,25 +248,26 @@
       "headword": "shill / shillaber",
       "target_lexeme": "shillaber, n. (Chicago Times provenance attribution)",
       "case_section": "1. Prior Scholarship and the 1883 Chicago Mock-Auction Origin",
-      "short_label": "Jan. 24, 1883 Janesville witness supplies explicit '—Chicago Times.' provenance credit missing from Green's PA reprint",
-      "statement": "Unlike the unattributed March 14, 1883 Pennsylvania reprint cited in Green's Dictionary of Slang, the January 24, 1883 Janesville Daily Gazette printing concludes with the explicit exchange credit '—Chicago Times.', tracing the earliest known 'shillaber' exposé to Chicago journalism.",
-      "rationale": "Recovering the terminal '—Chicago Times.' credit line on p. 3, col. 3 of CERT-1200-101 relocates the geographic provenance of the landmark 1883 mock-auction text from rural Indiana County, Pennsylvania to downtown Chicago—matching independent local Chicago Daily Tribune street reporting five months later (CERT-1200-102).",
+      "short_label": "Jan. 24, 1883 Janesville witness supplies explicit '—Chicago Times.' provenance credit not mentioned in Green's entry",
+      "statement": "The January 24, 1883 Janesville Daily Gazette printing concludes with the explicit exchange credit '—Chicago Times.', tracing the earliest known 'shillaber' exposé to Chicago journalism.",
+      "rationale": "Recovering the terminal '—Chicago Times.' credit line on p. 3, col. 3 of CERT-1200-101 traces the geographic provenance of the 1883 mock-auction article to a Chicago newspaper; the June 7, 1883 Chicago Daily Tribune report (CERT-1200-102) provides separate local evidence of the word in Chicago rather than support for the credit line itself.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
         "establishes": "Printed nineteenth-century newspaper exchange attribution of the January 24, 1883 'MOCK AUCTIONS.' exposé to the Chicago Times.",
-        "does_not_establish": "The exact issue date, page, or column of the parent January 1883 Chicago Times printing prior to microfilm verification.",
+        "does_not_establish": "Where the word 'shillaber' itself was coined, or the exact issue date, page, or column of the parent January 1883 Chicago Times printing prior to microfilm verification.",
         "remaining_uncertainty": "Microfilm reels of the Chicago Times for January 1883 have not yet been directly inspected to verify the parent printing."
       },
       "limitations": [
-        "Parent Chicago Times issue remains uninspected; provenance rests on the printed '—Chicago Times.' exchange credit corroborated by June 1883 Chicago Daily Tribune local usage."
+        "Parent Chicago Times issue remains uninspected; article provenance rests on the printed '—Chicago Times.' exchange credit, while June 1883 Chicago Daily Tribune usage is separate evidence of the word in Chicago.",
+        "The Pennsylvania page was not seen to its last line, so it may also have a credit."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -287,7 +295,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "2e53db5e170fb9d5c61307ed6547f0cf27c25f8d728beb6bb2b277ffe5289feb",
+      "content_fingerprint": "95b64b6c17104f51f703577dc52bdefeea19e8ac2d127972f74433632a1becdf",
       "revision_history": [
         {
           "revision": 1,
@@ -302,6 +310,13 @@
           "author": "DRAgNEt Adversarial Audit Reconciliation (Phase D)",
           "summary": "Aligned January 24, 1883 headline ('MOCK AUCTIONS.') with scan-verified CERT-1200-101.webp.",
           "content_fingerprint": "2e53db5e170fb9d5c61307ed6547f0cf27c25f8d728beb6bb2b277ffe5289feb"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "95b64b6c17104f51f703577dc52bdefeea19e8ac2d127972f74433632a1becdf"
         }
       ],
       "reviews": [
@@ -350,11 +365,11 @@
       "rationale": "Cross-referencing CERT-1200-102 with contemporaneous Chicago Daily Tribune and City Council reporting (CERT-1400-109..113, 117) reconstructs the physical threshold-crossing workflow: sidewalk 'cappers' accompanied bystanders inside 300 S. State St. and Clark St. jewelry auction rooms and posed at the counter with planted watches alongside 'shillabers'.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -440,7 +455,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "19f3460315a35478a486bd8f485267f2ea4fbfa146f9e23d8bf91c3fe49ba684",
+      "content_fingerprint": "cfcdb11c2337085abdf4f1d4f38c27b1a725de5b7eccd5d2b874a54660ebb65c",
       "revision_history": [
         {
           "revision": 1,
@@ -455,6 +470,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Replaced fabricated June 7, 1883 quote with verbatim ink text and corrected Chicago Daily Tribune newspaper attributions on CERT-1400-110..112.",
           "content_fingerprint": "19f3460315a35478a486bd8f485267f2ea4fbfa146f9e23d8bf91c3fe49ba684"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "cfcdb11c2337085abdf4f1d4f38c27b1a725de5b7eccd5d2b874a54660ebb65c"
         }
       ],
       "reviews": [
@@ -512,16 +534,16 @@
       "headword": "shill / shillaber",
       "target_lexeme": "Schlepper (German Rotwelsch confederate noun, 1847–1905)",
       "case_section": "4. German Rotwelsch Schlepper (1847–1905) and Bilingual Lexicon Equations",
-      "short_label": "1847 Berlin Rotwelsch 'Schlepper' ('gambling/swindle decoy runner') is attested continuously through 1895–1905 Chicago Abendpost",
-      "statement": "Berlin police official Carl Wilhelm Zimmermann's Die Diebe in Berlin (1847, p. 162) defines German Rotwelsch 'Schlepper' (< schleppen, 'to drag/haul in') as the paid confederate who lures victims ('Freier') to crooked gamblers and swindlers, a criminal sense attested continuously through Hotten's Liber Vagatorum translation (1860), Avé-Lallemant (1862), Pennsylvania German newsprint (1874), and the Chicago Abendpost ('die beiden Schlepper', March 23, 1895; 'die behördlich lizensirten Schlepper („Runner“) von Geschäftshäusern der unteren Stadt', October 9, 1905).",
-      "rationale": "Verifying original 1847 Zimmermann (CERT-1400-302) alongside Kluge's 1901 Rotwelsch sourcebook (CERT-1400-101), Hotten (1860, CERT-1400-114), Avé-Lallemant's 1862 stitched entry (CERT-1400-301 / CERT-1200-301), and German-American newspapers in Harrisburg (Pennsylvanische Staats-Zeitung, September 10, 1874, CERT-1400-102) and Chicago proves that 'Schlepper' was an entrenched German criminal-argot noun 36 years before 1883 'shillaber' and actively printed in Chicago's own German daily press.",
+      "short_label": "1847 Berlin Rotwelsch 'Schlepper' ('gambling/swindle decoy runner') and related uses to 1905",
+      "statement": "Berlin police official Carl Wilhelm Zimmermann's Die Diebe in Berlin (1847, p. 162) defines German Rotwelsch 'Schlepper' (< schleppen, 'to drag/haul in') as the paid confederate who lures victims ('Freier') to crooked gamblers and swindlers, a sense also given by Avé-Lallemant (1862), used in a Berlin crime report in a Harrisburg German newspaper (1874) and in the Chicago Abendpost (23 March 1895). The Abendpost of 9 October 1905 uses the word for licensed shop runners. Hotten's 1860 translation has an older and different sense, beggars posing as priests.",
+      "rationale": "Verifying original 1847 Zimmermann (CERT-1400-302) alongside Kluge's 1901 Rotwelsch sourcebook (p. 386, CERT-1400-101), Avé-Lallemant's 1862 entry (CERT-1400-301 / CERT-1200-301), a Berlin police report in Harrisburg's Pennsylvanische Staats-Zeitung (September 10, 1874, p. 2, col. 5, CERT-1400-102), and Chicago's Abendpost (1895 confidence steerers; 1905 licensed storefront runners; separated from Hotten's 1860 Liber Vagatorum beggar-priest sense, CERT-1400-114) shows German criminal-cant 'Schlepper' in gambling/swindle use 36 years before 1883 'shillaber'.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -530,8 +552,8 @@
         "remaining_uncertainty": "Pre-1883 issues of the Illinois Staats-Zeitung (Chicago) have not been exhaustively scanned for 1870s local 'Schlepper' mock-auction reports."
       },
       "limitations": [
-        "CERT-1400-302 (original 1847 Zimmermann p. 162) and CERT-1400-101 (Kluge 1901 reprint of Zimmermann) represent primary and secondary witnesses of the same 1847 Berlin definition; similarly, CERT-1400-301 supplies the full stitched scan upgrading CERT-1200-301 for Avé-Lallemant (1862).",
-        "Moritz Busch's 1854 German travelogue (CERT-1400-108) borrowed English 'Peter Funk' when describing New York mock auctions rather than translating it as 'Schlepper'."
+        "CERT-1400-302 (original 1847 Zimmermann p. 162) and CERT-1400-101 (Kluge 1901, p. 386 reprint of Zimmermann) represent primary and secondary witnesses of the same 1847 Berlin definition; similarly, CERT-1400-301 and CERT-1200-301 quote the same 1862 Avé-Lallemant book and count as one source.",
+        "Moritz Busch's 1854 German travelogue (CERT-1400-108) borrowed English 'Peter Funk' when describing Cincinnati mock auctions rather than translating it as 'Schlepper'."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -546,14 +568,14 @@
           "ref": "CERT-1400-101",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Friedrich Kluge's Rotwelsch: Quellen und Wortschatz der Gaunersprache (1901, Vol. 1, p. 387) reprinting Zimmermann 1847.",
+          "reason": "Friedrich Kluge's Rotwelsch: Quellen und Wortschatz der Gaunersprache (1901, Vol. 1, p. 386, right col.) reprinting Zimmermann 1847.",
           "witness_note": "Secondary sourcebook witness co-linked with original 1847 scan CERT-1400-302."
         },
         {
           "ref": "CERT-1400-114",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "John Camden Hotten's Book of Vagabonds and Beggars (1860 Liber Vagatorum translation, p. 26) documenting German 'Schleppers'.",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "John Camden Hotten's Book of Vagabonds and Beggars (1860 Liber Vagatorum translation, p. 26) recording an older and different sense of 'Schleppers' (beggars posing as priests).",
           "witness_note": null
         },
         {
@@ -574,7 +596,7 @@
           "ref": "CERT-1400-102",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "September 10, 1874 Pennsylvanische Staats-Zeitung (Harrisburg, PA, p. 2, col. 2) attesting German-American bunco 'Schlepper, Helfershelfer und Macher'.",
+          "reason": "September 10, 1874 Pennsylvanische Staats-Zeitung (Harrisburg, PA, Jahrgang 9, Nro. 8, p. 2, col. 5) Berlin police report printing 'Schlepper, Helfershelfer und Macher'.",
           "witness_note": null
         },
         {
@@ -586,22 +608,22 @@
         },
         {
           "ref": "CERT-1400-107",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "October 9, 1905 Chicago Abendpost (p. 5, col. 4) equating downtown storefront 'Schlepper' directly with English '(\"Runner\")'.",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "October 9, 1905 Chicago Abendpost (p. 5, col. 4) using 'Schlepper („Runner“)' for licensed downtown storefront runners rather than gambling or auction decoys.",
           "witness_note": null
         },
         {
           "ref": "CERT-1400-108",
           "relationship": "qualifies",
           "directness": "contextual",
-          "reason": "Moritz Busch's 1854 Wanderungen zwischen Hudson und Mississippi retaining English 'Peter Funk' for New York mock-auction decoys.",
+          "reason": "Moritz Busch's 1854 Wanderungen zwischen Hudson und Mississippi (Bd. 1, pp. 99–100) retaining English 'Peter Funk' for Cincinnati mock-auction decoys.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "9d6b0e28a5d58989162b3010baa0d5cd616b40692c6ca0057bc06c8f1ee2ea53",
+      "content_fingerprint": "09516d4666984bda715c7ea0fc1d0cf2b53287d971c4e139797af97a1eea3c8e",
       "revision_history": [
         {
           "revision": 1,
@@ -616,6 +638,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected Zimmermann single-volume citation, Hotten 1860 (CERT-1400-114), Harrisburg Pennsylvanische Staats-Zeitung (CERT-1400-102), and verbatim Abendpost quotes.",
           "content_fingerprint": "9d6b0e28a5d58989162b3010baa0d5cd616b40692c6ca0057bc06c8f1ee2ea53"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "09516d4666984bda715c7ea0fc1d0cf2b53287d971c4e139797af97a1eea3c8e"
         }
       ],
       "reviews": [
@@ -715,11 +744,11 @@
       "rationale": "A major question for any Schlepper -> shillaber derivation is whether nineteenth-century bilingual speakers connected outdoor gambling 'Schlepper' with indoor mock-auction 'cappers'/'hired bidders'. Muret (1891, CERT-1400-104) places 'Schlepper' and 'gedungener Bieter (Versteigerung)' side-by-side under the exact English headword 'capper' used interchangeably with 'shillabers' at 300 S. State St. (1882–1883) and explicitly equated as 'cappers or \"shillabers\"' in the Sept. 9, 1888 Omaha Daily Bee (CERT-1400-221).",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -777,7 +806,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "fdda544552985b7817eebb0407c57831ff74e6e619596396d3275308b0ebb31a",
+      "content_fingerprint": "02b8e068ea3b8c0d3c5497e9e65346e84671dc50e64ddaadeae94e494dc76473",
       "revision_history": [
         {
           "revision": 1,
@@ -799,6 +828,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Replaced synthetic 1883 parenthetical with exact 1882/1883 State St. and verified Sept. 9, 1888 Omaha Daily Bee ('as cappers or \"shillabers\"') evidence.",
           "content_fingerprint": "fdda544552985b7817eebb0407c57831ff74e6e619596396d3275308b0ebb31a"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "02b8e068ea3b8c0d3c5497e9e65346e84671dc50e64ddaadeae94e494dc76473"
         }
       ],
       "reviews": [
@@ -853,11 +889,11 @@
       "rationale": "Testing whether nineteenth-century American English routinely broke up German/Yiddish initial #ʃl- via anaptyctic vowel insertion produces an unambiguous 127-to-0 negative result in Stage-German eye-dialect print and zero transitional labial-stop spellings in newsprint (the lone June 23, 1899 'B. P. Shillaper' in Deseronto being a compositor typo for humorist B. P. Shillaber).",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -922,7 +958,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "37aa1aba499b583adaf0a0844012a25c1d03324dfd0f844f44d58a79d66d76d9",
+      "content_fingerprint": "21835e3b55a2f026b667592bd3b38993dd5b32394f13e0e2cbc625969968bbde",
       "revision_history": [
         {
           "revision": 1,
@@ -937,6 +973,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Aligned Stage-German example tokens with Dick (1879, p. 125) and corrected newspaper titles on CERT-1400-115 and CERT-1400-116.",
           "content_fingerprint": "37aa1aba499b583adaf0a0844012a25c1d03324dfd0f844f44d58a79d66d76d9"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "21835e3b55a2f026b667592bd3b38993dd5b32394f13e0e2cbc625969968bbde"
         }
       ],
       "reviews": [
@@ -983,21 +1026,21 @@
       "target_lexeme": "Schlepper -> shillaber (assessment of regular vowel epenthesis)",
       "case_section": "5. Phonotactic Adaptation (#ʃl-) and Abrupt Mock-Surname Remodeling",
       "short_label": "Regular mechanical vowel epenthesis (#ʃl- -> shil-) is poorly supported as a standalone explanation for 'shillaber'",
-      "statement": "Because nineteenth-century American English borrowed initial #ʃl- intact in 'schlepper' (1894, 1901) and preserved #shl-/#schl- 127-to-0 in Stage-German print, and because blind phonotactic repair explains neither medial labial voicing/spirantization (/p/ -> /b/ ~ /v/ in 'shillaber ~ shilliver') nor the immediate 1883 appearance of trisyllabic '-aber', regular mechanical vowel insertion is poorly supported as a standalone phonological pathway.",
+      "statement": "Because printed English kept the spelling schl in schlepper in an 1894 Georgia report and a 1901 London paper and Stage-German print is reported to have kept the cluster in all 127 examples counted, and because blind phonotactic repair explains neither medial labial voicing/spirantization (/p/ -> /b/ ~ /v/ in 'shillaber ~ shilliver') nor the immediate 1883 appearance of trisyllabic '-aber', regular mechanical vowel insertion is poorly supported as a standalone phonological pathway.",
       "rationale": "Separating this negative phonological evaluation from the folk-etymological remodeling proposal (CLM-1400-009) makes clear why a naive regular-sound-change derivation ('Schlepper > *shillapper > shillaber') fails empirical testing even though 'Schlepper' remains the strongest semantic donor.",
       "type": "phonological",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Inadequacy of regular mechanical #ʃl- vowel epenthesis and unmotivated intervocalic /p/ -> /b/ voicing to account for 1883 'shillaber'.",
-        "does_not_establish": "Rejection of German Rotwelsch 'Schlepper' under abrupt lexical/folk-etymological remodeling (evaluated in CLM-1400-009).",
-        "remaining_uncertainty": "None within the audited 1850–1910 American English borrowing and Stage-German corpora."
+        "establishes": "Lack of printed support for a regular inserted vowel and unmotivated intervocalic /p/ -> /b/ voicing to account for 1883 'shillaber'.",
+        "does_not_establish": "That only an abrupt change could explain the word, or rejection of German Rotwelsch 'Schlepper' under folk-etymological remodeling (evaluated in CLM-1400-009).",
+        "remaining_uncertainty": "Spelling is indirect evidence of speech, and the count list has not been checked."
       },
       "limitations": [
         "Evaluates mechanical sound-change regularity only; lexical blending and folk etymology operate saltationally without regular intermediate sound laws."
@@ -1008,7 +1051,7 @@
           "ref": "CERT-1400-303",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Demonstrates 127-to-0 preservation of #shl-/#schl- clusters without epenthetic vowels in 1869–1904 Stage-German print.",
+          "reason": "Sidney W. Wetmore's poem in Dick (1879, p. 125) keeping 'schl-' and reported 127-to-0 retention of #shl-/#schl- in 1869–1904 Stage-German print (count list not supplied).",
           "witness_note": null
         },
         {
@@ -1022,14 +1065,14 @@
           "ref": "CERT-1400-116",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Confirms un-epenthesized English 'schlepper' ('sidewalk puller-in') with voiceless /p/ in 1901.",
+          "reason": "Confirms un-epenthesized printed English 'schlepper' ('destitute person') in a 1901 London newspaper.",
           "witness_note": null
         },
         {
           "ref": "CERT-1400-216",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Confirms absence of genuine '*shillaper/*shillapper' phonetic intermediates in 1850–1910 newsprint.",
+          "reason": "Machine-reading error ('Shillaper'); the page prints Shillaber both times.",
           "witness_note": null
         },
         {
@@ -1049,7 +1092,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "92aae44fe7487e89823df068039008adab594a3b77870f579b8a9f053330cfed",
+      "content_fingerprint": "6a4420a230b642fb821118593d3d67c12752461e64b590acebc2ec7139c9c97e",
       "revision_history": [
         {
           "revision": 1,
@@ -1057,6 +1100,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline (Agent 2)",
           "summary": "Initial v1.0 claim extraction from Case 1400 monograph and v3.0 citation ledger.",
           "content_fingerprint": "92aae44fe7487e89823df068039008adab594a3b77870f579b8a9f053330cfed"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "6a4420a230b642fb821118593d3d67c12752461e64b590acebc2ec7139c9c97e"
         }
       ],
       "reviews": [
@@ -1107,21 +1157,21 @@
       "target_lexeme": "shillaber, n. (< Rotwelsch Schlepper remodeled on surname Shillaber)",
       "case_section": "5. Phonotactic Adaptation (#ʃl-) and Abrupt Mock-Surname Remodeling",
       "short_label": "Partially supported hypothesis that Rotwelsch 'Schlepper' was abruptly remodeled onto the household American surname 'Shillaber'",
-      "statement": "Semantic equivalence ('Schlepper = capper / hired auction bidder'), absence of phonetic '*shillapper' intermediates, and mocked-surname slang conventions ('Peter Funk', 'Jemmy-John', 'Shilaber / Shillagalee') partially support the hypothesis that Anglophone confidence operators adapted German Rotwelsch 'Schlepper' via abrupt folk-etymological remodeling onto the household nineteenth-century American surname 'Shillaber' (famous nationwide through humorist B. P. Shillaber).",
-      "rationale": "Abrupt lexical remodeling simultaneously accounts for all three otherwise anomalous features of January 1883 'shillaber': (1) instant resolution of non-native initial #ʃl- to 'shil-', (2) immediate replacement of '-epper' with voiced labial '-aber' (never '*shillapper'), and (3) alignment with mock-auction cant's signature habit of christening decoy roles with comic surnames ('Peter Funk' since 1834).",
+      "statement": "A partial likeness of meaning (Schlepper is a gambling-house capper in Muret, who uses other words for the hired auction bidder), a likeness of form that would need an unrecorded change, and mock-surname slang parallels ('Peter Funk', 'Shillaber') partially support—strictly as a hypothesis, whereas the OED treats the origin as unknown—the proposal that Anglophone confidence operators adapted German Rotwelsch 'Schlepper' by folk-etymological remodeling onto the American surname 'Shillaber'.",
+      "rationale": "Lexical remodeling onto 'Shillaber' would explain the vowel and the ending if it happened. No text records it. The absence of intermediate '*shillapper' forms is not positive support for a sudden change, and lack of support for regular vowel insertion does not prove that only a sudden remodeling can explain the word.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Convergent semantic, phonotactic, and morphological support for folk-etymological remodeling of Rotwelsch 'Schlepper' onto the American surname 'Shillaber'.",
-        "does_not_establish": "Direct documentary proof, as no nineteenth-century witness explicitly states that 'shillaber' was modeled on 'Schlepper' + 'Shillaber'.",
-        "remaining_uncertainty": "Whether 'Shillaber' alone or combined familiarity with 'shillibeer' / 'Shillagalee' supplied the trisyllabic phonetic target."
+        "establishes": "A plausible but unrecorded folk-etymological hypothesis comparing Rotwelsch 'Schlepper' (gambling steerer) with the surname 'Shillaber' alongside the mock-auction surname parallel 'Peter Funk'. The OED treats the origin as unknown.",
+        "does_not_establish": "Direct documentary proof, as no nineteenth-century witness records 'shillaber' being modeled on 'Schlepper' + 'Shillaber'.",
+        "remaining_uncertainty": "Whether 'shillaber' arose from 'Schlepper' remodeled on 'Shillaber' or from an unrecorded source; the OED treats the origin as unknown."
       },
       "limitations": [
         "Remains an inferential linguistic reconstruction ('partially_supported') pending discovery of a pre-1883 bilingual cant gloss or humorous 'Mr. Shillaber' personification."
@@ -1134,14 +1184,14 @@
           "ref": "CERT-1400-304",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "A. Smythe Palmer's 1882 Folk-Etymology documenting abrupt English surname remodeling of foreign loans (e.g., 'demijohn -> Jemmy-John').",
+          "reason": "A. Smythe Palmer's 1882 Folk-Etymology (p. 29 'billy', probably from French billon; p. 96, col. 2 'Jemmy-John', personal name for an object) and Reinius 1903 (p. 74 'Peter Funk') as general name-reshaping parallels.",
           "witness_note": null
         },
         {
           "ref": "CERT-1200-204",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "1875 American slang attestation of 'Shilaber' / 'Shillagalee' illustrating playful slang deployment of the Shillaber name shape.",
+          "reason": "1875 Los Angeles Daily Herald and 1905 Printers' Ink (p. 6, col. 2) examples showing spelling variants of the surname ('Shilaber', 'Shilliber').",
           "witness_note": null
         },
         {
@@ -1155,14 +1205,14 @@
           "ref": "CERT-1200-210",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "1854 omnibus/Partington cultural familiarity control.",
+          "reason": "1854 B. P. Shillaber sketches showing that Shillaber wrote about buses and auctions without using the slang.",
           "witness_note": null
         },
         {
           "ref": "CERT-1200-303",
-          "relationship": "supports",
-          "directness": "indirect",
-          "reason": "Barrère & Leland's 1890 Dictionary of Slang, Jargon & Cant (Vol. II, pp. 133, 228) documenting 'Mr. Shillibeer' and trisyllabic American cant 'Shillagalee'.",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Barrère & Leland's 1890 Dictionary of Slang, Jargon & Cant (Vol. II, p. 133 col. 2 & p. 228 cols. 1–2) showing two words of similar shape ('Mr. Shillibeer' and 'Shillagalee') as background.",
           "witness_note": null
         },
         {
@@ -1176,7 +1226,7 @@
           "ref": "CERT-1400-303",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "Shows why abrupt lexical remodeling rather than gradual #ʃl- epenthesis is required.",
+          "reason": "Illustrates printed schl- retention in Dick (1879, p. 125; 127-to-0 count reported without list).",
           "witness_note": null
         },
         {
@@ -1190,21 +1240,21 @@
           "ref": "CLM-1400-006",
           "relationship": "depends_on",
           "directness": "direct",
-          "reason": "Supplies the 1884–1897 bilingual 'capper / runner = Schlepper' semantic bridge.",
+          "reason": "Supplies Muret's 1891 entry (p. 376) where 'Schlepper' glosses gaming-house 'capper' while other German words gloss the auction bidder.",
           "witness_note": null
         },
         {
           "ref": "CLM-1400-008",
           "relationship": "depends_on",
           "directness": "direct",
-          "reason": "Establishes why mechanical phonotactic drift without lexical remodeling is insufficient.",
+          "reason": "Shows lack of printed support for regular vowel insertion (without proving a sudden change occurred).",
           "witness_note": null
         },
         {
           "ref": "CERT-1400-108",
           "relationship": "qualifies",
           "directness": "contextual",
-          "reason": "Moritz Busch's 1854 Wanderungen zwischen Hudson und Mississippi borrows English 'Peter Funk' rather than translating via German 'Schlepper' when describing New York mock auctions.",
+          "reason": "Moritz Busch's 1854 Wanderungen zwischen Hudson und Mississippi (Bd. 1, pp. 99–100) borrowing English 'Peter Funk' rather than 'Schlepper' when describing Cincinnati mock auctions.",
           "witness_note": null
         },
         {
@@ -1213,11 +1263,18 @@
           "directness": "indirect",
           "reason": "Confirms humorist B. P. Shillaber ('Mrs. Partington') had zero confidence-man or auction-decoy associations on his own without an external semantic donor.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-1200-201",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Henry Charles Moore's Omnibuses and Cabs (1902, pp. 29, 34, quoting a song assigned to 1834) documenting the surname/vehicle form 'Shillibeer'.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "309b74b4d603cd183828a8db1b73102a042cf6a71374745d89a59b9c6511c1a2",
+      "content_fingerprint": "4579a47c8241319289a68d0aae34ebdfc3a702ea6e19216366ff813f093b6365",
       "revision_history": [
         {
           "revision": 1,
@@ -1239,6 +1296,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected CERT-1200-303 source description from Century Dictionary to Barrère & Leland (1890, Vol. II, pp. 133, 228).",
           "content_fingerprint": "309b74b4d603cd183828a8db1b73102a042cf6a71374745d89a59b9c6511c1a2"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "4579a47c8241319289a68d0aae34ebdfc3a702ea6e19216366ff813f093b6365"
         }
       ],
       "reviews": [
@@ -1300,25 +1364,25 @@
       "headword": "shill / shillaber",
       "target_lexeme": "shillaber, n. (proposed Chicago Loop mock-auction borrowing locus)",
       "case_section": "2. Storefront Prosopography: No. 300 State Street, No. 110 Clark Street, and Threshold-Crossing Cappers",
-      "short_label": "Partially supported hypothesis placing the bilingual 'Schlepper -> shillaber' contact zone in 1870s–1880s Chicago mock-auction shops",
-      "statement": "Converging 1883 Chicago print witnesses ('—Chicago Times.' and the June 7, 1883 Chicago Daily Tribune), active Chicago German-language crime reporting of 'Schlepper („Runner“)', and mixed German-Jewish and Anglo-American mock-auction syndicates at 300 S. State St. and 110 S. Clark St. (Max and Nathan Levi, Sam Abrahams, Ed Roth, Ed Leavitt) partially support late-1870s/early-1880s downtown Chicago mock-auction shops as the primary contact network where 'Schlepper' was remodeled into 'shillaber'.",
-      "rationale": "Separating the sociological contact-locus hypothesis from both the 1883 Chicago print attestations (CLM-1400-003, CLM-1400-004) and the morphological mechanism (CLM-1400-009) keeps the argument disciplined: every known 1883 witness points to downtown Chicago Loop mock-auction rooms staffed by bilingual proprietors and Anglophone cappers, though inter-urban syndicate mobility leaves New York or Cincinnati possible earlier stops.",
+      "short_label": "Unproven hypothesis considering 1880s Chicago mock-auction shops as a possible place of contact",
+      "statement": "Converging 1883 Chicago print witnesses ('—Chicago Times.' and the June 7, 1883 Chicago Daily Tribune), later Chicago German use of Schlepper (1895 and 1905), and named operators of mock auctions in 1882–1884 whose languages are not recorded (M. Levy, Ed Leavitt, Sam Abrahams, Max and Nathan Levi, Ed Roth) suggest late-1870s/early-1880s downtown Chicago mock-auction shops as a possible place of contact if 'Schlepper' was remodeled into 'shillaber'.",
+      "rationale": "Separating the contact-locus hypothesis from both the 1883 Chicago print attestations (CLM-1400-003, CLM-1400-004) and the unrecorded remodeling hypothesis (CLM-1400-009) keeps the limits clear: a newspaper credit shows where the January 1883 article came from rather than where the word was coined, the languages or origins of the named 1882–1884 operators are not stated in the reports, and inter-urban mobility leaves New York or Cincinnati possible earlier stops.",
       "type": "transmission",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Co-location of the earliest 1883 'shillaber' print witnesses, mixed German-Jewish/Anglo-American mock-auction operators, and German 'Schlepper' crime reporting in downtown Chicago.",
-        "does_not_establish": "Exclusive proof that the coinage occurred in Chicago rather than arriving via inter-city mock-auction operators from New York, Philadelphia, or Cincinnati before 1883.",
-        "remaining_uncertainty": "Pre-1883 police blotters and German-American newspapers in New York and Chicago have not yet yielded an 1870s transitional record."
+        "establishes": "Co-location of the earliest 1883 'shillaber' print witnesses, named mock-auction operators (1882–1884), and later German 'Schlepper' reporting (1895, 1905) in downtown Chicago.",
+        "does_not_establish": "Where 'shillaber' was coined, what languages the named operators spoke, or proof that coinage occurred in Chicago rather than New York, Philadelphia, or Cincinnati before 1883.",
+        "remaining_uncertainty": "Pre-1883 police blotters and German-language newspapers in Chicago, Cincinnati, and New York have not yielded a record linking 'Schlepper' and 'shillaber'."
       },
       "limitations": [
-        "Chicago Abendpost 'Schlepper' / 'Schlepper („Runner“)' scans date to 1895 and 1905 (twelve to twenty-two years after 1883), though Harrisburg German-American 'Schlepper' precedes 1883 in 1874."
+        "Chicago Abendpost 'Schlepper' (1895) and licensed shop-runner 'Schlepper („Runner“)' (1905) postdate 1883 by twelve and twenty-two years and cannot show the state of Chicago German in 1883; the 1874 Harrisburg item reports news from Berlin, and the '—Chicago Times.' credit shows article provenance rather than birthplace of the word."
       ],
       "resolution_criteria": [
         "Inspect January 1883 Chicago Times microfilm and 1875–1882 Chicago, Cincinnati, and New York police-court dockets or German-language dailies (Illinois Staats-Zeitung, New Yorker Staats-Zeitung) for earlier storefront links between 'Schlepper' and 'shillaber'."
@@ -1328,7 +1392,7 @@
           "ref": "CERT-1200-101",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "January 24, 1883 '—Chicago Times.' mock-auction exposé.",
+          "reason": "January 24, 1883 '—Chicago Times.' mock-auction exposé (showing Chicago newspaper provenance of the article, not where the word was coined).",
           "witness_note": null
         },
         {
@@ -1342,14 +1406,14 @@
           "ref": "CERT-1400-109",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "August 30, 1882 raid on Max and Nathan Levi's mock auction at 300 S. State St.",
+          "reason": "August 30, 1882 Chicago Daily Tribune report naming M. Levy and alleged auctioneer Ed Leavitt at 300 State St.",
           "witness_note": null
         },
         {
           "ref": "CERT-1400-110",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "January 31, 1884 raid on Sam Abrahams at 300 S. State St.",
+          "reason": "January 31, 1884 Chicago Daily Tribune (p. 3, col. 6) stolen-property report naming Sam Abrahams and Nathan and Max Levi as having had an auction store at 300 State St.",
           "witness_note": null
         },
         {
@@ -1370,21 +1434,21 @@
           "ref": "CERT-1400-107",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "October 9, 1905 Chicago Abendpost bilingual gloss 'Schlepper („Runner“)'.",
+          "reason": "October 9, 1905 Chicago Abendpost item using 'Schlepper („Runner“)' for licensed downtown storefront runners (22 years after 1883).",
           "witness_note": null
         },
         {
           "ref": "CERT-1400-108",
           "relationship": "qualifies",
           "directness": "contextual",
-          "reason": "1854 New York 'Peter Funk' travelogue showing earlier German visitors lacked a localized 'shillaber' loan.",
+          "reason": "1854 Moritz Busch travelogue (Bd. 1, pp. 99–100) using American 'Peter Funk' when describing Cincinnati mock auctions.",
           "witness_note": null
         },
         {
           "ref": "CERT-1200-114",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "1914 Jackson & Hellyer Vocabulary of Criminal Slang cross-referencing 'SHILLIBER' with 'Shoniker'.",
+          "reason": "1914 Louis E. Jackson, assisted by C. R. Hellyer (Portland, OR, p. 75) listing 'SHONIKER' as a synonym used especially by Jewish thieves (a synonym note, not an origin note).",
           "witness_note": null
         },
         {
@@ -1411,7 +1475,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "a168ece8b59444574004ede923c94e076da4eeedd5435a5914002e17e829d9c1",
+      "content_fingerprint": "bccb5adf6927010cf0f121fd492c1a1bedf388518ff22b2aa96654d380c5e47f",
       "revision_history": [
         {
           "revision": 1,
@@ -1433,6 +1497,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected Harrisburg provenance note on CERT-1400-102 and Abendpost / Jackson & Hellyer descriptions.",
           "content_fingerprint": "a168ece8b59444574004ede923c94e076da4eeedd5435a5914002e17e829d9c1"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "bccb5adf6927010cf0f121fd492c1a1bedf388518ff22b2aa96654d380c5e47f"
         }
       ],
       "reviews": [
@@ -1499,11 +1570,11 @@
       "rationale": "Prior discussions often assumed 'shillaber' began as nineteenth-century circus slang. Auditing the ISU Milner Circus Route Books collection (>300 digitized route books) while explicitly recognizing genre bias (official souvenir rosters print respectable job titles like 'Outside Ticket Box' and omit grift cant even in 1908–1912) treats the zero count honestly as supporting register context rather than overclaiming proof of absence.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 110,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1574,7 +1645,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "0c267ee176fd8f7dbcb3efa438f9b2001db3cf26217a6d75ba70d7440742ce37",
+      "content_fingerprint": "e8f052b12f55eca06997f8bd2e28df8204687fd3fe1edaecd4c8d8e8396f5580",
       "revision_history": [
         {
           "revision": 1,
@@ -1589,6 +1660,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected non-disjoint 513 keyword-hit sum to >300 digitized ISU Milner circus route books (275 'side show', 132 'privilege', 106 'ticket wagon').",
           "content_fingerprint": "0c267ee176fd8f7dbcb3efa438f9b2001db3cf26217a6d75ba70d7440742ce37"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "e8f052b12f55eca06997f8bd2e28df8204687fd3fe1edaecd4c8d8e8396f5580"
         }
       ],
       "reviews": [
@@ -1641,11 +1719,11 @@
       "rationale": "Recovering the open Chronicling America scans for the September 9, 1888 Omaha Daily Bee (CERT-1400-221) and Sven Yargs's February 15, 1908 Los Angeles Herald witness (CERT-1200-120) alongside March 1908 Billboard and New York Clipper notices connects nineteenth-century mock-auction 'shillabers' directly to early twentieth-century midway and nickelodeon usage.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 120,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1794,7 +1872,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "b4a7bd239cbdb702fc41f576ef5d04be6dc5a97cd7a134cb36093ce03cb70c7d",
+      "content_fingerprint": "5147b1a9c3f47e18d874d13f548bf93c3854811c904039e7f5f79d166cec7f8b",
       "revision_history": [
         {
           "revision": 1,
@@ -1816,6 +1894,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected Billboard / New York Clipper / Film Index titles, upgraded CERT-1200-120 to open LoC scan, added Sept. 9, 1888 Omaha bridge (CERT-1400-221), and scrubbed internal shard labels.",
           "content_fingerprint": "b4a7bd239cbdb702fc41f576ef5d04be6dc5a97cd7a134cb36093ce03cb70c7d"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "5147b1a9c3f47e18d874d13f548bf93c3854811c904039e7f5f79d166cec7f8b"
         }
       ],
       "reviews": [
@@ -1899,25 +1984,25 @@
       "headword": "shill / shillaber",
       "target_lexeme": "shill, v.3 / shiller, n.",
       "case_section": "3. Bridging the 1884–1907 Print Gap and Unmasking Both 1910–1911 Syndicates",
-      "short_label": "Oct. 25, 1906 Bisbee Daily Review 'shilled' (-8 calendar years vs. OED3 1914) and May–July 1910 Saturday Evening Post 'shill through' / 'Shillers'",
-      "statement": "The Bisbee Daily Review (October 25, 1906, p. 3, col. 2) attests preterite 'having ‘shilled” for the republicans in order to give the smoker the appearance of being well attended'—advancing OED3 shill, v.3 (1914, Jackson & Hellyer) by 8 calendar years (7 years, 2 months)—followed in The Saturday Evening Post by George Randolph Chester's 'Ballyhoo Bill' (May 14, 1910, pp. 12, 14: 'shillaber brigade', 'shill through', 'shilled in') and Isaac F. Marcosson's 'Shillers' (July 9, 1910, p. 5, col. 1), demonstrating back-clipping of 'shill' from 'shillaber'.",
-      "rationale": "Direct inspection of lossless NDNP master frame 0365.jp2 (sp=3) confirms razor-sharp physical letterpress ink for 'having ‘shilled” for the republicans' on October 25, 1906 (CERT-1400-222), while Chester's May 14, 1910 Saturday Evening Post story co-prints 'shillaber brigade' (CERT-1200-215), 'shill through' (CERT-1200-106), and 'shilled' (CERT-1200-119) ahead of Marcosson's July 9, 1910 Saturday Evening Post 'Shillers' (CERT-1200-107, advancing Green's 1929 shiller baseline by 18 years, 9 months).",
+      "short_label": "Reported shilled in the 1906 Bisbee Daily Review and further forms in the Saturday Evening Post in 1910",
+      "statement": "The Bisbee Daily Review (October 25, 1906, p. 3, col. 2) is reported to print the participle in 'having ‘shilled” for the republicans in order to give the smoker the appearance of being well attended'—8 calendar years before OED Online shill, v.3 (1914, Jackson & Hellyer)—followed in The Saturday Evening Post by George Randolph Chester's 'Ballyhoo Bill' (May 14, 1910, pp. 12, 14: 'shillaber brigade', 'shill through', finite past 'shilled in', free-entry sense, 4 calendar years before 1914) and Isaac F. Marcosson's 'Shillers' (July 9, 1910, p. 5, col. 1), consistent with shill being a shortening of shillaber.",
+      "rationale": "CERT-1400-222 reports 'having ‘shilled” for the republicans' on October 25, 1906 (deferred witness; page crop to be confirmed), while Chester's May 14, 1910 Saturday Evening Post story co-prints 'shillaber brigade' (CERT-1200-215), 'shill through' (CERT-1200-106), and the first clear finite past form 'shilled in' (CERT-1200-119, 4 calendar years before 1914, though in the sense of free entry rather than decoy work; as also in May 1911 Everybody's Magazine, CERT-1200-110), ahead of Marcosson's July 9, 1910 'Shillers' (CERT-1200-107; cf. Green's 1929 shiller entry, exact date not checked here). OED Online treats the noun shill as perhaps a shortening of shillaber and the verb as formed from the noun.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 130,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Primary-scan-verified clipped preterite 'shilled' on October 25, 1906 (8 calendar years before OED3's 1914 baseline), 'shill through'/'shilled' on May 14, 1910, agent plural 'Shillers' on July 9, 1910, and derivation of 'shill' by clipping of 'shillaber'.",
-        "does_not_establish": "Standalone clipped noun 'a shill' prior to November 19, 1910 (CLM-1400-014).",
-        "remaining_uncertainty": "Spoken carnival and mining-camp back-clipping from 'shillaber' to verbal 'shill' began by autumn 1906."
+        "establishes": "Reported participle 'having shilled' on October 25, 1906, page crop to be confirmed (8 calendar years before OED Online's 1914 baseline), scan-verified free-entry 'shill through' and finite past 'shilled' on May 14, 1910 (4 calendar years before 1914), and agent plural 'Shillers' on July 9, 1910.",
+        "does_not_establish": "Standalone noun 'a shill' prior to November 19, 1910 (CLM-1400-014), or whether the verb or the noun was shortened first.",
+        "remaining_uncertainty": "Whether the verb or the noun was shortened first is not known."
       },
       "limitations": [
-        "Because OED3's 1914 baseline (Jackson & Hellyer book imprint) has year-only precision, computed_advance_display reports strictly '8 calendar years (25 October 1906 vs. 1914)'."
+        "Against OED Online's year-only 1914 baseline (Jackson, assisted by Hellyer, Portland, OR), the reported 1906 participle is 8 calendar years earlier; until the Bisbee page is re-inspected, the scan-verified May 14, 1910 examples (CERT-1200-106, CERT-1200-119) stand 4 calendar years before 1914, in the sense of free entry rather than decoy work (as in May 1911 CERT-1200-110)."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -1925,7 +2010,7 @@
           "ref": "CERT-1400-222",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "October 25, 1906 The Bisbee Daily Review (p. 3, col. 2, LoC sp=3, master frame 0365.jp2) attesting 'having ‘shilled” for the republicans' — earliest clipped verb witness.",
+          "reason": "October 25, 1906 The Bisbee Daily Review (p. 3, col. 2) reported to print participle 'having ‘shilled” for the republicans' (page crop to be confirmed).",
           "witness_note": null
         },
         {
@@ -1939,7 +2024,7 @@
           "ref": "CERT-1200-119",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "May 14, 1910 Saturday Evening Post ('Ballyhoo Bill', p. 14: 'The mayor shilled in the first openin'') in the same George Randolph Chester story.",
+          "reason": "May 14, 1910 Saturday Evening Post ('Ballyhoo Bill', p. 14: 'The mayor shilled in the first openin'') — earliest clear finite past form (free-entry sense).",
           "witness_note": "Co-occurrence within the same May 14, 1910 Saturday Evening Post short story ('Ballyhoo Bill' by George Randolph Chester, pp. 12 & 14; counted as 1 literary witness)."
         },
         {
@@ -1953,28 +2038,28 @@
           "ref": "CERT-1200-110",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "May 1911 Everybody's Magazine (Vol. 24, No. 5, p. 605, G. R. Chester, 'The Fat Beauty') pairing 'ballyhoo' and 'shill'.",
+          "reason": "May 1911 Everybody's Magazine (Vol. 24, No. 5, pp. 605, 611, G. R. Chester, 'The Fat Beauty') using 'shill' and 'shill for' in the sense of obtaining free entry or goods.",
           "witness_note": null
         },
         {
           "ref": "CERT-1200-114",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "1914 Jackson & Hellyer Vocabulary of Criminal Chicago — OED3 baseline for shill, v.3.",
+          "reason": "1914 Louis E. Jackson, assisted by C. R. Hellyer, A Vocabulary of Criminal Slang (printed in Portland, Oregon, p. 75) — OED Online baseline for shill, v.3.",
           "witness_note": null
         },
         {
           "ref": "CERT-1400-307",
           "relationship": "qualifies",
           "directness": "contextual",
-          "reason": "1844 attestation of dialectal 'shill out' ('shell out money'), plausible only as secondary phrasal reinforcement once 'shill' clipped from 'shillaber'.",
+          "reason": "1844 London book Brother Jonathan (Vol. I, pp. 120–121) printing comic spelling 'shill out' ('pay'); untested idea with no evidence linking it to 'shill'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1200-302",
           "relationship": "qualifies",
           "directness": "contextual",
-          "reason": "1881 Evans Leicestershire glossary recording English dialect 'SHILL' ('to shell peas/oats'), semantically distinct from decoy bidding.",
+          "reason": "Wright 1905 (English Dialect Dictionary, Vol. V, p. 383), citing Sargisson 1881 for Cumberland ('shill out'), semantically distinct from decoy bidding.",
           "witness_note": null
         },
         {
@@ -1983,12 +2068,19 @@
           "directness": "direct",
           "reason": "Demonstrates the immediate 'shillaber brigade' precursor in 1908–1910 show-trade usage.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-1200-215",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "May 14, 1910 The Saturday Evening Post ('Ballyhoo Bill', p. 14, col. 2: 'the shillaber brigade') in the same story as CERT-1200-106 and CERT-1200-119.",
+          "witness_note": "Co-occurrence within the same May 14, 1910 Saturday Evening Post short story ('Ballyhoo Bill' by George Randolph Chester, pp. 12 & 14; counted as 1 literary witness)."
         }
       ],
       "antedating_baseline": {
-        "authority": "Oxford English Dictionary Online (OED3)",
+        "authority": "OED Online, entry first published 1986, not fully revised",
         "entry_and_sense": "shill, v.3 ('to act as a shill or decoy')",
-        "edition_or_revision": "OED3 unrevised 1986 Supplement entry (consulted December 2026)",
+        "edition_or_revision": "OED Online, entry first published 1986, not fully revised (consulted December 2026)",
         "baseline_date": "1914",
         "baseline_date_precision": "year",
         "source_url_or_ref": "https://www.oed.com/dictionary/shill_v3",
@@ -2001,7 +2093,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "224d3aaab31373b76e5dccd0ddebca5fa39bf7a2db4e31a29c1924297046e6c7",
+      "content_fingerprint": "8100aa402a1cc82c2c26ea3f5bc5cbeb6e3fb8aa8c461c13c761e92b193c4d65",
       "revision_history": [
         {
           "revision": 1,
@@ -2023,6 +2115,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Advanced shill, v.3 antedating to JP2-ink-verified Oct. 25, 1906 Bisbee Daily Review (p. 3, sp=3, CERT-1400-222) and corrected Saturday Evening Post / Everybody's Magazine titles on CERT-1200-107 & 110.",
           "content_fingerprint": "224d3aaab31373b76e5dccd0ddebca5fa39bf7a2db4e31a29c1924297046e6c7"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "8100aa402a1cc82c2c26ea3f5bc5cbeb6e3fb8aa8c461c13c761e92b193c4d65"
         }
       ],
       "reviews": [
@@ -2078,26 +2177,26 @@
       "headword": "shill / shillaber",
       "target_lexeme": "shill, n.",
       "case_section": "3. Bridging the 1884–1907 Print Gap and Unmasking Both 1910–1911 Syndicates",
-      "short_label": "Nov. 19, 1910 Garnet Warren syndicate printings of noun 'shill'/'shills' advance Etymonline (Apr. 1911) by 5 months and OED3 (1916) by 6 calendar years",
-      "statement": "Syndicated printing of 'Boosting the Game' on November 19, 1910 in The Fort Wayne Sentinel (p. 24, cols. 1, 3, 5)—traced via New York Herald Syndicate records to writer-cartoonist Garnet Warren—attests singular 'shill' and plural 'shills', advancing Etymonline's April 1911 Metropolitan Magazine baseline by 5 months and OED3 shill, n. (1916, The Editor) by 6 calendar years.",
-      "rationale": "Collapsing CERT-1200-108 (col. 3, singular 'shill') and CERT-1400-206 (cols. 1 & 5, plural 'shills') to their single shared newspaper page in the November 19, 1910 Fort Wayne Sentinel (p. 24) and pairing it with Printers' Ink's July 9, 1914 New York Herald staff notice on Garnet Warren (Vol. 88, No. 2, p. 52, CERT-1400-207) establishes syndicated newspaper distribution of clipped nominal 'shill' five months ahead of Robert Carlton Brown's April 1911 magazine story and six calendar years ahead of OED3.",
+      "short_label": "Nov. 19, 1910 Garnet Warren printings of noun 'shill'/'shills' advance Etymonline (Apr. 1911) by 5 months and OED Online (1916) by 6 calendar years",
+      "statement": "Printing of 'Boosting the Game' on November 19, 1910 in The Fort Wayne Sentinel (p. 24, cols. 4 and 5)—credited on the page to Garnet Warren and copyrighted by the New York Herald Co.—attests singular 'shill' and plural 'shills', advancing Etymonline's April 1911 Metropolitan Magazine baseline (as recorded in November 2026, not rechecked) by 5 months and OED Online shill, n. (1916, The Editor) by 6 calendar years.",
+      "rationale": "Uniting CERT-1200-108 (col. 4, singular 'shill') and CERT-1400-206 (byline col. 1; plural 'shills' in cols. 4 and 5) on their shared page in the November 19, 1910 Fort Wayne Sentinel (p. 24) establishes authorship and New York Herald Co. copyright directly from the printed byline and copyright line (while Printers' Ink, July 9, 1914, p. 52, CERT-1400-207, independently notes Warren's former connection with the New York Herald). Because Robert Carlton Brown wrote both the February 1911 'Fake Auction' newspaper articles and April 1911 'The Watch', those two 1911 texts are not independent witnesses.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 140,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Scan-verified nominal 'shill' and 'shills' on November 19, 1910 on p. 24 of The Fort Wayne Sentinel (New York Herald Syndicate printing of 'Boosting the Game').",
-        "does_not_establish": "The exact Sunday date of Garnet Warren's parent New York Herald feature, or direct page verification of October 1910 Pearson's Magazine (see CLM-1400-015).",
-        "remaining_uncertainty": "Inspecting October–November 1910 New York Herald Sunday magazine reels and October 1910 Pearson's Magazine (on sale September 23, 1910) may push nominal 'shill' back by 3 to 8 weeks."
+        "establishes": "Scan-verified nominal 'shill' and 'shills' on November 19, 1910 on p. 24 (cols. 4 and 5) of The Fort Wayne Sentinel (credited to Garnet Warren and copyrighted by the New York Herald Co., probably syndicated).",
+        "does_not_establish": "The exact date of any parent New York Herald printing, or direct page verification of October 1910 Pearson's Magazine (see CLM-1400-015).",
+        "remaining_uncertainty": "Inspecting October–November 1910 New York Herald reels and October 1910 Pearson's Magazine (on sale September 23, 1910) could yield an earlier autumn 1910 printing."
       },
       "limitations": [
-        "CERT-1200-108 (col. 3, singular 'shill') and CERT-1400-206 (cols. 1 & 5, plural 'shills') are from the same November 19, 1910 Fort Wayne Sentinel (p. 24) syndicate page.",
-        "Against OED3's year-only 1916 baseline, the advance is strictly 6 calendar years; month-precision comparison (5 months) is anchored against Etymonline's April 1911 baseline."
+        "CERT-1200-108 (col. 4, singular 'shill') and CERT-1400-206 (byline col. 1; plural 'shills' in cols. 4 and 5) are from the same November 19, 1910 Fort Wayne Sentinel (p. 24) page.",
+        "Against OED Online's year-only 1916 baseline, the advance is 6 calendar years; the 5-month comparison is anchored against Etymonline's April 1911 baseline (as recorded in November 2026, not rechecked), which is by the same author (Robert Carlton Brown) as the February 1911 'Fake Auction' articles."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -2105,21 +2204,21 @@
           "ref": "CERT-1200-108",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "November 19, 1910 The Fort Wayne Sentinel (p. 24, col. 3) syndicate printing of 'Boosting the Game' attesting singular 'shill' — advancing witness.",
-          "witness_note": "Same newspaper issue and page (The Fort Wayne Sentinel, Nov. 19, 1910, p. 24, 'Boosting the Game'); CERT-1200-108 (col. 3 'shill') and CERT-1400-206 (cols. 1 & 5 'shills') constitute 1 single-issue witness."
+          "reason": "November 19, 1910 The Fort Wayne Sentinel (p. 24, col. 4) printing of 'Boosting the Game' attesting singular 'shill' — advancing witness.",
+          "witness_note": "Same newspaper issue and page (The Fort Wayne Sentinel, Nov. 19, 1910, p. 24, 'Boosting the Game'); CERT-1200-108 (col. 4 'shill') and CERT-1400-206 (cols. 4 & 5 'shills') constitute 1 single-issue witness."
         },
         {
           "ref": "CERT-1400-206",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "November 19, 1910 The Fort Wayne Sentinel (p. 24, cols. 1 & 5) companion excerpt from the same page attesting plural 'shills'.",
-          "witness_note": "Same newspaper issue and page (The Fort Wayne Sentinel, Nov. 19, 1910, p. 24, 'Boosting the Game'); CERT-1200-108 (col. 3 'shill') and CERT-1400-206 (cols. 1 & 5 'shills') constitute 1 single-issue witness."
+          "reason": "November 19, 1910 The Fort Wayne Sentinel (p. 24, byline col. 1; plural 'shills' in cols. 4 and 5) companion excerpt from the same page.",
+          "witness_note": "Same newspaper issue and page (The Fort Wayne Sentinel, Nov. 19, 1910, p. 24, 'Boosting the Game'); CERT-1200-108 (col. 4 'shill') and CERT-1400-206 (cols. 4 & 5 'shills') constitute 1 single-issue witness."
         },
         {
           "ref": "CERT-1400-207",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "July 9, 1914 Printers' Ink (Vol. 88, No. 2, p. 52) staff notice confirming Garnet Warren's New York Herald authorship.",
+          "reason": "July 9, 1914 Printers' Ink (Vol. 88, No. 2, p. 52) notice supporting Garnet Warren's prior connection with the New York Herald.",
           "witness_note": null
         },
         {
@@ -2140,14 +2239,14 @@
           "ref": "CERT-1200-216",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "June 2, 1922 Variety ('shills'), confirming full displacement of 'shillaber' in show-trade vernacular.",
+          "reason": "June 2, 1922 Variety (p. 9, col. 1) glossary entry showing 'shills' as an ordinary carnival term in 1922.",
           "witness_note": null
         },
         {
           "ref": "CERT-1400-224",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "October 31, 1913 Washington Evening Star (p. 6, col. 2) D.C. municipal auction regulation prohibiting service as '\"buffers\" or \"shills\"'.",
+          "reason": "October 31, 1913 Washington Evening Star (p. 6, col. 2) reported D.C. auction regulation item (deferred record; page unread in this check).",
           "witness_note": null
         },
         {
@@ -2160,8 +2259,8 @@
       ],
       "antedating_baseline": {
         "authority": "Online Etymology Dictionary (Etymonline) & Prior ADS-L Scholarship",
-        "entry_and_sense": "shill, n. ('decoy bidder or confederate', citing April 1911 Metropolitan Magazine 'The Watch'); cf. OED3 shill, n. (1916 The Editor)",
-        "edition_or_revision": "Etymonline s.v. shill (consulted November 2026)",
+        "entry_and_sense": "shill, n. ('decoy bidder or confederate', citing April 1911 Metropolitan Magazine 'The Watch'); cf. OED Online, entry first published 1986, not fully revised, shill, n. (1916 The Editor)",
+        "edition_or_revision": "Etymonline s.v. shill (as recorded in November 2026, not rechecked)",
         "baseline_date": "1911-04",
         "baseline_date_precision": "month",
         "source_url_or_ref": "https://www.etymonline.com/word/shill",
@@ -2174,7 +2273,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "1fd08abe83698018ccb301ef22ab813d6ebf14c3a55cc0ae79dad5418aeb8802",
+      "content_fingerprint": "363957cae98bdb565a848b85d416edfc55b91b78867fff40a18fce15c6336f3b",
       "revision_history": [
         {
           "revision": 1,
@@ -2196,6 +2295,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected CERT-1400-207 journal title to Printers' Ink, CERT-1200-111/CERT-1400-213 to Social-Democratic Herald, and linked Oct. 31, 1913 Evening Star (CERT-1400-224).",
           "content_fingerprint": "1fd08abe83698018ccb301ef22ab813d6ebf14c3a55cc0ae79dad5418aeb8802"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "363957cae98bdb565a848b85d416edfc55b91b78867fff40a18fce15c6336f3b"
         }
       ],
       "reviews": [
@@ -2249,25 +2355,25 @@
       "headword": "shill / shillaber",
       "target_lexeme": "shilliver / shill (Oct. 1910 Pearson's -> Feb. 1911 W.N.U. ready-print provenance)",
       "case_section": "3. Bridging the 1884–1907 Print Gap and Unmasking Both 1910–1911 Syndicates",
-      "short_label": "Feb. 1911 W.N.U. 'Fake Auction' ready-prints ('shilliver', 'shill') trace to Oct. 1910 Pearson's and Chicago-born Robert Carlton Brown ('H. E. Twinells')",
-      "statement": "Copyright and periodical records establish that the February 2–17, 1911 Western Newspaper Union ready-print stories attesting 'shilliver', 'shill', and 'shills' reprinted 'The Fake Auction' by 'H. E. Twinells' from the October 1910 issue of Pearson's Magazine (on newsstands September 23, 1910), and unmask 'H. E. Twinells' in The Writer: A Monthly Magazine for Literary Workers (Vol. 23, No. 5, May 1911, p. 71, 'Writers of the Day') as Chicago-born author Robert Carlton ('Bob') Brown—who also wrote the April 1911 Metropolitan Magazine story 'The Watch'.",
-      "rationale": "Uniting five rural February 1911 newspaper reprints (CERT-1400-203..205, CERT-1400-223, CERT-1200-109) with Pearson's September 23, 1910 newsstand notice (CERT-1400-201) and The Writer's May 1911 biographical notice (p. 71, CERT-1400-202) collapses two seemingly separate early 'shill' clusters into one Chicago-raised fiction writer while maintaining strict scan discipline by not claiming an un-scanned September 1910 antedating.",
+      "short_label": "Feb. 1911 'Fake Auction' newspaper versions ('shilliver', 'shill') credit Pearson's and link 'H. E. Twinells' to Robert Carlton Brown",
+      "statement": "The printed credit lines and a May 1911 magazine notice show that the February 1911 newspaper versions, probably supplied by the Western Newspaper Union, attesting 'shilliver', 'shill', and 'shills' under 'The Fake Auction' by 'H. E. Twinells' carry a Pearson Pub. Co. copyright (matching 'The Fake Auction' by H. E. Twinells advertised in the October 1910 issue of Pearson's Magazine on September 23, 1910), and identify 'H. E. Twinells' in The Writer: A Monthly Magazine to Interest and Help All Literary Workers (Vol. 23, No. 5, May 1911, p. 71, 'Writers of the Day') as Chicago-born author Robert Carlton ('Bob') Brown—who also wrote the April 1911 Metropolitan Magazine story 'The Watch'.",
+      "rationale": "Comparing the February 1911 newspaper printings—verified directly on leaf n44 of the February 9, 1911 Red Lake Falls Gazette (CERT-1400-205) and leaf n6 of the February 17, 1911 Seymour Daily Republican (CERT-1200-109), alongside reported printings in CERT-1400-203, CERT-1400-204, and CERT-1400-223—with Pearson's September 23, 1910 newsstand advertisement (CERT-1400-201) and The Writer's May 1911 notice (p. 71, CERT-1400-202) links both 'The Fake Auction' and 'The Watch' to Robert Carlton Brown without claiming an unverified September 1910 antedating.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 150,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "W.N.U. syndicate derivation of the February 1911 rural 'Fake Auction' reprints from October 1910 Pearson's Magazine and identity of 'H. E. Twinells' with Robert Carlton Brown (1886–1959).",
-        "does_not_establish": "Direct visual verification of the exact spelling ('shill' vs. 'shilliver') on pp. 485–492 of the physical October 1910 Pearson's Magazine issue.",
-        "remaining_uncertainty": "Direct scan inspection of Pearson's Magazine Vol. 24, No. 4 (Oct. 1910, pp. 485–492) is required before advancing clipped 'shill' or 'shilliver' to September 23, 1910."
+        "establishes": "Credit to Pearson's in the February 1911 newspaper versions (advertised on sale September 23, 1910 in the October 1910 Pearson's Magazine), and the identity of 'H. E. Twinells' with Robert Carlton Brown (1886–1959).",
+        "does_not_establish": "Direct visual verification of 'shill' or 'shilliver' inside the October 1910 Pearson's Magazine issue itself. The magazine text has not been compared, so changes between versions are possible.",
+        "remaining_uncertainty": "Direct scan inspection of the October 1910 issue of Pearson's Magazine is required before advancing 'shill' or 'shilliver' to September 23, 1910."
       },
       "limitations": [
-        "CERT-1400-203, CERT-1400-223, CERT-1400-204, CERT-1400-205, and CERT-1200-109 are co-syndicated W.N.U. ready-print witnesses of a single text; parent October 1910 Pearson's Magazine interior pages remain uninspected."
+        "CERT-1400-203, CERT-1400-223, CERT-1400-204, CERT-1400-205, and CERT-1200-109 print the same syndicated newspaper text; the magazine text has not been compared, so changes between versions are possible."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -2282,7 +2388,7 @@
           "ref": "CERT-1400-202",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "May 1911 The Writer: A Monthly Magazine for Literary Workers (Boston, Vol. 23, No. 5, p. 71, col. 2, 'Writers of the Day') unmasking 'H. E. Twinells' on 'The Fake Auction' as Robert Carlton Brown.",
+          "reason": "May 1911 The Writer: A Monthly Magazine to Interest and Help All Literary Workers (Boston, Vol. 23, No. 5, p. 71, col. 2, 'Writers of the Day') identifying 'H. E. Twinells' on 'The Fake Auction' as Robert Carlton Brown.",
           "witness_note": null
         },
         {
@@ -2310,27 +2416,27 @@
           "ref": "CERT-1400-205",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "February 9, 1911 W.N.U. ready-print of 'The Fake Auction' attesting plural 'shills'.",
+          "reason": "February 9, 1911 Red Lake Falls Gazette (third page, first and second text columns, IA leaf n44) printing 'The Fake Auction' with Pearson Pub. Co. credit and plural 'shills'.",
           "witness_note": "W.N.U. syndicate co-witness."
         },
         {
           "ref": "CERT-1200-109",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "February 17, 1911 W.N.U. ready-print witness of 'The Fake Auction' ('shill').",
+          "reason": "February 17, 1911 Seymour Daily Republican (p. 7, second text column of the feature) printing 'The Fake Auction' ('\"shill,\" or \"shilliver\" in full').",
           "witness_note": "W.N.U. syndicate co-witness."
         },
         {
           "ref": "CERT-1200-110",
           "relationship": "contextualizes",
-          "directness": "direct",
-          "reason": "May 1911 Everybody's Magazine ('The Fat Beauty' by George Randolph Chester, p. 605) contemporaneous magazine gloss of 'shill'.",
+          "directness": "contextual",
+          "reason": "May 1911 Everybody's Magazine ('The Fat Beauty' by George Randolph Chester, pp. 605, 611) background sideshow story by another author using 'shill' in the free-entry sense.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "57f584d73885d926ad7fb53db03c78ee883b464867ba6d4ae0f255b682a7d737",
+      "content_fingerprint": "e29cf71468cb17cd0d7b28fbefb8c681b3df1337f466abe0936e463300dea773",
       "revision_history": [
         {
           "revision": 1,
@@ -2345,6 +2451,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected CERT-1400-202 source from Catalog of Copyright Entries to The Writer (May 1911, p. 71) and added Feb. 3, 1911 Forrest City Times (CERT-1400-223).",
           "content_fingerprint": "57f584d73885d926ad7fb53db03c78ee883b464867ba6d4ae0f255b682a7d737"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "e29cf71468cb17cd0d7b28fbefb8c681b3df1337f466abe0936e463300dea773"
         }
       ],
       "reviews": [
@@ -2398,22 +2511,22 @@
       "headword": "shill / shillaber",
       "target_lexeme": "shillaber (vs. standalone B. P. Shillaber, shillibeer hearse, and Dixon/Chicago Shillaber eponym theories)",
       "case_section": "6. Evaluating Rival Etymologies and Rejected Archival Traps",
-      "short_label": "Semantic and biographical controls weigh against standalone B. P. Shillaber, 'shillibeer' hearse, or Illinois businessman John Shillaber eponyms",
-      "statement": "Lexicographical and biographical controls weigh strongly against deriving 'shillaber' purely as a standalone eponym from humorist Benjamin Penhallow Shillaber (associated with benign malapropisms, never confidence games), George Shillibeer's London omnibus/hearse ('shillibeer', an 1834 omnibus term restricted after September 1841 and in 1864–1874 slang dictionaries to 'funeral hearse'), ex-U.S. Consul and Dixon, Illinois gentleman farmer John Shillaber (1791–1853, zero Chicago directory listings or auction ties), or 1891 Chicago wine-store manager Capt. Charles E. Shillaber—confining 'Shillaber' to the phonetic remodeling target.",
-      "rationale": "Testing every historical bearer of the surname Shillaber/Shillibeer explains why eponym-only proposals fail semantically on their own while supplying the exact cultural familiarity needed for folk-etymological attraction of Rotwelsch 'Schlepper' (CLM-1400-009).",
+      "short_label": "Examined records give no support to standalone B. P. Shillaber, 'shillibeer', or Illinois John Shillaber eponyms",
+      "statement": "Lexicographical and biographical records examined give no support to deriving 'shillaber' as a standalone eponym from humorist Benjamin Penhallow Shillaber (associated with openly comic Mrs. Partington sketches, with no evidence connecting him with decoys), George Shillibeer's London omnibus/hearse ('shillibeer', first an omnibus and, in Hotten's 1874 dictionary, a combined hearse and mourning coach), ex-U.S. Consul and Dixon, Illinois farmer John Shillaber (1791–1853, no auction ties), or 1891 Chicago wine-store manager Charles E. Shillaber. None of these records links the name to a decoy.",
+      "rationale": "Checking these historical bearers of Shillaber and Shillibeer finds no evidence connecting any of them directly with mock-auction or carnival decoys, though these biographical pages do not by themselves exclude an unrecorded joke on a familiar name.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 160,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Absence of confidence-game or auction-decoy semantics in B. P. Shillaber's corpus, post-1841 'shillibeer' ('funeral hearse') entries, and Illinois Shillaber biographies.",
-        "does_not_establish": "Irrelevance of the surname 'Shillaber' as a secondary folk-etymological remodeling target (supported in CLM-1400-009).",
-        "remaining_uncertainty": "None across audited nineteenth-century slang dictionaries and Illinois biographical directories."
+        "establishes": "No such meaning in the pages examined across B. P. Shillaber's sampled sketches, Moore's and Hotten's 'shillibeer' accounts, and Illinois Shillaber notices.",
+        "does_not_establish": "Whether the surname 'Shillaber' served as a folk-etymological remodeling target (a separate question considered in CLM-1400-009), or that no unrecorded joke on the name occurred.",
+        "remaining_uncertainty": "Other people of the name and jokes on the name may be unrecorded."
       },
       "limitations": [
         "Excludes standalone unblended eponym derivation while preserving surname attraction in CLM-1400-009."
@@ -2424,62 +2537,62 @@
           "ref": "CERT-1200-209",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1856 B. P. Shillaber ('Mrs. Partington') control confirming benign domestic humor register without auction swindling.",
+          "reason": "1856 Ballou's Pictorial profile presenting B. P. Shillaber's 'Mrs. Partington' as an openly comic character, with no connection to decoys.",
           "witness_note": null
         },
         {
           "ref": "CERT-1200-210",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1854 omnibus / Partington print control.",
+          "reason": "1854 B. P. Shillaber sketches on omnibuses (p. 229) and an auctioneer (p. 152) containing no mention of decoy bidders.",
           "witness_note": null
         },
         {
           "ref": "CERT-1200-201",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1834 baseline for George Shillibeer's passenger omnibus.",
+          "reason": "Henry Charles Moore's 1902 book (pp. 29, 34, quoting a song assigned to 1834) on George Shillibeer's passenger omnibus and public feeling after his 1841 funeral coaches.",
           "witness_note": null
         },
         {
           "ref": "CERT-1200-203",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1863 usage of plural 'Shillibeers' strictly for funeral hearses.",
+          "reason": "August 22, 1863 Leisure Hour (p. 535, col. 1) passage discussing ordinary passenger omnibuses called 'Shillibeers'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1200-202",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "John Camden Hotten's 1874 Slang Dictionary defining 'shillibeer' solely as a funeral hearse.",
+          "reason": "John Camden Hotten's 1874 Slang Dictionary (p. 104) defining 'shillibeer' as a combined hearse and mourning coach.",
           "witness_note": null
         },
         {
           "ref": "CERT-1200-207",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1864 surname variant 'Shillibar' control lacking slang semantics.",
+          "reason": "1864 Boston Directory (p. 326, col. 2) and 1882 New York Clipper (p. 54) showing the surname in ordinary trades.",
           "witness_note": null
         },
         {
           "ref": "CERT-1400-220",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "October 12, 1891 Chicago Daily Tribune notice on local wine-store manager Capt. Charles E. Shillaber (postdating 1883 'shillaber' by more than eight years).",
+          "reason": "October 12, 1891 Chicago Daily Tribune (p. 2, col. 1) notice on Chicago wine-store manager Charles E. Shillaber (8 years and 8 months after Jan. 1883 'shillaber').",
           "witness_note": null
         },
         {
           "ref": "CERT-1400-308",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1893 Recollections of the Pioneers of Lee County (pp. 306, 490, 508–509) on 'Lord John Shillaber' of Dixon, IL (1791–1853) paired with zero Shillaber entries in the 1869–70 Chicago Directory.",
+          "reason": "1893 Recollections of the Pioneers of Lee County (unnumbered page after p. 306, pp. 491, 509) on 'Lord John Shillaber' of Dixon, IL (1791–1853; 1869–70 Chicago Directory reported, not shown).",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "167aff14d71ab28c7d767f49e1fbb99dcb839a1b1f878bbf8fed168af119b85c",
+      "content_fingerprint": "16be54fa6589640c240147ba2afb3848bac05814b0bba1e5abdc00ac01dfd447",
       "revision_history": [
         {
           "revision": 1,
@@ -2494,6 +2607,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Clarified post-1841 hearse restriction on shillibeer and untangled John Shillaber (CERT-1400-308) vs. Capt. Charles E. Shillaber (CERT-1400-220).",
           "content_fingerprint": "167aff14d71ab28c7d767f49e1fbb99dcb839a1b1f878bbf8fed168af119b85c"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "16be54fa6589640c240147ba2afb3848bac05814b0bba1e5abdc00ac01dfd447"
         }
       ],
       "reviews": [
@@ -2547,22 +2667,22 @@
       "headword": "shill / shillaber",
       "target_lexeme": "shill / shillaber (rival Continental, Celtic, Romani, and cant etymologies)",
       "case_section": "6. Evaluating Rival Etymologies and Rejected Archival Traps",
-      "short_label": "Lexicographical checks weaken or refute 10 rival Continental, Celtic, Romani, cant, and ghost Yiddish/Irish proposals",
-      "statement": "Primary dictionary audits weaken or refute ten rival etymologies: German 'Schieber' (lacks /l/, scarcely used as a simplex noun in 1862 Rotwelsch outside brothel slang and compound 'Kittenschieber' 'house-sneak burglar', and gained 'black-market profiteer' sense in WWI), 'shilling' and 'shillelagh' ('cudgel'), Scots 'shill' ('shrill/chill', Jamieson 1808), British cant 'Shaler' ('a girl', Hotten 1874, p. 284), Dutch 'sleper' (alveolar /sl-/, lacks 'capper' sense), French 'allumeur' ('auction decoy', phonologically unrelated), Romani 'shil' ('cold/ague') and Shelta 'shelkin', and unattested ghost citations of Yiddish '*shillaber' and Irish '*sileabhar'.",
-      "rationale": "Evaluating both monosyllabic-'shill'-first conjectures (already contradicted by the 27-year priority of 1883 'shillaber' over 1910 'shill') and online ghost words ('*sileabhar' misread or invented where O'Reilly & O'Donovan 1864, p. 456 has 'Sileastar, s. sedge, a flag, flagger'; Harkavy 1898 has only 'Shilling') clears the comparative field transparently.",
+      "short_label": "Dictionaries checked give no support to 10 proposed Continental, Celtic, Romani, cant, and Yiddish/Irish sources",
+      "statement": "Primary dictionary checks give no support to ten proposed sources: German 'Schieber' (lacks /l/, scarcely used as a simplex noun in 1862 Rotwelsch outside brothel slang and compound 'Kittenschieber' 'house-sneak burglar'; wartime 'black-market profiteer' date to be sourced), 'shilling' and 'shillelagh' ('cudgel'), Scots 'schill' ('shrill', Jamieson 1808), British cant 'Shaler' ('a girl', Hotten 1874, p. 284), Dutch 'sleper' (alveolar /sl-/, lacks 'capper' entry in Köster Henke 1906), French 'allumeur' ('auction decoy', unlike in form among French words checked), Romani 'shil' ('cold, catarrh') and Shelta 'shelkin' (differs in form and meaning), and unattested claims of Yiddish '*shillaber' and Irish '*sileabhar'.",
+      "rationale": "Checking these proposals against nineteenth- and early-twentieth-century reference dictionaries shows that none of the entries examined records a matching decoy sense and trisyllabic 'shillaber' form: for alleged Irish '*sileabhar', no entry was found in O'Reilly & O'Donovan (1864, pp. 456–457), and for alleged Yiddish '*shillaber', the Harkavy dictionary (p. 332) has no entry for it.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 170,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Chronological, phonological, or ghost-word exclusion of ten competing donor proposals across German, Dutch, French, Scots, Irish, Romani, Shelta, Yiddish, and British cant lexicons.",
-        "does_not_establish": "Impossibility of minor secondary phrasal reinforcement from English dialect 'shill out' = 'shell out' on post-1910 verbal 'shill' (noted in CLM-1400-013).",
-        "remaining_uncertainty": "None across the audited nineteenth-century reference dictionaries."
+        "establishes": "Lack of supporting entries in the dictionaries checked across German, Dutch, French, Scots, Irish, Romani, Shelta, Yiddish, and British/American cant wordlists.",
+        "does_not_establish": "Complete exclusion of unrecorded spoken usage; dialectal 'shell out' / 'shill out' remains at most an untested idea.",
+        "remaining_uncertainty": "Other dictionaries and spoken use remain unchecked."
       },
       "limitations": [
         "Distinguishes tentative scholarly comparisons (such as Anatoly Liberman's 'Schieber' query) from fabricated online ghost lemmas ('*sileabhar')."
@@ -2573,35 +2693,35 @@
           "ref": "CERT-1200-310",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Avé-Lallemant (1862, Vol. IV, pp. 598–599) s.v. Schieber / Kittenschieber, lacking /l/ and thirty years prior to WWI 'black marketeer'.",
+          "reason": "Avé-Lallemant (1862, Vol. IV, pp. 596, 598–599) s.v. Schieber / Kittenschieber, lacking /l/ and published about fifty years before WWI (31 years before 1914; wartime profiteer date to be sourced).",
           "witness_note": null
         },
         {
           "ref": "CERT-1400-307",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1844 'shill out' ('shell out'), unable to generate trisyllabic 1883 'shillaber'.",
+          "reason": "1844 Brother Jonathan comic spelling 'shill out' ('pay'), an untested idea lacking '-aber' morphology.",
           "witness_note": null
         },
         {
           "ref": "CERT-1200-302",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1881 Leicestershire 'SHILL' ('to shell'), lacking decoy-bidder semantics and '-aber' morphology.",
+          "reason": "Wright's 1905 English Dialect Dictionary (Vol. V, p. 383), quoting Sargisson 1881 for Cumberland ('shill out'), lacking decoy-bidder semantics and '-aber' derivatives.",
           "witness_note": null
         },
         {
           "ref": "CERT-1200-304",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Jamieson's 1808 Etymological Dictionary of the Scottish Language s.v. SCHILL ('shrill, chill'), never 'barker/decoy'.",
+          "reason": "Jamieson's 1808 Etymological Dictionary of the Scottish Language s.v. SCHILL ('shrill') and Wright 1905 (pp. 383–384), lacking agent nouns and decoy meaning.",
           "witness_note": null
         },
         {
           "ref": "CERT-1200-305",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Farmer & Henley Vol. 6 (1903) s.v. SHILLING, recording coin idioms without decoy-bidder 'shill/shillaber'.",
+          "reason": "Farmer & Henley Vol. 6 (1903, p. 175) s.v. SHILLING and Wright EDD Vol. 5 (1905, p. 384, including SHILLELAGH), lacking decoy-bidder senses.",
           "witness_note": null
         },
         {
@@ -2615,42 +2735,42 @@
           "ref": "CERT-1200-307",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Matsell's 1859 Vocabulum s.v. SHILLEY ('shillelagh, club'), unrelated to auction bidding.",
+          "reason": "Matsell's 1859 Vocabulum (p. 79) s.v. SHILLEY ('No stability'), unrelated in form and meaning to auction bidding.",
           "witness_note": null
         },
         {
           "ref": "CERT-1200-308",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Smart & Crofton's 1875 Dialect of the English Gypsies s.v. Shil ('cold, ague').",
+          "reason": "Smart & Crofton's 1875 Dialect of the English Gypsies (p. 135) s.v. Shil ('cold, catarrh').",
           "witness_note": null
         },
         {
           "ref": "CERT-1200-309",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1882 Shelta glossary recording 'Shelkin', lacking phonological or semantic fit.",
+          "reason": "Leland's 1882 Shelta wordlist (pp. 358–359, 365) recording 'Shelkin' ('selling' in 'Shelkin gallopas'), differing in form and meaning.",
           "witness_note": null
         },
         {
           "ref": "CERT-1400-305",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Calisch's 1890 Dutch-English dictionary s.v. Sleper ('dragger, carman'), lacking /ʃ/ and underworld 'capper' specialization.",
+          "reason": "Köster Henke's 1906 De Boeventaal transcription lacking a 'slepper/sleper' decoy entry (paired with Calisch c. 1890, p. 253 s.v. Sleper with alveolar /sl-/).",
           "witness_note": null
         },
         {
           "ref": "CERT-1400-306",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Alfred Delvau's 1866 Dictionnaire de la langue verte s.v. Allumeur ('mock-auction decoy bidder'), functionally parallel but phonologically unrelated.",
+          "reason": "Alfred Delvau's 1866 Dictionnaire de la langue verte (pp. 8, 231) and Bruant (1901, p. 119) showing French words checked ('Allumeur', 'Baronner') are parallel in meaning and unlike in form.",
           "witness_note": null
         },
         {
           "ref": "CERT-1200-311",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Harkavy's 1898 Yiddish-English dictionary negative audit recording 'Shilling' and zero '*shillaber' entries.",
+          "reason": "Harkavy's Yiddish-English dictionary (22nd ed., 1898 copyright, p. 332; English-Yiddish p. 563) having no entry for '*shillaber'.",
           "witness_note": null
         },
         {
@@ -2677,7 +2797,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "3cca0f87710318846606cb0065a4590a6130761fdf737c8817079a50f8c5c002",
+      "content_fingerprint": "5ad94fe83c43218ecd22528b6c0e49d2e04ba751855a3320cb151fcd3cae374b",
       "revision_history": [
         {
           "revision": 1,
@@ -2699,6 +2819,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected Avé-Lallemant IV:598 Schieber sense, Hotten 1874 Shaler ('a girl'), and O'Reilly & O'Donovan 1864 authorship on CERT-1200-312.",
           "content_fingerprint": "3cca0f87710318846606cb0065a4590a6130761fdf737c8817079a50f8c5c002"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "5ad94fe83c43218ecd22528b6c0e49d2e04ba751855a3320cb151fcd3cae374b"
         }
       ],
       "reviews": [
@@ -2767,15 +2894,15 @@
       "target_lexeme": "shill / shillaber (quarantined misdates, OCR ghosts, hyphenations, and surname homographs)",
       "case_section": "6. Evaluating Rival Etymologies and Rejected Archival Traps",
       "short_label": "Masthead and page-scan verification quarantines 10 false pre-1910 'shill'/'shillaber' repository leads",
-      "statement": "Primary-scan verification quarantines ten false early hits across newspaper and serial databases: one serial metadata misdate ('1905' Collier's -> Nov. 8, 1947, p. 89), three OCR corruptions ('1886' 'Fhillaber'; '1886' 'skill' misread as 'shill'; '1898' 'ships' misread as 'shills'), one compositor surname typo ('1899' 'B. P. Shillaper'), one end-of-line hyphenation ('Feb. 8, 1908' 'shill- / ings'), and four proper-surname homographs ('1888' Schlepper, '1891' & '1893' Shillaber, '1905' 'Shill, Chas. (Show)').",
-      "rationale": "Auditing every candidate pre-1910 'shill' hit explains why casual database searches appear to show nineteenth-century monosyllabic 'shill' when every single pre-1910 instance is actually 'skill', 'ships', 'shill-ings', a misdated 1947 issue, or a surname.",
+      "statement": "Primary-scan verification quarantines ten false early hits across newspaper and serial databases: one serial metadata misdate ('1905' Collier's -> Nov. 8, 1947, p. 89), four machine-reading errors ('Fhillaber', from a damaged letter in 1886; 'shill' for 'skill' in 1886; 'shills' for 'ships' in 1898; 'Shillaper' for 'Shillaber' in 1899), one end-of-line hyphenation ('Feb. 8, 1908' 'shill- / ings'), and four proper-surname homographs ('1888' Schlepper, '1891' & '1893' Shillaber, '1905' 'Shill, Chas. (Show)').",
+      "rationale": "Auditing these ten candidate hits shows that these ten results are 'skill', 'ships', 'Shillaber', 'shill-ings', a misdated 1947 issue, or a proper surname.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 180,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -2792,7 +2919,7 @@
           "ref": "CERT-1200-115",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes '1905' bound-serial metadata misdate on the November 8, 1947 issue of Collier's (Vol. 120, p. 89, 'shill').",
+          "reason": "Exposes '1905' bound-serial metadata misdate on the November 8, 1947 issue of Collier's (Vol. 120, p. 89, IA leaf n608, 'shill').",
           "witness_note": null
         },
         {
@@ -2806,7 +2933,7 @@
           "ref": "CERT-1400-217",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes April 20, 1886 OCR/typesetting surname ghost 'Fhillaber'.",
+          "reason": "Exposes April 20, 1886 machine-reading error 'Fhillaber' from a damaged initial letter in '[S]hillaber'.",
           "witness_note": null
         },
         {
@@ -2820,7 +2947,7 @@
           "ref": "CERT-1400-216",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Exposes June 23, 1899 compositor typo 'B. P. Shillaper' for humorist B. P. Shillaber.",
+          "reason": "Exposes June 23, 1899 machine-reading error 'Shillaper' where the printed page reads 'B. P. Shillaber'.",
           "witness_note": null
         },
         {
@@ -2841,27 +2968,27 @@
           "ref": "CERT-1400-220",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Quarantines October 12, 1891 Illinois proper-surname record 'Shillaber'.",
+          "reason": "Quarantines October 12, 1891 Chicago Daily Tribune proper-surname record 'Charles E. Shillaber'.",
           "witness_note": null
         },
         {
           "ref": "CERT-1400-308",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Quarantines 1893 Chicago city directory proper-surname entries 'Shillaber'.",
+          "reason": "Quarantines 1893 Lee County history ('Lord John Shillaber', paired with a reported 1869–70 Chicago directory check) proper-surname record.",
           "witness_note": null
         },
         {
           "ref": "CERT-1200-117",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Quarantines November 18, 1905 The Billboard (p. 11) proper-surname homograph 'Shill, Chas. (Show)'.",
+          "reason": "Quarantines November 18, 1905 The Billboard (p. 11) showmen's letter-list surname 'Shill, Chas. (Show)'.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "0b97097c82e522c76298969bc35596d229ac88f64f9118a6fe087195d2fd0f51",
+      "content_fingerprint": "587c1149d12d99324b8e8f9748aaa47780d81dab362ce64aed7384263f98d1aa",
       "revision_history": [
         {
           "revision": 1,
@@ -2876,6 +3003,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected CERT-1200-115 from '1902' Billboard to '1905' Collier's (Nov. 8, 1947, p. 89) and CERT-1200-117 to 'Shill, Chas. (Show)'.",
           "content_fingerprint": "0b97097c82e522c76298969bc35596d229ac88f64f9118a6fe087195d2fd0f51"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "587c1149d12d99324b8e8f9748aaa47780d81dab362ce64aed7384263f98d1aa"
         }
       ],
       "reviews": [

@@ -56,7 +56,16 @@ test('distinguishes the advancing ad, contextual source and later printing witho
   const scope = render(all.get('CLM-20384-001'));
   assert.match(scope,/Earliest in this search/);
   assert.doesNotMatch(scope,/class="advance"|Advancing witness/);
-  const disputed = render(all.get('CLM-12400-005'), {disputed_reading:'Ding Bot'});
+  const correction = all.get('CLM-12400-005');
+  const corrected = render(correction);
+  assert.match(corrected,/data-assessment="supported"/);
+  assert.match(corrected,/Ding Boy/);
+  assert.doesNotMatch(corrected,/Contradicted · Ding Bot/);
+  // Exercise a claim asserting the disputed reading, the inverse of the published rebuttal.
+  const disputed = render({
+    ...correction, assessment:'contradicted', statement:'The dictionaries print Ding Bot.',
+    short_label:'Ding Bot', evidence:correction.evidence.map(edge => ({...edge, relationship:'contradicts'})),
+  }, {disputed_reading:'Ding Bot'});
   assert.match(disputed,/Contradicted · Ding Bot/);
   assert.match(disputed,/Transcription · 1811/);
   assert.doesNotMatch(disputed,/class="plate-link"/);

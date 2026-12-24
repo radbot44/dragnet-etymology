@@ -5,7 +5,7 @@
   "case_number": "Case 2900",
   "target_id": "TGT-161",
   "headword": "Newport News",
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-12-23",
   "summary_note": "Case 2900 claim ledger (6 principal claims): establishes the Nov. 11, 1619 manuscript and spring 1619 spoken baseline after Smith's 1612 'Poynt hope', documents 28/32 overt genitive -s/-es spellings and same-page Newce scribal contrast (1619-1634), refutes the 'New Port Newce' / 'Port Newce', June 1610 Starving-Time rescue, and 'Newport Ness' (0/11 maps) myths, and situates 'Newportes Newes' inside the 1617-1624 James River alliterative naming micro-system.",
   "claims": [
     {
@@ -20,11 +20,11 @@
       "rationale": "Virginia Company manuscript records and seventeenth-century copperplate maps establish a sharp chronological terminus post quem (1612-1618 'Poynt hope') and terminus ante quem (spring to November 11, 1619 'Newportes Newes'), ruling out both pre-1612 christening myths and post-1619 settler eponyms.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -82,7 +82,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "97d5de6c7fa21cdcf128d0c7377df32efe27bb47915fe99a239ea6e3f99ab360",
+      "content_fingerprint": "fbd387df77de71af44c9d7058490edc26aaa494a8e836c43d540650534cc9c34",
       "revision_history": [
         {
           "revision": 1,
@@ -90,6 +90,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline (Agent 2900)",
           "summary": "Initial v1.0 schema-validated claim extraction from Case 2900 monograph and v3.0 citation ledger.",
           "content_fingerprint": "97d5de6c7fa21cdcf128d0c7377df32efe27bb47915fe99a239ea6e3f99ab360"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "fbd387df77de71af44c9d7058490edc26aaa494a8e836c43d540650534cc9c34"
         }
       ],
       "reviews": [
@@ -142,11 +149,11 @@
       "rationale": "Same-page scribal minimal pairs in Virginia Company and General Court records demonstrate that seventeenth-century clerks consistently analyzed the toponym as the possessive surname 'Newport's' plus plural 'Newes', never confusing it with the surname Newce/Nuce.",
       "type": "phonological",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -211,7 +218,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "e010a8cd824c855960424c41ff582a9bb6295c8516ac287419635d56e0113784",
+      "content_fingerprint": "22e6b913e988bf294ce0fc1da52ec078298867c1e87cfe536f6017dc15327f00",
       "revision_history": [
         {
           "revision": 1,
@@ -219,6 +226,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline (Agent 2900)",
           "summary": "Initial v1.0 schema-validated claim extraction from Case 2900 monograph and v3.0 citation ledger.",
           "content_fingerprint": "e010a8cd824c855960424c41ff582a9bb6295c8516ac287419635d56e0113784"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "22e6b913e988bf294ce0fc1da52ec078298867c1e87cfe536f6017dc15327f00"
         }
       ],
       "reviews": [
@@ -269,21 +283,21 @@
       "target_lexeme": "New Port Newce / Port Newce (falsified William Newce / Gookin eponym hypothesis)",
       "case_section": "3. Forensic Falsification of the Rival Origin Myths",
       "short_label": "Chronological, topographical, and prosopographical records refute the 'New Port Newce' / 'Port Newce' hypothesis",
-      "statement": "The 'New Port Newce' / 'Port Newce' hypothesis is refuted topographically, prosopographically, and chronologically: 'Port Newce' occurs zero times across five volumes of CSPI James I (inland Nucestowne in County Cork lies 12 to 14 miles from the coast and was first indexed as 'Newce's Town or Port' by Alexander Brown in 1898); Capt. Thomas Newce settled at Elizabeth City (May 1620 to September 1622); Daniel Gookin arrived November 22, 1621 at pre-existing 'Newports news' and named his plantation 'Marie's Mount'; and Sir William Newce did not arrive in Virginia until October 1622 (per the Old-Style January 20, 1622/23 Council dispatch), nearly three years after November 11, 1619.",
-      "rationale": "Hugh Blair Grigsby's nineteenth-century 'Newport-Newce' conjecture (first printed in 1851) and Alexander Brown's 1898 index gloss rested on misreading Old-Style '1622' dates and inventing an Irish seaport that never existed.",
+      "statement": "The three Munster plantation partners are excluded chronologically and prosopographically as coiners of a Virginia place-name already recorded in November 1619: 'Port Newce' does not occur in the Irish state-paper calendars and County Cork works searched for this file (where inland Nucestowne / Newcestown was first indexed as 'Newce's Town or Port' by Alexander Brown in 1898); Capt. Thomas Newce was appointed 17 May 1620, was still in England in August 1620, arrived in Virginia in the winter of 1620-21, and was seated at Elizabeth City (Cerinda W. Evans's November 1619 arrival date rests on a misdated letter); Daniel Gookin arrived about 22 November 1621 at pre-existing 'Newports news' and named his plantation 'Marie's Mount'; and Sir William Newce arrived about the beginning of October 1622 (George Sandys to John Ferrar, Kingsbury IV, p. 22) and died within two days of the reading of his patent (Council dispatch of 20 January 1622/23, Kingsbury IV, p. 16).",
+      "rationale": "Hugh Blair Grigsby's nineteenth-century 'Newport-Newce' conjecture (earliest located printing November 1859) and Alexander Brown's 1898 index gloss rested on misreading Old-Style '1622' dates and positing an unattested Irish 'Port Newce'.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Chronological impossibility of Capt. Thomas Newce (arrived May 1620), Daniel Gookin (arrived November 1621), or Sir William Newce (arrived October 1622) originating a toponym already attested in spring and November 1619, and absence of any coastal 'Port Newce' in Munster.",
-        "does_not_establish": "Why nineteenth-century Virginia antiquarians preferred an aristocratic colonist surname over the transparent noun 'news'.",
-        "remaining_uncertainty": "Whether Grigsby coined 'Newport-Newce' orally before Charles Campbell's 1851 Southern Literary Messenger note."
+        "establishes": "Exclusion of Capt. Thomas Newce (appointed 17 May 1620, still in England August 1620, arrived winter 1620-21), Daniel Gookin (arrived about 22 November 1621), and Sir William Newce (arrived about the beginning of October 1622) as originators of a toponym already recorded in November 1619, and absence of 'Port Newce' across the searched Irish state-paper calendars and County Cork histories.",
+        "does_not_establish": "That every unsearched local Irish deed or private manuscript lacks a variant name, or why nineteenth-century Virginia antiquarians favored a colonist surname over 'news'.",
+        "remaining_uncertainty": "Whether Grigsby circulated 'Newport-Newce' before its earliest located printing in November 1859."
       },
       "limitations": [
         "Evaluates published CSPI James I calendars and nineteenth-century Munster topographical surveys rather than uncalendared local Bandon estate deeds."
@@ -301,7 +315,7 @@
           "ref": "CERT-2900-202",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Contextual Evidence: Lewis Topographical Dictionary II (1837) proves Nucestown is landlocked inland in Templemartin/Murragh, Co. Cork",
+          "reason": "Contextual Evidence: Lewis Topographical Dictionary II (1847, 2nd ed.; first published 1837) places Nucestown inland in Templemartin/Murragh, Co. Cork",
           "witness_note": null
         },
         {
@@ -343,7 +357,7 @@
           "ref": "CERT-2900-216",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Contextual Evidence: Sr. William Nuce October 1622 Arrival & Death (Jan. 20, 1622/23 Council Dispatch)",
+          "reason": "Contextual Evidence: Sir William Newce arrived about the beginning of October 1622 (George Sandys to John Ferrar, Kingsbury IV, p. 22) and died within two days of his patent reading (Council letter, IV, p. 16)",
           "witness_note": null
         },
         {
@@ -357,20 +371,20 @@
           "ref": "CERT-2900-307",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Rejected Eponym Myth: Brown's Silent Substitution 'New Porte Newce' (1898) Refuted by Tyler (1901)",
+          "reason": "Contextual Evidence: Alexander Brown's 1898 'New Porte Newce' substitution and 'Newce's Town or Port' index gloss (adopted by Tyler in 1901)",
           "witness_note": null
         },
         {
           "ref": "CERT-2900-409",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "First printed invention of Hugh Blair Grigsby's 'Newport-Newce' compound theory and earliest explicit rebuttal of the ship/news legend",
+          "reason": "Earliest located printing (November 1859) of Hugh Blair Grigsby's 'Newport-Newce' compound conjecture",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "0c6cb8401b2d2ea7731401e2e3e7da3a1ebc0b27486c50063d9692c616479451",
+      "content_fingerprint": "1c9279c46dc71f8ac9b7aa2429bdc4f4f78cb257289c3aaa79e93156c18a8272",
       "revision_history": [
         {
           "revision": 1,
@@ -378,6 +392,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline (Agent 2900)",
           "summary": "Initial v1.0 schema-validated claim extraction from Case 2900 monograph and v3.0 citation ledger.",
           "content_fingerprint": "0c6cb8401b2d2ea7731401e2e3e7da3a1ebc0b27486c50063d9692c616479451"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "1c9279c46dc71f8ac9b7aa2429bdc4f4f78cb257289c3aaa79e93156c18a8272"
         }
       ],
       "reviews": [
@@ -435,22 +456,22 @@
       "headword": "Newport News",
       "target_lexeme": "June 1610 Starving-Time rescue anecdote (Benson J. Lossing 1866)",
       "case_section": "3. Forensic Falsification of the Rival Origin Myths",
-      "short_label": "Contemporary 1610-1625 Jamestown eyewitness narratives refute the June 1610 Starving-Time rescue myth",
-      "statement": "The June 1610 Starving-Time rescue legend (printed by Benson J. Lossing in 1866) is refuted by all five contemporary 1610-1625 Jamestown narratives: Capt. Christopher Newport was already aboard the retreating ships with Sir Thomas Gates after wrecking on Bermuda, Lord De La Warr's relief message was carried upriver from Point Comfort by Capt. Edward Brewster, and the encounter occurred 12 to 15 miles upriver at Mulberry Island ('Mulbery point'), not at Newport News Point.",
-      "rationale": "Eyewitness accounts by the Virginia Company (1610), Lord De La Warr (1611), William Strachey (1610-1612), and George Percy (c. 1625) agree on both Newport's location aboard the evacuating flotilla and the Mulberry Island rendezvous, proving Lossing's 1866 story to be post-bellum folklore.",
+      "short_label": "Contemporary 1610-1625 Jamestown narratives contradict the June 1610 Starving-Time rescue legend",
+      "statement": "The June 1610 Starving-Time rescue legend (reported by Benson J. Lossing in 1866, who declined to endorse it) is contradicted by the contemporary 1610-1625 narratives: Strachey names Newport among the leaders consulted before the departure (from which Newport's presence in the departing fleet is inferred) and says that Brewster's longboat met the fleet at Mulberry Island. The True Declaration and Smith (not an eyewitness in June 1610) also place the longboat at Mulberry Island or Point; Percy names Brewster without a place. De La Warr's printed Relation does not describe the meeting. None of the five says that Newport brought the news.",
+      "rationale": "Across the four contemporary accounts that describe the June 8, 1610 river encounter (the 1610 True Declaration, Strachey, Percy, and Smith's compilation), Lord De La Warr's skiff or longboat under Captain Edward Brewster—not Christopher Newport—met the departing colonists, and the accounts giving a location place it at Mulberry Island / Mulberry Point rather than Newport News Point.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Historical falsity of the claim that Christopher Newport met evacuating Jamestown colonists off Newport News Point in June 1610.",
-        "does_not_establish": "That Newport's broader reputation for bringing news across five 1607-1611 Atlantic supply voyages played no role in the later 1612-1619 naming (evaluated in CLM-2900-006).",
-        "remaining_uncertainty": "How local Hampton Roads oral tradition merged Mulberry Island (1610) with Newport News Point prior to Lossing's 1866 visit."
+        "establishes": "Contradiction of the claim that Christopher Newport met evacuating Jamestown colonists off Newport News Point in June 1610 with news of Lord De La Warr.",
+        "does_not_establish": "Direct explicit mention of Newport on p. 1752 during the boat encounter itself (his presence aboard the departing fleet is an inference from Strachey's pre-departure consultation on p. 1751), or a role for Newport's earlier supply voyages in the 1612-1619 naming (evaluated in CLM-2900-006).",
+        "remaining_uncertainty": "How nineteenth-century local oral tradition transferred the June 1610 Mulberry Island turnaround to Newport News Point before Lossing reported and doubted the tale in 1866."
       },
       "limitations": [
         "Addresses specifically the June 7-8, 1610 Lord De La Warr evacuation-turnaround episode."
@@ -459,23 +480,23 @@
       "evidence": [
         {
           "ref": "CERT-2900-402",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Lord De La Warr's 1611 Relation naming 'Poynt Comfort' and 'the Falles' with zero mention of Newport News",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Lord De La Warr's printed 1611 Relation (does not describe the longboat meeting or name Newport News)",
           "witness_note": null
         },
         {
           "ref": "CERT-2900-403",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Earliest printed book attestation 'Nuports-newes' (Nov. 22, 1621 Gookin settlement) & June 1610 'Mulbery point' account",
+          "reason": "John Smith's 1624 Generall Historie (p. 106, non-eyewitness compilation) placing De La Warr's longboat encounter at 'Mulbery point'",
           "witness_note": null
         },
         {
           "ref": "CERT-2900-405",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Starving-Time President George Percy's c. 1625 'Trewe Relacyon' confirming Capt. Brewster intercepted the retreating pinnaces",
+          "reason": "George Percy's c. 1625 'Trewe Relacyon' naming Capt. Brewster as messenger without giving a meeting place",
           "witness_note": null
         },
         {
@@ -487,22 +508,22 @@
         },
         {
           "ref": "CERT-2900-404",
-          "relationship": "contextualizes",
-          "directness": "contextual",
-          "reason": "Eyewitness narrative by William Strachey proving Newport evacuated Jamestown with Gates and met Capt. Bruster off Mulberry Island",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "William Strachey's eyewitness letter naming Newport in the pre-departure consultation (p. 1751) and placing Brewster's longboat meeting at Mulberry Island (p. 1752)",
           "witness_note": null
         },
         {
           "ref": "CERT-2900-410",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Benson J. Lossing's 1866 Civil War history recording the Starving-Time supply-ship 'good news' legend and adopting Grigsby's 'Newport-Newce'",
+          "reason": "Benson J. Lossing's 1866 Pictorial Field-Book reporting the June 1610 supply-ship 'good news' tale while declining to endorse it",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "71a35c44435b145b9ca78ebfb89106d505a3d02c9bee3a306ed7d467035ec46c",
+      "content_fingerprint": "8149a473b46d269b11a1ba809b02405af7496b445f0c38fe0147a4370781a532",
       "revision_history": [
         {
           "revision": 1,
@@ -510,6 +531,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline (Agent 2900)",
           "summary": "Initial v1.0 schema-validated claim extraction from Case 2900 monograph and v3.0 citation ledger.",
           "content_fingerprint": "71a35c44435b145b9ca78ebfb89106d505a3d02c9bee3a306ed7d467035ec46c"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "8149a473b46d269b11a1ba809b02405af7496b445f0c38fe0147a4370781a532"
         }
       ],
       "reviews": [
@@ -557,25 +585,26 @@
       "headword": "Newport News",
       "target_lexeme": "Newport Ness (< OE naess 'headland', Fiske 1897 / Hale 1867)",
       "case_section": "3. Forensic Falsification of the Rival Origin Myths",
-      "short_label": "Eleven 17th-century Chesapeake maps (0/11 'Ness') and OED/EDD form histories refute the 'Newport Ness' hypothesis",
-      "statement": "Edward Everett Hale's (1867) and John Fiske's (1897) assertion that several old maps write 'Newport Ness' is refuted across 11 inspected seventeenth-century Chesapeake copperplate maps (1612-1693, which engrave 'Poynt hope', 'Newportnews', or 'Newport / news', with zero tokens of 'Ness'), while OED1 (1908) and Wright's English Dialect Dictionary (1903) exclude <ew> spellings for 'ness' and exclude Old English niwan husum (> Newsham) or ghost Old English *news ('new town').",
-      "rationale": "Inspecting the primary cartographic plates from Smith (1612) and Hondius (1618) through Herrmann (1673) and Speed/Lamb (1676) together with historical English dialectology eliminates both the alleged map spelling and any phonological pathway from 'ness' to 'Newes'.",
+      "short_label": "No 'Newport Ness' appears on the eleven 17th-century Chesapeake maps inspected, and historical dictionaries record no 'news' spelling for 'ness'",
+      "statement": "Edward Everett Hale proposed 'Newport Ness' in May 1867 (as reported by Cerinda W. Evans in 1947; Hale's original 1867 text was not read here), and John Fiske (1897) asserted that he had found 'Newport Ness' on 'several old maps'. No 'Newport Ness' was found on the maps inspected for this file; Fiske does not identify the maps he meant: across eleven seventeenth-century Chesapeake maps from 1612 to 1693, Smith (1612/1624), Hondius (1618), Blaeu (1650), and Montanus/Ogilby (1671) engrave 'Poynt hope', Henricus Hondius (c. 1644) engraves 'Point hope', Herrman (1673) engraves 'Newportnews', Speed/Lamb (1676) engraves 'Newport / news', and Kaerius (1636), Farrer (1651/1667), Thornton–Morden–Lea (c. 1685), and Morden's small-scale 1693 map leave the point unnamed (though a later 1761 English Pilot chart prints 'Newportnes', noted under CERT-2900-308). OED1 (1908) and Wright's English Dialect Dictionary (1903) show no recorded <ew> or 'news' spelling for 'ness' (while not excluding every possible local development).",
+      "rationale": "Separating Hale's 1867 suggestion (known via Evans 1947) from Fiske's 1897 unfootnoted map claim and reporting the eleven-map seventeenth-century sample alongside the later 1761 'Newportnes' chart and OED/EDD form histories accurately bounds the cartographic and lexical evidence.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Absence of 'Newport Ness' across all 11 major seventeenth-century Chesapeake engraved maps (1612-1693) and absence of <ew> spellings in historical English 'ness' form history.",
-        "does_not_establish": "Inspection of every late-eighteenth-century manuscript harbor chart.",
-        "remaining_uncertainty": "Which secondary nineteenth-century gazetteer misled Hale (1867) and Fiske (1897) into asserting that old maps printed 'Newport Ness'."
+        "establishes": "Absence of 'Newport Ness' across the eleven inspected seventeenth-century Chesapeake maps (1612-1693) and absence of recorded <ew> / 'news' spellings under 'ness' in OED1 and EDD.",
+        "does_not_establish": "Inspection of every eighteenth-century chart (note 1761 English Pilot 'Newportnes' mentioned in CERT-2900-308), direct inspection of Hale's unpublished/1936-printed May 18, 1867 letter, or absolute exclusion of every local pronunciation development.",
+        "remaining_uncertainty": "Which maps (such as late-eighteenth-century derivative charts reading 'Newportnes') Fiske (1897) had in mind."
       },
       "limitations": [
-        "Cartographic sweep covers 11 primary printed Chesapeake maps from 1612 to 1693."
+        "Cartographic inspection covers a sample of eleven seventeenth-century printed maps (1612-1693), of which four (Kaerius 1636, Farrer 1651/1667, Thornton-Morden-Lea c. 1685, and small-scale Morden 1693) leave the point unnamed.",
+        "Hale's May 18, 1867 proposal is cited as reported by Evans (1947); Hale's original text was not read directly."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -590,21 +619,21 @@
           "ref": "CERT-2900-310",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "17th-Century Map Audit II: Blaeu (c. 1635/1650), Hondius (c. 1644) & Farrer (1651/1667) — Zero 'Newport Ness'",
+          "reason": "17th-Century Map Audit II: Blaeu (1650) & Montanus/Ogilby (1671) 'Poynt hope', H. Hondius (c. 1644) 'Point hope', Kaerius (1636) & Farrer (1651/1667) point unnamed",
           "witness_note": null
         },
         {
           "ref": "CERT-2900-311",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Newportnews + Two Ships Anchored in 8 Fathoms off Newport News Point on Augustine Herrman's 1670/1673 Map",
+          "reason": "Newportnews on the left-hand James River sheet of Augustine Herrman's 1670/1673 map",
           "witness_note": null
         },
         {
           "ref": "CERT-2900-312",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Newport / news on John Speed & Francis Lamb (1676), Completing 0/11 Falsification of 'Newport Ness' (with Thornton–Morden c. 1685–1693)",
+          "reason": "Newport / news on Speed & Lamb (1676); point unnamed on Thornton–Morden–Lea (c. 1685) and small-scale Morden (1693, p. 591)",
           "witness_note": null
         },
         {
@@ -638,7 +667,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "97b4cade2573cd5f4414468c04d57e3a1546e25aef277fa0411e95156f36d0c6",
+      "content_fingerprint": "8c347fafc97078e1068d97f1676deb11e3d31f7d4c0f1aa74539d314f86c73bf",
       "revision_history": [
         {
           "revision": 1,
@@ -646,6 +675,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline (Agent 2900)",
           "summary": "Initial v1.0 schema-validated claim extraction from Case 2900 monograph and v3.0 citation ledger.",
           "content_fingerprint": "97b4cade2573cd5f4414468c04d57e3a1546e25aef277fa0411e95156f36d0c6"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "8c347fafc97078e1068d97f1676deb11e3d31f7d4c0f1aa74539d314f86c73bf"
         }
       ],
       "reviews": [
@@ -697,26 +733,26 @@
       "headword": "Newport News",
       "target_lexeme": "Newportes Newes ('Christopher Newport's news' Tidewater naming pattern)",
       "case_section": "4. Solving the Linguistic Structure: The 1617-1624 James River Alliterative Naming System",
-      "short_label": "Partially supported derivation of 'Newportes Newes' within the 1617-1624 James River [Surname + -s] + [Abstract Noun] micro-system",
-      "statement": "'Newportes Newes' ('Christopher Newport's news') was formed between 1612 and spring 1619 as a member of the 1617-1624 lower James River [Surname + -s] + [Abstract/Affective Noun] alliterative plantation-naming micro-system alongside 'Jordans Jorney', 'Paces Paines', 'Cawseys Care', and 'Chaplains Choyse'; while Christopher Newport's eponymic possessive and literal English 'Newes' are established, the exact unrecorded 1612-1619 naming occasion (habitual 5-voyage lookout anchorage where Newport was famed 'for carrying newes' vs. the 1618-1619 arrival of Newport's Bantam death news aboard the Hope and family land grants) remains open.",
-      "rationale": "Situating 'Newportes Newes' inside the 1624/25 Muster and 1626 Patent Roll plantation names resolves why a headland bore a possessive surname paired with an abstract noun ('Newes'), while grading the specific historical trigger 'partially_supported' preserves strict separation between proven linguistic morphology and unrecorded Naming-Day anecdote.",
+      "short_label": "Partially supported: possessive spellings and comparable plantation names point to Christopher Newport, while the naming occasion remains unrecorded",
+      "statement": "The recorded possessive spellings and the comparable plantation names make Christopher Newport the likely person commemorated. No contemporary record states who gave the name, when, or why. Proposed naming occasions—such as Newport's reputation for carrying news (cf. Smith 1624, p. 72), arrival news at the lower James River bend, or news of Newport's 1617 Bantam death (which Brown 1890, Vol. II, p. 957 supposed reached England on 1 September 1618)—are conjectures.",
+      "rationale": "Early possessive spellings ('Newportes Newes', 'Newports Newes') and the comparable lower James River plantation-name pattern noted by Lyon G. Tyler (1901, p. 235, comparing 'Pace's Pains' and 'Jordan's Jorney') and documented in Hotten's 1624/25 Muster support Christopher Newport + 'newes', whereas no 1612-1619 record documents the naming act; Herrman's 1673 ship symbols and the November 1619 / July 1621 Newport family land orders postdate the name and do not establish its cause.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Structural alignment with contemporaneous 1617-1624 James River [Surname + -s] + [Abstract Noun] alliterative toponyms, 8-fathom Hampton Roads lookout anchorage geography on Herrmann's 1673 chart, and 1618-1619 Newport death-news/land-grant chronology.",
-        "does_not_establish": "A surviving 1612-1619 sentence explicitly stating which specific ship arrival or remark triggered the coiners to dub Point Hope 'Newportes Newes'.",
-        "remaining_uncertainty": "Whether mariners named the anchorage prospectively for Newport's habitual news-bearing landfalls (1607-1611) or colonists coined it around September 1618-spring 1619 upon news of Newport's death at Bantam and his widow's Virginia land bill."
+        "establishes": "Likely commemoration of Christopher Newport based on 1619-1634 possessive spellings and structural parallel with contemporary Tidewater plantation names ('Jordans Jorney', 'Paces Paines', 'Chaplains Choyse').",
+        "does_not_establish": "Who coined the name, the exact date between 1612 and spring 1619, or which conjectured occasion (carrying news, ship arrival news, or news of Newport's death) prompted it.",
+        "remaining_uncertainty": "Whether any uncalendared 1612-1619 maritime or private colonial record states who gave the name, when, or why."
       },
       "limitations": [
-        "No surviving 1612-1619 Virginia Company minute records the naming act itself.",
-        "CERT-2900-315 (Stewart 1945/1958) is a modern secondary onomastic synthesis."
+        "No contemporary record states who gave the name, when, or why.",
+        "Lyon G. Tyler (1901, p. 235) earlier noted the comparison with 'Pace's Pains' and 'Jordan's Jorney' (arguing for Newce); George R. Stewart (CERT-2900-315) is unverified secondary context."
       ],
       "resolution_criteria": [
         "Locate a 1612-1619 ship log, Ferrar/Sandys paper, or private colonist letter explicitly explaining the replacement of 'Poynt hope' by 'Newportes Newes'."
@@ -740,55 +776,41 @@
           "ref": "CERT-2900-304",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1624/25 Virginia Muster & 1626 Patent Roll Naming Micro-System in Hotten, Original Lists (1874)",
-          "witness_note": null
-        },
-        {
-          "ref": "CERT-2900-305",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Tidewater Plantation Naming System & Hampton Roads Lookout Geography in Tyler, Cradle of the Republic (1906)",
+          "reason": "Comparable 1624/25 Virginia Muster plantation names ('Jordans Jorney', 'Chaplains Choyse', 'Paces Paines') alongside 'Newportes newes' (p. 243) & 'NEWPORTS NEWES' (p. 273)",
           "witness_note": null
         },
         {
           "ref": "CERT-2900-301",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Nuports-newes and Nupors-newes vs. Captaine Nuse in John Smith, Generall Historie of Virginia (1624)",
-          "witness_note": null
-        },
-        {
-          "ref": "CERT-2900-311",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Newportnews + Two Ships Anchored in 8 Fathoms off Newport News Point on Augustine Herrman's 1670/1673 Map",
-          "witness_note": null
-        },
-        {
-          "ref": "CERT-2900-104",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Contextual Evidence: Nov. 17, 1619 London Quarter Court order laying out Capt. Christopher Newport's £400 adventure for his son (0 toponym h",
-          "witness_note": null
-        },
-        {
-          "ref": "CERT-2900-303",
-          "relationship": "contextualizes",
-          "directness": "contextual",
-          "reason": "Virginia Company Land & Share Grants to Widow Elizabeth Newport and Son John Newport (1619–1623)",
+          "reason": "John Smith's Generall Historie (1624): 'Nupors-newes' (p. 140) & 'Nuports-newes' (pp. 150, 153), and 1608 soldiers' complaint on p. 72 that Newport had 'an hundred pounds a yeare for carrying newes'",
           "witness_note": null
         },
         {
           "ref": "CERT-2900-306",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Christopher Newport's 5 Virginia Voyages (1607–1611) & Aug. 1617 Bantam Death / Sept. 1, 1618 News Arrival (Brown 1890)",
+          "reason": "Alexander Brown, Genesis II (1890), pp. 956–957: Newport's five Virginia voyages, Aug. 1617 Bantam death, and Sept. 1, 1618 return of the Hope 'bringing (I suppose) the first account of Newport's death'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-2900-104",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Nov. 17, 1619 London Quarter Court order on Capt. Newport's £400 adventure bill for his son (postdating the recorded place-name and naming no location)",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-2900-303",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "Nov. 17, 1619 & July 10, 1621 Virginia Company orders regarding John and Widow Elizabeth Newport's land claims (postdating the place-name, not naming causes)",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "259b592c899d2465d4f71972e29ec453f2e9dd17e002d4a1ea2218b0e83d2d96",
+      "content_fingerprint": "1ab904ffdbffb1eb207a0bf15e98b5b9558741e1d1171c6c8a236b979046dbf2",
       "revision_history": [
         {
           "revision": 1,
@@ -796,6 +818,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline (Agent 2900)",
           "summary": "Initial v1.0 schema-validated claim extraction from Case 2900 monograph and v3.0 citation ledger.",
           "content_fingerprint": "259b592c899d2465d4f71972e29ec453f2e9dd17e002d4a1ea2218b0e83d2d96"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "1ab904ffdbffb1eb207a0bf15e98b5b9558741e1d1171c6c8a236b979046dbf2"
         }
       ],
       "reviews": [

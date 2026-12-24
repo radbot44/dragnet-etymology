@@ -5,7 +5,7 @@
   "case_number": "Case 10100",
   "target_id": "TGT-144",
   "headword": "slum",
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-23",
   "summary_note": "Ten structured SHA-256 v1.0 claims and ten embedded independent Red-Team reviews covering the 6-lexicon 1699–1811 zero ceiling, 1718/1782/[1791] sub-lexicographical witnesses, Vaux 1812/1819 room vs. Egan 1821 back-slums semantics, April 8, 1824 Wilmingtonian / NY National Advocate unprefixed slums (-1y vs. OED3/M-W 1825), June 1855 slum-dom (-23y), August 6, 1884 slumlord (-10y) & June 3/14, 1884 slumming party (-14y), March 9, 1895 pitchman slum (-5y), Hooson 1747 'A SLAWM.' calibration & donor refutations, colloquial slum ('slumber') × pejorative sl- synthesis, and six Trap A–C shields.",
   "claims": [
     {
@@ -16,15 +16,15 @@
       "target_lexeme": "slum, n.2",
       "case_section": "2. Pre-1812 Sub-Lexicographical Cant Trajectory & the Six-Lexicon Zero Ceiling",
       "short_label": "Six-lexicon 1699–1811 zero-headword ceiling & 1838/1849 polite-prose controls",
-      "statement": "Across six canonical early modern and Georgian canting and general English dictionaries published between c. 1699 and 1811—B. E. ([c. 1699]), A New Canting Dictionary (1725), Johnson (1755), Grose (1785 1st ed.), Tufts (1807), and Clarke's Lexicon Balatronicum (1811)—nominal slum occurs zero times as a headword, and remains absent (0x) across all three volumes of Dickens's Oliver Twist (1838) and Beames's 'The Rookeries of London' in The Anglo-Saxon (April 1849).",
-      "rationale": "Direct visual inspection of alphabetical Slu–Sly lexicon pages (including Grose's displaced SLUG block on sig. [Y1v] and Tufts's Dover flash glossary printing 'Qua  a jail') paired with full-volume OCR sweeps of Oliver Twist and The Anglo-Saxon Vol. I confirms complete lexicographical exclusion before Vaux (1812/1819) and persistent register avoidance in polite pre-1850 prose.",
+      "statement": "Across six early modern and Georgian canting and general English dictionaries published between c. 1699 and 1811—B. E. ([c. 1699]), A New Canting Dictionary (1725), Johnson (1755), Grose (1785 1st ed.), Tufts (1807, pp. 316–317), and Clarke's Lexicon Balatronicum (1811)—direct visual inspection of alphabetical Slu–Sly spans (and Tufts's complete two-page flash glossary) finds zero nominal slum headwords, while full-volume OCR text sweeps detect zero slum/slums tokens across all three 1838 volumes of Dickens's Oliver Twist and Vol. I of The Anglo-Saxon (1849, containing Parts II and III of Beames's 'The Rookeries of London').",
+      "rationale": "Separates direct visual page collation of six pre-1812 dictionaries—B. E. sig. L3r, 1725 Canting Dictionary sig. [K1v], Johnson Vol. II sig. [24I1v], Grose 1st ed. sig. Y1r–[Y1v] (including displaced SLUG block), Tufts pp. 316–317 (scans 316.JPG and 317.JPG, sig. 'C c 2'), and Clarke sig. [N4r]—from bounded full-volume DjVu OCR sweeps of Dickens's 1838 Oliver Twist (olivertwist18381dick, olivertwist18382dick, olivertwist03dick) and The Anglo-Saxon Vol. I (anglosaxon00unkngoog, 1,869,590 chars covering Part II pp. 65–82 and Part III pp. 37–54, where single-page plates illustrate register context while whole-work absence rests on OCR).",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 1,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -33,7 +33,8 @@
         "remaining_uncertainty": "Surviving unindexed 18th-century provincial cant broadsides or manuscript gaol glossaries outside digitized repositories could preserve additional pre-1812 tokens."
       },
       "limitations": [
-        "Printed canting dictionaries exhibit substantial lag behind spoken London flash and provincial criminal argot."
+        "Printed canting dictionaries exhibit substantial lag behind spoken London flash and provincial criminal argot.",
+        "Whole-work absence claims for Dickens's three-volume Oliver Twist (olivertwist18381dick, olivertwist18382dick, olivertwist03dick) and Beames's 'The Rookeries of London' in The Anglo-Saxon Vol. I (anglosaxon00unkngoog) rely on full-volume DjVu OCR text sweeps rather than exhaustive page-by-page human visual reading, and Beames's expanded 1850 standalone book edition was not swept."
       ],
       "resolution_criteria": [
         "Collation of unindexed 18th-century British sessions papers and manuscript thief-taker notebooks."
@@ -50,14 +51,14 @@
           "ref": "CERT-10100-305",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "A New Canting Dictionary (1725) sig. [O4r] passes directly from SLUG to SLUR with 0x SLUM.",
+          "reason": "A New Canting Dictionary (1725) sig. [K1v] passes directly from SLUG to SLUR with 0x SLUM.",
           "witness_note": null
         },
         {
           "ref": "CERT-10100-306",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Johnson's Dictionary Vol. II (April 15, 1755) sig. 18N2r passes from SLU'ICY to TO SLU'MBER with 0x SLUM.",
+          "reason": "Johnson's Dictionary Vol. II (1755, t.p. MDCCLV) sig. [24I1v] passes from SLU'ICY to TO SLU'MBER with 0x SLUM.",
           "witness_note": null
         },
         {
@@ -78,27 +79,27 @@
           "ref": "CERT-10100-308",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Clarke's Lexicon Balatronicum (1811) sig. O3r passes from SLUICE YOUR GOB to SLUR with 0x SLUM.",
+          "reason": "Clarke's Lexicon Balatronicum (1811) sig. [N4r] passes from SLUICE YOUR GOB to SLUR with 0x SLUM.",
           "witness_note": null
         },
         {
           "ref": "CERT-10100-209",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Dickens's Oliver Twist (Nov. 1838, 3 vols.) contains 0x slum/slums even in Field-lane scenes ('Plummy and slam!').",
+          "reason": "Full-volume DjVu OCR sweeps of Dickens's Oliver Twist (Nov. 1838, 3 vols.: olivertwist18381dick, olivertwist18382dick, olivertwist03dick) detect 0x slum/slums even in Field-lane scenes ('Plummy and slam!').",
           "witness_note": null
         },
         {
           "ref": "CERT-10100-212",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Rev. Thomas Beames's 'The Rookeries of London' (The Anglo-Saxon, Vol. I, Part II, April 1849) contains 0x slum/slums.",
+          "reason": "Full-volume DjVu OCR sweep of The Anglo-Saxon Vol. I (1849, anglosaxon00unkngoog, covering Rev. Thomas Beames's 'The Rookeries of London' in Part II pp. 65–82 and Part III pp. 37–54) detects 0x slum/slums.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": {
-        "corpus_identity": "Six Anglo-American canting and general dictionaries (c. 1699–1811) plus Dickens's Oliver Twist (1838, 3 vols.) and Beames's Rookeries of London in The Anglo-Saxon Vol. I (1849)",
+        "corpus_identity": "Six Anglo-American canting and general dictionaries (c. 1699–1811) plus full-volume OCR text of Dickens's Oliver Twist (1838, 3 vols.: olivertwist18381dick, olivertwist18382dick, olivertwist03dick) and The Anglo-Saxon Vol. I (1849, anglosaxon00unkngoog, Parts II and III of Beames's 'The Rookeries of London')",
         "search_date": "2026-12-05",
         "search_period": "1699-1849",
         "query_terms": [
@@ -111,11 +112,12 @@
         "search_method": "Direct visual collation of alphabetical Slu–Sly dictionary signatures paired with full-volume BookReader OCR sweeps across digitized Internet Archive witnesses.",
         "corpus_coverage": "8 complete primary reference and literary/sociological works spanning 1699–1849",
         "known_limitations": [
-          "Published canting lexicons copy heavily from earlier editions (B. E. -> 1725; Grose 1785 -> Clarke 1811) and omit ephemeral oral slang."
+          "Published canting lexicons copy heavily from earlier editions (B. E. -> 1725; Grose 1785 -> Clarke 1811) and omit ephemeral oral slang.",
+          "Whole-work absence for Oliver Twist (3 vols.) and The Anglo-Saxon Vol. I relies on DjVu OCR sweeps subject to standard OCR recognition limits, and Beames's expanded 1850 book edition was not swept."
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "fee7268df1cdb075cfcba7dbc4a966cb83a2dc943821d1519c308c1381fc21bc",
+      "content_fingerprint": "f3a1aa64b0400e32de19678756f62bffbaa493fa13672d522b24c25f0729e83a",
       "revision_history": [
         {
           "revision": 1,
@@ -123,6 +125,13 @@
           "author": "gemini-proposer-slum",
           "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-001.",
           "content_fingerprint": "fee7268df1cdb075cfcba7dbc4a966cb83a2dc943821d1519c308c1381fc21bc"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "f3a1aa64b0400e32de19678756f62bffbaa493fa13672d522b24c25f0729e83a"
         }
       ],
       "reviews": [
@@ -180,11 +189,11 @@
       "rationale": "High-resolution inspection of Hitchin (1718, p. (19), sig. C 2), Gurney's Old Bailey session proceedings (July 3, 1782, p. [452], sig. [5Y1v]), and Higginson's Science collation (Oct. 2, 1885, p. 285, from D. B. Updike's title-page-wanting Newport copy) verifies each witness in primary ink while keeping their syntactic and semantic strata strictly distinguished.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 2,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -237,7 +246,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "0ec967a7a2a637e17dd465598eee5fc0ffd02e6212e8751e9c179c0a574acbb5",
+      "content_fingerprint": "5f7c6c9b5d59ac4b6556851292bdb43ae4e234d1b1d857c3dbd84c0cbf632744",
       "revision_history": [
         {
           "revision": 1,
@@ -245,6 +254,13 @@
           "author": "gemini-proposer-slum",
           "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-002.",
           "content_fingerprint": "0ec967a7a2a637e17dd465598eee5fc0ffd02e6212e8751e9c179c0a574acbb5"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "5f7c6c9b5d59ac4b6556851292bdb43ae4e234d1b1d857c3dbd84c0cbf632744"
         }
       ],
       "reviews": [
@@ -296,11 +312,11 @@
       "rationale": "Page-level collation of Vaux (1819), Jack Randall's Diary (1820), Real Life in London (May 26, 1821), Egan's Life in London (July 15, 1821), Egan's Grose (1823), Badcock's Slang (May 1823), and Robins's London and Dublin Magazine (Jan. 1827) demonstrates that 'circuitous way through the streets' belonged to adjacent BACK-SLANG, while crowded St. Giles single rooms ('eighteen or twenty beds spread on the floor ... in the back slums of St. Giles's') bridged 'back rooms' to 'squalid district'.",
       "type": "semantic",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 3,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -388,7 +404,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "2f7e86db523b3355bd9b89a1c162b181edaad018f4c310df1ce82336023d9c9e",
+      "content_fingerprint": "e6e55b9f518215b64585ed18cfa01554e0306553a0f5ca38b860d2e5c8419981",
       "revision_history": [
         {
           "revision": 1,
@@ -396,6 +412,13 @@
           "author": "gemini-proposer-slum",
           "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-003.",
           "content_fingerprint": "2f7e86db523b3355bd9b89a1c162b181edaad018f4c310df1ce82336023d9c9e"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "e6e55b9f518215b64585ed18cfa01554e0306553a0f5ca38b860d2e5c8419981"
         }
       ],
       "reviews": [
@@ -457,11 +480,11 @@
       "rationale": "Full-page Library of Congress Chronicling America IIIF inspection of Vol. I, No. 30 (sp=1 masthead and sp=3 col. 1) verifies the April 8, 1824 imprint and the Tom-and-Jerry police sketch contrasting Manhattan with London's 'slums of the holy land' and 'almacks in the east', followed in Britain by Westmacott (1825/1826), Mactaggart (1829, 'famous slums of Holborn'), and Fraser's Magazine (Aug. 1838, 'slums of Paris').",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 4,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -542,7 +565,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "bc9eb4953b680736ef5bbccbbf036658fc6afd4cb311613658a2cc47dcb562d2",
+      "content_fingerprint": "7407b63253e79304f44c721cc3e1294c3d1821cc92bf37b52128b7b8a76888d3",
       "revision_history": [
         {
           "revision": 1,
@@ -550,6 +573,13 @@
           "author": "gemini-proposer-slum",
           "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-004.",
           "content_fingerprint": "bc9eb4953b680736ef5bbccbbf036658fc6afd4cb311613658a2cc47dcb562d2"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "7407b63253e79304f44c721cc3e1294c3d1821cc92bf37b52128b7b8a76888d3"
         }
       ],
       "reviews": [
@@ -605,11 +635,11 @@
       "rationale": "Primary-scan verification of Wiseman (Nov. 1850), Litchfield Enquirer (June 22, 1854), Tait's Edinburgh Magazine (Dec. 1854 'mostest slummy'), Baptist Reporter (June 1855 'slum-dom'), and Mayhew (1864 '“back-slum”-like') documents immediate post-1850 suffixation across -y, -dom, and -like.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 5,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -690,7 +720,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "1be927ba0aa96a667a63f38d9fbb12a6edd528f471491dccf1d0ed1a61b08dfe",
+      "content_fingerprint": "568aed2c2501f2d0f6c2e679c2c036a07f655030b35f2e209d483a69799c6f97",
       "revision_history": [
         {
           "revision": 1,
@@ -698,6 +728,13 @@
           "author": "gemini-proposer-slum",
           "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-005.",
           "content_fingerprint": "1be927ba0aa96a667a63f38d9fbb12a6edd528f471491dccf1d0ed1a61b08dfe"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "568aed2c2501f2d0f6c2e679c2c036a07f655030b35f2e209d483a69799c6f97"
         }
       ],
       "reviews": [
@@ -753,11 +790,11 @@
       "rationale": "Primary-scan collation verifies the August 6, 1884 Fun parliamentary satire on Lord Salisbury's housing motion, the physical June 3, 1884 Library of Congress deposit stamp on the June 14 National Police Gazette cover, and the rapid 1884 coinages of slumming, slumming party, slummer, slum-landlord, and blended slumlord.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 6,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -845,7 +882,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "8bc7036e65d450b0334f2bfaa28f71af422fc0c0538030067d0fbfbb92c32805",
+      "content_fingerprint": "6cacf1b4c9eb192c6fa51fa74b623a5ee2671ea4517df1074815b738cba0e906",
       "revision_history": [
         {
           "revision": 1,
@@ -853,6 +890,13 @@
           "author": "gemini-proposer-slum",
           "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-006.",
           "content_fingerprint": "8bc7036e65d450b0334f2bfaa28f71af422fc0c0538030067d0fbfbb92c32805"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "6cacf1b4c9eb192c6fa51fa74b623a5ee2671ea4517df1074815b738cba0e906"
         }
       ],
       "reviews": [
@@ -910,11 +954,11 @@
       "rationale": "Native-resolution scans of the 1895 Umatilla Indian Medicine Co. trade notice and 1902 Holsman & Alter wholesale streetmen's jewelry ad connect 1859–1864 Anglo-American cant ('SLUM, a package of bank bills' / 'SLUM, a chest, or package' / 'SLUMMING, passing bad money') directly to turn-of-the-century pitchman and carnival prize argot.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 7,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -995,7 +1039,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "ec7d135afe456374f04e815cf8d2dadf97b0dc6ad0441c4628aebf260875fcb4",
+      "content_fingerprint": "f6899ad02fda3b13ecdeceee9dfff526ce36c767797c1c2757a4af41ff850047",
       "revision_history": [
         {
           "revision": 1,
@@ -1003,6 +1047,13 @@
           "author": "gemini-proposer-slum",
           "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-007.",
           "content_fingerprint": "ec7d135afe456374f04e815cf8d2dadf97b0dc6ad0441c4628aebf260875fcb4"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "f6899ad02fda3b13ecdeceee9dfff526ce36c767797c1c2757a4af41ff850047"
         }
       ],
       "reviews": [
@@ -1058,11 +1109,11 @@
       "rationale": "Inspection of Hooson (1747 leaf n150) proves diphthongal <Slawm> for lead-mining clay joints; Smart & Crofton (1875 p. 139) confirms zero Romani sl-m roots; and both Gaelic sluagh-mór ('crowd') and < asylum (1851) violate phonological laws and invert the verified [1791]/1812 'single cell/room' chronology.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 8,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1115,7 +1166,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "874be270a40b52b978d408416b711392579e49119d10968fe12bfb51bf42e6b4",
+      "content_fingerprint": "4554167d38f070a1770a61db6ba26e30a9b9a0812b7bd4e877da6d6716e38f22",
       "revision_history": [
         {
           "revision": 1,
@@ -1123,6 +1174,13 @@
           "author": "gemini-proposer-slum",
           "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-008.",
           "content_fingerprint": "874be270a40b52b978d408416b711392579e49119d10968fe12bfb51bf42e6b4"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "4554167d38f070a1770a61db6ba26e30a9b9a0812b7bd4e877da6d6716e38f22"
         }
       ],
       "reviews": [
@@ -1174,11 +1232,11 @@
       "rationale": "Combines direct pre-1791 London vernacular attestation ('fell into a ſlum', July 3, 1782), provincial sloum/sloom/slum ('slumber', Wright EDD V:538), Vaux's LODGING-SLUM (1812/1819), and Badcock's May 1823 cant gloss ('the molls and coves \"napping nine winks\" at those places') with the post-1821 semantic attraction toward mire/filth words analyzed by Whitney (1891), Grimm (1899), Skeat (1910), Craigie (1912), Weekley (1921), and Liberman (2019).",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 9,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1197,7 +1255,7 @@
           "ref": "CERT-10100-108",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "July 3, 1782 Old Bailey testimony proving apocopated nominal ſlum ('slumber') in spoken London prior to 1791.",
+          "reason": "July 3, 1782 session [and following days] Old Bailey testimony attesting apocopated nominal ſlum ('slumber') in spoken London prior to 1791.",
           "witness_note": null
         },
         {
@@ -1260,14 +1318,14 @@
           "ref": "CERT-10100-316",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Whitney, Century Dictionary, Part XIX (1891), p. 5703 separating ore-slime slum1 from cant-derived slum2, n. & v. i.",
+          "reason": "Whitney, Century Dictionary, Part XIX (1891), p. 5707 recording Pacific-coast ore-slime slum¹ and urban slum², n. & v. i. ('[Cf. slum¹.]').",
           "witness_note": null
         },
         {
           "ref": "CERT-10100-317",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Ernest Weekley, Etymological Dictionary (1921), col. 1364 synthesizing Vaux's 1812 'room' cant origin.",
+          "reason": "Ernest Weekley, Etymological Dictionary (1921), col. 1363 following NED's c. 1800 'room' cant origin independently of slumber and slump.",
           "witness_note": null
         },
         {
@@ -1276,11 +1334,46 @@
           "directness": "contextual",
           "reason": "English Wiktionary s.v. slum (Oct. 2026) summarizing spatial and discursive cant branches.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-109",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "T. W. Higginson, Science (Oct. 2, 1885), p. 285 reprinting Thomas Mount's [1791] Newport Flash Language gloss 'Knocked down upon the slum, A place of confinement, or castle'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-112",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "James Hardy Vaux, Memoirs, Vol. II (1819 [Vocabulary July 5, 1812]), p. 206 attesting 'SLUM, a room' and cross-reference to 'LODGING-SLUM'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-114",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Pierce Egan, Life in London (July 15, 1821), p. 274 fn. 3 attesting plural topographical 'back-slums' ('Low, unfrequented parts of the town').",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-117",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "The Wilmingtonian. (April 8, 1824), [p. 3], col. 1 (ex NY National Advocate) attesting unprefixed topographical plural 'slums of the holy land'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-10100-207",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "John Mactaggart, Three Years in Canada, Vol. II (1829), p. 325 attesting district plural 'The famous slums of Holborn'.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "5884c77946924b73db264a5241f45c1eeb05ca7b9a20c6960ebaca8ea1d55bf8",
+      "content_fingerprint": "6ffa4aac03b5023c7517c03f1debc9a454d2dade03286b2b9dcd30bcccc51a91",
       "revision_history": [
         {
           "revision": 1,
@@ -1288,6 +1381,13 @@
           "author": "gemini-proposer-slum",
           "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-009.",
           "content_fingerprint": "5884c77946924b73db264a5241f45c1eeb05ca7b9a20c6960ebaca8ea1d55bf8"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "6ffa4aac03b5023c7517c03f1debc9a454d2dade03286b2b9dcd30bcccc51a91"
         }
       ],
       "reviews": [
@@ -1353,11 +1453,11 @@
       "rationale": "Direct visual inspection of title pages, edition statements, Library of Congress deposit stamps, and high-resolution line crops resolves all five bibliographic/OCR false positives and isolates the 1896 military stew clipping (antedating OED3 slum, n.3 [1909] by 13 years) from urban slum, n.2.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1417,7 +1517,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "0159bea97168a041f9f1d0688069be0df4f4cede468c4b16ca6b170d06e2e399",
+      "content_fingerprint": "e64830a497975bfb3e35b55145a2073b5d3c676a84c7625196a7877955f3d498",
       "revision_history": [
         {
           "revision": 1,
@@ -1425,6 +1525,13 @@
           "author": "gemini-proposer-slum",
           "summary": "Initial claim synthesis and Pass 2 blind Red-Team primary-scan reconciliation for CLM-10100-010.",
           "content_fingerprint": "0159bea97168a041f9f1d0688069be0df4f4cede468c4b16ca6b170d06e2e399"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "e64830a497975bfb3e35b55145a2073b5d3c676a84c7625196a7877955f3d498"
         }
       ],
       "reviews": [

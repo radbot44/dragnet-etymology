@@ -5,7 +5,7 @@
   "case_number": "Case 12000",
   "target_id": "TGT-108",
   "headword": "jive",
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-23",
   "summary_note": "Claim-level evidence ledger for Case 12000 (jive): verifies the May 14, 1926 Frankie Jaxon noun baseline, catches the 13-year Trap A release split on Louis Armstrong's Don't Jive Me (recorded June 28, 1928; issued Sept. 19, 1941) while securing July 16, 1928 U.S. Copyright Office and 1928 Knopf Walls of Jericho primary-scan print witnesses across noun, verb, and agent-noun forms, evaluates pre-1931 Wolof ḌEV (Kobès 1923) against English gibe/jibe (1893–1902), documents 1934–1966 semantic expansion, and records Trap A–D falsifications including uncited 1924–1925 leads and dirty-OCR ghosts.",
   "claims": [
     {
@@ -24,7 +24,7 @@
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -61,7 +61,7 @@
           "witness_note": null
         }
       ],
-      "content_fingerprint": "6d3fd5164717da6ddb88f5631b64e0fd972fe87c779328e7524b1e938675676b",
+      "content_fingerprint": "99d57a8a5ae1cb476b6e6e44b5a8362945420b715be9b2ba83947e55c25064db",
       "revision_history": [
         {
           "revision": 1,
@@ -76,6 +76,13 @@
           "author": "DRAgNEt editorial review",
           "summary": "Corrected claim wording or source metadata; prior review preserved for the old revision.",
           "content_fingerprint": "6d3fd5164717da6ddb88f5631b64e0fd972fe87c779328e7524b1e938675676b"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "99d57a8a5ae1cb476b6e6e44b5a8362945420b715be9b2ba83947e55c25064db"
         }
       ],
       "reviews": [
@@ -123,11 +130,11 @@
       "rationale": "Blind Red-Team audit of discographic records (CERT-12000-202) established the 13-year recording-to-release gap on Columbia 36376 ('Previously unissued'), while direct visual inspection of the 1928 Catalogue of Copyright Entries scan (CERT-12000-206) verified verbatim federal print registration of 'Don't jive me; melody by Lill Hardin' on July 16, 1928.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -164,7 +171,7 @@
           "witness_note": null
         }
       ],
-      "content_fingerprint": "8b2931e2e49cfa0786c99ae2b9f0c881ad2d6031752f2b53b9aa66f6ce412fcc",
+      "content_fingerprint": "dd1fd11b68a556a9abcfa6c7f0b3bea69da3178a3e355c406668e363b888ca48",
       "revision_history": [
         {
           "revision": 1,
@@ -172,6 +179,13 @@
           "summary": "Initial Pass 2 blind Red-Team claim registration.",
           "content_fingerprint": "8b2931e2e49cfa0786c99ae2b9f0c881ad2d6031752f2b53b9aa66f6ce412fcc",
           "author": "gemini-scheduled-proposer"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "dd1fd11b68a556a9abcfa6c7f0b3bea69da3178a3e355c406668e363b888ca48"
         }
       ],
       "reviews": [
@@ -216,14 +230,14 @@
       "case_section": "2. Primary-Scan 1928–1930 Print Record and Trap A Release-Date Splits",
       "short_label": "Rudolph Fisher's 1928 Walls of Jericho first edition attests noun, verb, agent noun, and glossary definition",
       "statement": "Ten visually verified plates from the 1928 Alfred A. Knopf first edition of Rudolph Fisher's The Walls of Jericho establish contemporaneous published print attestations of the noun jive (pp. 54, 94, 95, Part III title p. 143), transitive/intransitive/reciprocal verb forms (jivin', pp. 144, 148, 149; finite jives, p. 302), agent noun jiver (p. 78, glossary p. 302), and a two-sense Harlem glossary definition centering on romantic flattery and deceit (p. 301).",
-      "rationale": "Blind Red-Team Batch 2 verified the Knopf 1928 copyright page, Vail-Ballou Press colophon, and physical ink across all ten plates (CERT-12000-210 through CERT-12000-219), correcting a Pass 1 dropped line on p. 95 (CERT-12000-214) and confirming Fisher's printed verb forms precede the Sept. 19, 1941 commercial release of Armstrong's Don't Jive Me by thirteen years.",
+      "rationale": "Blind Red-Team Batch 2 verified the 1928 Alfred A. Knopf title page (PDF p. 9, 0-indexed leaf n8), 1928 copyright page ('COPYRIGHT 1928 BY ALFRED · A · KNOPF, INC.', PDF p. 10, leaf n9), Vail-Ballou Press colophon, and physical ink across all ten plates (CERT-12000-210 through CERT-12000-219), documenting contemporaneous 1928 published print attestations across noun, transitive/intransitive/reciprocal verb, derived agent noun, and glossary entries.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -239,17 +253,66 @@
       ],
       "evidence": [
         {
-          "ref": "CERT-12000-218",
+          "ref": "CERT-12000-210",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "1928 Knopf Contents page (PDF p. 13, leaf n12) lists Part III section title 'JIVE · 143' and glossary 'An Introduction to Contemporary Harlemese 295'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12000-211",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1928 Knopf glossary p. 301 defines JIVE in two senses explicitly tied to flattery and deceit.",
+          "reason": "1928 Knopf p. 54 (PDF p. 68) attests countable noun 'Figgerin' on a jive already'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12000-212",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1928 Knopf p. 78 (PDF p. 92) attests narrative agent noun 'a \"jiver from way back.\"'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12000-213",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1928 Knopf p. 94 (PDF p. 108) attests noun 'So that was his jive.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12000-214",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1928 Knopf p. 95 (PDF p. 109) attests noun 'puts on his jive'.",
           "witness_note": null
         },
         {
           "ref": "CERT-12000-215",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1928 Knopf p. 144 attests transitive verb 'Jivin' a dickty gal now'.",
+          "reason": "1928 Knopf p. 144 (PDF p. 158) attests transitive verb 'Jivin' a dickty gal now'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12000-216",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1928 Knopf pp. 148-149 (PDF pp. 162-163) attests intransitive verb 'That jigaboo's jes' jivin'.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12000-217",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1928 Knopf p. 149 (PDF p. 163) attests intransitive continuation 'her from jivin', too' and reciprocal verb 'when two folks gits to jivin' each other'.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12000-218",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1928 Knopf glossary p. 301 defines JIVE in two senses explicitly tied to flattery and deceit.",
           "witness_note": null
         },
         {
@@ -258,16 +321,9 @@
           "directness": "direct",
           "reason": "1928 Knopf glossary p. 302 attests agent noun JIVER and finite verb 'One who jives.'",
           "witness_note": null
-        },
-        {
-          "ref": "CERT-12000-214",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "1928 Knopf p. 95 (diplomatically restored on blind scan inspection) attests noun 'puts on his jive'.",
-          "witness_note": null
         }
       ],
-      "content_fingerprint": "d7cf859d64e512845824057cfb37ce6a398e9a228e34cbf03187d0636baf99cb",
+      "content_fingerprint": "6e29e6806e23984032e976daedcd9aa44dd2ab984ad6f9a22af9311dab3353c4",
       "revision_history": [
         {
           "revision": 1,
@@ -275,6 +331,13 @@
           "summary": "Initial Pass 2 blind Red-Team claim registration.",
           "content_fingerprint": "d7cf859d64e512845824057cfb37ce6a398e9a228e34cbf03187d0636baf99cb",
           "author": "gemini-scheduled-proposer"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "6e29e6806e23984032e976daedcd9aa44dd2ab984ad6f9a22af9311dab3353c4"
         }
       ],
       "reviews": [
@@ -323,11 +386,11 @@
       "rationale": "Blind Red-Team Batch 3 visually verified all three CCE Music plates (CERT-12000-207, 208, 209) and resolved minor Trap A session-versus-release splits on Jaxon's June 1929 / 1930 Vocalion 1539 issue (CERT-12000-204) and Gibson's Dec. 1929 / 1930 Victor V-38572 issue (CERT-12000-205).",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -364,7 +427,7 @@
           "witness_note": null
         }
       ],
-      "content_fingerprint": "f8be648d106b681d61f63e8fdda7f939a59b2092aed5e1b99f8f6d5c6e72d7b2",
+      "content_fingerprint": "2d84e99a7fa17c57eb19b55537286fb8520f44b28b5fb00d4ad718e682d7f941",
       "revision_history": [
         {
           "revision": 1,
@@ -372,6 +435,13 @@
           "summary": "Initial Pass 2 blind Red-Team claim registration.",
           "content_fingerprint": "f8be648d106b681d61f63e8fdda7f939a59b2092aed5e1b99f8f6d5c6e72d7b2",
           "author": "gemini-scheduled-proposer"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "2d84e99a7fa17c57eb19b55537286fb8520f44b28b5fb00d4ad718e682d7f941"
         }
       ],
       "reviews": [
@@ -418,11 +488,11 @@
       "rationale": "Blind Red-Team Batch 1 visually verified Kobès's 1923 scan (CERT-12000-301), correcting IA OCR DEY and two transcription details (détracter, ḌEVKĂT), and verified Kobès's p. 35 dental/palatal orthography note (CERT-12000-304) while excluding look-alikes DÉV and DÉR (CERT-12000-302, 303). Batch 4 verified both Dalby's 1972 proposal (CERT-12000-419) and McWhorter's 2005 creolist critique (CERT-12000-420).",
       "type": "derivation",
       "assessment": "inconclusive",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -459,7 +529,7 @@
           "witness_note": null
         }
       ],
-      "content_fingerprint": "37a10960ac4a15552ae74d62a19b9c29619e939f6b1426d763560e7420a8f788",
+      "content_fingerprint": "d6a52e1342ca8da2d31f6dd210cef5f6c5fc68bbf6cdd325a05da7d1847d9256",
       "revision_history": [
         {
           "revision": 1,
@@ -467,6 +537,13 @@
           "summary": "Initial Pass 2 blind Red-Team claim registration.",
           "content_fingerprint": "37a10960ac4a15552ae74d62a19b9c29619e939f6b1426d763560e7420a8f788",
           "author": "gemini-scheduled-proposer"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "d6a52e1342ca8da2d31f6dd210cef5f6c5fc68bbf6cdd325a05da7d1847d9256"
         }
       ],
       "reviews": [
@@ -514,11 +591,11 @@
       "rationale": "Blind Red-Team Batch 1 visually verified pre-1931 plates for Farmer & Henley (CERT-12000-305, 307), Wright's EDD (CERT-12000-308), and Century Dictionary (CERT-12000-309), while confirming Trap C/D exclusions of cant GYBE (CERT-12000-306) and fetters gyves (CERT-12000-310). Batch 4 confirmed that OED (CERT-12000-401) treats hypercorrection from gibe as conceivable but unproven, and Gold (1964, CERT-12000-414) merely repeats Dan Burley's (1944) unverified 1921 Chicago anecdote.",
       "type": "derivation",
       "assessment": "inconclusive",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -534,35 +611,63 @@
       ],
       "evidence": [
         {
+          "ref": "CERT-12000-305",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Farmer & Henley Vol. III (1893, p. 139, leaf n144) attests American 'GIBE, verb. (American).—To go well with; to be acceptable. See GEE.'",
+          "witness_note": null
+        },
+        {
           "ref": "CERT-12000-307",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Farmer & Henley Vol. IV (1896, p. 48) attests 'To jibe; to chaff with malice.'",
+          "reason": "Farmer & Henley Vol. IV (1896, p. 48, leaf n53) attests 'To jibe; to chaff with malice.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12000-308",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Wright EDD Vol. III (1902, p. 362, leaf n373) records Antrim 'JIBE, v.¹ ... To coax' and cross-reference 'JIBE, see Gibe.'",
           "witness_note": null
         },
         {
           "ref": "CERT-12000-309",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Century Dictionary Vol. IV (1895, p. 3232) separates U.S. colloquial jibe¹ ('agree') from jibe² (= gibe¹, 'taunt, scoff').",
+          "reason": "Century Dictionary Vol. IV (1895, p. 3232, leaf n573) separates U.S. colloquial jibe¹ ('agree') from jibe² (= gibe¹, 'taunt, scoff' in Vol. III, p. 2508).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12000-306",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Farmer & Henley Vol. III (1893, p. 241, leaf n246) excludes archaic thieves' cant GYBE ('written paper; to whip').",
           "witness_note": null
         },
         {
           "ref": "CERT-12000-310",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Halliwell Vol. II (1852, p. 726) confirms gyves strictly denotes physical fetters/shackles, excluding it as a donor.",
+          "reason": "Halliwell Vol. II (Brixton Hill, 1852, p. 726, leaf n249) confirms gyves denotes physical fetters/shackles, excluding it as a donor.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12000-401",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "OED Online (jive, n. & adj., rev. 2024/2026) notes conceivable hypercorrection from jibe / gibe n.1 (citing S. Huber 2018 p. 65) while observing that semantic correspondence is not exact.",
           "witness_note": null
         },
         {
           "ref": "CERT-12000-414",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "Gold (1964) quotes Dan Burley's (1944) unverified 1921 Chicago jibe-to-jive origin hypothesis.",
+          "reason": "Gold (1964, pp. xvi-xvii, 167-168) quotes Dan Burley's (1944, p. 71) unverified c. 1921 Chicago jibe-to-jive origin hypothesis.",
           "witness_note": null
         }
       ],
-      "content_fingerprint": "df5e9ddb0a3cf2a3e726999018ff871b10883e92897c87aa7c9d2e5545b3a5f5",
+      "content_fingerprint": "5ed35fabef40b3298667351ce51a56f0bd5eba47397b690bbc4d82ce12e8a2e0",
       "revision_history": [
         {
           "revision": 1,
@@ -570,6 +675,13 @@
           "summary": "Initial Pass 2 blind Red-Team claim registration.",
           "content_fingerprint": "df5e9ddb0a3cf2a3e726999018ff871b10883e92897c87aa7c9d2e5545b3a5f5",
           "author": "gemini-scheduled-proposer"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "5ed35fabef40b3298667351ce51a56f0bd5eba47397b690bbc4d82ce12e8a2e0"
         }
       ],
       "reviews": [
@@ -623,7 +735,7 @@
       "is_principal": false,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -639,6 +751,20 @@
       ],
       "evidence": [
         {
+          "ref": "CERT-12000-107",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "The Inter-State Tattler, Aug. 10, 1924, p. 12, col. 2 ('Baltimore, Md. / HARRY LEE JONES, Contributor.', subhead 'Liquid Measures') prints transitive verb: 'By the way, that New York contributor doesn't want to try to jive ole Baltimore.'",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12000-108",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "The Inter-State Tattler, Mar. 27, 1925, p. 4, col. 5 ('WHITE PLAINS & MT. VERNON') prints noun: 'Say Frances B don't Chauncey fall for your jive'.",
+          "witness_note": null
+        },
+        {
           "ref": "CERT-12000-104",
           "relationship": "supports",
           "directness": "direct",
@@ -653,35 +779,35 @@
           "witness_note": null
         },
         {
-          "ref": "CERT-12000-415",
+          "ref": "CERT-12000-106",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Landau’s message is not the source of the newspaper citations; see Goranson’s report.",
+          "reason": "1921 Western Seed Co. Planting Guide (stamped Jan. 22, 1921; 48 pp.) contains zero textual occurrences of jive.",
           "witness_note": null
         },
         {
           "ref": "CERT-12000-407",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "Merriam-Webster prints First Known Use 1924 without a primary quotation, conflicting with its own 1925 Wordplay feature (CERT-12000-408).",
+          "reason": "Merriam-Webster prints First Known Use 1924 (noun 1a) with an undisclosed citation, standing in tension with its 'late 1920s' usage note and 1925 Wordplay feature.",
           "witness_note": null
         },
         {
-          "ref": "CERT-12000-107",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Linked newspaper scan inspected in the editorial review.",
-          "witness_note": "None"
+          "ref": "CERT-12000-408",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Merriam-Webster's 2025 centenary Wordplay article places jive's debut in 1925, contrasting with M-W's undisclosed 1924 noun date in CERT-12000-407.",
+          "witness_note": null
         },
         {
-          "ref": "CERT-12000-108",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Linked newspaper scan inspected in the editorial review.",
-          "witness_note": "None"
+          "ref": "CERT-12000-415",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "ADS-L msg 158335 (Oct. 16, 2020) is James Landau's tangent on utterance-final 'though', whereas Stephen Goranson reported the 1924-1925 Inter-State Tattler citations in msgs 158318, 158319, and 158325.",
+          "witness_note": null
         }
       ],
-      "content_fingerprint": "20a580742acccd8bc6f1b5ad92b8b3b0fc0be56f25ec730448ced6f7235c7db7",
+      "content_fingerprint": "c0321a580cfd94ac193ba0e74dbd4d50c5f214f928af28103907438b5b7445ac",
       "revision_history": [
         {
           "revision": 1,
@@ -696,6 +822,13 @@
           "author": "DRAgNEt editorial review",
           "summary": "Corrected claim wording or source metadata; prior review preserved for the old revision.",
           "content_fingerprint": "20a580742acccd8bc6f1b5ad92b8b3b0fc0be56f25ec730448ced6f7235c7db7"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "c0321a580cfd94ac193ba0e74dbd4d50c5f214f928af28103907438b5b7445ac"
         }
       ],
       "reviews": [
@@ -744,11 +877,11 @@
       "rationale": "Blind Red-Team Batch 4 verified verbatim quotations and live publication dates across Etymonline's March 1934 Calloway citation (CERT-12000-406), Calloway's 1944 Hepster's Dictionary (CERT-12000-411), Burley's 1944 Original Handbook (CERT-12000-413), the 1943 American Speech jibe merger via Language Log (CERT-12000-418), and OED's 1958 jive-ass and 1966 jive turkey entries (CERT-12000-417, 416).",
       "type": "semantic",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -792,7 +925,7 @@
           "witness_note": null
         }
       ],
-      "content_fingerprint": "9b40dc00015fca3bceadd203e44442e53717942add26c16605998dec55731598",
+      "content_fingerprint": "423a7decd4e68a8c897a4a8c07f7cb032259be5e02b328fd73493114cc80749b",
       "revision_history": [
         {
           "revision": 1,
@@ -800,6 +933,13 @@
           "summary": "Initial Pass 2 blind Red-Team claim registration.",
           "content_fingerprint": "9b40dc00015fca3bceadd203e44442e53717942add26c16605998dec55731598",
           "author": "gemini-scheduled-proposer"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "423a7decd4e68a8c897a4a8c07f7cb032259be5e02b328fd73493114cc80749b"
         }
       ],
       "reviews": [

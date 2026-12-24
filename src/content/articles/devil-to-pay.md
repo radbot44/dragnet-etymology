@@ -63,7 +63,7 @@ That tells us how early the sheet could have appeared. How long after the death 
 
 ## The missing pitch
 
-There really is a sailors' saying to account for. By 1783 George William Lemon was describing a longer version of the expression as common among sailors. This one adds the information that there's no pitch hot. Suddenly we have a job to get on with and nothing ready to do it with.
+There really is a sailors' saying to account for. Already in a 1744 travel journal (first printed in 1907), Dr. Alexander Hamilton recorded “the devil to pay, and no pitch hot?” and connected it with sailors paying ships’ bottoms with pitch, and by 1783 George William Lemon was likewise describing the longer version as common among sailors. This one adds the information that there's no pitch hot. Suddenly we have a job to get on with and nothing ready to do it with.
 
 Even here the identity of the devil takes some sorting out. In Lemon's explanation he's a figure doing the pitching of the ship's sides. In [*The Sailor's Word-Book* of 1867](/citations/cert-12500-005/) he's part of the ship.
 

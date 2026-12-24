@@ -5,7 +5,7 @@
   "case_number": "Case 5100",
   "target_id": "TGT-025",
   "headword": "out of sorts",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-23",
   "summary_note": "This ledger separates the 1621 dictionary baseline, the packet’s early contextual senses, later technical printing usage, and the unresolved causal question.",
   "claims": [
     {
@@ -20,11 +20,11 @@
       "rationale": "Direct inspection of Internet Archive's Early English Books scan of Ward's first edition (CERT-5100-416, leaf n0 imprinted 1621 despite IA's '1620' catalog metadata; printed p. 48, leaf n61) confirms 'to bee at any time out of tune or out of ſorts' on p. 48 in both 1621 editions, while the reset 1622 third edition shifts the passage across pp. 45–46 (resolving the OED p. 48 vs. WEHD p. 46 discrepancy).",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -52,7 +52,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "e14ef0a3c3044fde7c2c0da9730e468480f60aefc7bb27438fb6679f59f52288",
+      "content_fingerprint": "bce46df4e6bd910aeb9e4dc45de311b5773834d020fb76be7166afe3853724dc",
       "revision_history": [
         {
           "revision": 1,
@@ -67,6 +67,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Added primary-scan verification of Samuel Ward's 1621 first edition (CERT-5100-416, p. 48, leaf n61) and resolved the OED p. 48 vs. WEHD p. 46 edition-resetting discrepancy.",
           "content_fingerprint": "e14ef0a3c3044fde7c2c0da9730e468480f60aefc7bb27438fb6679f59f52288"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "bce46df4e6bd910aeb9e4dc45de311b5773834d020fb76be7166afe3853724dc"
         }
       ],
       "reviews": [
@@ -113,11 +120,11 @@
       "rationale": "Rogers’s 1642 passage describes Naaman’s spiritual discomposure; Ray’s 1670 example concerns a traveler without clothes; Alsop’s 1675 page links the phrase to insufficient stock; Betterton’s 1680 dialogue contrasts present behavior with a usual lively manner; and Parker’s 1702 translation coordinates it with unhappiness. The contexts support semantic breadth, while leaving the direction of change open.",
       "type": "semantic",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -169,7 +176,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f406ad78077c27341645ff5e6c7488b0233666b45584e1cfa61e3bb2f3a86871",
+      "content_fingerprint": "dbd5fd676569089f6ceb549115db1a496ad11fb7864201307cf313101c5579db",
       "revision_history": [
         {
           "revision": 1,
@@ -184,6 +191,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Added 1621 Samuel Ward first-edition scan (CERT-5100-416) at the head of the seventeenth-century semantic breadth series.",
           "content_fingerprint": "f406ad78077c27341645ff5e6c7488b0233666b45584e1cfa61e3bb2f3a86871"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "dbd5fd676569089f6ceb549115db1a496ad11fb7864201307cf313101c5579db"
         }
       ],
       "reviews": [
@@ -234,15 +248,15 @@
       "target_lexeme": "out of sorts, phrase (health, mood, resources, or printing use)",
       "case_section": "Printing is a genuine later use",
       "short_label": "Printer manuals define the literal shortage-of-type sense",
-      "statement": "By 1824, printing manuals explicitly use 'out of sorts' for a compositor lacking particular types (John Johnson's Typographia, Vol. II, p. 123 n.), and 1845–1929 trade verse, manuals, dictionaries, composing-room dialogues, and advertising retain that technical use.",
-      "rationale": "Johnson's 1824 Typographia ('being run out of sorts') uses the phrase in purely technical manual prose sixty years before Southward & Powell (1884), followed by Timperley's 1845 Songs of the Press, the 1866–1871 Chestertown/Grant composing-room dialogue (transmitted from American newspapers to London), Pasko (1894), Stewart (1912, 1919), the 1922 Ludlow Typograph ad, and a 1929 Oregon Linotype column.",
+      "statement": "By 1824 a printing manual used “out of sorts” for a compositor short of particular type, and manuals, dictionaries and an advertisement retain that technical sense through 1922. Verse and a composing-room dialogue play on it.",
+      "rationale": "Johnson's 1824 Typographia ('being run out of sorts') uses the phrase in purely technical manual prose sixty years before Southward & Powell (1884), followed by Pasko (1894), Stewart (1912, 1919), and the 1922 Ludlow Typograph advertisement, while Timperley's 1845 Songs of the Press and the closely related 1866 Chestertown Transcript and 1871 Grant composing-room dialogues play on the technical sense (Grant names the London Printer's Journal as his source; 'Compromise Measure' and 'Men of Boston' support an American version behind the British text, though direct descent from the Chestertown issue is not shown). A 1929 Oregon column on a Linotype breakdown supplies a contextual mood example with possible wordplay rather than technical proof of missing letters.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -271,7 +285,13 @@
           "ref": "CERT-5100-203",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "24 November 1866 Chestertown Transcript front-page composing-room dialogue ('Inside a Printing Office'), upstream of Grant 1871 (CERT-5100-202)."
+          "reason": "24 November 1866 Chestertown Transcript front-page composing-room dialogue ('Inside a Printing Office'), an earlier related American printing of the dialogue Grant took from the Printer’s Journal."
+        },
+        {
+          "ref": "CERT-5100-202",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "James Grant's 1871 The Newspaper Press (vol. II, pp. 163–164) prints a closely related version of the composing-room dialogue taken from the London Printer’s Journal."
         },
         {
           "ref": "CERT-5100-204",
@@ -302,17 +322,11 @@
           "relationship": "supports",
           "directness": "direct",
           "reason": "The 1922 Ludlow Typograph advertisement treats running out of sorts as a familiar shop problem."
-        },
-        {
-          "ref": "CERT-5100-116",
-          "relationship": "contextualizes",
-          "directness": "direct",
-          "reason": "31 January 1929 La Grande Evening Observer ('University Spats', p. 4, col. 2) connects composing-room Linotype squirts with being 'plainly out of sorts'."
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "38f2a2db0e4cab2c83c5970f0bfe534fb5eb38fdb643d33696a5bf9213d2debb",
+      "content_fingerprint": "230239805eac6cf08939e0f460fee7aeece021c10a9c7a4f314ed8e95fa7c98b",
       "revision_history": [
         {
           "revision": 1,
@@ -327,6 +341,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Advanced printing-manual attestation from 1884 to 1824 via John Johnson's Typographia (CERT-5100-217), added Timperley 1845 p. 180 (CERT-5100-218), Chestertown 1866 (CERT-5100-203), and rescued 1929 Linotype column (CERT-5100-116).",
           "content_fingerprint": "38f2a2db0e4cab2c83c5970f0bfe534fb5eb38fdb643d33696a5bf9213d2debb"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "230239805eac6cf08939e0f460fee7aeece021c10a9c7a4f314ed8e95fa7c98b"
         }
       ],
       "reviews": [
@@ -384,23 +405,23 @@
       "case_section": "Assessment",
       "short_label": "Trade use does not prove coinage",
       "statement": "The evidence weighs against a simple printer-first origin for the health/spirits idiom but does not exclude later influence from printing usage.",
-      "rationale": "Direct primary-scan verification confirms Samuel Ward's health/spirits usage in 1621 (p. 48, CERT-5100-416)—forty-seven years before the earliest documented English printing noun 'sorts' (1668–69 / Moxon 1683, CERT-5100-411), 163 years before Franklin's 1784 letter pun (first printed in 1817, CERT-5100-417), and 203 years before Johnson's 1824 printing manual (CERT-5100-217). Gibbons's 1866 origin assertion is retrospective lore rather than early evidence, supporting Michael Quinion's (2000) rebuttal of a printer-first coinage while leaving later trade reinforcement open.",
+      "rationale": "Direct primary-scan verification confirms Samuel Ward's health/spirits usage in 1621 (p. 48, CERT-5100-416)—sixty-two years before Moxon’s 1683 definition of printers’ sorts (CERT-5100-411), 163 years before Franklin's 1784 letter pun (first printed in 1817, CERT-5100-417), and 203 years before Johnson's 1824 printing manual (CERT-5100-217). Gibbons's 1866 origin assertion is retrospective lore rather than early evidence, supporting Michael Quinion's (2000) rebuttal of a printer-first coinage while leaving later trade reinforcement open.",
       "type": "rebuttal",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Scan-verified 1621–1642 non-typographical health/spirits usage predating printing 'sorts' (1668–69 / 1683), Franklin's 1784 pun (1817 print), and Johnson's 1824 manual, weighing decisively against a simple printer-first origin.",
+        "establishes": "Scan-verified 1621–1642 non-typographical health/spirits usage predating Moxon’s 1683 definition of printers’ 'sorts', Franklin's 1784 pun (1817 print), and Johnson's 1824 manual, weighing against a simple printer-first origin.",
         "does_not_establish": "That printing-trade usage played no role in nineteenth-century semantic reinforcement, or the exact pre-1621 route by which 'out of sorts' arose from 'sort' ('condition, lot, order').",
         "remaining_uncertainty": "No pre-1621 text records the phrase's initial coinage."
       },
       "limitations": [
-        "Franklin's 16 February 1784 letter is verified on William Temple Franklin's 1817 editio princeps (CERT-5100-417) and Bigelow's 1874 edition (CERT-5100-415) rather than the holograph letter."
+        "Franklin's 16 February 1784 letter is verified on William Temple Franklin's 1817 editio princeps (CERT-5100-417) and Bigelow’s edition copyrighted 1874 (CERT-5100-415) rather than the holograph letter."
       ],
       "resolution_criteria": [
         "Locate pre-1621 primary texts illuminating how 'out of sorts' crystallized from 'sort' ('lot, rank, condition, stock'), or pre-1784 printing-house records using the full phrase."
@@ -428,7 +449,13 @@
           "ref": "CERT-5100-417",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Temple Franklin's 1817 editio princeps (p. 52) prints Franklin's 16 Feb. 1784 typographic pun (also in Bigelow 1874, CERT-5100-415)."
+          "reason": "Temple Franklin's 1817 editio princeps (p. 52) prints Franklin's 16 Feb. 1784 typographic pun (also in Bigelow’s edition copyrighted 1874, CERT-5100-415)."
+        },
+        {
+          "ref": "CERT-5100-415",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Bigelow’s edition copyrighted 1874 reprints the letter; its issue year is not printed."
         },
         {
           "ref": "CERT-5100-217",
@@ -451,7 +478,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "c7ac0b3d94ba2aa22dfdc51a81a14e8e9a50866264f5c71975e5bce3a3eb8be0",
+      "content_fingerprint": "d8f3e743c1f92ddd3ced476cac89949ffc906bdea2d9248917e4adf6e09df511",
       "revision_history": [
         {
           "revision": 1,
@@ -466,6 +493,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Aligned case_section with 'Assessment' heading, replaced uninspected-1621 limitation with Ward's 1621 first-edition scan (CERT-5100-416), and added Temple Franklin's 1817 editio princeps (CERT-5100-417) and Johnson's 1824 manual (CERT-5100-217).",
           "content_fingerprint": "c7ac0b3d94ba2aa22dfdc51a81a14e8e9a50866264f5c71975e5bce3a3eb8be0"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "d8f3e743c1f92ddd3ced476cac89949ffc906bdea2d9248917e4adf6e09df511"
         }
       ],
       "reviews": [
@@ -519,14 +553,14 @@
       "case_section": "Health, mood, and document dates",
       "short_label": "Dated letters are later printed witnesses",
       "statement": "The Franklin and Cornwallis examples are dated letters reproduced in later editions; their letter dates must remain distinct from the years of the inspected printed witnesses.",
-      "rationale": "Franklin's letter is dated 16 February 1784 and verified on William Temple Franklin's 1817 editio princeps (p. 52, CERT-5100-417) as well as Bigelow's 1874 edition (CERT-5100-415). Cornwallis's letter to Major-General Ross ('I am myself out of sorts, low-spirited, and tired of everything') is dated Brome, Sept. 17, 1801 in Ross's 1859 Cornwallis Correspondence editio princeps (vol. III, p. 382, CERT-5100-418), correcting the conflated 5 September 1801 date in Stanhope's 1879 Life of Pitt (CERT-5100-406).",
+      "rationale": "Franklin's letter is dated 16 February 1784 and verified on William Temple Franklin's 1817 editio princeps (p. 52, CERT-5100-417) as well as Bigelow’s edition copyrighted 1874 (CERT-5100-415). Cornwallis's letter to Major-General Ross ('I am myself out of sorts, low-spirited, and tired of everything') is dated Brome, Sept. 17, 1801 in Ross’s 1859 Cornwallis Correspondence, second edition (vol. III, p. 382, CERT-5100-418), correcting Stanhope’s 5 September date in his 1879 Life of Pitt (CERT-5100-406).",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -549,24 +583,24 @@
           "ref": "CERT-5100-415",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Bigelow's 1874 edition (vol. III, pp. 255–256) reprints the 16 February 1784 letter."
+          "reason": "Bigelow’s edition copyrighted 1874 (vol. III, pp. 255–256; issue year not printed) reprints the 16 February 1784 letter."
         },
         {
           "ref": "CERT-5100-418",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Ross's 1859 Cornwallis Correspondence (vol. III, p. 382) prints the primary text headed 'Brome, Sept. 17, 1801'."
+          "reason": "Ross’s 1859 Cornwallis Correspondence, second edition (vol. III, p. 382) prints the primary text headed 'Brome, Sept. 17, 1801'."
         },
         {
           "ref": "CERT-5100-406",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Stanhope's 1879 Life of Pitt (vol. III, p. 30) quotes the 17 September 1801 passage inside a paragraph opening with a 5 September 1801 letter."
+          "reason": "Stanhope’s 1879 Life of Pitt (vol. III, p. 30) assigns the 17 September 1801 quotation to 5 September."
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f9708ffbbeea70fa7d7b1f5dbec4de190691dc1db59cf0c6bff46d1f4c973bc7",
+      "content_fingerprint": "b67a055c5cb7fa7d1dc2e7a254ff3714030caec00c153307142174b11a580329",
       "revision_history": [
         {
           "revision": 1,
@@ -581,6 +615,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Corrected Cornwallis's letter date from 5 September 1801 to 17 September 1801 via Ross's 1859 Cornwallis Correspondence editio princeps (CERT-5100-418) and added Temple Franklin's 1817 editio princeps (CERT-5100-417).",
           "content_fingerprint": "f9708ffbbeea70fa7d7b1f5dbec4de190691dc1db59cf0c6bff46d1f4c973bc7"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "b67a055c5cb7fa7d1dc2e7a254ff3714030caec00c153307142174b11a580329"
         }
       ],
       "reviews": [

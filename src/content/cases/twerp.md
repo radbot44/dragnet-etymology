@@ -159,7 +159,7 @@ reuseKit:
 
 The earliest located example of *twerp* meaning an unpleasant or insignificant person is in the University of Virginia’s 1917 yearbook *Corks & Curls*, vol. 30, p. 302. Stephen Goranson reported the passage in 2013, and Peter Gilliver also located it (CERT-13400-101, CERT-13400-108, CERT-13400-111). The checked historical dictionaries and newspaper searches yielded no verified earlier use of the insult; they are not an inventory of everything said or printed before 1917 (CLM-13400-001).
 
-*Little Twirp* appears in 1921 college humor. A *College Humor* printing is credited to the University of Washington’s *Sun Dodger*; Gilliver also reports a *Harvard Lampoon* printing. These reports do not establish which printing preceded the other or a direct transmission between them (CERT-13400-109, CERT-13400-111). Fraser and Gibbons’s 1925 London glossary lists “Twerp, an unpleasant person” (CERT-13400-211).
+*Little Twirp* appears in 1921 college humor. A *College Humor* printing is credited to the University of Washington’s *Sun Dodger*; Gilliver also reports a *Harvard Lampoon* printing. These reports do not establish which printing preceded the other or a direct transmission between them (CERT-13400-109, CERT-13400-111). Fraser and Gibbons’s 1925 London glossary lists “TWERP, A : An unpleasant person.” (CERT-13400-211).
 
 ## 2. Two different leads behind the 1874 question
 
@@ -177,7 +177,7 @@ The checked dialect references and cited chronology for the personal noun *twit*
 
 The two papers print chapter 30 of Richard Starr’s *Jacqueline on Her Own* (CLM-13400-004, CLM-13400-005):
 
-- *New Britain Daily Herald*, April 19, 1930, p. 18, col. 4 (CERT-13400-301): “Where’s that American twirp—Carew, he’s called, isn’t he?”
+- *New Britain Herald* [p. 18 running head: *New Britain Daily Herald*], April 19, 1930, p. 18, col. 4 (CERT-13400-301): “Where’s that American twirp—Carew, he’s called, isn’t he?”
 - *Daily Alaska Empire*, April 21, 1930, p. 6, col. 1 (CERT-13400-302): “Where is that American twirp—Carew, he’s called, isn’t he?”
 
 These are two settings of the same serial, not proof that one newspaper copied the other. They document the *twirp* spelling in circulation, not its first appearance. The separate 1909 OCR lead for *twerpy* reads *twenty* on the page, leaving the 1933 OED baseline untouched (CERT-13400-102, CERT-13400-406, CLM-13400-006).

@@ -5,7 +5,7 @@
   "case_number": "Case 7400",
   "target_id": "TGT-017",
   "headword": "hootenanny",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-23",
   "summary_note": "Ten claim-level propositions (CLM-7400-001 through CLM-7400-010) synthesizing 72 independently Red-Team-verified Schema v3.0 citations and 55 rebuilt pre-1931 2400x1650 RGB WebP proof plates for hootenanny (~ hootenany, hootnanny, hoot-nanny, hootin'-anny, hootananny).",
   "claims": [
     {
@@ -20,11 +20,11 @@
       "rationale": "Direct scan inspection of both Library of Congress deposit exemplars (simgreene00wile and simgreenenarrati00wile) anchors the statutory publication deposit to July 25, 1906, corrects the mis-cited chapter number, verifies one-word 'majigger', and corroborates Western Pennsylvania regional currency via Pittsburgh critic George Seibel's April 21, 1929 synonym gloss equating Sim Greene's 'conniplicon' with 'hootenanny' (CERT-7400-402).",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -76,7 +76,7 @@
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "bc0c8785b8c8e8f92d2eb3466b96ad93da8242703e03567eece46c7053afba0a",
+      "content_fingerprint": "9b0251a01931a8c29a4eb7fefccdd3c99d31bd8ab6582f5b4ab424d9e6fd23c9",
       "revision_history": [
         {
           "revision": 1,
@@ -84,6 +84,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
           "content_fingerprint": "bc0c8785b8c8e8f92d2eb3466b96ad93da8242703e03567eece46c7053afba0a"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "9b0251a01931a8c29a4eb7fefccdd3c99d31bd8ab6582f5b4ab424d9e6fd23c9"
         }
       ],
       "reviews": [
@@ -130,16 +137,16 @@
       "headword": "hootenanny",
       "target_lexeme": "hootenanny, n. (~ hootnanny, pre-1906 print ceiling)",
       "case_section": "2. The Pre-1906 Negative Ceiling and Calibration of Richard T. Wiley's Sim Greene (1906)",
-      "short_label": "Zero pre-1906 attestations across eleven Anglo-American reference lexicons (1848–1921) and pre-1906 newspaper corpora",
-      "statement": "Systematic leaf-level inspection of the alphabetical HOO–HOP ranges across eleven major American, British, Scottish, and regional dialect dictionaries and surveys from 1848 to 1921—Bartlett (1848, 1859, 1877), Hotten (1860, 1874), Jamieson (1880 [1825]), Farmer & Henley (1893), Whitney's Century Dictionary (c. 1895), Murray's OED1 (1901), Wright's English Dialect Dictionary (1902), Louise Pound's 25-item Nebraska placeholder survey in Dialect Notes (1905), Thornton's American Glossary (1912), and Mencken's The American Language (1st ed. 1919 & 2nd ed. 1921)—combined with dirty-OCR sweeps across pre-1906 historical newspapers, yields zero genuine pre-1906 print occurrences of hootenanny or hootnanny.",
-      "rationale": "Every target alphabetical transition (such as Bartlett's HOOTER -> HOP/Hoped, Hotten's HOOK-UM SNIVEY -> HOP, Wright's HOOT -> HOOZLE -> HOP, and Pound's 25-synonym placeholder inventory) was visually verified on page scans, confirming that the compound had not entered published British, Scots, or general American lexicography before 1906.",
+      "short_label": "Zero pre-1906 attestations across fourteen editions of eleven Anglo-American reference works (1848–1921) and indexed pre-1906 newspaper corpora",
+      "statement": "Systematic leaf-level inspection of the alphabetical HOO–HOP ranges across fourteen editions of eleven distinct American, British, Scottish, and regional dialect reference works and surveys from 1848 to 1921—Bartlett (1848, 1859, 1877), Hotten (1860, 1874), Jamieson (1880 [1825]), Farmer & Henley (1893), Whitney's Century Dictionary (c. 1895), Murray's OED1 (1901 [fascicle 1899]), Wright's English Dialect Dictionary (1902), Louise Pound's 25-item Nebraska placeholder survey in Dialect Notes (1905), Thornton's American Glossary (1912), and Mencken's The American Language (1st ed. 1919 & 2nd ed. 1921)—combined with dirty-OCR sweeps across indexed pre-1906 historical newspaper corpora, yields zero genuine pre-1906 print occurrences of hootenanny or hootnanny within the audited dictionaries and indexed newspaper corpora.",
+      "rationale": "Every target alphabetical transition across all fourteen audited editions of eleven distinct reference works and dialect surveys (1848–1921) was visually verified on page scans, confirming absence of the compound from those published British, Scots, and American reference works prior to 1906 (without claiming direct inspection of every unindexed periodical or underlying manuscript slip).",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -188,6 +195,13 @@
           "witness_note": null
         },
         {
+          "ref": "CERT-7400-301",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies 0x hootenanny across HOOT–To HOP in Jamieson New ed. Vol. II (1880 [incorporating 1825 Supplement], pp. 613–614).",
+          "witness_note": null
+        },
+        {
           "ref": "CERT-7400-315",
           "relationship": "supports",
           "directness": "direct",
@@ -205,14 +219,14 @@
           "ref": "CERT-7400-308",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies 0x hootenanny across Hoot–Hop in OED1 Vol. V (Aug. 20, 1901, p. 378, col. 1).",
+          "reason": "Verifies 0x hootenanny across Hoot–Hop in OED1 Vol. V (1901 [Hod–Horizontal fascicle 1899; Preface Aug. 20, 1901], p. 378, col. 1).",
           "witness_note": null
         },
         {
           "ref": "CERT-7400-303",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies 0x hootenanny across HOOT–HOOZLE–HOP in Wright EDD Vol. III (1902 [1905 t.p.], pp. 227–229).",
+          "reason": "Verifies 0x hootenanny across HOOT, sb.–HOOZLE–HOP, sb.1 in Wright EDD Vol. III (1902 [1905 reissue t.p.], pp. 227–229).",
           "witness_note": null
         },
         {
@@ -246,7 +260,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": {
-        "corpus_identity": "Eleven Anglo-American slang, dialect, and historical dictionaries on Internet Archive (1848–1921) plus DRAgNEt BigQuery candidate_hits_cache, American Stories (1860–1905), and LoC Chronicling America (1860–1905)",
+        "corpus_identity": "Fourteen editions across eleven distinct Anglo-American slang, dialect, and historical dictionaries/surveys on Internet Archive (1848–1921) plus DRAgNEt BigQuery candidate_hits_cache, American Stories (1860–1905), and LoC Chronicling America (1860–1905)",
         "search_date": "2026-12-03",
         "search_period": "1848-01-01 to 1905-12-31 (with lexicographical negative controls extending through December 1921)",
         "query_terms": [
@@ -259,15 +273,15 @@
           "hootenannies",
           "hootnannies"
         ],
-        "search_method": "Full-leaf visual inspection of alphabetical HOO–HOP transitions in eleven dictionaries/surveys combined with dirty-OCR regex and proximity queries across historical newspaper corpora.",
-        "corpus_coverage": "Covers canonical British, Scottish, and U.S. historical/slang dictionaries and digitized U.S. newspapers in Chronicling America, American Stories, and Internet Archive serials; excludes unindexed small-town county microfilm.",
+        "search_method": "Full-leaf visual inspection of alphabetical HOO–HOP headword transitions across fourteen editions of eleven dictionaries/surveys combined with dirty-OCR regex and proximity queries across indexed historical newspaper corpora.",
+        "corpus_coverage": "Establishes zero headword registration across the fourteen audited editions (eleven reference works) and zero verified pre-1906 hits in the indexed newspaper corpora; does not exclude unrecorded oral speech or unindexed periodicals/microfilm.",
         "known_limitations": [
           "Dirty newsprint OCR occasionally splits hyphenated compounds across column wraps or garbles medial syllables."
         ],
         "qualifying_results_count": 0
       },
       "external_recognition": [],
-      "content_fingerprint": "b2884e328f1b585b05479a5b9e34856b9830787925511b650757e2dfb29ad775",
+      "content_fingerprint": "82c46da02056512875d8c22678be2e60d65fdd0f38eeb2e8fdecf701ca169171",
       "revision_history": [
         {
           "revision": 1,
@@ -275,6 +289,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
           "content_fingerprint": "b2884e328f1b585b05479a5b9e34856b9830787925511b650757e2dfb29ad775"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "82c46da02056512875d8c22678be2e60d65fdd0f38eeb2e8fdecf701ca169171"
         }
       ],
       "reviews": [
@@ -338,19 +359,19 @@
       "target_lexeme": "hootenanny, n. (~ hootenany, mechanical apparatus / gadget placeholder)",
       "case_section": "3. Circus Rigging, Southwestern Jalopies, and Technical Contraptions (1911–1935)",
       "short_label": "April 15, 1911 Billboard circus stake-puller attestation (-18 years and 8 months vs. Green's Dec. 1929 Sense 2 & -18 calendar years vs. M-W 1929)",
-      "statement": "Primary scan verification of The Billboard (Vol. XXIII, No. 15, April 15, 1911, p. 9, col. 2, 'How Circus Parlance Grows', leaf n8, CERT-7400-111) documents an ex-sailor canvasman in Heber Bros.' Circus renaming the tent stake puller 'hootenany' ('The sailor yelled: \"Hey, fellows, hurry up that ''hootenany,''\" and \"hootenany\" it has been ever since'), advancing Green's Dictionary of Slang's December 1929 Sense 2 mechanical/placeholder baseline by 18 years and 8 months and Merriam-Webster's 1929 First Known Use benchmark by 18 calendar years, corroborated two years later in The Ada Evening News (August 16, 1913, [p. 4], col. 2, CERT-7400-113: 'when he pressed the hootenany that flips the dingbat that throws the whang-doodle that drops the oozemover').",
+      "statement": "Primary scan verification of The Billboard (Vol. XXIII, No. 15, April 15, 1911, p. 9, col. 2, 'How Circus Parlance Grows', leaf n8, CERT-7400-111) documents an ex-sailor canvasman in Heber Bros.' Circus renaming the tent stake puller 'hootenany' ('The sailor yelled: \"Hey, fellows, hurry up that ''hootenany,''\" and \"hootenany\" it has been ever since'), advancing Green's Dictionary of Slang's Sense 2 ('an imaginary object; something for which one cannot remember the name', dated '1929' from J. A. Russell's American Speech V:2, p. 151, published December 1929) by 18 calendar years (18 years and 8 months vs. the December 1929 issue date) and Merriam-Webster's 1929 First Known Use benchmark by 18 calendar years, corroborated in The Ada Evening News (August 16, 1913, [p. 4], col. 2, CERT-7400-113: 'when he pressed the hootenany that flips the dingbat that throws the whang-doodle that drops the oozemover').",
       "rationale": "Both 1911 and 1913 witnesses are verified on full page scans with masthead volume/issue collation, directly bridging OED's isolated 1906 novelistic baseline and late-1920s general dictionary benchmarks.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Continuous pre-WWI institutional and trade-shop usage of <hootenany> for mechanical apparatus (circus stake-puller in April 1911; Linotype escapement mechanism in August 1913), 18 years and 8 months ahead of Green's December 1929 Sense 2 baseline.",
+        "establishes": "Independent pre-WWI attestations in 1911 circus and 1913 print-shop prose using <hootenany> for mechanical apparatus (circus stake-puller on April 15, 1911; hypothetical typesetting-machine mechanism on August 16, 1913), 18 years ahead of Green's printed '1929' Sense 2 label (18 years and 8 months ahead of the December 1929 publication date of American Speech Vol. 5, No. 2).",
         "does_not_establish": "Pre-1906 print currency ahead of R. T. Wiley's Sim Greene.",
         "remaining_uncertainty": "Additional 1907–1910 Ohio Valley circus route-books or typographical trade journals may further narrow the gap after Wiley (1906)."
       },
@@ -370,14 +391,14 @@
           "ref": "CERT-7400-113",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies the August 16, 1913 Ada Evening News [p. 4], col. 2 Linotype placeholder chain ('hootenany ... dingbat ... whang-doodle ... oozemover').",
+          "reason": "Verifies the August 16, 1913 Ada Evening News [p. 4], col. 2 hypothetical typesetting-machine placeholder chain ('hootenany ... dingbat ... whang-doodle ... oozemover').",
           "witness_note": null
         },
         {
           "ref": "CERT-7400-102",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "Records Green's Dictionary of Slang Sense 2 ('an unspecified object, thingummy, gadget') baseline at December 1929.",
+          "reason": "Records Green's Dictionary of Slang Sense 2 ('an imaginary object; something for which one cannot remember the name') dated '1929' (citing J. A. Russell in American Speech V:2, p. 151, published December 1929).",
           "witness_note": null
         },
         {
@@ -397,8 +418,8 @@
       ],
       "antedating_baseline": {
         "authority": "Green's Dictionary of Slang (2026)",
-        "entry_and_sense": "hootenanny, n., Sense 2 ('an unspecified object, thingummy, gadget')",
-        "edition_or_revision": "Green's Dictionary of Slang Online (entry xyjcjny, accessed Dec. 2026)",
+        "entry_and_sense": "hootenanny, n., Sense 2 ('(US) an imaginary object; something for which one cannot remember the name')",
+        "edition_or_revision": "Green's Dictionary of Slang Online (entry xyjcjny, dating J. A. Russell, American Speech V:2, p. 151, to '1929'; AS Vol. 5, No. 2 issued December 1929)",
         "baseline_date": "1929-12",
         "baseline_date_precision": "month",
         "source_url_or_ref": "https://greensdictofslang.com/entry/xyjcjny",
@@ -412,7 +433,7 @@
       },
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "82069ef396ac481d2cd9adcb75f3b5a48157088174fca7a7db7e9f5eaa8988a9",
+      "content_fingerprint": "6cc1f6568fe7cfa7eec407669dc9ca733f68d1f054779b1ee16fa2dfa0973760",
       "revision_history": [
         {
           "revision": 1,
@@ -420,6 +441,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
           "content_fingerprint": "82069ef396ac481d2cd9adcb75f3b5a48157088174fca7a7db7e9f5eaa8988a9"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "6cc1f6568fe7cfa7eec407669dc9ca733f68d1f054779b1ee16fa2dfa0973760"
         }
       ],
       "reviews": [
@@ -471,11 +499,11 @@
       "rationale": "Blind Red-Team verification remediated printed pagination on CERT-7400-112 (p. 6, col. 2), caught a post-July 11, 1924 press date on CERT-7400-208, eliminated a cross-column OCR splice on CERT-7400-216, and corrected Pass 1's authorship hallucination ('Robert Fender') to printed 'By DOROTHY HERZOG' on CERT-7400-217.",
       "type": "transmission",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -618,7 +646,7 @@
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "2c4a5cd7ee45eb1769933b1ddfc274320d538509909dfc7f98532bfeab867db9",
+      "content_fingerprint": "ca42944de0ca9e549ca3560331ee4a19e77e368e7ce983b9a4edaaa9174bc168",
       "revision_history": [
         {
           "revision": 1,
@@ -626,6 +654,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
           "content_fingerprint": "2c4a5cd7ee45eb1769933b1ddfc274320d538509909dfc7f98532bfeab867db9"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "ca42944de0ca9e549ca3560331ee4a19e77e368e7ce983b9a4edaaa9174bc168"
         }
       ],
       "reviews": [
@@ -698,25 +733,25 @@
       "headword": "hootenanny",
       "target_lexeme": "hootenanny, n. (~ hootnanny, WWI 'body louse / cootie' & derogatory personal epithet senses)",
       "case_section": "4. Doughboy 'Cooties', Personal Epithets, Negative-Polarity Minimizers, and the 1940–1941 Folk Bridge",
-      "short_label": "Jan. 31, 1918 Arthur ('Bugs') Baer WWI 'cootie' original (-14d vs. Sense 1) and July 3, 1918 personal insult (-81y vs. Green's 1999 Sense 3)",
-      "statement": "Primary broadsheet collation of The Evening World (New York, Final Edition, Daily Magazine, January 31, 1918, [p. 11], cols. 2–3, CERT-7400-116) recovers Arthur ('Bugs') Baer's original column 'Lumber Lingerie and Hootnannies' ('A hootnanny is what the soldiers call a cootie')—14 days ahead of Green's February 14, 1918 Nebraska reprint under Sense 1—while Baer's July 3, 1918 Evening World column ('Hooverized Firecrackers For Day Before the 4th', [p. 9], col. 3, CERT-7400-117: 'iron hatted hootnanny' for Kaiser Wilhelm II) and J. C. McMullen's play Turning the Trick (LC deposit October 14, 1920, Act II, p. 31, leaf n32, CERT-7400-118: 'that bolshevik hootenanny') advance Green's July 1999 Sense 3 pejorative human-referent baseline by 81 years.",
-      "rationale": "Both 1918 Evening World columns and McMullen's October 14, 1920 Library of Congress copyright deposit leaf were directly inspected on archival scans, establishing both syncopated <hootnanny> (1918) and canonical four-syllable <hootenanny> (1920) as personal epithets more than three-quarters of a century ahead of Green's 1999 citation.",
+      "short_label": "Jan. 31, 1918 Arthur ('Bugs') Baer WWI 'cootie' original (-14d vs. Green's Sense 1) and 1918–1920 derogatory personal-epithet attestations",
+      "statement": "Primary broadsheet collation of The Evening World (New York, Final Edition, Daily Magazine, January 31, 1918, [p. 11], cols. 2–3, CERT-7400-116) recovers Arthur ('Bugs') Baer's original column 'Lumber Lingerie and Hootnannies' ('A hootnanny is what the soldiers call a cootie')—14 days ahead of Green's February 14, 1918 Evening State Journal and Lincoln (NE) Daily News reprint under Sense 1 ('a bedbug, a body louse')—while Baer's July 3, 1918 Evening World column ('Hooverized Firecrackers For Day Before the 4th', [p. 9], col. 3, CERT-7400-117: 'iron hatted hootnanny' for Kaiser Wilhelm II) and J. C. McMullen's play Turning the Trick (LC deposit October 14, 1920, Act II, p. 31, leaf n32, CERT-7400-118: 'that bolshevik hootenanny') document a 1918–1920 derogatory personal-epithet sense 81 years before Green's July 1999 Sense 3 ('a general term of abuse') benchmark.",
+      "rationale": "Anchors antedating_baseline directly on the exact 14-day same-text Sense 1 advance (Jan. 31, 1918 NY Evening World vs. Feb. 14, 1918 Evening State Journal and Lincoln Daily News), while accurately noting that Green's Sense 3 ('a general term of abuse') carries only a July 1999 Guardian Guide citation ('holiday hootenannies and hedonism') that does not clearly denote a person—so Baer (July 3, 1918) and McMullen (Oct. 14, 1920) establish an unexemplified 1918–1920 personal-epithet usage.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Verified January 31, 1918 original publication and Arthur ('Bugs') Baer authorship for WWI 'cootie' Sense 1 (-14 days), and July 3, 1918 / October 14, 1920 pejorative personal-epithet attestations (-81 years vs. Green's July 1999 Sense 3 baseline).",
+        "establishes": "Verified January 31, 1918 original publication and Arthur ('Bugs') Baer authorship for WWI 'cootie' Sense 1 (14 days ahead of Green's Feb. 14, 1918 Evening State Journal and Lincoln Daily News reprint), alongside unexemplified 1918–1920 derogatory personal-epithet attestations (July 3, 1918 'iron hatted hootnanny' and October 14, 1920 'that bolshevik hootenanny', 81 years prior to Green's July 1999 Sense 3 'a general term of abuse' date).",
         "does_not_establish": "Widespread post-WWI survival of the 'cootie' sense in civilian speech after demobilization.",
         "remaining_uncertainty": "1917–1918 American Expeditionary Forces trench newspapers (such as Stars and Stripes or camp sheets) may preserve late-1917 soldier tokens ahead of Baer's January 31, 1918 New York column."
       },
       "limitations": [
-        "Baer's July 3, 1918 personal epithet uses trisyllabic <hootnanny>, whereas canonical quadrisyllabic <hootenanny> in this personal sense is verified on October 14, 1920 (CERT-7400-118, still 78 years and 9 months earlier than July 1999)."
+        "Green's Sense 3 is glossed 'a general term of abuse' with a sole July 1999 Guardian Guide quotation ('holiday hootenannies and hedonism') that does not clearly denote an individual person; accordingly, antedating_baseline is anchored on the exact 14-day Sense 1 advance (CERT-7400-116), while CERT-7400-117 (1918) and CERT-7400-118 (1920) establish early personal-epithet usage."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -752,35 +787,35 @@
           "ref": "CERT-7400-204",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Verifies Dec. 16, 1922 Shanghai China Press p. 12, col. 2 punning persona 'Miss Ima Hoot Nanny'.",
+          "reason": "Verifies Dec. 16, 1922 Shanghai China Press p. 12, col. 3 punning persona 'Miss Ima Hoot Nanny'.",
           "witness_note": null
         },
         {
           "ref": "CERT-7400-102",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "Records Green's Dictionary of Slang Sense 1 (1918-02-14) and Sense 3 (1999-07) baselines.",
+          "reason": "Records Green's Dictionary of Slang Sense 1 ('a bedbug, a body louse', 1918-02-14 Eve. State Journal and Lincoln Daily News) and Sense 3 ('a general term of abuse', 1999-07 Guardian Guide).",
           "witness_note": null
         }
       ],
       "antedating_baseline": {
         "authority": "Green's Dictionary of Slang (2026)",
-        "entry_and_sense": "hootenanny, n., Sense 3 ('a rustic, an unsophisticated or contemptible person')",
-        "edition_or_revision": "Green's Dictionary of Slang Online (entry xyjcjny, accessed Dec. 2026)",
-        "baseline_date": "1999-07",
-        "baseline_date_precision": "month",
+        "entry_and_sense": "hootenanny, n., Sense 1 ('1. (US) a bedbug, a body louse')",
+        "edition_or_revision": "Green's Dictionary of Slang Online (entry xyjcjny, citing Feb. 14, 1918 Evening State Journal and Lincoln [NE] Daily News)",
+        "baseline_date": "1918-02-14",
+        "baseline_date_precision": "day",
         "source_url_or_ref": "https://greensdictofslang.com/entry/xyjcjny",
         "checked_date": "2026-12-03",
         "comparison_kind": "earliest_reported_by_authority",
-        "advancing_citation_ref": "CERT-7400-117",
-        "attested_date": "1918-07-03",
+        "advancing_citation_ref": "CERT-7400-116",
+        "attested_date": "1918-01-31",
         "attested_date_precision": "day",
-        "computed_advance_display": "81 years",
+        "computed_advance_display": "14 days",
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "dc77149af733fc419029778ceb0ffbf8746caeebee0dd064694b9dd6556dabb3",
+      "content_fingerprint": "7d9987b78203b62dc9e2d5e54e80fd20ad8da6e937864a7ce82c0845956d9052",
       "revision_history": [
         {
           "revision": 1,
@@ -788,6 +823,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
           "content_fingerprint": "dc77149af733fc419029778ceb0ffbf8746caeebee0dd064694b9dd6556dabb3"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "7d9987b78203b62dc9e2d5e54e80fd20ad8da6e937864a7ce82c0845956d9052"
         }
       ],
       "reviews": [
@@ -837,15 +879,15 @@
       "target_lexeme": "hootenanny, n. (~ hootenany, negative-polarity minimizer 'not give/care a hootenanny')",
       "case_section": "4. Doughboy 'Cooties', Personal Epithets, Negative-Polarity Minimizers, and the 1940–1941 Folk Bridge",
       "short_label": "October 19, 1929 Cherry Wilson negative-polarity minimizer ('wouldn't give a hootenany') (-31 calendar years vs. Green's 1960 Sense 4 baseline)",
-      "statement": "Primary periodical inspection of Cherry Wilson's serialized Western novel 'Stormy Dorn [Part Two, Ch. V]' in Street & Smith's Western Story Magazine (Vol. XC, No. 4, October 19, 1929, p. 54, col. 1, leaf n71, CERT-7400-218: '\"Deem knows I wouldn''t give a hootenany what was done with them hills, once the wild boys was gone!\"') establishes the negative-polarity minimizer construction ('not give/care a hootenanny') 31 calendar years ahead of Green's Dictionary of Slang's 1960 Wentworth & Flexner baseline under Sense 4 (and 46 years ahead of its 1975 narrative quotation).",
-      "rationale": "Cover, Table of Contents, and page-level collation of the October 19, 1929 issue verify publication date, authorship ('Wilson, Cherry'), and full sentence syntax, demonstrating how placeholder hootenanny absorbed the minimizer syntax of older American 'not care a hooter' (Bartlett 1859, CERT-7400-311) and 'not give a hoot'.",
+      "statement": "Primary periodical inspection of Cherry Wilson's serialized Western novel 'Stormy Dorn [Part Two, Ch. V]' in Street & Smith's Western Story Magazine (Vol. XC, No. 4, October 19, 1929, p. 54, col. 1, leaf n71, CERT-7400-218: 'Deem knows I wouldn't give a hootenany what was done with them hills, once the wild boys was gone!\"') establishes the negative-polarity minimizer construction ('not give/care a hootenanny') 31 calendar years ahead of Green's Dictionary of Slang's 1960 Wentworth & Flexner DAS dictionary baseline under Sense 4 (and 34 years ahead of its 1963 illustrative quotation cited via 1984 Partridge DSUE).",
+      "rationale": "Cover, Table of Contents, and page-level collation of the October 19, 1929 issue verify publication date, authorship ('Wilson, Cherry'), and full sentence syntax, paralleling the older American minimizer idioms 'I don't care a hooter' (Bartlett 1859, CERT-7400-311) and 'not give a hoot'.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -869,7 +911,7 @@
           "ref": "CERT-7400-102",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "Records Green's Dictionary of Slang Sense 4 ('something of little value; not care/give a hootenanny') baseline at 1960 (Wentworth & Flexner).",
+          "reason": "Records Green's Dictionary of Slang Sense 4 ('nonsense, rubbish, anything insignificant; a euph. for damn n., and used similarly, e.g. I don't give a hootenanny') citing '1960, 1975 Wentworth & Flexner DAS' and '1963 [...] I don't give a hootenanny' (via 1984 Partridge DSUE).",
           "witness_note": null
         },
         {
@@ -889,7 +931,7 @@
       ],
       "antedating_baseline": {
         "authority": "Green's Dictionary of Slang (2026)",
-        "entry_and_sense": "hootenanny, n., Sense 4 ('something of little value; used in negative constructions, e.g. not care/give a hootenanny')",
+        "entry_and_sense": "hootenanny, n., Sense 4 ('nonsense, rubbish, anything insignificant; a euph. for damn n., and used similarly, e.g. I don't give a hootenanny')",
         "edition_or_revision": "Green's Dictionary of Slang Online (entry xyjcjny, citing 1960 Wentworth & Flexner, Dictionary of American Slang)",
         "baseline_date": "1960",
         "baseline_date_precision": "year",
@@ -904,7 +946,7 @@
       },
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "c383624d7b670b538247226410ff70e3602b3a7df678319c47d183f3c5af474b",
+      "content_fingerprint": "1719fe7acb3cef882d69facba6de901c4a5a77aac1b7809e25149d9f604727a2",
       "revision_history": [
         {
           "revision": 1,
@@ -912,6 +954,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
           "content_fingerprint": "c383624d7b670b538247226410ff70e3602b3a7df678319c47d183f3c5af474b"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "1719fe7acb3cef882d69facba6de901c4a5a77aac1b7809e25149d9f604727a2"
         }
       ],
       "reviews": [
@@ -957,15 +1006,15 @@
       "target_lexeme": "hootenanny, n. (entertainment, musical-contraption & Puget Sound folk-party bridge)",
       "case_section": "4. Doughboy 'Cooties', Personal Epithets, Negative-Polarity Minimizers, and the 1940–1941 Folk Bridge",
       "short_label": "1924–1941 novelty-music, Washington school-fete, Texas Jim Lewis 'Hootnanny' contraption, and Jan. 13, 1941 Tacoma WCF folk-show bridge",
-      "statement": "Primary periodical, copyright, and newspaper records trace the two-stage bridge connecting indefinite 'contraption/whatchamacallit' to the folk-revival 'hootenanny': first through 1924–1940 musical titles, Pacific Northwest school socials, and novelty instruments—Marion McKay's Gennett foxtrot 'HOOTENANNY' (Jan. 10, 1924 Xenia Evening Gazette p. 9, col. 2, CERT-7400-206), Finley, Washington's school 'Fun Fete' faction 'Hootenanies' (Feb. 19, 1925 Kennewick Courier-Reporter p. 4, col. 2, CERT-7400-211), Eddie Willis's piano piece 'Rope ''em cowboy; or, Hootenanny' (reg. Aug. 20, 1925 / printed 1926, CERT-7400-213), and Western swing bandleader Texas Jim Lewis's homemade horn, ratchet, dishpan, and washboard contraption named 'Hootnanny' at NYC's Village Barn (Aug. 17, 1940 Henderson Daily Dispatch p. 3, col. 6, CERT-7400-406); and second through Terry Pettus and Hugh DeLacy's July 1940 Seattle Washington Commonwealth Federation monthly fund-raising parties (CERT-7400-108), contemporaneously verified in The Tacoma Times (Jan. 13, 1941, p. 6, col. 4, 'Hootenannys'' Show In Tacoma Jan. 18' emceed by Terry Pettus at Swiss Hall under WCF and Washington New Dealer auspices, CERT-7400-407).",
-      "rationale": "Combining the 1925 Benton County, Washington school 'Fun Fete' witness, the August 1940 Texas Jim Lewis musical-contraption notice, Pettus and DeLacy's firsthand letters in JEMF Quarterly (Summer 1980, p. 96, leaf n101), and the January 13, 1941 Tacoma Times show notice supplies primary newsprint verification of the Puget Sound institutional bridge immediately before Woody Guthrie and Pete Seeger carried the word east in 1941.",
+      "statement": "Primary periodical, copyright, and newspaper records illuminate both contextual 1924–1940 musical/social associations and the direct 1940–1941 Puget Sound adoption of 'hootenanny' for a folk-music gathering: contextual precursors show the word applied to popular musical titles, a Pacific Northwest school social faction, and a novelty percussion rig—Marion McKay and his Greystone Orchestra's Gennett recording 'HOOTENANNY' (Jan. 10, 1924 Xenia Evening Gazette p. 9, col. 2, CERT-7400-206), Finley, Washington's school 'Fun Fete' faction 'Hootenanies' (Feb. 19, 1925 Kennewick Courier-Reporter p. 4, col. 2, CERT-7400-211), Eddie Willis's piano piece 'Rope 'em cowboy; or, Hootenanny' (reg. Aug. 20, 1925 / printed 1926, CERT-7400-213), and Western swing bandleader Texas Jim Lewis's homemade horn, ratchet, dishpan, and washboard contraption named 'Hootnanny' during his 'recent years' NYC Village Barn residency (retrospectively reported Aug. 17, 1940 in Henderson Daily Dispatch p. 3, col. 6, postdating the July 25, 1940 Seattle ad, CERT-7400-406)—while Terry Pettus directly attributed his July 1940 Seattle Washington Commonwealth Federation monthly fundraiser title to his youth recollection of southern Indiana oral 'Hootenanny' for an unplanned party (CERT-7400-108), contemporaneously verified in The Tacoma Times (Jan. 13, 1941, p. 6, col. 4, 'Hootenannys' Show In Tacoma Jan. 18', CERT-7400-407).",
+      "rationale": "Distinguishes Terry Pettus's direct stated source for the July 1940 Seattle WCF event name (southern Indiana oral 'unplanned party' usage recalled in JEMF Quarterly, Summer 1980, p. 96, CERT-7400-108) from parallel 1924–1940 musical/social print witnesses (CERT-7400-206, 211, 213, 406) that illustrate cultural association with music and socials without implying a direct causal chain to Pettus, while confirming Puget Sound institutional touring in the January 13, 1941 Tacoma Times (CERT-7400-407).",
       "type": "semantic",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1038,7 +1087,7 @@
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "1ad692c4a64de1c96673f7b8ca97b5f85cee1e820facb3d9f7201a0e5422c81a",
+      "content_fingerprint": "6ac5cc666d0ec3047164fde4c5fda339a3988bda698b2a4de4d10f9ca58eb808",
       "revision_history": [
         {
           "revision": 1,
@@ -1046,6 +1095,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
           "content_fingerprint": "1ad692c4a64de1c96673f7b8ca97b5f85cee1e820facb3d9f7201a0e5422c81a"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "6ac5cc666d0ec3047164fde4c5fda339a3988bda698b2a4de4d10f9ca58eb808"
         }
       ],
       "reviews": [
@@ -1099,19 +1155,19 @@
       "target_lexeme": "hootenanny, n. (morphological and prosodic origin)",
       "case_section": "5. Etymological Synthesis, Refutation of Scots Hogmanay, and the Trap A–C Mirage Shield",
       "short_label": "Endogenous North American expressive placeholder compound ([hoot- + interfix -e-/-a-/-in'- + hypocoristic -nanny/-annie])",
-      "statement": "Convergent dialectal, morphological, and prosodic evidence indicates that hootenanny (~ hootenany, hootnanny, hoot-nanny, hootin'-anny) was coined endogenously in late-nineteenth-century North American (Western Pennsylvania / Ohio Valley / Inland North-Midland) speech by compounding dismissive interjectional and dialectal nominal hoot (Jamieson 1880 [1825] Vol. II, p. 613 HOOT, HOUT, HOWTS, CERT-7400-301; Century Dictionary c. 1895 Vol. IV, p. 2880 hoot-toot, CERT-7400-316; cf. Cornish HOOT 'affair, concern' in Wright EDD 1902 Vol. III, p. 227, CERT-7400-303) with hypocoristic female-name coda -nanny / -annie (directly paralleled by British dialect compound NAB-NANNY 'a louse', Wright EDD 1903 Vol. IV, p. 218, CERT-7400-304) mapped onto the trochaic quadrisyllabic American placeholder template (thingemajig Garrett 1890 CERT-7400-306; thingumajig, rigamajig, doojohnny, doo-funny Pound 1905 CERT-7400-307; maritime gadjet/timmey-noggy Brown 1886 CERT-7400-305 & Navy gadget Harvey 1914 CERT-7400-309).",
-      "rationale": "Every constituent stem, hypocoristic -nanny compound model (including NAB-NANNY 'louse' = 1918 soldier hootnanny 'cootie'), and personal-name-coda placeholder parallel (doojohnny) is verified on pre-1906 primary scans, while the 1848–1905 British/Scots negative ceiling rules out a ready-made Old World compound.",
+      "statement": "Convergent dialectal, morphological, and prosodic evidence indicates that hootenanny (~ hootenany, hootnanny, hoot-nanny, hootin'-anny) was coined endogenously in late-nineteenth-century North American (Western Pennsylvania / Ohio Valley / Inland North-Midland) speech by compounding dismissive interjectional and dialectal nominal hoot (Jamieson 1880 [1825] Vol. II, p. 613 HOOT, HOUT, HOWTS, CERT-7400-301; Century Dictionary c. 1895 Vol. IV, p. 2880 hoot-toot, CERT-7400-316; cf. Cornish HOOT 'affair, concern' in Wright EDD 1902 Vol. III, p. 227, CERT-7400-303) with an analytical hypocoristic personal-name/expressive coda -nanny / -annie (structurally paralleled by East Anglian NAB-NANNY 'a louse', Wright EDD 1903 Vol. IV, p. 218, CERT-7400-304, and trisyllabic American coda parallels doojohnny and doo-funny alongside syncopated trisyllabic hootnanny in Pound 1905, CERT-7400-307), matching the four-syllable trochaic placeholder template of thingemajig (Garrett Aug. 1890, CERT-7400-306), thingumajig and rigamajig (Pound 1905, CERT-7400-307), and maritime timmey-noggy (Brown 1886, CERT-7400-305; cf. Navy gadget Harvey 1914, CERT-7400-309).",
+      "rationale": "Constituent hoot/hoot-toot, the [stem + -nanny] louse parallel NAB-NANNY (where reading -nanny as hypocoristic Nanny/Ann is an analytical morphological inference not stated by Wright), trisyllabic personal-name-coda placeholders (doojohnny, doo-funny), and quadrisyllabic rhythmic parallels (thingemajig, thingumajig, rigamajig, timmey-noggy) are all verified on pre-1906 scans, while the 1848–1921 negative dictionary survey shows no pre-1906 British or Scottish lexicographical record of the compound—favoring endogenous North American formation while leaving unrecorded oral British dialectal input theoretically possible.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Pre-1906 primary-scan existence of dismissive hoot/hoot-toot, hypocoristic [stem + -nanny] compounding (NAB-NANNY), and the American trochaic quadrisyllabic placeholder template (thingumajig, rigamajig, doojohnny).",
+        "establishes": "Pre-1906 primary-scan existence of dismissive hoot/hoot-toot, regional [stem + -nanny] louse compounding (NAB-NANNY, with hypocoristic Nanny/Ann interpretation noted as analytical inference), four-syllable American placeholders (thingemajig, thingumajig, rigamajig, timmey-noggy), and trisyllabic personal-name/expressive coda placeholders (doojohnny, doo-funny).",
         "does_not_establish": "Direct metalinguistic documentation of the initial oral coining event prior to R. T. Wiley's 1906 Sim Greene.",
         "remaining_uncertainty": "A late-nineteenth-century Western Pennsylvania or Ohio Valley dialect glossary or folklore notebook explicitly commenting on hootenanny before 1906 would elevate the derivation from partially_supported to supported."
       },
@@ -1182,7 +1238,7 @@
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "98ededf294bb44eaa4d4a48ea060f04da15fd38e068ccd5d23f1000a35e1907c",
+      "content_fingerprint": "b9eb918aee1a226a0a67b3462efe5d8e9ac87d16008096797e440008d1c463d6",
       "revision_history": [
         {
           "revision": 1,
@@ -1190,6 +1246,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
           "content_fingerprint": "98ededf294bb44eaa4d4a48ea060f04da15fd38e068ccd5d23f1000a35e1907c"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "b9eb918aee1a226a0a67b3462efe5d8e9ac87d16008096797e440008d1c463d6"
         }
       ],
       "reviews": [
@@ -1243,19 +1306,19 @@
       "target_lexeme": "hootenanny, n. (falsified Scots Hogmanay etymology)",
       "case_section": "5. Etymological Synthesis, Refutation of Scots Hogmanay, and the Trap A–C Mirage Shield",
       "short_label": "Refutation of the Scots Hogmanay ('New Year's Eve') folk etymology via phonology and 34-year semantic priority of the 'gadget' sense",
-      "statement": "Primary collation of John Jamieson's Etymological Dictionary of the Scottish Language (1st ed., 1808, Vol. I, sig. [4P2v], leaf n673, col. 2, CERT-7400-302: 'HOGMANAY, HOGMENAY, s. 1. The name appropriated by the vulgar to the last day of the year, S.') against the 1906–1941 American attestation timeline refutes the widespread folk derivation of hootenanny from Scots Hogmanay: Hogmanay (/ˌhɔɡməˈneː/, K-M-N) lacks medial /t/ (H-T-N-N) and initial trochaic stress, never signified a mechanical implement or placeholder, and shares no festive overlap until July 1940—thirty-four years after American hootenanny is attested strictly for oven-peels, stake-pullers, automobiles, Linotype parts, and body lice.",
-      "rationale": "Establishing the unbroken 1906–1939 non-festive placeholder/contraption chronology alongside Pettus and DeLacy's explicit July 1940 Seattle party naming account removes the sole semantic premise on which the Hogmanay conjecture rested.",
+      "statement": "Primary collation of John Jamieson's Etymological Dictionary of the Scottish Language (1st ed., 1808, Vol. I, sig. [4P2v], leaf n673, col. 2, CERT-7400-302: Sense 1 'last day of the year' and Sense 2 'entertainment given to a visitor on this day; or to a gift conferred...') against the 1906–1941 American print timeline weighs decisively against the popular folk derivation of hootenanny from Scots Hogmanay: Hogmanay (/hɔɡməˈneː/, consonant sequence /h-ɡ-m-n/ with final stress) diverges sharply from hootenanny (/ˈhuːtənæni/, /h-t-n-n/ with initial stress), never signified a mechanical implement or placeholder, and lacks any documented link across the 1906–1939 American print record—where verified print attestations denote oven-peels (1906), stake-pullers (1911), automobiles (1911), typesetting-machine parts (1913), and body lice (1918) prior to the July 1940 Seattle party print debut (noting Terry Pettus's retrospective recollection of pre-1940 southern Indiana oral 'unplanned party' usage in CERT-7400-108).",
+      "rationale": "Combines explicit phonemic comparison (/h-ɡ-m-n/ + final stress vs. /h-t-n-n/ + initial stress), full acknowledgment of Jamieson's Sense 1–2 New Year's Eve / visitor-entertainment glosses, and the 1906–1939 non-festive American print record (while transparently acknowledging Pettus's retrospective oral recollection in CERT-7400-108).",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Chronological, phonological, and semantic incompatibility between Scots Hogmanay ('New Year's Eve') and pre-1940 American placeholder hootenanny.",
+        "establishes": "Phonological distance (/hɔɡməˈneː/ with /h-ɡ-m-n/ and final stress vs. /ˈhuːtənæni/ with /h-t-n-n/ and initial stress), lack of documented transmission, and exclusively non-festive 1906–1939 American print attestations (implements, contraptions, automobiles, typesetting parts, body lice, and insults), weighing strongly against deriving hootenanny from Scots Hogmanay (while noting Terry Pettus's retrospective recollection of pre-1940 southern Indiana oral 'unplanned party' usage in CERT-7400-108).",
         "does_not_establish": "Exact identity of the first post-1940 popular writer to print the Hogmanay folk conjecture.",
         "remaining_uncertainty": "None material to the etymology of hootenanny."
       },
@@ -1266,7 +1329,7 @@
           "ref": "CERT-7400-302",
           "relationship": "contradicts",
           "directness": "direct",
-          "reason": "Verifies Jamieson 1808 Vol. I, sig. [4P2v] ('HOGMANAY, HOGMENAY, s. 1. The name appropriated by the vulgar to the last day of the year'), confirming K-M-N skeleton and strictly calendrical semantics.",
+          "reason": "Verifies Jamieson 1808 Vol. I, sig. [4P2v] ('HOGMANAY, HOGMENAY, s. 1. The name appropriated by the vulgar to the last day of the year, S. [...] 2. The entertainment given to a visitor on this day; or to a gift conferred...'), documenting /h-ɡ-m-n/ consonantism and New Year's Eve calendrical/hospitality-gift senses.",
           "witness_note": null
         },
         {
@@ -1296,12 +1359,33 @@
           "directness": "direct",
           "reason": "Corroborates the Jan. 13, 1941 Tacoma WCF / Terry Pettus 'Hootenannys' entertainment show.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-7400-112",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Establishes Sept. 8, 1911 Arizona 'Hoot Nanny' automobile usage within the pre-1940 non-festive print record.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-7400-113",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Establishes Aug. 16, 1913 Oklahoma 'hootenany' typesetting-machine mechanism usage.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-7400-116",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Establishes Jan. 31, 1918 WWI soldier 'hootnanny' ('cootie / body louse') usage.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "90abd0911571dfb31232553e5e08ae7f4752b621b59113a50c783db7bdca3636",
+      "content_fingerprint": "2b77d843237cff803b55269de785bf2a11ffca7624a0b395140637bfe35f2ddd",
       "revision_history": [
         {
           "revision": 1,
@@ -1309,6 +1393,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
           "content_fingerprint": "90abd0911571dfb31232553e5e08ae7f4752b621b59113a50c783db7bdca3636"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "2b77d843237cff803b55269de785bf2a11ffca7624a0b395140637bfe35f2ddd"
         }
       ],
       "reviews": [
@@ -1356,15 +1447,15 @@
       "target_lexeme": "hootenanny, n. (forensic quarantine of eleven pre-1910 Trap A–C mirages)",
       "case_section": "5. Etymological Synthesis, Refutation of Scots Hogmanay, and the Trap A–C Mirage Shield",
       "short_label": "Forensic quarantine of eleven Trap A–C pre-1910 mirages (1862–1898 OCR ghosts, 1909 '*Hoton Annie', and 1964–1967 yearbooks/clippings misindexed as 1870–1907)",
-      "statement": "High-resolution page-scan and masthead/copyright collation falsifies eleven deceptive search hits that masquerade as pre-1910 attestations in Google Books, Internet Archive, GDELT, and Chronicling America: four Trap B OCR/word-boundary ghosts—Jan. 2, 1862 Philadelphia Press p. [2], col. 5 (printed lowercase 'lieutenancy' twice, CERT-7400-408), Dec. 1, 1876 New York Herald p. 10, col. 6 (cross-line shipping wrap 'Boston; / Annie E Glover', CERT-7400-409), Ellen Haile's Three Brown Boys (c. 1884 Cassell & Co., Ltd. issue of 1879 plates, p. 126, '\"I hate nannie-goats!\"', CERT-7400-410), and Sept. 14, 1898 Deseret Evening News p. 2, col. 4 ('Democratic Watchword—Energy, Efficiency, Economy.', CERT-7400-411); one Trap C inverted personal name in the 1909–10 Durham, N.C. Directory p. (174) ('*Hoton Annie, h 410 Grant', CERT-7400-412); and six Trap A 1964–1967 college yearbooks and Lincoln clipping folders misindexed under 1870–1907 serial/collection start dates (UMass Index 1964 & 1967 as '1870', CERT-7400-413, 414; Illinois Illio 1967 as '1895', CERT-7400-415; Meredith Oak Leaves 1964 & 1966 as '1904', CERT-7400-416, 417; and Francis Whiting Hatch's Feb. 10, 1964 Christian Science Monitor clipping in a '1907' Lincoln folder, CERT-7400-418).",
-      "rationale": "Blind Pass 2 Red-Team inspection remediated nine IA BookReader leaf-offset URLs across CERT-7400-408..418, disproved Pass 1's uninspected conjectures ('Botou Annic' on 409 and 'Democratic Harmony Watchword' on 411) directly from 100% IIIF page ink, tightened Haile's Cassell reprint to c. 1884 on 410, and recovered the exact Feb. 10, 1964 Christian Science Monitor masthead and Francis Whiting Hatch byline on 418.",
+      "statement": "High-resolution page-scan and masthead/copyright collation falsifies eleven deceptive search hits that masquerade as pre-1910 attestations in Google Books, Internet Archive, GDELT, and Chronicling America: four Trap B OCR/word-boundary ghosts—Jan. 2, 1862 Philadelphia Press p. [2], col. 5 (printed lowercase 'lieutenancy' twice, CERT-7400-408), Dec. 1, 1876 New York Herald p. 10, col. 6 (cross-line shipping wrap 'Boston; / Annie E Glover', CERT-7400-409), Ellen Haile's undated Three Brown Boys reprint (c. 1884 [not before May 1883] 'Cassell & Company, Limited' issue of 1879 Dunham copyright plates with 1884 rear ad catalog, p. 126, '\"I hate nannie-goats!\"', CERT-7400-410), and Sept. 14, 1898 Deseret Evening News p. 2, col. 4 ('Democratic Watchword—Energy, Efficiency, Economy.', CERT-7400-411); one Trap C inverted personal name in the 1909–10 Durham, N.C. Directory p. (174) ('*Hoton Annie, h 410 Grant', CERT-7400-412); and six Trap A 1964–1967 college yearbooks and Lincoln clipping folders carrying verified Internet Archive item-level metadata 'date' fields of '1870', '1895', '1904', and '1907' (archive.org/metadata/{id}/metadata, bibliographically reflecting Vol. 1 serial founding-year or collection start-date catalog inheritance: UMass Index 1964 & 1967 with date='1870', CERT-7400-413, 414; Illinois Illio 1967 with date='1895', CERT-7400-415; Meredith Oak Leaves 1964 & 1966 with date='1904', CERT-7400-416, 417; and Francis Whiting Hatch's Feb. 10, 1964 Christian Science Monitor clipping in a date='1907' Lincoln folder, CERT-7400-418).",
+      "rationale": "Collates directly verified Internet Archive item-level metadata 'date' fields ('1870', '1895', '1904', '1907') against the physical 1964–1967 yearbook title, copyright, and dedication leaves (explaining the 60-to-97-year offsets via Vol. 1 serial founding-year catalog inheritance), documents the approximate c. 1884 (post-May 1883) reprint window of Haile's undated Three Brown Boys from its 'Cassell & Company, Limited' title leaf (incorporated May 1883), 1879 Dunham copyright verso, and 1884 rear publisher's advertisement, and verifies native broadsheet ink across all four Trap B OCR ghosts.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1395,7 +1486,7 @@
           "ref": "CERT-7400-410",
           "relationship": "contradicts",
           "directness": "direct",
-          "reason": "Proves Ellen Haile's c. 1884 [cop. 1879] Three Brown Boys p. 126 [leaf n144] prints '\"I hate nannie-goats!\"'.",
+          "reason": "Proves Ellen Haile's undated c. 1884 [not before May 1883 'Cassell & Company, Limited' incorporation; 1879 Dunham copyright verso + 1884 rear ad catalog] Three Brown Boys reprint p. 126 [leaf n144] prints '\"I hate nannie-goats!\"'.",
           "witness_note": null
         },
         {
@@ -1416,49 +1507,49 @@
           "ref": "CERT-7400-413",
           "relationship": "contradicts",
           "directness": "direct",
-          "reason": "Proves '1870' index1964univ hit is p. 278 [leaf n281] of UMass Amherst's Index 1964.",
+          "reason": "Proves IA metadata date='1870' on index1964univ is p. 278 [leaf n281] of UMass Amherst's Index 1964 (title leaf n5).",
           "witness_note": null
         },
         {
           "ref": "CERT-7400-414",
           "relationship": "contradicts",
           "directness": "direct",
-          "reason": "Proves '1870' index1967univ hit is p. 156 [leaf n157] of UMass Amherst's Massachusetts Index 1967.",
+          "reason": "Proves IA metadata date='1870' on index1967univ is p. 156 [leaf n157] of UMass Amherst's Massachusetts Index 1967 (copyright leaf n4).",
           "witness_note": null
         },
         {
           "ref": "CERT-7400-415",
           "relationship": "contradicts",
           "directness": "direct",
-          "reason": "Proves '1895' illio1967univ hit is p. 637 [leaf n640] of the University of Illinois Illio 1967.",
+          "reason": "Proves IA metadata date='1895' on illio1967univ is p. 637 [leaf n640] of the University of Illinois Illio 1967 (leaves n5–n6).",
           "witness_note": null
         },
         {
           "ref": "CERT-7400-416",
           "relationship": "contradicts",
           "directness": "direct",
-          "reason": "Proves '1904' oakleaves1964bapt hit is p. 122 [leaf n137] of Meredith College's 1964 Oak Leaves.",
+          "reason": "Proves IA metadata date='1904' on oakleaves1964bapt is p. 122 [leaf n137] of Meredith College's 1964 Oak Leaves.",
           "witness_note": null
         },
         {
           "ref": "CERT-7400-417",
           "relationship": "contradicts",
           "directness": "direct",
-          "reason": "Proves '1904' oakleaves1966bapt hit is p. 58 [leaf n61] of Meredith College's Oak Leaves 1966.",
+          "reason": "Proves IA metadata date='1904' on oakleaves1966bapt is p. 58 [leaf n61] of Meredith College's Oak Leaves 1966 (dedication leaf n8).",
           "witness_note": null
         },
         {
           "ref": "CERT-7400-418",
           "relationship": "contradicts",
           "directness": "direct",
-          "reason": "Proves '1907' reminiscenceshartzhazlinc hit is Francis Whiting Hatch's Feb. 10, 1964 Christian Science Monitor clipping [leaf n37].",
+          "reason": "Proves IA metadata date='1907' on reminiscenceshartzhazlinc is Francis Whiting Hatch's Feb. 10, 1964 Christian Science Monitor clipping [leaf n37].",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "928c5705177675ab791adc8fe9e60684c613c28a5307c660ff3d53bdbfdf7e41",
+      "content_fingerprint": "2c5a08c7e26a322912df44076a828d7a4fee272c5ae557c1e31c9dda64d35baf",
       "revision_history": [
         {
           "revision": 1,
@@ -1466,6 +1557,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification.",
           "content_fingerprint": "928c5705177675ab791adc8fe9e60684c613c28a5307c660ff3d53bdbfdf7e41"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "2c5a08c7e26a322912df44076a828d7a4fee272c5ae557c1e31c9dda64d35baf"
         }
       ],
       "reviews": [

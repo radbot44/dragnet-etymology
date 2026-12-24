@@ -6,7 +6,7 @@
   "headword": "Isle of Dogs",
   "publication_status": "working_paper",
   "publication_status_note": "Open working paper; primary-source citations and composite proof scans verified through DRAgNEt two-pass Proposer and Red-Team audit.",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-23",
   "prior_art_baselines": {
     "wiktionary": "Unknown, but many theories have been proposed (https://en.wiktionary.org/wiki/Isle_of_Dogs)",
     "earliest_known_attestation": "1520-10-02 (Letters and Papers of Henry VIII, Vol. III, Pt. I, 1867, No. 1009, p. 372)",
@@ -154,7 +154,7 @@
       "linguistic_note": "Foundational 1520 baseline witness (calendaring TNA E 36/11, f. 117v, MS 'lynge in at doke at theille of dogges afor depford xd'): proves that 'the Isle of Dogs' entered written English specifically as a naval outfitting and careening dock opposite Deptford Pound during the March–October 1520 Calais Channel fleet mobilization ('Grette Barke', 'Lesse Barke', 'Kateryn Plesaunce' on p. 370), simultaneously falsifying the 'Isle of Docks' corruption myth because generic 'in dock' and proper 'at the Isle of Dogs' co-occur side-by-side in the same clause.",
       "analysis_notes": "Red-Team Audit (9900-RT1): Visually inspected title leaf n4, title verso n5, signed leaves n824 (p. 369, sig. 'A A') and n826 (p. 371, sig. 'A A 2'), item-start leaf n825 (p. 370, '2 Oct. 1009. SHIPPING. R. O.'), and target leaf n827 (p. 372) from Robarts University of Toronto copy letterspaperspt103greauoft. Trap A verified: IA metadata gives series-start range '1862-1932' (catalog_year 1862), whereas title leaf n4 prints '1867.' Verified octavo gathering collation sig. [2A2v] from printed A A (p. 369) and A A 2 (p. 371), and confirmed exact diplomatic ink on p. 372 line 6–9, including italicized ship names and monetary abbreviations and unspaced '12 Hen.VIII.,' in lead type. Independently rebuilt 2400x1650 RGB WebP proof plate CERT-10000-111.webp.",
       "scan": {
-        "hosted_path": "/scans/isle-of-dogs/CERT-10000-111.d9d1928d46557cd131c06fda8e676b6a756833f6e1d47268039e421c999eae82.webp",
+        "hosted_path": "/scans/isle-of-dogs/CERT-10000-111.229bbabe3ea9312ec7fc85b2c57f5b45fed35b611db9d7bbb6ca6f5762219e31.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1867; US public domain."
       }
@@ -187,7 +187,7 @@
       "linguistic_note": "Confirms that five years after the 1520 baseline witness, 'the Isle of Dogs' remained a working Deptford Dockyard careening station paired directly with 'Deptford Stronde' (with a second occurrence higher on the same page at f. 64, 'upon the east side of the Isle of Dogs', proving directional orientation around a riverine island/eyot rather than an inland marsh manor).",
       "analysis_notes": "Red-Team Audit (9900-RT1): Visually inspected title leaf n6, signed leaves n762 (p. 753, sig. '3 B') and n764 (p. 755, sig. '3 B 2'), item-start leaf n770 (p. 761), and target leaf n771 (p. 762) from Robarts University of Toronto copy letterspaperspt104greauoft. Caught and remediated THREE major Pass 1 errors: (1) DATE FIX ('1525-04-22' -> '1525-10-22'): Pass 1 defaulted sort_date to 22 April 1525 (regnal day 1 of 17 Hen. VIII), whereas inspection of p. 761 (leaf n770) proves that No. 1714 ('1714. SHIPS.') is explicitly calendared under '22 Oct. 17 Hen. VIII.' (22 October 1525); (2) 16-LINE SILENT SPLICE ELIMINATED (Trap B): Pass 1's verbatim_quote ('upon the east side of the Isle of Dogs, [which must be calked from] the kele upward without board and within overlopp . . . . The Great Nicholas...') misused Cotton MS fire-damage dots (printed as 'within overlopp . . . .; [and the same] must be done...') to conceal an unindicated 16-line jump skipping the rest of the f. 64 paragraph plus two intervening paragraphs on the Mary Rose and John Baptist/Barbara; replaced with the completely unbroken, undamaged bottom paragraph on p. 762 ('The Great Nicholas, 400 tons, at Deptford Stronde... The Mary George, 250, at the Isle of Dogs, must be calked and searched for worm holes.'), while showing BOTH p. 762 loci on proof plate CERT-10000-113.webp; and (3) collated octavo signature sig. [3B5v] from signed leaves 3 B (p. 753) and 3 B 2 (p. 755) and noted marginal 'f. 64.' alongside 'Otho, E. IX. 64 b.' Independently rebuilt 2400x1650 RGB WebP proof plate CERT-10000-113.webp.",
       "scan": {
-        "hosted_path": "/scans/isle-of-dogs/CERT-10000-113.e93856b851617e8705480fd3ae4552f42ec014873ffc84c77f8e60371bebf959.webp",
+        "hosted_path": "/scans/isle-of-dogs/CERT-10000-113.95296d59946315b3baae62573883c571d66b7416f59a9d4c1ea4bc61ca17e869.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1870; US public domain."
       }
@@ -385,7 +385,7 @@
       "linguistic_note": "Crucial Elizabethan cartographic witness combining innovative etymologizing <Iſle> (with silent <s> after French isle) and single-<g> plural/genitive <doges> modifying Middle/Early Modern English <ferm> ('farm, leased marshland Grange'). Rather than labeling the entire peninsula as an island, Norden's 1593 copperplate attaches the name specifically to the embanked marsh farmstead ('Iſle of doges ferm', marked with a single-dot hamlet/farm symbol) inside the Thames loop south of Limehouse.",
       "analysis_notes": "Red-Team Audit (9900-RT2): Visually collated engraved title leaf n0 ('Anno 1593 / Pieter Vanden Keere ſculp: 1593.'), Advocates Library duplicate stamp on leaf n2, undated Burghley epistle on leaf n4 (resetting unprinted June sort_date 1593-06-01 -> 1593-01-01), and map halves n19–n20. Noted IA collection-prefix misfiling under 'early-english-books-1641-1700' despite 1593 STC 18635 imprint. Eliminated forbidden '...' splice in verbatim_quote by transcribing the complete unbroken 14-item legend cartouche, added adjacent 'Charleton', and restored engraved long-ſ in 'Limehowſe', 'diſtinguiſhing', and 'deſcripſit'.",
       "scan": {
-        "hosted_path": "/scans/isle-of-dogs/CERT-10000-202.1b3a99f80d2e10daf5ce93cfffd1aee9a8a7aa095e8e90a4c9ea8c541d2d0caa.webp",
+        "hosted_path": "/scans/isle-of-dogs/CERT-10000-202.37465380f19a840fe84801fd165fdd32f3048c945d188a6bd881a5d3f45e8897.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1593; US public domain."
       }
@@ -675,14 +675,14 @@
       "source_url": "https://archive.org/details/camdenhollandbritain/page/n446/mode/1up",
       "source_archive": "Internet Archive",
       "page_and_column": "p. 437, sig. Oo1r [section D, running header 'MIDLESEX.'], ll. 28–32 & right-margin gloss [leaf n446]",
-      "verbatim_quote": "* From London, the Tamis watering Redcliff, ſo called of the Red-cliffe, a prety fine towne and dwelling place of ſailers, as hee fetcheth almoſt a round compaſſe with a great winding reach, taketh into him the River Lea at the Eaſt bound of this County, when it hath collected his divided ſtreame and cheriſhed fruitfull marſh-medowes. Vpon which there ſtandeth nothing in this ſide worth the ſpeaking of. [* Or Beyond Radcliffe. Iſle of Dogs]",
+      "verbatim_quote": "* From London, the Tamis watering Redcliff, ſo called of the Red-cliffe, a prety fine towne and dwelling place of ſailers, as hee fetcheth almoſt a round compaſſe with a great winding reach, taketh into him the River Lea at the Eaſt bound of this County, when it hath collected his divided ſtreame and cheriſhed fruitfull marſh-medowes. Upon which there ſtandeth nothing in this ſide worth the ſpeaking of. [* Or Beyond Radcliffe. Iſle of Dogs]",
       "catalog_year": 1610,
       "masthead_year": 1610,
       "masthead_date_verified": true,
-      "linguistic_note": "Authoritative Jacobean chorographical benchmark: Holland's body text translates Camden's Latin description of the great winding Thames loop between Ratcliffe ('Redcliff') and the Lea ('fruitfull marſh-medowes. Vpon which there ſtandeth nothing in this ſide worth the ſpeaking of'), while anchoring the vernacular toponym in the printed right margin as <Iſle of Dogs> (with etymologizing <Iſle> alongside title-page <Ilands>). Notably, Camden—like Stow—offers zero royal-kennel etymology and explicitly testifies that nothing of note stood on that marsh bank.",
-      "analysis_notes": "Red-Team Audit (9900-RT2): Visually collated recto title leaf n6 ('Londini, Impenſis Georgii Biſhop & Ioannis Norton. M. DC. X.') and target leaf n446 (p. 437, signed 'Oo' = sig. Oo1r, catchword 'ESSEX.'). Corrected full-page line numbers from 'll. 23–28' to 'll. 28–32' (5 lines following 6 Latin verse + 11 English verse + 10 prose lines), fixed modernized initial 'Upon' to printed 'Vpon', and restored 11 flattened long-ſ characters in the body text to match marginal 'Iſle of Dogs'.",
+      "linguistic_note": "Authoritative Jacobean chorographical benchmark: Holland's body text translates Camden's Latin description of the great winding Thames loop between Ratcliffe ('Redcliff') and the Lea ('fruitfull marſh-medowes. Upon which there ſtandeth nothing in this ſide worth the ſpeaking of'), while anchoring the vernacular toponym in the printed right margin as <Iſle of Dogs> (with etymologizing <Iſle> alongside title-page <Ilands>). Notably, Camden—like Stow—offers zero royal-kennel etymology and explicitly testifies that nothing of note stood on that marsh bank.",
+      "analysis_notes": "Red-Team Audit (9900-RT2): Visually collated recto title leaf n6 ('Londini, Impenſis Georgii Biſhop & Ioannis Norton. M. DC. X.') and target leaf n446 (p. 437, signed 'Oo' = sig. Oo1r, catchword 'ESSEX.'). Corrected full-page line numbers from 'll. 23–28' to 'll. 28–32' (5 lines following 6 Latin verse + 11 English verse + 10 prose lines), verified printed rounded capital 'U' in 'Upon' after 'marſh-medowes.', and restored 11 flattened long-ſ characters in the body text to match marginal 'Iſle of Dogs'.",
       "scan": {
-        "hosted_path": "/scans/isle-of-dogs/CERT-10000-210.d09f2d2fb066367ab806ef494821622b6d192520928f27c7a4e63c1f7e8d2b32.webp",
+        "hosted_path": "/scans/isle-of-dogs/CERT-10000-210.b644d3be67fa670c83218cb5f895c53a45f9b427b3950cc29d63523133dcff14.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1610; US public domain."
       }
@@ -1141,10 +1141,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1742,
       "masthead_year": 1742,
-      "linguistic_note": "Attests italic 'Iſle of Dogs' in standard geographical prose ('from Poplar, croſs the Iſle of Dogs, and over the Thames, to the Lower Water-gate at Deptford'), exhibiting prepositional 'croſs' (aphetic 'across' with medial long-s + terminal short s) and intra-paragraph hyphenation variation between 'Lime-houſe' (l. 2) and 'Limehouſe' (l. 14).",
+      "linguistic_note": "Attests italic 'Iſle of Dogs' in standard geographical prose ('from Poplar, croſs the Iſle of Dogs, and over the Thames, to the Lower Water-gate at Deptford'), exhibiting prepositional 'croſs' (aphetic 'across' with medial long-s + terminal short s) and intra-paragraph hyphenation variation between 'Lime-houſe' (l. 2) and 'Limehouſe' (l. 13).",
       "analysis_notes": "Pass 2 Blind Red-Team Audit (9900-RT3): Preserved attestation. Collated Getty Research Institute copy Vol. II title leaf (leaf n4, 3rd ed., 7-bookseller syndicate headed by J. Osborn, M.DCC.XLII = 1742) and target leaf n96 (p. 91). Red-Team remediations: (1) corrected gathering signature from 'sig. [E6r]' (a 4-leaf octavo-for-duodecimo collation error: leaf n88, p. 83 in Berks., is explicitly signed 'E 6'!) to 'sig. [E10r]' in duodecimo 12s (gathering E = pp. 73–96, signed E–E6 on pp. 73, 75, 77, 79, 81, 83); and (2) restored diplomatic 2-line drop-cap typography 'HAving ended' at paragraph opening on p. 91.",
       "scan": {
-        "hosted_path": "/scans/isle-of-dogs/CERT-10000-303.c9fedc01dc3b5172e90e6e4f88466e53f3577a22dcf7290b49d052e1cf68e98c.webp",
+        "hosted_path": "/scans/isle-of-dogs/CERT-10000-303.c9cfadfa83215bfc0fcb9cf04a4539426d2dee1671a0a88af6d91b7666688727.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1742; US public domain."
       }
@@ -1177,7 +1177,7 @@
       "human_verified_date": null,
       "external_recognition": null,
       "scan": {
-        "hosted_path": "/scans/isle-of-dogs/CERT-10000-412.3b013a146892c7ab08d5334691c54e5307e20b5ca4293bd257b714b862ff8c48.webp",
+        "hosted_path": "/scans/isle-of-dogs/CERT-10000-412.8b90f2c6c9706714b016e1dcdd88043c1bce4c67690c041cc5ece20f7a52cf27.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1745; US public domain."
       }
@@ -1540,7 +1540,7 @@
       "linguistic_note": "Highlights the geographical misnomer whereby '\"isle\" and \"island\" appear to have been bestowed on many places not geographically entitled to them' prior to the West India Dock City Canal cut, while overleaf on p. 142 col. 1 cites Samuel Pepys's July 24 & 31, 1665 diary spellings '\"Isle of Doggs\"' and '\"unlucky Isle of Doggs\"'.",
       "analysis_notes": "Pass 2 Blind Red-Team Audit (9900-RT3): Preserved contextual_evidence. Collated Issue No. 9 dedicated front masthead (leaf n138, p. [129]: 'No. 9.] SATURDAY, DECEMBER 29. 1849.'), target leaf n150 running header ('DEC. 29. 1849.] NOTES AND QUERIES. 141'), Issue No. 9 back printer/publisher colophon (leaf n153, p. 144: '—Saturday, December 29. 1849.'), and retrospective bound Vol. I title leaf (leaf n8, 'NOVEMBER, 1849 — MAY, 1850. ... 1850.'). Red-Team Trap A remediation: corrected publication_year and masthead_year from 1850 to 1849 (matching sort_date 1849-12-29 and catalog_year 1849), because Issue No. 9 carries three explicit printed 1849 issue masthead/header/colophon dates and 1850 is solely the retrospective half-yearly volume title leaf; also pinpointed the quoted text wholly to p. 141 col. 2 (leaf n150).",
       "scan": {
-        "hosted_path": "/scans/isle-of-dogs/CERT-10000-312.c6a853c84d553581e56a8cdc65ea1a1efeb91529ee208046bfd8d653f0502357.webp",
+        "hosted_path": "/scans/isle-of-dogs/CERT-10000-312.1d51ae9eab1334c922586144bd28b831a88f437e407ee124e5a2e5026ae48975.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1849; US public domain."
       }
@@ -1698,14 +1698,14 @@
       "source_url": "https://archive.org/details/greaterlondonnar01walf/page/n563/mode/1up",
       "source_archive": "Internet Archive",
       "page_and_column": "Vol. I, Ch. LVIII ('Millwall, Limehouse, and Poplar'), pp. 534–535, p. 534 col. 2 – p. 535 col. 1 [of 2], sig. [45_3v]–[45_4r] (leaves n563–n564; 1588 'Ile of Dogges' map on p. 534; sine-anno Vol. I t.p. leaf n8; undated Belle Sauvage colophon p. 576, leaf n605)",
-      "verbatim_quote": "In Fearnsides Tombleson's \"Thames\" appears the following version of the story :—\"The name of the Isle of Dogs is traditionally derived from the circumstance of King Edward III., when the court resided at Greenwich, having kept there his hounds ;\" whilst in the \"Encyclopædia Londinium\" the details are slightly varied, thus :—\"Although it is now converted to commercial purposes, the Isle of Dogs derived its name from being the depôt of the spaniels and greyhounds of Edward III., and this spot was chosen because it lay contiguous to his sports of woodcock shooting and coursing the red deer in Waltham and the other royal forests in Essex, for the more convenient enjoyment of which he generally resided in the sporting season at Greenwich.\" Mr. B. H. Cowper, in his \"Historical Account of Millwall,\" questions this derivation, and observes :—\"This same tradition has named Henry VIII., Charles II., and other monarchs as having kept their dogs here. But surely if it had been so there would be some historical proof ; in this case no one has pretended to adduce it. Therefore, this tradition must be for the present regarded as uncanonical and apocryphal.\"",
+      "verbatim_quote": "In Fearnsides Tombleson's \"Thames\" appears the following version of the story :—\"The name of the Isle of Dogs is traditionally derived from the circumstance of King Edward III., when the court resided at Greenwich, having kept there his hounds ;\" whilst in the \"Encyclopædia Londinium\" the details are slightly varied, thus :—\"Although it is now converted to commercial purposes, the Isle of Dogs derived its name from being the depôt of the spaniels and greyhounds of Edward III., and this spot was chosen because it lay contiguous to his sports of woodcock shooting and coursing the red deer in Waltham and the other royal forests in Essex, for the more convenient enjoyment of which he generally resided in the sporting season at Greenwich.\" Mr. B. H. Cowper, in his \"Historical Account of Millwall,\" questions this derivation, and observes :—\"This same tradition has named Henry VIII., Charles II., and other monarchs as having kept their dogs here. But surely if it had been so there would be some historical proof ; in this case no one has pretended to adduce it. Therefore, this tradition must be for the present regarded as uncanonical and apocryphal.",
       "masthead_date_verified": false,
       "catalog_year": 1883,
       "masthead_year": null,
       "linguistic_note": "Documents late nineteenth-century elaboration of the Greenwich kennel legend—shifting the supposed monarch across Edward III, Henry VIII, and Charles II and specifying 'spaniels and greyhounds of Edward III.' for Essex woodcock and red-deer hunting—while reproducing Robert Adams's 1588 Thames chart spelling 'Ile of Dogges' in the woodcut on p. 534.",
       "analysis_notes": "Pass 2 Blind Red-Team Audit (9900-RT3): Preserved contextual_evidence. Collated UCLA C. K. Ogden copy Vol. I sine-anno title leaf (leaf n8, Cassell & Company, Limited, undated), final-page printer colophon (leaf n605, p. 576: 'CASSELL & COMPANY, LIMITED, BELLE SAUVAGE WORKS, LONDON, E.C.', also undated — confirming masthead_year: null and masthead_date_verified: false), and target leaves n563–n564 (pp. 534–535). Red-Team remediations: (1) recovered missing 6-leaf (12-page) gathering signatures sig. [45_3v]–[45_4r] by collating leaf n558 (p. 529, signed '45') and leaf n570 (p. 541, signed '46'); (2) narrowed quoted locus from generic 'pp. 533–536' to exact 'pp. 534–535, p. 534 col. 2 – p. 535 col. 1'; and (3) verified Walford's exact printed sic forms 'Fearnsides' [for W. G. Fearnside's] and '\"Encyclopædia Londinium\"' [for Encyclopædia Londinensis].",
       "scan": {
-        "hosted_path": "/scans/isle-of-dogs/CERT-10000-313.d85a45098c56ced91e67b4f35ced88fc8f36f075e128b6804436552dbf12cc73.webp",
+        "hosted_path": "/scans/isle-of-dogs/CERT-10000-313.49ab5c7e940ede6bb134cb752087073fdc8407a58f7cf7cfaf494a4f80480adf.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1883; US public domain."
       }
@@ -1738,7 +1738,7 @@
       "human_verified_date": null,
       "external_recognition": null,
       "scan": {
-        "hosted_path": "/scans/isle-of-dogs/CERT-10000-413.a3379764858ac80676023fe46920eea089602c2f3ad2625e253fade338d9274b.webp",
+        "hosted_path": "/scans/isle-of-dogs/CERT-10000-413.af7f93597149dff52d345b59792e7b03dd812701e14e5bc29e58717319e10f31.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1886; US public domain."
       }
@@ -1936,7 +1936,7 @@
       "linguistic_note": "Points to Robert Adams's 1588 Thames armada-defence chart ('Ile of Dogges') to argue for toponymic extension from a foreshore mudbank/islet across the silted channel to the whole of Poplar Marsh, while dismissing the Greenwich kennel story as 'a mythical kennel invented to account for it'.",
       "analysis_notes": "Pass 2 Blind Red-Team Audit (9900-RT3): Preserved contextual_evidence. Collated Robarts / Univ. of Toronto Vol. IX title leaf (leaf n6, 'JANUARY—JUNE 1902.', upper-right supplement stamp 'Notes and Queries, July 26, 1902.', sine-anno bottom imprint by John C. Francis), Issue No. 218 dedicated masthead (leaf n168, p. [161]: 'LONDON, SATURDAY, MARCH 1, 1902.'), target leaf n172 (p. 165, col. 2), and J. Holden MacMichael's May 17, 1902 reply in No. 229 (leaves n404–n405, pp. 397–398). Trap A verified: IA catalog_year is 1849 (1st Series launch year). Red-Team remediations: (1) eliminated the '...' splice in Laughton's note by restoring the complete omitted sentence ('The channel between the islet and the main has long ago been silted up... regular charge on the rates.'); and (2) aligned source_publication and date_display strictly to Laughton's March 1, 1902 communication on leaf n172 while cross-referencing MacMichael's May 17, 1902 rebuttal.",
       "scan": {
-        "hosted_path": "/scans/isle-of-dogs/CERT-10000-317.05a8acdd13d0f9af960120400b267b175f69d8d6e777f34ebb228be0e7ecd060.webp",
+        "hosted_path": "/scans/isle-of-dogs/CERT-10000-317.bd5fcd25d1928c7b8aa5c29b641a29bff637df86548f9a2505547a253023d389.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1902; US public domain."
       }
@@ -2383,20 +2383,20 @@
       "attested_form": "Isle of Dogs",
       "record_type": "contextual_evidence",
       "record_subtype": "baseline_reference",
-      "publication_year": 2026,
-      "sort_date": "2026-12-05",
-      "date_display": "2026 (online reference baseline)",
-      "short_gloss": "Live 2026 Wiktionary baseline classifying the origin of 'Isle of Dogs' as unknown alongside multiple competing theories.",
-      "source_publication": "Wiktionary, the free dictionary, s.v. \"Isle of Dogs\"",
+      "publication_year": 2025,
+      "sort_date": "2025-10-31",
+      "date_display": "31 October 2025 (rev. 87710481; consulted 2026)",
+      "short_gloss": "Wiktionary baseline (revision 87710481, last edited 31 October 2025; consulted 2026) classifying the origin of 'Isle of Dogs' as unknown alongside multiple competing theories.",
+      "source_publication": "Wiktionary, the free dictionary, s.v. \"Isle of Dogs\" (revision 87710481, last edited 31 October 2025; consulted 2026)",
       "source_url": "https://en.wiktionary.org/wiki/Isle_of_Dogs",
       "source_archive": "Wiktionary",
       "page_and_column": "s.v. Isle of Dogs (English: Etymology; Proper noun)",
-      "verbatim_quote": "Unknown, but many theories have been proposed; see Wikipedia. Proper noun. Isle of Dogs. A peninsula (not a true island) formed by a large meander in the River Thames in East London, England.",
-      "catalog_year": 2026,
+      "verbatim_quote": "Unknown, but many theories have been proposed; see Wikipedia. Proper noun Isle of Dogs A peninsula (not a true island) formed by a large meander in the River Thames in East London, England.",
+      "catalog_year": 2025,
       "masthead_year": null,
       "masthead_date_verified": false,
       "linguistic_note": "Modern crowdsourced lexicographical baseline registering the proper-noun compound 'Isle of Dogs' as etymologically unresolved ('Unknown, but many theories have been proposed') and defining its modern referent as the East London Thames meander peninsula rather than a natural island.",
-      "analysis_notes": "Red-Team Audit (9900-RT1): Verified via live Google Search index snippets for https://en.wiktionary.org/wiki/Isle_of_Dogs per protocol (no direct curl/browse requests issued against Wiktionary). Confirmed exact match of the Etymology notice ('Unknown, but many theories have been proposed; see Wikipedia.') and Proper noun definition ('A peninsula (not a true island) formed by a large meander in the River Thames in East London, England.'), with masthead_year=null, masthead_date_verified=false, and post_1930_external_link_only scan policy.",
+      "analysis_notes": "Verified via Wikimedia Action API fetch of Wiktionary page Isle of Dogs (pageid 6069571), revision 87710481 (last edited 31 October 2025, 20:30:47 UTC; consulted 2026). Confirmed exact wording of the Etymology notice ('Unknown, but many theories have been proposed; see Wikipedia.') and separate 'Proper noun' heading and 'Isle of Dogs' headword label without terminal sentence periods before the definition line ('A peninsula (not a true island) formed by a large meander in the River Thames in East London, England.').",
       "scan": {
         "hosted_path": null,
         "rights_status": "post_1930_external_link_only",

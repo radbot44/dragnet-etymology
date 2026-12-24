@@ -5,7 +5,7 @@
   "case_number": "Case 2200",
   "target_id": "TGT-015",
   "headword": "phoney",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-23",
   "summary_note": "Concise v1.0 claim ledger for Case 2200 (phoney, TGT-015) covering all 72 citations across 9 atomic documentary and interpretive claims.",
   "claims": [
     {
@@ -17,14 +17,14 @@
       "case_section": "Phase I: Irish fáinne and the Anglo-Irish Fawney Chain (1768–1867)",
       "short_label": "1781–1889 British thieves'-cant chronology and transatlantic American transmission of fawney ('gilt-brass confidence ring')",
       "statement": "Primary scans track British cant fawney ('gilt-brass ring used in confidence drops and street wager-bouncing') from Parker (1781), Grose (1788/1796), Potter ([1795]), Vaux (1819 [compiled 1812], p. 173), 1827 Old Bailey testimony, and Mayhew/Ducange/Hotten (1851–1859) into American print across 1843–1891 (Spirit of the Times 1843, Matsell 1859, Clipper 1860, Philadelphia Telegraph 1867, Barrère & Leland 1889, Flynt August 1891).",
-      "rationale": "Crossbarred-F verification in 1781, live 1827 Old Bailey speech, and Matsell's active 1859 New York emendation of Ducange's 'sawney' typo establish continuous Anglo-American underworld usage.",
+      "rationale": "Crossbarred-F verification in 1781, live 1827 Old Bailey speech, and 1843–1891 American sporting, glossary, and magazine printings (including Matsell's May 1859 Vocabulum, p. 105, overlapping Ducange p. 45) document continuous Anglo-American underworld usage.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -33,7 +33,7 @@
         "remaining_uncertainty": "Extent of spoken street circulation between 1868 and 1888 (bounded in CLM-2200-007)."
       },
       "limitations": [
-        "Matsell 1859 (313) vs. Worthington c. 1877 (314) and Hotten 1859 (201/312) are deduplicated via CLM-2200-009."
+        "Matsell 1859 (CERT-2200-313) vs. undated later Worthington reissue (CERT-2200-314) and Hotten 1859 (CERT-2200-201/312) are deduplicated via CLM-2200-009."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -104,7 +104,7 @@
           "ref": "CERT-2200-313",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Matsell 23 May 1859 1st ed. Vocabulum ('spark-fawney', correcting Ducange's typo).",
+          "reason": "Matsell 23 May 1859 1st ed. Vocabulum ('PARNEY. A ring.' on p. 64; 'spark-fawney' / 'for the fawney' on p. 105, overlapping Ducange p. 45).",
           "witness_note": "Parent plates of CERT-2200-314."
         },
         {
@@ -136,6 +136,13 @@
           "witness_note": null
         },
         {
+          "ref": "CERT-2200-314",
+          "relationship": "qualifies",
+          "directness": "contextual",
+          "reason": "Undated later Worthington reissue. It repeats Matsell text and is not counted as a separate 1859 witness.",
+          "witness_note": null
+        },
+        {
           "ref": "CLM-2200-009",
           "relationship": "qualifies",
           "directness": "contextual",
@@ -145,7 +152,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "6d5e80aada737e3a1ce9eb8dbf68420facf2373008a7f326d8a9d5dfed023120",
+      "content_fingerprint": "d71ced427c9b97f825fefd60c330a0d0b6706ac37922be05ed33c44c0d938ccc",
       "revision_history": [
         {
           "revision": 1,
@@ -160,6 +167,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Normalized case_section, specified Vaux 1819 [comp. 1812] p. 173, and added August 1891 Flynt 'The Fawny Man' witness (CERT-2200-325).",
           "content_fingerprint": "6d5e80aada737e3a1ce9eb8dbf68420facf2373008a7f326d8a9d5dfed023120"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "d71ced427c9b97f825fefd60c330a0d0b6706ac37922be05ed33c44c0d938ccc"
         }
       ],
       "reviews": [
@@ -227,22 +241,22 @@
       "headword": "phoney",
       "target_lexeme": "Irish fáinne -> cant fawney",
       "case_section": "Phase I: Irish fáinne and the Anglo-Irish Fawney Chain (1768–1867)",
-      "short_label": "Hiberno-Irish donor derivation: vernacular Southern Irish fáinne ('ring') -> London St Giles cant fawney",
-      "statement": "London thieves' cant plausibly borrowed fawney [ˈfɔːni] directly from vernacular Southern Irish fáinne ('finger-ring; wedding ring', rounding long á before nasals to [ɔː]), rather than through encrypted Shelta (which disguised fáinne as gránya).",
-      "rationale": "O'Brien (1768) and O'Reilly/Dinneen ('vulg. fáinne', 'fáinne an phósta = wedding-ring') match Parker's 1781 wedding-ring swindle and Hiberno-English <aw> phonology, while Sampson & Meyer prove Shelta used gránya.",
+      "short_label": "Plausible borrowing of English cant fawney ('ring') from Irish fáinne ('ring')",
+      "statement": "English cant fawney was plausibly borrowed from Irish fáinne, ring. The senses match and aw is a plausible English rendering of the Irish vowel. The exact pronunciation and route before 1781 are not documented.",
+      "rationale": "O'Brien (1768), O'Reilly (1817 'vulg. fáinne'), and Dinneen (1904 'fáinne an phósta, wedding ring') establish the Irish ring word matching Parker's 1781 cant fawney, while Joyce (1910) shows <aw> used for Irish long á in other borrowings; Meyer's c. 1891 Shelta list records gránya for ring and does not supply fawney, though a late list cannot exclude earlier mediation.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Exact phonological and semantic match between vernacular Irish fáinne and 1781 cant fawney, excluding Shelta gránya.",
-        "does_not_establish": "Direct pre-1781 bilingual London magistrate depositions.",
-        "remaining_uncertainty": "Recovering 1740–1780 St Giles court examinations preserving code-switching between Irish fáinne and cant fawney."
+        "establishes": "Plausible semantic and orthographic/phonological match between Irish fáinne ('ring') and 1781 English cant fawney that leaves intermediate routes or mediation before 1781 open.",
+        "does_not_establish": "Exact pre-1781 London pronunciation, transmission route, or exclusion of Shelta mediation from a c. 1890 word-list.",
+        "remaining_uncertainty": "Recovering pre-1781 London or Anglo-Irish records documenting the exact oral transmission route between Irish fáinne and cant fawney."
       },
       "limitations": [
         "Pre-1781 oral borrowing rests on comparative phonological and semantic alignment."
@@ -255,28 +269,28 @@
           "ref": "CERT-2200-301",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "O'Brien 1768 Irish áinne / fáinne ('ring').",
+          "reason": "O'Brien 1768 Irish áinne / fáinne ('a ring').",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-302",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "O'Reilly 1817 ('vulg. fáinne') and Dinneen 1904 ('fáinne an phósta').",
+          "reason": "O'Reilly 1817 ('vulg. fáinne, a ring') and Dinneen 1904 ('fáinne an ṗósta, wedding ring').",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-303",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Meyer & Sampson 1890–1891 proving Shelta encrypted fáinne as gránya.",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Kuno Meyer (1891, p. 259) lists a later Shelta form 'gránya, \"ring,\" f. fáinne', which does not itself supply English fawney without settling the pre-1781 route.",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-304",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "Joyce 1910 documenting Southern Irish á -> Hiberno-English <aw> [ɔː] before nasals.",
+          "reason": "Joyce 1910 ('bawn', 'bawneen') showing <aw> used for Irish long á in other borrowings as plausibility comparison only.",
           "witness_note": null
         },
         {
@@ -289,7 +303,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "8ded99b5713c51a2ea79f814886870653a4a687f4e506f03f2a15e6e147d66fc",
+      "content_fingerprint": "3bcfe9b284804af9c7b8977a6037755a88370e997153f4b7bab76b51910161a8",
       "revision_history": [
         {
           "revision": 1,
@@ -304,6 +318,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Normalized case_section plain-text heading.",
           "content_fingerprint": "8ded99b5713c51a2ea79f814886870653a4a687f4e506f03f2a15e6e147d66fc"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "3bcfe9b284804af9c7b8977a6037755a88370e997153f4b7bab76b51910161a8"
         }
       ],
       "reviews": [
@@ -356,11 +377,11 @@
       "rationale": "Open Chronicling America scans recover both the August 27, 1887 St. Louis/Arkansas '\"foney\" dealer' pitchman witness (CERT-2200-324) and Dave Wilton's 1890/1892 <ph-> witnesses alongside O'Toole's and Shapiro's 1891–1892 ADS-L benchmarks and rapid 1893–1900 national diffusion.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -474,7 +495,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "6fd0a2c2ef2675732aab9a6e929b7aa6379f7f15692eb100932226872e3fa767",
+      "content_fingerprint": "fe4eedbdd0dd65a98cea0fa0b7c961cc16679b43945b67dbd5e2cffb09f80f67",
       "revision_history": [
         {
           "revision": 1,
@@ -489,6 +510,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Advanced adjectival/attributive antedating to 27 Aug. 1887 Osceola Times CERT-2200-324 ('a \"foney\" dealer', -5y 10m 2d vs. OED3 1893), credited O'Toole (1891, CERT-2200-327) & Shapiro (1892, CERT-2200-328), and fixed quotes on CERT-2200-112 and CERT-2200-002.",
           "content_fingerprint": "6fd0a2c2ef2675732aab9a6e929b7aa6379f7f15692eb100932226872e3fa767"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "fe4eedbdd0dd65a98cea0fa0b7c961cc16679b43945b67dbd5e2cffb09f80f67"
         }
       ],
       "reviews": [
@@ -606,24 +634,24 @@
       "target_lexeme": "fawny men / Phoney jewelry man",
       "case_section": "Phase II: Phonological Closing, <ph-> Remodeling, and the 1894 Pitchman Hinge",
       "short_label": "1887–1894 occupational bridge ('\"foney\" dealer' 1887; 'The Fawny Man' 1891/1894; '\"Phoney\" jewelry man' 15 Aug. 1894)",
-      "statement": "The 27 August 1887 Osceola Times '\"foney\" dealer for a brass watch chain', Josiah Flynt's August 1891 'The Fawny Man' and February 1894 'fawny men—fellows who sell bogus jewelry', and the 15 August 1894 Maysville Evening Bulletin arrest of 'Harry Murphy, a \"Phoney\" jewelry man' antedate Green's 30 June 1900 'phony men' baseline across continuous 1887–1907 brass-'phony'-ring and bogus-jewelry reports.",
-      "rationale": "Fifteen trade, magazine, and police scans prove the exact street-peddler cohort selling $1-to-$2-a-dozen gilded brass rings and paste stones shifted directly from 'fawny men' / '\"foney\" dealer' (1887–1894) to '\"Phoney\" jewelry man' and '\"phony\" rings' (1894–1895).",
+      "statement": "The 27 August 1887 Osceola Times '\"foney\" dealer for a brass watch chain', Josiah Flynt's August 1891 'The Fawny Man' and February 1894 'fawny men—fellows who sell bogus jewelry', and the 15 August 1894 Maysville Evening Bulletin arrest of 'Harry Murphy, a \"Phoney\" jewelry man' (5 years, 10 months, and 15 days before Green's 30 June 1900 'phony men' baseline) document fawny, foney, and phoney across 1887–1907 street-jewelry and brass-ring reports.",
+      "rationale": "Similar street-selling reports use fawny, foney and phoney. They do not show that the same sellers changed one term for another. In the 15 August 1894 Maysville report, Murphy's label as a 'Phoney' jewelry man may suggest sham jewelry, while police described his goods as suspected stolen property.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Open-scan 1894 occupational equivalence of 'fawny men' and '\"Phoney\" jewelry man' plus 1895–1907 fake-jewelry/brass-ring continuity.",
-        "does_not_establish": "Pre-1890 wholesale novelty-catalog attestation.",
-        "remaining_uncertainty": "Whether local August 1894 Hamilton, Ohio court blotters survive."
+        "establishes": "Attestation of occupational compound '\"Phoney\" jewelry man' on 15 August 1894 alongside 1887–1907 fawny, foney, and phoney street-jewelry and brass-ring reports.",
+        "does_not_establish": "Direct proof that the identical individual sellers replaced fawny with phoney, or that Murphy's $3 watch in August 1894 was counterfeit rather than suspected stolen property.",
+        "remaining_uncertainty": "Whether local August 1894 Hamilton, Ohio police blotters or pre-1890 wholesale novelty circulars survive."
       },
       "limitations": [
-        "CERT-2200-107 (6 March 1894) is a syndicated newspaper reprint of Flynt's February 1894 Century essay CERT-2200-206 (CLM-2200-009)."
+        "CERT-2200-107 (6 March 1894) is a newspaper reprint of Flynt's February 1894 Century essay CERT-2200-206 (p. 520; CLM-2200-009) rather than independent evidence; CERT-2200-326 (9 August 1895) remains provisional pending primary scan framing verification."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -645,63 +673,56 @@
           "ref": "CERT-2200-206",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "February 1894 Century Magazine (pp. 520, 522) Josiah Flynt 'fawny men—fellows who sell bogus jewelry'.",
-          "witness_note": "Reprinted in CERT-2200-107."
+          "reason": "February 1894 The Century (Vol. 47, No. 4, pp. 520, 522) Josiah Flynt 'fawny men—fellows who sell bogus jewelry'.",
+          "witness_note": "Parent source reprinted in CERT-2200-107."
         },
         {
           "ref": "CERT-2200-107",
-          "relationship": "supports",
+          "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "6 March 1894 St. Louis Post-Dispatch (p. 7, col. 2) syndicated reprint of Flynt's 'fawny men'.",
+          "reason": "6 March 1894 St. Louis Post-Dispatch (p. 7, col. 2) reprint of Flynt's February 1894 Century p. 520 'fawny men' passage (not independent evidence).",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-114",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "15 August 1894 Maysville Evening Bulletin (p. 1, col. 1: 'Harry Murphy, a \"Phoney\" jewelry man') — advancing <ph-> occupational witness.",
+          "reason": "15 August 1894 Maysville Evening Bulletin (p. 1, col. 1: 'Harry Murphy, a \"Phoney\" jewelry man', selling a gold watch for $3; label may suggest sham jewelry, while police described the goods as suspected stolen property).",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-115",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "2 January 1895 The Jewelers' Circular (p. 30, col. 3: 'substituted two \"phony\" stones').",
+          "reason": "2 January 1895 The Jewelers' Circular (Western Supplement, p. 30, col. 3: 'substituted two \"phony\" stones').",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-326",
           "relationship": "supports",
-          "directness": "direct",
-          "reason": "9 August 1895 Great Falls Weekly Tribune (p. 2, col. 5: 'a supply of \"phony\" rings, which means in thieves\\' parlance rings stamped \"18 k.\" gold. [sic] but really brass').",
-          "witness_note": null
+          "directness": "indirect",
+          "reason": "9 August 1895 Great Falls Weekly Tribune (p. 2, col. 5: '\"phony\" rings') — provisional pending scan crop verification.",
+          "witness_note": "Provisional pending deferred scan repair."
         },
         {
           "ref": "CERT-2200-119",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "1897 Benjamin P. Eldridge & William B. Watts Our Rival, the Rascal (p. 220) recording Boston police thieves' cant \"'fawny' watch\".",
+          "reason": "1897 Eldridge & Watts Our Rival, the Rascal (p. 220) recording Boston confidence-game cant \"'fawny' watch, a gift, as he will pretend\" (oroide watch).",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-211",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1 September 1897 The Jewelers' Circular (p. 30, col. 2: 'brass rings, known as \"phony\" rings').",
-          "witness_note": null
-        },
-        {
-          "ref": "CERT-2200-212",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "18 November 1898 St. Louis Post-Dispatch (p. 2, col. 3: '\"PHONY MEN.\"' and '\"phony coin.\"').",
+          "reason": "1 September 1897 The Jewelers' Circular (Western Supplement, p. 32, col. 2: 'two dozen brass rings, known as \"phony\" rings, sent from Chicago').",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-213",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "30 November 1898 The Lima News (p. 5, col. 3) peddler 'selling phony jewelry' and counterfeit nickels.",
+          "reason": "30 November 1898 The Lima News (p. 5, col. 2) prisoner's account of earlier travel 'selling phony jewelry' (arrested carrying ~200 counterfeit nickels).",
           "witness_note": null
         },
         {
@@ -715,35 +736,28 @@
           "ref": "CERT-2200-219",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "17 June 1902 The Fort Wayne Sentinel (p. 4, col. 2) police report on a '\"phoney\" ring peddler'.",
+          "reason": "17 June 1902 The Fort Wayne Sentinel (p. 4, col. 4) police report on a '\"phoney\" ring peddler' selling 'golded' brass rings.",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-221",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "28 November 1903 The Saturday Evening Post (pp. 8, 30) circus grifter feature on '\"phoney lay-outs\"' and 'the phoney men'.",
+          "reason": "28 November 1903 The Saturday Evening Post (pp. 9, 30) circus feature on '\"phoney lay-outs\"' and 'the phoney men'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-222",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "8 November 1907 The Janesville Daily Gazette (p. 1, col. 3) uncount 'PASSING PHONY' (glass-stone ring).",
-          "witness_note": null
-        },
-        {
-          "ref": "CERT-2200-204",
-          "relationship": "contextualizes",
-          "directness": "contextual",
-          "reason": "1889 J. P. Johnston Twenty Years of Hus'ling (p. 76) circus prize-soap pitchman background.",
+          "reason": "8 November 1907 The Janesville Daily Gazette (p. 1, col. 6) nominal use in compressed headline 'PASSING PHONY' (single glass-stone ring).",
           "witness_note": null
         },
         {
           "ref": "CLM-2200-009",
           "relationship": "qualifies",
           "directness": "contextual",
-          "reason": "Deduplicates Flynt's February/March 1894 printings (206/107).",
+          "reason": "Deduplicates Flynt's February 1894 Century article (206) and its 6 March 1894 newspaper reprint (107).",
           "witness_note": null
         }
       ],
@@ -763,7 +777,7 @@
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "cca7f05a3978acc69b621da97c11061f2d455ea817f468bffc18054398202468",
+      "content_fingerprint": "be57f95c586d325f90798c33516bb296ef29c7c23b6c49b0cc5400aea5a7396e",
       "revision_history": [
         {
           "revision": 1,
@@ -778,6 +792,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Added CERT-2200-324 (1887 '\"foney\" dealer'), CERT-2200-325 (Aug. 1891 Flynt 'The Fawny Man'), and CERT-2200-326 (9 Aug. 1895 '\"phony\" rings'), and fixed misattributed titles on CERT-2200-204 (Johnston 1889), 119 (Eldridge & Watts 1897), 219 (Fort Wayne Sentinel 1902), 221 (Saturday Evening Post 1903), and 222 (Janesville Daily Gazette 1907).",
           "content_fingerprint": "cca7f05a3978acc69b621da97c11061f2d455ea817f468bffc18054398202468"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "be57f95c586d325f90798c33516bb296ef29c7c23b6c49b0cc5400aea5a7396e"
         }
       ],
       "reviews": [
@@ -850,24 +871,24 @@
       "target_lexeme": "phoney, n.",
       "case_section": "Phase III: Pre-1902 Nominal Conversion and Generalization (1894–1907)",
       "short_label": "20 July 1895 St. Louis Post-Dispatch antedating of count noun phoney, n. (-7 calendar years vs. OED3 1902)",
-      "statement": "Count noun phoney, n. is verified on open scan from 20 July 1895 in the St. Louis Post-Dispatch ('his pasteboards were all \"phonies\"')—7 calendar years before OED3's 1902 noun baseline and 21 years, 4 months, and 8 days before OED3's 1916 plural quotation—followed by four singular 'a phony' witnesses across 1896–1901.",
-      "rationale": "Five pre-1902 newspaper and Jewelers' Circular scans establish both plural and singular nominal conversion across fake passes, coins, racehorses, and paste diamonds while calibrating Cullen's 1902 sequel title to More Ex-Tank Tales.",
+      "statement": "Count noun phoney, n. is verified on open scan from 20 July 1895 in the St. Louis Post-Dispatch ('his pasteboards were all \"phonies\"')—7 calendar years before OED3's 1902 noun baseline—followed by two secure singular 'a \"phony\"' witnesses, in 1897 and 1901.",
+      "rationale": "Three pre-1902 newspaper and Jewelers' Circular scans establish plural 'phonies' (20 July 1895) and two secure singular 'a \"phony\"' jewel-substitution witnesses (4 May 1897 and 17 April 1901), while an April 1896 pool-check phrase ('a \"phony\" taking') remains grammatically uncertain and a spring 1902 Publishers' Weekly listing confirms Cullen's sequel title More Ex-Tank Tales.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Open-scan pre-1902 attestation of plural 'phonies' (1895) and singular 'a phony' (1896–1901).",
-        "does_not_establish": "Hosted scan of J. S. Ogilvie's April 1902 More Ex-Tank Tales sequel.",
-        "remaining_uncertainty": "Acquiring a public-domain scan of Cullen's April 1902 sequel p. 99."
+        "establishes": "Open-scan pre-1902 attestation of plural 'phonies' (20 July 1895, 7 calendar years before 1902) and two secure singular 'a \"phony\"' witnesses (4 May 1897 and 17 April 1901).",
+        "does_not_establish": "Direct inspection of page 99 of Cullen's April 1902 sequel More Ex-Tank Tales or verification of OED3's blocked 1916 plural entry.",
+        "remaining_uncertainty": "Inspecting page 99 of J. S. Ogilvie's April 1902 edition of More Ex-Tank Tales and verifying the current OED entry directly."
       },
       "limitations": [
-        "OED3's 1902 noun baseline is recorded at year precision, bounding formal advance display to 7 calendar years."
+        "OED3's 1902 noun baseline has year precision, so the advance is stated as 7 calendar years before 1902; the 21-year interval to 1916 is withheld until the blocked Oxford entry is checked, and Cullen's page 99 quotation in More Ex-Tank Tales remains unseen."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -875,42 +896,35 @@
           "ref": "CERT-2200-116",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "20 July 1895 St. Louis Post-Dispatch plural noun 'all \"phonies\"'.",
-          "witness_note": null
-        },
-        {
-          "ref": "CERT-2200-208",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "9 April 1896 Daily Racing Form (p. 1, col. 4) singular 'a \"phony\"' (bogus $5 coin).",
-          "witness_note": null
-        },
-        {
-          "ref": "CERT-2200-118",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "15 December 1896 Daily Racing Form 'She was a phony'.",
+          "reason": "20 July 1895 St. Louis Post-Dispatch (p. 8, col. 2) plural noun 'his pasteboards were all \"phonies.\"' (7 calendar years before 1902).",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-210",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "4 May 1897 St. Louis Post-Dispatch (p. 3, col. 2) fake diamond stud 'was a \"phony\"'.",
+          "reason": "4 May 1897 St. Louis Post-Dispatch (p. 3, col. 2) secure singular noun 'learned it was a \"phony.\"' (imitation diamond stud).",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-217",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "17 April 1901 Jewelers' Circular-Weekly 'a \"phony\" substituted'.",
+          "reason": "17 April 1901 Jewelers' Circular-Weekly (Western Supplement, printed p. 44, col. 2) secure singular noun 'a \"phony\" substituted' (imitation stone substituted for a real diamond ring).",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-2200-208",
+          "relationship": "contextualizes",
+          "directness": "contextual",
+          "reason": "9 April 1896 Daily Racing Form (Vol. II, No. 13, p. 1, col. 4: 'a \"phony\" taking'), where a pool check was accepted in place of a $5 gold piece; grammar of 'phony' is uncertain.",
+          "witness_note": "Uncertain grammar ('phony' may modify 'taking')."
         },
         {
           "ref": "CERT-2200-121",
           "relationship": "contextualizes",
-          "directness": "direct",
-          "reason": "1900 Cullen Tales of the Ex-Tanks ('phony keys') and 1902 More Ex-Tank Tales title calibration.",
+          "directness": "indirect",
+          "reason": "1900 Cullen Tales of the Ex-Tanks (printed p. 117, adjectival 'phony keys'); spring 1902 Publishers' Weekly list separately confirms sequel title More Ex-Tank Tales without verifying p. 99.",
           "witness_note": null
         }
       ],
@@ -930,7 +944,7 @@
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "35af7f40631fc447e72c5e2e9273f84fdbe59a79ec44125c7159a26c9473223e",
+      "content_fingerprint": "c782166259ba284b4558d8f027deff0c38697b0d7eb18d8489d108f77a7f182f",
       "revision_history": [
         {
           "revision": 1,
@@ -945,6 +959,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Updated exact column coordinates on CERT-2200-208 (p. 1, col. 4) and CERT-2200-210 (p. 3, col. 2).",
           "content_fingerprint": "35af7f40631fc447e72c5e2e9273f84fdbe59a79ec44125c7159a26c9473223e"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "c782166259ba284b4558d8f027deff0c38697b0d7eb18d8489d108f77a7f182f"
         }
       ],
       "reviews": [
@@ -999,11 +1020,11 @@
       "rationale": "Discovery of '\"foney\" dealer for a brass watch chain' in the 27 August 1887 Osceola Times (reprinting the St. Louis Globe-Democrat, CERT-2200-324) closes the former pre-1890 <foney> print lag, while co-occurrence of 'foney coin' and '\"phony\" delegations' in the 7 March 1897 St. Louis Post-Dispatch plus 1899–1914 jewelry, police, and Dialect Notes witnesses confirms persistent initial-<f> pitchman pronunciation.",
       "type": "phonological",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1098,7 +1119,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "8e599b985768de5933fd74996a569965a0680e220e1f0a0df7d6ee4ff9a0579f",
+      "content_fingerprint": "dcb19cbec6332b21e756761c7c0d9b3fc0239fbcb09f6d1b4c47b7cb15d11af3",
       "revision_history": [
         {
           "revision": 1,
@@ -1113,6 +1134,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Incorporated 27 Aug. 1887 Osceola Times '\"foney\" dealer' (CERT-2200-324), resolving the pre-1890 <foney> print lag noted in rev 1, and updated CERT-2200-215 to public-domain IA Dialect Notes link.",
           "content_fingerprint": "8e599b985768de5933fd74996a569965a0680e220e1f0a0df7d6ee4ff9a0579f"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "dcb19cbec6332b21e756761c7c0d9b3fc0239fbcb09f6d1b4c47b7cb15d11af3"
         }
       ],
       "reviews": [
@@ -1178,27 +1206,27 @@
       "slug": "clm-2200-007",
       "case_slug": "phoney",
       "headword": "phoney",
-      "target_lexeme": "1869–1895 NY crime and 1902 British negative controls",
+      "target_lexeme": "Byrnes 1886 machine-read search control and 1902 Farmer & Henley Vol. V dictionary omission",
       "case_section": "Phase II: Phonological Closing, <ph-> Remodeling, and the 1894 Pitchman Hinge",
-      "short_label": "1869–1895 NY crime-corpus negative control (5.2M chars, 0 hits; 1868–1886 gap) and 1902 British exclusivity control",
-      "statement": "Sweeps of 5,200,000 characters across five 1869–1895 New York formal crime corpora (including Byrnes 1886) and Farmer & Henley's 1902 London Vol. V (PHOENIX-NEST to PHYSIC) yield 0 hits, defining both the 1867–1889 U.S. sub-literary gap and North American exclusivity.",
-      "rationale": "Formal police mug-books substituted 'pennyweight-worker' for street argot, while Farmer & Henley's 1902 omission of phoney (despite entering British FAWNEY and FORNEY) proves the shift happened in North America.",
+      "short_label": "Zero hits in searched Byrnes (1886) machine-read text (1868–1886 unattested interval) and absence of phoney in Farmer & Henley Vol. V (1902)",
+      "statement": "Searches of the identified machine-read texts found no phoney, phony, foney, fony, fawney or fawny. This limits the evidence from those books and does not show that the words were unused. In this case file, unattested American coverage after 1867 spans 1868 to 1886 (bounded by the 27 August 1887 'foney' report), and Farmer & Henley's Volume V (1902, p. 183) has no phoney entry at the expected alphabetical place between PHŒNIX-NEST and PHYSIC.",
+      "rationale": "Searching Byrnes's 1886 Professional Criminals of America (which uses 'pennyweight-worker') returned zero hits for the listed spellings, and Farmer & Henley Vol. V (1902, p. 183) omits phoney; neither formal crime-book searches nor a dictionary omission proves absence from spoken usage or geographic exclusivity.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Zero occurrences across 5.2M characters of 1869–1895 formal NY crime volumes and Farmer & Henley's 1902 British P-volume.",
-        "does_not_establish": "Absence of unrecorded oral street-pitchman usage during 1868–1889.",
-        "remaining_uncertainty": "Whether unindexed 1870–1890 municipal court blotters preserve sub-literary tokens."
+        "establishes": "Zero occurrences of phoney, phony, foney, fony, fawney, fawny, or fauney in the searched machine-read text of Byrnes (1886), and absence of a phoney headword between PHŒNIX-MAN/PHŒNIX-NEST and PHYSIC on p. 183 of Farmer & Henley Vol. V (1902).",
+        "does_not_establish": "Absence of spoken usage during 1868–1886, North American geographic exclusivity, or a replicated search table for the four unlinked 1869–1895 New York volumes.",
+        "remaining_uncertainty": "Supplying reproducible volume-by-volume search logs for additional 1868–1886 texts and checking municipal court blotters."
       },
       "limitations": [
-        "Formal police and legislative prose filtered out low street-hawker slang."
+        "Only Byrnes (1886, cu31924096989177) and Farmer & Henley Vol. V (1902, slangitsanalogue05farmuoft) have directly verified search/page records in the ledger; the other four 1869–1895 New York works lack supplied reproducible search logs and are excluded from quantitative totals here."
       ],
       "resolution_criteria": [
         "Search 1868–1891 municipal police-court blotters and dime-museum/slum ephemera."
@@ -1208,38 +1236,46 @@
           "ref": "CERT-2200-203",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "0 fawney/foney/phoney hits across Byrnes (1886) and 5.2M chars of 1869–1895 NY crime corpora.",
+          "reason": "Machine-read text search of Byrnes, Professional Criminals of America (1886, cu31924096989177) returned 0 hits for phoney, phony, foney, fony, fawney, fawny, or fauney (p. 64 uses 'pennyweight-worker').",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-004",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Farmer & Henley Vol. V (1902, p. 183) steps from PHOENIX-NEST to PHYSIC with 0 phoney/phony entries.",
+          "reason": "Farmer & Henley, Slang and Its Analogues, Vol. V (1902, p. 183, leaf n186) steps from PHŒNIX-MAN and PHŒNIX-NEST to PHYSIC with no phoney entry at the expected alphabetical place.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-2200-324",
+          "relationship": "qualifies",
+          "directness": "direct",
+          "reason": "27 August 1887 Osceola Times ('a \"foney\" dealer') bounds the unattested post-1867 American interval in this case to 1868–1886.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": {
-        "corpus_identity": "5 formal New York crime/legislative corpora (1869–1895, including Byrnes 1886) and Farmer & Henley Vol. V (London, 1902)",
-        "search_date": "2026-11-26",
-        "search_period": "1869-1902",
+        "corpus_identity": "Thomas Byrnes, Professional Criminals of America (1886, IA cu31924096989177) machine-read text; John S. Farmer & W. E. Henley, Slang and Its Analogues, Vol. V (1902, IA slangitsanalogue05farmuoft), p. 183",
+        "search_date": "2026-12-08",
+        "search_period": "1886 and 1902 (bounding 1868-1886 case interval)",
         "query_terms": [
-          "fawney",
-          "fauny",
+          "phoney",
+          "phony",
           "foney",
           "fony",
-          "phoney",
-          "phony"
+          "fawney",
+          "fawny",
+          "fauney"
         ],
-        "search_method": "Programmatic full-text regex sweep across 5 NY crime volumes plus alphabetical headword inspection of Farmer & Henley Vol. V.",
-        "corpus_coverage": "5,200,000 characters of formal NY crime prose plus complete 1902 British slang P-range",
+        "search_method": "Full-text search of Byrnes (1886) machine-read text for all seven spellings (0 hits) plus visual headword inspection of Farmer & Henley Vol. V, p. 183 from Phœnix-man through Physic (0 phoney/phony entries).",
+        "corpus_coverage": "1 machine-read volume (Byrnes 1886) plus alphabetical Phœnix-man..Physic range of Farmer & Henley Vol. V (1902)",
         "known_limitations": [
-          "High-register police prose preferred 'pennyweight-worker' over street-peddler cant."
+          "Machine-read OCR imperfections, high-register police vocabulary ('pennyweight-worker'), and dictionary omissions do not prove a word was unused in speech or absent in Britain."
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "c90a690123ee07c230f57c54e01449669f382bbb965e3742205f3e90f73b135d",
+      "content_fingerprint": "f639d9d689dd8bb22b860f93db5241ee83dbfde0ca003a99690cad24a41d64b0",
       "revision_history": [
         {
           "revision": 1,
@@ -1254,6 +1290,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Normalized case_section and narrowed US sub-literary gap description to 1868–1886 in light of 27 Aug. 1887 CERT-2200-324.",
           "content_fingerprint": "c90a690123ee07c230f57c54e01449669f382bbb965e3742205f3e90f73b135d"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "f639d9d689dd8bb22b860f93db5241ee83dbfde0ca003a99690cad24a41d64b0"
         }
       ],
       "reviews": [
@@ -1295,25 +1338,25 @@
       "headword": "phoney",
       "target_lexeme": "1862 Moody letter, telephone, Forney myth, and excluded archival false leads",
       "case_section": "Phase IV: Falsified Etymologies and Archival Controls",
-      "short_label": "Rebuttal of 1862 Moody eye-dialect letter, de novo telephone origin, 'Forney' jeweler myth (0/9.44M chars), and archival false leads",
-      "statement": "Primary audits show Pvt. Moody's 1862 'phoney scrape' contrasts with 'serious' as <ph-> eye-dialect for funny, wire-tappers used Morse telegraphs after leaving 'phony money' gangs, 1875–1892 jewelry directories (9.44M chars) contain 0 'Forney' manufacturers (a folk-etymology of non-rhotic cant forney = fawney, already noted by Eric Partridge 1949 and Brian Clements 2006), and ten excluded archival hits are broken-type OCR, humor-column persona, or serial-misdate ghosts.",
-      "rationale": "Combining 225 Attleboro* vs. 0 Forney directory hits with Egan/Farmer & Henley's cant 'forney' ('ring'), telegraph crime records, and zoomed ink/masthead checks resolves every rival etymology and pre-1890 false positive.",
+      "short_label": "Evaluation of Moody (1862), telephone/wire-tapper and Forney proposals, and item-by-item audit of ten excluded search records",
+      "statement": "(1) Rival-origin evaluation: Pvt. Moody's 1862 'phoney scrape' (contrasted with 'serious') has funny as a possible reading by comparison with 1859–1876 comic <ph-> spellings; the 1904/1909–1910 'phone + -y¹' proposal and wire-tapping stories (where 1905/1908 sources describe both telegraph props and telephone calls after green-goods 'phony money' swindles) are not needed to explain the 1887 'foney' dealer form; and no Forney jewelry manufacturer was found in the 1878 Massachusetts Register list or the searched 1892 Jewelers' Circular volume, while cant 'forney' ('ring', variant of fawney; cf. Partridge 1949, Clements 2006) offers a possible source for the later manufacturer story. (2) Excluded search results across ten records (several multi-example): scanning/printed-word false hits in 123 ('money'), 226 ('forty men'), and 322 ('David Roby', 'giving so much money', 'Fancy and Black Silks'); line-break hyphenations in 321 ('tele- / phone,', 'Sym- / phony') and 125 (1930 'Sym- / phony' mis-indexed 1889); proper-name/comic items in 320 ('Foney' for Forney; 'Phonny') and 225 (1885 comic character 'the Phony man'); and catalogue date errors in 323 (1910 mis-indexed 1871), 227 (1927 mis-indexed 1912), and 126 (post-1972 reprint of 1962 Roget's mis-indexed 1852).",
+      "rationale": "Evaluating each rival proposal within its documentary limits—treating funny as a possible 1862 reading, directory checks as negative findings within the lists searched, and 1887 foney as prior to wire-tapper accounts—while classifying each rejected search hit individually by record and error type avoids overclaiming.",
       "type": "rebuttal",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Directory falsification of any Forney brass-jewelry firm, cant 'forney = fawney' explanation, wire-tapper telegraph proof, 1862 eye-dialect context, and primary-scan exclusion of ten false positives.",
-        "does_not_establish": "Direct manuscript inspection of Moody's 1862 holograph leaf or Virtue's 1830 1st ed. of Egan's Finish.",
-        "remaining_uncertainty": "Collating Moody's original 1862 letter and G. Virtue's 1830 Egan first edition."
+        "establishes": "No Forney match in the 1878 Massachusetts list or searched 1892 Jewelers' Circular volume (3.14M chars), comparative 1859–1876 comic <ph-> spellings for funny, 1905/1908 wire-tapper reports using both telegraph and telephone equipment, and item-by-item verification of excluded search hits across records 123, 125, 126, 225, 226, 227, 320, 321, 322, and 323.",
+        "does_not_establish": "Exclusion of every unlisted firm named Forney, proof of Moody's intended word in 1862 without holograph collation, or a 1830 first-edition collation of Egan's Finish.",
+        "remaining_uncertainty": "Inspecting Moody's 1862 autograph letter, G. Virtue's c. 1830 first edition of Egan's Finish, and the raw OCR layer of the 1857 Columbia Spy."
       },
       "limitations": [
-        "Moody's 1862 letter (1977 transcription) and Egan's 1830 text (1887 scan) await first-state original collation; CERT-2200-126 (post-1972 New Delhi reprint of 1962 Roget's 3rd ed.) omits a scan under the pre-1931 rule."
+        "Negative directory searches cannot exclude unlisted firms, comic <ph-> spellings offer comparison rather than proof for Moody (1862), Egan's 'diamond forney' is verified on the 1887 edition, and records 320, 321, and 322 each bundle multiple excluded examples."
       ],
       "resolution_criteria": [
         "Inspect Moody's surviving 1862 autograph letter in archival custody and G. Virtue's 1830 first edition of Egan's Finish."
@@ -1323,132 +1366,132 @@
           "ref": "CERT-2200-105",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "25 April 1862 Moody letter ('a phoney scrape and also a serious one, too', pub. 1977).",
+          "reason": "25 April 1862 Moody letter ('a phoney scrape and also a serious one, too', pub. 1977), where funny is a possible reading.",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-319",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "1859–1876 Civil War comic eye-dialect 'PHUNNY PHELLOW' / 'PHUNNY MAN'.",
+          "reason": "1859 'THE PHUNNY PHELLOW' ad and 1876 Josh Billings p. 329 'THE PHUNNY MAN' showing <ph-> used for /f/ in comic spellings of funny (comparison, not proof of Moody's word).",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-224",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1904 Evening Telegram / 1909 Century Supplement 'telephone + -y' conjecture.",
+          "reason": "1909–1910 Century Dictionary Supplement (Vol. XII, p. 984, col. 3) '[phone + -y¹]' proposal quoting 9 Dec. 1904 Evening Telegram, weakened by 1887 foney.",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-316",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1905 Police Gazette and 1908 Arthur Train proving wire-tappers used Morse telegraphs and came from 'phony money' gangs.",
+          "reason": "21 Jan. 1905 Police Gazette (p. 6, describing both green-goods swindlers moving into fake wire tapping and telephone calls to victims) and 1908 Arthur Train (p. 103, 'ordinary telegraph instruments').",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-317",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1878 Massachusetts Register and 9.44M chars of Jewelers' Circular (1875–1892): 225 Attleboro* hits, 0 Forney jewelers.",
+          "reason": "No Forney manufacturer found in the 1878 Massachusetts Register p. 525 list or in the searched 1892 Jewelers' Circular volume (3,142,476 chars: 167 Attleboro strings, 0 Forney).",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-318",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Biographies of John W. and Matthias N. Forney vs. Mencken/Winchell 'Forney' myth.",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Oct. 1888 Keystone stage-jewelry/paste-exchange practices (pp. 3, 12) and dated title pages identifying journalist Col. John W. Forney (1877) and engineer Matthias N. Forney (1882).",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-309",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Egan 1830 [1887 ed. scan] non-rhotic cant 'diamond forney' ('ring').",
+          "reason": "Egan's Finish (1887 edition, p. 236; first issued c. 1830, 1st ed. not compared) printing 'diamond forney', suggesting fawney and forney could sound alike.",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-001",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Farmer & Henley 1893 'FORNEY... A ring; a variant of FAWNEY'.",
+          "reason": "Farmer & Henley Vol. II (1891, p. 378 'FAWNEY, or FAUNEY') and Vol. III (1893, p. 60 'FORNEY... variant of FAWNEY'), offering a possible source for the later Forney story without documenting that connection.",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-123",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "11 June 1883 St. Louis Post-Dispatch broken-type OCR ghost reading smudged 'money advanced if desired' as 'phoney'.",
+          "reason": "Excluded search hit (scanning error): 11 June 1883 St. Louis Post-Dispatch (p. 8, col. 6) clearly prints 'money advanced if desired'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-226",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "28 September 1879 Daily Nevada State Journal broken-type OCR ghost reading 'not less than forty men' as 'fony men'.",
+          "reason": "Excluded search hit (scanning error): 28 September 1879 Daily Nevada State Journal (Vol. 11, No. 146, p. 2, col. 2) prints 'not less than forty men'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-321",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1883/1890 line-wrap hyphenations 'tele-phone,' and 'Sym-phony'.",
+          "reason": "Excluded search hits (two line-break hyphenations): 8 Dec. 1883 Decatur Daily Republican (p. 1, cols. 5–6) 'sent by tele- / phone,' and 1890–91 Musical Year-Book (p. 12) 'Sym- / phony, No. 4'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-322",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1875 Allenstown Report ('David Roby' -> 'David phoney'), 1838 NY Evangelist ('money' -> 'phoney'), and 1857 Columbia Spy ('Fancy' -> 'Foney') OCR ghosts.",
+          "reason": "Excluded search hits (three pre-1880 items): 1875 Allenstown p. 10 prints 'David Roby'; 9 June 1838 NY Evangelist p. 92, col. 3 prints 'giving so much money to the masters' (confirmed OCR 'phoney'); 24 Oct. 1857 Columbia Spy p. 4, col. 1 prints 'Fancy and Black Silks'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-320",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1850 'John W. Foney' (= Forney) typo and c. 1853 pet name 'Phonny'.",
+          "reason": "Excluded search hits (two proper-name items): 12 Jan. 1850 Newport Mercury p. 2, col. 2 misprints Clerk candidate Forney as 'Foney 107', and Abbott's Stuyvesant p. 122 prints nickname 'Phonny'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-225",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "24 January 1885 Chicago Daily Tribune (reprinting Pittsburg Chronicle) humorist persona 'the Phony man' (= 'the Funny man').",
+          "reason": "Excluded search hit (comic persona): 24 Jan. 1885 Chicago Daily Tribune (p. 4, col. 6, ex Pittsburg Chronicle) joke-column character 'the Phony man' ('Funny man' is a plausible interpretation, not stated).",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-323",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "April 1910 Coast Review mis-indexed as 1871.",
+          "reason": "Excluded search hit (catalogue date error): April 1910 Coast Review mis-indexed as 1871.",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-227",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "November 1927 Writer's Monthly mis-indexed as 1912.",
+          "reason": "Excluded search hit (catalogue date error): Nov. 1927 Writer's Monthly (p. 388, leaf n385, printing '\"fawney-men\" [phony-men? — Editor]') mis-indexed as 1912.",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-125",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1930 Philip Hale 'Sym-phony' clipping mis-indexed as 1889.",
+          "reason": "Excluded search hit (catalogue date error + line-break hyphenation): 12 March 1930 Philip Hale 'Sym- / phony' clipping (leaf n17) mis-indexed as 1889.",
           "witness_note": null
         },
         {
           "ref": "CERT-2200-126",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Post-1972 New Delhi reprint of 1962 Roget's International Thesaurus 3rd ed. (p. 403) mis-indexed on IA as 1852.",
+          "reason": "Excluded search hit (catalogue date error): post-1972 New Delhi reprint of 1962 Roget's International Thesaurus 3rd ed. (p. 403) mis-indexed as 1852.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "943dadc5216f838cc193ac8b76a6f11b45920901a1b4f576a40b08a2f7036177",
+      "content_fingerprint": "49f0cbcaf2493b8336492510e72f65b1010d69895a977d3ae79d4d62c25e9ace",
       "revision_history": [
         {
           "revision": 1,
@@ -1463,6 +1506,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Renamed case_section to 'Phase IV: Falsified Etymologies and Archival Controls', removed internal Trap labels, credited Partridge (1949) & Clements (2006) on 'forney', and corrected swapped OCR descriptions on CERT-2200-123, 226, 322, 225, and 126.",
           "content_fingerprint": "943dadc5216f838cc193ac8b76a6f11b45920901a1b4f576a40b08a2f7036177"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "49f0cbcaf2493b8336492510e72f65b1010d69895a977d3ae79d4d62c25e9ace"
         }
       ],
       "reviews": [
@@ -1536,22 +1586,22 @@
       "headword": "phoney",
       "target_lexeme": null,
       "case_section": "Executive Summary and Lexicographical Calibration",
-      "short_label": "Plate-state and reprint forensics (Matsell 1859 vs. c. 1877 Worthington reissue, Flynt 1894, Hotten, Egan, Blossom, Cullen)",
-      "statement": "Bibliographic collation establishes that Worthington's undated c. 1877 Vocabulum (314) reprints Matsell's 1859 plates (313, adapted from Ducange 312), Hotten 1859 overlaps across 201/312, SLPD 6 March 1894 (107) reprints Flynt's February 1894 Century essay (206), Egan's 'forney' links 309/001, Blossom's Checkers scan is a 1901 impression of 1896 plates (002), and Cullen's 1902 sequel is More Ex-Tank Tales (121).",
+      "short_label": "Dating editions and reprints of Matsell, Flynt, Hotten, Egan, Blossom and Cullen",
+      "statement": "Bibliographic comparison shows that Worthington's undated Vocabulum (CERT-2200-314, probably later 1870s) is a later reissue repeating Matsell's 1859 text (CERT-2200-313, whose p. 105 overlaps Ducange 1859 p. 45, CERT-2200-312), Hotten 1859 p. 37 overlaps across CERT-2200-201/312, the 6 March 1894 St. Louis Post-Dispatch item (CERT-2200-107) reprints Flynt's February 1894 Century essay (p. 520, CERT-2200-206), Egan's 'diamond forney' appears on p. 236 of the 1887 Reeves & Turner edition (CERT-2200-309) whereas Farmer & Henley (CERT-2200-001) cite p. 243 of an 1871 edition with different pagination, Blossom's Checkers witness (CERT-2200-002) is a 1901 impression (1896 copyright), and Publishers' Weekly's spring 1902 list separately confirms Cullen's sequel title More Ex-Tank Tales (cf. CERT-2200-121).",
       "rationale": "Explicit source-relationship controls prevent counting stereotype reissues, newspaper syndications, and later impressions as independent coinages.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Exact plate-state, syndication, and edition relationships across all six witness clusters in phoney.json.",
-        "does_not_establish": "Scans of the 1830 Egan, 1896 Blossom, or 1902 Cullen first impressions.",
-        "remaining_uncertainty": "First-impression scan collation for Egan (1830) and Blossom (1896)."
+        "establishes": "Reprint, later-reissue, pagination, and impression relationships across the six linked source groups in phoney.json.",
+        "does_not_establish": "Collation of first-edition impressions for Egan (c. 1830), Blossom (1896), or page 99 of Cullen's 1902 More Ex-Tank Tales, or full body-page plate identity between Matsell 1859 and Worthington's undated reissue.",
+        "remaining_uncertainty": "Direct page-by-page collation of 1859 vs. Worthington Matsell body pages and inspection of 1830 Egan, 1896 Blossom, and 1902 Cullen copies."
       },
       "limitations": [
         "Prevents duplicate counting across stereotype reissues and syndicated reprints."
@@ -1562,76 +1612,76 @@
           "ref": "CERT-2200-312",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Ducange Anglicus 1857/1859 source text and Hotten 1859.",
-          "witness_note": "Paired edition/reprint witness."
+          "reason": "Ducange Anglicus 1859 (pp. 13, 45) and Hotten 1859 (p. 37).",
+          "witness_note": "Paired edition/overlap witness."
         },
         {
           "ref": "CERT-2200-201",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Standalone Hotten 1859 record.",
-          "witness_note": "Paired edition/reprint witness."
+          "reason": "Standalone Hotten 30 June 1859 (p. 37) record.",
+          "witness_note": "Paired edition/overlap witness."
         },
         {
           "ref": "CERT-2200-313",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Matsell 23 May 1859 1st ed. Vocabulum.",
-          "witness_note": "Paired edition/reprint witness."
+          "reason": "Matsell 23 May 1859 1st ed. Vocabulum (p. 105 overlaps Ducange p. 45 in subject and wording).",
+          "witness_note": "1859 parent text."
         },
         {
           "ref": "CERT-2200-314",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Undated c. 1877 R. Worthington stereotype reissue with '1859.' chiseled off.",
-          "witness_note": "Paired edition/reprint witness."
+          "reason": "Undated R. Worthington later reissue (probably later 1870s) with altered undated title leaf and rear Worthington catalogue.",
+          "witness_note": "Later reissue control."
         },
         {
           "ref": "CERT-2200-206",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "February 1894 Century Magazine Flynt essay.",
-          "witness_note": "Paired edition/reprint witness."
+          "reason": "February 1894 The Century (Vol. 47, No. 4, p. 520) original Flynt passage.",
+          "witness_note": "Parent magazine text."
         },
         {
           "ref": "CERT-2200-107",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "6 March 1894 St. Louis Post-Dispatch syndicated reprint.",
-          "witness_note": "Paired edition/reprint witness."
+          "reason": "6 March 1894 St. Louis Post-Dispatch (p. 7, col. 2) newspaper reprint of Flynt's Feb. 1894 Century p. 520 passage.",
+          "witness_note": "Newspaper reprint."
         },
         {
           "ref": "CERT-2200-309",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1887 Reeves & Turner impression of Egan's 1830 Finish.",
-          "witness_note": "Paired edition/reprint witness."
+          "reason": "1887 Reeves & Turner edition of Egan's Finish (p. 236, leaf n291; work first issued c. 1830).",
+          "witness_note": "1887 edition pagination (p. 236)."
         },
         {
           "ref": "CERT-2200-001",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1893 Farmer & Henley FORNEY quoting 1871 Hotten ed. of Egan.",
-          "witness_note": "Paired edition/reprint witness."
+          "reason": "1893 Farmer & Henley Vol. III (p. 60) quoting Egan's 'forney' from p. 243 of an 1871 edition (different pagination from 1887 p. 236).",
+          "witness_note": "1871 citation pagination (p. 243)."
         },
         {
           "ref": "CERT-2200-002",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1901 impression of Blossom's 1896 Checkers plates.",
-          "witness_note": "Impression-state note."
+          "reason": "1901 impression (MDCCCCI, leaf n10) of Blossom's Checkers carrying 1896 copyright (leaf n11; earlier impression not compared).",
+          "witness_note": "1901 impression date control."
         },
         {
           "ref": "CERT-2200-121",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Calibrates OED3's 1902 noun source title to Cullen's More Ex-Tank Tales.",
-          "witness_note": "Baseline title calibration."
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "1900 Cullen Tales of the Ex-Tanks (p. 117), paired with Publishers' Weekly's spring 1902 listing confirming the sequel title More Ex-Tank Tales as a separate bibliographic fact.",
+          "witness_note": "Separate 1902 sequel title listing."
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "001f3c0faa12646f605708b6b72cbf8761b280b6a3d99e544fa3542c6f8c844c",
+      "content_fingerprint": "8c545421401c2aa214e4b2887c336e65fa632c49579a04c19087557b21ba7060",
       "revision_history": [
         {
           "revision": 1,
@@ -1646,6 +1696,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "Removed internal WCL-2200-* cluster codes from witness_note fields.",
           "content_fingerprint": "001f3c0faa12646f605708b6b72cbf8761b280b6a3d99e544fa3542c6f8c844c"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "8c545421401c2aa214e4b2887c336e65fa632c49579a04c19087557b21ba7060"
         }
       ],
       "reviews": [

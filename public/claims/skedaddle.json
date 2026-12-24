@@ -5,7 +5,7 @@
   "case_number": "Case 2600",
   "target_id": "TGT-002",
   "headword": "skedaddle",
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-23",
   "summary_note": "Claim-level evidence decomposition for Case 2600 (skedaddle, dictionary_submitted): anchors intransitive skedaddle, v. at June 23, 1859 (Kenosha Telegraph and Tribune), collapses the 1859–1860 'Chickenville' exchange reprints, establishes July 11, 1861 Kansas–Missouri military usage and Bethany, MO provenance for OED's August 10, 1861 baseline, antedates nominal skedaddle, n. to July 25, 1861 and skedaddler, n. to May 9, 1862 (correcting Kenealy 1850 -> 1865), separates post-October 1862 British transitive 'spill' glosses from pre-1859 Northern British scaddle/skaddle ('bolt in fright'), and refutes Greek, Scandinavian, and Gaelic folk etymologies across all 53 top-level ledger citations.",
   "claims": [
     {
@@ -20,11 +20,11 @@
       "rationale": "Direct masthead and column-ink inspection of the June 23, 1859 Kenosha Telegraph and Tribune confirms unquoted past-tense 'skedaddled for home' in a contemporary St. Joseph / Hannibal & St. Joseph Railroad overland return ballad two years before the American Civil War.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -90,7 +90,7 @@
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "1cd5cce7ac3f7734871a4dbcebb2fe1f1fc8de263afd9b01146b7f115a18b219",
+      "content_fingerprint": "216d6ef4fbcd552939caddd84a98e0913b894d52c58985c3dd697cacb660cbff",
       "revision_history": [
         {
           "revision": 1,
@@ -105,6 +105,13 @@
           "author": "DRAgNEt Secondary Review Pass (SR1)",
           "summary": "Qualified June 23, 1859 Kenosha scan as earliest open-archive primary scan, credited Garson O'Toole's June 12, 1859 St. Louis ADS-L discovery, and set canonical OED baseline URL.",
           "content_fingerprint": "1cd5cce7ac3f7734871a4dbcebb2fe1f1fc8de263afd9b01146b7f115a18b219"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "216d6ef4fbcd552939caddd84a98e0913b894d52c58985c3dd697cacb660cbff"
         }
       ],
       "reviews": [
@@ -192,25 +199,25 @@
       "headword": "skedaddle",
       "target_lexeme": "skedaddle, v. (1859–1860 'Chickenville / Franklin' exchange-reprint substitution)",
       "case_section": "1. Prior Scholarship and Lexicographical Baseline",
-      "short_label": "1859–1860 'Chickenville' exchange-reprint collation proving minimal-pair replacement of 'scatter'",
-      "statement": "Textual collation across The Sioux City Register (August 11, 1859, 'skedad-dle'), The Red Wing Sentinel (August 13, 1859, 'ske- / daddle'), The Daily Pittsburgh Post (December 13, 1859), and The Wellsboro Agitator (January 12, 1860) proves that a summer-1859 Missouri-corridor exchange editor substituted skedaddle directly for 'scatter' in the closing line of an older 1850–1852 'Chickenville / Franklin' flatboat yarn ('You'd oughter see the gang scatter' -> 'You'd oughter seen that gang skedaddle').",
-      "rationale": "Matching the 1859–1860 text word-for-word against the April 25, 1850 Star of the North and July 14, 1852 Palmetto Standard versions prevents false triple-counting of regional exchange reprints while supplying a controlled minimal pair ('scatter' -> 'skedaddle').",
+      "short_label": "1849–1860 'Chickenville' exchange-reprint collation showing variant endings ('scatter' vs. 'skedaddle')",
+      "statement": "Textual collation across The Sioux City Register (August 11, 1859, 'skedad-dle'), The Red Wing Sentinel (August 13, 1859, 'ske- / daddle'), The Daily Pittsburgh Post (December 13, 1859), and The Wellsboro Agitator (January 12, 1860) shows that printings from August 1859 have skedaddle where older printings from 1849 onward have scatter ('You'd oughter see the gang scatter' in the April 25, 1850 Star of the North). The person, paper, and place responsible for the change are unknown, and scatter versions continued to appear in August and September 1859.",
+      "rationale": "Collating the 1859–1860 reprints against the April 25, 1850 Star of the North text (and Bonnie Taylor-Blake's March 16, 2021 report of a December 1, 1849 scatter printing) collapses all skedaddle printings of this story to one underlying text while documenting variant endings ('scatter' vs. 'skedaddle').",
       "type": "source_relationship",
       "assessment": "supported",
       "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Single-source exchange genealogy uniting the August 13, 1859, December 13, 1859, and January 12, 1860 printings as one rewritten 1850 flatboat yarn, plus exact minimal-pair synonymy with intransitive 'scatter'.",
-        "does_not_establish": "Three independent regional coinages in Minnesota, western Pennsylvania, and northern Pennsylvania.",
-        "remaining_uncertainty": "Identity of the summer-1859 Mississippi or Missouri Valley exchange paper that first replaced 'scatter' with 'skedaddle' prior to August 13, 1859."
+        "establishes": "Single-story exchange relationship uniting the August 11, 1859, August 13, 1859, December 13, 1859, and January 12, 1860 printings as one flatboat yarn showing 'skedaddle' where an April 25, 1850 printing has 'scatter'.",
+        "does_not_establish": "Independent regional coinages across Iowa, Minnesota, and Pennsylvania, or the identity, place, season, or intent of whoever changed 'scatter' to 'skedaddle'.",
+        "remaining_uncertainty": "Which paper or person first printed 'skedaddle' in place of 'scatter' before August 11, 1859 (scatter printings continued in August and September 1859; the July 14, 1852 Palmetto Standard page was not checked here)."
       },
       "limitations": [
-        "CERT-2600-102 (Aug. 13, 1859), CERT-2600-103 (Dec. 13, 1859), and CERT-2600-104 (Jan. 12, 1860) must be collapsed to 1 underlying rewritten exchange text in all witness counts."
+        "CERT-2600-119 (Aug. 11, 1859), CERT-2600-102 (Aug. 13, 1859), CERT-2600-103 (Dec. 13, 1859), and CERT-2600-104 (Jan. 12, 1860) must all be counted as 1 underlying rewritten exchange text."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -218,40 +225,40 @@
           "ref": "CERT-2600-119",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Provides the newly recovered August 11, 1859 Sioux City Register open Chronicling America scan (2 days earlier than Red Wing Sentinel)."
+          "reason": "Provides the August 11, 1859 Sioux City Register open Chronicling America scan (reported together with Red Wing by Bonnie Taylor-Blake on March 16, 2021 and checked here)."
         },
         {
           "ref": "CERT-2600-102",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Provides the primary Minnesota Historical Society scan of the August 13, 1859 Red Wing Sentinel printing ('ske- / daddle') and documents the 1850/1852 'scatter' parent text.",
-          "witness_note": "Exchange printing #1 of the rewritten 'Chickenville / Franklin' anecdote; collapse with CERT-2600-103 and CERT-2600-104 as 1 text."
+          "reason": "Provides the August 13, 1859 Red Wing Sentinel printing ('ske- / daddle', reported by Bonnie Taylor-Blake on March 16, 2021) and compares the April 25, 1850 Star of the North 'scatter' printing.",
+          "witness_note": "Exchange printing of the 'Chickenville / Franklin' anecdote; collapse with CERT-2600-119, CERT-2600-103, and CERT-2600-104 as 1 text."
         },
         {
           "ref": "CERT-2600-103",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Provides the December 13, 1859 Daily Pittsburgh Post reprint supplying the earliest verified continuous unhyphenated bare infinitive 'skedaddle'.",
-          "witness_note": "Exchange printing #2 of the same anecdote as CERT-2600-102."
+          "reason": "Provides the December 13, 1859 Daily Pittsburgh Post reprint supplying an unhyphenated printing of bare infinitive 'skedaddle'.",
+          "witness_note": "Exchange printing of the same anecdote as CERT-2600-119 and CERT-2600-102."
         },
         {
           "ref": "CERT-2600-104",
           "relationship": "supports",
           "directness": "direct",
           "reason": "Provides the January 12, 1860 Wellsboro Agitator reprint cited as the verb baseline in Green's Dictionary of Slang and Wordorigins.",
-          "witness_note": "Exchange printing #3 of the same anecdote as CERT-2600-102."
+          "witness_note": "Exchange printing of the same anecdote as CERT-2600-119 and CERT-2600-102."
         },
         {
           "ref": "CERT-2600-311",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "Records Goranson & Liberman's July 10, 2025 Language Log identification of the August 13, 1859 Red Wing Sentinel witness.",
+          "reason": "Records Bonnie Taylor-Blake's March 16, 2021 ADS-L report and Stephen Goranson's July 10, 2025 Language Log comment mentioning the August 13, 1859 Red Wing Sentinel witness.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "1328dd9cd43e85b320223799256423081e48cc094b9904c7278cc02718f24ad9",
+      "content_fingerprint": "e873ecf78141386b48d0ced9e9ce41d04981c2bee6b301f4d95ecd511f7e3e76",
       "revision_history": [
         {
           "revision": 1,
@@ -273,6 +280,13 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Retranscribed the Sioux City Register from page 1, column 7, including the distance and the complete line-broken skedad-dle. Replaced the proof plate.",
           "content_fingerprint": "1328dd9cd43e85b320223799256423081e48cc094b9904c7278cc02718f24ad9"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "e873ecf78141386b48d0ced9e9ce41d04981c2bee6b301f4d95ecd511f7e3e76"
         }
       ],
       "reviews": [
@@ -340,11 +354,11 @@
       "rationale": "Both early-1861 witnesses are newly composed non-syndicated prose texts along the same St. Joseph–White Cloud–Platte River overland corridor as the June 23, 1859 Pike's Peak ballad, confirming regional vernacular entrenchment before the outbreak of Civil War hostilities on April 12, 1861.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -408,7 +422,7 @@
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "68f61a9ac48a55176a5a672480c9806425bad050e63f0b724059b60c9a8f017e",
+      "content_fingerprint": "06f200c7e1690e412bfebbaba5c991ea4da2933c08f373bae68b160b9bf4d2db",
       "revision_history": [
         {
           "revision": 1,
@@ -423,6 +437,13 @@
           "author": "DRAgNEt Secondary Review Pass (SR1)",
           "summary": "Added March 21, 1861 White Cloud Kansas Chief scan (CERT-2600-121) and credited Peter Reitan (2015) and Jonathan Lighter (2016).",
           "content_fingerprint": "68f61a9ac48a55176a5a672480c9806425bad050e63f0b724059b60c9a8f017e"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "06f200c7e1690e412bfebbaba5c991ea4da2933c08f373bae68b160b9bf4d2db"
         }
       ],
       "reviews": [
@@ -483,11 +504,11 @@
       "rationale": "Inspecting the full column of OED's August 10, 1861 Tribune citation alongside the July 11, 1861 Kansas Chief and 1862 Louisville/Chicago/Des Moines editorial testimonies overturns popular claims that the military verb was coined at First Bull Run in Virginia on July 21, 1861, pinning the military pivot to Iowa and Missouri regiments in northern Missouri.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -565,7 +586,7 @@
         "inspection_mode": "inherited_from_existing_research"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "d64038da3f46624273f727320d54ea1e62cd7f618bf1da7e0414abd0fc49bb59",
+      "content_fingerprint": "1655928c3d5e4f0e17b23e2e71269a09453fcfedcd268b6c5ee2bed2cc381779",
       "revision_history": [
         {
           "revision": 1,
@@ -587,6 +608,13 @@
           "author": "DRAgNEt Secondary Review Pass (SR1)",
           "summary": "Advanced Civil War military-rout witness by 49 days to May 23, 1861 (CERT-2600-120, 79 days before OED Aug. 10, 1861), fixed CERT-2600-107 col. 6, and credited Peter Reitan (2015).",
           "content_fingerprint": "d64038da3f46624273f727320d54ea1e62cd7f618bf1da7e0414abd0fc49bb59"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "1655928c3d5e4f0e17b23e2e71269a09453fcfedcd268b6c5ee2bed2cc381779"
         }
       ],
       "reviews": [
@@ -646,21 +674,21 @@
       "headword": "skedaddle",
       "target_lexeme": "Fort Skadaddle (Eastern-theater Army of the Potomac proper-name bridge)",
       "case_section": "1. Prior Scholarship and Lexicographical Baseline",
-      "short_label": "October 18–23, 1861 'Fort Skadaddle' attribution to Capt. William N. Angle (35th NY Vol. Inf.)",
-      "statement": "While the October 18, 1861 New-York Daily Tribune reported that abandoned Confederate earthworks near Munson's Hill, Virginia had been christened 'Fort Skadaddle' by 'German soldiers', Sgt. J. C. Otis's October 23, 1861 letter from Co. B, 35th New York Volunteer Infantry (Rebellion Record Vol. III) proves the fort was named by Capt. William N. Angle of Copenhagen, Lewis County, Upstate New York—pairing 'Skadaddle' with Upstate New York vernacular 'Skioute' and confirming pre-war Northern New York regional currency parallel to the Missouri–Iowa frontier.",
-      "rationale": "Cross-checking the Tribune report with eyewitness regiment correspondence corrects a persistent ethnic misattribution ('German soldiers') and documents independent Army of the Potomac adoption in October 1861.",
+      "short_label": "October 18–23, 1861 'Fort Skadaddle' dispute and soldier attribution to Capt. W. N. Angle (35th NY)",
+      "statement": "While the October 18, 1861 New-York Daily Tribune reported that abandoned Confederate earthworks near Munson's Hill, Virginia had been christened 'Fort Skadaddle' by 'German soldiers', Sergeant J. C. Otis disputed the report and credited Captain W. N. Angle of the 35th New York (letter dated October 23, 1861, reprinted in Rebellion Record Vol. III). He described skadaddle as a word used by soldiers. The attribution has no independent confirmation here, and the letter does not show prewar New York use.",
+      "rationale": "Comparing the October 18, 1861 Tribune report with Sgt. Otis's October 23, 1861 regimental letter documents a contemporary soldier attribution and Army of the Potomac camp usage without establishing prewar Upstate New York currency.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "October 18, 1861 Eastern-theater print debut of 'Fort Skadaddle' and eyewitness prosopographical attribution of the naming to Capt. William N. Angle of Lewis County, New York (35th NY Vol. Inf.).",
-        "does_not_establish": "Pre-1859 print attestation in Upstate New York newspapers.",
+        "establishes": "October 18, 1861 Eastern-theater print appearance of 'Fort Skadaddle' and Sgt. J. C. Otis's October 23, 1861 eyewitness claim attributing the name to Capt. W. N. Angle (Co. B, 35th NY State Volunteers) and glossing soldier usage of 'Skioute' and 'Skadaddle'.",
+        "does_not_establish": "Independent confirmation of Otis's naming attribution against the Tribune report, or any prewar Upstate/Northern New York oral or print currency.",
         "remaining_uncertainty": "Location of the original October 26, 1861 New York Evening Post newspaper page from which Frank Moore's Rebellion Record Vol. III reprinted Sgt. Otis's October 23, 1861 letter."
       },
       "limitations": [
@@ -672,20 +700,20 @@
           "ref": "CERT-2600-110",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests 'Fort Skadaddle' at Munson's Hill, Virginia in the October 18, 1861 New-York Daily Tribune (three days earlier than Wilton's Oct. 21 Baltimore American note).",
+          "reason": "Attests 'Fort Skadaddle' at Munson's Hill, Virginia in the October 18, 1861 New-York Daily Tribune (three days earlier than Wilton's Oct. 21 Baltimore American note quoting the Evening Post).",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-111",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Supplies Sgt. J. C. Otis's October 23, 1861 camp letter proving Capt. William N. Angle (Co. B, 35th NY Vols., Lewis County, NY) named 'Fort Skadaddle' and glossing regional 'skadaddle' and 'Skioute'.",
+          "reason": "Supplies Sgt. J. C. Otis's October 23, 1861 camp letter stating Capt. W. N. Angle (Co. B, 35th NY State Volunteers) named 'Fort Skadaddle' and glossing 'Skadaddle' and 'Skioute' as words much used by soldiers.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "632f78d5071d228b21e1f1459b3462b1e028095abf7e56a0f594da7d3b66c06b",
+      "content_fingerprint": "8ac020713030e2436e293d51fca078e2e3d980c074059a6035f626a6c28c7665",
       "revision_history": [
         {
           "revision": 1,
@@ -700,6 +728,13 @@
           "author": "DRAgNEt Secondary Review Pass (SR1)",
           "summary": "Corrected Rebellion Record Vol. III folio in limitations from p. 71 to printed pp. 65–66.",
           "content_fingerprint": "632f78d5071d228b21e1f1459b3462b1e028095abf7e56a0f594da7d3b66c06b"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "8ac020713030e2436e293d51fca078e2e3d980c074059a6035f626a6c28c7665"
         }
       ],
       "reviews": [
@@ -742,21 +777,21 @@
       "target_lexeme": "skedaddle, n. ('hasty flight or retreat') and skedaddling, ppl. adj.",
       "case_section": "1. Prior Scholarship and Lexicographical Baseline",
       "short_label": "July 25, 1861 White Cloud Kansas Chief antedating of nominal skedaddle, n. by 9 calendar years",
-      "statement": "White Cloud Kansas Chief (July 25, 1861, p. 2, col. 4: headline 'ANOTHER \"SKEDADDLE.\"' and closing sentence 'So ended the \"Skedaddling\" expedition against St. Joseph.') antedates OED Online's 1870 nominal baseline for skedaddle, n. by 9 calendar years and Green's Dictionary of Slang's November 1, 1861 nominal baseline by 3 months and 7 days (while HDAS cites 1861, and Bonnie Taylor-Blake [ADS-L, Mar. 16, 2021] noted verbal participial 'skedaddling' in a Sept. 15/22, 1859 Illinois Central freight-car item).",
-      "rationale": "Direct scan inspection of the July 25, 1861 Kansas Chief confirms full count-noun conversion with indefinite determiner 'ANOTHER' four days after First Bull Run, proving immediate nominalization along the Missouri border.",
+      "statement": "White Cloud Kansas Chief (July 25, 1861, p. 2, col. 4: headline 'ANOTHER \"SKEDADDLE.\"' and closing sentence 'So ended the \"Skedaddling\" expedition against St. Joseph.') antedates the 1870 nominal baseline for skedaddle, n. verified in the Oxford first edition (and reported in OED Online) by 9 calendar years, and antedates Green's Dictionary of Slang's November 1, 1861 nominal baseline (Winstead [MN] Herald, 'Skadaddle', https://greensdictofslang.com/entry/oknuhqq) by 3 months and 7 days (while HDAS is reported as citing 1861, unseen here, and Bonnie Taylor-Blake [ADS-L, Mar. 16, 2021] confirmed verbal participial 'skedaddling' in a Bloomington Pantagraph quotation of Sept. 22, 1859).",
+      "rationale": "Direct scan inspection of the July 25, 1861 Kansas Chief confirms count-noun use with indefinite determiner 'ANOTHER', showing the noun in a headline four days after Bull Run.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Nine-calendar-year antedating (July 25, 1861 vs. 1870) of OED's baseline for skedaddle, n., simultaneous participial adjective 'Skedaddling', and 1862 Eastern magazine nominalization.",
+        "establishes": "Nine-calendar-year antedating (July 25, 1861 vs. 1870 in the Oxford first edition) of skedaddle, n., simultaneous participial modifier 'Skedaddling', and 3-month, 7-day priority over Green's November 1, 1861 noun baseline.",
         "does_not_establish": "Unquoted lowercase nominal prose prior to 1862 (the July 25, 1861 Kansas Chief places 'SKEDADDLE' and 'Skedaddling' in quotation marks).",
-        "remaining_uncertainty": "None on the July 25, 1861 masthead and column text."
+        "remaining_uncertainty": "Direct capture of OED Online and inspection of HDAS (reported at 1861)."
       },
       "limitations": [
         "OED1 and OED Online's 1870 nominal baseline (Mortimer Collins, Vivian Romance) is recorded at year precision, bounding computed advance display to 9 calendar years."
@@ -772,23 +807,23 @@
         },
         {
           "ref": "CERT-2600-203",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Attests unquoted title noun 'Saddle vs. Skedaddle' and attributive compound 'Skedaddle horses' in the August 23, 1862 New York Vanity Fair.",
+          "relationship": "qualifies",
+          "directness": "indirect",
+          "reason": "Shows contrastive heading 'Saddle vs. Skedaddle.' and attributive 'Skedaddle horses' in Vanity Fair (Aug. 23, 1862, pp. 88, 93; weak support for the flight noun).",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-308",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Records OED1's (1911/1919) 1870 baseline for skedaddle, n.",
+          "reason": "Verifies the Oxford first edition's (1911/1919) 1870 baseline for skedaddle, n. (Mortimer Collins, Vivian).",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-309",
           "relationship": "contextualizes",
-          "directness": "direct",
-          "reason": "Records OED Online's 1870 baseline for skedaddle, n.",
+          "directness": "indirect",
+          "reason": "Reports OED Online's 1870 baseline and Green's Dictionary of Slang's Nov. 1, 1861 noun entry (entry/oknuhqq).",
           "witness_note": null
         },
         {
@@ -800,22 +835,22 @@
         }
       ],
       "antedating_baseline": {
-        "authority": "Oxford English Dictionary Online (OED3)",
-        "entry_and_sense": "skedaddle, n. ('a hasty or precipitate retreat or flight')",
-        "edition_or_revision": "OED Online entry modified December 2024 (consulted November 2026)",
+        "authority": "Oxford English Dictionary, 1st ed. (OED1, 1911/1919; reported unchanged in OED Online)",
+        "entry_and_sense": "Skedaddle, sb. ('a hasty or precipitate retreat or flight')",
+        "edition_or_revision": "OED1 Vol. IX, Pt. I, fascicle Simple–Sleep (1911; bound 1919, p. 128, col. 3); cf. GDoS skedaddle, n. (1861-11-01, https://greensdictofslang.com/entry/oknuhqq)",
         "baseline_date": "1870",
         "baseline_date_precision": "year",
-        "source_url_or_ref": "https://www.oed.com/dictionary/skedaddle_n",
+        "source_url_or_ref": "https://archive.org/details/newenglishdictio91unse/page/n141/mode/1up",
         "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2600-108",
         "attested_date": "1861-07-25",
         "attested_date_precision": "day",
-        "computed_advance_display": "9 calendar years (1861-07-25 vs. 1870)",
-        "inspection_mode": "inherited_from_existing_research"
+        "computed_advance_display": "9 calendar years before OED1’s 1870 quotation",
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "6ffebeb942132e80ae6144b257484e0af661980850a0892e006caad0432a5070",
+      "content_fingerprint": "f6a95427a094d304bc22dad1a6fd8b979214cf6784d142e607149cd816082531",
       "revision_history": [
         {
           "revision": 1,
@@ -830,6 +865,13 @@
           "author": "DRAgNEt Secondary Review Pass (SR1)",
           "summary": "Added unclipped closing sentence ('\"Skedaddling\" expedition'), noted HDAS (1861), GDoS (1861-11-01), and Taylor-Blake's 1859 verbal -ing note, and credited Peter Reitan (2015).",
           "content_fingerprint": "6ffebeb942132e80ae6144b257484e0af661980850a0892e006caad0432a5070"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "f6a95427a094d304bc22dad1a6fd8b979214cf6784d142e607149cd816082531"
         }
       ],
       "reviews": [
@@ -885,25 +927,25 @@
       "headword": "skedaddle",
       "target_lexeme": "skedaddler, n. ('fugitive, runaway, draft evader') and Skedaddledom, n.",
       "case_section": "1. Prior Scholarship and Lexicographical Baseline",
-      "short_label": "May 9, 1862 Louisville Daily Democrat skedaddler, n. antedating and 1850/1865 Kenealy edition audit",
-      "statement": "Edition-by-edition collation of Edward Vaughan Kenealy's Goethe: A New Pantomime (1st ed. 1850: 0 hits) against his revised A New Pantomime (1865, p. 393: 'base Skedaddler') refutes Green's Dictionary of Slang's implied 1850 British dating for skedaddler, n., while the Louisville Daily Democrat (May 9, 1862, p. 1, col. 3: 'the skedaddlers driven South') antedates Kenealy's true 1865 edition by three calendar years, followed on June 18, 1862 by territorial 'Skedaddledom' (Urbana Union) and on April 24, 1868 by legal attributive '\"Skedaddler Act\"' (Bedford Gazette).",
-      "rationale": "Comparing Kenealy's 1850 and 1865 printings removes a false pre-Civil War British derivative mirage, restoring agentive skedaddler, n. and nonce-formation Skedaddledom to spring-1862 Union Civil War journalism.",
+      "short_label": "May 9, 1862 Louisville Daily Democrat skedaddler, n. antedating (2 calendar years vs. 1864) & Kenealy 1865 check",
+      "statement": "Full-text and page comparison of two scans of Edward Vaughan Kenealy's Goethe: A New Pantomime (1st ed. 1850: lacking Skedaddler, Boozer, and Maffler) against his revised A New Pantomime (1865, p. 393: 'base Skedaddler', independently reported by Dave Wilton) contradicts Green's Dictionary of Slang's 1850 dating for skedaddler, n. (https://greensdictofslang.com/entry/v36ryqi), while the Louisville Daily Democrat (May 9, 1862, p. 1, col. 3: 'the skedaddlers driven South') precedes the next 1864 examples in Green's (24 April 1864 letter) and the Oxford first edition (1864) by two calendar years, followed on June 18, 1862 by 'Skedaddledom' (interpreted from context as rebel territory, Urbana Union) and on April 24, 1868 by statutory nickname '\"Skedaddler Act\"' (Bedford Gazette).",
+      "rationale": "Checking Kenealy's 1850 and 1865 editions alongside Dave Wilton's note resets the dictionary baseline for skedaddler, n. to 1864 (24 April 1864 in Green's; 1864 in OED1), giving the May 9, 1862 Louisville Daily Democrat witness a two-calendar-year advance.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Falsification of the '1850' Kenealy dating (actually 1865 revised edition), three-calendar-year antedating of skedaddler, n. to May 9, 1862, and 1862–1868 morphological radiation ('Skedaddledom', 'Skedaddler Act').",
-        "does_not_establish": "Any pre-1862 attestation of agentive skedaddler, n.",
-        "remaining_uncertainty": "Whether April 1862 Shiloh or Yorktown campaign columns printed 'skedaddler' slightly ahead of May 9, 1862."
+        "establishes": "Correction of the '1850' Kenealy date to the 1865 revised edition, two-calendar-year advance of skedaddler, n. (May 9, 1862 vs. April 24, 1864 in Green's and 1864 in OED1), and 1862–1868 derivative printings ('Skedaddledom', 'Skedaddler Act').",
+        "does_not_establish": "Any pre-1862 attestation of agentive skedaddler, n. or a line-by-line manual collation of all 440 leaves of Kenealy 1850 beyond OCR search and targeted comparison.",
+        "remaining_uncertainty": "Whether April 1862 campaign columns printed 'skedaddler' slightly ahead of May 9, 1862."
       },
       "limitations": [
-        "Kenealy's revised A New Pantomime (1865) is dated at year precision, bounding computed advance display to 3 calendar years."
+        "Compared against Green's next valid example (24 April 1864) and OED1's 1864 baseline (9 June 1864), the May 9, 1862 witness yields a 2-calendar-year gain (1 year, 11 months, 15 days vs. 1864-04-24)."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -918,48 +960,55 @@
           "ref": "CERT-2600-315",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Proves 'base Skedaddler' appears on p. 393 of Kenealy's 1865 revised A New Pantomime and is completely absent from Kenealy's 1850 first edition.",
+          "reason": "Shows 'base Skedaddler' (with 'Boozer' and 'Maffler') on p. 393 of Kenealy's 1865 revised A New Pantomime, whereas two scans of Kenealy's 1850 first edition lack all three terms.",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-115",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests morphological derivative 'Skedaddledom' ('Rebel territory') in an 86th Ohio Vol. Inf. camp letter printed June 18, 1862 in the Urbana Union.",
+          "reason": "Attests derivative 'Skedaddledom' (interpreted in context as rebel territory) in an 86th Ohio Vol. Inf. camp letter printed June 18, 1862 in the Urbana Union.",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-218",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests Reconstruction statutory nickname '\"Skedaddler Act\"' (penalizing Civil War draft evaders returning from Canada) in the April 24, 1868 Bedford Gazette.",
+          "reason": "Attests statutory nickname '\"Skedaddler Act\"' in the April 24, 1868 Bedford Gazette.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-2600-308",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Verifies OED1's 1864 first citation for Skedaddler (Index, 9 June 1864).",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-309",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Documents Green's Dictionary of Slang's entry for skedaddler, n. citing Kenealy under the 1850 first-edition date.",
+          "reason": "Documents Green's Dictionary of Slang's entry for skedaddler, n. (entry/v36ryqi) citing Kenealy under 1850 followed by a letter of 24 April 1864.",
           "witness_note": null
         }
       ],
       "antedating_baseline": {
-        "authority": "Green's Dictionary of Slang (corrected Kenealy edition baseline)",
+        "authority": "Green's Dictionary of Slang (next valid citation after misdated 1850/1865 Kenealy) & OED1",
         "entry_and_sense": "skedaddler, n. ('one who runs away, fugitive, deserter')",
-        "edition_or_revision": "E. V. Kenealy, A New Pantomime (London: Reeves & Turner, 1865, p. 393; misdated 1850 in GDoS)",
-        "baseline_date": "1865",
-        "baseline_date_precision": "year",
+        "edition_or_revision": "GDoS s.v. skedaddler, n. (24 April 1864 letter, after correcting Kenealy 1850 -> 1865); cf. OED1 (1911/1919, p. 128: 9 June 1864)",
+        "baseline_date": "1864-04-24",
+        "baseline_date_precision": "day",
         "source_url_or_ref": "https://greensdictofslang.com/entry/v36ryqi",
         "checked_date": "2026-12-07",
         "comparison_kind": "earlier_same_sense",
         "advancing_citation_ref": "CERT-2600-114",
         "attested_date": "1862-05-09",
         "attested_date_precision": "day",
-        "computed_advance_display": "3 calendar years (1862-05-09 vs. 1865)",
-        "inspection_mode": "inherited_from_existing_research"
+        "computed_advance_display": "2 calendar years (1862-05-09 vs. 1864-04-24)",
+        "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "e7d49922bd37dba4905ebc07f71a422cd81b6dcf7503d5b328291b212139fa68",
+      "content_fingerprint": "eb78ddfcc011aff5cf5cc815ee957af22d728cfd8c00f034b8ec3c51b4b59b11",
       "revision_history": [
         {
           "revision": 1,
@@ -981,6 +1030,13 @@
           "author": "DRAgNEt Secondary Review Pass (SR1)",
           "summary": "Credited Dave Wilton (2021) for noting Green's 1850->1865 Kenealy edition misdate and linked GDoS entry v36ryqi directly.",
           "content_fingerprint": "e7d49922bd37dba4905ebc07f71a422cd81b6dcf7503d5b328291b212139fa68"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "eb78ddfcc011aff5cf5cc815ee957af22d728cfd8c00f034b8ec3c51b4b59b11"
         }
       ],
       "reviews": [
@@ -1041,11 +1097,11 @@
       "rationale": "Authenticated manuscript and book scans trace both rapid wartime prestige adoption in the United States and contemporaneous British metalinguistic perception of skedaddle as a novel imported Americanism in 1867.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1110,7 +1166,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "22b5f7dfc5efca0273292500c37a174ada37010f2298f2fb1e1233411c5359fe",
+      "content_fingerprint": "29d9e3c88c9121efbf98da221569d80ccae08c030de38de32950e61ea7ed1550",
       "revision_history": [
         {
           "revision": 1,
@@ -1125,6 +1181,13 @@
           "author": "DRAgNEt Secondary Review Pass (SR1)",
           "summary": "Corrected CERT-2600-215 folio (pp. 94–96) and restored exact verbatim quotations on CERT-2600-216 and CERT-2600-217.",
           "content_fingerprint": "22b5f7dfc5efca0273292500c37a174ada37010f2298f2fb1e1233411c5359fe"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "29d9e3c88c9121efbf98da221569d80ccae08c030de38de32950e61ea7ed1550"
         }
       ],
       "reviews": [
@@ -1177,25 +1240,25 @@
       "target_lexeme": "skedaddle, v. (British/Scots transitive 'spill milk, scatter potatoes/coals' vs. US intransitive 'flee')",
       "case_section": "1. Prior Scholarship and Lexicographical Baseline",
       "short_label": "Post-October 1862 print chronology of British dialectal 'spill/scatter' attestations vs. 1859 US priority",
-      "statement": "Forensic audit of pre- and post-1862 British and Scottish regional glossaries proves that zero pre-October 1862 printed attestations exist for British dialectal transitive skedaddle ('to spill milk/liquids or scatter potatoes/coals from a cart'): the word is absent from Jamieson (1808/1825), Brockett (1825/1846), Halliwell (1847), Wright (1857), and William Dickinson's Glossary of the Words and Phrases of Cumberland (1859, directly across the Solway Firth from Dumfriesshire), whereas 100% of printed British 'spill' citations—beginning with Viscount Hill's October 13, 1862 London Times letter (Notes & Queries Oct. 25, 1862), Atlantic Monthly (Aug. 1877), Mackay (1888), and Wright's EDD (1904/1905)—were elicited after American Civil War fame.",
-      "rationale": "Separating documented print chronology from retrospective oral memory shows a 3-year, 3-month, and 20-day American print priority (June 23, 1859 vs. October 13, 1862) and exposes extensive post-1862 textual copying from Lord Hill, the London Spectator, and Atlantic Monthly into Hotten (1864), Mackay (1888), and Wright's EDD (1904/1905).",
+      "statement": "Audit of pre- and post-1862 British and Scottish regional glossaries found no earlier printed example in the glossaries checked for British dialectal transitive skedaddle ('to spill milk/liquids or scatter potatoes/coals from a cart'): no entry was found in the searched scans of Jamieson (1808/1825), Brockett (1825/1829/1846), or William Dickinson's Glossary of the Words and Phrases of Cumberland (1859; 1878–79), while Bartlett (1877, pp. 596–597) reports finding none in Halliwell and Wright, whereas all printed British 'spill' citations collected in this case—beginning with the October 13, 1862 London Times letter signed 'Hill' (probably 3rd Viscount Hill; Notes & Queries Oct. 25, 1862), Atlantic Monthly (Aug. & Dec. 1877), Mackay (1888), and the works cited in Wright's EDD (1905)—were printed after October 1862.",
+      "rationale": "Separating documented print chronology from retrospective oral recollections (such as Jeavons's 1891 Tyneside memory of the 1830s) shows a 3-year, 3-month, and 20-day American print priority (June 23, 1859 vs. October 13, 1862) and shows Hotten (1864) closely following The Spectator (18 October 1862, p. 1151).",
       "type": "semantic",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 90,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Complete absence of pre-October 1862 British or Scottish printed attestations of transitive 'spill/scatter' skedaddle, exact provenance of the October 13, 1862 Viscount Hill letter, and derivative recycling across 1864–1905 British slang and dialect dictionaries.",
-        "does_not_establish": "Categorical impossibility of unrecorded pre-1862 oral use of a 'spill' verb in Dumfriesshire or Lancashire farming speech.",
-        "remaining_uncertainty": "Whether localized Solway/Lancashire 'skedaddle' ('spill milk/potatoes') existed unrecorded in rural speech before 1859 or arose via jocular rural re-application/memory contamination after 1862."
+        "establishes": "No pre-October 1862 British or Scottish printed example found in the glossaries checked, October 13, 1862 provenance of the letter signed 'Hill' (probably 3rd Viscount Hill), and post-October 1862 print dates of the British examples cited in Hotten (1864), Atlantic Monthly (1877), Mackay (1888), and Wright's EDD (1905).",
+        "does_not_establish": "Categorical impossibility of unrecorded pre-1862 oral use in Dumfriesshire, Lancashire, Aberdeen, or Tyneside speech.",
+        "remaining_uncertainty": "Whether localized British 'skedaddle' existed unrecorded in rural speech before 1859 (as claimed in Hill 1862, Atlantic Monthly Aug./Dec. 1877, and Jeavons's 1891 recollection of the 1830s in Heslop 1894) or reflects post-1862 re-application/memory."
       },
       "limitations": [
-        "Proves American print priority (1859 vs. Oct. 1862) and valency divergence (US intransitive motion vs. UK transitive spilling) while respecting Scottish National Dictionary (1971) caution regarding unrecorded rural dialect.",
-        "CERT-2600-205 (Oct. 1862 London Spectator in 1863 Rebellion Record) is copied verbatim by Hotten 1864 (CERT-2600-207); CERT-2600-211 (Aug. 1877 Atlantic Monthly) is recycled in EDD 1904/1905 (CERT-2600-307) and role-split with CERT-2600-317."
+        "Dickinson (1859, 1878–79), Jamieson (1808, 1825), and Brockett (1825, 1829, 1846) were checked directly here; Halliwell and Wright rest on Bartlett's 1877 statement (pp. 596–597).",
+        "CERT-2600-205 (18 Oct. 1862 Spectator in 1863 Rebellion Record) is closely followed by Hotten 1864 (CERT-2600-207); CERT-2600-211 and CERT-2600-317 share the same Aug. 1877 Atlantic Monthly p. 234 printing (counted once), with CERT-2600-317 adding Dec. 1877 p. 748."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -1203,29 +1266,29 @@
           "ref": "CERT-2600-210",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies 0 entries for skedaddle in William Dickinson's 1859 Cumberland Glossary (and 1878 rev. ed.) directly bordering Dumfriesshire.",
+          "reason": "Verifies no skedaddle headword on p. 102 of Dickinson's 1859 Cumberland Glossary (or in searched text of 1878–79 ed.).",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-204",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Supplies the October 25, 1862 Notes and Queries reprint of Viscount Hill's October 13, 1862 Times letter claiming Dumfries-shire oral 'skedaddling' of milk.",
-          "witness_note": "Earliest printed British 'spill' claim (postdating US print by over 3 years)."
+          "reason": "Supplies the October 25, 1862 Notes and Queries reprint of the October 13, 1862 Times letter signed 'Hill' ('Lord Hill', probably 3rd Viscount Hill) claiming Dumfriesshire 'skedaddling' of milk.",
+          "witness_note": "Earliest printed British 'spill' claim in this case (postdating US print by over 3 years)."
         },
         {
           "ref": "CERT-2600-205",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Preserves the October 1862 London Spectator rebuttal reprinted in The Rebellion Record, Vol. VI (1863, p. 10).",
-          "witness_note": "Parent text copied verbatim without credit in Hotten 1864 (CERT-2600-207)."
+          "reason": "Preserves The Spectator (London, 18 October 1862, p. 1151, col. 2) rebuttal reprinted in The Rebellion Record, Vol. VI (1863, p. 10).",
+          "witness_note": "Source closely followed without credit in Hotten 1864 (CERT-2600-207)."
         },
         {
           "ref": "CERT-2600-207",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Shows John Camden Hotten's 1864 Slang Dictionary copying the October 1862 Spectator paragraph verbatim while popularizing the Dumfriesshire milkmaid story.",
-          "witness_note": "Derivative copy of CERT-2600-205."
+          "reason": "Shows John Camden Hotten's 1864 Slang Dictionary (p. 232) closely following the 18 October 1862 Spectator paragraph.",
+          "witness_note": "Derivative of CERT-2600-205."
         },
         {
           "ref": "CERT-2600-208",
@@ -1238,48 +1301,62 @@
           "ref": "CERT-2600-209",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Documents John Russell Bartlett's Dictionary of Americanisms, 4th ed. (1877, pp. 596–598).",
+          "reason": "Documents John Russell Bartlett's Dictionary of Americanisms, 4th ed. (1877, pp. 596–597) reporting no entry in Halliwell or Wright.",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-211",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Supplies the August 1877 Atlantic Monthly Contributors' Club anecdote reporting Lancashire 'skedaddled' ('dropped/scattered potatoes and apples from a cart').",
-          "witness_note": "Same physical Aug. 1877 Atlantic Monthly p. 234 passage audited for serial misdating in CERT-2600-317; count as 1 witness."
+          "reason": "Supplies the August 1877 Atlantic Monthly Contributors' Club anecdote (p. 234) reporting Lancashire 'skedaddle'.",
+          "witness_note": "Same August 1877 Atlantic Monthly p. 234 printing as CERT-2600-317; count once."
+        },
+        {
+          "ref": "CERT-2600-317",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Audits the bound Vol. XL scan for the same August 1877 p. 234 item plus the separate December 1877 p. 748 comment reporting Lancashire confirmation and use near Aberdeen.",
+          "witness_note": "Count August 1877 p. 234 once with CERT-2600-211."
         },
         {
           "ref": "CERT-2600-212",
           "relationship": "qualifies",
           "directness": "direct",
-          "reason": "Shows Charles Mackay's 1888 Dictionary of Lowland Scotch citing only Viscount Hill's 1862 Times letter rather than any pre-1862 Scots text.",
+          "reason": "Shows Charles Mackay's 1888 Dictionary of Lowland Scotch (p. 191) giving a Dumfriesshire milk-pail example and naming no source.",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-307",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Shows Joseph Wright's English Dialect Dictionary (Vol. V, 1904/1905, p. 458) relying entirely on post-1877 sources (1877 Atlantic, 1881 Edwards, 1888 Mackay, 1894 Heslop) for Sense 1 ('to spill, scatter').",
+          "reason": "Shows Joseph Wright's English Dialect Dictionary (Vol. V, 1905, p. 458) citing works printed 1877–1894 (including Heslop's 1894 printing of Jeavons's 1891 Tyneside recollection).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-2600-308",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Independently cites Lord Hill's letter under transitive sense 3 to The Times of 13 October 1862.",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-310",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "Notes the Scottish National Dictionary's (Vol. VIII, 1971) observation that Scottish transitive 'spill' records are post-1862 and poorly evidenced.",
+          "reason": "Notes the Scottish National Dictionary's (Vol. VIII, 1971) observation that Scottish transitive 'spill' records are post-1862.",
           "witness_note": null
         },
         {
           "ref": "CLM-2600-001",
           "relationship": "depends_on",
           "directness": "direct",
-          "reason": "Establishes June 23, 1859 American intransitive print currency more than three years before Viscount Hill's October 13, 1862 letter.",
+          "reason": "Establishes June 23, 1859 American intransitive print currency 3 years, 3 months, and 20 days before the October 13, 1862 Times letter.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "551f6cbcdf690cec60013f0a818d5e007bddf2965cfe09e04b229461e7c907b3",
+      "content_fingerprint": "cc93d032f7a8b8db19708c3ac50b604db2829f474cf634d5eb68801eb0f74c1f",
       "revision_history": [
         {
           "revision": 1,
@@ -1294,6 +1371,13 @@
           "author": "DRAgNEt Secondary Review Pass (SR1)",
           "summary": "Removed unprinted 'Cheshire' from CERT-2600-204 and aligned printed page numbers on CERT-2600-205 (p. 10), 208 (pp. 284–285), and 209 (pp. 596–598).",
           "content_fingerprint": "551f6cbcdf690cec60013f0a818d5e007bddf2965cfe09e04b229461e7c907b3"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "cc93d032f7a8b8db19708c3ac50b604db2829f474cf634d5eb68801eb0f74c1f"
         }
       ],
       "reviews": [
@@ -1354,21 +1438,21 @@
       "target_lexeme": "skedaddle, v.",
       "case_section": "1. Prior Scholarship and Lexicographical Baseline",
       "short_label": "Zero-hit absence of skedaddle from Matsell's 1859 Vocabulum and Bartlett's 1848–1860 Americanisms",
-      "statement": "Alphabetical inspection confirms zero entries or occurrences of skedaddle in New York Police Chief George W. Matsell's thieves' cant glossary Vocabulum; or, The Rogue's Lexicon (deposited May 23, 1859—one month before the June 23, 1859 Kenosha Telegraph attestation) and across the 1st (1848), 2nd (1859), and 3rd (1860) editions of John Russell Bartlett's Dictionary of Americanisms.",
-      "rationale": "Immediate pre-summer-1859 absence from both Manhattan underworld cant and comprehensive Eastern Americanism dictionaries corroborates contemporary Midwestern newspaper testimony that skedaddle circulated orally on the Western frontier before entering national print.",
+      "statement": "The four books—George W. Matsell's thieves' cant glossary Vocabulum; or, The Rogue's Lexicon (1859, p. 80: SINKING, SKEP, SKEW, SKEWER, SKILLEY..SKULL) and the 1st (1848: Skeersome, Sketchily..Skilts), 2nd (1859, pp. 409–410: Skeary, Skearsome, Skeezicks, Skid, Skilts), and 3rd (1860: Skeary, Skearsome, Skeezicks..Skinner) editions of John Russell Bartlett's Dictionary of Americanisms—have no skedaddle headword, and full-text searches of the four scans found no occurrence (subject to OCR limits; ignoring a later reader's handwritten Skedaddle on p. 409 of the 1859 Bartlett copy).",
+      "rationale": "Pre-1860 absence of a headword or searched occurrence in Matsell (1859) and Bartlett (1848–1860) shows the word was not recorded in those Eastern cant and Americanism dictionaries prior to its 1859–1861 newspaper spread.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Complete absence of skedaddle from Matsell (May 23, 1859) and Bartlett (1848, 1859, 1860), ruling out documented New York flash-cant or pre-1859 literary-Americanism status.",
-        "does_not_establish": "Absence of oral vernacular currency in 1850s Iowa, Missouri, or Upstate New York rural speech.",
-        "remaining_uncertainty": "Whether pre-June 1859 county weeklies in Iowa or northern Missouri printed the verb in un-digitized issues."
+        "establishes": "Skedaddle is not recorded as a headword in Matsell (1859, p. 80) or Bartlett (1848, 1859, 1860), and full-text searches of the four scans returned no occurrence.",
+        "does_not_establish": "Absence of unrecorded cant use, OCR-missed body tokens, or oral currency in 1850s regional speech.",
+        "remaining_uncertainty": "Whether pre-June 1859 county weeklies printed the verb in undigitized issues."
       },
       "limitations": [
         "Lexicographical absence constrains register (non-thieves'-cant, non-literary Eastern Americanism before 1860) rather than rural oral existence."
@@ -1379,20 +1463,20 @@
           "ref": "CERT-2600-315",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies 0 entries for skedaddle on p. 81 of Matsell's May 23, 1859 Vocabulum and pp. 409–410 of Bartlett's 1859 2nd edition.",
+          "reason": "Verifies no skedaddle headword on p. 80 of Matsell's 1859 Vocabulum and pp. 409–410 of Bartlett's 1859 2nd edition.",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-209",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Confirms skedaddle was added to Bartlett's Dictionary of Americanisms only in the 4th edition (1877, pp. 596–598).",
+          "reason": "Confirms skedaddle entered Bartlett's Dictionary of Americanisms in the 4th edition (1877, pp. 596–598) and reports negative checks of 1848 and 1860.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": {
-        "corpus_identity": "George W. Matsell's Vocabulum (1st ed., May 23, 1859) and John Russell Bartlett's Dictionary of Americanisms (1st ed. 1848, 2nd ed. 1859, 3rd ed. 1860)",
+        "corpus_identity": "George W. Matsell's Vocabulum (1st ed., 1859, p. 80) and John Russell Bartlett's Dictionary of Americanisms (1st ed. 1848, 2nd ed. 1859, 3rd ed. 1860)",
         "search_date": "2026-11-26",
         "search_period": "1848-1860",
         "query_terms": [
@@ -1400,17 +1484,19 @@
           "skadaddle",
           "skiddaddle",
           "skeedaddle",
-          "scaddle"
+          "skedad",
+          "skadad",
+          "skeedad"
         ],
-        "search_method": "Direct page-image inspection of alphabetical S-lemma sequences paired with full-volume OCR search.",
-        "corpus_coverage": "4 dictionary editions (Bartlett 1848, 1859, 1860; Matsell May 23, 1859).",
+        "search_method": "Direct page-image inspection of alphabetical S-lemma sequences paired with full-volume OCR search (subject to OCR limits).",
+        "corpus_coverage": "4 dictionary editions (Bartlett 1848, 1859, 1860; Matsell 1859).",
         "known_limitations": [
-          "Matsell (1859) focuses on urban New York criminal cant rather than Western overland or rural agricultural speech.",
-          "Bartlett (1859) went to press in early 1859 prior to the Pike's Peak rush turnaround."
+          "Full-text scan searches are subject to OCR misses on small body text.",
+          "Absence from Matsell (1859) means only that the word is not recorded in that vocabulary, and a handwritten 'Skedaddle' on Bartlett 1859 p. 409 is a later reader's marginal note."
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "feb82e77912f092083d219be53f13fbe7ef2ba4de10b06fd423df76c7ea44ad1",
+      "content_fingerprint": "d84951998365f3869b18616fbc597d538f2e617e6600b0feeb48e926815a25fb",
       "revision_history": [
         {
           "revision": 1,
@@ -1425,6 +1511,13 @@
           "author": "DRAgNEt Secondary Review Pass (SR1)",
           "summary": "Corrected Bartlett 4th ed. (1877) page numbers from p. 604 to printed pp. 596–598.",
           "content_fingerprint": "feb82e77912f092083d219be53f13fbe7ef2ba4de10b06fd423df76c7ea44ad1"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "d84951998365f3869b18616fbc597d538f2e617e6600b0feeb48e926815a25fb"
         }
       ],
       "reviews": [
@@ -1464,24 +1557,24 @@
       "slug": "clm-2600-011",
       "case_slug": "skedaddle",
       "headword": "skedaddle",
-      "target_lexeme": "skedaddle, v. (< Northern British scaddle / skaddle + expressive -addle)",
+      "target_lexeme": "skedaddle, v. (compared with English dialectal scaddle / skaddle; infix -da- reported by Wilton from Liberman)",
       "case_section": "1. Prior Scholarship and Lexicographical Baseline",
-      "short_label": "Northern British/Scots-Irish scaddle/skaddle ('bolt in fright') + expressive -addle derivation hypothesis",
-      "statement": "Early English regional scaddle ('that will not abide touching: spoken of young Horses that fly out', first printed in John Ray's 1691 South and East-Countrey Words, p. 111, and Francis Grose's 1787 Provincial Glossary, sig. K2r) and documented nineteenth-century Northern English <sk-> SKADDLE / SCADDLE ('Wild, frisky'; 'to scare, run off in a fright' in Carr's 1828 Craven Glossary II:133, Brockett 1829/1846, and Wright's EDD V:231)—expanded via expressive frequentative -addle alongside scuddle/straddle—provide the most phonologically and semantically coherent source pathway for American skedaddle, though no pre-1859 transitional print token directly bridges them.",
-      "rationale": "Unlike post-1862 transitive milk-spilling glosses or impossible Greek/Swedish/Gaelic etymologies, Northern British scaddle/skaddle is primary-scan verified from 1691–1846 in the exact intransitive 'bolt/run off in fright' semantic field and requires only standard American unstressed-prefix/expressive frequentative remodeling (Liberman 2008).",
+      "short_label": "Tentative comparison with English dialectal scaddle/skaddle (1674–1905) and Liberman's reported -da- infix proposal",
+      "statement": "English regional Skaddle ('ravenous, mischievous', in John Ray's southern list, 1674, p. 77, and 1691, p. 113), Northern English Scaddle ('that will not abide touching: spoken of young Horses that fly out', in Ray's North Country Words, 1691, p. 60; repeated in Francis Grose's 1787 Provincial Glossary, 'SCA' page, and labeled 'North.' in 1790), and nineteenth-century Yorkshire Craven SCADDLE / SKADDLE ('Wild, skittish' / 'Wild, frisky' in Carr 1828, Vol. II, pp. 99, 130, and quoted from Craven in Brockett 1846, Vol. II, p. 111; verbal 'to run off in a fright' attested from 1901 in Wright's EDD Vol. V, 1905, p. 231)—alongside Anatoly Liberman's proposal (as reported by Dave Wilton, 2021) of scaddle with infix -da- added—are a plausible but unproved comparison (which Wilton calls 'the most plausible explanation available, but it is by no means certain'), with no pre-1859 transitional print token bridging them.",
+      "rationale": "English regional skaddle/scaddle is attested from 1674–1846 in skittish, bolting-horse, wild, and mischievous senses (with verbal 'run off in a fright' attested in 1901), offering a proposed remodeling comparison (infix -da- reported by Wilton from Liberman 2008), though the derivation remains unproved.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 110,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Continuous 1691–1846 Northern English and Scots-border print attestation of scaddle/skaddle ('bolt, run off in fright') and Scots skail ('disperse in terror'), plus pre-1859 English availability of scuddle/scuttle and -addle motion templates.",
-        "does_not_establish": "Direct pre-1859 American print attestation of an intermediate trisyllabic bridge spelling (*scadaddle / *skaddle -> skedaddle) catching the morphological expansion in progress.",
-        "remaining_uncertainty": "Exact decade and regional American speech community (Midland/Scots-Irish vs. Upstate New York/Western Reserve) in which disyllabic scaddle/skaddle expanded to iambic-amphibrachic skedaddle."
+        "establishes": "1674–1846 English dialectal print attestation of skaddle/scaddle in skittish, wild, young-horse ('fly out'), and mischievous senses (plus 1901 verbal 'run off in a fright' in EDD 1905), Scots skail ('disperse; spill'), and pre-1859 dictionary availability of motion verbs such as scuttle/scuddle and straddle.",
+        "does_not_establish": "Continuous 1691–1846 attestation of a verbal 'run off in fright' sense (evidenced from 1901 in EDD), or any pre-1859 transitional bridge form.",
+        "remaining_uncertainty": "Whether and how American skedaddle developed from regional scaddle/skaddle or arose by independent expressive coinage."
       },
       "limitations": [
         "Remains an inferential morphological reconstruction because no pre-1859 American text preserves an explicit metalinguistic bridge between regional 'scaddle/skaddle' and trisyllabic 'skedaddle'."
@@ -1494,76 +1587,76 @@
           "ref": "CERT-2600-301",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests 'Scaddle; that will not abide touching: spoken of young Horses that fly out' under South and East-Countrey Words in John Ray (2nd ed. 1691, p. 111; 1st ed. 1674, pp. 75–76).",
+          "reason": "Attests 'Scaddle; that will not abide touching: spoken of young Horses that fly out' under North Country Words in John Ray (2nd ed. 1691, p. 60) and southern 'Skaddle; Ravenous, mischievous' in Ray (1st ed. 1674, p. 77).",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-302",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Repeats Ray's runaway-horse gloss for 'SCADDLE' (unlabeled) and adds Kentish 'thievish, rapacious' in Francis Grose's Provincial Glossary (1787, sig. K2r).",
+          "relationship": "qualifies",
+          "directness": "indirect",
+          "reason": "Shows Francis Grose's Provincial Glossary (1787, 'SCA' page; 1790 2nd ed. adding 'North.', image n135) repeating Ray's horse gloss alongside Kentish 'thievish, rapacious'.",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-303",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Attests Scots 'To SKAIL, SKALE' ('to disperse', 1808 Vol. II) and 'To SCUDDLE' (1825 Suppl. Vol. II, p. 355) in Jamieson.",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Attests Scots 'To SKAIL, SKALE' ('to disperse; to spill', 1808 Vol. II), while showing 1825 Suppl. Vol. II p. 356 'To SCUDDLE' means only sully, wash, or act as kitchen-drudge.",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-304",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Attests Northern English (Yorkshire Craven) <sk-> spelling 'SKADDLE, Wild, frisky. Vid. scaddle' in William Carr (2nd ed. 1828, Vol. II, p. 133).",
+          "reason": "Attests Yorkshire Craven 'SCADDLE, Wild, skittish' (p. 99) and 'SKADDLE, Wild, frisky' (p. 130) in William Carr (2nd ed. 1828, Vol. II).",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-305",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Attests Newcastle/Northumbrian 'SCADDLE, skittish, wild' in John Trotter Brockett's 1846 Glossary of North Country Words (3rd ed.).",
+          "relationship": "qualifies",
+          "directness": "indirect",
+          "reason": "Shows Brockett lacking scaddle in 1825/1829 and quoting Yorkshire Craven 'Scaddle, wild, skittish. York. Craven Glossary.' in 1846 (3rd ed., Vol. II, p. 111).",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-306",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Verifies pre-1859 American speed/gait templates SCUD, SCUDDLE, SCUTTLE ('run with affected precipitation'), and STRADDLE in Noah Webster's 1828 American Dictionary.",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Shows similar-sounding motion verbs SCUTTLE ('from scud, and properly scuddle') and STRADDLE in Noah Webster's 1828 American Dictionary.",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-307",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Documents regional British 'SCADDLE, v. To run off in a fright' (p. 231) alongside 'SKEDADDLE' in Wright's English Dialect Dictionary (1904/1905).",
+          "reason": "Documents British dialectal 'SCADDLE' (including verbal sense 6 'To run off in a fright', cited from 1901) alongside post-1862 'SKEDADDLE' in Wright's EDD (Vol. V, 1905, pp. 231, 458).",
           "witness_note": null
         },
         {
           "ref": "CERT-2600-310",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "Synthesizes Anatoly Liberman's (2008) phonological analysis of expressive /sk-/ + '-addle' expansion from scaddle/skaddle.",
+          "reason": "Reports Anatoly Liberman's (2008) tentative proposal of scaddle with infix -da- added via Dave Wilton (2021).",
           "witness_note": null
         },
         {
           "ref": "CLM-2600-001",
           "relationship": "depends_on",
           "directness": "direct",
-          "reason": "Anchors the target American intransitive motion sense ('skedaddled for home') in June 1859 frontier speech.",
+          "reason": "Anchors the target American intransitive motion sense ('skedaddled for home') in June 1859 frontier print.",
           "witness_note": null
         },
         {
           "ref": "CLM-2600-009",
           "relationship": "depends_on",
           "directness": "contextual",
-          "reason": "Separates pre-1859 documented scaddle/skaddle ('bolt in fright') from post-1862 British transitive 'spill milk' testimonies.",
+          "reason": "Separates pre-1859 documented scaddle/skaddle from post-October 1862 printed British transitive 'spill milk' testimonies.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "753c915a2322703f915d70c90e530be68c99e252061fe7552f2c208f114bfc60",
+      "content_fingerprint": "10ea862f79e13e4c45005e3f56d0602eaaa07b1a5edcd680166b02d5a0d99104",
       "revision_history": [
         {
           "revision": 1,
@@ -1578,6 +1671,13 @@
           "author": "DRAgNEt Secondary Review Pass (SR1)",
           "summary": "Corrected dialectal geography and page numbers for Ray 1691 (South and East-Countrey Words, p. 111), Grose 1787 (sig. K2r), Jamieson 1825 ('To SCUDDLE'), Carr 1828 ('Wild, frisky'), and Wright EDD (p. 231).",
           "content_fingerprint": "753c915a2322703f915d70c90e530be68c99e252061fe7552f2c208f114bfc60"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "10ea862f79e13e4c45005e3f56d0602eaaa07b1a5edcd680166b02d5a0d99104"
         }
       ],
       "reviews": [
@@ -1640,11 +1740,11 @@
       "rationale": "Primary scans of Liddell & Scott (1851) and the 1862–1874 press/Hotten chain prove the Greek comparison was a facetious post-hoc Civil War pun invented after skedaddle reached Eastern newspapers in late 1861.",
       "type": "rebuttal",
       "assessment": "contradicted",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 120,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1702,7 +1802,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "27b21cd07eb7d0cc4535195012c891704b616cae95c2fb4d93b2ab14f8038b29",
+      "content_fingerprint": "9753b1b5e5d9f4ea0ad588976881935230353c7e27c2a49e2190e31b59c7728c",
       "revision_history": [
         {
           "revision": 1,
@@ -1717,6 +1817,13 @@
           "author": "DRAgNEt Secondary Review Pass (SR1)",
           "summary": "Corrected Liddell & Scott (1851) page reference from p. 1344 to printed p. 1338.",
           "content_fingerprint": "27b21cd07eb7d0cc4535195012c891704b616cae95c2fb4d93b2ab14f8038b29"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "9753b1b5e5d9f4ea0ad588976881935230353c7e27c2a49e2190e31b59c7728c"
         }
       ],
       "reviews": [
@@ -1771,11 +1878,11 @@
       "rationale": "Direct inspection of pre-1859 Swedish and Danish lexicons confirms OED1's 1911 skepticism: neither language possesses a '-dahl/-dehl' compound verb meaning 'flee', and Swedish palatalizes sk- before front vowels rather than preserving English [skɪ-].",
       "type": "rebuttal",
       "assessment": "contradicted",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 130,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1812,7 +1919,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "1bb93990be473db67ff49718cbd53bd2fc4f3e9fdfda1b5b1ae8141d60979a2c",
+      "content_fingerprint": "512f9e88e2278edb74d12931a8a50191206ec126ebc15871365b4325a3d64f8b",
       "revision_history": [
         {
           "revision": 1,
@@ -1834,6 +1941,13 @@
           "author": "DRAgNEt Secondary Review Pass (SR1)",
           "summary": "Corrected Schele De Vere (1872) page reference from pp. 634–635 to printed pp. 284–285.",
           "content_fingerprint": "1bb93990be473db67ff49718cbd53bd2fc4f3e9fdfda1b5b1ae8141d60979a2c"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "512f9e88e2278edb74d12931a8a50191206ec126ebc15871365b4325a3d64f8b"
         }
       ],
       "reviews": [
@@ -1882,11 +1996,11 @@
       "rationale": "Checking O'Reilly (1817), Macbain (1896), and William Daniel's 1602 Tiomna Nuadh exposes '*sgedad ol' (repeated uncritically by Schele De Vere 1872 and Bartlett 1877) as a fabricated biblical ghost quotation.",
       "type": "rebuttal",
       "assessment": "contradicted",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 140,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1930,7 +2044,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "982b47f7e56fbbf20d2d0ed75d1f3a51ae7c96ffe2b4f8a8556cd81d1e583aec",
+      "content_fingerprint": "e717adf218a2e43d203a78c3a41066cb02734b1f58109f5091ae30e3a4e24a3e",
       "revision_history": [
         {
           "revision": 1,
@@ -1938,6 +2052,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 rebuttal claim falsifying Gaelic sgaoil/sgudal and the '*sgedad ol' biblical ghost.",
           "content_fingerprint": "982b47f7e56fbbf20d2d0ed75d1f3a51ae7c96ffe2b4f8a8556cd81d1e583aec"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "e717adf218a2e43d203a78c3a41066cb02734b1f58109f5091ae30e3a4e24a3e"
         }
       ],
       "reviews": [
@@ -1988,11 +2109,11 @@
       "rationale": "Direct ink verification eliminates the sole pre-1859 newspaper OCR candidate surfaced in Pennsylvania and Chronicling America/Open-ONI searches.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 150,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -2015,7 +2136,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "1c7904f309b4dc157267ceba3e248ea04e980c7a73c940a599a176dcce269d3c",
+      "content_fingerprint": "50f1e4938e83692dabd02817e9ee61a671a9f4ff472fbde88c99f9a19d066b73",
       "revision_history": [
         {
           "revision": 1,
@@ -2023,6 +2144,13 @@
           "author": "DRAgNEt Claim Extraction Pipeline",
           "summary": "Initial v1.0 source-relationship claim eliminating the Nov. 11, 1856 Pittsburgh OCR ghost.",
           "content_fingerprint": "1c7904f309b4dc157267ceba3e248ea04e980c7a73c940a599a176dcce269d3c"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "50f1e4938e83692dabd02817e9ee61a671a9f4ff472fbde88c99f9a19d066b73"
         }
       ],
       "reviews": [
@@ -2067,11 +2195,11 @@
       "rationale": "Verifying Ditson's plate-number sequence (1858 plates ~18900 vs. 21820 = 1862–1863) and bound-periodical issue headers protects the June 23, 1859 baseline from spurious 1841–1859 catalog metadata.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 160,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -2115,7 +2243,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "e5fbedef88fbd0f968a47782fe6cc723cb2fb1d1d866f267ae3f37cbe31e6b76",
+      "content_fingerprint": "0f7b1041675fe7bb588c994af95d29bd868fd6fe7485a43002beafa47a16bb47",
       "revision_history": [
         {
           "revision": 1,
@@ -2130,6 +2258,13 @@
           "author": "DRAgNEt Secondary Review Pass (SR1)",
           "summary": "Corrected Vanity Fair (May 31, 1862) folio to p. 261 and Punch (Nov. 15, 1862) folio to p. 203.",
           "content_fingerprint": "e5fbedef88fbd0f968a47782fe6cc723cb2fb1d1d866f267ae3f37cbe31e6b76"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "0f7b1041675fe7bb588c994af95d29bd868fd6fe7485a43002beafa47a16bb47"
         }
       ],
       "reviews": [

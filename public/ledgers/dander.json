@@ -6,7 +6,7 @@
   "headword": "dander",
   "publication_status": "working_paper",
   "publication_status_note": "Open working paper; primary-source citations and composite proof scans verified through DRAgNEt two-pass Proposer and Red-Team audit.",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-23",
   "prior_art_baselines": {
     "oed_online_dander_homographs": {
       "dander_n4_url": "https://www.oed.com/dictionary/dander_n4",
@@ -96,17 +96,17 @@
       "external_recognition": null,
       "publication_year": 1755,
       "sort_date": "1755-04-15",
-      "date_display": "1755 (1st ed., pub. Apr. 15, 1755)",
-      "short_gloss": "Eighteenth-century lexical baseline registering DA'NDRUFF ('dandriff; scurf at the roots of the hair') with zero entries for dander in any sense.",
+      "date_display": "1755 [published April 15, 1755; day from external scholarship]",
+      "short_gloss": "Samuel Johnson's 1755 Vol. I registering DA'NDRUFF ('often written dendriff; scurf at the roots of the hair') with dander absent from this alphabetical sequence.",
       "source_publication": "Samuel Johnson, A Dictionary of the English Language, Vol. I (1st ed., London: Printed by W. Strahan, for J. and P. Knapton; T. and T. Longman; C. Hitch and L. Hawes; A. Millar; and R. and J. Dodsley, 1755)",
       "source_archive": "Internet Archive (Wellcome Library copy, b30451541_0001)",
       "source_url": "https://archive.org/details/b30451541_0001/page/n543/mode/1up",
       "page_and_column": "Vol. I, unpaginated, sig. [6G1v] (verso of leaf n542 signed 'VOL. I. / 6 G'; leaf n543), col. 2, 'DAN' running header",
-      "verbatim_quote": "DA'NDLER. n. ſ. [from dandle.] He that dandles or fondles children. / DA'NDRUFF. n. ſ. [often written dandriff, from tan, the itch, and drof, ſordid, filthy.] Scabs in the head; ſcurf at the roots of the hair. / DA'NEWORT. n. ſ. A ſpecies of elder; called alſo dwarf-elder, or wallwort.",
+      "verbatim_quote": "DA'NDLER. n. ſ. [from dandle.] He that dandles or fondles children. / DA'NDRUFF. n. ſ. [often written dendriff, from tan, the itch, and drof, ſordid, filthy.] Scabs in the head; ſcurf at the roots of the hair. / DA'NEWORT. n. ſ. A ſpecies of elder; called alſo dwarf-elder, or wallwort.",
       "masthead_date_verified": true,
       "catalog_year": 1755,
       "masthead_year": 1755,
-      "linguistic_note": "Documents the standard mid-eighteenth-century metropolitan English form dandruff ~ dandriff ('scurf at the roots of the hair') while confirming the total absence of reduced dander ('scurf', 'anger', 'stroll', or 'cinder') from standard literary lexicography in 1755. Note also Johnson's explicit anatomical phrasing 'at the roots of the hair', which later nineteenth-century commentators (Bartlett 1848; Barrère & Leland 1889) echoed when debating hair-raising anger metaphors.",
+      "linguistic_note": "Registers DA'NDRUFF ('often written dendriff ... ſcurf at the roots of the hair'), with dander absent from this alphabetical sequence between DA'NDLER, DA'NDRUFF, and DA'NEWORT in Johnson (1755).",
       "analysis_notes": "Blind Red-Team primary-scan audit on Wellcome Library copy (b30451541_0001): Vol. I red-and-black title page on leaf n8 prints 'MDCCLV.' (matching catalog_year = 1755). Recto leaf n542 prints bottom signature 'VOL. I. / 6 G' and catchword 'With', confirming target leaf n543 is sig. [6G1v]. Column 2 transitions directly from DA'NDLER to DA'NDRUFF and DA'NEWORT (0x dander). Diplomatic long-s ('n. ſ.', 'ſordid', 'ſcurf', 'ſpecies', 'alſo') restored from physical ink.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-302.0faaace1521959c3b6f3faea1b11138dee164062f518f2ac4f707360a807a313.webp",
@@ -130,7 +130,7 @@
       "publication_year": 1774,
       "sort_date": "1774-01-01",
       "date_display": "1774",
-      "short_gloss": "Edward Long's 1774 OED3 princeps for Jamaican still-house 'dunder', strictly spelled <dunder> and restricted to unfermented saccharine still residue.",
+      "short_gloss": "Earliest quotation in OED for 'dunder' (Edward Long, 1774); Long describes still residue and says it is generally called dunder.",
       "source_publication": "[Edward Long], The History of Jamaica. Or, General Survey of the Antient and Modern State of That Island, Vol. II (London: Printed for T. Lowndes, in Fleet-Street, 1774)",
       "source_archive": "Internet Archive (historyofjamaica02long_0)",
       "source_url": "https://archive.org/details/historyofjamaica02long_0/page/n591/mode/1up",
@@ -139,8 +139,8 @@
       "masthead_date_verified": true,
       "catalog_year": 1774,
       "masthead_year": 1774,
-      "linguistic_note": "Anchors the earliest known English print record of Caribbean <dunder> firmly in technical Jamaican plantation chemistry (adherent still residue) with invariant <u > vocalism and metalinguistic framing ('what is generally called dunder'), showing zero affective metaphor or <a > spelling.",
-      "analysis_notes": "Blind Red-Team audit verified anonymous Vol. II title leaf n6 ('LONDON: PRINTED FOR T. LOWNDES, IN FLEET-STREET. MDCCLXXIV.') and leaf n591 (p. 564), collated against facing leaf n590 (p. 563, headed 'BOOK III. CHAP. VI.' with foot signature '4 C 2', making p. 564 sig. [4C2v]). All six eighteenth-century long-ſ spellings ('likewiſe', 'proceſs', 'diſtillation', 'ſaccharine', 'diſtilling', 'ſtill') and italicization of 'in form of what is generally called' before roman 'dunder.' match physical ink.",
+      "linguistic_note": "Earliest quotation in OED for Caribbean <dunder>: Long describes adherent saccharine matter in the still and says it appears 'in form of what is generally called dunder', with no figurative anger use on this page.",
+      "analysis_notes": "Blind Red-Team audit verified anonymous Vol. II title leaf n6 ('LONDON: PRINTED FOR T. LOWNDES, IN FLEET-STREET. MDCCLXXIV.') and leaf n591 (p. 564), collated against facing leaf n590 (p. 563, headed 'BOOK III. CHAP. VI.' with foot signature '4 C 2', making p. 564 sig. [4C2v]). All six eighteenth-century long-ſ spellings ('likewiſe', 'proceſs', 'diſtillation', 'ſaccharine', 'diſtilling', 'ſtill') match physical ink, and the whole phrase 'in form of what is generally called dunder', including 'dunder', is printed in italic.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-203.0fe1a8a2cf9613d9cbe97666ee64510a7eb7e6b77698e15948b5099ce25adfd3.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -205,7 +205,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1790,
       "masthead_year": 1790,
-      "linguistic_note": "Confirms that Jamaican plantation usage treated <dunder> strictly as an inanimate mass noun ('the ſediment of the ſtills') paired with passive cistern fermentation, lacking any syntactic frame resembling 'get/raise one's dander up' and maintaining invariant <u > orthography.",
+      "linguistic_note": "Beckford explains dunder as 'the ſediment of the ſtills' and lists it among the ingredients commixed and left in the cisterns to ferment.",
       "analysis_notes": "Blind Red-Team audit verified Trap A multi-volume metadata on title leaf n10: although Internet Archive slug 'adescriptiveacc01beckgoog' mis-numbers the file as Vol. 01, physical title page n10 explicitly prints 'IN TWO VOLUMES. VOLUME II. LONDON: Printed for T. and J. EGERTON, Whitehall. M,DCC,XC.' (1790). Native-pixel zoom of leaf n81 (p. 72) confirmed all eleven long-ſ/ſſ tokens and verified that the paragraph-final comma after 'ferment,' is genuine Egerton presswork.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-204.68f7ca73522c3694f1b742e6678a7a4e6c8db0e6d36a7b2876138db06317f6e9.webp",
@@ -271,10 +271,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1793,
       "masthead_year": 1793,
-      "linguistic_note": "Provides the earliest explicit etymological derivation of Jamaican <dunder> from Spanish redundar while metalinguistically flagging the term as an island-bound technicalism ('Lees, or, as it is called in Jamaica, dunder *') unfamiliar outside Caribbean sugar estates.",
+      "linguistic_note": "An early derivation of <dunder> from Spanish redundar ('* From redundar, Spaniſh—the ſame as redundans in Latin.'); Edwards describes dunder as the Jamaican name for lees ('Lees, or, as it is called in Jamaica, dunder *'), while Morewood (CERT-7600-208) and Porter (CERT-7600-209) show the word used beyond Jamaica.",
       "analysis_notes": "Blind Red-Team audit verified Dublin title leaf n7 ('VOL. II. DUBLIN: LUKE WHITE. M.DCC.XCIII.', noting IA slug 'historyciviland01edwagoog' mis-labels Vol. II as '01') and collated p. 230 (leaf n244, marginal 'BOOK V.', containing 'dunder-ciſtern' and 'pumping up the dunder') with p. 231 (leaf n245, marginal 'CHAP. II.'). Every long-ſ, italic 'dunder *.' with space before the asterisk, and footnote '* From redundar, Spaniſh—the ſame as redundans in Latin.' matches physical ink.",
       "scan": {
-        "hosted_path": "/scans/dander/CERT-7600-205.ae2aff90e99c34cd56d30470db9e9c00e0640f18371878cfab621fd135eacd55.webp",
+        "hosted_path": "/scans/dander/CERT-7600-205.26196b31fabd0d5944c7d6aaca9a04cf302938579f6494ba92abb5a34d2cdadd.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Pre-1931 public domain scan verified from Internet Archive primary digitization (published 1793 <= 1930)."
       }
@@ -307,7 +307,7 @@
       "linguistic_note": "Tests the claim (Sayers 2024) that New England's massive molasses-rum trade imported Jamaican <dunder> into mainland American speech: even in Tench Coxe's dedicated chapter on Massachusetts and U.S. molasses distilleries, Caribbean cane-estate <dunder> is completely absent (0x).",
       "analysis_notes": "Blind Red-Team audit verified Philadelphia title leaf n6 (dated 1794), Pennsylvania District copyright deposit leaf n7 ('twenty-fourth day of October, in the nineteenth year of the Independence of the United States' = Oct. 24, 1794), and leaf n127 (p. 106). Independent regex sweep across all 556 pages (882,479 OCR characters, including dirty-OCR and long-ſ patterns) confirmed 0x occurrences of 'dunder' or 'dander' anywhere in the volume.",
       "scan": {
-        "hosted_path": "/scans/dander/CERT-7600-212.062ad2c910f2bccf4199a1411e24ec52f75026b2dae62b2fe15e6dd011aab9dc.webp",
+        "hosted_path": "/scans/dander/CERT-7600-212.1432aff7cf3be9a926ff4de2ac7530693d54318479d8d8e41f2f33793d18be5a.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Pre-1931 public domain scan verified from Internet Archive primary digitization (published 1794 <= 1930)."
       }
@@ -327,7 +327,7 @@
       "external_recognition": null,
       "publication_year": 1795,
       "sort_date": "1795-06-01",
-      "date_display": "June 1, 1795 [drop-title dated April 18, 1795]",
+      "date_display": "June 1, 1795 [postscript; heading dated April 18]",
       "short_gloss": "Sir John Dalrymple's June 1, 1795 Cabinet circular dismissing 'the miſerable ferment called dunder' as uniquely West Indian.",
       "source_publication": "Sir John Dalrymple, A Copy of the Following Now-Corrected Paper Was Sent to Each Member of the Cabinet; to Lord Penrhyn, Preses of the Planters; and to the Chairmen of the Victualling and Sick Boards; and East-India Company ([London], 1795)",
       "source_archive": "Internet Archive (Eighteenth Century Collections Online, bim_eighteenth-century_a-copy-of-the-following-_dalrymple-john-sir_1795)",
@@ -337,10 +337,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1795,
       "masthead_year": 1795,
-      "linguistic_note": "Reinforces the geographic isolation and pejorative technical register of <dunder> in 1795 British metropolitan prose ('the miſerable ferment called dunder, the only ferment which they have in the Weſt Indies'), contradicting claims that <dunder> circulated as a vernacular mainland Anglo-American metaphor.",
+      "linguistic_note": "Records Sir John Dalrymple's 1795 spelling and technical gloss ('500 gallons of the miſerable ferment called dunder, the only ferment which they have in the Weſt Indies'); as a sales comparison disparaging West Indian ferment, it gives no evidence either way about mainland or figurative use.",
       "analysis_notes": "Blind Red-Team audit inspected all 14 images of the drop-title pamphlet: p. [1] (leaf n0) bears drop-title date 'April 18, 1795.', p. 11 (leaf n10) adds 'London, April 28, 1795.', and p. 12 (leaf n11) adds the terminal postscript 'June 1, 1795.' (quoting a May 30, 1795 planters' resolution at Ibbetson's Hotel), confirming TPQ sort_date '1795-06-01'. Remediated Trap B spacing error in candidate quote: physical ink on p. 7 (leaf n6, sig. A 4, ending with catchword 'dunder,') prints '2s. and 6d.' with flush italic 's.' and 'd.' rather than '2 s. and 6 d.', continuing onto line 1 of p. 8 (leaf n7) with 'dunder, the only ferment...'.",
       "scan": {
-        "hosted_path": "/scans/dander/CERT-7600-206.978ff367d905267f63b33a1b09ad4d4ba224733cbe9c744805605ba105744a95.webp",
+        "hosted_path": "/scans/dander/CERT-7600-206.704cfcf256c972b155308cfd793c329629e174f59e6a6269f2266d69ef9e3e66.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Pre-1931 public domain scan verified from Internet Archive primary digitization (published 1795 <= 1930)."
       }
@@ -365,15 +365,15 @@
       "source_publication": "Allan Ramsay, The Poems of Allan Ramsay. A New Edition, Corrected, and Enlarged; with a Glossary, [ed. George Chalmers], In Two Volumes, Vol. II (London: Printed by A. Strahan, Printers-Street, for T. Cadell Jun. and W. Davies, Strand, 1800)",
       "source_archive": "Internet Archive",
       "source_url": "https://archive.org/details/poemsofallanrams02rams_0/page/n274/mode/1up",
-      "page_and_column": "Vol. II, Lyric, p. 263, sig. S4r ('There's My Thumb I'll Ne'er Beguile Thee'; IA leaf n274; skipped title recto show-through on leaf n7 & Strahan colophon verified on p. 608, leaf n619)",
+      "page_and_column": "Vol. II, Lyric, p. 263, sig. S4r ('There's My Thumb I'll Ne'er Beguile Thee'; IA leaf n274; Strahan colophon on p. 608, leaf n619; 1800 Vol. II title leaf verified on second copy IA poemsofallanrams02rams, leaf n8)",
       "verbatim_quote": "Alane thro' flow'ry hows I dander, / Tenting my flocks, leſt they ſhould wander ; / Gin thou 'll gae alang I 'll dawt thee gaylie, / And gi'e my thumb I 'll ne'er beguile thee.",
       "masthead_date_verified": true,
       "catalog_year": 1800,
       "masthead_year": 1800,
       "linguistic_note": "Pastoral Scots lyric attestation of intransitive verb 'dander' ('stroll, wander leisurely through hollows while tending sheep'), explicitly glossed in the same volume's Glossary as 'Dander, to wander to or fro, or ſaunter' — etymologically and semantically distinct from American nominal 'dander' ('anger').",
-      "analysis_notes": "Primary scan verified on IA leaf n274 (p. 263, signature 'S 4' at foot). Red-Team physical collation uncovered a digitization quirk in Boston Public Library copy poemsofallanrams02rams_0: the camera operator skipped the recto of the Vol. II title leaf between leaves n6 and n7, leaving faint recto ink offset on n6 and reversed 1800 imprint show-through plus BPL pencil call-number 'PR3657 .A1 1800x V.2' on verso leaf n7, corroborated in crisp ink by the printer's colophon on p. 608 (leaf n619: 'THE END. / Printed by A. Strahan, Printers-Street, London.'). Diplomatic check restored the printed space before the semicolon in 'ſhould wander ;' while preserving medial long-ſ in 'leſt' and 'ſhould'.",
+      "analysis_notes": "Primary scan verified on IA leaf n274 (p. 263, signature 'S 4' at foot). In Boston Public Library copy poemsofallanrams02rams_0, the camera skipped the Vol. II title recto between leaves n6 and n7; the reversed show-through on verso leaf n7 confirms the title and 'VOL. II' / 'London' (matching the A. Strahan colophon on p. 608, leaf n619), but its date line is not legible. The 1800 imprint year is confirmed directly from the intact Vol. II title page (leaf n8: 'London: Printed by A. Strahan... 1800', plated in Panel 2) of a second copy of the same Strahan edition (IA poemsofallanrams02rams, which prints the identical stanza and signature 'S 4' on p. 263 / leaf n278).",
       "scan": {
-        "hosted_path": "/scans/dander/CERT-7600-410.3f4c0f2654f2953078f1c1c8afa035040bda83a2a2cc4fd16a994011a24096c4.webp",
+        "hosted_path": "/scans/dander/CERT-7600-410.be44aa8d68124d156c37ef18693ec416fd6d5a526767196852e67ba3ec1044e9.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Pre-1931 US public domain archival scan; 3-panel 2400x1650 RGB WebP proof plate rebuilt from primary archival image by gemini-redteam-7600."
       }
@@ -472,7 +472,7 @@
       "linguistic_note": "Establishes two pre-1831 Scots homographs on the same quarto page: (1) verb 'To DANDER' ('roam, saunter, lose one's way') and (2) plural noun 'DANDERS' ('refuse of a smith's fire, scoriae, flying sparks', linked by Sibbald/Jamieson to Gothic tandjan / ON tindra). While forge-spark 'danders' has sometimes been proposed in folk/secondary speculation as a metaphor for temper, Jamieson 1808 records zero figurative 'anger/indignation' sense.",
       "analysis_notes": "Primary scan verified on IA leaf n380 (running header 'DAN', signature 'Q q 2' printed at foot of col. 2) and title leaf n4 (dated '1808.' at foot; full Edinburgh and London booksellers' imprint restored). Confirms Trap C negative-control and homograph shield: any pre-1831 hit on Jamieson's 'Dander' / 'Danders' attests Scots motion or metallurgical slag, not the Jacksonian American 'temper, indignation' noun.",
       "scan": {
-        "hosted_path": "/scans/dander/CERT-7600-409.a79af53d7404163590053bad913523c1b3cbff282d0a89bcec159245e65cde25.webp",
+        "hosted_path": "/scans/dander/CERT-7600-409.8ff060add84823ffb7ace68fbb97b5b55835d6c95a2e834780f27c55e0600463.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Pre-1931 US public domain archival scan; 3-panel 2400x1650 RGB WebP proof plate rebuilt from primary archival image by gemini-redteam-7600."
       }
@@ -502,7 +502,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1814,
       "masthead_year": 1814,
-      "linguistic_note": "Demonstrates the material-trade bottleneck falsifying maritime lexical transmission of <dunder> to New England ports: shippers exported aged puncheons/hogsheads of finished rum and casks of molasses—never perishable open-cistern still-house <dunder>, which spoiled rapidly outside tropical sugar estates.",
+      "linguistic_note": "Newport merchant notices offering West-India Rum and retailing Molasses hogsheads for sale without mentioning <dunder> or <dander>; as cargo advertisements they provide trade context and do not test whether the word <dunder> was known.",
       "analysis_notes": "Blind Red-Team audit caught and remediated three physical-ink errors in the candidate brief: (1) on [p. 1] (leaf n1), the masthead prints '[Vol. LII.—No. 2739.]' for Saturday, September 24, 1814—corroborated by leaves n4–n7 in the same IA reel, which film the next week's issue (Oct. 1, 1814, '[Vol. LII.—No. 2740.]')—correcting Proposer's doubly erroneous 'Vol. LIII, No. 2738'; and (2) on [p. 4], col. 4 (leaf n0), Jones & Rathbone's notice prints foul-case '162 Boxes Havanna bsown [sic] Sugar.', correcting Proposer's silent normalization 'brown'. Full-issue text sweep confirms 0x 'dunder' and 0x 'dander'.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-214.a663ade3b2723b17b499767762755e4c033a4fd37f5c72e37cd7ec3825bf8f5e.webp",
@@ -535,7 +535,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1816,
       "masthead_year": 1816,
-      "linguistic_note": "Provides a high-value pre-1830 Boston/New England negative control: Pickering compiled his Vocabulary in Massachusetts specifically to record colloquialisms and provincialisms current in New England and the wider United States up to 1816, yet his alphabetical sequence jumps straight from CUSTOMABLE (ending C) to To DEBARK (opening D) with zero entries in DA- (0x dander, 0x dandruff). This corroborates the sudden post-1825 Jacksonian emergence of colloquial 'get/raise one's dander up' in Boston/Maine print (1830–1833).",
+      "linguistic_note": "Pickering's selective 1816 Boston Vocabulary passes directly from CUSTOMABLE to To DEBARK, omitting all words in DA- and not recording dander; because the vocabulary is selective, this omission does not date the idiom.",
       "analysis_notes": "Blind Red-Team provenance and typography remediation on vocabularyorcoll00pick: corrected the stripped candidate's erroneous 'University of Pittsburgh Library System copy' label to the actual IA contributor ('University of California Libraries'; title page on leaf n6 is stamped 'C. K. OGDEN' at top, from the Ogden collection acquired by UC Libraries). Title page ('1816.') on leaf n6 and District of Massachusetts copyright notice ('twenty ninth day of May, A D 1816') on leaf n7 verified; p. 74 (leaf n79) verified letter-for-letter (restoring mixed italic/small-caps 'To DEBARK.').",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-316.108b363fe3f4807ba90e48c8e8bc077b6c6618b422599a2d68dd31c95834274a.webp",
@@ -559,7 +559,7 @@
       "publication_year": 1818,
       "sort_date": "1818-01-07",
       "date_display": "1818 [copyright Jan. 7, 1818]",
-      "short_gloss": "Harrison Hall's 1818 American distilling manual (with dedicated distillery glossary), using 'molasses wash' / 'spent wash' and recording 0x 'dunder' or 'dander'.",
+      "short_gloss": "Harrison Hall's 1818 Philadelphia distilling manual, using 'molasses wash' on p. 58 (and 'swill, or pot ale' for grain-still residue in Ch. X), with 'dunder' and 'dander' not found in this manual.",
       "source_publication": "Harrison Hall, The Distiller: Containing, 1. Full and Particular Directions for Mashing and Distilling All Kinds of Grain, and Imitating Holland Gin and Irish Whiskey... 2nd ed. (Philadelphia: Published by the Author; J. Bioren, Printer, 1818)",
       "source_archive": "Internet Archive (Wellcome Library digitization, b29289610)",
       "source_url": "https://archive.org/details/b29289610/page/n75/mode/1up",
@@ -568,7 +568,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1818,
       "masthead_year": 1818,
-      "linguistic_note": "Decisive mainland American trade-lexicon negative control: mainland U.S. distillers fermented imported molasses rather than fresh cane-juice skimmings and called their Charge 'molasses wash', 'stuff', 'beer', or 'singlings' (Ch. X glossary, pp. 99–100)—even when directly comparing U.S. rum stills to Jamaica (p. 58), Hall never uses <dunder> (0x).",
+      "linguistic_note": "One Philadelphia distilling manual silent on <dunder>: on p. 58 Hall calls the rum-still charge 'molasses wash' while comparing fuel use with reports from Jamaica, and in his Ch. X grain-whiskey glossary (pp. 99–100) his term for still residue—the counterpart of dunder—is 'swill, or pot ale' (while 'stuff', 'beer', and 'singlings' denote other stages).",
       "analysis_notes": "Blind Red-Team audit caught and remediated a 4-month Trap A copyright-date error in the candidate brief: copyright leaf n7 physically prints 'on the seventh day of January, in the forty-second year of the Independence of the United States of America, A. D. 1818' (Jan. 7, 1818 -> sort_date '1818-01-07'), NOT 'May 7, 1818' ('1818-05-07'). Also collated p. 57 (leaf n74, signed 'H', ending 'will pro-') with p. 58 (leaf n75, sig. [H1v], starting 'duce from 550 gallons...'), inspected Ch. X 'Technical Terms explained' on leaf n120 (p. 99), and verified 0x 'dunder'/'dander' across all 376 images (472,359 OCR chars).",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-213.87fb2edad0bf68725b73306602aa6fef24bada24938d2b71a4d7ffaca16f68f7.webp",
@@ -592,7 +592,7 @@
       "publication_year": 1820,
       "sort_date": "1820-01-01",
       "date_display": "1820 (New ed. [1st US ed. Dec. 1809])",
-      "short_gloss": "Knickerbocker Dutch-English phonological control rendering Dutch donder en bliksem as 'Dunder, and blixum!' with back/central <dunder> (/ʌ/), never <dander> (/æ/).",
+      "short_gloss": "Washington Irving's 1820 [1st ed. 1809] Knickerbocker History of New York spelling the Dutch oath donder en bliksem as 'Dunder, and blixum!'.",
       "source_publication": "[Washington Irving, as 'Diedrich Knickerbocker'], A History of New York, from the Beginning of the World to the End of the Dutch Dynasty (New ed., London: John Murray, Albemarle-Street, 1820 [1st ed. Dec. 1809])",
       "source_archive": "Internet Archive (Asiatic Society of Mumbai Library copy, india.history.resource.105818)",
       "source_url": "https://archive.org/details/india.history.resource.105818/page/n420/mode/1up",
@@ -601,10 +601,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1820,
       "masthead_year": 1820,
-      "linguistic_note": "Establishes the regular Hudson Valley / New York Dutch-to-English vowel adaptation rule prior to 1831: Dutch short /ɔ/ before nasal-stop cluster /-nd-/ in donder ('thunder') consistently borrowed into American English as orthographic <u> representing /ʌ/ (dunder, reinforced by German Donner/Dunder), never unrounding and fronting to low front /æ/ (<dander>).",
+      "linguistic_note": "Irving spells the Knickerbocker Dutch oath donder en bliksem with u as 'Dunder, and blixum!'.",
       "analysis_notes": "Blind Red-Team primary-scan remediation on india.history.resource.105818: title page on leaf n4 ('LONDON: JOHN MURRAY, ALBEMARLE-STREET. / 1820.', bearing circular Asiatic Society stamp) verified. Letter-by-letter inspection of p. 411 bottom (leaf n420) and p. 412 top (leaf n421) caught and corrected three transcription errors in the stripped brief's verbatim_quote: (1) restored '!' in 'rough and tumble!—Dunder'; (2) corrected misread vowel 'splatter' to physical ink 'splutter!—cried the'; and (3) restored trailing em-dash after 'Hardkoppig Peter—' on p. 412.",
       "scan": {
-        "hosted_path": "/scans/dander/CERT-7600-311.45e6771c036d68eede0eda999dc64c03ebc0ccec71a99324b5ab397cdf5ca0f8.webp",
+        "hosted_path": "/scans/dander/CERT-7600-311.280d3587435dd9555b5318618344d45cfec185b3f3eb8162b43f3a5315122035.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Pre-1931 public-domain archival scan; 3-panel 2400x1650 RGB WebP proof plate independently rebuilt from raw source scan by Red-Team judge gemini-redteam-7600."
       }
@@ -634,7 +634,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1823,
       "masthead_year": 1823,
-      "linguistic_note": "Demonstrates that Spanish redundár carried stressed high-back /u/ in the stem (redund-) before unstressed -ár and encoded physical overflowing or figurative redounding, explaining why Caribbean English aphesis consistently yielded back-vowel <dunder> (/ʌ/) rather than front-vowel <dander> (/æ/).",
+      "linguistic_note": "Redundár is stressed on its final syllable (-ár). English dunder keeps the consonants and the spelled u of the middle syllable, but its first-syllable stress is an English development, so Spanish stress does not explain the vowel; Neuman & Baretti gloss redundár as 'to exundate, to overflow; to redound' with no anger sense.",
       "analysis_notes": "Blind Red-Team primary-scan audit verified Vol. I title leaf n10 (dated 1823) and unpaginated lexicon leaf n591, col. 1 (headed REE / REF). Remediated two bibliographic errors in the candidate brief: (1) corrected publisher imprint 'Harding, Mayor, and Lepard' to physical ink 'Harding, Mavor, and Lepard' on leaf n10; and (2) corrected fabricated signature 'sig. 3X2r' to 'sig. [4D4v]' by collating signed rectos n584 ('VOL. I. / 4 D' = 4D1r) and n586 ('4 D 2' = 4D2r) with right-gutter verso leaf n591.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-202.ac2b482418f620657a99668e705796a30ea82c97038a7080c1218099d26fb070.webp",
@@ -667,10 +667,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1823,
       "masthead_year": 1823,
-      "linguistic_note": "Illustrates the closest industrial context in Jamaican still-house practice—warm house temperatures and vigorous cistern fermentation aided by <dunder>—while simultaneously showing why the donor hypothesis fails: even at peak fermentation, <dunder> remains a clarified liquid ingredient with back vowel /ʌ/, never the subject of 'rise' or 'get up' and never spelled <dander>.",
+      "linguistic_note": "Illustrates warm still-house cistern practice ('good strong fresh dunder to make use of, and powerful fermentation pervading all the cisterns')—the vigorous fermentation context that makes OED1's ferment suggestion intelligible. The page spells the word dunder throughout and describes an ingredient; it offers no example of an anger metaphor.",
       "analysis_notes": "Blind Red-Team audit verified title leaf n6 ('LONDON: PRINTED FOR LONGMAN, HURST, REES, ORME, AND BROWN, PATERNOSTER-ROW. 1823.') and leaf n400 (p. 387, running head 'MAKING AND DISTILLING OF RUM.', foot signature 'C C 2'). Verified all three occurrences of 'dunder' on p. 387 ('good fresh clarified dunder', 'good clean dunder', 'good strong fresh dunder') letter-for-letter against physical ink.",
       "scan": {
-        "hosted_path": "/scans/dander/CERT-7600-207.02e51b076693a51cc3b15aca19a00da7f506cbb77aca06e370783b93ec0a3173.webp",
+        "hosted_path": "/scans/dander/CERT-7600-207.7ee0481456c716ff0bf8b2e3a2f59aa16f0b7f1bb726c80fece7823c3b71d6f0.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Pre-1931 public domain scan verified from Internet Archive primary digitization (published 1823 <= 1930)."
       }
@@ -700,7 +700,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1824,
       "masthead_year": 1824,
-      "linguistic_note": "Direct sociolinguistic testimony from a career British Surveyor of Excise just six years before the 1830 Boston emergence of <dander> 'anger': <dunder> had zero currency even among metropolitan distillers outside West Indian sugar plantations, blocking non-specialist colloquial metaphorization.",
+      "linguistic_note": "Morewood (1824, p. 163) reports that European distillers were unfamiliar with the term ('a term by no means familiar to the ear of a European distiller') while planters in the West Indies knew it well.",
       "analysis_notes": "Blind Red-Team audit verified title leaf n6 (dated 1824), Dedication leaf n9 (p. iv, dated 'BELFAST, 12th September, 1823.'), Preface postscript leaf n12 (p. vii, citing Treasury order of Oct. 17, 1823), and target leaf n180 (p. 163, signed 'M 2', with footnote '* Edwards's Hist. W. Indies, vol. ii. p. 232, 233.'). Extended verbatim_quote by one contiguous sentence on p. 163 to preserve Morewood's explicit Spanish-origin and West-India-planter restriction.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-208.02db82037584dc900511825b18ac086a7e6ba1e3fb4dbab6d04cb07794c07982.webp",
@@ -724,7 +724,7 @@
       "publication_year": 1826,
       "sort_date": "1826-09-28",
       "date_display": "Sept. 28, 1826 [inside editorial masthead p. 2; front-page slug unreset as 'SEPT. 21, 1826']",
-      "short_gloss": "1826 Saugerties (Ulster County, N.Y.) comic Dutch-English dialect letter attesting 'like dunder and blixum' with <dunder>, never <dander>.",
+      "short_gloss": "1826 Saugerties (Ulster County, N.Y.) comic Dutch-English dialect letter spelling the oath 'dunder and blixum'.",
       "source_publication": "The Wilmingtonian, and Delaware Advertiser (Wilmington, Del.), Vol. IV, No. 1 (Thursday, Sept. 28, 1826 [p. 2 editorial masthead; p. 1 banner slug unreset as 'SEPT. 21, 1826']), reprinting New-York Advertiser",
       "source_archive": "Library of Congress, Chronicling America (sn85042523)",
       "source_url": "https://www.loc.gov/resource/sn85042523/1826-09-28/ed-1/?sp=1",
@@ -733,7 +733,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1826,
       "masthead_year": 1826,
-      "linguistic_note": "Even in a comic Saugerties (Catskill/Hudson Valley) Dutch-American fighting context ('Fritz got his suntay cloas tore like dunder and blixum, in fiteing mit Stuffle Vanderkemp'), Dutch donder surfaces solely as intensifier <dunder> in the fixed oath 'dunder and blixum', never as a body-temper noun *dander and never with /æ/ vocalism.",
+      "linguistic_note": "In this 1826 Saugerties (Ulster County, N.Y.) comic dialect letter ('Fritz got his suntay cloas tore like dunder and blixum, in fiteing mit Stuffle Vanderkemp'), the oath is spelled 'dunder and blixum'.",
       "analysis_notes": "Blind Red-Team multi-page newspaper audit on sn85042523 (1826-09-28): (1) Resolved the front-page date discrepancy from physical ink inside the same issue—while sp=1 ([p. 1]) Vol. IV, No. 1 left the prior week's banner date-slug unreset as 'SEPT. 21, 1826', sp=2 ([p. 2]), col. 4 prints the authoritative editorial masthead 'THE WILMINGTONIAN, AND DELAWARE ADVERTISER. / Thursday, Sept. 28, 1826. / The present number commences the 4th volume of the Wilmingtonian...' (rendered in Panel 2 of CERT-7600-312.webp). (2) Fixed a spelling transcription error in the stripped brief's verbatim_quote: physical ink at the line break reads 'bicking placper- / ries;' ('placperries', eye-dialect p-for-b rendering of 'blackberries'), NOT 'placerries'.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-312.27958d73cd4222106a0604739b1ac635ab8681de5145e2a0162cd4858ca7d63b.webp",
@@ -790,7 +790,7 @@
       "publication_year": 1827,
       "sort_date": "1827-11-27",
       "date_display": "Nov. 27, 1827",
-      "short_gloss": "1827 Mid-Atlantic political editorial attesting 'dunder heads' ('blockheads') with stable <dunder> (/ʌ/) vocalism alongside 'shallow pates'.",
+      "short_gloss": "An 1827 American example of the long-established seventeenth-century English compound dunderhead, printed as two words ('dunder heads').",
       "source_publication": "Delaware Journal (Wilmington, Del.), Vol. I, No. 63 (Tuesday, Nov. 27, 1827)",
       "source_archive": "Library of Congress, Chronicling America (sn83025530)",
       "source_url": "https://www.loc.gov/resource/sn83025530/1827-11-27/ed-1/?sp=3",
@@ -799,7 +799,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1827,
       "masthead_year": 1827,
-      "linguistic_note": "Confirms that across both New York Dutch oaths ('dunder and blixum', 1809/1820, 1826) and assimilated Anglo-Dutch/Germanic compounds ('dunder heads', 1827), pre-1831 American print uniformly preserved /ʌ/ (<dunder>) and 'thunder/stupidity' semantics, providing zero phonological or semantic bridge to New England /æ/ dander ('temper, anger', 1830/1831).",
+      "linguistic_note": "Prints 'shallow pates and dunder heads:', an 1827 American newspaper example of the established seventeenth-century British English compound dunderhead (OED from 1630, Massinger) rather than an independent American adaptation of Dutch donder.",
       "analysis_notes": "Blind Red-Team primary-scan audit on sn83025530 (1827-11-27): verified BOTH front-page masthead on sp=1 ('DELAWARE JOURNAL. / Edited by M. Bradford.----Printed and Published by R. Porter & Son, No 97, Market-Street, Wilmington. / Vol. I. TUESDAY, November 27, 1827. No. 63.') and inside editorial masthead on sp=3 ([p. 3], unnumbered), col. 1 ('Tuesday, November 27, 1827.'). In col. 2, verified open two-word spacing and trailing colon in 'shallow pates and dunder heads:' against physical ink.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-313.daf20b8a1437a3230593325d39e13183260392a4b2729e9958729048cdb2a5f7.webp",
@@ -812,7 +812,7 @@
       "slug": "cert-7600-317",
       "case_slug": "dander",
       "headword": "dander",
-      "attested_form": "DAND'RUFF [0x Dander]",
+      "attested_form": "DANDRUFF, n. [0x Dander]",
       "record_type": "contextual_evidence",
       "record_subtype": "negative_lexicon_control",
       "verification_level": "agent_verified",
@@ -823,19 +823,19 @@
       "publication_year": 1828,
       "sort_date": "1828-04-14",
       "date_display": "1828 (copyright Apr. 14, 1828)",
-      "short_gloss": "Noah Webster's monumental 1828 American Dictionary Vol. I registering DAND'RUFF between DAN'DLING and DAN'DY with 0x dander in any sense.",
+      "short_gloss": "Noah Webster's 1828 American Dictionary Vol. I registering DANDRUFF, n. between DAN'DLING and DAN'DY, with dander absent from this sequence.",
       "source_publication": "Noah Webster, An American Dictionary of the English Language, Vol. I (New York: Published by S. Converse; New Haven: Printed by Hezekiah Howe, 1828)",
       "source_archive": "Internet Archive (University of California Libraries copy, americandictiona01websrich)",
       "source_url": "https://archive.org/details/americandictiona01websrich/page/n529/mode/1up",
       "page_and_column": "Vol. I, unpaginated, quarto sig. [54]4v (leaf n529, immediately preceding signed 'VOL. I. 55' on leaf n530), col. 2, 'DAN / DAN / DAP' header",
-      "verbatim_quote": "DAN'DLING, ppr. Shaking and jolting on the knee; moving about in play or for amusement, as an infant. / DAND'RUFF, n. [Qu. Sax. tan, a scab, tetter, and drof, sordid; or Fr. teigne, Arm. tign, or taign.] A scurf which forms on the head, and comes off in small scales or particles. / DAN'DY, n. [Qu. Scot. dandie. See Dandiprat.]",
+      "verbatim_quote": "DAN'DLING, ppr. Shaking and jolting on the knee; moving about in play or for amusement, as an infant. / DANDRUFF, n. [Qu. Sax. tan, a scab, tetter, and drof, sordid; or Fr. teigne, Arm. tign, or taign.] A scurf which forms on the head, and comes off in small scales or particles. / DAN'DY, n. [Qu. Scot. dandie. See Dandiprat.]",
       "masthead_date_verified": true,
       "catalog_year": 1828,
       "masthead_year": 1828,
-      "linguistic_note": "On the immediate eve of Henry Junius Finn's October 1830 / 1831 Boston attestation of dander ('temper'), Noah Webster's New Haven / New York dictionary—despite its strong coverage of New England usage—records neither dermatological dander ('scurf') nor colloquial dander ('anger, passion'), passing straight from DAN'DLING to DAND'RUFF and DAN'DY. Notice also Webster's syllabic division DAND'-RUFF (attaching the second /d/ to the stressed initial syllable dand-), which phonologically illuminates how morphological reanalysis of dand-ruff could isolate dand- + -er -> dander.",
-      "analysis_notes": "Blind Red-Team paleographic and bibliographic remediation on americandictiona01websrich: verified Vol. I title page on leaf n8 ('1828.') and District of Connecticut copyright notice on leaf n9 ('fourteenth day of April ... April 14th, 1828.'). Collated quarto signature on leaf n530 ('VOL. I. 55') to establish leaf n529 as sig. [54]4v. Crucially, magnified ink inspection of leaf n529 col. 2 caught and corrected a misplaced stress-mark error in BOTH attested_form and verbatim_quote of the stripped brief: unlike 'DAN'DLING' above and 'DAN'DY' below, physical ink prints 'DAND'RUFF, n.' (with the stress mark after the second D, not 'DAN'DRUFF').",
+      "linguistic_note": "Noah Webster's 1828 Vol. I records neither dermatological dander ('scurf') nor colloquial dander ('anger, passion'), passing directly from DAN'DLING, ppr. to plain DANDRUFF, n. (printed without a stress mark) and DAN'DY, n.",
+      "analysis_notes": "Primary-scan collation on americandictiona01websrich verified Vol. I title page on leaf n8 ('1828.'), District of Connecticut copyright notice on leaf n9 ('April 14th, 1828.'), and quarto signature sig. [54]4v on leaf n529 (immediately preceding signed 'VOL. I. 55' on leaf n530). Magnified inspection of leaf n529 col. 2 confirms that headword 'DANDRUFF, n.' is printed plain without a stress mark (unlike 'DAN'DLING' above and 'DAN'DY' below), with 0x dander in the alphabetical sequence.",
       "scan": {
-        "hosted_path": "/scans/dander/CERT-7600-317.07dbe29663eb0cf1a182476ec6d9441fa87615c095113018dabad4bfcc31b2c7.webp",
+        "hosted_path": "/scans/dander/CERT-7600-317.fb76dc20b3cb5c03ac274f8a3c75f9ec1aa16f2e0056e04470864606fdb53d22.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Pre-1931 public-domain archival scan; 3-panel 2400x1650 RGB WebP proof plate independently rebuilt from raw source scan by Red-Team judge gemini-redteam-7600."
       }
@@ -889,7 +889,7 @@
       "publication_year": 1830,
       "sort_date": "1830-01-01",
       "date_display": "1830",
-      "short_gloss": "George Richardson Porter's 1830 sugar-cane treatise localizing 'dunder' (< Spanish/Portuguese redundar) to 'Jamaica, Barbados, and many other of the old Colonies'.",
+      "short_gloss": "George Richardson Porter's 1830 sugar-cane treatise stating that spent wash is called 'dunder' in 'Jamaica, Barbados, and many other of the old Colonies', from Spanish redundar or possibly via Brazil (Portuguese).",
       "source_publication": "George Richardson Porter, The Nature and Properties of the Sugar Cane; with Practical Directions for the Improvement of Its Culture, and the Manufacture of Its Products (London: Smith, Elder, and Co., 1830)",
       "source_archive": "Internet Archive (natureandproper01portgoog)",
       "source_url": "https://archive.org/details/natureandproper01portgoog/page/n110/mode/1up",
@@ -898,7 +898,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1830,
       "masthead_year": 1830,
-      "linguistic_note": "Demonstrates that in 1830—the exact year Henry J. Finn's American Comic Annual introduced <dander> 'anger' in Boston (deposited Oct. 9, 1830)—Caribbean plantation literature still required an explanatory footnote glossing <dunder> as a colonial Spanish/Portuguese relic restricted to West Indian sugar islands.",
+      "linguistic_note": "Porter (1830, p. 94 n. *) notes in a footnote that spent wash is called <dunder> in Jamaica, Barbados, and many other old colonies, deriving it from Spanish redundar or possibly by way of planters from Brazil (Portuguese).",
       "analysis_notes": "Blind Red-Team audit verified title leaf n9 ('LONDON: SMITH, ELDER, AND CO., 65, CORNHILL. MDCCCXXX.' = 1830) and leaf n110 (p. 94, headed 'ON THE DISTILLATION OF RUM.'). Footnote * verified letter-for-letter against physical ink, including italic 'dunder' and roman 'redundar'.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-209.f3461c31b590dcc40df9661634d8bc14d4d153dc18c739da60fc7e391f815226.webp",
@@ -1020,8 +1020,8 @@
       "external_recognition": null,
       "publication_year": 1833,
       "sort_date": "1833-11-14",
-      "date_display": "November 14, 1833 [reprinting N. Y. Daily Advertiser letter datelined August 4, 1833]",
-      "short_gloss": "First book edition of Seba Smith's Major Jack Downing (Preface Nov. 14, 1833), whose Appendix of imitation letters reprints C. A. Davis's Aug. 4, 1833 Bank Report: 'it lifted my dander considerable.'",
+      "date_display": "1833 (preface dated November 14; letter datelined August 4)",
+      "short_gloss": "First book edition of Seba Smith's Major Jack Downing (1833; preface dated Nov. 14), whose Appendix of imitation letters prints the Bank Report datelined Aug. 4, 1833 ('it lifted my dander considerable'), independently collected in C. A. Davis's 1834 Letters of J. Downing, Major (p. 47).",
       "source_publication": "[Charles Augustus Davis], 'No. II. Bank Report. To the Editor of the N. Y. Daily Advertiser' (datelined 'Rip Raps, August 4th, 1833'), reprinted in [Seba Smith], The Life and Writings of Major Jack Downing, of Downingville, Away Down East in the State of Maine. Written by Himself (1st ed., Boston: Lilly, Wait, Colman, & Holden, 1833 [Preface dated November 14, 1833]), Appendix, p. 247.",
       "source_archive": "Internet Archive",
       "source_url": "https://archive.org/details/lifeandwritingso00smitrich/page/n264/mode/1up",
@@ -1031,7 +1031,7 @@
       "catalog_year": 1833,
       "masthead_year": 1833,
       "linguistic_note": "Demonstrates causative verb substitution within the vertical-elevation metaphor ('it lifted my dander considerable', alternating with 'raise/put up/get up one's dander'), confirming productive phrasal syntax rather than a frozen idiom by August-November 1833.",
-      "analysis_notes": "Major Red-Team authorship & provenance remediation: Pass 1 attributed p. 247 directly to '[Seba Smith]', overlooking Smith's editorial statement on pp. 240-241 (leaves n257-n258) that the Appendix reproduces 'counterfeit or imitation letters' by rival newspaper writers, as well as the explicit heading on p. 244 (leaf n261): 'No. II. / BANK REPORT. / To the Editor of the N. Y. Daily Advertiser. / Major Downing's Official Report on the United States Bank. Published by \"authority.\" / Rip Raps, August 4th, 1833.' The passage is thus by New York merchant-satirist Charles Augustus Davis, originally serialized in August 1833. Verified title leaf n8 (1833), copyright leaf n9 (1833), Preface p. vi (leaf n13, 'BOSTON, Nov. 14, 1833.'), and exact typography on p. 247 (including un-perioded 'Mr Van Buren's').",
+      "analysis_notes": "Major Red-Team authorship & provenance remediation: Smith's editorial note on pp. 240–241 (leaves n257–n258) states that the Appendix reproduces imitation letters that he never wrote, and p. 244 (leaf n261) heads this piece 'No. II. / BANK REPORT. / To the Editor of the N. Y. Daily Advertiser. / Major Downing's Official Report on the United States Bank. Published by \"authority.\" / Rip Raps, August 4th, 1833.' (addressed to the New York Daily Advertiser and dated August 4; newspaper issue not inspected). Authorship is independently supported by Letters of J. Downing, Major (New York: Harper, 1834, p. 47, credited by library catalogs and OED to Charles Augustus Davis, where the passage reads 'dicker with you' rather than 'barter with you'). Verified title leaf n8 (1833), copyright leaf n9 (1833), Preface p. vi (leaf n13, 'BOSTON, Nov. 14, 1833.'), and exact typography on p. 247.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-110.70e079329c898a90e9a4b16de896cdc442a6ceb62f2a8e12ef42495a999443ac.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -1086,7 +1086,7 @@
       "external_recognition": "First book edition (Halifax, Dec. 1836) calibrating OED1's '1837-40 HALIBURTON Clockm. (1862) 31' citation",
       "publication_year": 1836,
       "sort_date": "1836-12-01",
-      "date_display": "December 1836 [serialized in The Novascotian, 1835]",
+      "date_display": "December 1836 [earlier in The Novascotian; series began September 1835; date of this installment not checked]",
       "short_gloss": "First book edition of Haliburton's The Clockmaker (Halifax: Joseph Howe, Dec. 1836, p. 45): 'he was fairly ryled, and got his dander up', calibrating OED1's 1837-40 (1862) quotation.",
       "source_publication": "[Thomas Chandler Haliburton], The Clockmaker; or The Sayings and Doings of Samuel Slick, of Slickville (1st ed., Halifax, N.S.: Printed and Published by Joseph Howe, 1836 [Advertisement dated December 1836]), No. IX ('Yankee eating and Horse feeding'), p. 45.",
       "source_archive": "Internet Archive",
@@ -1096,10 +1096,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1836,
       "masthead_year": 1836,
-      "linguistic_note": "Co-occurs in a dense cluster of Jacksonian Yankee colloquialisms put into Sam Slick's mouth ('fairly ryled', 'got his dander up', 'clear grit', 'wicked ugly'), exported from New England into Nova Scotian and British print.",
+      "linguistic_note": "Co-occurs in a cluster of Jacksonian Yankee colloquialisms put into Sam Slick's mouth ('fairly ryled', 'got his dander up', 'clear grit', 'wicked ugly'), used by a Nova Scotian author to represent Yankee speech.",
       "analysis_notes": "Red-Team primary-scan audit of cihm_35995 verified catalog_year = 1836, Halifax Joseph Howe imprint (1836) on leaf n1, Joseph Howe's Advertisement ('Halifax, December, 1836', noting that Nos. I-XXI first appeared in The Novascotian) on leaf n3, chapter title 'No. IX. / Yankee eating and Horse feeding.' on p. 43 (leaf n49), and foot signature 'E3' on p. 45 (leaf n51). Remediated verbatim_quote by trimming the dangling mid-sentence tail ('your filthy tobacco...') carried over from p. 44 and closing cleanly on complete printed clauses on p. 45, preserving un-apostrophized 'dont' and 'its'.",
       "scan": {
-        "hosted_path": "/scans/dander/CERT-7600-112.c2229009a551da5a06e546c9483661271023d6f2102421842dc508ee1ff7d8c1.webp",
+        "hosted_path": "/scans/dander/CERT-7600-112.d218ae8f1f3eaac82fefa02bab4628b66199beecc7ade302da1db33d51751f07.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published before January 1, 1931; public domain in the United States under 17 U.S.C. 304."
       }
@@ -1129,7 +1129,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1839,
       "masthead_year": 1839,
-      "linguistic_note": "Confirms unbroken phonological and semantic stability across sixty-five years of technical literature (1774–1839): even after American <dander> 'anger' had spread across Jacksonian newspapers and Haliburton's Sam Slick, industrial chemistry recorded the Caribbean ferment exclusively as <dunder> (< Spanish redundar) with zero <dander> variant.",
+      "linguistic_note": "Another technical source, in 1839, using <dunder> for the lees or spent wash of former distillations and deriving it parenthetically from Spanish ('Quasi redundar, Span.').",
       "analysis_notes": "Blind Red-Team audit verified title leaf n4 (dated 1839), Preface leaf n10 (p. vii, signed 'LONDON: 13. Charlotte Street, Bedford Square, March 1. 1839.'), and leaf n1096 (p. 1077, s.v. RUM). Upgraded sort_date from '1839-01-01' to internal Preface TPQ '1839-03-01' and verified both 'called dunder (Quasi redundar, Span.)' and the second occurrence four lines below ('1000 gallons of dunder') against physical ink.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-210.224b3abe11c396f4d5aa7a63bf328b58781c70cda8780faf6da1064e4ace386c.webp",
@@ -1153,7 +1153,7 @@
       "publication_year": 1839,
       "sort_date": "1839-09-20",
       "date_display": "September 20, 1839",
-      "short_gloss": "Mississippi newspaper Wellerism playing simultaneously on avian 'dander' ('feather scurf/down') and 'temper': '\"You raise my dander,\" as the goose said ven the boy pulled him through the hole by the tail.'",
+      "short_gloss": "Mississippi newspaper Wellerism ('\"You raise my dander,\" as the goose said ven the boy pulled him through the hole by the tail'); the joke may play on anger and ruffled feathers or scurf, though the clipping does not explain the pun.",
       "source_publication": "The Yazoo City Whig and Political Register (Yazoo City, Miss., ed. J. A. Stevens), Vol. 4, No. 11 (Whole No. 167), September 20, 1839, [p. 1], col. 4 ('Clippings').",
       "source_archive": "Library of Congress, Chronicling America",
       "source_url": "https://www.loc.gov/resource/sn87065694/1839-09-20/ed-1/?sp=1",
@@ -1162,7 +1162,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1839,
       "masthead_year": 1839,
-      "linguistic_note": "Provides explicit metalinguistic punning evidence that speakers by 1839 perceived a double entendre between 'raise my dander' ('provoke my anger') and physically ruffling/raising a goose's feathers and epidermal scurf backward ('pulled him through the hole by the tail'), framed with Sam Weller's Cockney 'ven' ('when').",
+      "linguistic_note": "The joke may play on anger and on the goose's ruffled feathers or scurf when dragged backward ('pulled him through the hole by the tail', framed with Sam Weller's 'ven'), but the text does not explain the pun.",
       "analysis_notes": "Red-Team primary-scan audit of sn87065694/1839-09-20/?sp=1 verified masthead ('THE YAZOO CITY WHIG AND POLITICAL REGISTER. | J. A. STEVENS, Editor and Proprietor. | YAZOO CITY, (MI.) FRIDAY, SEPTEMBER 20, 1839. | VOL. 4, No. 11.—Whole No. 167.'). Corrected a Pass 1 column-index error: in this 6-column front page, the Wellerism sits under 'CLIPPINGS.' in col. 4 (ALTO x = 0.525, immediately left of 'POLITICAL. / Pennsylvania Whig Address' in col. 5), NOT in col. 5. Confirmed verbatim_quote character-for-character.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-113.bccc1f65262e8ee48f0e008edfc8b53ececd8fa224c3e1d45a7e83f48b5df623.webp",
@@ -1195,7 +1195,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1840,
       "masthead_year": 1840,
-      "linguistic_note": "Exhibits zero-derivation adjectival use after degree-intensifier 'so' ('felt so dander' = 'felt so angry/incensed'), preceding suffixed 'dandery' and 'dandered'.",
+      "linguistic_note": "Exhibits zero-derivation predicative adjectival use after degree-intensifier 'so' ('felt so dander' = 'felt so angry/incensed'), appearing after Haliburton's own 'he looked all dander' (1836 Clockmaker, p. 90) and 'dandery' (1838, Clockmaker II, p. 20, per Green) and before the recorded examples of adjectival 'dandered'.",
       "analysis_notes": "Red-Team primary-scan audit of clockmakerorsayi00hali_8 verified catalog_year = 1840, Roman numeral imprint M.DCCC.XL. (1840) on title leaf n8 (removing a spurious comma after 'or' in the title transcription), 'CHAPTER V. / THE GREAT UNKNOWN.' on p. 55 (leaf n70), and exact text on p. 63 (leaf n78). Completed the printed sentence in verbatim_quote ('...and that he was very happy to have the pleasure to see me.') where Pass 1 had truncated mid-sentence on a comma after 'short notice,'.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-114.2ac48f70fc22dd290207c676b926c91fef3eeae19d82d7363595bf695e0fb11f.webp",
@@ -1228,7 +1228,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1840,
       "masthead_year": 1840,
-      "linguistic_note": "Demonstrates that reduced dermatological dander ('scalp scurf, dandruff', paired with ring-worms, scurvy affections, and scalded heads) was active in everyday New England commercial print—specifically in the Litchfield Enquirer, the very Connecticut newspaper that printed Seba Smith / Downingville 'dander' anger sketches in 1833. This co-presence in the same regional speech community strengthens the plausibility of folk-etymological or somatic folk-coupling between scalp dander and 'getting one's dander up/riz'.",
+      "linguistic_note": "Attests dermatological dander ('scalp scurf, dandruff', paired with ring-worms, scurvy affections, and scalded heads) in an 1840 Connecticut patent-medicine advertisement in the Litchfield Enquirer. Both the scalp-ailment sense (1840) and the reprinted Downing anger sketches (1833) were in print in Connecticut; the advertisement itself does not connect the two senses.",
       "analysis_notes": "Blind Red-Team primary-scan remediation on sn84020071 (1840-01-09): front-page masthead on sp=1 verified ('LITCHFIELD ENQUIRER. VOL. XIV. LITCHFIELD, (CONN.) THURSDAY, JANUARY 9, 1840. No. 32. WHOLE No. 708.'). Corrected a hallucinated advertisement title in the stripped brief: sp=4 ([p. 4], unnumbered 6-column back page) col. 3 is NOT headed 'FRENCH PRESCRIPTIONS WITHOUT THE DOCTOR.' ('FRENCH' appears in an unrelated item on sp=1 col. 1); the actual col. 3 top display heading reads 'A Sincere and Positive Interest / TO THE PUBLIC, AND THE / Real Guide to Health. / DR. FONTAINE of N. York begs leave to present...', item '13th. Dr. F.'s Salt Rheum Lotion'. Verbatim quote verified letter-for-letter in ink.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-304.aeabe3cfcd9a445dfedf016a194bf84e3b9b553920851ef90981c0a3488c541a.webp",
@@ -1261,7 +1261,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1844,
       "masthead_year": 1844,
-      "linguistic_note": "Registers Dander ('Anger') in the exact phrasal frame \"'E got his dander up\" thirteen years after Finn's 1831 Boston American Comic Annual witness and seven years after Haliburton's Sam Slick popularized the Americanism across British reprints (1837–1840). Notably, Barnes attaches neither an Old English/Germanic etymon nor a poem line-reference number (contrast 'Dank. (39) Damp.' immediately below, keyed to p. 39 of the poems), indicating Dander did not occur in Barnes's Dorset verse corpus itself and may reflect either colloquial Southern English uptake or an unetymologized local idiom.",
+      "linguistic_note": "Registers Dander ('Anger. \"'E got his dander up.\"') in Barnes's 1844 Dorset Glossary, thirteen years after Finn's 1831 Boston witness. Barnes attaches neither an Old English etymon nor a poem page-reference number (contrast 'Dank. (39) Damp.' immediately below); a machine-text search of this volume found dander only in the glossary (subject to OCR limits), and the glossary does not state how old or widespread the Dorset use was.",
       "analysis_notes": "Blind Red-Team primary-scan audit on Bodleian Library copy (poemsrurallifei02barngoog, shelfmark '280. h. 17.' on leaf n5 and Bodleian stamp on leaf n6): 1st-edition title page on leaf n5 prints 'MDCCCXLIV.' (1844). Forensic ink check on Glossary p. 299 (leaf n311) corrected a punctuation omission in the stripped candidate's verbatim_quote: physical type prints an initial aphaeretic apostrophe before 'E ('\"'E got his dander up.\"', representing Dorset unstressed 'he'), not '\"E got his dander up.\"'.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-305.27393c9233be58c68df1c67d33182306b391d0e32fe6f98baa1c8d2351cc807c.webp",
@@ -1330,7 +1330,7 @@
       "linguistic_note": "Maps the mid-nineteenth-century British regional homograph landscape under a single polysemous entry: Sense (1) 'Anger. Var. dial.' (extending Barnes's 1844 Dorset record), Sense (2) 'Scurf; dandriff. North.' (together with East Anglian 'DAN. (1) Scurf on animals', illuminating the dan-/dand- dermatological stem), and Senses (3)–(4) Northern/Midland motion and speech verbs ('hobble', 'wander about', 'talk incoherently'), while recording 'a thump' separately under Lincolnshire DANDRIL rather than DANDER.",
       "analysis_notes": "Blind Red-Team provenance remediation on adictionaryarch00hallgoog: corrected the stripped candidate's false 'Oxford University copy' attribution—leaf n4 carries the 'STANFORD UNIVERSITY LIBRARIES' bookplate and leaf n9 (title page, 'MDCCCXLVII.') bears the circular 'THE HILDEBRAND LIBRARY' stamp (Rudolf Hildebrand's library, signed 'R. Hildebrand. 1869' on leaf n5, acquired by Stanford). On p. 291 (leaf n329), col. 2, all four numbered senses of DANDER and flanking DAN / DANDRIL entries verified letter-for-letter (including spaced semicolon 'Scurf ; dandriff.').",
       "scan": {
-        "hosted_path": "/scans/dander/CERT-7600-306.c0b6063a1585e3fe266a2ecacdc88f2b34dd35875aa25c839be87d65e4f6dd80.webp",
+        "hosted_path": "/scans/dander/CERT-7600-306.3ae7c28ecb8ede88f3e79313e05bda3bbe1636244dbed65bb45890853fa4d127.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Pre-1931 public-domain archival scan; 3-panel 2400x1650 RGB WebP proof plate independently rebuilt from raw source scan by Red-Team judge gemini-redteam-7600."
       }
@@ -1360,7 +1360,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1848,
       "masthead_year": 1848,
-      "linguistic_note": "Documents the earliest major American lexicographical treatment: in 1848 Bartlett still separated 'Scurf; dandruff' and 'To get one's dander up' into two distinct homograph entries without asserting a figurative derivation, while pointing out the idiom's presence in Barnes's Dorset (1844) and Halliwell's provincial (1847) glossaries.",
+      "linguistic_note": "An early American dictionary treatment (priority not established): in 1848 Bartlett separated 'Scurf; dandruff' and 'To get one's dander up' into two consecutive entries without asserting a figurative derivation, while noting Barnes's Dorset Glossary (1844) and observing that 'Halliwell says it is common in various English dialects'.",
       "analysis_notes": "Red-Team primary-scan audit of dictionaryofamer00bart verified catalog_year = 1848, New York Bartlett and Welford title leaf n6 (1848), Southern District of New York copyright leaf n7 (1848), undated Introduction ending on p. xxvii (leaf n32), and exact typography on p. 108 (leaf n141), where Crockett's 1835 Tour is followed by citations from the N. Y. Commercial Advertiser, Maj. Jones's Courtship (p. 77), and Pickings from the New Orleans Picayune (p. 163).",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-115.0af403ebc2c2aa9e72c66ccc309eb034cc7fd3cc7614c030d3151cb9117c3500.webp",
@@ -1492,10 +1492,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1859,
       "masthead_year": 1859,
-      "linguistic_note": "Establishes that mid-Victorian British comparative philology had not yet linked 'dander' ('anger') to 'dandruff': Wedgwood derives Dandruff from Celtic *don-drwg without mentioning <dander>, and cites only Scots verbal 'dander' ('to saunter; to talk incoherently', p. 423, s.v. Dade).",
+      "linguistic_note": "Wedgwood (1859, Vol. I, pp. 430–431) derives Dandruff from Celtic *don-drwg without mentioning or linking nominal 'dander' ('anger', which Bartlett linked in the same year, CERT-7600-116), citing only Scots verbal 'dander' ('to saunter; to talk incoherently') on p. 423 s.v. Dade.",
       "analysis_notes": "Blind Red-Team audit verified title leaf n7 ('VOL. I. (A—D.) LONDON: TRÜBNER & CO., 60, PATERNOSTER ROW. 1859.') and collated leaves n459–n460 (pp. 430–431, confirming alphabetical sequence Dance -> Dandruff -> Dandelion -> To Dandle.—Dandy -> Dandeprat -> Danger with 0x headword Dander). Refined attested_form and page_and_column after full-volume text sweep detected Scots verbal 'Sc. dander or dandill, to saunter ... dander, to talk incoherently' on p. 423 (leaf n452, s.v. Dade), ensuring exact negative-control precision.",
       "scan": {
-        "hosted_path": "/scans/dander/CERT-7600-215.778c253f45656c7d479795fa01d5c11d75a604f27acf87662591dab62101ffa5.webp",
+        "hosted_path": "/scans/dander/CERT-7600-215.90de72e3a67ea4da65a1cb5ac233224e5fa878ddaddffd5493a58f419c52189e.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Pre-1931 public domain scan verified from Internet Archive primary digitization (published 1859 <= 1930)."
       }
@@ -1525,10 +1525,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1859,
       "masthead_year": 1859,
-      "linguistic_note": "Introduces the metonymic 'bristling fur/hair -> dandruff at the hair-roots' explanation ('ludicrously put for the hair itself, which is represented as being raised on end, like the fur of some animals when enraged'), explicitly connecting 'dander' with 'get one's back/bristles up'.",
+      "linguistic_note": "Proposes the metonymic 'bristling fur/hair -> dandruff at the hair-roots' explanation ('ludicrously put for the hair itself, which is represented as being raised on end, like the fur of some animals when enraged'), comparing raised hair with an enraged animal's fur; Bartlett does not cite the 'back up' or 'bristles' idioms.",
       "analysis_notes": "Red-Team primary-scan audit of dictionaryofamer00bartiala verified catalog_year = 1859, title leaf n6 ('BOSTON: LITTLE, BROWN AND COMPANY. LONDON: TRÜBNER AND COMPANY. 1859.'), Rhode Island copyright leaf n7 (1859), and p. 114 (leaf n151). Forensic TPQ upgrade: inspection of Preface p. vi (leaf n11) revealed Bartlett's printed dateline 'PROVIDENCE, R. I., March, 1859.', tightening sort_date from 1859-01-01 to 1859-03-01 and fixing the 'Little, Brown and Company' imprint punctuation.",
       "scan": {
-        "hosted_path": "/scans/dander/CERT-7600-116.c80880bbd25429ce7059386338567e8bd8096fcd51e4b71c3091649e841d6c4d.webp",
+        "hosted_path": "/scans/dander/CERT-7600-116.c4d632793887a21e9ba234b31bb5a59f9000c96b4933c4f5f2919cca53dcd5aa.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published before January 1, 1931; public domain in the United States under 17 U.S.C. 304."
       }
@@ -1548,7 +1548,7 @@
       "external_recognition": null,
       "publication_year": 1863,
       "sort_date": "1863-12-01",
-      "date_display": "December 1863",
+      "date_display": "1863 [volume issued December 15, 1863, per Victorian Novels in Serial]",
       "short_gloss": "First three-volume London book edition of Charles Reade's Hard Cash (Dec. 1863) putting Americanism 'don't you raise my dander' into Joshua Fullalove's courtroom testimony.",
       "source_publication": "Charles Reade, Hard Cash. A Matter-of-Fact Romance. In Three Volumes, Vol. III (1st book ed., London: Sampson Low, Son, & Marston, 14 Ludgate Hill, 1863)",
       "source_archive": "Internet Archive",
@@ -1559,7 +1559,7 @@
       "catalog_year": 1863,
       "masthead_year": 1863,
       "linguistic_note": "Transatlantic literary stylization of American frontier speech in an English courtroom scene, pairing 'rile me' with negative imperative 'don't you raise my dander' alongside eye-dialect 'ile' ('oil') and 'pison' ('poison').",
-      "analysis_notes": "Primary scan verified on IA leaf n304 (p. 299, inside Vol. III Ch. XV). Red-Team front-matter audit corrected Pass 1's false title-page leaf citation ('leaf n6', which is actually Ch. I, p. 1) to leaf n4 ('HARD CASH. A Matter-of-Fact Romance. ... VOL. III. LONDON: SAMPSON LOW, SON, & MARSTON, 14 LUDGATE HILL. 1863.'), with W. Clowes and Sons printer's imprint on leaf n5. Diplomatic inspection also restored printed spaced punctuation ('ile ;', 'pison :'), genuine em-dashes around the parenthetical gesture, deliberate syllabic hyphenation 'Eu-ropean', and closing '(Laughter.)'.",
+      "analysis_notes": "Primary scan verified on IA leaf n304 (p. 299, inside Vol. III Ch. XV), with Vol. III title page on leaf n4 ('LONDON: SAMPSON LOW, SON, & MARSTON, 14 LUDGATE HILL. 1863.'; volume issued December 15, 1863, per Victorian Novels in Serial, and reviewed in The Reader on December 26, 1863) and W. Clowes and Sons colophon on leaf n5. Note that the novel ran serially in All the Year Round from March 28 to December 26, 1863 as Very Hard Cash, so this passage may have appeared slightly earlier in the magazine (serial printing not inspected). Diplomatic inspection verified spaced punctuation ('ile ;', 'pison :'), em-dashes, 'Eu-ropean', and '(Laughter.)'.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-405.37f775e35601bca788446e7ba564825e9a3e44c97a71a9c57a29b1ae29680264.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -1581,8 +1581,8 @@
       "external_recognition": null,
       "publication_year": 1864,
       "sort_date": "1864-10-14",
-      "date_display": "October 14, 1864",
-      "short_gloss": "J. Ross Browne's Crusoe's Island (deposited Oct. 14, 1864) attesting antonymic imperative 'Keep your dander down' ('restrain your temper, stay calm').",
+      "date_display": "1864 [copyright deposit note, October 14, 1864]",
+      "short_gloss": "J. Ross Browne's Crusoe's Island (1864 [copyright deposit note, Oct. 14, 1864]) attesting antonymic imperative 'Keep your dander down' ('restrain your temper, stay calm').",
       "source_publication": "J. Ross Browne, Crusoe's Island: A Ramble in the Footsteps of Alexander Selkirk. With Sketches of Adventure in California and Washoe (1st ed., New York: Harper & Brothers, Publishers, Franklin Square, 1864)",
       "source_archive": "Internet Archive",
       "source_url": "https://archive.org/details/crusoesisland00brow/page/n123/mode/1up",
@@ -1660,7 +1660,7 @@
       "linguistic_note": "Articulates the classic somatic-metonymy pathway linking already-established American <dander> 'dandruff, scurf' (attested in New England since Deane 1790) to piloerection/bristling-hair idioms of anger ('get one's back/bristles/hair up' -> 'get one's dander up'), while prudently marking the semantic bridge with '(?)'.",
       "analysis_notes": "Blind Red-Team audit verified title leaf n6 (dated 1872), copyright verso n7 ('Entered according to Act of Congress, in the year 1871, by CHARLES SCRIBNER & CO.'), Preface leaf n10 (p. 5, dated 'August, 1871'), and target leaves n466–n467 (pp. 461–462). Every italicization, quotation mark, parenthetical '(?)', and Downing/Lowell citation verified letter-for-letter against physical ink.",
       "scan": {
-        "hosted_path": "/scans/dander/CERT-7600-216.9767eb528c566610771fbe29722e400eae7b218daeb44961caf9da13d0f18c8c.webp",
+        "hosted_path": "/scans/dander/CERT-7600-216.7c47f6c4d62f4b40ae464b555fc8eb26c5c3df0f872a146ac6d5c8af28cac5ce.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Pre-1931 public domain scan verified from Internet Archive primary digitization (published 1872 <= 1930)."
       }
@@ -1713,8 +1713,8 @@
       "external_recognition": null,
       "publication_year": 1876,
       "sort_date": "1876-12-01",
-      "date_display": "December 1876",
-      "short_gloss": "First U.S. edition of Mark Twain's Adventures of Tom Sawyer (Dec. 1876, Ch. I, p. 19) pairing 'get my dander up' with 'it's all down again'.",
+      "date_display": "1876 [first American edition issued December 1876, per BAL; the London edition appeared in June]",
+      "short_gloss": "First American edition of Mark Twain's Adventures of Tom Sawyer (1876 [issued Dec. 1876, per BAL; London ed. June 1876], Ch. I, p. 19) pairing 'get my dander up' with 'it's all down again'.",
       "source_publication": "Mark Twain [Samuel L. Clemens], The Adventures of Tom Sawyer (1st U.S. ed., Hartford, Conn.: Chicago, Ill.: Cincinnati, Ohio: The American Publishing Company; San Francisco, Cal.: A. Roman & Co., 1876)",
       "source_archive": "Internet Archive",
       "source_url": "https://archive.org/details/adventuresoftoms00twaiiala/page/n28/mode/1up",
@@ -1723,7 +1723,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1876,
       "masthead_year": 1876,
-      "linguistic_note": "Canonizes American colloquial 'get my dander up' alongside pronominal anaphoric resumption 'it's all down again' in Aunt Polly's Missouri domestic monologue, demonstrating complete lexicalization in post-bellum American vernacular literature.",
+      "linguistic_note": "Pairs 'get my dander up' with pronominal resumption 'it's all down again' in Aunt Polly's speech, where the idiom is used without explanation.",
       "analysis_notes": "Major Red-Team BookReader leaf remediation: Pass 1 pointed source_url to '/page/n29/mode/1up' (which is p. 20, '20 TOM SAWYER.', lacking the passage) and misidentified the half-title and title leaves as n11 and n12 (both blank flyleaves). Physical collation of UCLA copy adventuresoftoms00twaiiala proves p. 19 ('AUNT POLLY DECIDES UPON HER DUTY. 19') is leaf n28, the half-title is leaf n10, the frontispiece is leaf n13, the 1876 American Publishing Company title page is leaf n14, the 1875 Clemens copyright notice is leaf n15, and the 'HARTFORD, 1876.' Preface is leaf n18 (issued in the U.S. in December 1876). Quotation verified letter-for-letter in ink on leaf n28.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-408.872fc0adaf241f01db784442bcc28c273ad197ea426b57ec93d15ca4d7418234.webp",
@@ -1789,7 +1789,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1886,
       "masthead_year": 1886,
-      "linguistic_note": "Demonstrates how late-Victorian English county glossaries partitioned the homographs: Holland assigns no older Cheshire literary authority (neither 'W.' = Wilbraham 1820/1826 nor 'L.' = Leigh 1877) to nominal DANDER ('spirit, temper', attested solely in the colloquial phrase 'I got his dander up'), whereas verbal DANDER ('to wander about') and its rounded variant DONDER carry explicit Wilbraham ('W.') and Leigh ('L.') dialect citations—confirming that nominal 'dander up' lacked pre-1830 Cheshire pedigree.",
+      "linguistic_note": "Separates nominal DANDER ('spirit, temper. \"I got his dander up\"') from verbal DANDER ('(1) to wander about. W. Also DONDER. L. (2) to talk in a rambling, incoherent, silly sort of way'): Holland credits Wilbraham ('W.') and Leigh ('L.') on the verb while crediting no earlier glossary for the noun, whose earlier local history in Cheshire is unknown.",
       "analysis_notes": "Blind Red-Team provenance remediation on aglossarywordsu00hollgoog: corrected the stripped candidate's erroneous 'Oxford University copy' label—leaves n9 and n10 carry the perforated stamp 'LELAND STANFORD JUNIOR UNIVERSITY LIBRARY'. Series half-title (leaf n7: 'ENGLISH DIALECT SOCIETY. VOL. XVI.'), general title page (leaf n9: '1886.'), and Preface signing date (leaf n19, p. vii: 'FRODSHAM, March 3rd, 1885.') all verified in ink; p. 95 (leaf n116) quote verified letter-for-letter.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-308.0ba342b17381645d9a134d7134de35a4c363d67f8865c34c55beba3107239a07.webp",
@@ -1813,17 +1813,17 @@
       "publication_year": 1887,
       "sort_date": "1887-04-09",
       "date_display": "April 9, 1887",
-      "short_gloss": "Original April 9, 1887 Saturday Review printing of H. D. Traill's Biglow parody attesting participial-adjectival 'dandered snakes' ('enraged, provoked snakes').",
+      "short_gloss": "Original April 9, 1887 Saturday Review unsigned printing of [H. D. Traill's] Biglow parody attesting attributive adjectival 'dandered snakes' 3 calendar years before his 1890 book collection.",
       "source_publication": "The Saturday Review of Politics, Literature, Science, and Art (London), Vol. 63, No. 1,641 (April 9, 1887)",
       "source_archive": "Internet Archive",
       "source_url": "https://archive.org/details/sim_saturday-review-uk_the-saturday-review-of-p_1887-04-09_63_1641/page/n21/mode/1up",
-      "page_and_column": "p. 518, col. 2 ('The Precipitate Grandmother' [by H. D. Traill]; IA leaf n21; masthead verified on leaf n0)",
+      "page_and_column": "p. 518, col. 2 ('The Precipitate Grandmother' [unsigned; collected by H. D. Traill in 1890]; IA leaf n21; masthead verified on leaf n0)",
       "verbatim_quote": "Wal, ef the thing is dun, it's dun, / I on'y wish ye'd tuk occasion / To ask fer good advice from one / Who ollers uses morril suasion ; / Whose way of tacklin' dandered snakes / Is to perpitiate the critters / With hominy an' buckwheat cakes / An' pumpkin-squash an' apple fritters.",
       "masthead_date_verified": true,
       "catalog_year": 1887,
       "masthead_year": 1887,
       "linguistic_note": "Attests prenominal participial adjective 'dandered' ('provoked, angered, riled up') modifying 'snakes' inside British parodic Yankee dialect ('Hosea Biglow, loquitur'), preserving apocopated 'tacklin' dandered snakes' prior to standardizing 'tackling' in the 1890 book reprint.",
-      "analysis_notes": "Primary scan verified directly on IA leaf n21 (running header '518 The Saturday Review. [April 9, 1887.') and front-page issue masthead on leaf n0 ('No. 1,641, Vol. 63. April 9, 1887. Price 6d.'). Diplomatic audit restored the printed British thin space before the semicolon in 'morril suasion ;'. Cross-check against Green's Dictionary of Slang s.v. 'dandered, adj.' (entry u7qywsa) confirms Green cites this exact stanza only from Henry Duff Traill's 1890 collected volume Saturday Songs, p. 30 (via Farmer & Henley, with normalized 'tackling'); this original weekly issue advances the -ed form by 2 years and 8 months.",
+      "analysis_notes": "Primary scan verified directly on IA leaf n21 (running header '518 The Saturday Review. [April 9, 1887.') and front-page issue masthead on leaf n0 ('No. 1,641, Vol. 63. April 9, 1887. Price 6d.'). The weekly poem is unsigned and is identified as Henry Duff Traill's through his 1890 collected volume Saturday Songs, p. 30 (published between May and September 1890: announced as forthcoming in The American, May 3, 1890, and reviewed in The Spectator, Sept. 13, 1890). Cross-check against Green's Dictionary of Slang s.v. 'dandered, adj.' (entry u7qywsa) confirms Green cites this stanza from Traill's 1890 Saturday Songs (via Farmer & Henley, with normalized 'tackling'); this April 9, 1887 issue is earlier by 3 calendar years (1887 against 1890).",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-402.cac4178cf0bdd01c32da4f0f7bb2180e8a98c060ba31962fbf7cb8a1c199309b.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -1858,7 +1858,7 @@
       "linguistic_note": "Benchmark American structural separation of the three homographs on a single page: Whitney splits 'dander1' (verb, 'wander / talk incoherently'), 'dander2' (noun, '1. Dandruff; scurf.—2. Anger; passion', derived from dandruff), and 'dander3' (Scots noun, 'cinder, furnace refuse'), codifying the internal American scurf-to-anger derivation before OED1 (1894) severed them.",
       "analysis_notes": "Blind Red-Team Trap A audit confirmed why masthead_year is null: the Volume II title page recto (leaf n8, annotated 'pt. 5.' in pencil) carries 'PUBLISHED BY The Century Co. NEW YORK' with no printed year on the recto, while both the original embossed Part V cloth cover (leaf n0, 'CONO.–DEFLECT / PART V') and the title-leaf verso (leaf n9) print 'Copyright, 1889, by THE CENTURY CO.' (IA multi-volume date '1889-1891' -> catalog_year 1889). Entry 'dander2' on leaf n262 (p. 1451, col. 2) verified letter-for-letter in native-pixel zoom.",
       "scan": {
-        "hosted_path": "/scans/dander/CERT-7600-217.a44703a68ed438cd8127db1a81f9cbf5482a476a9c069f8f9b4beaf5d3ccf0b8.webp",
+        "hosted_path": "/scans/dander/CERT-7600-217.e045b6d62cf802f981e5e17ef01f1d9092986c5168e5a05ea0529ae93030fc02.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Pre-1931 public domain scan verified from Internet Archive primary digitization (published 1889 <= 1930)."
       }
@@ -1879,7 +1879,7 @@
       "publication_year": 1889,
       "sort_date": "1889-01-01",
       "date_display": "1889 (1st private subscribers' ed.)",
-      "short_gloss": "Barrère & Leland's 1889 slang dictionary originating the Dutch op donderen etymology for dander by silently interpolating 'burst out into a sudden rage' into Sewel's gloss.",
+      "short_gloss": "Barrère & Leland's 1889 Dictionary of Slang proposing a Dutch op donderen etymology for dander, adding an anger gloss not given by Sewel while quoting Sewel only for 'like an infernal spirit'.",
       "source_publication": "Albert Barrère and Charles G. Leland [eds.], A Dictionary of Slang, Jargon & Cant, Vol. I (A–K) ([Edinburgh]: Printed for Subscribers Only at the Ballantyne Press, 1889)",
       "source_archive": "Internet Archive (University of California Libraries copy, Copy No. 196 of 675, adictionaryofsla01barriala)",
       "source_url": "https://archive.org/details/adictionaryofsla01barriala/page/n321/mode/1up",
@@ -1888,7 +1888,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1889,
       "masthead_year": 1889,
-      "linguistic_note": "Exposes the exact textual mechanism by which the Dutch donor myth entered American philology: Leland (a frequent projector of speculative Dutch and Romani etymologies) split Dutch inseparable/separable opdonderen into pseudo-analytical 'op donderen, i.e., to get the donder up', altered Sewel's '(as an infernal Spirit.)' to '\"like an infernal spirit;\"', and fabricated the surrounding English anger glosses ('to burst out into a sudden rage... to flare up; to blaze out in wrath'), while ignoring the /ɔ/ > /ʌ/ (<dunder>) vs. /æ/ (<dander>) vowel barrier and the New England (non-Dutch) geography of the earliest 1830–1833 attestations.",
+      "linguistic_note": "In this unsigned entry in their jointly compiled dictionary, Barrère and Leland add an English anger gloss ('to burst out into a sudden rage... to flare up; to blaze out in wrath') that Willem Sewel (1735, CERT-7600-310) does not give, quoting Sewel only for '\"like an infernal spirit;\"' (slightly altering Sewel's '(as an infernal Spirit.)'). Later repetition is directly documented in H. L. Mencken (1919, CERT-7600-315), who cites Barrère and Leland by name.",
       "analysis_notes": "Blind Red-Team primary-scan audit on University of California Libraries copy (adictionaryofsla01barriala): limitation leaf n5 ('675 Copies only printed, of which this is No. 196.') and Vol. I red-and-black title page on leaf n6 ('VOL. I. A–K. / PRINTED FOR SUBSCRIBERS ONLY AT THE BALLANTYNE PRESS / MDCCCLXXXIX') verified (IA metadata spans 2-vol. set as '1889-90'; Vol. I = 1889). Full column 1 entry on p. 294 (leaf n321, running header 'Dancers—Dang.' with em-dash) verified letter-for-letter against physical ink.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-314.ca0895093316c86c11efa32b28224e83d2214136982ef983f603c1dc76e75bc2.webp",
@@ -1921,10 +1921,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1890,
       "masthead_year": 1891,
-      "linguistic_note": "Captures the late-Victorian etymological agnosticism adopted shortly thereafter by Murray in OED1 (Nov. 1894): rejecting unverified folk derivations in favor of '[Derivation uncertain; provincial in several English counties]' while documenting participial 'DANDERED' ('Angry; mad', 1890 H. D. Traill) immediately below in the same column.",
+      "linguistic_note": "Marks DANDER ('Anger') as '[Derivation uncertain; provincial in several English counties]' and documents participial 'DANDERED' ('Angry; mad', citing 1890 H. D. Traill, Saturday Songs, p. 30) immediately below in the same column; OED1 (1894, CERT-7600-117) also treated the derivation as unsettled, naming dandruff and ferment as conjectures.",
       "analysis_notes": "Blind Red-Team Trap A multi-volume audit verified that Internet Archive catalog metadata dates the set '1890-1904' (catalog_year 1890), whereas Vol. II ('VOL. II.—C. TO Fizzle.') physical title leaf n6 prints 'PRINTED FOR SUBSCRIBERS ONLY. MDCCCXCI.' (masthead_year 1891). Verified entry 'DANDER' (and adjacent 'DANDERED') on leaf n258 (p. 251, col. 2) letter-for-letter against physical ink.",
       "scan": {
-        "hosted_path": "/scans/dander/CERT-7600-218.1cb57326319034d65190a2fc758b61c256356673e314bd0bee25db5a9ff9d378.webp",
+        "hosted_path": "/scans/dander/CERT-7600-218.4276559e689bf51674b3bfbc8d97a292262fda670cdf7410cdaf22eeebefc293.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Pre-1931 public domain scan verified from Internet Archive primary digitization (published 1891 <= 1930)."
       }
@@ -1944,20 +1944,20 @@
       "external_recognition": "First Edition OED (N.E.D. Vol. III, Pt. I, fascicle D-Deceit issued Nov. 15, 1894; bound May 1897) separation of Dander sb.1-sb.5",
       "publication_year": 1897,
       "sort_date": "1897-05-01",
-      "date_display": "May 1897 [fascicle D-Deceit originally issued November 15, 1894]",
+      "date_display": "May 1897 [fascicle D-Deceit, November 1894]",
       "short_gloss": "Murray's First Edition OED (Vol. III, p. 24, col. 2), splitting 'Dander' into five nouns (slag, ferment, dandruff, angry temper, stroll) and opening 'Dander, sb.4' with Haliburton's '1837-40 Clockm. (1862) 31'.",
       "source_publication": "James A. H. Murray [ed.], A New English Dictionary on Historical Principles, Vol. III: D and E, Part I: D (Oxford: At the Clarendon Press, 1897 [Preface May 1897; fascicle D-Deceit issued November 15, 1894]), p. 24, col. 2, s.v. 'Dander, sb.1-sb.5' and 'Dander, v.'.",
       "source_archive": "Internet Archive",
       "source_url": "https://archive.org/details/oxforddictionaryv3p1unse_a5h6/page/n35/mode/1up",
       "page_and_column": "p. 24, col. 2 (3-col., leaf n35; title leaf n6, Preface leaf n10)",
-      "verbatim_quote": "Dander (dæ·ndəɹ), sb.4 U. S. colloq. and dial. [Conjectured by some to be a fig. use of DANDER 3, dandruff, scurf; but possibly fig. of DANDER 2, ferment.] Ruffled or angry temper; in phr. to get one's dander up, etc. 1837–40 HALIBURTON Clockm. (1862) 31 He was fairly ryled, and got his dander up.",
+      "verbatim_quote": "Dander (dæ·ndəɹ), sb.4. U. S. colloq. and dial. [Conjectured by some to be a fig. use of DANDER 3, dandruff, scurf; but possibly fig. of DANDER 2, ferment.] Ruffled or angry temper; in phr. to get one's dander up, etc. 1837–40 HALIBURTON Clockm. (1862) 31 He was fairly ryled, and got his dander up.",
       "masthead_date_verified": true,
       "catalog_year": 1897,
       "masthead_year": 1897,
-      "linguistic_note": "Establishes the five-homograph architecture still preserved in unrevised OED Online ('sb.1' slag 1791, 'sb.2' ferment ?c1796, 'sb.3' = dandruff, 'sb.4' ruffled temper 1837-40, 'sb.5' Scots stroll/shivering 1821/1877) and originates the cautious balance between 'DANDER 3, dandruff' and 'DANDER 2, ferment'.",
-      "analysis_notes": "Red-Team primary-scan audit of oxforddictionaryv3p1unse_a5h6 verified catalog_year = 1897, Clarendon Press Vol. III title leaf n6 (1897), Murray's signed Preface on leaf n10 ('THE SCRIPTORIUM, OXFORD, May, 1897.'), and p. 24, col. 2 (leaf n35). Remediated two diplomatic punctuation/spacing slips in Pass 1's verbatim_quote: Clarendon Press type prints superscript 'sb.4' with NO trailing period and prints spaced 'U. S.' ('sb.4 U. S. colloq. and dial.'), plus en-dash '1837–40'. Also cross-verified 'Dander, sb.2' immediately above ('? c 1796 SIR J. DALRYMPLE Observ. Yeast-cake 1'), confirming our remediation of CERT-7600-102.",
+      "linguistic_note": "Establishes the five-homograph architecture still preserved in OED Online ('sb.1' slag 1791, 'sb.2' ferment ?c 1796, noted as 'Now commonly DUNDER, q.v.', 'sb.3' = dandruff, 'sb.4.' ruffled temper 1837–40, marked 'U. S. colloq. and dial.' and citing dialect glossaries of Cumberland, Sheffield, and Berkshire, and 'sb.5' Scots stroll/shivering 1821/1877) and states the cautious balance between 'DANDER 3, dandruff, scurf' and 'DANDER 2, ferment'.",
+      "analysis_notes": "Red-Team primary-scan audit of oxforddictionaryv3p1unse_a5h6 verified catalog_year = 1897, Clarendon Press Vol. III title leaf n6 (1897), Murray's signed Preface on leaf n10 ('THE SCRIPTORIUM, OXFORD, May, 1897.'; fascicle D–Deceit issued November 1894), and p. 24, col. 2 (leaf n35). Verified Clarendon Press punctuation 'sb.4. U. S. colloq. and dial.' (with full point after superscript '4' and spaced 'U. S.'), en-dash '1837–40', dialect-glossary note ('In Dialect Glossaries of Cumbrld., Sheffield, Berkshire'), and 'Dander, sb.2' immediately above ('Now commonly DUNDER, q.v. ? c 1796 SIR J. DALRYMPLE Observ. Yeast-cake 1').",
       "scan": {
-        "hosted_path": "/scans/dander/CERT-7600-117.bacb21ec4b7ec181e2d62911f3daa39bf20e102bc6b511e5970810f232d3adbf.webp",
+        "hosted_path": "/scans/dander/CERT-7600-117.77fea665c80d4802048213550431e5abf955558eb3243a2fedd5ec67a5bc5ba6.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published before January 1, 1931; public domain in the United States under 17 U.S.C. 304."
       }
@@ -2011,19 +2011,19 @@
       "publication_year": 1900,
       "sort_date": "1900-01-01",
       "date_display": "1900 [IA catalog 1898]",
-      "short_gloss": "Wright's 1900 English Dialect Dictionary Vol. II calibrating British regional dander senses ('shivers', 'commotion', 'blow on the head' from 1868, and sb.3 'scurf').",
+      "short_gloss": "Wright's 1900 English Dialect Dictionary Vol. II recording DANDER 1. sb. 'Temper, anger' (in general colloquial and wide regional use) and 2. v. 'To anger' ('he'll be dander'd sharp') on p. [18], alongside senses 6–8 ('shivers', 'commotion', 'blow on the head' from 1868) and sb.3 ('scurf') on p. [19].",
       "source_publication": "Joseph Wright [ed.], The English Dialect Dictionary, Vol. II (D–G) (London: Published by Henry Frowde, Amen Corner, E.C.; Oxford: 116 High Street; New York: G. P. Putnam's Sons, 1900)",
       "source_archive": "Internet Archive (University of California, San Diego / University of California Libraries copy, englishdialectdi02wrig)",
       "source_url": "https://archive.org/details/englishdialectdi02wrig/page/n30/mode/1up",
-      "page_and_column": "Vol. II, p. [19] (leaf n30; continuing DANDER entry from p. [18] on leaf n29), cols. 1–2, 'DANDER–DANDY' running header",
+      "page_and_column": "Vol. II, pp. [18]–[19] (leaves n29–n30), cols. 1–2, 'DANDER–DANDY' running header",
       "verbatim_quote": "6. pl. The shivers, a shivering fit. e.Yks. ... 7. A noise, a commotion. Wm. Don't kick up such a dander. What's all this dander about? (B.K.) 8. A blow on the head. Lakel. I catch't him a dander wi' t'flail, Penrith Obs. (Dec. 28, 1897). ... n.Yks. A'l gi thie a dander, mi lad, if tə iznt off siun (W.H.). ... w.Yks. Ah cud fetch a fella a gud dander owert side at heead, Nidderdill Olm. (1868); A dander under t'lug, ib. (1874) ... DANDER, sb.3 Yks. Cor. [da·n-, dændə(r).] A slight scurf on the skin. n.Yks.2, Cor. (F.R.C.)",
       "masthead_date_verified": true,
       "catalog_year": 1898,
       "masthead_year": 1900,
-      "linguistic_note": "Chronologically calibrates every British regional competitor proposed for American dander ('anger', 1831-): Wright's exhaustive dialect Slip archive shows that Northern/Yorkshire dander 'a blow on the head' (Sense 8) is unattested before 1868 (Nidderdill Olminac), Westmorland 'commotion' (Sense 7) and Lakeland sb.4 'the head' (1897) are late-nineteenth-century, and Yorkshire/Cornish DANDER, sb.3 ('a slight scurf on the skin', from Robinson's 1876 2nd Whitby glossary n.Yks.2) postdates American dermatological dander (1840) and American anger dander (1830/1831).",
-      "analysis_notes": "Blind Red-Team Trap A, provenance, and cross-leaf splice audit on englishdialectdi02wrig: (1) IA metadata misdates Vol. II to Vol. I's year (catalog_year = 1898), whereas physical Vol. II title page on leaf n6 prints '1900' (masthead_year = 1900). (2) Corrected stripped brief's false 'University of Toronto copy' provenance—leaf n2 carries the physical 'Central University Library / University of California, San Diego (UCSD Lib.)' due-date slip (IA contributor: University of California Libraries). (3) Excised '3. To tremble or shake. n. Yks.1,2 e. Yks.1' from verbatim_quote because Sense 3 stands on leaf n29 (p. [18]), whereas target leaf n30 (p. [19], bracketed page number verified in header) contains Senses 6–8 and DANDER, sb.3–sb.5; also removed spurious spaces in 'e.Yks.', 'n.Yks.', 'w.Yks.', and 'n.Yks.2' to match Wright's typography.",
+      "linguistic_note": "Documents Wright's full Vol. II DANDER dossier across pp. [18]–[19]: p. [18] (leaf n29) records a separate DANDER entry with 1. sb. 'Temper, anger, spirit, mettle' ('In gen. colloq. use', localized across Scottish, northern, midland, Dorset, Devon, and Cornish sources) and 2. v. 'To anger, rouse the temper' (citing West Yorkshire 'Lay him aloan ur he'll be dander'd sharp', from C. C. Robinson's 1862 Dialect of Leeds, p. 280), while p. [19] (leaf n30) dates Sense 8 'a blow on the head' from 1868 (Nidderdill Olminac) alongside Sense 6 'shivers', Sense 7 'commotion', and DANDER, sb.3 'a slight scurf on the skin' (Yorkshire/Cornwall).",
+      "analysis_notes": "Blind Red-Team Trap A, provenance, and multi-leaf audit on englishdialectdi02wrig: (1) IA metadata misdates Vol. II to Vol. I's year (catalog_year = 1898), whereas physical Vol. II title page on leaf n6 prints '1900' (masthead_year = 1900). (2) Corrected stripped brief's false 'University of Toronto copy' provenance—leaf n2 carries the physical 'Central University Library / University of California, San Diego (UCSD Lib.)' due-date slip. (3) Plated and documented both p. [18] col. 2 (leaf n29: DANDER 1. sb. Temper, anger & 2. v. To anger, 'Lay him aloan ur he'll be dander'd sharp') and p. [19] cols. 1–2 (leaf n30: Senses 6–8 at foot of col. 1 and unclipped col. 2 continuation through DANDER, sb.3).",
       "scan": {
-        "hosted_path": "/scans/dander/CERT-7600-309.c5a8134d97bdd256f225c1f39cc4c2b7ffa86d24b4a4f35a7b1c3ba066baa6e7.webp",
+        "hosted_path": "/scans/dander/CERT-7600-309.05015d3c6bfbff8b98ff0aad21c88bcbcb662ff687802cbb9ff89034db2f0ac1.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Pre-1931 public-domain archival scan; 3-panel 2400x1650 RGB WebP proof plate independently rebuilt from raw source scan by Red-Team judge gemini-redteam-7600."
       }
@@ -2077,7 +2077,7 @@
       "publication_year": 1919,
       "sort_date": "1919-01-29",
       "date_display": "January 29, 1919",
-      "short_gloss": "REJECTED LEAD (Double Trap B/C Shield): Jan. 29, 1919 Washington Times hair-tonic advertisement prints trademark 'Danderine' (< dandruff + -ine), corrupted in OCR to 'dandering'.",
+      "short_gloss": "REJECTED LEAD (Double Trap B/C Shield): Jan. 29, 1919 Washington Times hair-tonic advertisement prints trademark 'Danderine' (name apparently suggested by dander or dandruff), misread as 'dandering' in this OCR search result.",
       "source_publication": "The Washington Times (Washington, D.C.), Final Edition, Number 11,058 (Wednesday Evening, January 29, 1919)",
       "source_archive": "Library of Congress, Chronicling America",
       "source_url": "https://www.loc.gov/resource/sn84026749/1919-01-29/ed-1/?sp=10",
@@ -2086,7 +2086,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1919,
       "masthead_year": 1919,
-      "linguistic_note": "Proprietary patent-medicine trade name 'Knowlton's Danderine' (coined from 'dandruff' + chemical/pharmaceutical suffix '-ine'), which routinely triggers false pre-1931 newspaper regex hits for gerundial 'dandering' when worn newsprint '-ine' is misread by OCR.",
+      "linguistic_note": "Proprietary patent-medicine trade name 'Knowlton's Danderine' (a name apparently suggested by dander or dandruff, origin not documented here), which was misread as 'dandering' in this newspaper search result and does not attest anger-sense dander.",
       "analysis_notes": "Primary scan verified on LoC ?sp=10 (frame 0011, p. 10, col. 1) and front-page masthead on ?sp=1 (frame 0002). Red-Team masthead check corrected Pass 1's hallucinated issue number 'No. 11,069' to physical ink 'NUMBER 11,058.' ('WASHINGTON, WEDNESDAY EVENING, JANUARY 29, 1919. FINAL EDITION') and expanded verbatim_quote backward across 'scalp—Danderine is,' because 'Danderine' occurs mid-sentence after an em-dash in physical ink.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-413.c37bc3cb28761b385770885dfb2537e4197030e154c6d4f0f7e4e652600c6a4e.webp",
@@ -2110,7 +2110,7 @@
       "publication_year": 1919,
       "sort_date": "1919-03-01",
       "date_display": "1919 (1st ed., Copy No. 801 of 1500)",
-      "short_gloss": "Mencken's 1919 first edition of The American Language transmitting Barrère & Leland's unverified 'Op donderen ... burst into a sudden rage' claim into mainstream historiography.",
+      "short_gloss": "H. L. Mencken's 1919 first edition of The American Language repeating Barrère & Leland's 'Op donderen ... burst into a sudden rage' gloss without their reference to Sewel.",
       "source_publication": "H. L. Mencken, The American Language: A Preliminary Inquiry into the Development of English in the United States (1st ed., New York: Alfred A. Knopf, 1919)",
       "source_archive": "Internet Archive (University of Toronto, Robarts Library copy, Copy No. 801, americanlanguage00mencuoft)",
       "source_url": "https://archive.org/details/americanlanguage00mencuoft/page/n58/mode/1up",
@@ -2119,7 +2119,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1919,
       "masthead_year": 1919,
-      "linguistic_note": "Illustrates secondary citation laundering: whereas Barrère & Leland (1889) still hedged their paraphrase with a partial reference to Sewel, Mencken (1919) stripped the Sewel citation and stated flatly as lexical fact that 'Op donderen, in Dutch, means to burst into a sudden rage', giving wide twentieth-century currency to an unverified ghost gloss while acknowledging that dander was 'commonly assumed to be an American corruption of dandruff'.",
+      "linguistic_note": "Mencken introduces Barrère and Leland's proposal with 'They say', notes that dander is 'commonly assumed to be an American corruption of dandruff', and repeats their gloss ('Op donderen, in Dutch, means to burst into a sudden rage.') without their reference to Sewel (whose 1735 entry CERT-7600-310 defines sudden appearance rather than rage; other Dutch sources were not surveyed here).",
       "analysis_notes": "Blind Red-Team primary-scan audit on University of Toronto copy (americanlanguage00mencuoft): limitation leaf n7 ('FIFTEEN HUNDRED COPIES HAVE BEEN PRINTED ... THIS IS NUMBER 801'), title page leaf n8 ('NEW YORK / ALFRED · A · KNOPF / MCMXIX', with library emboss and ms. accession '11/7/19'), and copyright verso leaf n9 ('COPYRIGHT, 1919, BY ALFRED A. KNOPF, INC.') all verified. Passage on p. 43 (leaf n58, 'THE BEGINNINGS OF AMERICAN') verified letter-for-letter against physical ink.",
       "scan": {
         "hosted_path": "/scans/dander/CERT-7600-315.8b0502dc0a92d0b88080484dcd5979fb2bbe098f099b42d9afba38c14957f86a.webp",
@@ -2142,8 +2142,8 @@
       "external_recognition": "OED Online homograph baseline for dander, n.2 ('ferment' in sugar/molasses distillation, ?1790)",
       "publication_year": 2023,
       "sort_date": "2023-07-01",
-      "date_display": "July 2023 [first published November 1894]",
-      "short_gloss": "OED Online baseline for unrevised 'dander, n.2' ('ferment' in sugar-molasses distillation, cross-referenced to 'dunder, n.'), attested solely around 1790 in Sir John Dalrymple.",
+      "date_display": "Accessed December 2026; entry first published 1894, not fully revised",
+      "short_gloss": "OED Online baseline for unrevised 'dander, n.2' ('ferment' in sugar-molasses distillation, cross-referenced to 'dunder, n.'), attested solely in Sir John Dalrymple (?1790 in OED Online; OED1 dated the pamphlet ?c 1796 and Sayers gives 1796, so it may be later than Dalrymple's 1795 paper).",
       "source_publication": "Oxford English Dictionary Online, s.v. 'dander, n.2' (Oxford: Oxford University Press, first published 1894; not fully revised; last modified July 2023).",
       "source_archive": "Oxford English Dictionary",
       "source_url": "https://www.oed.com/dictionary/dander_n2",
@@ -2152,7 +2152,7 @@
       "masthead_date_verified": true,
       "catalog_year": 2023,
       "masthead_year": 2023,
-      "linguistic_note": "Shows that unrevised 'dander, n.2' rests on a single hapax spelling ('making up the dander, that is, the ferment') in Sir John Dalrymple's pamphlet on yeast-cake (?1790, dated ?c1796 in OED1), whereas Caribbean rum-distilling usage overwhelmingly exhibits back-vowel 'dunder' (/ˈdʌndər/).",
+      "linguistic_note": "Unrevised 'dander, n.2' rests on a single citation ('making up the dander, that is, the ferment') from Sir John Dalrymple's yeast-cake pamphlet, whose date is unsettled (?1790 in OED Online, ?c 1796 in OED1, and 1796 in Sayers 2024, so it may postdate Dalrymple's June 1, 1795 'dunder' paper in CERT-7600-206).",
       "analysis_notes": "Major Red-Team forensic remediation: the Pass 1 candidate erroneously described 'dander, n.2' as a 'revised entry modified July 2023' and grafted the revised OED3 definition of 'dunder, n.' ('In the production of rum: the lees or dregs from the fermentation of a batch of cane juice or molasses...') onto 'dander, n.2'. Verification of OED Online's live 'dander, n.2' factsheet and entry history (corroborated by the Historical Thesaurus index under 'dreg, n.' and by OED1 p. 24 in CERT-7600-117) proves 'dander, n.2' is NOT fully revised and cites only Dalrymple's c. 1790 attestation.",
       "scan": {
         "hosted_path": null,
@@ -2175,7 +2175,7 @@
       "external_recognition": "OED Online canonical baseline entry for dander, n.4 ('ruffled or angry temper', 1831-)",
       "publication_year": 2024,
       "sort_date": "2024-06-01",
-      "date_display": "June 2024 [first published November 1894]",
+      "date_display": "Accessed December 2026; entry first published 1894, not fully revised",
       "short_gloss": "OED Online baseline entry for 'dander, n.4' ('angry temper'), fixing earliest known evidence at 1831 in H. J. Finn and listing 'dander, n.3' ('dandruff') and 'dander, n.2' ('ferment') as tentative candidate etymons.",
       "source_publication": "Oxford English Dictionary Online, s.v. 'dander, n.4' (Oxford: Oxford University Press, first published 1894; not fully revised; last modified June 2024).",
       "source_archive": "Oxford English Dictionary",
@@ -2241,7 +2241,7 @@
       "external_recognition": "OED3 baseline entry for dermatological homograph dander, n.3 ('scurf, dandruff'), separated from anger-sense dander, n.4 (1831-).",
       "publication_year": 2024,
       "sort_date": "2024-09-01",
-      "date_display": "Sept. 2024 [1st pub. Nov. 1894; etym. rev. 2020]",
+      "date_display": "Accessed December 2026; entry first published 1894, not fully revised",
       "short_gloss": "OED Online baseline entry for dermatological dander, n.3 ('dandruff, scurf'), derived as an alteration of dandruff, n.",
       "source_publication": "Oxford English Dictionary Online (Oxford University Press), s.v. dander, n.3",
       "source_archive": "Oxford English Dictionary Online",
@@ -2251,8 +2251,8 @@
       "masthead_date_verified": true,
       "catalog_year": 2024,
       "masthead_year": 2024,
-      "linguistic_note": "OED3 separates dermatological dander, n.3 (analyzed as a reduced or suffix-reanalyzed variant of dandruff, n., replacing -ruff/-riff with unstressed -er) from anger-sense dander, n.4 (1831-). Keeping the two lemmas distinct exposes the central diachronic question of Pathway (a): whether American 'get/raise one's dander up' arose via somatic hair-root/scurf imagery ('dander/dandruff rising' like hackles or fur, parallel to Grose's 1785 'his back is up') or converged secondarily with regional British dander homographs.",
-      "analysis_notes": "Blind Red-Team audit verified via live OED Online metadata and public entry-history snippet for https://www.oed.com/dictionary/dander_n3: first published in OED1 fascicle D-Deceit (Nov. 1894), etymology section updated in 2020, and latest entry modification incorporated in September 2024. Verbatim etymology summary confirmed word-for-word; post-1930 external reference retained with hosted_path = null.",
+      "linguistic_note": "OED separates dermatological dander, n.3 (first published 1894, not fully revised; derived as a variant or alteration of dandruff, n.) from anger-sense dander, n.4 (1831–), framing the question whether American 'get/raise one's dander up' arose via somatic hair-root/scurf imagery or converged with regional British dander homographs.",
+      "analysis_notes": "Verified via live OED Online public entry for https://www.oed.com/dictionary/dander_n3 (read December 2026): entry first published in 1894, not fully revised, deriving dander, n.3 as a variant or alteration of dandruff, n. (earlier audit notes recorded a 2020 etymology update and September 2024 modification month, which are not displayed on the public page). Post-1930 external reference retained with hosted_path = null.",
       "scan": {
         "hosted_path": null,
         "rights_status": "post_1930_external_link_only",
@@ -2274,7 +2274,7 @@
       "external_recognition": null,
       "publication_year": 2024,
       "sort_date": "2024-12-01",
-      "date_display": "December 2024 [revised September 2018]",
+      "date_display": "Accessed December 2026; entry revised 2018",
       "short_gloss": "OED3 baseline entry for Jamaican rum-distilling 'dunder, n.1' (< Spanish redundar), anchored to Edward Long (1774).",
       "source_publication": "Oxford English Dictionary Online, s.v. 'dunder, n.1' (Oxford University Press)",
       "source_archive": "Oxford English Dictionary Online (oed.com)",
@@ -2284,7 +2284,7 @@
       "masthead_date_verified": true,
       "catalog_year": 2024,
       "masthead_year": 2024,
-      "linguistic_note": "Establishes the canonical lexicographical baseline for Caribbean cane-distillery 'dunder' (/ˈdʌndə(r)/, aphetic adaptation of Spanish redundar 'to overflow'), whose back-rounded stressed vowel /ʌ/ (<u >) and technical spent-wash semantics must be tested against unrounded Jacksonian American <dander> (/æ/, 'anger, indignation').",
+      "linguistic_note": "Establishes the OED3 baseline for Caribbean cane-distillery 'dunder' (/ˈdʌndə(r)/, borrowing from Spanish redundar 'to overflow', citing 1774 Long, 1788 P. Marsden, 1790 Beckford, 1795 Dalrymple, and 1823 Roughley), pronounced with the stressed STRUT vowel, spelled u, and denoting spent still-wash.",
       "analysis_notes": "Blind Red-Team audit verified OED Online Factsheet and Entry History metadata for 'dunder, n.1': entry revised in September 2018 and last modified in December 2024, deriving the noun from Spanish redundar with earliest attestation in Edward Long (1774). Linked externally only under post-1930 rights rules.",
       "scan": {
         "hosted_path": null,
@@ -2406,18 +2406,18 @@
       "external_recognition": null,
       "publication_year": 2026,
       "sort_date": "2026-12-03",
-      "date_display": "December 3, 2026",
+      "date_display": "Accessed December 3, 2026; page last updated November 13, 2026 (example sentences)",
       "short_gloss": "Merriam-Webster Online entry uniting 'dandruff' (sense 1) and 'anger, temper' (sense 2) under a single noun and surveying three inconclusive origin theories: hair-tearing dandruff, West Indian ferment, and Dutch 'op donderen'.",
       "source_publication": "Merriam-Webster.com Dictionary (Springfield, Mass.: Merriam-Webster, accessed December 3, 2026), s.v. 'dander'.",
       "source_archive": "Merriam-Webster Online",
       "source_url": "https://www.merriam-webster.com/dictionary/dander",
-      "page_and_column": "s.v. dander, noun (senses 1-2 & Did you know?)",
+      "page_and_column": "s.v. dander, noun (senses 1–2, Did you know?, & Word History)",
       "verbatim_quote": "dander noun ... 1 : dandruff specifically : minute scales from hair, feathers, or skin that may be allergenic 2 : anger, temper now don't get your dander up Did you know? How did dander acquire its \"temper\" sense? There are several theories, though the evidence is inconclusive. It has been proposed that the meaning comes from the image of an angry person tearing out their hair by the fistful, scattering dandruff in the process. Some think it comes from a West Indian word dander, which refers to a kind of ferment and suggests \"rising\" anger (in English, ferment can mean \"a state of unrest or excitement\"). Others have suggested that the \"anger\" sense comes from the Dutch phrase op donderen, meaning \"to burst into a sudden rage.\"",
       "masthead_date_verified": true,
       "catalog_year": 2026,
       "masthead_year": 2026,
       "linguistic_note": "Preserves the late-nineteenth-century Dutch 'op donderen' ('burst into a sudden rage') conjecture popularized via Barrere & Leland (1889) and Mencken (1919) alongside the hair-tearing scurf and West Indian fermentation hypotheses.",
-      "analysis_notes": "Red-Team HTTP GET audit of merriam-webster.com/dictionary/dander on December 3, 2026 corrected 'page_and_column' by removing the non-existent '& Word History' label (only 'Did you know?' appears on the live entry page), added the ellipsis after 'dander noun' for omitted syllabification/IPA widgets, and restored the parenthetical clause '(in English, ferment can mean \"a state of unrest or excitement\")' in full.",
+      "analysis_notes": "HTTP GET audit of merriam-webster.com/dictionary/dander (accessed December 3, 2026; page last updated November 13, 2026, limited to example sentences): verified definitions and the 'Did you know?' text verbatim, as well as the live 'Word History' section (which gives 'Etymology: alteration of dandruff' and 'First Known Use: 1786, in the meaning defined at sense 1').",
       "scan": {
         "hosted_path": null,
         "rights_status": "post_1930_external_link_only",

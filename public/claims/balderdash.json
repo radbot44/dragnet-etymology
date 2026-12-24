@@ -5,7 +5,7 @@
   "case_number": "Case 8100",
   "target_id": "TGT-050",
   "headword": "balderdash",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-23",
   "summary_note": "Claim-level evidence ledger for Case 8100 (balderdash, TGT-050): covers 1596 Nashe Saffron-Walden sig. B3r Trinity barber dedication calibration, 0x across 9 Tudor/Stuart lexicons (c. 1440–1677) & 1671 Skinner debut, 1611 Chapman baldredash (-18y vs. Green), 1639 Plattes Sense 3 breakthrough (-35y vs. OED 1674) & 1661 Wither (-13y), 1674 Walter Pope vs. Butler verbal attribution fix, Feb. 8, 1895 balderdashery (-4y 11m 26d), North Sea / East Anglian balder + dash derivation, folk-myth rebuttals, US transmission, and Trap A–D shields.",
   "claims": [
     {
@@ -20,11 +20,11 @@
       "rationale": "Direct collation of Danter's 1596 quarto (CERT-8100-109) verifies that no 'To the Reader' section exists; 'The Epistle Dedicatorie' to barber Dick Lichfield begins on sig. A2r and reaches its eleventh leaf at sig. B3r, exploding OED1/OED3's tentative '? Froth or frothy liquid' gloss (CERT-8100-103, CERT-8100-101) when paired with Nashe's explicit 'bubbly spume or Barbers balderdash' (1599, p. 8, sig. [B4v], CERT-8100-111) and his explicit mockery of Harvey's 'balductum bastardly termes' on sig. [G3v] (CERT-8100-110; cf. Stanyhurst 1582/1583 CERT-8100-107 and Harvey 1589/1593 CERT-8100-108).",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -97,7 +97,7 @@
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "f82c9d878c33b4a328854379c13609abb0d7326963dfee5c6f0b7f22b1bc074a",
+      "content_fingerprint": "8cc53191fc94ea5de4665ec3814bd3a0fe5f495a68fcf4a6c51b5e21f20e8dfe",
       "revision_history": [
         {
           "revision": 1,
@@ -105,6 +105,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification (gemini-redteam-8100).",
           "content_fingerprint": "f82c9d878c33b4a328854379c13609abb0d7326963dfee5c6f0b7f22b1bc074a"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "8cc53191fc94ea5de4665ec3814bd3a0fe5f495a68fcf4a6c51b5e21f20e8dfe"
         }
       ],
       "reviews": [
@@ -157,25 +164,25 @@
       "headword": "balderdash",
       "target_lexeme": "balderdash, n.",
       "case_section": "2. Tudor Negative Controls (c. 1440–1677) and the 1611–1656 Adulterated-Liquor Horizon",
-      "short_label": "Zero occurrences across nine Tudor/Stuart lexicons (c. 1440–1677) & 1671 Stephen Skinner earliest dictionary entry",
-      "statement": "Direct alphabetical slot inspection across nine major English, bilingual, rhyming, hard-word, and cant dictionaries compiled between c. 1440 and 1677 yields zero entries or glosses containing balderdash, corroborating late-Elizabethan emergence (1596) and establishing Stephen Skinner's Etymologicon Linguae Anglicanae (1671 [MS <= Sept. 1667], sig. [Cc4r]: 'Balderdash, Potus mixtus') as the earliest printed dictionary registration.",
-      "rationale": "Every expected alphabetical and rhyming locus—Promptorium Parvulorum (BALDEMOYN–BALE, CERT-8100-301), Palsgrave 1530 (CERT-8100-302), Huloet Sept. 1552 (CERT-8100-303), Harman 1567 cant glossary and dialogue (CERT-8100-304), Levins 1570 -ashe rhyme table (CERT-8100-305), Florio 1598 (CERT-8100-306), Cotgrave 1611 s.v. Ripopé (CERT-8100-307), Blount 1656 (CERT-8100-308), and Coles 1676/1677 (Baldwin–Baleyne, CERT-8100-309)—is completely silent, whereas Skinner 1671 (CERT-8100-314) registers 'Balderdash, Potus mixtus' twenty-eight years before B. E.'s [1699] Canting Crew (CERT-8100-204).",
+      "short_label": "Absence at inspected places across nine lexicons (c. 1440–1677) & 1671 Stephen Skinner earliest dictionary entry found",
+      "statement": "No balderdash entry was found at the places inspected in nine dictionaries and word lists of about 1440 to 1677. Skinner's Etymologicon (1671, sig. [Cc4r]: Balderdash, Potus mixtus) is the earliest dictionary entry found in this search.",
+      "rationale": "Every expected alphabetical and rhyming locus—Promptorium Parvulorum (BALDEMOYN–BALE, CERT-8100-301), Palsgrave 1530 (CERT-8100-302), Huloet Sept. 1552 (CERT-8100-303), Harman 1567 cant glossary and dialogue (CERT-8100-304), Levins 1570 -ashe rhyme table (CERT-8100-305), Florio 1598 (CERT-8100-306), Cotgrave 1611 s.v. Ripopé (CERT-8100-307), Blount 1656 (CERT-8100-308), and Coles 1676/1677 (Baldwin–Baleyne, CERT-8100-309)—is without the word at the places inspected, whereas Skinner 1671 (CERT-8100-314) registers 'Balderdash, Potus mixtus' twenty-eight years before B. E.'s [1699] Canting Crew (CERT-8100-204).",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Complete absence of balderdash from the core Tudor/Stuart lexicographical and rogue-cant tradition (c. 1440–1677) and priority of Skinner (1671) as the first dictionary lemma.",
-        "does_not_establish": "Absence from unindexed sixteenth-century regional manuscripts or oral tavern speech.",
-        "remaining_uncertainty": "None within the nine inspected printed lexicons; unprinted provincial glossaries remain outside print scope."
+        "establishes": "Absence at the inspected places in nine dictionaries and word lists (c. 1440–1677), with Skinner (1671) as the earliest dictionary entry found in this search.",
+        "does_not_establish": "Absence from unindexed sixteenth-century regional manuscripts, oral speech, or cant, nor the date of the word's emergence.",
+        "remaining_uncertainty": "Other dictionaries, and other parts of these nine, may use the word."
       },
       "limitations": [
-        "Early modern hard-word dictionaries (Blount 1656, Coles 1676/1677) selectively omitted low tavern colloquialisms even decades after stage attestation."
+        "Only the selected alphabetical, rhyming, and topical places were inspected on the plates; other dictionaries, and other parts of these nine, may use the word, and dictionary omissions do not date the word or exclude a cant or Italian origin."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -225,7 +232,7 @@
           "ref": "CERT-8100-307",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies 0x balderdash in Cotgrave's 1611 French dictionary s.v. Ripopé ('rot-gut, naughtie wine').",
+          "reason": "Verifies 0x balderdash in Cotgrave's 1611 French dictionary s.v. Ripopé ('Rascallie hedge wine; bad wine made a great deale worse by much water') and Riotte.",
           "witness_note": null
         },
         {
@@ -244,9 +251,16 @@
         },
         {
           "ref": "CERT-8100-314",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Furnishes Skinner's 1671 Etymologicon attestation (sig. [Cc4r], 'Balderdash, Potus mixtus'), the earliest dictionary entry found in the dictionaries checked.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-8100-204",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Establishes Skinner's 1671 Etymologicon (sig. [Cc4r], 'Balderdash, Potus mixtus') as the earliest printed dictionary headword.",
+          "reason": "Verifies B. E.'s [1699] Canting Crew entry ('Balderdash, ill, unpleasant, unwholesom mixtures of Wine, Ale, &c.', sig. [B3v]) twenty-eight years after Skinner.",
           "witness_note": null
         }
       ],
@@ -271,7 +285,7 @@
         "qualifying_results_count": 0
       },
       "external_recognition": [],
-      "content_fingerprint": "0c84f479eb1ae491ba4252c13ae08cb349302f178f543d209b3e6685c86ecab5",
+      "content_fingerprint": "0a1aa756f856e34a6f901864a37d1dff4b0ef7893c8e71a3f6eb4f57aee1b1c0",
       "revision_history": [
         {
           "revision": 1,
@@ -279,6 +293,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification (gemini-redteam-8100).",
           "content_fingerprint": "0c84f479eb1ae491ba4252c13ae08cb349302f178f543d209b3e6685c86ecab5"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "0a1aa756f856e34a6f901864a37d1dff4b0ef7893c8e71a3f6eb4f57aee1b1c0"
         }
       ],
       "reviews": [
@@ -335,16 +356,16 @@
       "headword": "balderdash",
       "target_lexeme": "balderdash, n. (Sense 2: adulterated or mixed liquor)",
       "case_section": "2. Tudor Negative Controls (c. 1440–1677) and the 1611–1656 Adulterated-Liquor Horizon",
-      "short_label": "1611 George Chapman May-Day ('baldredash') 18-year antedating of Green's 1629 mixed-drink baseline",
-      "statement": "George Chapman's Blackfriars comedy May-Day (printed 1611; acted c. 1601–1609, Act III, p. 52, sig. [G2v]) attests 'what haue you fild vs heere, baldredash? ... ''tis claret, but it has beene fetch''t againe with Aqua vita', antedating Jonathon Green's 1629 Sense 1 baseline (Jonson's New Inne) by 18 years and documenting explicit vintner adulteration across Jacobean–Caroline London.",
-      "rationale": "Green's Dictionary of Slang (CERT-8100-104) opens Sense 1 ('any adulterated or mixed drink') at 1629 (Ben Jonson's New Inne, printed 1631, CERT-8100-114). John Browne's 1611 quarto of Chapman's May-Day (CERT-8100-112; noted in OED1 CERT-8100-103) supplies both the metathesized variant baldredash and the exact tavern recipe—sour claret 'fetch't againe with Aqua vita'—initiating a continuous adulterated-beverage record through Brathwait (1617, CERT-8100-113), Jonson (1629/1631, CERT-8100-114), Taylor (1637, CERT-8100-115, CERT-8100-116), Heywood (1641, CERT-8100-117), Fletcher (c. 1611 / 1647 Folio, CERT-8100-118), and Flecknoe (1656, CERT-8100-402).",
+      "short_label": "1611 George Chapman May-Day ('baldredash', already in OED1) 18-year advance on Green's first unbracketed 1629 mixed-drink example",
+      "statement": "George Chapman's Blackfriars comedy May-Day (printed 1611; acted c. 1601–1609, Act III, p. 52, sig. [G2v]), already quoted in OED1, attests 'what haue you fild vs heere, baldredash? ... ''tis claret, but it has beene fetch''t againe with Aqua vita', antedating Jonathon Green's first unbracketed Sense 1 mixed-drink example of 1629 (Jonson's New Inne) by 18 years, followed by further examples in 1617, 1631, 1637, 1641, 1647 and 1656.",
+      "rationale": "Green's Dictionary of Slang (CERT-8100-104) prints Nashe's 1599 barber line in brackets under Sense 1 ('any adulterated or mixed drink') and gives 1629 (Ben Jonson's New Inne, printed 1631, CERT-8100-114) as its first unbracketed mixed-drink example. John Browne's 1611 quarto of Chapman's May-Day (CERT-8100-112; already quoted at the head of Sense 2 in OED1, CERT-8100-103) supplies both the metathesized variant baldredash and the tavern recipe—sour claret 'fetch't againe with Aqua vita'—followed by further examples in 1617 (Brathwait, CERT-8100-113), 1631 (Jonson, CERT-8100-114), 1637 (Taylor, CERT-8100-115, CERT-8100-116), 1641 (Heywood, CERT-8100-117), 1647 (Fletcher, CERT-8100-118), and 1656 (Flecknoe, CERT-8100-402).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -417,13 +438,20 @@
           "ref": "CERT-8100-104",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "Records Green's Dictionary of Slang's 1629 Sense 1 baseline.",
+          "reason": "Records Green's Dictionary of Slang's Sense 1 entry (printing Nashe's 1599 barber line in brackets, followed by 1629 Jonson New Inne as its first unbracketed mixed-drink example).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-8100-103",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Shows OED1 (1885/1888, pp. 633–634) already quoting Chapman's 1611 May-Day at the head of Sense 2.",
           "witness_note": null
         }
       ],
       "antedating_baseline": {
         "authority": "Green's Dictionary of Slang",
-        "entry_and_sense": "balderdash, n., Sense 1 ('any adulterated or mixed drink')",
+        "entry_and_sense": "balderdash, n., Sense 1 ('any adulterated or mixed drink', first unbracketed example; [1599] Nashe barber line is bracketed)",
         "edition_or_revision": "Green's Dictionary of Slang Digital Edition (2026)",
         "baseline_date": "1629",
         "baseline_date_precision": "year",
@@ -446,7 +474,7 @@
           "exact_scope": "Lists '1611 CHAPMAN May-Day III. 275' under Sense 2 ('jumbled mixture of liquors') prior to Green's 1629 opening date."
         }
       ],
-      "content_fingerprint": "1f7e159ce595e77fb1bdbf29428c05d802fdc297c954e0f074c5ff75b7b25b7a",
+      "content_fingerprint": "26e16426b7a303823e30e7b6f33cfad58555886ff987a0b8fbc96d395f40bf0d",
       "revision_history": [
         {
           "revision": 1,
@@ -454,6 +482,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification (gemini-redteam-8100).",
           "content_fingerprint": "1f7e159ce595e77fb1bdbf29428c05d802fdc297c954e0f074c5ff75b7b25b7a"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "26e16426b7a303823e30e7b6f33cfad58555886ff987a0b8fbc96d395f40bf0d"
         }
       ],
       "reviews": [
@@ -507,62 +542,55 @@
       "case_slug": "balderdash",
       "headword": "balderdash",
       "target_lexeme": "balderdash, n. (Sense 3 & attributive: senseless jumble, trashy composition or discourse)",
-      "case_section": "3. The 1639 Plattes and 1661 Wither Semantic Hinge: From Barber's Wash and Tavern Drench to Trashy Discourse",
-      "short_label": "1639 Gabriel Plattes 35-year antedating of OED Sense 3 (1674) & 1661 George Wither 13-year nominal discourse antedating",
-      "statement": "George Hutton's 1639 first edition of Gabriel Plattes's A Discovery of Infinite Treasure (Chap. VII, p. 25, sig. G3r: 'to lay aside their Balderdash compositions and illiterate operations in things not congruent') antedates OED's 1674 Sense 3 figurative/discourse baseline by 35 years (and Green's 1779 attributive baseline by 140 years), while George Wither's An Improvement of Imprisonment (printed after Oct. 31, 1661, p. (57), sig. H1r: 'buried so in heaps of trash, / So choakt, with intermixed Balderdash') antedates OED's 1674 nominal discourse baseline by 13 years.",
-      "rationale": "OED1 (CERT-8100-103) and OED Online (CERT-8100-101) open Sense 3 ('a senseless jumble of words; trashy writing or discourse') in 1674 with Dryden, Shadwell, and Crowne's Notes and Observations on the Empress of Morocco ('such balderdash stuff', CERT-8100-203). Blind Red-Team Batch 4 uncovered George Hutton's 1639 first quarto of Plattes (CERT-8100-401, seventeen years earlier than Edward Thomas's 1656 cancel-title reissue), where 'Balderdash compositions' is coordinated directly with 'illiterate operations in things not congruent'. In uncompounded nominal prose/verse referring to printed texts, Wither's post-Oct. 31, 1661 Newgate volume (CERT-8100-201) precedes Andrew Marvell's Nov. 3, 1673 Rehearsall Transpros'd Part II (CERT-8100-202) by 12 years and OED's 1674 baseline by 13 years, leading into Mandeville (1711, CERT-8100-206), Tournefort/Ozell (1718, p. 55, CERT-8100-403), Goldsmith's Feb. 5, 1768 1st ed. (CERT-8100-404), Macaulay (1849 [Dec. 1848], CERT-8100-408), and Stevenson (Jan. 1886, CERT-8100-409).",
+      "case_section": "3. Plattes (1639) and Wither (1661): Early Attributive Use and the Sense 3 Discourse Antedating",
+      "short_label": "1661 George Wither 13-year antedating of OED1 Sense 3 (1674 Marvell) & 1639 Gabriel Plattes early attributive use",
+      "statement": "George Wither's An Improvement of Imprisonment (in press Oct. 31, 1661, p. (57), sig. H1r: 'buried so in heaps of trash, / So choakt, with intermixed Balderdash') antedates OED1's 1674 Sense 3 baseline (Andrew Marvell's Rehearsal Transpros'd II, dated 1674 in OED1 and first printed late in 1673, CERT-8100-202) by 13 years (12 years before Marvell's 1673 first edition), while Gabriel Plattes's A Discovery of Infinite Treasure (1639, Chap. VII, p. 25, sig. G3r: 'Balderdash compositions') is an early attributive use of doubtful sense, two years before OED1's 1641 attributive drink example.",
+      "rationale": "OED1 (CERT-8100-103; public OED Online factsheet CERT-8100-101 does not show sense quotations) opens Sense 3 ('a senseless jumble of words; trashy writing or discourse; nonsense') with '1674 MARVELL Rehearsal Transpros'd II. 243' (whose first edition appeared after Nov. 3, 1673, CERT-8100-202; Dryden, Shadwell, and Crowne's 1674 Notes and Observations on the Empress of Morocco, CERT-8100-203, follows in the same year). In Plattes's 1639 first quarto (CERT-8100-401), alchemists are told 'to lay aside their Balderdash compositions and illiterate operations in things not congruent': because those 'compositions' can be physical alchemical mixtures, and OED1 already records attributive drink use in 1641 (Heywood under Sense 2b), Plattes 1639 is an early attributive use of doubtful sense rather than a proved Sense 3 advance (and Green's 1779 example is filed under a figurative drink sense, 'second-rate or thin'). Wither's verse volume (in press on Oct. 31, 1661, CERT-8100-201) applies nominal Balderdash directly to printed writings, preceding OED1's 1674 Marvell date by 13 years and Marvell's late-1673 first edition by 12 years (while figurative use itself goes back to Nashe's 1596 debut), followed in Sense 3 by Ozell's Tournefort (1718, CERT-8100-403), Goldsmith (Feb. 5, 1768, CERT-8100-404), Macaulay (1849 [Dec. 1848], CERT-8100-408), and Stevenson (Jan. 1886, CERT-8100-409).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "1639 print publication of figurative attributive 'Balderdash compositions' (paired with 'illiterate operations') and late-1661 nominal 'intermixed Balderdash' for trashy writing/discourse.",
-        "does_not_establish": "Exact calendar month in 1639 when George Hutton published Plattes's first quarto.",
-        "remaining_uncertainty": "Plattes's 1639 context bridges alchemical recipe-mixing and 'illiterate' textual/methodological incongruity, whereas Wither (1661) and Marvell (1673) are purely discursive."
+        "establishes": "Wither's nominal Sense 3 discourse use (in press Oct. 31, 1661), 13 years before OED1's 1674 Marvell baseline and 12 years before Marvell's late-1673 first edition, alongside Plattes's 1639 attributive use of doubtful sense.",
+        "does_not_establish": "That Plattes's 1639 'Balderdash compositions' denotes discourse rather than physical alchemical mixtures, or that figurative use began in 1639 or 1661 (Nashe 1596 is already figurative).",
+        "remaining_uncertainty": "Whether Plattes (1639) intended physical alchemical mixtures, discordant writings/recipes, or both."
       },
       "limitations": [
-        "Because Plattes (1639) is attributive ('Balderdash compositions') across alchemical/textual practice while Wither (1661) is uncompounded nominal discourse ('intermixed Balderdash'), both the 35-year and 13-year advances are reported side by side."
+        "Plattes's 1639 'Balderdash compositions' can refer to physical alchemical mixtures and stands two years before OED1's 1641 attributive drink example (Heywood under 2b); the proved Sense 3 advance is Wither (in press Oct. 31, 1661), 13 years before OED1's 1674 Marvell date (12 years before Marvell's late-1673 first edition)."
       ],
       "resolution_criteria": [],
       "evidence": [
         {
-          "ref": "CERT-8100-401",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Verifies 'Balderdash compositions and illiterate operations in things not congruent' on p. 25, sig. G3r of Plattes's 1639 first quarto.",
-          "witness_note": null
-        },
-        {
           "ref": "CERT-8100-201",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies nominal 'heaps of trash, / So choakt, with intermixed Balderdash' on p. (57), sig. H1r of Wither's 1661 [after Oct. 31] Improvement of Imprisonment.",
+          "reason": "Verifies nominal 'heaps of trash, / So choakt, with intermixed Balderdash' on p. (57), sig. H1r of Wither's Improvement of Imprisonment (in press Oct. 31, 1661).",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-8100-401",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Verifies 'Balderdash compositions and illiterate operations in things not congruent' on p. 25, sig. G3r of Plattes's 1639 first quarto—an early attributive use of doubtful sense (possibly physical alchemical mixtures), two years before OED1's 1641 attributive drink example.",
           "witness_note": null
         },
         {
           "ref": "CERT-8100-202",
-          "relationship": "supports",
+          "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Verifies 'Did ever Divine rattle out such profane Balderdash!' in Marvell's Nov. 1673 Rehearsall Transpros'd Part II (p. (267), sig. [R6r]).",
+          "reason": "Verifies Marvell's Rehearsall Transpros'd Part II ('Did ever Divine rattle out such profane Balderdash!', first edition after Nov. 3, 1673, p. (267), sig. [R6r]), cited from the 1674 edition as OED1's opening Sense 3 baseline.",
           "witness_note": null
         },
         {
           "ref": "CERT-8100-203",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Verifies OED's 1674 Sense 3 baseline 'such balderdash stuff' in Dryden, Shadwell, and Crowne (p. [67], sig. K2r).",
-          "witness_note": null
-        },
-        {
-          "ref": "CERT-8100-206",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Verifies 'a Rapsody of incoherent notions, and meer Balderdash' in Mandeville's 1711 Treatise (p. (209), sig. P1r).",
+          "reason": "Verifies 'such balderdash stuff' in Dryden, Shadwell, and Crowne's 1674 Notes and Observations on the Empress of Morocco (p. [67], sig. K2r).",
           "witness_note": null
         },
         {
@@ -576,56 +604,56 @@
           "ref": "CERT-8100-404",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies 'laugh at such ribaldry ... mirth at such paltry stuff ... balderdash' on p. 14, sig. [C3v] of Goldsmith's Feb. 5, 1768 unlabelled 1st ed.",
+          "reason": "Verifies a plague take their balderdash on p. 14.",
           "witness_note": null
         },
         {
           "ref": "CERT-8100-408",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Verifies Macaulay's 1849 [Dec. 1848] History of England Vol. I footnote p. 351 characterizing Restoration doggerel as 'balderdash'.",
+          "reason": "Verifies Macaulay's 1849 [Dec. 1848] History of England Vol. I footnote p. 351 dismissing Ward's London Spy as 'such nauseous balderdash'.",
           "witness_note": null
         },
         {
           "ref": "CERT-8100-409",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Verifies Lanyon's 'such unscientific balderdash' in Stevenson's Jan. 1886 Jekyll and Hyde (p. 17, sig. C1r).",
+          "reason": "Verifies Lanyon's 'Such unscientific balderdash' in Stevenson's Jan. 1886 Jekyll and Hyde (p. 17, sig. C1r).",
           "witness_note": null
         },
         {
           "ref": "CERT-8100-103",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Records OED1's 1674 Sense 3 baseline.",
+          "reason": "Records OED1's 1674 Marvell Sense 3 opening quotation (and 1641 Heywood attributive drink example under Sense 2b).",
           "witness_note": null
         },
         {
           "ref": "CERT-8100-101",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "Records OED Online's unrevised entry history for balderdash, n.",
+          "reason": "Records OED Online's unrevised 1885 entry factsheet for balderdash, n. (sense quotations are not shown on the public factsheet).",
           "witness_note": null
         }
       ],
       "antedating_baseline": {
-        "authority": "Oxford English Dictionary (OED1 / OED Online)",
+        "authority": "Oxford English Dictionary (OED1)",
         "entry_and_sense": "balderdash, n., Sense 3 ('A senseless jumble of words; trashy writing or discourse; nonsense')",
-        "edition_or_revision": "OED1 Vol. I (1888 [fascicle Nov. 1885]), pp. 633–634; OED Online (mod. Sept. 2026)",
+        "edition_or_revision": "OED1 Vol. I (1888 [fascicle Nov. 1885]), p. 634 (citing 1674 MARVELL Rehearsal Transpros'd II. 243)",
         "baseline_date": "1674",
         "baseline_date_precision": "year",
-        "source_url_or_ref": "https://www.oed.com/dictionary/balderdash_n",
+        "source_url_or_ref": "https://archive.org/details/oed01arch/page/n657/mode/1up",
         "checked_date": "2026-12-03",
         "comparison_kind": "earlier_same_sense",
-        "advancing_citation_ref": "CERT-8100-401",
-        "attested_date": "1639",
+        "advancing_citation_ref": "CERT-8100-201",
+        "attested_date": "1661",
         "attested_date_precision": "year",
-        "computed_advance_display": "35 years",
+        "computed_advance_display": "13 years",
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "4f4e044fa8f679350a06513264d8ed4278be728496c1aaf5620573a763b20dcf",
+      "content_fingerprint": "91425e1e5a70ed5ea0629b09a0c0da561099634de0c2d6afed270191703fefdc",
       "revision_history": [
         {
           "revision": 1,
@@ -633,6 +661,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification (gemini-redteam-8100).",
           "content_fingerprint": "4f4e044fa8f679350a06513264d8ed4278be728496c1aaf5620573a763b20dcf"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "91425e1e5a70ed5ea0629b09a0c0da561099634de0c2d6afed270191703fefdc"
         }
       ],
       "reviews": [
@@ -696,11 +731,11 @@
       "rationale": "OED Online s.v. balderdash, v. (CERT-8100-102) and OED1 (CERT-8100-103) credit 'Samuel Butler' for the 1674 Geneva Ballad (verified on Brome's anonymous 1674 broadside, CERT-8100-211). Full-text inspection of Robert Thyer's 1759 Genuine Remains in Verse and Prose of Mr. Samuel Butler from Butler's own manuscripts (CERT-8100-209, Vol. I, p. [145], sig. L1r, footnote *) confirms zero authentic Butler uses of balderdash and states that only the 1671 Duval Ode was authentic among the spurious pieces fathered upon Butler in the 1715 Remains (where Walter Pope's Geneva Ballad was reprinted). Literal wine-trade verbal usage follows in Thomas Trapham (1679 [lic. Aug. 1, 1678], p. (54), sig. [E3v], CERT-8100-212), Johnson (1755, CERT-8100-208), and Smollett (1766 [Letter Oct. 10, 1764], p. 309, CERT-8100-210).",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -766,7 +801,7 @@
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "56c4bf48cdb15ff6cea0a2409fda19e330e0d8117de87fb9939a4d7131a2bc9a",
+      "content_fingerprint": "779d4c691e93c8db07c3c82dd3ead6bf4dfdfea534e1d31ffd797d7773214f17",
       "revision_history": [
         {
           "revision": 1,
@@ -774,6 +809,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification (gemini-redteam-8100).",
           "content_fingerprint": "56c4bf48cdb15ff6cea0a2409fda19e330e0d8117de87fb9939a4d7131a2bc9a"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "779d4c691e93c8db07c3c82dd3ead6bf4dfdfea534e1d31ffd797d7773214f17"
         }
       ],
       "reviews": [
@@ -825,15 +867,15 @@
       "target_lexeme": "balderdashery, n. (with balderdashing, n., balderdasher, n., & balderdashical, adj.)",
       "case_section": "4. Verbal Balderdash (1674 Walter Pope vs. Butler Canon) and Derivative Chronology (1683–1895)",
       "short_label": "Feb. 8, 1895 Wheel and Cycling Trade Review antedating of balderdashery, n. (-4y 11m 26d vs. Feb. 3, 1900 Academy)",
-      "statement": "New York's The Wheel and Cycling Trade Review (Vol. XIV, No. 25, February 8, 1895, Supplement, p. iii, col. 2, dispatch dated Jan. 19, 1895: 'the ignorance, worthlessness, meanness and utter balderdashery displayed by the others') antedates the February 3, 1900 London Academy baseline for balderdashery, n. by 4 years, 11 months, and 26 days, capping a verified derivative sequence across balderdashing (May 28, 1683; 1750), balderdasher (1786), and balderdashical (1848).",
-      "rationale": "Issue-level masthead, running-header, and U.S. Patent Office Library receipt-stamp ('FEB 11 1895') inspection on CERT-8100-217 confirms publication on February 8, 1895—nearly five years ahead of The Academy's February 3, 1900 review of Israel Zangwill ('An atmosphere of balderdashery surrounds the Club books', CERT-8100-218)—alongside verified scans for L'Estrange's 'Balderdashing of Evidences' (May 28, 1683, CERT-8100-213), Smart's 'balderdashing the English language' (1750, CERT-8100-214), 'bloated Balderdasher' (after Mar. 6, 1786, CERT-8100-215), and O'Connell's 'balderdashical speeches' in Daunt (1848, CERT-8100-216).",
+      "statement": "New York's The Wheel and Cycling Trade Review (Vol. XIV, No. 25, February 8, 1895, Supplement, p. iii, col. 2, dispatch dated Jan. 19, 1895: 'the ignorance, worthlessness, meanness and utter balderdashery displayed by its contemporaries') antedates the February 3, 1900 London Academy comparison example (CERT-8100-218) for balderdashery, n. by 4 years, 11 months, and 26 days, capping a verified derivative sequence across balderdashing (May 28, 1683; 1750), balderdasher (1786), and balderdashical (1848).",
+      "rationale": "Issue-level masthead, running-header, and U.S. Patent Office Library receipt-stamp ('FEB 11 1895') inspection on CERT-8100-217 confirms publication on February 8, 1895—nearly five years ahead of The Academy's February 3, 1900 review of Israel Zangwill ('An atmosphere of balderdashery surrounds the Club books', CERT-8100-218)—alongside verified scans for L'Estrange's 'Balderdashing of Evidences' (May 28, 1683, CERT-8100-213), Smart's 'balderdashing the English language' (1750, CERT-8100-214), 'the Balderdasher' (after Mar. 6, 1786, CERT-8100-215), and O'Connell's 'balderdashical speeches' in Daunt (1848, CERT-8100-216).",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -857,7 +899,7 @@
           "ref": "CERT-8100-218",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Verifies the February 3, 1900 London Academy baseline ('An atmosphere of balderdashery', p. 99, col. 1).",
+          "reason": "Verifies the February 3, 1900 London Academy comparison example ('An atmosphere of balderdashery', p. 99, col. 1); dictionary source not confirmed.",
           "witness_note": null
         },
         {
@@ -878,7 +920,7 @@
           "ref": "CERT-8100-215",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies agent noun 'bloated Balderdasher' in the 1786 [after Mar. 6] Life of Miss Fanny Davies (p. (7), sig. B2r).",
+          "reason": "Verifies agent noun 'the Balderdasher' ('able to outwit both Mr. Cent per Cent. and the Balderdasher') in the 1786 [after Mar. 6] Life of Miss Fanny Davies (p. (7), sig. B2r).",
           "witness_note": null
         },
         {
@@ -890,9 +932,9 @@
         }
       ],
       "antedating_baseline": {
-        "authority": "Oxford English Dictionary (OED2 / OED Online)",
+        "authority": "The Academy, Feb. 3, 1900 (comparison example held in CERT-8100-218; dictionary source not confirmed)",
         "entry_and_sense": "balderdashery, n.",
-        "edition_or_revision": "OED Online (citing Feb. 3, 1900 Academy 99/1)",
+        "edition_or_revision": "The Academy, Vol. LVIII, No. 1448 (Feb. 3, 1900), p. 99, col. 1 (CERT-8100-218); OED Online returns no entry for balderdashery",
         "baseline_date": "1900-02-03",
         "baseline_date_precision": "day",
         "source_url_or_ref": "https://archive.org/details/academyliteratur58londuoft/page/n110/mode/1up",
@@ -906,7 +948,7 @@
       },
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "d315e224dd051a93a4a9d882142f598b0b49f26e17a5630ab5b69a3237e06ecf",
+      "content_fingerprint": "cfab6028f8d6de10ae5c137df0f07565cd9be5334c705d6ed99a555e63c143e5",
       "revision_history": [
         {
           "revision": 1,
@@ -914,6 +956,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification (gemini-redteam-8100).",
           "content_fingerprint": "d315e224dd051a93a4a9d882142f598b0b49f26e17a5630ab5b69a3237e06ecf"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "cfab6028f8d6de10ae5c137df0f07565cd9be5334c705d6ed99a555e63c143e5"
         }
       ],
       "reviews": [
@@ -962,16 +1011,16 @@
       "headword": "balderdash",
       "target_lexeme": "balderdash, n.",
       "case_section": "5. Etymological Evaluation: North Sea / East Anglian Balder + Dash vs. Folk Myths and Trap A–D Mirages",
-      "short_label": "North Sea / East Anglian expressive compounding (balder ~ bulder + dash) remodeled on literary balductum",
-      "statement": "The most phonologically, geographically, and semantically coherent etymology derives late-Elizabethan balder-dash (1596) as an expressive compound uniting North Sea Germanic / East Anglian balder ~ bulder ('to clatter, roar, splash noisily; to use coarse abuse') with English dash ('to splash, agitate, or adulterate liquids'), coined or popularized in print by Lowestoft-born East Anglian writer Thomas Nashe while vernacularizing the Harvey–Nashe polemic noun balductum.",
-      "rationale": "Primary donor lexicons verify the Circum-North-Sea expressive stem across Old Icelandic baldrast / ballrast ('to make a clatter', Cleasby-Vigfusson 1874, CERT-8100-310), Middle Low German bulder, buller / bulderen ('rumble, clatter, stormy commotion', Schiller-Lübben 1875, CERT-8100-311), Dutch balderen / bolderen and Danish buldre / balder (synthesized by Wedgwood 1859 CERT-8100-317 and Skeat 1882 CERT-8100-318; cf. Etymonline CERT-8100-105), and Norfolk/Suffolk dialect balder [bawda] ('to use coarse language; to abuse', Wright EDD 1898, p. 139, CERT-8100-312). Native English dash independently meant both 'to splash briskly' (Nashe's 'bubbly spume or Barbers balderdash', 1599, CERT-8100-111) and 'to adulterate wine/beer by dashing liquors together' (Trapham 1679 'dashes or balderdashed', CERT-8100-212), while Nashe's 1596 Saffron-Walden (CERT-8100-109, CERT-8100-110) directly answered Harvey's 'balductum' (CERT-8100-108).",
+      "short_label": "Hypothesis of North Sea / East Anglian expressive compounding (balder ~ bulder + dash)",
+      "statement": "One possible etymology, close to those of Wedgwood and Skeat, derives late-Elizabethan balder-dash (1596) as an expressive compound uniting North Sea Germanic / East Anglian balder ~ bulder ('to clatter, roar; to use coarse abuse') with English dash ('to splash, agitate, or adulterate liquids'); Nashe also mocked Harvey's balductum in the same 1596 quarrel.",
+      "rationale": "Primary lexicons attest the Circum-North-Sea noise stem across Old Icelandic baldrast / ballrast ('to make a clatter', Cleasby-Vigfusson 1874, CERT-8100-310), Middle Low German bulder, buller / bulderen ('Gepolter, Getöse, Lerm; din, uproar, noise', Schiller-Lübben 1875, CERT-8100-311), Dutch balderen / bolderen and Danish buldre / balder—connected with provincial Danish dask ('chatter, talk') by Wedgwood (1859, CERT-8100-317, who treats the drink sense as secondary) and analyzed as a probable Scandinavian clatter + splash/slap compound (with Dan. daske) by Skeat (1882, CERT-8100-318; cf. Etymonline CERT-8100-105)—alongside 19th-century Norfolk/Suffolk dialect balder [bawda] ('to use coarse language; to abuse', Wright EDD 1898, p. 139, CERT-8100-312). Native English dash independently denoted splashing liquids (cf. Nashe's 'bubbly spume or Barbers balderdash', 1599, CERT-8100-111, and Trapham's 'the balderdashed Clarrets', 1679, CERT-8100-212), while Nashe's 1596 Saffron-Walden (CERT-8100-109, CERT-8100-110) also mocked Harvey's 'balductum' (CERT-8100-108). OED still classifies balderdash as of unknown origin.",
       "type": "derivation",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -980,7 +1029,7 @@
         "remaining_uncertainty": "Whether East Anglian coastal/barber-shop speech compounded balder-dash orally via Dutch/Low German/Danish North Sea contact before Nashe printed it in 1596, or Nashe himself coined the compound on the template of balductum."
       },
       "limitations": [
-        "East Anglian simplex balder ('to use coarse language, abuse') is first recorded in nineteenth-century Norfolk and Suffolk dialect glossaries (Forby, Moor, Wright EDD 1898) rather than Tudor manuscripts."
+        "Norfolk/Suffolk dialect balder ('to use coarse language, abuse') is recorded in nineteenth-century glossaries (Forby, Moor, Wright EDD 1898); Stanyhurst's Aeneis (1583, p. 72, 'Their brayns vnquieted with this baldare be buzzing', glossed 'din' in OED1 and compared with dialect balder and Dutch balderen) provides a single, doubtful pre-1596 English noise-family word that does not prove the compound, and OED still gives unknown origin."
       ],
       "resolution_criteria": [
         "Discovery of a pre-1596 East Anglian port-book, tavern inventory, or Cambridge/Norfolk manuscript attesting simplex English balder or balder-dash."
@@ -997,7 +1046,7 @@
           "ref": "CERT-8100-311",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Verifies Middle Low German bulder, buller / bulderen in Schiller-Lübben (1875, p. 447).",
+          "reason": "Verifies Middle Low German bulder, buller / bulderen ('Gepolter, Getöse, Lerm; poltern, lermen'—din, uproar, noise) in Schiller-Lübben (1875, p. 447).",
           "witness_note": null
         },
         {
@@ -1011,14 +1060,14 @@
           "ref": "CERT-8100-317",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Articulates the Dutch balderen / Low German bolderen / East Anglian balder + dash noisy-agitation model in Wedgwood (1859, pp. 98–99).",
+          "reason": "Connects dialect balder, Dutch balderen/bolderen/bulderen, Danish buldre, and provincial Danish dask ('chatter, talk') in Wedgwood (1859, pp. 98–99), treating the drink sense as secondary.",
           "witness_note": null
         },
         {
           "ref": "CERT-8100-318",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Articulates the Scandinavian/Low German *balder- ('noise, splashing') + dash ('hodge-podge of liquids') synthesis in Skeat (1882, pp. 48–49).",
+          "reason": "Proposes a probable Scandinavian compound of clatter stems (Dan. balder, Swed. ballra, Icel. baldrast) + dash / Dan. daske ('to mix wine with water; slap, dash') in Skeat (1882, pp. 48–49).",
           "witness_note": null
         },
         {
@@ -1043,10 +1092,17 @@
           "witness_note": null
         },
         {
+          "ref": "CERT-8100-108",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "Verifies Gabriel Harvey's 'stalest dudgen, or absurdest balductum' in Pierces Supererogation (1593 [1589], pp. 139–140), mocked by Nashe in 1596.",
+          "witness_note": null
+        },
+        {
           "ref": "CERT-8100-212",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Demonstrates synonymous tavern coordination 'commonly dashes or balderdashed' in Trapham (1679).",
+          "reason": "Verifies participial 'the balderdashed Clarrets' in Trapham (1679, p. (54), sig. [E3v]).",
           "witness_note": null
         },
         {
@@ -1060,7 +1116,7 @@
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "8c9533d24ad43ba756838b4f4d2e08a7687df430e879276ab4ea0b010dfc018a",
+      "content_fingerprint": "8d99396148711925aeed599671b6af052acd08d6d679afb44e08451146954d93",
       "revision_history": [
         {
           "revision": 1,
@@ -1068,6 +1124,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification (gemini-redteam-8100).",
           "content_fingerprint": "8c9533d24ad43ba756838b4f4d2e08a7687df430e879276ab4ea0b010dfc018a"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "8d99396148711925aeed599671b6af052acd08d6d679afb44e08451146954d93"
         }
       ],
       "reviews": [
@@ -1124,22 +1187,22 @@
       "headword": "balderdash",
       "target_lexeme": "balderdash, n.",
       "case_section": "5. Etymological Evaluation: North Sea / East Anglian Balder + Dash vs. Folk Myths and Trap A–D Mirages",
-      "short_label": "Refutation of Welsh baldordd, Old English bald ('bold'), Greek, and Spanish folk-etymological conjectures",
-      "statement": "Primary-scan audit refutes the historical derivations of balderdash from Welsh baldordd / baldardd ('stammering, idle prating'), Old English comparative bald / balder ('bolder') + dash ('rashly mixed drink'), Greek, Spanish balda / baldonar, and popular barber-surname or Norse-god myths.",
-      "rationale": "Thomas Richards's Welsh-English Thesaurus (1753 [Salesbury c. 1593 / Davies 1632], sig. [E2v], CERT-8100-313) shows that Welsh baldardd / baldordd meant solely 'stammering; to babble, prate'—never frothy wash or mixed liquor—and leaves final -dash unexplained while inverting the verified 1596–1647 English beverage/lather record. Skinner's 1671 Old English comparative 'Balder, Audacior ... Potus temerè mixtus' (CERT-8100-314, echoed by Johnson 1755 CERT-8100-208) violates English compound morphosyntax; Lemon's 1783 Greek conjecture (CERT-8100-315) and Webster's 1828 Spanish balda/baldonar list (CERT-8100-316) lack phonological and historical contact grounding.",
+      "short_label": "Lack of support for Welsh baldordd, Old English bald ('bold'), Greek, and Spanish etymological conjectures",
+      "statement": "The evidence inspected does not support the historical derivations of balderdash from Welsh baldordd / baldardd ('stammering, idle prating'), Old English comparative bald / balder ('bolder') + dash ('rashly mixed drink'), Greek, or Spanish balda / baldonar.",
+      "rationale": "In Thomas Richards's Welsh-English Thesaurus (1753 [Salesbury c. 1593 / Davies 1632], sig. [E2v], CERT-8100-313), Welsh baldardd / baldordd is defined in this dictionary as 'stammering; to babble, prate'—differing phonologically (/ð/) and leaving final -dash unexplained, while the earliest recorded English uses concern frothy wash, mixed drink, or figurative trash (OED1 records the Welsh comparison without adopting it, and Malone's barber's-froth conjecture stands apart, as Nashe himself wrote 'Barbers balderdash' in 1599). Skinner's 1671 Old English comparative 'Balder, Audacior ... Potus temerè mixtus' (CERT-8100-314, echoed by Johnson 1755 CERT-8100-208) violates English compound morphosyntax; Lemon's 1783 Greek conjecture (CERT-8100-315) and Webster's 1828 Spanish balda/baldonar list (CERT-8100-316) lack phonological and historical support.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Semantic and morphological incompatibility of Welsh baldordd, OE comparative balder ('bolder'), Greek, and Spanish conjectures against the verified 1596–1647 English primary corpus.",
-        "does_not_establish": "Impossible secondary folk-association by later bilingual speakers once Sense 3 ('babble') predominated after 1674.",
-        "remaining_uncertainty": "None regarding primary etymological origin."
+        "establishes": "Lack of historical and morphological support for Old English comparative balder ('bolder'), Greek, and Spanish derivations, and phonological and semantic difficulties against the Welsh baldordd comparison.",
+        "does_not_establish": "Impossible secondary folk-association by later speakers once Sense 3 ('babble') predominated.",
+        "remaining_uncertainty": "The origin is unknown."
       },
       "limitations": [],
       "resolution_criteria": [],
@@ -1148,7 +1211,7 @@
           "ref": "CERT-8100-313",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Proves Welsh Baldardd / Baldordd in Richards (1753, sig. [E2v]) meant only 'stammering; to babble, prate', lacking both liquid senses and -dash.",
+          "reason": "Shows Welsh Baldardd / Baldordd defined in Richards (1753, sig. [E2v]) as 'stammering; to babble, prate', with differing consonants (/ð/) and no -dash element.",
           "witness_note": null
         },
         {
@@ -1183,14 +1246,14 @@
           "ref": "CERT-8100-106",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "Summarizes modern dismissal of Welsh, Norse Baldr, and imaginary barber-surname folk myths.",
+          "reason": "Reports unknown origin and doubts the Welsh comparison on grounds of sound.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "b2739a614928d4f5ba41feab64bb9b2475651e37bb10c3ac2d9aaac856cb7483",
+      "content_fingerprint": "e5df1ae75513ed677f4263c6d464ea56953fefa741b4e2e2cfd2f84487b362bc",
       "revision_history": [
         {
           "revision": 1,
@@ -1198,6 +1261,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification (gemini-redteam-8100).",
           "content_fingerprint": "b2739a614928d4f5ba41feab64bb9b2475651e37bb10c3ac2d9aaac856cb7483"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "e5df1ae75513ed677f4263c6d464ea56953fefa741b4e2e2cfd2f84487b362bc"
         }
       ],
       "reviews": [
@@ -1396,15 +1466,15 @@
       "target_lexeme": "balderdash, n.",
       "case_section": "5. Etymological Evaluation: North Sea / East Anglian Balder + Dash vs. Folk Myths and Trap A–D Mirages",
       "short_label": "Quarantine of eight pre-1596 and early-Restoration Trap A–D catalog, Sammelband, dirty-OCR, and proper-name mirages",
-      "statement": "Forensic masthead, Sammelband, blackletter-ink, and onomastic inspection falsifies eight apparent pre-1596 or misdated archive hits: Carlyle's [1870] Cromwell reprint (indexed 1648 / 1638 letter), Dryden's 1690 Don Sebastian quarto bound in a 1672 Sammelband, Inchbald's [1808] Goldsmith and Warne's [c. 1886] Disraeli (both indexed 1800), 1555 Boner Plutarch and 1591 Hans Sachs Fraktur OCR ghosts, Gerard's 1597 phytonym Baldmoney, and Lancashire manorial toponym Balderston.",
-      "rationale": "Each candidate was audited on its physical scan: CERT-8100-411 ('Flagellum Balderdash' on an Oct. 13, 1638 letter, cat. 1648) is Carlyle's own 1845 editorial prose in Chapman & Hall's [1870] Library Edition; CERT-8100-412 (Dryden's Don Sebastian, p. (86), sig. [N1v]) bears Jo. Hindmarsh's 1690 title page inside Princeton Sammelband miserco00shad (indexed 1672 from Tract 1, Shadwell's Miser); CERT-8100-413 and CERT-8100-414 are undated [1808] and [c. 1886] reprints defaulted to 1800; CERT-8100-415 (1555 Strasbourg Plutarch) and CERT-8100-416 (1591 Nuremberg Hans Sachs) contain zero English or German balderdash tokens in blackletter ink; CERT-8100-417 is Gerard's 1597 herbalist name 'Baldmoney' (matching Promptorium 'BALDEMOYN', CERT-8100-301); and CERT-8100-418 is the Lancashire manor of 'Balderston' in Duchy of Lancaster rolls.",
+      "statement": "Forensic masthead, Sammelband, blackletter-ink, and onomastic inspection excludes eight apparent pre-1596 or misdated archive hits: Carlyle's [1870] Cromwell reprint (indexed 1648 / 1638 letter), Dryden's 1690 Don Sebastian quarto bound in a 1672 Sammelband, Inchbald's [1808] Goldsmith and Warne's [c. 1886] Disraeli (both indexed 1800), 1555 Boner Plutarch and 1591 Hans Sachs Fraktur OCR ghosts, Gerard's 1597 phytonym Baldmoney, and Lancashire manorial toponym Balderston.",
+      "rationale": "Each candidate was audited on its physical scan: CERT-8100-411 ('Flagellum Balderdash' on an Oct. 13, 1638 letter, cat. 1648) is Carlyle's own 1845 editorial prose in Chapman & Hall's [1870] Library Edition; CERT-8100-412 (Dryden's Don Sebastian, p. (86), sig. [N1v]) bears Jo. Hindmarsh's 1690 title page inside Princeton Sammelband miserco00shad (indexed 1672 from Tract 1, Shadwell's Miser, title leaf n3); CERT-8100-413 and CERT-8100-414 are undated [1808] and [c. 1886] reprints defaulted to 1800; CERT-8100-415 (1555 Strasbourg Plutarch) and CERT-8100-416 (1591 Nuremberg Hans Sachs) have no balderdash on the leaves that produced the hits; CERT-8100-417 is Gerard's 1597 herbalist name 'Baldmoney' (matching Promptorium 'BALDEMOYN', CERT-8100-301); and CERT-8100-418 is the Lancashire manor of 'Balderston' in Duchy of Lancaster rolls.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 100,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1426,7 +1496,7 @@
           "ref": "CERT-8100-412",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Proves 'come with his Balderdash' in miserco00shad (cat. 1672) stands in Dryden's 1690 Don Sebastian quarto (p. (86), sig. [N1v]).",
+          "reason": "Proves 'come with his Balderdash' in miserco00shad (cat. 1672 from Tract 1 title leaf n3) stands in Dryden's 1690 Don Sebastian quarto (p. (86), sig. [N1v]).",
           "witness_note": null
         },
         {
@@ -1447,21 +1517,21 @@
           "ref": "CERT-8100-415",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Proves 0x balderdash on fol. XCVIIv–XCVIIIr of Boner's 1555 Strasbourg Fraktur Plutarch.",
+          "reason": "Shows no balderdash on the inspected leaves (fol. XCVIIv–XCVIIIr) of Boner's 1555 Strasbourg Fraktur Plutarch.",
           "witness_note": null
         },
         {
           "ref": "CERT-8100-416",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Proves 0x balderdash on fol. 137r of Hans Sachs's 1591 Nuremberg Fraktur folio.",
+          "reason": "Shows no balderdash on the inspected leaf (fol. 137r) of Hans Sachs's 1591 Nuremberg Fraktur folio.",
           "witness_note": null
         },
         {
           "ref": "CERT-8100-417",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Proves Gerard's 1597 Herball p. 352 attests phytonym 'Baldmoney' (< Latin valde bona), not balderdash.",
+          "reason": "Proves Gerard's 1597 Herball p. 352 attests the unrelated plant name 'Baldmoney' (gentian), not balderdash.",
           "witness_note": null
         },
         {
@@ -1475,14 +1545,14 @@
           "ref": "CERT-8100-301",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "Corroborates medieval 'BALDEMOYN, herbe, Gentiana' behind Gerard's 1597 'Baldmoney'.",
+          "reason": "Corroborates medieval 'BALDEMOYN (baldmony, K. baldemonye, P.) Genciana' behind Gerard's 1597 'Baldmoney'.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "b90d1710d4aee1ab347b75766e23785833e2b6d696ee91393d99e9b9a3a38a37",
+      "content_fingerprint": "8d18eb658682f3b27cd30f32ce2e1e0db6c19fc190b725c812614c013021a736",
       "revision_history": [
         {
           "revision": 1,
@@ -1490,6 +1560,13 @@
           "author": "Callahan, Joshua",
           "summary": "Initial v1.0 claim synthesis after four-batch blind Red-Team primary-scan verification (gemini-redteam-8100).",
           "content_fingerprint": "b90d1710d4aee1ab347b75766e23785833e2b6d696ee91393d99e9b9a3a38a37"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "8d18eb658682f3b27cd30f32ce2e1e0db6c19fc190b725c812614c013021a736"
         }
       ],
       "reviews": [

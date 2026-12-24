@@ -6,7 +6,7 @@
   "headword": "banter",
   "publication_status": "working_paper",
   "publication_status_note": "Open working paper; primary-source citations and composite proof scans verified through DRAgNEt two-pass Proposer and Red-Team audit.",
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-23",
   "prior_art_baselines": {},
   "corpus_search_summary": {},
   "citations": [
@@ -30,13 +30,13 @@
       "source_publication": "[Girolamo Franchi di Conestaggio], The Historie of the Vniting of the Kingdom of Portvgall to the Crowne of Castill, [trans. Edward Blount] (London: Imprinted by Arn. Hatfield for Edward Blount)",
       "source_url": "https://archive.org/details/bim_early-english-books-1475-1640_the-historie-of-the-unit_conestaggio-g_1600/page/n304/mode/1up",
       "source_archive": "Internet Archive",
-      "page_and_column": "Book IX, p. 291, sig. Cc 2r, line 6 (leaf n304; title leaf n0)",
-      "verbatim_quote": "The gallion Saint Mathew made a great resistance, two of those ships which had fallen from her, battered with the can- non, sunke; and although the generall of the French were succou- red with many men, yet was he so beaten, that they within began to yeeld, but for that there were many Spaniards dead, and manie hurt, so as there remained within the gallion not aboue seuentie a- ble men to fight, Lopo de Figueroa would not suffer them to enter;",
+      "page_and_column": "Book IX, p. 291, sig. Cc 2r, fifth line of text (leaf n304; title leaf n0)",
+      "verbatim_quote": "The gallion Saint Mathew made a great resistance, two of those ships which had fallen from her, battered with the can- non, sunke; and although the generall of the French were succou- red with many men, yet was he so beaten, that they within began to yeeld, but for that there were many Spaniards dead, and manie hurt, so as there remained within the gallion not aboue seuentie a- ble men to fight, Lopo de Figueroa would not suffer them to enter,&",
       "masthead_date_verified": true,
       "catalog_year": 1600,
       "masthead_year": 1600,
       "linguistic_note": "Past participle 'battered' (from Middle English 'bateren', Old French 'batre') governing instrumental 'with the cannon' in an account of the July 26, 1582 naval Battle of Vila Franca / Ponta Delgada off Terceira; weak crossbar impression on the first 't' of 'battered' produced the dirty-OCR hallucination 'bantered'.",
-      "analysis_notes": "Trap B falsification shield verified on EEBO scan leaf n0 ('Imprinted at London by Arn. Hatfield for Edward Blount. 1600.') and leaf n304 (Book IX, p. 291, sig. Cc 2r, line 6). Blind Red-Team audit confirmed in IA's _djvu.txt OCR layer ('two of thoſe ſhips which had fallen from her,bantered withthe can- non,ſunke;'), extended verbatim_quote through 'would not suffer them to enter;' to avoid ending on a dangling comma, and rebuilt CERT-7800-413.webp with full unclipped left margins.",
+      "analysis_notes": "Trap B falsification shield verified on EEBO scan leaf n0 ('Imprinted at London by Arn. Hatfield for Edward Blount. 1600.') and leaf n304 (Book IX, p. 291, sig. Cc 2r, fifth line of text, excluding the running head). Confirmed in IA's _djvu.txt OCR layer ('two of thoſe ſhips which had fallen from her,bantered withthe can- non,ſunke;'), preserved the printed comma and ampersand 'enter,&' where the sentence continues, and verified full unclipped left margins.",
       "scan": {
         "hosted_path": "/scans/banter/CERT-7800-413.633598fe49314b9abb358e579e97dcad5163b1a6a48c4d1aa043cc49d46dd71b.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -129,15 +129,15 @@
       "source_publication": "John Minsheu, Ductor in Linguas, The Guide into Tongues (London: Ioannes Browne, 1617)",
       "source_url": "https://archive.org/details/bim_early-english-books-1475-1640_-_minsheu-john_1617/page/n43/mode/1up",
       "source_archive": "Internet Archive",
-      "page_and_column": "p. 28, sig. [C2v], col. 1, nos. 793-794 (leaf n43, s.v. to Bandie) & p. 29, sig. C3r, col. 1 (leaf n44, Banquetting..Baptisme)",
+      "page_and_column": "p. 28, sig. [C2v], col. 1, nos. 793-794 (leaf n43, s.v. to Bandie) & p. 29, sig. C3r, col. 2, no. 816 (leaf n44, to Banquet..816 Baptim. Vi. Baptisme..817 to Baptise)",
       "verbatim_quote": "793 to Bandie at tennis, or tosse a ball. G. Bandér. I. Bandáre. B. bal slaen. [no. 794:] to Bandie, or follow a faction, G. Bandér",
       "masthead_date_verified": true,
       "catalog_year": 1617,
       "masthead_year": 1617,
       "linguistic_note": "Documents early seventeenth-century English to Bandie (PNT/PNTW, strong articulatory alignment with banter PNTL) paired directly with French Bandér in both tennis-tossing and factional senses, with complete lexical absence of banter at the BAN-BAP boundary.",
-      "analysis_notes": "Red-Team Trap A/B audit verified 1617 John Browne bilingual title leaf (n0), recovered folio signatures sig. [C2v] (p. 28, leaf n43) and printed 'C 3' = sig. C3r (p. 29, leaf n44), corrected the p. 29 BAN-BAP transition (a Banquetting house -> 16 Baptisme) from col. 2 to col. 1, and restored Minsheu's printed acute stress accents ('Bandér', 'Bandáre') and comma after 'faction,'.",
+      "analysis_notes": "Red-Team Trap A/B audit verified 1617 John Browne bilingual title leaf (n0), recovered folio signatures sig. [C2v] (p. 28, leaf n43) and printed 'C 3' = sig. C3r (p. 29, leaf n44), verified that on p. 29 'to Banquet' concludes col. 1 while the Banquetting entries, no. 816 ('Baptim. Vi. Baptisme.'), and no. 817 ('to Baptise') stand at the top of col. 2 (reversing an earlier note that wrongly changed col. 2 to col. 1 and misprinted 816 as '16'), and restored Minsheu's printed acute stress accents ('Bandér', 'Bandáre') and comma after 'faction,'.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-302.a40f779cf16ac0ef5ab7665a89e9e9b4c9a80cf13a54e38f37ffa17c9c838814.webp",
+        "hosted_path": "/scans/banter/CERT-7800-302.06bcd13df6a2d0171387cbeb3a7d4f39f1193da5f37655c7d7e640f97f09b1e5.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1617; US public domain."
       }
@@ -203,7 +203,7 @@
       "linguistic_note": "Establishes that on the eve of the Restoration, English hard-word lexicography proceeded directly from Banditti, Banner, Banderol, Bandle, Bangue, and Banes or Bans to Baptism without any trace of banter.",
       "analysis_notes": "Red-Team Trap A/B audit verified 1656 1st-edition title leaf (n0) and corrected the gathering signature on leaf n86 from erroneous 'sig. F3v' to printed recto 'sig. F4r' ('F 4' is visibly stamped at the foot of col. 2, following F3r on n84 and [F3v] on n85). Restored full braced headword 'Banes or Bans' and Greek script.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-303.254ce838c6f76d28f06f8d24dba2bae90e2d51f74062cf76c35b05938153c15a.webp",
+        "hosted_path": "/scans/banter/CERT-7800-303.f8cf641faafdfd398a805323e247c625c58b91ca7634c96150abf4c4d0fb042c.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1656; US public domain."
       }
@@ -295,14 +295,14 @@
       "source_url": "https://archive.org/details/etymologiconling00skinuoft/page/n123/mode/1up",
       "source_archive": "Internet Archive",
       "page_and_column": "sig. [2C4v], col. 2 (leaf n123, s.v. to Bandy) & sig. 2D1r, cols. 1-2 (leaf n124, Bangle-ear'd..Bannish..to Barb)",
-      "verbatim_quote": "to Bandy, à Fr. G. se Bander contre, totis viribus se Opponere, vel à Fr. G. Bande, Turma, q. d. Turmatim Conspirare, vel Bande fascia, Vinculum",
+      "verbatim_quote": "to Bandy, a Fr. G. se Bander contre, totis viribus se Opponere, vel a Fr. G. Bande, Turma, q. d. Turmatim Conspirare, vel Bande fascia, Vinculum",
       "masthead_date_verified": true,
       "catalog_year": 1671,
       "masthead_year": 1671,
       "linguistic_note": "Confirms that Skinner's etymological corpus (completed before his death in 1667 and licensed September 7, 1668) knew English to Bandy (< French se Bander contre / bander un arc) but contained zero trace of banter between Bannish and to Barb.",
-      "analysis_notes": "Red-Team Trap A/B audit recovered the Whitehall Royal Imprimatur on leaf n5 ('Sept. 7. 1668', facing 1671 title leaf n6), fixed a major signature and recto/verso error ('sig. O4r & sig. O4v' corrected to 'sig. [2C4v], col. 2 & sig. 2D1r, cols. 1-2' from printed 'Cc' on n116 and 'Dd' at foot of n124 col. 2), and restored printed grave accents on 'à Fr. G.'.",
+      "analysis_notes": "Red-Team Trap A/B audit recovered the Whitehall Royal Imprimatur on leaf n5 ('Sept. 7. 1668', facing 1671 title leaf n6), fixed a major signature and recto/verso error ('sig. O4r & sig. O4v' corrected to 'sig. [2C4v], col. 2 & sig. 2D1r, cols. 1-2' from printed 'Cc' on n116 and 'Dd' at foot of n124 col. 2), and verified plain italic 'a' (without grave accent) before 'Fr. G.' in both places.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-306.13e93b6fc4c1eaee771f3ce43ba8e34b1e10ffb3e4b54f8a5ec73e789e8fb68d.webp",
+        "hosted_path": "/scans/banter/CERT-7800-306.be29ff7c39c983c4f99b11b0375fed10b091e91623c2f0349b4c95e97f844678.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1671; US public domain."
       }
@@ -332,10 +332,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1673,
       "masthead_year": 1673,
-      "linguistic_note": "Tests Swift's 1710 Whitefriars-cant origin claim against the primary 1673 London underworld vocabulary: banter is absent from both Cant-to-English and English-to-Cant lists (where 'Cheat or cozen' maps solely to 'Bite'), while cant Batner ('An Oxe', PTNL vs. PNTL, weak/divergent skeleton from batten 'fatten') is phonologically and semantically unrelated.",
+      "linguistic_note": "Tests Swift's 1710 Whitefriars-cant origin claim against the primary 1673 London underworld vocabulary: banter does not appear in either the Cant-to-English list (p. 35, 'Bite To cheat or cozen') or the English-to-Cant list (p. 49, which gives 'Cheat Napper' and 'Cheat or cuzen Bite'), while cant Batner ('An Oxe', PTNL vs. PNTL, from batten 'fatten') is phonologically and semantically unrelated.",
       "analysis_notes": "Red-Team Trap A/B audit verified 1673 1st-edition title leaf (n2), added duodecimo collation signatures sig. [C5v]-[C6r] and sig. [C12v]-D1r (verified from printed 'D' on p. 49, leaf n56), and replaced pipe-separated snippets with continuous diplomatic text from p. 35 (leaf n42).",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-305.3efcc57e9edde81027fe5e470d4a34ce996b2f74555e4b51fc874591ae9566cc.webp",
+        "hosted_path": "/scans/banter/CERT-7800-305.10eedbde298ba1cf3ef27da12d3b110170facff9e2cb0135c1f645892f5537d9.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1673; US public domain."
       }
@@ -399,9 +399,9 @@
       "catalog_year": 1676,
       "masthead_year": 1676,
       "linguistic_note": "Although Coles (1676) was the first general English lexicographer to integrate canting vocabulary directly into his main word-list, banter is still absent in 1676—confirming that D'Urfey's stage comedy Madam Fickle (performed Nov. 1676, printed 1677) and Wood's Oxford academic slang captured an emergent colloquialism not yet codified in print glossaries.",
-      "analysis_notes": "Red-Team Trap A/B audit verified 1676 Samuel Crouch title leaf (n0), corrected leaf n28 from erroneous verso 'sig. D2v' to recto 'sig. [D3r]' (printed 'D 2' stands on leaf n26, making n27 [D2v] and n28 [D3r]), noted printed 'Bangle[eard]' (without hyphen or apostrophe) and dirty-OCR lookalike 'Banker' above, and quoted the unbroken BAN-BAP transition.",
+      "analysis_notes": "Red-Team Trap A/B audit verified 1676 Samuel Crouch title leaf (n0), corrected leaf n28 from erroneous verso 'sig. D2v' to recto 'sig. [D3r]' (printed 'D 2' stands on leaf n26, making n27 [D2v] and n28 [D3r]), noted printed 'Bangle[eard]' (without hyphen or apostrophe) and dirty-OCR lookalike 'Banker' above, and quoted the unbroken BAN-BAP transition (elsewhere in the B-range Coles also defines 'Bandie' as 'to toss up and down' and 'to follow a faction').",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-307.212b11b2ad1ecdb0851a8c7999bb60defd7f59a09fd5be5cb5b18ecc89a52727.webp",
+        "hosted_path": "/scans/banter/CERT-7800-307.7f67035521042d754092129cd475b6a55be9f30cbc2abe51728ba23ed332f8ae.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1676; US public domain."
       }
@@ -454,20 +454,20 @@
       "external_recognition": null,
       "publication_year": 1891,
       "sort_date": "1678-01-01",
-      "date_display": "c. 1678–1693 [retrospective redraft in Bodleian MS Tanner 102, pt. 1, narrative ending July 6, 1672; misdated a1672 in OED3; critical ed. 1891]",
-      "short_gloss": "Anthony Wood's retrospective Secretum Antonii characterization ('that which was afterwards called buffooning and bantering'), calibrating OED3's a1672 narrative-terminus date to post-1676 composition.",
+      "date_display": "after about 1679 (inferred from the text); narrative ends July 1672; OED label a1672",
+      "short_gloss": "Anthony Wood's retrospective Secretum Antonii characterization ('that which was afterwards called buffooning and bantering'), printed by Clark from a draft internally datable after about 1679 (outer working range c. 1678–1693; narrative ends July 1672; OED label a1672).",
       "source_publication": "Anthony Wood, The Life and Times of Anthony Wood, Antiquary, of Oxford, 1632–1695, Described by Himself, ed. Andrew Clark, Vol. I: 1632–1663 (Oxford: Printed for the Oxford Historical Society at the Clarendon Press, 1891)",
       "source_url": "https://archive.org/details/lifetimesofantho01wooduoft/page/n173/mode/1up",
       "source_archive": "Internet Archive",
-      "page_and_column": "Vol. I, p. 152 (leaf n173, under March–April 1649, marked '*' = Bodleian MS Tanner 102, part 1, 'Secretum Antonii', with 1691–1692 Ath. Oxon. marginalia in nn. 1–3); title leaf verified on leaf n6",
+      "page_and_column": "Vol. I, p. 152 (leaf n173, under March–April 1649, marked '*' = Bodleian MS Tanner 102, part 1, 'Secretum Antonii', with nn. 1–3); title leaf verified on leaf n6",
       "verbatim_quote": "*Mr. Anthony Hodges rector of Wytham in Berks (a mile distant from Cassington), would often come among these royallists at Mr. Tipping's house and there make them merry. He was a very good scholar, and fit in many respects to oblige posterity by his pen; but delighting himself in mirth, and in that which was afterwards called buffooning and bantering, could never be brought to set pen to paper for that purpose. He was the mirth of the company, and they esteem'd him their Terræ filius.",
       "masthead_date_verified": true,
       "catalog_year": 1891,
       "masthead_year": 1891,
       "linguistic_note": "Wood's explicit temporal qualifier 'in that which was afterwards called buffooning and bantering' treats bantering, n. as a post-1649 neologism and pairs it with Oxford academic-jester vocabulary ('buffooning', 'Terræ filius', the licensed satiric orator at the Oxford Act).",
-      "analysis_notes": "Red-Team Pass 2 manuscript-terminus & Trap B remediation: (1) Restored the printed 'Terræ filius' ligature on leaf n173 (replacing Pass 1's 'Terrae filius') and full title subtitle 'Described by Himself' from leaf n6; (2) Remediated Pass 1's sort_date ('1672-06-30') to '1678-01-01' after collating Clark's apparatus: first, MS Tanner 102, part 1 ('Secretum Antonii', Wood's third-person revision of BL MS Harley 5409) ends its narrative after July 6, 1672 (Vol. II, p. 249, nn. 2–3, not June 30); second, Wood's own Vol. II, p. 334 note states that 'the way of bantering' came up at Oxford in 1676 (CERT-7800-111), and footnotes 1–3 on p. 152 record Wood's marginal citations to Athenae et Fasti Oxonienses Vol. I, p. 893 (June 1691) and Vol. II, pp. 533, 637 (July 1692). OED3's 'before 1672' (a1672) baseline conflated narrative coverage with composition date.",
+      "analysis_notes": "Red-Team Pass 2 manuscript-terminus & Trap B remediation: (1) Restored the printed 'Terræ filius' ligature on leaf n173 and full title subtitle 'Described by Himself' from leaf n6; (2) Grounded composition dating on internal textual layers printed by Clark rather than later marginalia: Clark marks MS Tanner 102 text with an asterisk '*' and later additions with square brackets '[ ]' (so 'afterwards called' by itself shows only that the term post-dated 1649, and the 1691–1692 Athenae Oxonienses marginal citations in nn. 1–3 were added later and cannot date the sentence). Crucially, the Hodges sentence is starred and unbracketed, and starred, unbracketed text shortly before it states that Wood wrote to Sherlock 20 years, and to Goad 30 years, after 1649, and had published several folios—indicating that, as printed by Clark, this draft was written after about 1679 (keeping c. 1678–1693 only as the outer working range, while Bodleian MS Tanner 102 itself was not directly examined, so copying of an earlier phrase cannot be excluded). The narrative—not the writing—ends in July 1672, and OED appears to have used that narrative end for its a1672 label.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-110.93d29656c77e606c1a106a8548aa62729d79795775b091e6fe6c07093a4ef50f.webp",
+        "hosted_path": "/scans/banter/CERT-7800-110.499cd5b7bb798f4df95b96b25d01b1200b316485736274db998803e817976b5c.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Critical edition published 1891 (Oxford Historical Society) from 17th-c. Bodleian MS; US public domain."
       }
@@ -520,17 +520,17 @@
       "publication_year": 1687,
       "sort_date": "1687-01-01",
       "date_display": "1687",
-      "short_gloss": "Earliest verified contemporary printed attestation of agent-noun banterers ('Learned Banterers') alongside verbal-noun bantering in the 1687 Catholic English translation of Edmund Campion's Rationes Decem.",
+      "short_gloss": "Earliest printed attestation of agent-noun banterers ('Learned Banterers') in this ledger alongside verbal-noun bantering in the 1687 Catholic English translation of Edmund Campion's Rationes Decem.",
       "source_publication": "Edmund Campion [trans. anon.], Reasons of a Challenge Sent to the Universities of England, in Matters of Religion. By Edmund Campion, Priest of the Society of Jesus. Faithfully Translated into English. Permissu Superiorum (London: Printed for Mat. Turner, at the Sign of the Holy Lamb in High-Holbourn, 1687)",
       "source_url": "https://archive.org/details/bim_early-english-books-1641-1700_reasons-of-a-challenge_campion-edmund_1687/page/n9/mode/1up",
       "source_archive": "Internet Archive",
       "page_and_column": "First Reason ('The Holy Scripture'), p. 4 [printed '[4]', sig. B1v] (leaf n9; sig. B1r on p. [3], leaf n8); collated with 'The Second Reason' ('2. Sense of Holy Scripture'), p. 5 [printed '[5]', sig. B2r, 'neither do they make an end of Bantering'] (leaf n10) & title leaf (leaf n0)",
-      "verbatim_quote": "I submit that to my Friend Gregory Martin, who is Skilful of Languages, who will perform it more Learnedly and Accurately than I; and to others (who as I am inform'd) have it on the Anvil: I Prosecute Crimes more heinous and of a worse nature: I have found out Learned Banterers, who with rash Incursions have Invaded Gods Prerogative, and in many places have inveighed against it as Corrupt, Imperfect, False and Surreptitious.",
+      "verbatim_quote": "I submit that to my Friend Gregory Martin, who is Skilful of Languages, who will perform it more Learnedly and Accurately than I; and to others (who as I am inform'd) have it on the Anvil: I Prosecute Crimes more heinous and of a worse nature: I have found out Learned Banterers, who with rash Incursions have Invaded Gods Prerogative, and in many places have inveighed against it as Corrupt, Imperfect, False and Surreptitious:",
       "masthead_date_verified": true,
       "catalog_year": 1687,
       "masthead_year": 1687,
       "linguistic_note": "Renders Campion's 1581 academic Latin invective addressed to the Universities of Oxford and Cambridge into idiomatic 1687 English ('Learned Banterers' on p. 4; 'neither do they make an end of Bantering' on p. 5), transferring university cant directly into high theological polemic against Protestant biblical textual critics.",
-      "analysis_notes": "Red-Team Pass 2 primary-scan audit & bibliographic remediation: (1) Fixed Pass 1's hallucinated section title 'The Sacred Scripture' (an unprinted back-translation of Latin Sacra Scriptura)—leaf n5 ('The Heads of the Reasons') prints '1. Holy Scripture.' and leaf n6 (p. [1] marginal note) prints 'First Reason. The Holy Scripture.'; (2) Resolved Pass 1's inconsistent bracketed pagination ('p. [4]' vs. 'p. 5') by recording printed square-bracket page numbers and verified signatures across leaves n8–n10 (p. 4 [printed '[4]', sig. B1v] and p. 5 [printed '[5]', sig. B2r]); (3) Removed Pass 1's spurious '...' on title leaf n0 where only the author line stood between 'Matters of Religion.' and 'Faithfully Translated into English.' Because Wood's 1678 Almanac note remained in manuscript until 1892, this 1687 quarto printed by Catholic bookseller Matthew Turner under James II provides a vital contemporary print anchor for banterer, n. and bantering, n.",
+      "analysis_notes": "Red-Team Pass 2 primary-scan audit & bibliographic remediation: (1) Fixed Pass 1's unprinted section title 'The Sacred Scripture' to 'First Reason. The Holy Scripture.' (leaf n6); (2) Recorded printed square-bracket page numbers and verified signatures across leaves n8–n10 (p. 4 [printed '[4]', sig. B1v] and p. 5 [printed '[5]', sig. B2r]), preserving the printed colon after 'Surreptitious:' (followed by 'Some parts...'); (3) Removed spurious '...' on title leaf n0. Represents the earliest printed banterer in this ledger (not a first use overall: OED cites banterer from 1678 in Wood's manuscript note, and the verb and noun appear in print in 1677–1679 stage comedies).",
       "scan": {
         "hosted_path": "/scans/banter/CERT-7800-113.87eb5a46b2ac1692296802f144f4b09b061832a4a8eb2199defbc6ee879a3ed8.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -599,7 +599,7 @@
       "linguistic_note": "Nominal citation form 'Banter' treated metalinguistically alongside Restoration cant-to-colloquialisms 'Sham' and 'Wheedle' as newly minted English names of complex social modes whose semantic boundaries are fixed solely by speaker convention rather than natural standards.",
       "analysis_notes": "Primary-scan verified against the first-edition, first-issue folio (IA lockehumaneunderstanding). Title leaf (leaf n4) is anonymous with Roman imprint 'MDCXC' (copies were printed by late November and distributed in December 1689 under postdated 1690 imprint), while the Epistle Dedicatory to Thomas, Earl of Pembroke is signed 'JOHN LOCKE.' on sig. [A4r] (leaf n9; the 'Dorset-Court, 24th of May, 1689' dateline was added only in later editions). Gathering collation verified via 'Gg 2' on p. 227 (leaf n242), establishing p. 232 (leaf n247) as sig. [Gg4v]. Verbatim quote verified letter-for-letter against leaf n247.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-201.68c8376d9fe4e9a300c2916bc7b67df247861632b9e128cd35d86227c36a3293.webp",
+        "hosted_path": "/scans/banter/CERT-7800-201.d6c4f29e5e29273fbb91afbac02cf66f34afc0e907d6eafde79286d8a3d5dad6.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1690; US public domain."
       }
@@ -719,17 +719,17 @@
       "publication_year": 1698,
       "sort_date": "1698-01-01",
       "date_display": "1698",
-      "short_gloss": "Quaker leader William Penn's 1698 polemical cluster ('Banter', 'Bantering as well as Babbling', 'Men of Cant of Banter', and 'Banterers in Religion') answering Bishop Edward Wettenhall of Cork.",
+      "short_gloss": "Bishop Edward Wettenhall of Cork's 'Banter' on p. 11 is answered by William Penn on pp. 51–54 and 56 ('a Perfect Banter', 'Bantering', 'Banter', and 'Banterers in Religion').",
       "source_publication": "William Penn ['By W. Penn'], A Defence of a Paper, Entituled, Gospel-Truths, Against the Exceptions of the Bishop of Cork's Testimony (London: Printed and Sold by T. Sowle, in White-Hart-Court, in Gracious-Street, and at the Bible in Leaden-Hall-Street, 1698)",
       "source_url": "https://archive.org/details/bim_early-english-books-1641-1700_a-defence-of-a-paper-_penn-william_1698_0/page/n61/mode/1up",
       "source_archive": "Internet Archive",
-      "page_and_column": "p. 56 [printed '[56]', sig. E4v] (leaf n61); collated with pp. 50–55 [printed '[50]'–'[55]', sigs. E1v–E4r] (leaves n55–n60) & title leaf (leaf n0)",
+      "page_and_column": "p. 56 [printed '[ 56 ]', sig. [E4v]] (leaf n61); collated with Bishop Wettenhall's letter on p. 11 (leaf n16, 'This we usually call Banter'), Penn's reply on pp. 51–54 [printed '[ 51 ]'–'[ 54 ]', sigs. E2r–E3v] (leaves n56–n59), & title leaf (leaf n0)",
       "verbatim_quote": "For in the Conclusion of this Paragraph, he turns us to the Scriptures, who, in the beginning of it, makes us Unintelligible and Banterers in Religion, for Expressing Ours in the Terms of It; which may well merit the Bishop's Serious Reflection.",
       "masthead_date_verified": true,
       "catalog_year": 1698,
       "masthead_year": 1698,
-      "linguistic_note": "Across six consecutive octavo pages (pp. 50–56, gathering E) Penn deploys the entire morphological paradigm—noun Banter ('This we usually call Banter', p. 50; 'a Perfect Banter', pp. 51–52, 54), gerund Bantering ('Bantering as well as Babbling', p. 53), and plural agent noun Banterers ('Banterers in Religion', p. 56, echoing L'Estrange's 1692 collocation)—denoting evasive, unmeaning verbal mystification in doctrinal debate.",
-      "analysis_notes": "Red-Team Pass 2 primary-scan audit: clarified Pass 1's ambiguous 'p. [56]' pagination notation—unlike the unnumbered Preface leaves (leaves n3–n4, which print empty brackets '[ ]'), pages 50–56 print explicit Arabic numerals inside square brackets ('[ 50 ]' through '[ 56 ]') across gathering E (sigs. E2, E3, E4 verified on leaves n56, n58, n60, establishing leaf n61 as sig. [E4v]), and extended the collateral locus back to p. 50 (leaf n55, 'This we usually call Banter'). Confirmed verbatim fidelity of leaf n61 and Tace Sowle's 1698 Quaker press imprint on leaf n0.",
+      "linguistic_note": "The Bishop of Cork's nominal 'Banter' on p. 11 ('This we usually call Banter', leaf n16) is answered across Penn's later section on pp. 51–54 and 56 (gathering E; pp. 50 and 55 contain no token): 'a Perfect Banter' (p. 51 catchword to p. 52), 'Bantering' (p. 53), 'Banter' (p. 54), and 'Banterers in Religion' (p. 56)—splitting usage across both Anglican and Quaker controversialists.",
+      "analysis_notes": "Red-Team Pass 2 primary-scan audit: pages 50–56 (seven pages, printing Arabic numerals inside square brackets '[ 50 ]' through '[ 56 ]' across gathering E, sigs. E1v–[E4v]) contain tokens on pp. 51–52, 53, 54, and 56 (with zero forms on pp. 50 and 55), whereas 'This we usually call Banter' stands earlier on p. 11 (leaf n16) inside the Bishop of Cork's printed letter that Penn quotes and answers. Confirmed verbatim fidelity of leaf n61 and Tace Sowle's 1698 Quaker press imprint on leaf n0.",
       "scan": {
         "hosted_path": "/scans/banter/CERT-7800-117.dca0fee1dac3df4ffc013d78a04de4c2e97f22ad5e41f0186edea8ed323c521e.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -764,7 +764,7 @@
       "linguistic_note": "Captures the exact semantic bridge between deceptive underworld imposition ('pretend to impose upon me') and social teasing ('pleasant way of prating, which seems in earnest, but is in jest, a sort of ridicule'; 'expose me to the Company'), without marking the headword 'c.' (cant), signaling transitional London colloquial slang.",
       "analysis_notes": "Primary-scan verified against Wing E5 / ESTC R16132 (IA bim_early-english-books-1641-1700_a-new-dictionary-of-the-_e-b_1699_0). Title leaf (leaf n0) is undated (masthead_year: null), dated [1699] from the Term Catalogues (Arber III.108, 125). Signature 'B 4' is printed at the foot of leaf n14, col. 1, confirming sig. [B3v], col. 2 – sig. B4r, col. 1 across catchword 'upon'. Red-Team diplomatic ink fix: restored the printed comma after 'ridicule,' ('a sort of ridicule, What do you banter me?'), correcting Pass 1's silent period.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-203.9133d5ea9e2d41e0b2444f3d111a0c302d3b716f6364efdc5525383614ef2a46.webp",
+        "hosted_path": "/scans/banter/CERT-7800-203.1fe7119d31fc29ce26e9aade9730bdb933d6b00339ec4e71e6de947d76f0e670.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published c. 1699; US public domain."
       }
@@ -863,7 +863,7 @@
       "linguistic_note": "Attests the past-participial modifier 'Banter'd' in the postnominal literary-parody frame 'The Poet Banter'd' (modeled on Cotton's 'Scarronides: or, Virgile Travestie'), extending transitive 'banter' from interpersonal chaffing to mock-heroic textual travesty.",
       "analysis_notes": "Primary-scan verified against IA bim_eighteenth-century_the-poet-banterd-or-o_1702. Title leaf (leaf n0) prints A. Baldwin's 1702 imprint; locus clarification confirms that the entire verbatim_quote is printed continuously on p. 3, sig. A2r (leaf n2, bearing blackletter 'Poet Banter'd:' above the drop-cap Dedication quatrain and signature 'A 2' at foot), involving zero cross-page splicing from leaf n0.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-205.6a654ac7fc513c6cbce4354843b93dae51e4d9829b03969354d4eb7e9a21d486.webp",
+        "hosted_path": "/scans/banter/CERT-7800-205.0ff9d8fd7bf6ef1fbdfc982ebee43a1952b7bdbf8a88c3cc1d4d0ab83c107092.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1702; US public domain."
       }
@@ -929,7 +929,7 @@
       "linguistic_note": "Sociolinguistic negative control benchmarking Locke's strict register boundary: although Locke knew 'Banter' as a novel slang mode-name in Essay III.ix.7 (1690, CERT-7800-201), throughout his polite pedagogical treatise (1693 first edition through this final lifetime-revised 1705 fifth edition) he exclusively employs the French-derived polite term 'Railery' when analyzing witty conversational teasing.",
       "analysis_notes": "Red-Team record-type remediation: reclassified from 'rejected_lead' to 'contextual_evidence' ('register_negative_control'), as this is an authentic primary-source negative control (verified 0x for banter/bantering across all 401 leaves) rather than a falsified citation, while also guarding against modern secondary paraphrases that loosely render Locke's § 143 'Railery' as 'banter'. Octavo collation verified via 'R 4' on p. 247 (leaf n254), establishing pp. 254–255 as sigs. [R7v]–[R8r]; Epistle Dedicatory on leaf n6 carries the standing compositor misprint '7 March, 1690.' [recte 1692/3]. The spellings 'enterainment', 'lead', and 'were' (the last marked by an early reader's pen stroke on p. 255) are genuine 1705 Churchill press misprints preserved diplomatically.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-202.c6c4ab15210abee02db5c1a071ddd3ff7f6ae7b89bdb4fe272c755b3630cfd47.webp",
+        "hosted_path": "/scans/banter/CERT-7800-202.090c626be3de9a3b0ffe880c6745fe0974d377f63d2f59b9a966dbf3668f7962.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1705; US public domain."
       }
@@ -962,7 +962,7 @@
       "linguistic_note": "Illustrates the deceptive/imposture pole of early eighteenth-century 'Banter' in the support-verb idiom 'put a Banter upon [someone]' (syntactically parallel to 'put a Sham/Trick upon'), paired explicitly with 'Pretenders' and 'Impostors'.",
       "analysis_notes": "Primary-scan verified against the first edition (Boston Public Library William P. Trent Defoe Collection copy, IA consolidatororme1705defo; advertised 'This Day' on March 26, 1705). Octavo signature [C3v] verified via 'C' on p. [17] (leaf n26) and 'C 2' on p. [19] (leaf n28); restored square-bracketed page header '[ 22 ]' in page_and_column, extended verbatim_quote back to the clean semicolon clause boundary on line 2 of p. [22], and rebuilt Panel 1 to restore the left-clipped 'P' in Bragg's 1705 imprint.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-207.7c829653a0bcaef9c88ff3d8c5c314572edaaf5c00af8cd6009f9069b99ab04c.webp",
+        "hosted_path": "/scans/banter/CERT-7800-207.5f152897110dadf9fde7f664caebd4dd5cde0c040d91f6a4c113ef02e1fa5407.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1705; US public domain."
       }
@@ -1021,14 +1021,14 @@
       "source_url": "https://archive.org/details/sim_weekly-comedy-or-the-humours-of-a-coffee-house_1707-12-19/page/n0/mode/1up",
       "source_archive": "Internet Archive",
       "page_and_column": "p. (73), col. 1 (leaf n0; issue colophon on p. (76), col. 1 / leaf n3)",
-      "verbatim_quote": "Blunt. Who Consulted, Mr. Harlem? a Conjurer, a Figure Caster, a meer Old Woman, Mr. Horoscope has more Sense than to think there is any thing but Trick or Banter in the whole Art of Astrology. Horoscope. Good Sir, with all your fine Compliments, don't think to Banter me out of my Business: Do you say there's nothing in Astrology?",
+      "verbatim_quote": "Blunt. Who Consulted, Mr. Harlem? a Conjurer, a Figure Caster, a meer Old Woman. Mr. Horoscope has more Sense than to think there is any thing but Trick or Banter in the whole Art of Astrology. Horoscope. Good Sir, with all your fine Compliments, don't think to Banter me out of my Business: Do you say there's nothing in Astrology?",
       "masthead_date_verified": true,
       "catalog_year": 1707,
       "masthead_year": 1707,
       "linguistic_note": "Colloquial turn-taking exchange activating two distinct constructions in adjacent speeches: Blunt's uncountable noun 'Trick or Banter' ('fraudulent humbug') and Horoscope's resultative transitive verb 'Banter me out of my Business' ('ridicule or talk me out of my livelihood', printed 'Ban-ter' across a line break).",
       "analysis_notes": "Red-Team Trap A/B colophon remediation: Pass 1 fabricated '[London: Printed by J. How, in Talbot-Court, in Grace-Church-street, Friday, December 19, 1707]' by carrying over J. How's earlier imprint from Nos. 1–7 of The Humours of a Coffee-House. Inspection of all four pages of Numb. XIX (IA sim_weekly-comedy-or-the-humours-of-a-coffee-house_1707-12-19, leaves n0–n3) proves the masthead on p. (73) reads 'Friday December the 19th, 1707.' and the actual colophon on p. (76), col. 1 (leaf n3) reads 'London Printed, and Sold by most Booksellers, 1707.' Rebuilt Panel 1 to exhibit both the p. (73) masthead and the p. (76) colophon.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-208.324b25094d7c6fc003678bab8abd6afb72b797f3f93b7601e0567f44316f86e3.webp",
+        "hosted_path": "/scans/banter/CERT-7800-208.99f43052dd7bd759e979cb4b3d6a30bf7617fe6283427d9997e78bf7ef01ec30.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1707; US public domain."
       }
@@ -1061,7 +1061,7 @@
       "linguistic_note": "Reproduces Kersey's 1706 bilingual-style gloss verbatim without any language-origin abbreviation—contrasting with adjacent etymologized entries like Banquette (F.), Banleuga (O. L.), and Baptism (G.)—showing Kersey treated banter as an unetymologized vernacular coinage.",
       "analysis_notes": "Red-Team Trap A/B audit verified 1708 1st-edition title leaf (n0) and corrected leaf n67 from erroneous recto 'sig. I2r, col. 1' to half-sheet octavo verso 'sig. [I4v], col. 1' (collated directly between printed 'I' = sig. I1r on leaf n60 and printed 'K' = sig. K1r on leaf n68).",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-309.9253ae3cede6c188ec0aa1f5ac22b4dcefbb48b5be30e2492cd8e113d39c6419.webp",
+        "hosted_path": "/scans/banter/CERT-7800-309.75bd023f1b6b9e43266596acd187da2cf782c7ba809ddaab4169e10e84870a41.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1708; US public domain."
       }
@@ -1127,7 +1127,7 @@
       "linguistic_note": "Agent-noun plural 'Banterers' taxonomized as a distinct coffeehouse social type alongside 'Biters' (practitioners of the 'bite' or hoaxing sell), reinforcing the close semantic kinship between 'banter' and 'bite' in Queen Anne town slang.",
       "analysis_notes": "Primary-scan verified against the original single-sheet half-folio issue (IA sim_tatler_may-05-may-07-1709_1_12). Verified masthead date 'From Thursday May 5. to Saturday May 7. 1709.' on [p. 1] (leaf n0), single-'l' contraction 'you'l', tight comma setting 'Gamesters,Banterers,Biters,Swearers,and Twenty', and [p. 2] (leaf n1) colophon 'Sold by John Morphew near Stationers-Hall; where Advertisements are taken in.' (supplying '[London]' in brackets as place is unprinted on the sheet).",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-210.8e1614e4f1a2ec5590447587bd1fe3d070f842e5d27554827e8eccfc60941897.webp",
+        "hosted_path": "/scans/banter/CERT-7800-210.83043fcf829a03b2d26d7919c320f30bc89f7febddfd221a225eb105f56b3982.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1709; US public domain."
       }
@@ -1190,10 +1190,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1710,
       "masthead_year": 1710,
-      "linguistic_note": "Provides an explicit sociolinguistic snapshot of entrenched lexicalization by September 1710: unlike newer neologisms still 'strugling for the Vogue' (such as 'Bamboozle'), Swift concedes that 'Mobb and Banter' are already 'in Possession of it' despite prescriptive resistance, even infiltrating young clergymen's sermons alongside 'Sham', 'Bubble', and 'Bully'.",
+      "linguistic_note": "Provides a sociolinguistic snapshot of lexical spread by September 1710: Swift writes that some listed words ('Banter, Bamboozle, Country Put, and Kidney') are 'strugling for the Vogue' and others are 'in Possession of it', without assigning the listed words to either group; he separately admits failing to stop 'Mobb and Banter' and complains that young clergymen use 'Sham, Banter, Mob, Bubble, Bully' in their sermons.",
       "analysis_notes": "Primary-scan verified against the original half-sheet folio (IA sim_tatler_september-26-september-28-1710_2_230). Verified all four occurrences across the two pages ([p. 1], col. 2 'banter'd' + three tokens of 'Banter' on [p. 2], col. 1), exact spellings ('strugling', 'Mobb', 'born down'), masthead date 'From Tuesday September 26. to Thursday September 28. 1710', and Morphew colophon (with '[London]' bracketed).",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-212.fd1431485803cbf0c603e835ef28fc620b29f739b477b46b68004883d9147bef.webp",
+        "hosted_path": "/scans/banter/CERT-7800-212.19b972fdba7e17f19e5a00e6a5755b1e072bb320447de800e9c123859bfb28a6.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1710; US public domain."
       }
@@ -1226,7 +1226,7 @@
       "linguistic_note": "Cornerstone primary testimony for the Whitefriars ('Alsatia') debtors'-sanctuary origin and three-stage social trajectory of 'Banter' (bravado bullies -> livery footmen -> academic pedants such as Wotton), alongside the syncopated disyllabic gerund 'Bantring' and Swift's earlier gloss 'Peter's Banter (as he calls it in his Alsatia Phrase)' on pp. 15–16.",
       "analysis_notes": "Red-Team collational signature remediation: Pass 1 misstated pp. 22–23 as 'sigs. [B3v]–[B4r]'. Physical inspection of IA bim_eighteenth-century_an-apology-for-the-tale-_swift-jonathan_1711 proves the pamphlet is collated in fours, with 'C' printed on p. 17 (leaf n18) and 'C 2' printed on p. 19 (leaf n20), establishing pp. 22–23 as sigs. [C3v]–[C4r] and p. 24 (leaf n25, carrying the 'June 3. 1709.' subscription and 1710 'POSTSCRIPT.' answering Curll's Complete Key) as sig. [C4v]. Restored the full opening sentence ('Now, the great Part...') and verified the smudged word 'such' on the bottom line of p. 22.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-211.4787196f3796884a196d95c81132f3a1ecdebda2c762c13fb9cf09693a9a8337.webp",
+        "hosted_path": "/scans/banter/CERT-7800-211.c9bc10263ffa46ca88d1521e131bdf52520e3a7db2bd570b250825aa0f68375d.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1711; US public domain."
       }
@@ -1292,7 +1292,7 @@
       "linguistic_note": "On the very same page where col. 1 derives 'To BANDY, [Bander, F.] to make a Party at Tennis-play, to toss about; to debate, or canvass', Bailey leaves 'To BANTER' in col. 2 without an etymological bracket and fronts 'to amuse, or play upon' ahead of 'to jest or jeer'.",
       "analysis_notes": "Red-Team Trap A/B audit caught both a gathering error and Kersey quote contamination: leaf n105 is octavo-in-fours verso 'sig. [L4v], col. 2' (between printed 'L' on n98 and 'M' on n106, not 'sig. N1r'), and Bailey actually prints 'a Tickle-back, a Fish' and 'A BANTLING' (not 'a Stickle-back, a small Fish' / 'BANTLING'). Rebuilt plate also removes an undocumented 1737 Vol. II inset.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-310.dd4231b7eb062088c477823fd0664fb37cde225ae1833ba9ae1ef6d648e84f27.webp",
+        "hosted_path": "/scans/banter/CERT-7800-310.6c678c314a2a445717a237a239f4991d8e7e3931b6c926dade2400e3533d2b0a.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1721; US public domain."
       }
@@ -1389,7 +1389,7 @@
       "catalog_year": 1733,
       "masthead_year": 1733,
       "linguistic_note": "High-register institutional adoption: an Old Bailey judge deploys transitive 'do you banter the Court?' ('trifle with, mock by absurd sophistry') from the bench during a capital murder examination, proving that 'banter' had shed its Whitefriars cant stigma in formal courtroom speech by 1733.",
-      "analysis_notes": "Major Red-Team Trap A/B title-leaf discovery: visual audit of J. Wilford's Number I title page (173312050001.gif) reveals a striking compositor misprint reading 'Wednesday the 5th, Thursday the 6th, Friday the 7th, and Saturday the 8th of October [sic: December] 1733... Being the First SESSIONS in the Mayoralty of the Right Honourable Sir WILLIAM BILLERS... M,DCC,XXXIII.' That the session occurred on December 5–8, 1733 is triply proven: (1) Dec. 5, 1733 O.S. was a Wednesday (Oct. 5 was a Friday); (2) Billers's mayoralty commenced at the end of October 1733; and (3) p. (42) itself (173312050042.gif) tries offences committed 'on the 26th of October last' (col. 1) and 'Nov. 22' (col. 2).",
+      "analysis_notes": "Major Red-Team Trap A/B title-leaf discovery: visual audit of J. Wilford's Number I title page (173312050001.gif) reveals a striking compositor misprint reading 'Wednesday the 5th, Thursday the 6th, Friday the 7th, and Saturday the 8th of October [sic: December] 1733... Being the First SESSIONS in the Mayoralty of the Right Honourable Sir WILLIAM BILLERS... M,DCC,XXXIII.' That the session occurred on December 5–8, 1733 is triply proven: (1) Dec. 5, 1733 O.S. was a Wednesday (Oct. 5 was a Friday); (2) Billers's mayoralty commenced at the end of October 1733; and (3) p. (42) (173312050042.gif) tries an offence committed 'on the 26th of October last' (col. 1), while 'Nov. 22.' is partly visible on the facing p. 43, col. 1, at the end of trial 62, at the right edge of the p. (42) image (cited as partly seen on the p. 42 scan because the separate image of p. 43 was not opened).",
       "scan": {
         "hosted_path": "/scans/banter/CERT-7800-215.74e3f9cdc82fb059d6bc24d5a02150e12654b12c028c0962388e1aba2b95a25e.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -1446,18 +1446,18 @@
       "sort_date": "1734-04-24",
       "date_display": "April 24–26, 1734",
       "short_gloss": "Old Bailey street-theft witness describing a pickpocket's brazen bluff ('in a Bantering-way, Why don't you search me?').",
-      "source_publication": "The Proceedings at the Sessions of the Peace, and Oyer and Terminer, for the City of London, and County of Middlesex, Number IV [London: Printed for J. Wilford, behind the Chapter-House, near St. Paul's, April 24–26, 1734, M,DCC,XXXIV] — Trial of Percival Lowther (t17340424-10)",
+      "source_publication": "The Proceedings at the Sessions of the Peace, and Oyer and Terminer, for the City of London, and County of Middlesex, Number IV [London: Printed for J. Wilford, behind the Chapter-House, near St. Paul's, April 24–26, 1734, M,DCC,XXXIV] — Trial 11 (printed no. 11; archive ref. t17340424-10), Trial of Percival Lowther",
       "source_url": "https://www.oldbaileyonline.org/record/t17340424-10",
       "source_archive": "The Proceedings of the Old Bailey (Old Bailey Online)",
-      "page_and_column": "p. (101), sig. B, col. 2 (facsimile 173404240005.gif; Number IV title page 173404240001.gif)",
+      "page_and_column": "p. (101), sig. B, col. 2, printed trial no. 11 [archive ref. t17340424-10] (facsimile 173404240005.gif; Number IV title page 173404240001.gif)",
       "verbatim_quote": "Ann Murphey. There was a Mob about my Door, and this Gentlewoman and that Man were among them She held her Watch-chain in her Hand, and said, she had lost her Watch; and he said, in a Bantering-way, Why don't you search me? — You see I don't run away.",
       "masthead_date_verified": true,
       "catalog_year": 1734,
       "masthead_year": 1734,
       "linguistic_note": "Attests the hyphenated participial manner-adverbial 'in a Bantering-way', bridging cheeky mock-innocent chaffing and street-thief bravado ('impudently feigning jesting nonchalance to deflect suspicion after passing off a stolen watch').",
-      "analysis_notes": "Primary-scan verified against Old Bailey Number IV title leaf 173404240001.gif (Wednesday–Friday, April 24–26, 1734, 7 Geo. II, Fourth Sessions of Sir William Billers, 'M,DCC,XXXIV') and p. (101), sig. B, col. 2 (173404240005.gif). Preserved exact diplomatic spacing and punctuation of the original impression, where the period after 'among them' failed to ink cleanly across the sentence quad before 'She held'.",
+      "analysis_notes": "Primary-scan verified against Old Bailey Number IV title leaf 173404240001.gif (Wednesday–Friday, April 24–26, 1734, 7 Geo. II, Fourth Sessions of Sir William Billers, 'M,DCC,XXXIV') and p. (101), sig. B, col. 2 (173404240005.gif), where Percival Lowther's case is printed as trial no. 11 (Old Bailey Online reference t17340424-10). Preserved exact diplomatic spacing and punctuation of the original impression, where the period after 'among them' failed to ink cleanly across the sentence quad before 'She held'.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-217.4a19ef21f180d24b3b79f1369042e40d94e53b5107d69d8b1407f2ce5580a095.webp",
+        "hosted_path": "/scans/banter/CERT-7800-217.b507b172d77f579846791b35c9c42343c89deda83ee5418bb6b67a072a47a7d1.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1734; US public domain."
       }
@@ -1643,7 +1643,7 @@
       "publication_year": 1828,
       "sort_date": "1828-04-14",
       "date_display": "1828 [copyright April 14, 1828; pub. Nov. 1828]",
-      "short_gloss": "Falsified Webster 1828 Classical Greek derivation ([Gr. φεναξ, whence φενακιζω]), alongside early-nineteenth-century ameliorated definition.",
+      "short_gloss": "Unsupported Webster 1828 Classical Greek conjecture ([Gr. φεναξ, whence φενακιζω]), alongside early-nineteenth-century ameliorated definition.",
       "source_publication": "Noah Webster, An American Dictionary of the English Language, Vol. I, 1st ed. (New York: S. Converse; New Haven: Hezekiah Howe, 1828)",
       "source_url": "https://archive.org/details/americandictiona01websrich/page/n233/mode/1up",
       "source_archive": "Internet Archive",
@@ -1652,10 +1652,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1828,
       "masthead_year": 1828,
-      "linguistic_note": "Falsified classical conjecture: offline articulatory scoring confirms Greek φέναξ (PNK) and φενακίζω (PNKS) yield weak or divergent skeletons (edit distance 2) against English banter (PNTL), lacking both medial dental stop and any plausible borrowing channel into 1670s London colloquial speech. Semantically notable for defining banter as playful ('in good humor; hardly amounts to ridicule').",
+      "linguistic_note": "Unsupported classical conjecture: Greek φέναξ (PNK) and φενακίζω (PNKS) fit the sounds of English banter poorly (lacking both initial /b/ and medial dental stop /t/) and no historical route into 1670s London speech is shown, giving low confidence in Webster's proposal even though no document formally disproves it. Semantically notable for defining banter as playful ('in good humor; hardly amounts to ridicule').",
       "analysis_notes": "Red-Team Trap A/B audit verified 1828 title leaf (n8) and District of Connecticut copyright deposit on verso leaf n9 ('April 14th, 1828'), recovered quarto-in-fours signature 'sig. [18_1v], col. 2' (printed '18' stands on leaf n232 and '19' on leaf n240), confirmed BookReader leaf n233 despite 10 non-access frames, and restored printed Greek script in verbatim_quote.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-313.e5e0f9804e5d213f95a15b218a302f6a1f6e77cc370e537878f765422c0793fb.webp",
+        "hosted_path": "/scans/banter/CERT-7800-313.3468037156d6121c935dfd29fcea10213722a61a33cc4dd4482b675c3f86eb81.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1828; US public domain."
       }
@@ -1721,7 +1721,7 @@
       "linguistic_note": "Progressive catenative construction 'was bantering to run his mare against any horse' without an overt nominal addressee, broadcasting an open public dare to an entire backwoods raceground crowd for wagers in liquor, horseflesh, or bank bills.",
       "analysis_notes": "Primary-scan verified on the National Sporting Library & Museum broadsheet scan (leaf n0 engraved banner 'NEW-YORK SPIRIT OF THE TIMES. OFFICE 167 BROADWAY. SATURDAY, JULY 9, 1836. NEW SERIES—VOL. VI. No. 21.'). Blind Red-Team 100%-scale inspection of leaf n1 (p. 162, col. 1) remediated two bibliographic errors in Pass 1: (1) corrected the blackletter standing department head from 'Original Sporting Sketches.' to 'Original Sporting Varieties.'; (2) corrected the printed byline from '\"By an Eye Witness\"' to '\"BY MR. SNOOKS.\"' (the Spirit of the Times turf pseudonym of Florence, Alabama sportsman Thomas Kirkman); and (3) restored the closing clause after the em-dash ('—his horse had never run as he did not follow it.'). Antedates Thornton's 1912 American Glossary citation of Porter's 1846 Carey & Hart book reprint ('Quarter Race in Kentucky', p. 14) by 10 years.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-403.a140ab3c36ae3f74da389ec2f9353128a36f88ac049ab2197ee329844b41e555.webp",
+        "hosted_path": "/scans/banter/CERT-7800-403.c01955299fc30e67845a6ba9162a5f0785029a48d762e9a1fb8d78809f475221.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1836; US public domain."
       }
@@ -1787,7 +1787,7 @@
       "linguistic_note": "In Ch. II, p. 16 ('bantered him, crying in a gay tone... jeered Gustave. And then, as if to make amends for his rather untimely joke'), 'bantered' carries the standard 1676 Sense 1 meaning 'rallied, teased, jeered playfully', whereas Green's 1848 Sense 2 baseline ('\"Bantered.\" To dare one, to defy them, is to banter.') stood in the appended Bowery flash glossary of the 1848 New York Part I issue.",
       "analysis_notes": "Primary-scan verified on the 1849 Dublin edition (leaf n8 Roman-numeral imprint 'MDCCCXLIX'; leaf n327 p. 324 colophon 'D. Sullivan, Printer, Dublin.'). Blind Red-Team full-text audit across all 324 pages of mysteriesmiserie00bunt established a decisive stemmatic calibration: M'Glashan's Irish 1-volume reset excised Buntline's 1848 New York Part I, p. 113 flash glossary cited by Green's Dictionary of Slang as its 1848 U.S./Irish Sense 2 ('to challenge') baseline, retaining only two narrative Sense 1 tokens ('bantered him, crying in a gay tone' on p. 16 and 'in a bantering tone' later in the text). Correctly classified as contextual_evidence so the Sense 1 narrative passage on p. 16 is never conflated with Buntline's excised 1848 Part I glossary entry.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-404.1b7355d1e43e66f12ee644a9ec206b7d5649fce1432939c88c0286de5b734525.webp",
+        "hosted_path": "/scans/banter/CERT-7800-404.ae77214b10169aa484026be214f24a65dbd191aadcafda81694a8562ef2d9183.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1849; US public domain."
       }
@@ -1850,7 +1850,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1859,
       "masthead_year": 1859,
-      "linguistic_note": "Registers parallel verbal and nominal headwords with explicit regional distribution ('Southern and Western') and sporting-contest subcategorization ('to a race, a shooting-match, etc.'), illustrating the noun with frontier rifle-match idiom ('a banter on the bare ground', i.e. offhand shooting without a rest).",
+      "linguistic_note": "Registers parallel verbal and nominal headwords with explicit regional distribution ('Southern and Western') and sporting-contest subcategorization ('to a race, a shooting-match, etc.'), illustrating the noun with 'a banter on the bare ground', which Bartlett explains as 'a shooting-match'.",
       "analysis_notes": "Primary-scan verified on the 1859 2nd edition (leaf n6 Boston & London imprint '1859'; leaf n7 Rhode Island District Court 1859 copyright and 'Cambridge: Allen and Farnham, Stereotypers and Printers' imprint). Blind Red-Team audit tightened sort_date from '1859-12-31' to '1859-03-31' and date_display to '1859 [Preface: March 1859]' from Bartlett's signed Preface to the Second Edition on p. vi (leaf n11: 'J. R. B. PROVIDENCE, R. I., March, 1859.'). Cross-edition collation against Bartlett's 1848 New York 1st edition (p. 28, where 'BANQUETTE' is followed immediately by 'BARBECUE', 0x for banter) proves Bartlett added both Southern/Western entries during his 1848–1859 boundary-commission and dialect revision.",
       "scan": {
         "hosted_path": "/scans/banter/CERT-7800-405.af74a32af2fe4ddf32e38889ede339b414f972d45e8cc0b8b40c3cd752464fa8.webp",
@@ -1886,7 +1886,7 @@
       "linguistic_note": "Denominal adjective in '-y' ('banter, n.' + '-y, suffix1', OED3), coordinated with Carlyle's expressive 'slashy' ('copious, but slashy, bantery') to characterize Friedrich II's burlesque August 1740 verse-and-prose 'Voyage à Berlin' written in the style of Bachaumont and Chapelle.",
       "analysis_notes": "Primary-scan verified on Bernhard Tauchnitz's authorized 1862 Continental Copyright Edition (leaf n6 series half-title 'Collection of British Authors. Vol. 601. Frederick the Great by Thomas Carlyle. Vol. VI.'; leaf n8 dated 'Leipzig: Bernhard Tauchnitz, 1862.'), issued simultaneously in 1862 with Chapman and Hall's London Vol. III (Books XI–XIV, May 1862), which furnishes OED3's 1862 baseline quotation for bantery, adj. Every character, punctuation mark, and spaced em-dash on p. 79 (leaf n92) is verified at 100% scale.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-411.8fbf07b7688f14ce7495a357f9fdea18952538e830adea503483f74eed783610.webp",
+        "hosted_path": "/scans/banter/CERT-7800-411.af5a02ec9f5ae2aafea645a0a0013cdb1791a65d5a7a12529044c20366858314.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1862; US public domain."
       }
@@ -2072,17 +2072,17 @@
       "publication_year": 1898,
       "sort_date": "1898-06-30",
       "date_display": "1898 [Preface: June 1898]",
-      "short_gloss": "Comprehensive British, Irish, and Ulster dialect synthesis uniting Northern/Midland 'haggling about prices' with Irish nominal 'challenge' and Ulster verbal 'bantered him to box / fight'.",
+      "short_gloss": "British, Irish, and Ulster dialect dictionary entry recording Northern/Midland 'haggling about prices', noun Sense 2 'A challenge', and verb Sense 3 'To squabble, tease, taunt' ('bantered him to box me').",
       "source_publication": "Joseph Wright, ed., The English Dialect Dictionary, Vol. I: A–C (London: Henry Frowde, Amen Corner, E.C.; Oxford: 116 High Street; New York: G. P. Putnam's Sons)",
       "source_url": "https://archive.org/details/englishdialectdi01wriguoft/page/n187/mode/1up",
       "source_archive": "Internet Archive",
       "page_and_column": "pp. 158–159, p. 158 col. 2 to p. 159 col. 1, s.v. BANTER, sb. & BANTER, v. (leaf n187; contd. leaf n188; title leaf n6; Preface p. viii, leaf n13)",
-      "verbatim_quote": "BANTER, sb. Irel. Chs. [ba·ntə(r).] 1. A haggling about prices. s.Chs.1 Áh)d ŭ praat·i baan·tŭr ŭfoa·r ah kùd bringg· ŭm tŭ mi prahys [Ah'd a pratty banter afore ah could bring 'em to my price]. 2. A challenge. Ir. County cricket clubs talk of sending or receiving a banter to play a match (M.B.-S.). BANTER, v. Irel. Cum. Wm. Yks. Lan. Chs. War. Shr. Glo. Amer. [ba·ntə(r), bæ·ntə(r).] 1. To cheapen, to haggle. w.Yks.3 It's o' no use yor tryin' to banter me; Au s'll tāk' no less. War.2 [Amer. Dial. Notes (1895) 396.] 2. With prep. down. (a) To beat down in price.",
+      "verbatim_quote": "BANTER, sb. Irel. Chs. [ba·ntə(r).] 1. A haggling about prices. s.Chs.1 Ah)d ŭ praat·i baan·tŭr ŭfoa·r ah kŭd bringg· ŭm tŭ mi prahys [Ah'd a pratty banter afore ah could bring 'em to my price]. 2. A challenge. Ir. County cricket clubs talk of sending or receiving a banter to play a match (M.B.-S.). BANTER, v. Irel. Cum. Wm. Yks. Lan. Chs. War. Shr. Glo. Amer. [ba·ntə(r), bæ·ntə(r).] 1. To cheapen, to haggle. w.Yks.3 It's o' no use yor tryin' to banter me; Au s'll tāk' no less. War.2 [Amer. Dial. Notes (1895) 396.] 2. With prep. down. (a) To beat down in price.",
       "masthead_date_verified": true,
       "catalog_year": 1898,
       "masthead_year": 1898,
-      "linguistic_note": "Maps the geographic and semantic continuum across Northern/Midland England, Ireland, and America: commercial price-chaffering across Cumbria, Westmorland, Yorkshire, Lancashire, Cheshire, Warwickshire, Shropshire, and Gloucestershire ('cheapen, haggle; beat down in price'), generalized dispute-besting in South Cheshire (Sense 2b), Irish sporting-match challenges ('a banter to play a match'), and Northern Irish/Ulster transitive combat challenges on p. 159, col. 1 (Sense 3: 'n.Ir. A bantered him to box me (W.J.K.). Uls. (M.B.-S.) N.I.1 He bantered me to fight him.').",
-      "analysis_notes": "Primary-scan verified across pp. 158–159 (leaves n187–n188; Vol. I title leaf n6 dated 1898; Horace Hart Oxford University Press imprint leaf n7; IA multi-volume metadata '[1898-1905]'). Blind Red-Team audit executed four remediations: (1) restored all 12 tokens of Robert Holland's South Cheshire Glossic transcription silently dropped in Pass 1; (2) eliminated Pass 1's disallowed '...' splice by restoring the intervening West Yorkshire (w.Yks.3) and Warwickshire/American Dialect Notes (1895) lines verbatim; (3) corrected ASCII apostrophes to raised stress dots '·' in '[ba·ntə(r).]'; and (4) tightened sort_date to '1898-06-30' from Wright's signed Preface on p. viii (leaf n13: 'OXFORD, June 1898.'), while adding Sense 3 Ulster ('bantered him to box / fight') from leaf n188 to the rebuilt proof plate.",
+      "linguistic_note": "Records commercial price-chaffering across Cumbria, Westmorland, Yorkshire, Lancashire, Cheshire, Warwickshire, Shropshire, and Gloucestershire ('cheapen, haggle; beat down in price'), noun Sense 2 'A challenge' ('sending or receiving a banter to play a match'), and on p. 159, col. 1 verb Sense 3 under the heading 'To squabble, tease, taunt' ('n.Ir. A bantered him to box me (W.J.K.). Uls. (M.B.-S.) N.I.1 He bantered me to fight him.'); compiled in 1898, it documents regional coexistence rather than historical direction of sense development.",
+      "analysis_notes": "Primary-scan verified across pp. 158–159 (leaves n187–n188; Vol. I title leaf n6 dated 1898; Preface p. viii, leaf n13 signed 'OXFORD, June 1898.'). Verified plain capital 'A' in Glossic 'Ah)d' and breve in 'kŭd' on leaf n187, raised stress dots '·' in '[ba·ntə(r).]', noun Sense 2 ('A challenge'), and verb Sense 3 ('To squabble, tease, taunt') on leaf n188.",
       "scan": {
         "hosted_path": "/scans/banter/CERT-7800-408.c0ea2a91ad91f2ffddbcd34d9805e558897050a7bfa12bcf87bbcf05d6cee190.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -2105,7 +2105,7 @@
       "publication_year": 1912,
       "sort_date": "1912-12-31",
       "date_display": "1912",
-      "short_gloss": "Historical-principles Americanism entry assembling 1793–1853 U.S. quotations, preserving the 1793 Catskill swap-haggling semantic bridge alongside 1836–1853 agonistic challenge witnesses.",
+      "short_gloss": "Historical-principles Americanism entry assembling 1793–1860 U.S. quotations under 'To challenge', including 1793 and 1845 bargaining-compatible examples alongside 1836–1856 challenge witnesses.",
       "source_publication": "Richard H. Thornton, An American Glossary: Being an Attempt to Illustrate Certain Americanisms upon Historical Principles, Vol. I: A–L (London: Francis & Co., 13, Bream's Buildings, Chancery Lane, E.C.)",
       "source_url": "https://archive.org/details/americanglossary014322mbp/page/n55/mode/1up",
       "source_archive": "Internet Archive",
@@ -2114,10 +2114,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1912,
       "masthead_year": 1912,
-      "linguistic_note": "Demonstrates the exact transactional-to-agonistic semantic pivot: Thornton's 1793 'after a few minutes bantering, accepted in exchange for his wife an old horse, with nine dollars in cash to boot' (parallel to his 1845 P. P. Pratt quote 'banter the host to sell him an old straw hat' on p. 39) retains British dialectal 'chaffering, haggling over trade boot', out of which frontier swap-challenges and race-challenges ('A FAIR BANTER', May 24, 1836; 'bantering to run his mare', July 9, 1836) crystallized.",
-      "analysis_notes": "Primary-scan verified across pp. 38–39 (leaves n55–n56; Vol. I title leaf n8 dated 1912), restoring exact typography ('April 4 : from'). Blind Red-Team audit recovered the full primary text of Thornton's 1793 head-citation ('Modern Jockey Match', Catskill, Feb. 11, 1793, reprinted in the Concord Mirrour, March 18, 1793, p. 4, and Massachusetts Spy, April 4, 1793: 'telling him at the same time, that he was willing to make compensation for his loss and trouble—The husband listened to his proposal, and, after a few minutes bantering, accepted, in exchange for his wife, an old horse, and nine dollars in cash to boot, and a bridle gratis'). Because the 1793 Catskill token denotes commercial chaffering over compensation rather than an unambiguous dare, CERT-7800-401 (1821) stands as the earliest verified U.S. agonistic 'challenge' scan, while CERT-7800-402 (1835 vs. Thornton's 1840 ed.) and CERT-7800-403 (1836 vs. Thornton's 1846 ed.) upgrade Thornton's literary witnesses to first printings.",
+      "linguistic_note": "Thornton groups examples from 1793 through 1860 in date order under 'To challenge; n., a challenge': the 1793 ('after a few minutes bantering, accepted in exchange for his wife an old horse, with nine dollars in cash to boot') and 1845 ('banter the host to sell him an old straw hat', p. 39) examples are compatible with bargaining and may be related to the challenge sense, though OED records both a U.S. noun from 1787 and a verb ('to propose a deal or bargain') from 1789 and the order of development is not established.",
+      "analysis_notes": "Primary-scan verified across pp. 38–39 (leaves n55–n56; Vol. I title leaf n8 dated 1912), restoring exact typography ('April 4 : from' and 'with nine dollars in cash to boot'). Blind Red-Team audit collated Thornton's 1793 head-citation ('Modern Jockey Match', Catskill, Feb. 11, 1793, reprinted in Massachusetts Spy, April 4, 1793). Because the 1793 Catskill passage suits bargaining over compensation and Thornton simply arranged citations chronologically under 'To challenge', CERT-7800-401 (1821) stands as the earliest verified U.S. agonistic 'challenge' scan in this ledger (whereas OED cites uninspected 1787 and 1789 U.S. newspaper examples), while CERT-7800-402 (1835 vs. Thornton's 1840 ed.) and CERT-7800-403 (1836 vs. Thornton's 1846 ed.) provide first printings.",
       "scan": {
-        "hosted_path": "/scans/banter/CERT-7800-406.6d00159723f4d084add1c35ed67872bc2b61ada03d3990ca0a872b6794fb4983.webp",
+        "hosted_path": "/scans/banter/CERT-7800-406.8d687d380a534c0b4281379db861b7a584003a46dccac9763d21b771d63201f3.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1912; US public domain."
       }
@@ -2267,25 +2267,28 @@
       "human_verified_by": null,
       "human_verified_date": null,
       "external_recognition": null,
-      "publication_year": 2023,
-      "sort_date": "2023-07-01",
-      "date_display": "September 2021 [modified July 2023]",
+      "publication_year": 2021,
+      "sort_date": "2021-09-01",
+      "date_display": "September 2021",
       "short_gloss": "OED3 verbal-noun baseline entry dating bantering, n. to before 1672 in Anthony Wood and indexing the broader derivative family.",
-      "source_publication": "Oxford English Dictionary Online, s.v. 'bantering, n.' [rev. September 2021; mod. July 2023] (collated with s.v. 'banterer, n.' [mod. September 2025] & derivative span index, Oxford University Press)",
+      "source_publication": "Oxford English Dictionary Online, s.v. 'bantering, n.' [rev. September 2021] (collated with s.v. 'bantery, n.' [https://www.oed.com/dictionary/bantery_n, 1739 T. Arnold, Neues Deutsch-Englisches Wörter-Buch], s.v. 'banterer, n.' & derivative span index, Oxford University Press)",
       "source_url": "https://www.oed.com/dictionary/bantering_n",
       "source_archive": "Oxford English Dictionary",
-      "page_and_column": "Factsheet, s.v. bantering, n. (a1672–; 'bantering is formed within English, by derivation. Etymons: banter v., -ing suffix1'); collated with nearby entries bantering, adj. (1660–), banterer, n. (1678–), banteringly, adv. (1691–), & bantery, n. (1739–)",
+      "page_and_column": "Factsheet, s.v. bantering, n. (before 1672–; 'bantering is formed within English, by derivation. Etymons: banter v., -ing suffix1'); collated with separate entries bantery, n. (https://www.oed.com/dictionary/bantery_n: 1739, T. Arnold, Neues Deutsch-Englisches Wörter-Buch, 'Spott, sport, Joke, Bantery'), bantering, adj. (1660–), banterer, n. (1678–), banteringly, adv. (1691–), banteree, n. (1823–), & bantery, adj. (1862–)",
       "verbatim_quote": "The earliest known use of the noun bantering is in the late 1600s. OED's earliest evidence for bantering is from before 1672, in the writing of Anthony Wood, antiquary.",
       "masthead_date_verified": true,
-      "catalog_year": 2023,
-      "masthead_year": 2023,
-      "linguistic_note": "OED3 derives bantering, n. (verbal action noun, single sense) from banter, v. + -ing suffix1 and dates it to 'before 1672' (a1672) from Anthony Wood's autobiographical draft, while dating banterer, n. to 1678 (also in Wood), bantering, adj. to 1660 (from Bellamy), banteringly, adv. to 1691, and bantery, n. to 1739.",
-      "analysis_notes": "Red-Team Pass 2 baseline verification: Pass 1 silently jumped across OED Factsheet headings and omitted the opening sentence 'The earliest known use of the noun bantering is in the late 1600s.'; restored continuous verbatim text from oed.com/dictionary/bantering_n and anchored source_publication cleanly to the 2023 entry while retaining full derivative cross-references. Manuscript collation in CERT-7800-110 and CERT-7800-111 shows that OED's a1672 date mistakes the narrative end-date of Bodleian MS Tanner 102, part 1 (July 6, 1672) for its date of composition: Wood drafted that third-person revision retrospectively after 1676, explicitly recording in Vol. II, p. 334 that 'the way of bantering' came up at Oxford in 1676.",
+      "catalog_year": 2021,
+      "masthead_year": 2021,
+      "linguistic_note": "OED3 derives bantering, n. from banter, v. + -ing suffix1 and labels its earliest evidence 'before 1672' (a1672) in Anthony Wood, while separate OED entries date banterer, n. to 1678 (Wood), bantering, adj. to 1660 (Bellamy), banteringly, adv. to 1691, bantery, n. to 1739 (Theodor Arnold, Neues Deutsch-Englisches Wörter-Buch), banteree, n. to 1823, and bantery, adj. to 1862.",
+      "analysis_notes": "Red-Team Pass 2 baseline verification: restored continuous verbatim text from oed.com/dictionary/bantering_n and verified the separate oed.com/dictionary/bantery_n entry directly ('1739, T. Arnold, Neues Deutsch-Englisches Wörter-Buch: Spott, sport, Joke, Bantery', correcting earlier references to Arnold's Grammatica Anglicana). Internal textual collation in CERT-7800-110 indicates that OED's a1672 label appears to have used the narrative end-date of Bodleian MS Tanner 102, part 1 (July 1672) as the composition date, whereas internal references in Clark's printed draft point to writing after about 1679.",
       "scan": {
         "hosted_path": null,
         "rights_status": "post_1930_external_link_only",
         "rights_note": "Post-1930 reference linked externally."
-      }
+      },
+      "alternate_urls": [
+        "https://www.oed.com/dictionary/bantery_n"
+      ]
     },
     {
       "id": "CERT-7800-101",
@@ -2346,7 +2349,7 @@
       "catalog_year": 2026,
       "masthead_year": 2026,
       "linguistic_note": "Green divides banter, v. into Sense 1 ('to tease good-humouredly', opening with a participial adjective in L'Estrange dated 1669 followed by finite imperative banter in D'Urfey dated 1676) and Sense 2 ('(US/Irish) as ext., to challenge', opening in 1848 with Ned Buntline's Mysteries and Miseries of N.Y. I, p. 113).",
-      "analysis_notes": "Red-Team Pass 2 baseline verification against live HTML at greensdictofslang.com/entry/ydpv5si: removed spurious periods after '1669' and '1676' introduced from search-snippet formatting and restored the second sentence of Green's 1676 D'Urfey quotation ('’Tis a conceited old Scarab, and will yield us excellent sport – go play upon him a little.'), which Pass 1 had silently truncated. Crucial forensic tell: Green's 1669 quotation spells 'Buffons' with a single 'o', proving that the 1669 date derives directly from the misprinted '1669' [for 1699] third-edition title page / 1879 John Gray reprint (CERT-7800-108) rather than L'Estrange's 1692 first folio, which spells 'Buffoons' (CERT-7800-109).",
+      "analysis_notes": "Red-Team Pass 2 baseline verification against live HTML at greensdictofslang.com/entry/ydpv5si: removed spurious periods after '1669' and '1676' introduced from search-snippet formatting and restored the second sentence of Green's 1676 D'Urfey quotation ('’Tis a conceited old Scarab, and will yield us excellent sport – go play upon him a little.'), which Pass 1 had silently truncated. Crucial textual clue: Green's 1669 quotation gives fable LXXVII, p. 76 and spells 'Buffons' with a single 'o', consistent with a source carrying the misprinted 1669 title page, such as the later Gray reprint (CERT-7800-108), rather than L'Estrange's 1692 first folio, which spells 'Buffoons' (CERT-7800-109).",
       "scan": {
         "hosted_path": null,
         "rights_status": "post_1930_external_link_only",
@@ -2366,20 +2369,20 @@
       "human_verified_by": null,
       "human_verified_date": null,
       "external_recognition": null,
-      "publication_year": 2026,
-      "sort_date": "2026-06-01",
-      "date_display": "September 2021 [modified June 2026]",
+      "publication_year": 2021,
+      "sort_date": "2021-09-01",
+      "date_display": "September 2021",
       "short_gloss": "OED3 nominal baseline entry deriving banter, n. by conversion from banter, v. and sharing the misdated 1660 J. Bellamy anchor.",
-      "source_publication": "Oxford English Dictionary Online, s.v. 'banter, n.' [rev. September 2021; mod. June 2026] (Oxford University Press)",
+      "source_publication": "Oxford English Dictionary Online, s.v. 'banter, n.' [rev. September 2021] (Oxford University Press)",
       "source_url": "https://www.oed.com/dictionary/banter_n",
       "source_archive": "Oxford English Dictionary",
       "page_and_column": "Factsheet, 'What is the earliest known use of the noun banter?' & 'What is the etymology of the noun banter?' ('banter is probably formed within English, by conversion. Etymons: banter v.'; 5 senses, 3 obsolete)",
       "verbatim_quote": "The earliest known use of the noun banter is in the mid 1600s. OED's earliest evidence for banter is from 1660, in a translation by J. Bellamy. It is also recorded as a verb from the mid 1600s.",
       "masthead_date_verified": true,
-      "catalog_year": 2026,
-      "masthead_year": 2026,
-      "linguistic_note": "OED3 analyzes banter, n. (five senses, three marked obsolete) as a zero-derived conversion from banter, v., yet its 2021 revision collapsed the chronological priority of the verb over the noun by adopting the misdated 1660 Bellamy translation ('turn it all into Banter and Ridicule') as its opening nominal witness.",
-      "analysis_notes": "Red-Team Pass 2 baseline verification: removed Pass 1's silent cross-card splice between the Etymology and Earliest Known Use boxes on oed.com/dictionary/banter_n, preserving continuous verbatim prose. Removing the misdated c. 1709-1710 Bellamy octavo (CERT-7800-107) restores the true historical sequence in which verbal banter (Nov. 1676, CERT-7800-112) and participial/gerundial bantering (1676-1678, CERT-7800-110 and CERT-7800-111) precede zero-derived nominal banter ('Cut a Sham or Banter', May 1688, CERT-7800-114).",
+      "catalog_year": 2021,
+      "masthead_year": 2021,
+      "linguistic_note": "OED3 analyzes banter, n. (five senses, three marked obsolete) as probably formed within English by conversion from banter, v., yet its 2021 revision obscured the chronological priority of the verb over the noun by adopting the misdated 1660 Bellamy translation ('turn it all into Banter and Ridicule') as its opening nominal witness.",
+      "analysis_notes": "Red-Team Pass 2 baseline verification: removed Pass 1's silent cross-card splice between the Etymology and Earliest Known Use boxes on oed.com/dictionary/banter_n, preserving continuous verbatim prose (with 2021 visible on the public factsheet). Removing the misdated c. 1709–1710 Bellamy octavo (CERT-7800-107) leaves the verb about two years ahead of the noun in dated print: the noun is quoted by OED from 1679 (in D'Urfey's Squire Oldsapp, 'Impudent Rascal! what, a Banter too!') and appears in Shadwell in May 1688 (CERT-7800-114); the verb is in dated print by the 1677 quarto of Madam Fickle (CERT-7800-112, alongside 1678 Behn, Sir Patient Fancy, in OED).",
       "scan": {
         "hosted_path": null,
         "rights_status": "post_1930_external_link_only",

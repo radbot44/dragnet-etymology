@@ -5,7 +5,7 @@
   "case_number": "Case 13300",
   "target_id": "TGT-150",
   "headword": "rumpus",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-23",
   "summary_note": "Eight structured Claim Architecture v1.0 claims covering all 30 verified Case 13300 citations: open-scan recovery and ESTC 1744/1745 Old-Style calibration of John Wynter's 1744 Bath miscellany Les Badinages (20 years ahead of Etymonline's 1764 Foote baseline, 0 net new OED3 antedatings), remediation of the 1764 Foote play attribution (The Mayor of Garret, p. 43, vs. 0x in The Patron), 1768-1770 Revolutionary Boston newspaper and Massacre-trial witnesses through 1821-1845 diffusion, 1755/1806 dictionary omission bounds, Grose's 1785 unmarked slang classification and Jamieson/Wright Scots collation, balanced evaluation of expressive vs. Basel student-slang etymologies, and Trap C/D falsifications (1754 Chetwood metadata ghost, 1610 French rompus, and Varro's Latin rumpus 'vine runner').",
   "claims": [
     {
@@ -24,7 +24,7 @@
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -107,6 +107,13 @@
           "author": "chatgpt-dot-rumpus-editor",
           "summary": "Distinguish OED’s identified Wynter witness from Merriam-Webster’s unattributed first-use date; limit dating to the imprint, catalog bracket and the poem’s lower bound.",
           "content_fingerprint": "82ffe307b475ce9efe25013b302d80a2c436dbc4ec3b57829a69228a8d6adfd6"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "d315821e39da450a6d9e81dc07ff69777884891b44de172e0deb96e9ba70f900"
         }
       ],
       "reviews": [
@@ -145,7 +152,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "82ffe307b475ce9efe25013b302d80a2c436dbc4ec3b57829a69228a8d6adfd6"
+      "content_fingerprint": "d315821e39da450a6d9e81dc07ff69777884891b44de172e0deb96e9ba70f900"
     },
     {
       "id": "CLM-13300-002",
@@ -155,24 +162,24 @@
       "target_lexeme": "rumpus, n. (1764 Samuel Foote play attribution and 1764–1796 London print diffusion)",
       "case_section": "2. Remediation of the 1764 Foote Attribution and Late Eighteenth-Century London Diffusion",
       "short_label": "Falsifies 1764 Foote The Patron attribution (0x) in favor of The Mayor of Garret (p. 43) and traces 1783–1796 London diffusion",
-      "statement": "Full-text and physical-page verification across four digitized 1764 printings and the 1774 edition of Samuel Foote's comedy The Patron (CERT-13300-401, where Act III, p. 63 prints 'There has been a woundy uproar below') proves zero occurrences of rumpus, confirming that OED1's 1764 baseline (CERT-13300-104) came instead from Foote's farce The Mayor of Garret (premiered June 20, 1763; 1st ed. MDCCLXIV [1764], Act II, p. 43, sig. G2, 'Oh Major! ſuch a riot and rumpus!', CERT-13300-107), whence the noun spread into London burlesque and fiction in The Opera Rumpus (1783, CERT-13300-108), William Godwin's Caleb Williams (1794, Vol. III, p. 86, CERT-13300-109), and Mary Robinson's Angelina (1796, Vol. I, p. 188, CERT-13300-110).",
-      "rationale": "Secondary summaries shortened OED1's '1764 FOOTE Mayor of G. II. i' to '1764 (Foote)', leading target boards to confuse The Mayor of Garret with Foote's June 1764 play The Patron; direct quarto collation resolves the play attribution and establishes mainstream metropolitan currency across comedy, mock-heroic verse, and the novel by 1796.",
+      "statement": "Full-text OCR checks across four digitized 1764 copies and the 1774 edition of Samuel Foote's comedy The Patron yielded zero occurrences of rumpus and visual inspection of p. 63 of Kearsly's 1764 quarto confirms 'There has been a woundy uproar below' (CERT-13300-401), while OED1 explicitly cited Foote's farce The Mayor of Garret (premiered June 20, 1763; 1st ed. MDCCLXIV [1764], Act II, p. 43, sig. G2, 'Oh Major! ſuch a riot and rumpus!', CERT-13300-104, CERT-13300-107), after which the noun is attested across London burlesque and fiction in The Opera Rumpus (1783, CERT-13300-108), William Godwin's Caleb Williams (1794, Vol. III, p. 86, CERT-13300-109), and Mary Robinson's Angelina (1796, Vol. I, p. 188, CERT-13300-110).",
+      "rationale": "Secondary summaries shortened OED1's '1764 FOOTE Mayor of G. II. i' to '1764 (Foote)', leading target boards to confuse The Mayor of Garret with Foote's June 1764 play The Patron; quarto collation resolves the play attribution, and the 1783–1796 witnesses attest London currency across farce, mock-heroic burlesque, thieves'-den fiction, and domestic epistolary dialogue without implying a broad social-register elevation from Robinson's single paternal scolding scene.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Absence of rumpus from consulted 1764/1774 editions of Foote's The Patron, exact sig. G2 / p. 43 location in Foote's 1764 The Mayor of Garret, and 1783–1796 London print witnesses in Baldwin, Godwin, and Robinson.",
-        "does_not_establish": "Whether 'riot and rumpus' was already spoken on stage at the June 20, 1763 Haymarket premiere prior to P. Vaillant's 1764 quarto.",
+        "establishes": "Zero OCR detections of rumpus across four digitized 1764 copies and the 1774 edition of Foote's The Patron (subject to degraded microfilm OCR on two 1764 copies) plus visual confirmation of 'a woundy uproar below' on p. 63 of Kearsly's 1764 quarto, exact sig. G2 / p. 43 location in Foote's 1764 The Mayor of Garret, and 1783–1796 London print witnesses in Baldwin, Godwin, and Robinson.",
+        "does_not_establish": "Unqualified physical-ink absence across uninspected pages of degraded microfilm copies of The Patron, a general upward shift in polite social register from Robinson's single 1796 paternal outburst, or whether 'riot and rumpus' was spoken at the June 20, 1763 Haymarket premiere prior to Vaillant's 1764 quarto.",
         "remaining_uncertainty": "Inspection of the June 1763 Larpent licensing manuscript of The Mayor of Garret at the Huntington Library."
       },
       "limitations": [
-        "Negative verification of The Patron applies to the four digitized 1764 copies and 1774 edition inspected."
+        "Multi-copy negative checks of The Patron rest on full-text OCR sweeps across four digitized 1764 copies and the 1774 edition plus visual verification of p. 63 in patroncomedyinth00foot; two eighteenth-century microfilm scans exhibit degraded OCR."
       ],
       "resolution_criteria": [
         "Collate the 1763 Larpent licensing manuscript of The Mayor of Garret to test whether Foote's stage dialogue predated 1764 print by one year."
@@ -182,7 +189,7 @@
           "ref": "CERT-13300-401",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1764 G. Kearsly first edition of Foote's The Patron containing 0x rumpus (printing 'a woundy uproar below' on p. 63)."
+          "reason": "1764 G. Kearsly first edition of Foote's The Patron printing 'a woundy uproar below' on p. 63 and yielding 0 OCR hits for rumpus across four digitized 1764 copies and the 1774 edition."
         },
         {
           "ref": "CERT-13300-107",
@@ -212,7 +219,7 @@
           "ref": "CERT-13300-110",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1796 first edition of Mary Robinson's Angelina (Vol. I, p. 188) printing 'made a fine rumpus in the family!'."
+          "reason": "1796 first edition of Mary Robinson's Angelina (Vol. I, p. 188) printing 'made a fine rumpus in the family!' in an angry paternal reprimand."
         }
       ],
       "antedating_baseline": null,
@@ -225,6 +232,13 @@
           "author": "Joshua Callahan (gemini-proposer-13300)",
           "summary": "Initial v1.0 claim synthesis for CLM-13300-002 remediating the 1764 Foote play attribution and tracing 1783-1796 London diffusion.",
           "content_fingerprint": "8c5e56300c23d46327a5964b6146633653a71b675c4756c1c488f168d9d1b7d3"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "0d9c9e1db262a1ae14cbdc8df7c3fae4071b11e0ae1a2c6aca1b1d125aa6941c"
         }
       ],
       "reviews": [
@@ -263,7 +277,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "8c5e56300c23d46327a5964b6146633653a71b675c4756c1c488f168d9d1b7d3"
+      "content_fingerprint": "0d9c9e1db262a1ae14cbdc8df7c3fae4071b11e0ae1a2c6aca1b1d125aa6941c"
     },
     {
       "id": "CLM-13300-003",
@@ -273,15 +287,15 @@
       "target_lexeme": "rumpus, n. / rumpuss (transatlantic colonial Boston reception 1768–1770 and Regency-to-antebellum diffusion 1821–1845)",
       "case_section": "3. Transatlantic Colonial Transmission: Revolutionary Boston (1768–1770) to Antebellum Newsprint (1821–1845)",
       "short_label": "1768 Boston-Gazette ('without Riot or RUMPUS.') & 1770 Boston Massacre sworn depositions through 1845 rumpuss rhyme",
-      "statement": "Open archival scans confirm that rumpus crossed to colonial Boston by March 21, 1768 in The Boston-Gazette, and Country Journal (No. 677, p. [3], col. 1, 'without Riot or RUMPUS.', CERT-13300-201—exposing OED1/OED3's interpolated comma and case normalization in 'without Riot, or Rumpus', CERT-13300-104) and appears in two reports of earlier speech in the published November–December 1770 Boston Massacre trial ('the ſoldiers had made a rumpus', p. [ 22 ], CERT-13300-202; 'breeding a rumpus', p. [ 130 ], CERT-13300-203), before pairing with Regency sporting flash in Real Life in London (1821, Vol. I, p. 412, CERT-13300-204) and diffusing across antebellum U.S. newsprint in 1825 Wilmington (CERT-13300-205), 1838 Washington, D.C. ('kicked up a precious rumpus', CERT-13300-206), and 1845 Little Rock ('so din a rumpuss' rhyming with compass, CERT-13300-207).",
-      "rationale": "Finding rumpus in both Whig celebratory journalism (1768) and verbatim courtroom shorthand of oral Dock Square and King Street speech (1770) proves rapid spoken naturalization in British North America well ahead of American dictionary recognition, while the 1845 Arkansas couplet fixes unstressed /əs/ phonology for the double-s variant rumpuss.",
+      "statement": "Open archival scans confirm that rumpus crossed to colonial Boston by March 21, 1768 in The Boston-Gazette, and Country Journal (No. 677, p. [3], col. 1, 'without Riot or RUMPUS.', CERT-13300-201—exposing OED1's interpolated comma in 'without Riot, or Rumpus', CERT-13300-104) and appears in witnesses' November–December 1770 trial recollections of March 5 speech in the published Boston Massacre trial (block-maker James Brewer on Nov. 28, 'the ſoldiers had made a rumpus', p. [ 22 ], CERT-13300-202; carpenter Theodore Bliss on Dec. 1, 'breeding a rumpus', p. [ 130 ], CERT-13300-203), before pairing with Regency sporting flash in Real Life in London (1821, Vol. I, p. 412, CERT-13300-204) and appearing in U.S. newsprint in 1825 Wilmington (p. [2], col. 3, CERT-13300-205), an 1838 Washington, D.C. reprint 'From the Metropolitan Magazine' (London, Nov. 1837, by W. N. Glascock; 'kicked up a precious rumpus', p. [4], col. 3, CERT-13300-206), and 1845 Little Rock ('so din a rumpuss' rhyming with compass, CERT-13300-207).",
+      "rationale": "The 1768–1770 records attest 1768 Boston Whig journalism and unglossed courtroom intelligibility in witnesses' Nov.–Dec. 1770 recollections of March 5 speech (James Brewer on Nov. 28, Theodore Bliss on Dec. 1, and Samuel Gray quoted on p. [ 173 ]), though two trial recollections cannot measure the speed or social breadth of colonial adoption; the 1838 Washington Native American item attests U.S. newspaper reprinting of a November 1837 London Metropolitan Magazine sketch rather than indigenous American coinage; and the 1845 Arkansas couplet rhyme is consistent with initial stress, a reduced second vowel, and final /s/, though one rhyme cannot fix exact vowel quality.",
       "type": "attestation",
       "assessment": "supported",
       "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -312,13 +326,13 @@
           "ref": "CERT-13300-202",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1770 Boston Massacre trial (J. Fleeming, p. [ 22 ]) recording James Brewer's sworn testimony 'that the ſoldiers had made a rumpus'."
+          "reason": "1770 Boston Massacre trial (J. Fleeming, p. [ 22 ]) recording block-maker James Brewer's Nov. 28, 1770 testimony 'that the ſoldiers had made a rumpus'."
         },
         {
           "ref": "CERT-13300-203",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1770 Boston Massacre trial (J. Fleeming, p. [ 130 ]) recording sworn testimony 'breeding a rumpus'."
+          "reason": "1770 Boston Massacre trial (J. Fleeming, p. [ 130 ]) recording carpenter Theodore Bliss's Dec. 1, 1770 testimony 'breeding a rumpus' (alongside p. [ 173 ] quoting Samuel Gray)."
         },
         {
           "ref": "CERT-13300-204",
@@ -330,13 +344,13 @@
           "ref": "CERT-13300-205",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "September 30, 1825 Wilmington American Watchman (p. [2], col. 4), earliest verified American Stories corpus hit ('making a rumpus')."
+          "reason": "September 30, 1825 Wilmington American Watchman (p. [2], col. 3), earliest verified match returned within the bounded RE2 sweep of the American Stories dataset ('making a rumpus')."
         },
         {
           "ref": "CERT-13300-206",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "March 3, 1838 Washington Native American (p. [4], col. 3) printing 'nearly kicked up a precious rumpus among the dons'."
+          "reason": "March 3, 1838 Washington Native American (p. [4], col. 3, item opening col. 1 credited 'From the Metropolitan Magazine', reprinting W. N. Glascock's Nov. 1837 London sketch) printing 'nearly kicked up a precious rumpus among the dons'."
         },
         {
           "ref": "CERT-13300-207",
@@ -362,6 +376,13 @@
           "author": "chatgpt-dot-rumpus-editor",
           "summary": "Distinguish reported speech in printed trial proceedings from independent spontaneous courtroom uses.",
           "content_fingerprint": "5aada9df56f36e64556a37ccbc295b1766f6e99ee807316631937448dc6ed579"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "fba56938b08cdf0d787a791fbec07202133ff53303596cf2f9408641dd766a74"
         }
       ],
       "reviews": [
@@ -403,7 +424,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "5aada9df56f36e64556a37ccbc295b1766f6e99ee807316631937448dc6ed579"
+      "content_fingerprint": "fba56938b08cdf0d787a791fbec07202133ff53303596cf2f9408641dd766a74"
     },
     {
       "id": "CLM-13300-004",
@@ -413,15 +434,15 @@
       "target_lexeme": "rumpus, n. (1755 Johnson and 1806 Webster negative dictionary controls and pre-1744 corpus bounds)",
       "case_section": "4. Lexicographical Codification, Cant-Tag Controls, and Dialectal Distribution (1755–1905)",
       "short_label": "Zero entries in Johnson (1755) and Webster (1806) and zero pre-1744 English hits across bounded dirty-OCR sweeps",
-      "statement": "Direct alphabetical-column inspection confirms that rumpus is entirely absent from both Samuel Johnson's first-edition Dictionary of the English Language (April 15, 1755, Vol. II, sig. 13C2v, stepping directly from RU'MPLE to To RUN, CERT-13300-301) and Noah Webster's Compendious Dictionary of the English Language (1806, p. 262, col. 2, stepping from Rump and Rum\"ple to Run, CERT-13300-304), matching negative pre-1744 variant sweeps across BigQuery candidate_hits_cache, bounded early American Stories windows, Internet Archive pre-1744 English imprints, and pre-Grose cant glossaries.",
-      "rationale": "Prescriptive omission in 1755 London (11 years after Wynter) and 1806 New Haven (38 years after the Boston-Gazette) demonstrates that standard lexicographers excluded rumpus as low or colloquial speech throughout its first six decades in print.",
+      "statement": "Direct alphabetical-column inspection confirms that rumpus is absent from Samuel Johnson's first-edition Dictionary of the English Language (1755 [published April 15, 1755], Vol. II, sig. 22E1r, stepping directly from RU´MPLE to To RUN, CERT-13300-301) and Noah Webster's Compendious Dictionary of the English Language (1806, p. 262, col. 2, stepping from Rump and Rum\"ple to Run, CERT-13300-304), alongside zero verified pre-1744 English hits in documented sweeps of BigQuery candidate_hits_cache (1473–1930), Old Bailey Proceedings Online (1674–1790), date-filtered Internet Archive full-text queries under the seven listed variants, and searched pre-1785 cant lexicons (B. E. c. 1699; New Canting Dictionary 1725).",
+      "rationale": "Alphabetical progression from rumple to run establishes non-inclusion of rumpus in Johnson's 1755 and Webster's 1806 general dictionaries (as well as Ash 1775 and Webster 1828) without establishing whether the compilers knew and deliberately excluded the word, while bounded dirty-OCR and lexicon sweeps locate no pre-1744 English print witness within searched open repositories.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -430,7 +451,7 @@
         "remaining_uncertainty": "Unindexed pre-1744 manuscript diaries, personal letters, and paywalled Burney newspaper issues."
       },
       "limitations": [
-        "Normative eighteenth- and early nineteenth-century general dictionaries routinely omitted colloquialisms, so dictionary absence bounds register acceptance rather than spoken existence."
+        "Alphabetical non-inclusion in eighteenth- and early nineteenth-century general dictionaries records absence from those lexicons without proving deliberate prescriptive rejection, and pre-1744 negative corpus checks remain subject to dirty-OCR degradation and unsearched paywalled corpora (Burney Collection newspapers, ECCO, and Readex)."
       ],
       "resolution_criteria": [
         "Sweep British Library Burney Collection newspapers (1700–1744) under long-s dirty-OCR variants (rumpus, Rumpvs, rumpuss, rompus)."
@@ -440,7 +461,7 @@
           "ref": "CERT-13300-301",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Johnson's April 15, 1755 Dictionary (Vol. II, sig. 13C2v, leaf 582) stepping directly from RU'MPLE to To RUN."
+          "reason": "Johnson's 1755 Dictionary (published April 15, 1755, Vol. II, sig. 22E1r, leaf 582) stepping directly from RU´MPLE to To RUN with intact margins."
         },
         {
           "ref": "CERT-13300-304",
@@ -451,9 +472,9 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": {
-        "corpus_identity": "Samuel Johnson's Dictionary (1755 1st ed.), Noah Webster's Compendious Dictionary (1806), DRAgNEt BigQuery candidate_hits_cache, bounded American Stories windows (1774–1830), and Internet Archive pre-1744 English books and cant lexicons",
+        "corpus_identity": "Samuel Johnson's Dictionary (1755 1st ed., Vol. II, sig. 22E1r), Noah Webster's Compendious Dictionary (1806, p. 262), DRAgNEt BigQuery candidate_hits_cache (1473–1930), Old Bailey Proceedings Online (1674–1790), date-filtered Internet Archive pre-1744 full-text queries, and named cant lexicons (B. E., A New Dictionary of the Terms Ancient and Modern of the Canting Crew, c. 1699; A New Canting Dictionary, 1725)",
         "search_date": "2026-12-19",
-        "search_period": "1600–1743 (pre-Wynter open books & tracts) and 1755–1806 (normative British & American dictionaries)",
+        "search_period": "1473–1743 (pre-Wynter open corpus and cant-lexicon sweeps) and 1755–1806 (general British & American dictionaries)",
         "query_terms": [
           "rumpus",
           "rumpuss",
@@ -463,10 +484,10 @@
           "rumpis",
           "rumption"
         ],
-        "search_method": "Direct visual inspection of alphabetical RUM–RUN dictionary columns paired with RE2 dirty-OCR regex sweeps and provider-native Internet Archive date-filtered queries.",
-        "corpus_coverage": "Complete RUM–RUN alphabetical spans in Johnson (1755) and Webster (1806), complete candidate_hits_cache for TGT-150, bounded pre-1830 American Stories partitions, and open-access pre-1744 Internet Archive texts.",
+        "search_method": "Direct visual inspection of alphabetical RUM–RUN dictionary columns paired with RE2 dirty-OCR regex sweeps across candidate_hits_cache, Old Bailey Proceedings Online queries, and provider-native date-filtered Internet Archive full-text searches.",
+        "corpus_coverage": "Complete RUM–RUN alphabetical spans in Johnson (1755, Vol. II, sig. 22E1r) and Webster (1806, p. 262), candidate_hits_cache (1473–1930) for TGT-150, Old Bailey Proceedings Online (1674–1790), B. E. (c. 1699) and New Canting Dictionary (1725), and indexed open-access pre-1744 Internet Archive texts.",
         "known_limitations": [
-          "Paywalled Burney Collection newspapers (1700–1744) and unindexed manuscript correspondence were not directly searchable from open archives."
+          "Eighteenth-century dirty-OCR degradation can obscure occurrences in uncollated scans, and paywalled Burney Collection newspapers, ECCO, Readex America's Historical Newspapers, and unindexed manuscript correspondence were not searched."
         ],
         "qualifying_results_count": 0
       },
@@ -478,6 +499,13 @@
           "author": "Joshua Callahan (gemini-proposer-13300)",
           "summary": "Initial v1.0 claim synthesis for CLM-13300-004 recording 1755/1806 dictionary omission controls and pre-1744 negative search bounds.",
           "content_fingerprint": "c5df81c6a6d341da060cf7e79217b42685fcdf2f20db17312ad713c0105ae12a"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "4ae64e66cc82792d0deaa07f845bd8d32cddd7744aad5be5740b700da60d18aa"
         }
       ],
       "reviews": [
@@ -507,7 +535,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "c5df81c6a6d341da060cf7e79217b42685fcdf2f20db17312ad713c0105ae12a"
+      "content_fingerprint": "4ae64e66cc82792d0deaa07f845bd8d32cddd7744aad5be5740b700da60d18aa"
     },
     {
       "id": "CLM-13300-005",
@@ -516,35 +544,35 @@
       "headword": "rumpus",
       "target_lexeme": "rumpus, n., adj., & v. / rumption, n. (Grose 1785 slang register and Jamieson 1825/1846 -> Wright 1905 dialectal lineage)",
       "case_section": "4. Lexicographical Codification, Cant-Tag Controls, and Dialectal Distribution (1755–1905)",
-      "short_label": "Grose (1785) classifies RUMPUS as unmarked vulgar slang (not thieves' cant), and Jamieson (1825/1846) enters only nouns ahead of Wright (1905)",
-      "statement": "First-edition scans of Francis Grose's A Classical Dictionary of the Vulgar Tongue (1785) verify both 'RUMPUS, a riot, quarrel, or confuſion.' on leaf 172 (CERT-13300-302, misread in raw OCR as 'Rumpvs')—deliberately omitting the '(cant)' label attached to flanking RUM PRANCER, RUM QUIDDS, and RUM RUFF PECK—and the somatic idiom 'there is a rumpus among my chitterlins' on leaf 47 (CERT-13300-303), while collation of John Jamieson's Scottish Dictionary (1825 Supplement / 1846 Johnstone ed., p. 550, col. 1, CERT-13300-305) against Joseph Wright's English Dialect Dictionary (1905, Vol. V, p. 183, CERT-13300-306) proves that Jamieson originally entered only substantive RUMPUS, s. and RUMPTION, s. (Roxburghshire), so Wright's 'Cld. (Jam.)' verbal citation reflects Donaldson's 1882 revision rather than pre-1839 Scots print.",
-      "rationale": "Grose's selective '(cant)' tagging distinguishes underworld argot from general colloquialisms on the same page, ruling out an underworld-cant origin for rumpus, while checking Jamieson's 1825/1846 columns prevents misreading Wright's 'Jam.' abbreviation as a pre-1839 verbal antedating of Thomas Hood.",
+      "short_label": "Grose (1785, sig. [U4r]) leaves RUMPUS unmarked for cant, and Jamieson (1808 0x; 1825/1846 nouns only) precedes Donaldson's 1882 bracketed verb entry",
+      "statement": "First-edition scans of Francis Grose's A Classical Dictionary of the Vulgar Tongue (1785) verify both 'RUMPUS, a riot, quarrel, or confuſion.' on sig. [U4r] (leaf 172, CERT-13300-302, misread in raw OCR as 'Rumpvs')—omitting the '(cant)' label attached to neighboring RUM PRANCER, RUM QUIDDS, and RUM RUFF PECK, though Grose's '(cant)' tagging on leaves 170–172 is selective—and 'there is a rumpus among my chitterlins' on leaf 47 (CERT-13300-303), while direct collation of John Jamieson's 1808 1st edition (Vol. II, leaf n331, 0x rumption/rumpus), Johnstone's 1846 abridgment (p. 550, col. 1, CERT-13300-305), and Longmuir & Donaldson's 1882 New Edition (Vol. IV, p. [78], leaf n98) against Joseph Wright's English Dialect Dictionary (1905, Vol. V, p. 183, CERT-13300-306) proves that Jamieson's 1825 Supplement entered only unbracketed nouns RUMPTION, s. and RUMPUS, s. (Roxburghshire) whereas Donaldson added square-bracketed '[To RUMPUS, v. n. ... Clydes., Banffs.]' without a dated quotation in 1882.",
+      "rationale": "Grose's unmarked 1785 entry shows he did not tag RUMPUS cant beside marked neighbors (providing local evidence corroborated by absence from searched pre-1785 cant glossaries, though selective tagging leaves compounds such as RUM BUBBER and RUM COVE unmarked and cannot by itself rule out cant origin), while collating Jamieson 1808 and Longmuir-Donaldson 1882 directly proves Wright's 'Cld. (JAM.)' verbal citation indexes Donaldson's 1882 undated addition (and 'Bnff.¹' indexes Gregor 1866) rather than pre-1839 Scots print.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 50,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Unmarked colloquial-slang status of RUMPUS in Grose (1785), presence of Grose's CHITTERLINS cross-entry, substantive-only Roxburghshire entries in Jamieson (1825/1846), and Scottish/Pembrokeshire/Surrey distribution in Wright (1905).",
-        "does_not_establish": "Exact year when Clydesdale verbal to rumpus entered spoken Scots prior to Donaldson's 1879–1882 Jamieson revision.",
-        "remaining_uncertainty": "Inspection of Donaldson's 1882 Supplement volume for any dated Clydesdale quotation supporting Wright's verbal sub-entry."
+        "establishes": "Unmarked entry for RUMPUS on sig. [U4r] (leaf 172) and CHITTERLINS cross-entry on leaf 47 in Grose (1785), absence of rumption/rumpus in Jamieson (1808 Vol. II, leaf n331), unbracketed noun-only Roxburghshire entries in Jamieson's 1825 Supplement (verified via 1846 p. 550 and 1882 Vol. IV p. [78]), Donaldson's 1882 square-bracketed undated verbal addition '[To RUMPUS, v. n. ... Clydes., Banffs.]', and Scottish/Pembrokeshire/Surrey distribution in Wright (1905).",
+        "does_not_establish": "Standalone exclusion of a cant origin from Grose's selective '(cant)' labels alone, or the exact year verbal to rumpus entered spoken Scots prior to Gregor (1866) and Donaldson (1882).",
+        "remaining_uncertainty": "Direct scan inspection of a standalone 1825 two-volume Jamieson Supplement printing (text already verified via its unbracketed incorporation in Longmuir & Donaldson 1882 alongside Johnstone 1846)."
       },
       "limitations": [
-        "Johnstone's 1846 edition preserves Jamieson's 1825 Supplement headwords and etymologies in abridged form without full illustrative quotations."
+        "Grose's 1785 '(cant)' labels on leaves 170–172 are selective (omitted on RUM BUBBER, RUM COVE, RUM DUBBER, and RUM SNITCH), and Jamieson's 1825 Supplement text was verified through Johnstone's 1846 abridgment and its unbracketed incorporation in Longmuir & Donaldson's 1882 New Edition (per Vol. I's 1879 Preface)."
       ],
       "resolution_criteria": [
-        "Inspect the original 1825 two-volume Jamieson Supplement and Donaldson's 1882 Supplement side by side."
+        "Locate dated pre-1866 Scottish regional print or manuscript witnesses of verbal to rumpus in Banffshire or Clydesdale."
       ],
       "evidence": [
         {
           "ref": "CERT-13300-302",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Grose's 1785 1st ed. leaf 172 contrasting unmarked RUMPUS with flanking '(cant)' RUM compounds."
+          "reason": "Grose's 1785 1st ed. sig. [U4r] (leaf 172) leaving RUMPUS unmarked beside '(cant)' neighbors (within selectively tagged RUM-* pages)."
         },
         {
           "ref": "CERT-13300-303",
@@ -556,19 +584,25 @@
           "ref": "CERT-13300-305",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Jamieson/Johnstone 1846 p. 550 col. 1 recording only nouns RUMPTION, s. and RUMPUS, s. (Roxb.)."
+          "reason": "Jamieson/Johnstone 1846 p. 550 col. 1 recording nouns RUMPTION, s. and RUMPUS, s. (Roxb.), collated with Jamieson 1808 Vol. II leaf n331 (0x) and Longmuir-Donaldson 1882 Vol. IV p. [78] leaf n98 ('[To RUMPUS, v. n. ... Clydes., Banffs.]')."
         },
         {
           "ref": "CERT-13300-306",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Wright's 1905 EDD Vol. V p. 183 synthesizing RUMPUS, sb., adj. and v. across Sc., Pem. ('rumpuss'), and Sur."
+          "reason": "Wright's 1905 EDD Vol. V p. 183 synthesizing RUMPUS, sb., adj. and v. across Sc. ('Bnff.¹' = Gregor 1866; 'Cld. (JAM.)' = Donaldson 1882), Pem. ('rumpuss'), and Sur."
         },
         {
           "ref": "CERT-13300-102",
           "relationship": "contextualizes",
           "directness": "contextual",
-          "reason": "OED Online baselines for rumption, n. (1802) and rumpus, v. (1839)."
+          "reason": "OED Online baselines for rumption, n. (1802, Sporting Magazine Vol. XX p. 312) and rumpus, v. (1839, Hood's Own p. 174)."
+        },
+        {
+          "ref": "CERT-13300-104",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "OED1 (1910) Vol. VIII, Pt. I, p. 893 baseline citations for Rumption (1802) and Rumpus, v. (1839 Thomas Hood)."
         }
       ],
       "antedating_baseline": null,
@@ -581,6 +615,13 @@
           "author": "Joshua Callahan (gemini-proposer-13300)",
           "summary": "Initial v1.0 claim synthesis for CLM-13300-005 analyzing Grose's 1785 cant-tag contrast and Jamieson/Wright dialectal lineage.",
           "content_fingerprint": "3bc2b576fe48d3f88f70f4275647e037d30516974b38ca9cde7e6a10b4154ae2"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "7405bb90bac1ab56febbffe34e0d0d0b370b0942b935ba4a8470550d3e606352"
         }
       ],
       "reviews": [
@@ -617,7 +658,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "3bc2b576fe48d3f88f70f4275647e037d30516974b38ca9cde7e6a10b4154ae2"
+      "content_fingerprint": "7405bb90bac1ab56febbffe34e0d0d0b370b0942b935ba4a8470550d3e606352"
     },
     {
       "id": "CLM-13300-006",
@@ -631,11 +672,11 @@
       "rationale": "Because an expressive coinage by nature leaves no single bilingual translation slip, positive proof of arbitrary creation cannot reach documentary certainty; however, chronological and phonological tests decisively eliminate rumbustious (33+ years too late), anatomical rump, French rompue, and unbridged robustious while flagging Weekley's Basel comparison as an uncorroborated typological parallel.",
       "type": "derivation",
       "assessment": "inconclusive",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -709,6 +750,13 @@
           "author": "Joshua Callahan (gemini-proposer-13300)",
           "summary": "Initial v1.0 claim synthesis for CLM-13300-006 evaluating expressive, rumbullion/romp, Basel student-slang, and folk-etymological hypotheses.",
           "content_fingerprint": "a7d49f9f7277cc8693b1c3b5d598e470d4af8eda4131a4d51b3f9fc4f75cc536"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "0a848e7325f169ee446e40aff37d3c5181c47cccf0b17fc284442cf82ceead1e"
         }
       ],
       "reviews": [
@@ -751,7 +799,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "a7d49f9f7277cc8693b1c3b5d598e470d4af8eda4131a4d51b3f9fc4f75cc536"
+      "content_fingerprint": "0a848e7325f169ee446e40aff37d3c5181c47cccf0b17fc284442cf82ceead1e"
     },
     {
       "id": "CLM-13300-007",
@@ -760,25 +808,25 @@
       "headword": "rumpus",
       "target_lexeme": "rumpus, n. (falsification of spurious 1754 Dublin Chetwood ghost hit, Trap D)",
       "case_section": "6. Falsified Pre-1744 Leads, Metadata Ghost Links, and Cross-Language Homographs (Traps C and D)",
-      "short_label": "Refutes spurious 1754 W. R. Chetwood Dublin search hit (0x in 134,615 words; microfilm metadata link to 1783 Opera Rumpus)",
-      "statement": "Programmatic full-text verification of all 134,615 words and title-page inspection of W. R. Chetwood's The Voyages, Travels and Adventures, of William Owen Gwin Vaughan, Esq; (Dublin, 1754, CERT-13300-402) prove zero occurrences of rumpus or any variant in the text, exposing the repository hit as an Internet Archive microfilm-reel neighbor-item metadata reference to R. Baldwin's 1783 quarto The Opera Rumpus (CERT-13300-108).",
+      "short_label": "How the 1783 Opera Rumpus became attached to a 1754 Dublin search result",
+      "statement": "Inspection of the Internet Archive item metadata JSON and title leaf 0 of W. R. Chetwood's The Voyages, Travels and Adventures, of William Owen Gwin Vaughan, Esq; (Dublin, 1754, CERT-13300-402) confirms that repository keyword searches match canister IA40313306-01's item-level 'next item' metadata link to R. Baldwin's 1783 quarto The Opera Rumpus (CERT-13300-108), while full-text dirty-OCR scanning across the 322-image microfilm OCR stream (134,615 words) returned zero matches (subject to eighteenth-century microfilm OCR limits).",
       "rationale": "Eighteenth-century microfilm reels digitized in bulk frequently embed neighbor-tract catalog titles in item-level metadata; auditing the full _djvu.txt stream prevents promoting a spurious 1754 Irish witness.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Complete absence of rumpus across the 134,615-word digitized 1754 Dublin edition of Chetwood's William Owen Gwin Vaughan.",
-        "does_not_establish": "Absence from every other eighteenth-century Chetwood work not included in the digitized volume.",
-        "remaining_uncertainty": "None regarding the falsified 1754 Vaughan item."
+        "establishes": "Presence of 'bim_eighteenth-century_the-opera-rumpus-or-th_1783' in the IA40313306-01 next-item metadata field and HTML description link on the 1754 Dublin Chetwood item, and zero detections of rumpus variants across its 134,615-word (322-image) Tesseract microfilm OCR stream.",
+        "does_not_establish": "Visual leaf-by-leaf physical-ink verification across all 322 microfilm images or absence from other Chetwood works.",
+        "remaining_uncertainty": "Automated Tesseract ('-l Fraktur+enm') microfilm OCR limitations on uninspected interior leaves of the 1754 Dublin octavo."
       },
       "limitations": [
-        "Applies specifically to the 1754 Dublin W. R. Chetwood edition surfaced by Internet Archive search indexing."
+        "Negative check of the 322-page 1754 Dublin volume rests on title-leaf inspection plus programmatic dirty-OCR scanning of the 134,615-word Tesseract ('-l Fraktur+enm') microfilm OCR stream rather than visual leaf-by-leaf reading."
       ],
       "resolution_criteria": [
         "Closed; ghost hit fully accounted for by microfilm reel neighbor metadata."
@@ -788,13 +836,13 @@
           "ref": "CERT-13300-402",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1754 Dublin W. R. Chetwood imprint leaf of William Owen Gwin Vaughan verified at 0x rumpus across 134,615 words."
+          "reason": "1754 Dublin W. R. Chetwood item (reel IA40313306-01) carrying next-item metadata pointer to 1783 The Opera Rumpus and returning 0 hits across 134,615 words of 322-image microfilm OCR."
         },
         {
           "ref": "CERT-13300-108",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "1783 London R. Baldwin quarto The Opera Rumpus whose title supplied the neighboring microfilm metadata token."
+          "reason": "1783 London R. Baldwin quarto The Opera Rumpus linked in canister IA40313306-01's next-item metadata."
         }
       ],
       "antedating_baseline": null,
@@ -807,6 +855,13 @@
           "author": "Joshua Callahan (gemini-proposer-13300)",
           "summary": "Initial v1.0 claim synthesis for CLM-13300-007 falsifying the 1754 Dublin Chetwood microfilm metadata ghost hit.",
           "content_fingerprint": "f4aeeb5b88878dc98281585b06b96de685622b1776646f8cabb537f9916b7eed"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "9e54371e26cb3716acb5807f0060adfacbb1179e158942526e88ee5538e85fe2"
         }
       ],
       "reviews": [
@@ -836,7 +891,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "f4aeeb5b88878dc98281585b06b96de685622b1776646f8cabb537f9916b7eed"
+      "content_fingerprint": "9e54371e26cb3716acb5807f0060adfacbb1179e158942526e88ee5538e85fe2"
     },
     {
       "id": "CLM-13300-008",
@@ -850,11 +905,11 @@
       "rationale": "Automated search engines and LLM etymology summaries frequently conflate identical seven- or six-letter Latin and French strings (rumpus, rompus) with English slang; explicit Trap C quarantine prevents false pre-1744 Romance or Classical derivations.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 80,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -892,6 +947,13 @@
           "author": "Joshua Callahan (gemini-proposer-13300)",
           "summary": "Initial v1.0 claim synthesis for CLM-13300-008 quarantining 1610 French rompus and Classical Latin rumpus ('vine runner') under Trap C.",
           "content_fingerprint": "5f43643a702c59586ebc7c3d3505a9b77913f7ea619829980a76690064ab7718"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "76e29072fe06ed6af25a296b95de762dd205f579a4e75411ba160a5931b55d14"
         }
       ],
       "reviews": [
@@ -922,7 +984,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "5f43643a702c59586ebc7c3d3505a9b77913f7ea619829980a76690064ab7718"
+      "content_fingerprint": "76e29072fe06ed6af25a296b95de762dd205f579a4e75411ba160a5931b55d14"
     }
   ]
 }

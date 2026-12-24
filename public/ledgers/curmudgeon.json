@@ -6,7 +6,7 @@
   "headword": "curmudgeon",
   "publication_status": "working_paper",
   "publication_status_note": "Open working paper; primary-source citations and composite proof scans verified through DRAgNEt two-pass Proposer and Red-Team audit.",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-23",
   "prior_art_baselines": {
     "target_id": "TGT-048",
     "headword": "curmudgeon",
@@ -141,7 +141,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1530,
       "masthead_year": 1530,
-      "linguistic_note": "Documents the alphabetical Cur- nominal cluster in early sixteenth-century London English (Curlewe, Curlydnesse, Curnell, Currage, Currar, Curre dogge, Curryar, Curryfauell), proving that while compound Curre dogge and dissimilated Curryfauell were fully lexicalized by 1530, curmudgeon had not yet entered Tudor bilingual lexicography.",
+      "linguistic_note": "Documents the alphabetical Cur- nominal cluster in early sixteenth-century London English (Curlewe, Curlydnesse, Curnell, Currage, Currar, Curre dogge, Curryar, Curryfauell), showing that while compound Curre dogge and dissimilated Curryfauell were lexicalized by 1530, curmudgeon is absent from Palsgrave's 1530 English-French table of substantives.",
       "analysis_notes": "Blind Red-Team pass verified title leaf n0 ('Anno uerbi incarnati. M.D.XXX.'), colophon leaf n1093 col. 2 ('The impryntyng fynysshed by Iohan Haukyns the .xviii. daye of Iuly. The yere of our lorde god M.CCCCC. and .xxx.'), and target leaf n198 ('The table of substantyues. Fo. xxviii.'). Caught and remediated three errors: (1) Gathering signature corrected from false unbracketed 'sig. E4r' to 'sig. [D4r]' — physical collation of Book III shows leaf n192 (Fo. xxv.) signed 'D', n194 signed 'D.ii.', n196 signed 'D.iii.', and n198 unsigned [D4r] in a six-leaf folio gathering; (2) French gloss for 'Currar a man yᵗ ronneth' corrected from hallucinated 'cvrrevr' to physical ink 'currevr' (round second-letter 'u', pointed sixth-letter 'v') with superscript 'yᵗ'; (3) removed five fabricated periods after part-of-speech/gender marker 's' ('s fe.' and 's ma.', printed without a period after 's').",
       "scan": {
         "hosted_path": "/scans/curmudgeon/CERT-7700-202.ba4f46788dfed69e3a5dd0f403c4d20f66f2a216b11aa92caca06d18c2f713a2.webp",
@@ -174,7 +174,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1538,
       "masthead_year": null,
-      "linguistic_note": "Shows that in Henrician humanist Latin-English lexicography (1538), Latin sordidus had not yet attracted colloquial English miser-compounds such as pinch-penny, snudge, or curmudgeon, rendering only literal senses of dirtiness.",
+      "linguistic_note": "Shows that in Elyot's 1538 Latin-English dictionary, Sorditudo and Sordidus are glossed solely by literal senses of physical dirtiness ('fylthy, vnclenly, sluttishe') without colloquial miser terms such as chuffe, snudge, or curmudgeon.",
       "analysis_notes": "Blind Red-Team pass verified title leaf n2, target leaf n290 (running head 'S. ante O.', printed foot signature 'Aa' = sig. Aa[1]r, catchword 'Soror'), and colophon leaf n425 ('Tho. Berthelet. regius impressor excudebat. ANNO. M. D. XXXVIII.'). Caught and remediated three issues: (1) corrected 'vncleanly' in Sordidus to exact physical blackletter spelling 'vnclenly' (without 'a', contaminated in Pass 1 from 'Sordide, vncleanly' four lines higher); (2) calibrated masthead_year to null because architectural title leaf n2 carries no date, the year 1538 appearing solely on colophon leaf n425; (3) aligned attested_form from 'Sordidus / auarus' to 'Sorditudo / Sordidus' to match the actual entries present on leaf n290.",
       "scan": {
         "hosted_path": "/scans/curmudgeon/CERT-7700-203.e8ec810e5f0e8e35ac1000dc729e38386a05568df22e691053f45d0fc0bf343b.webp",
@@ -240,7 +240,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1565,
       "masthead_year": 1565,
-      "linguistic_note": "Dated explicitly to March 16, 1565 — three years prior to the earliest known English print emergence of curmudgeon — Cooper's rich idiomatic English glosses for classical Latin avarice vocabulary confirm that curmudgeon was not yet part of standard literary or scholastic English.",
+      "linguistic_note": "Dated explicitly to March 16, 1565 — three years prior to the earliest known English print emergence of curmudgeon — Cooper's idiomatic English glosses show that Cooper's Auaritia entry rendered Latin avarice vocabulary without recording curmudgeon.",
       "analysis_notes": "Blind Red-Team pass verified title leaf n0 ('EXCVSVM LONDINI IN AEDIBVS quondam Bertheleti, cum priuilegio Regiae Maiestatis, per Henricum VVykes. Anno domini. 1565. 16. Martij.') and target leaf n153 (running column header 'A V C' | 'A V D'). Uncovered and remediated two errors: (1) Gathering signature corrected from false unbracketed 'sig. N3r' (likely a misreading of bottom-right catchword 'Non' or a leaf-count guess) to 'sig. [M4v]' — physical inspection of leaves n148..n153 proves n148='M 2', n150='M 3', n152='M 4', and n153 is the unsigned verso [M4v]; (2) Restored printed acute stress accent on 'Auáriter' and ligature 'æ' in 'auaritiæ' in verbatim_quote.",
       "scan": {
         "hosted_path": "/scans/curmudgeon/CERT-7700-206.740f5cc27d9d507ed63758814f4c403619ce18af4c2bbc0a20ce35ef4e9e8d42.webp",
@@ -306,10 +306,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1570,
       "masthead_year": 1570,
-      "linguistic_note": "Crucial structural control on the rhyme-attractor and back-formation chronology: in 1570, Levins's exhaustive rhyme-sort under In udge already pairs expressive miser-noun A snudge ('parcus') with drudge and grudge, yet records neither simplex *mudge nor *curmudge, confirming that Scottish/dialectal curmudge is a later back-formation from trisyllabic curmudgeon rather than its Tudor base.",
+      "linguistic_note": "Crucial structural control on the rhyme-attractor and back-formation chronology: in 1570, Levins's rhyme-sort under In udge already pairs expressive miser-noun A snudge ('parcus') with drudge and grudge, yet records neither simplex *mudge nor *curmudge, providing negative evidence consistent with SND's analysis of nineteenth-century Fife curmudge as a later back-formation from trisyllabic curmudgeon.",
       "analysis_notes": "Blind Red-Team pass verified title leaf n0 ('MANIPVLVS VOCABVLORVM. A Dictionarie of Englishe and Latine wordes... Gathered and set forth by P. Leuins. ANNO 1570. Imprinted at London by Henrie Bynneman, for Iohn Waley.') and target leaf n124 (headers 'V ante B.' | 'V ante C.', printed signature 'P.ij.' under col. 2, catchword 'to'). Caught and remediated three textual/bibliographic discrepancies: (1) Corrected title-page spelling 'English' to 'Englishe' and deleted spurious '... Now first published' subtitle (absent from the 1570 original title page, originating in Wheatley's modern reprint); (2) Removed six fabricated trailing periods after the italic Latin glosses ('verna', 'hic', 'murmuratio', 'us', 'a', 'murmurare'), none of which carries a terminal full stop on leaf n124; (3) Restored ligature 'æ' in 'præsagium' and bracketed '[183]' since columns are unnumbered in Bynneman's 1570 quarto.",
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-208.e2df651f1e5e8caf0a4d3744a867e9cde5406f0c8c91407a682030bfecfc7736.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-208.1b04bf67d694dfa89e080dc97ae8e81eafae118757493b245ec020a8f27ba334.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1570; US public domain."
       }
@@ -335,12 +335,12 @@
       "source_url": "https://archive.org/details/bim_early-english-books-1475-1640_huloets-dictionarie-_hulort-richard_1572/page/n141/mode/1up",
       "source_archive": "Internet Archive",
       "page_and_column": "unpaginated, sig. [L6v], col. 1, s.v. C. ANTE. V. (leaf n141; title leaf n0)",
-      "verbatim_quote": "Curle headed. Concinnatus, a, um. Crispus, Subcrispus. Crespé. ¶ Curle or to crispe the heeres. Crispare. Faire crespe. ¶ Heere curled. Crispati capilli, vel vibrati . Cheueulx crespes. S. Curre dogge. Gregarius canis , Canis villaticus, Domesticus canis. Chien d'hostel. H.",
+      "verbatim_quote": "Curle headed. Concinnatus, a, um. Crispus, Subcrispus. Crespé. Curle or to crispe the heeres. Crispare. Faire crespe. ¶ Heere curled. Crispati capilli, vel vibrati . Cheueulx crespes. S. Curre dogge. Gregarius canis , Canis villaticus, Domesticus canis. Chien d'hostel. H.",
       "masthead_date_verified": true,
       "catalog_year": 1572,
       "masthead_year": 1572,
       "linguistic_note": "Even four years after curmudgeon's earliest sporadic print appearance in pastoral/polemical prose, Higgins's trilingual folio revision of Huloet (incorporating French glosses from Estienne/Thierry) still steps directly from Curle / Heere curled to Curre dogge with zero lexical registration of curmudgeon.",
-      "analysis_notes": "Blind Red-Team pass verified architectural title leaf n0 ('HVLOETS Dictionarie, newelye corrected, amended, SET IN ORDER AND ENLARGED... By Iohn Higgins late student in Oxeforde. LONDINI, In aedibus Thomae Marshij. ANNO. 1572.') and target leaf n141. Uncovered and remediated two significant errors: (1) Corrected hallucinated gathering signature 'sig. [Z3r]' (thirteen gatherings off, and wrong recto/verso!) to 'sig. [L6v]' — physical collation shows leaf n132 signed 'L ij', n134 signed 'L iij', n141 unsigned verso [L6v], and n142 signed 'M'; (2) Restored both printed Tudor pilcrows ('¶ Curle or to crispe the heeres.' and '¶ Heere curled.') omitted from Pass 1's verbatim_quote.",
+      "analysis_notes": "Blind Red-Team pass verified architectural title leaf n0 ('HVLOETS Dictionarie, newelye corrected, amended, SET IN ORDER AND ENLARGED... By Iohn Higgins late student in Oxeforde. LONDINI, In aedibus Thomae Marshij. ANNO. 1572.') and target leaf n141. Corrected gathering signature from 'sig. [Z3r]' to 'sig. [L6v]' (physical collation shows leaf n132 signed 'L ij', n134 signed 'L iij', n141 unsigned verso [L6v], and n142 signed 'M') and verified that 'Curle or to crispe the heeres.' begins flush at the left margin without a pilcrow whereas a printed Tudor pilcrow precedes '¶ Heere curled.'.",
       "scan": {
         "hosted_path": "/scans/curmudgeon/CERT-7700-209.e50cbaf5a5c8176f79c476961a6804a24229125e6479d9e92cdb1f4e4ee237d0.webp",
         "rights_status": "us_public_domain_pre_1931",
@@ -372,7 +372,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1573,
       "masthead_year": 1573,
-      "linguistic_note": "Demonstrates that in authentic sixteenth-century English thieves' and beggars' cant ('Peddelers Frenche'), 'dog' was bufe and 'man/fellow' was cofe; neither cur- nor -mudgeon belonged to Tudor rogue cant, explaining why B. E. later left Curmudgeon unmarked (non-cant) in 1699.",
+      "linguistic_note": "In Harman's 1573 'Peddelers Frenche' cant glossary (and throughout his Caueat), 'dogge' is 'bufe' and 'gentlemā' is 'a gentry cofe', with zero occurrence of curmudgeon or mudgeon—consistent with B. E.'s later entry of Curmudgeon without a 'c.' cant tag around 1699.",
       "analysis_notes": "Blind Red-Team pass verified mutilated title leaf n0 ('Newly Imprinted. ANNO 1573.'), rear colophon leaf n60 ('Imprinted at London by Henry Middleton dwelling in Fletestreat at the signe of the Faucon: and are to be sold at his shop in S. Dunstones Churchyard. An. 1573.'), and 4-column cant glossary leaf n54 (signed 'G.iiij.' under col. 3). Caught and remediated four bibliographic and paleographic errors: (1) Unbracketed printer 'by Henry Middleton' in source_publication and added colophon leaf n60 because Middleton's full name and 1573 date are explicitly printed on n60; (2) Specified 'col. 3, 4-column cant glossary' in page_and_column; (3) Removed seven fabricated commas after cant headwords ('bufe', 'the lightmans', 'the darkemans', 'Rome vyle', 'dewse a vyle', 'rome mort', 'a gentry cofe'), each of which is set on its own blackletter line without punctuation above an indented roman gloss; (4) Corrected 'gentleman.' to exact physical ink 'gentlemā' (nasal macron over 'a' and no trailing period at the right margin of col. 3).",
       "scan": {
         "hosted_path": "/scans/curmudgeon/CERT-7700-207.15062b93b04094bf843ee1856cfc65579b2c851a5ce5ec39aa44d1d422234173.webp",
@@ -400,15 +400,15 @@
       "source_publication": "John Baret, An Alvearie or Triple Dictionarie, in Englishe, Latin, and French (London: Imprinted by Henry Denham, [1574])",
       "source_url": "https://archive.org/details/bim_early-english-books-1475-1640_an-alvearie-or-triple-di_bares-john_1573/page/n180/mode/1up",
       "source_archive": "Internet Archive",
-      "page_and_column": "unpaginated, sig. K.i.r, col. 1, nos. [1]664-[1]665, s.v. C. ANTE. V. (leaf n180; title leaf n0; colophon leaf n750)",
-      "verbatim_quote": "664 To curle. Crispo, as, aui, are. vide Crispe & courle. 665 ¶ Currish, doggish. Caninus, na, num. De ciné. ¶ he hath well Curried thy cote. Tergū strinxit acerimè. Il vous à bien astrilié le doz.",
+      "page_and_column": "unpaginated, sig. K.i.r, col. 1, nos. 1664-1665, s.v. C. ANTE. V. (leaf n180; title leaf n0; colophon leaf n750)",
+      "verbatim_quote": "1664 To curle. Crispo, as, aui, are. vide Crispe & courle. 1665 ¶ Currish, doggish. Caninus, na, num. De ciné. ¶ he hath well Curried thy cote. Tergū strinxit acerimè. Il vous à bien astrilié le doz.",
       "masthead_date_verified": true,
       "catalog_year": 1573,
       "masthead_year": null,
-      "linguistic_note": "Confirms that Baret's Cambridge student-compiled trilingual phraseological lexicon (STC 1410) registered pejorative adjective Currish, doggish alongside Curried and Currier under C. ANTE. V., while curmudgeon remained excluded from Elizabethan academic dictionaries.",
-      "analysis_notes": "Blind Red-Team pass verified beehive woodcut title leaf n0 (undated; sill initials 'H D' with 'Cum Priuilegio Regiae Maiestatis'), colophon leaf n750 ('Imprinted at London by Henry Denham, dwelling in Paternoster-rowe, at the signe of the Starre.' — undated state in this copy; variant STC 1410 copies carry '1574. Februarii. 2.'), and target leaf n180. Caught and remediated three paleographic/bibliographic errors: (1) Corrected printed signature from 'sig. K.j.r' to exact 'sig. K.i.r' (printed 'K.i.' with roman 'i' at foot of leaf n180); (2) Corrected marginal paragraph numerals in verbatim_quote from interpolated '1664' and '1665' to exact printed 3-digit numerals '664' and '665' (Denham prints '1651' at the top of col. 1 and drops the thousands digit on 652-667, hence 'nos. [1]664-[1]665'); (3) Restored both printed pilcrows ('¶ Currish, doggish.' and '¶ he hath well Curried thy cote.').",
+      "linguistic_note": "Confirms that Baret's Cambridge student-compiled trilingual phraseological lexicon (STC 1410) registered pejorative adjective Currish, doggish alongside Curried and Currier under C. ANTE. V., while curmudgeon remained excluded from Baret's Alvearie.",
+      "analysis_notes": "Blind Red-Team pass verified beehive woodcut title leaf n0 (undated; sill initials 'H D' with 'Cum Priuilegio Regiae Maiestatis'), colophon leaf n750 ('Imprinted at London by Henry Denham, dwelling in Paternoster-rowe, at the signe of the Starre.' — undated state in this copy; variant STC 1410 copies carry '1574. Februarii. 2.'), and full target leaf n180. Verified printed signature 'K.i.' at foot of col. 2, full four-digit marginal paragraph numerals '1664' and '1665' in the left margin of col. 1, and both printed pilcrows ('¶ Currish, doggish.' and '¶ he hath well Curried thy cote.').",
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-210.c2e38b97a2ad1c866ca4d2ebd5cdf82e8e05f50dfcb4a56af5831dce9680eb61.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-210.ee926f408cc6e2ae10723e7770227250164bd4531b362f2b0eb0112f3484e90c.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1574; US public domain."
       }
@@ -441,7 +441,7 @@
       "linguistic_note": "Tests whether curmudgeon originated in Elizabethan underworld or beggar cant: across all nineteen rogue archetypes and twenty-five orders of knaves in Awdeley's foundational taxonomy, neither curmudgeon nor any *mudgeon base appears.",
       "analysis_notes": "Blind Red-Team pass verified title leaf n0 ('Imprinted at London by Iohn Awdeley, dwellyng in little Britayne streete without Aldersgate. 1575.'), colophon leaf n17, and full nineteen-leaf pamphlet through n18, confirming 0x occurrences of curmudgeon. On target leaf n2 (printed signature 'A.ij.' = sig. A.ij.r), restored the initial blackletter pilcrow '¶' at the start of the drop-title ('¶ The Fraternitye of Vacabondes...') and added colophon leaf n17 to page_and_column.",
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-205.1808526afa23d76521f82afa796446e0d2dec5aa26d90c0e9a57952557691a0f.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-205.57049057eda8e3c43bdae40cdfdf4632e688da394d322d20209cf95b55cff42c.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1575; US public domain."
       }
@@ -471,10 +471,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1577,
       "masthead_year": 1577,
-      "linguistic_note": "Demonstrates standalone nominal Curmudgen (with explicit palato-alveolar <dg> spelling and unrounded/schwa final <-en>) in Anglo-Irish/London historiographical prose in 1577—ten years prior to John Hooker's 1587 second-edition reprint—paired with 'clownish' in social-contempt rather than grain-dealing context.",
+      "linguistic_note": "Demonstrates standalone nominal Curmudgen (with palato-alveolar dg spelling and unstressed -en ending) in Anglo-Irish/London historiographical prose in 1577—ten years prior to John Hooker's 1587 second-edition reprint—paired with 'clownish' in social-contempt rather than grain-dealing context.",
       "analysis_notes": "RT1 blind paleographic & bibliographic audit: Collated general title leaf n6 ('1577. ... Imprinted for Iohn Harrison.') and separate Ireland title leaf n1144 ('1577. ... ¶ Imprinted for Iohn Hunne.'), plus gathering G signatures (G.iij. on n1298, G.iiij. on n1300, G.v. on n1302 -> [G6v] on p. 102 leaf n1305). Caught and fixed two blackletter OCR/transcription corruptions on p. 102 col. 2 line 21: (1) Bynneman's conjoined double-o ligature 'mꝏued' ('mooued', identical to col. 1 'sꝏne' = 'soone' and 'fꝏle' = 'foole') was misread as Latin 'œ' ('mœued'); and (2) blackletter 'annexe' (with left-crossbar 'x' identical to col. 1 'flexible' and col. 2 'expostulated') was misread as nonexistent ghost-word 'annere'. Also completed the sentence through line 27 ('consanguinitie.') and corrected line span from 'lines 20-28' to 'lines 20-27'. Rebuilt 3-panel 2400x1650 RGB WebP plate from scratch.",
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-109.3f5dc4570698fc9df84c02ebdf8d91a1fad58caa0b4b05877146074b8bc105dd.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-109.d6f9d43f7a3185f05e93df9fd06a5d3d0cf0feaeeead9f4be2f38e5ae1e56177.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1577; US public domain."
       }
@@ -537,7 +537,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1587,
       "masthead_year": 1587,
-      "linguistic_note": "Demonstrates orthographic decapitalization ('Curmudgen' 1577 -> 'curmudgen' 1587) as the noun naturalized in common lower-case Elizabethan usage, while confirming that OED Online's 1587 'John Hooker' baseline is merely a second-edition resetting of Stanyhurst's pre-1547 Geraldine chronicle first printed in 1577 (Hooker's own Supply begins later on p. 109).",
+      "linguistic_note": "Exhibits lowercase resetting ('Curmudgen' 1577 to 'curmudgen' 1587) in the second-edition presswork and confirms that OED Online's 1587 'John Hooker' baseline is merely a second-edition resetting of Stanyhurst's pre-1547 Geraldine chronicle first printed in 1577 (Hooker's own Supply begins later on p. 109).",
       "analysis_notes": "RT1 blind paleographic & bibliographic audit: Verified BookReader 0-based leaf indexing (accounting for skipped scandata leafNum 0 and 934-935: general title n6, Ireland 1586 section title n472 = JP2 0473, p. 97 sig. 'K.j.' n642 = JP2 0643, target p. 98 [K1v] n643 = JP2 0644, colophon 'Finished in Ianuarie 1587' n1251 = JP2 1254). Fixed diplomatic section-title spelling 'Troublesome' -> 'Troblesome' on n472; caught and fixed two blackletter transcription errors on p. 98 col. 1 line 42 ('mꝏued' with Denham's double-o ligature -> 'mooued' rather than 'moued', cf. line 53 'yꝏng'; and blackletter 'annexe' with left-crossbar 'x' identical to line 69 'executed' -> 'annexe' rather than ghost-word 'annere'); completed sentence through line 47 ('consanguinitie.') and corrected line span from 'lines 40-48' to 'lines 41-47'. Rebuilt 3-panel 2400x1650 RGB WebP plate from scratch.",
       "scan": {
         "hosted_path": "/scans/curmudgeon/CERT-7700-110.a371be94702fbb5355ab53db9d01821b356b3325eba530be2f9321e600d7d534.webp",
@@ -570,7 +570,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1589,
       "masthead_year": 1589,
-      "linguistic_note": "Demonstrates that twenty-one years after curmudgeon's first print attestation (and twelve years after Holinshed/Stanyhurst's 1577 Chronicles), Oxford's standard English-Latin dictionary still omitted curmudgeon under CVR, restricting cur- entries to A Curre dogge ('Gregarius / Villaticus / Domesticus canis') and Currish ('Caninus').",
+      "linguistic_note": "Demonstrates that twenty-one years after curmudgeon's first print attestation (and twelve years after Holinshed/Stanyhurst's 1577 Chronicles), Oxford's standard English-Latin dictionary still omitted curmudgeon under CVR, moving from To Curle, Currant, A Curre dogge ('Gregarius / Villaticus / Domesticus canis'), and Currish ('Caninus') directly to Currents without recording curmudgeon.",
       "analysis_notes": "Blind Red-Team pass verified title leaf n0 ('Printed by Ioseph Barnes, Printer to the Vniversitie of Oxford, and are to be sold at the Tygers head in Paules Church-yarde. 1589.'), Rider's signed Epistle to the Reader on leaf n4 ('From Oxon. this XXX. of September. Thine to his power, IOH. RIDER.'), and target leaf n140 (cols. 379-381). Uncovered and remediated four errors: (1) Calibrated sort_date from '1589-12-31' to '1589-09-30' ('1589 [epistle Sept. 30, 1589]') from leaf n4; (2) Corrected hallucinated gathering signature 'sig. [N4v]' to 'sig. [H8r]' — physical collation in eights shows leaf n134 signed 'H 5', n140 unsigned recto [H8r], and n142 signed 'I 1'; (3) Corrected column line range from 'll. 42-54' to 'll. 44-54' by counting against printed marginal line marker '50' beside 'Villaticus } canis.'; (4) Restored nasal macron in 'nūmus' (falsified as 'nummus'), replaced two fabricated commas after 'Gregarius' and 'Villaticus' with the physical right-brace layout ('1 Gregarius Villaticus Domesticus } canis.'), and preserved 'Caninus. ad.' and ligature 'Corinthiacæ vuæ.'.",
       "scan": {
         "hosted_path": "/scans/curmudgeon/CERT-7700-211.05778432fcc83925900c73aa81201170bddde32c93757f0f60d12b4bf037167f.webp",
@@ -603,7 +603,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1590,
       "masthead_year": 1590,
-      "linguistic_note": "Earliest verified attestation of the deadjectival/denominal adjective curmudgeonly ('curmudgenly Swad', pairing curmudgenly with Northern/colloquial swad 'boor, rustic lout', parallel to Drant's 1568 'curmogine chuffe' and Stanyhurst's 1577 'clownish Curmudgen') and demonstrating full morphological productivity on the <curmudgen-> stem by 1590.",
+      "linguistic_note": "Earliest verified attestation of the deadjectival/denominal adjective curmudgeonly ('curmudgenly Swad', pairing curmudgenly with Northern/colloquial swad 'boor, rustic lout', parallel to Drant's 1568 'curmogine chuffe' and Stanyhurst's 1577 'clownish Curmudgen') and attesting -ly adjectival derivation on the curmudgen- stem by 1590.",
       "analysis_notes": "RT1 blind scan & Stationers' Register audit: Collated title leaf n0 ('LONDON. Printed by R. Ihones, at the Rose and Crowne neere Holburne Bridge, 1590.') and target leaf n6 (sig. 'B 2' recto). Caught and fixed two precision errors: (1) upgraded sort_date from '1590-07-01' (which predated press licensing by 30 days) to '1590-07-31' per the Stationers' Register entry of 31 July 1590; and (2) corrected page_and_column from 'line 32' to 'lines 32-34' (full-page count of 37 body lines places 'VVit.' on line 32 and 'Wil. I care not for him, curmudgenly Swad.' on line 33). Verified letter-by-letter against physical blackletter/roman ink ('VVit.', 'wealth's', 'curmudgenly Swad.', '& you'il'). Rebuilt 3-panel 2400x1650 RGB WebP plate from scratch.",
       "scan": {
         "hosted_path": "/scans/curmudgeon/CERT-7700-111.cc2e6f34d65569b7b4e554ad8923e8a079b57d8e1e42f415eac168dff1e7d08b.webp",
@@ -669,7 +669,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1594,
       "masthead_year": 1594,
-      "linguistic_note": "Second earliest attestation of adjectival curmudgeonly and crucial intra-authorial spelling bridge: within a single year Nashe alternates between <Cormogeons> (1593, CERT-7700-114) and <curmogionly> (1594), confirming free variation between pretonic <cor-> and <cur-> alongside soft-<g> <mogion>/<mogeon> for /kərˈmʌdʒən/.",
+      "linguistic_note": "Second earliest attestation of adjectival curmudgeonly ('a curmogionly purchaser'); compared with 'Cormogeons' in Nashe's 1593 Christs Teares, illustrates late-Elizabethan orthographic alternation between pretonic cor- and cur- and soft-g spellings mogeon/mogion across printed quartos.",
       "analysis_notes": "RT1 blind scan & Stationers' Register audit: Collated title leaf n0 ('LONDON, Printed by Iohn Danter for William Iones, and are to be sold at the signe of the Gunne nere Holburne Conduit. 1594.'; second Stationers' Register entry Oct. 25, 1594) and target leaf n36 (sig. 'E iij.' recto, 30 body lines total). Caught and corrected line span in page_and_column where the blind input cited 'lines 29-31' (referencing a nonexistent 31st line while quoting lines 26-30 mid-sentence); restored the full sentence opening from line 25 ('In diebus illis...') through line 30 ('or a curmogionly purchaser :') and expanded imprint details. Rebuilt 3-panel 2400x1650 RGB WebP plate from scratch.",
       "scan": {
         "hosted_path": "/scans/curmudgeon/CERT-7700-115.29acffe75401aa547f97070d451143c9bca9c1b53633a999069880cdf7aaac34.webp",
@@ -702,7 +702,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1596,
       "masthead_year": 1596,
-      "linguistic_note": "Exhibits the palatalized lateral variant Cormullions (/kərˈmʌljənz/, paralleling cullion < Italian coglione and French-derived -llion suffixation) and shows how the dearth crisis of 1596 associated 'wealthy Cormullions' with grain-hoarding four years before Philemon Holland coined the explicit compound 'corne-mudgin' (1600, CERT-7700-112).",
+      "linguistic_note": "Exhibits the -llion spelling variant Cormullions (compare OED cross-reference CORMULLION and Elizabethan cullion) and links 'wealthy Cormullions' to profiteering during 'the Dearth of graine' in November 1596, four years before Philemon Holland's 1600 'corne-mudgin' translation in Livy.",
       "analysis_notes": "RT1 blind scan audit: Collated title leaf n4 ('By VV. Barlow Bachelar in Diuinitie ... LONDON Printed by Thomas Creede. 1596.'), translator's Epistle Dedicatorie to Archbishop Whitgift on sig. A2r-[A4v] (leaves n6-n11), p. 59 sig. 'F 2' (leaf n80, noting 'Cornhoorders' on line 11), and target p. 60 sig. [F2v] (leaf n81). Caught and remediated two issues: (1) discovered Barlow's printed dateline 'Lambeth. Nouemb. 9. 1596.' on leaf n11 (sig. [A4v]), upgrading sort_date from '1596-11-01' to '1596-11-09'; and (2) restored lines 7-9 ('other feeding & faring most riotously, whē as the poore did starue most rufully:') where the blind input cited 'lines 1-9' but truncated verbatim_quote mid-line 7 after 'gaine:'. Rebuilt 3-panel 2400x1650 RGB WebP plate from scratch.",
       "scan": {
         "hosted_path": "/scans/curmudgeon/CERT-7700-116.0940e98f611311b2f1c16586dc46edcbf558d1eff8447d8b259a7de909e787b3.webp",
@@ -735,7 +735,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1598,
       "masthead_year": 1598,
-      "linguistic_note": "Florio was simultaneously the most prolific colloquial synonym-collector in late Elizabethan London and himself used curmudgin in literary translation by 1603 (Montaigne); yet in 1598 his fourteen-item colloquial English synonym pile for Italian Spilórcio ('miser') marshals chuffe, snudge, snudging, niggard, and pinch-pennie father without yet admitting curmudgeon into dictionary glossing.",
+      "linguistic_note": "Florio's fourteen-item English gloss for Italian Spilórcio (\"miser\") in 1598 marshals chuffe, snudge, snudging, niggard, and couetous pinch-pennie father without including curmudgeon.",
       "analysis_notes": "Blind Red-Team pass verified architectural title leaf n0 ('Printed at London, by Arnold Hatfield for Edw. Blount. 1598'), colophon leaf n477 ('Imprinted at London by Arnold Hatfield, for Edward Blunt... 1598.'), and target leaf n406 (p. 389, col. 3, running head 'S P I', printed foot signature 'Kk 3' = sig. Kk3r, catchword 'Spinare,'). Letter-by-letter collation confirmed verbatim_quote ('Spilórcio, a pild, bald, filthie, snudging, snuffing, miserable, pinching, sparing, base-minded companion, a chuffe, a snudge, a niggard, a couetous pinch-pennie father, a losell, a horell.'); added colophon leaf n477 to page_and_column.",
       "scan": {
         "hosted_path": "/scans/curmudgeon/CERT-7700-212.262b3b8c1e3f07efbbb7b686a00bff0a8c8ded774cc3d97839c8f076a79e73ca.webp",
@@ -792,7 +792,7 @@
       "publication_year": 1600,
       "sort_date": "1600-07-01",
       "date_display": "1600 [1st folio]",
-      "short_gloss": "Nonce folk-etymological re-shaping ('a rich corne-mudgin', translating Latin frumentarius 'corn-dealer / grain-hoarder', applied to Spurius Maelius).",
+      "short_gloss": "Agricultural compound spelling ('a rich corne-mudgin', translating Latin frumentarius 'corn-dealer', applied to Spurius Maelius).",
       "source_publication": "Titus Livius, The Romane Historie Written by T. Livius of Padua. Also, the Breviaries of L. Florus, trans. Philemon Holland (London: Printed by Adam Islip, 1600; STC 16613)",
       "source_url": "https://archive.org/details/bim_early-english-books-1641-1700_the-romane-historie-writ_livius-titus_1600/page/n159/mode/1up",
       "source_archive": "Internet Archive",
@@ -801,7 +801,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1600,
       "masthead_year": 1600,
-      "linguistic_note": "Crucial primary witness to the origin of the nineteenth-century 'corn-merchant / corn-mudgin' folk etymology (Richardson 1836, Wedgwood 1859): rendering Livy's taunt against the grain-dealer Spurius Maelius (and frumentarii on p. 1004 as 'certeine cornmudgins ... for hourding up and keeping in their graine'), Holland playfully remodeled pre-existing curmudgeon/cormogeon (attested 1568-1596) after corne.",
+      "linguistic_note": "Philemon Holland renders Latin frumentarius as 'corne-mudgin' (and frumentarii on p. 1004 as 'certeine cornmudgins ... for hourding up and keeping in their graine')—the passages later adduced by nineteenth-century corn-dealer etymologies (Richardson 1836, Wedgwood 1859)—probably remodeling pre-existing curmudgeon/cormogeon (attested 1568-1596) after corne.",
       "analysis_notes": "RT1 blind scan audit: Collated title leaf n0 ('LONDON, Printed by Adam Islip. 1600.'; note IA item slug carries '1641-1700' collection prefix despite genuine 1600 STC 16613 folio imprint), target p. 150 leaf n159 (sig. [O3v], confirmed by 'O iij.' recto bleed-through at foot of n159), and companion p. 1004 leaf n1011 ('certeine cornmudgins'). Caught and corrected an off-by-one physical line count in page_and_column from 'lines 7-9' to 'lines 6-8' (counting from line 1 'ferts were sufficient...': 'And supposed he,' opens on line 6, 'corne-mudgin' stands on line 7, and 'fellow cittizens ?' closes on line 8, with gnomonic double-comma quotation marks '„' in the left margin). Rebuilt 3-panel 2400x1650 RGB WebP plate from scratch.",
       "scan": {
         "hosted_path": "/scans/curmudgeon/CERT-7700-112.612bf5002b4db0e2a599511a3a57c960bd90f41f888792eda9a2b2fdc07c486d.webp",
@@ -834,7 +834,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1611,
       "masthead_year": 1611,
-      "linguistic_note": "Demonstrates persistent register-lag in Jacobean bilingual lexicography: although Florio had used curmudgin in his 1603 Montaigne Essays and Philemon Holland had deployed it repeatedly in Livy (1600) and Pliny (1601), Florio's rewritten 1611 Spilórcio entry still relied on chuffe, snudge, niggard, and pinch-pennie wretch.",
+      "linguistic_note": "In his expanded 1611 edition, Florio's rewritten entry for Italian Spilórcio still relies on chuffe, snudge, niggard, and couetous pinch-pennie wretch while omitting curmudgeon.",
       "analysis_notes": "Blind Red-Team pass verified IA BookReader leaf n546 (_0547.jp2, p. 523, col. 3) and title leaf n10 (_0011.jp2, 'Printed by Melch. Bradwood, for Edw. Blount and William Barret. ANNO 1611.'). Uncovered and remediated two errors: (1) Corrected hallucinated gathering signature 'sig. [Yy2r]' to 'sig. [Xx4r]' — physical collation of the six-leaf folio quire shows leaf n542 (p. 519) signed 'Xx 2' and leaf n544 (p. 521) signed 'Xx 3', making p. 523 (leaf n546) unsigned recto [Xx4r]; (2) Corrected silently normalized 'sparing,' in verbatim_quote to exact physical ink 'spaning,' (Bradwood's 1611 compositor misprint 'ſpaning,' with clear two-minim 'n' for 1598's 'ſparing,').",
       "scan": {
         "hosted_path": "/scans/curmudgeon/CERT-7700-213.dd1bd37a69e1081b9a5bb7a2ca6f209207457e5f16bf0fcf6cc5d1c54e8bf25d.webp",
@@ -862,15 +862,15 @@
       "source_publication": "Randle Cotgrave, A Dictionarie of the French and English Tongues (London: Printed by Adam Islip, 1611)",
       "source_url": "https://archive.org/details/bim_early-english-books-1475-1640_a-dictionarie-of-the-fre_cotgrave-randle_1611/page/n206/mode/1up",
       "source_archive": "Internet Archive",
-      "page_and_column": "unpaginated, sig. [S4r], col. 1, s.v. Coeur (leaf n206; title leaf n0)",
+      "page_and_column": "unpaginated, sig. [S4r], cols. 1-2, s.v. Coeur (leaf n206; title leaf n0)",
       "verbatim_quote": "Coeur: m. A heart; also, the heart, mind, thought, affection; inward conceit, fancie, or opinion; also, courage, mettall, stomacke; also, the core of fruit; also, the Queere of a Church; also, the heart-resembling cherrie, called, the French, or Spanish, cherrie; also, the vpper, larger, and more sencible, orifice of the stomacke.",
       "masthead_date_verified": true,
       "catalog_year": 1611,
       "masthead_year": 1611,
-      "linguistic_note": "Decisive primary-source refutation of the anonymous correspondent's 'French coeur mechant' conjecture adopted by Samuel Johnson (1755) and notoriously misread by John Ash (1775) as 'coeur, unknown, and mechant, a correspondent': Cotgrave's exhaustive Jacobean inventory of French Coeur compounds and proverbs (spanning leaves n206-n207) contains zero lexicalized collocation *coeur meschant meaning 'miser' and never renders any French phrase as curmudgeon.",
+      "linguistic_note": "Strong Jacobean bilingual-dictionary evidence against the anonymous correspondent's 'French coeur mechant' conjecture adopted by Samuel Johnson (1755) and notoriously misread by John Ash (1775) as 'coeur, unknown, and mechant, a correspondent': Cotgrave's Jacobean inventory of twenty-two French Coeur compounds and proverbs (spanning leaf n206, cols. 1-2, ending at Qui n'a coeur, ait jambes before Coeuret) records zero lexicalized collocation *coeur meschant meaning 'miser' and never renders any French phrase as curmudgeon.",
       "analysis_notes": "Blind Red-Team pass verified architectural title leaf n0 ('Printed by Adam Islip. Anno 1611.') and target leaf n206 (running head 'C O E' | 'C O F', catchword 'Cog-'). Caught and remediated gathering-signature error 'sig. [S2v]' -> 'sig. [S4r]': physical collation of Islip's six-leaf folio gathering shows leaf n200 signed 'S', n202 signed 'S ij', n203=[S2v], n204 signed 'S iij', n205=[S3v], and target leaf n206 (gutter on left, fore-edge on right) = unsigned recto [S4r]. Diplomatic transcription of Coeur headword verified letter-by-letter against physical ink.",
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-214.849961cfc540bcdf164ae3293eb52c9eae1162710ee1e08b3c48779cb4ca7edc.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-214.84cdef454ea62c6d1da6823f562fdfaa85d7ae9493c42d1cda06d9b5b1effb52.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1611; US public domain."
       }
@@ -936,7 +936,7 @@
       "linguistic_note": "Shows that England's first polyglot etymological dictionary (1617) explicitly connected English Curre (no. 2784) and transferred personal pejorative 'a Currish fellow... hominem morosum, & citò irritabilem' (no. 2792, under Curst or shrewd) to Low Country Korre, yet still omitted curmudgeon altogether.",
       "analysis_notes": "Blind Red-Team pass verified bilingual title leaf n8 (_0009.jp2, 'THE GVIDE INTO TONGVES... Anno 1617... Londini, apud IOANNEM BROWNE') and target leaf n136 (_0137.jp2, p. 113, col. 2, printed signature 'K 3' = sig. K3r). Uncovered and remediated two paleographic errors in verbatim_quote: (1) Corrected ghost word '*a Curcánto' to physical blackletter '* a Curránto' (double blackletter 'rr', matching 'G. Couránte. I. Corránta, ab huc & illuc currendo'); (2) Removed fabricated asterisk before 'a Curre or dogge.' in entry 2784 ('2784 a Curre or dogge.', where Minsheu omits the subordinate '*' on primary root headwords). Also verified entry 2792 lower in col. 2 ('a Currish fellow').",
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-215.7b4a32c715982ae9366aa3d673588003053dc62453ee1cd359bf71848a90bdf8.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-215.7e406bf3562ae3ed5bd5f3737c3bdde98811e8bfef2bc27422492ddb92cdeabe.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1617; US public domain."
       }
@@ -970,8 +970,8 @@
       "human_verified_by": null,
       "human_verified_date": null,
       "record_subtype": "morphological_derivative",
-      "short_gloss": "Churlish, base, ill-conditioned ('such a Tadpole, Rascally, Gurmudgeonly Whelp'; Restoration foul-case G for 'Curmudgeonly').",
-      "linguistic_note": "Deadjectival/denominal '-ly' adjective in a string of abusive Restoration stage epithets ('Tadpole, Rascally, Gurmudgeonly Whelp'), showing semantic broadening from avarice toward general low, currish, ill-tempered rascality; physically set with a foul-case capital 'G' sort ('Gurmudgeonly') for 'Curmudgeonly'.",
+      "short_gloss": "Churlish, base, ill-conditioned ('such a Tadpole, Rascally, Gurmudgeonly Whelp'; printed 'Gurmudgeonly Whelp', probably a compositor's foul-case 'G' for 'Curmudgeonly' or an isolated voiced-initial spelling).",
+      "linguistic_note": "Deadjectival/denominal '-ly' adjective in a string of abusive Restoration stage epithets ('Tadpole, Rascally, Gurmudgeonly Whelp'), showing semantic broadening from avarice toward general low, currish, ill-tempered rascality; printed 'Gurmudgeonly Whelp', probably a compositor's foul-case 'G' for 'Curmudgeonly' (or an isolated voiced-initial spelling).",
       "analysis_notes": "Independent blind Pass 2 collation of the 1664 Herringman first quarto (leaf n6 title page; leaf n15 p. 10) uncovers three critical bibliographic and paleographic facts: (1) high-magnification letterform comparison against capital 'G' ('Gallants' on p. 9, 'Ghost'/'Gentleman'/'Gratitude' on p. 11) versus open-right capital 'C' ('Carnival', 'Coldness', 'Company') proves the 1664 compositor set a foul-case capital 'G' sort ('Gurmudgeonly', silently normalized to 'Curmudgeonly' in EEBO-TCP and OED); (2) no 'Scene ii' heading is printed anywhere in Act I after 'ACTUS I. SCENA I.' on p. 3 (leaf n8), making '[Scene ii]' editorial; and (3) signature 'B' appears on p. 9 (leaf n14), making p. 10 unsigned '[sig. B1v]'. Original 1664 long-s forms ('ſhould', 'ſuch', 'Raſcally', 'know'ſt') verified against quarto ink."
     },
     {
@@ -999,10 +999,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1671,
       "masthead_year": 1671,
-      "linguistic_note": "Even a full century after curmudgeon's sixteenth-century prose emergence, Restoration England's premier dedicated etymological lexicon (licensed Sept. 7, 1668; printed 1671) passed directly from Curlew to Curr, Curr-fish, Currans, and Currant without recording curmudgeon — explaining why eighteenth-century lexicographers (Bailey 1730, Johnson 1755) inherited zero etymological tradition for the word.",
+      "linguistic_note": "Even a full century after curmudgeon's sixteenth-century prose emergence, Restoration England's premier dedicated etymological lexicon (licensed Sept. 7, 1668; printed 1671) passed directly from Curlew to Curr, Curr-fish, Currans, and Currant without recording curmudgeon — showing that Skinner's 1671 Etymologicon transmitted no etymological entry for curmudgeon.",
       "analysis_notes": "Blind Red-Team pass verified imprimatur leaf n9 (_0010.jp2, 'WHITE-HALL, Sept. 7. 1668... JO. COOKE.'), title leaf n10 (_0011.jp2, 'Typis T. Roycroft, & prostant venales apud H. Brome... M DC LXXI.'), and target leaf n203 (_0204.jp2). Uncovered and remediated three bibliographic/diplomatic issues: (1) Corrected hallucinated gathering signature 'sig. [Cc2r]' (eleven gatherings off, and recto instead of verso!) to 'sig. [Nn2v]' — physical collation shows leaf n200 signed 'Nn' and leaf n202 signed 'Nn 2', making leaf n203 unsigned verso [Nn2v]; (2) Corrected ungrammatical title-page Latin 'prostat venales' to physical '& prostant venales' and added imprimatur leaf n9 to page_and_column; (3) Restored printed ligatures 'hæc' and 'hybridæ' in verbatim_quote.",
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-216.c97bc6c01ffa49aae68bb3227dfff37d54e6950e8ebaae940da689b5b971c4bd.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-216.6d08c66dd0b220f63a9534f277435e6982d2cbaa1f9aab7141899f1681e1bc2b.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1671; US public domain."
       }
@@ -1070,7 +1070,7 @@
       "human_verified_date": null,
       "record_subtype": "negative_lexicon_control",
       "short_gloss": "1710 Older Scots glossary to Gavin Douglas's 1513 Eneados recording 'Mukerar' ('miser, hoarder') and 'Mowis' ('motions') while omitting 'Murgeon'.",
-      "linguistic_note": "Ruddiman's glossary separates Older Scots 'Mukerar' ('miser, hoarder' < ME 'mukre', weak 33% skeleton match to 'curmudgeon') and 'Mowis' ('motions of the mouth') while confirming zero occurrence of 'murgeon' or 'curmudgeon' in Douglas's 1513 Eneados vocabulary.",
+      "linguistic_note": "Ruddiman's glossary separates Older Scots 'Mukerar' ('miser, hoarder' < ME 'mukre', weak 33% skeleton match to 'curmudgeon') and 'Mowis' ('motions of the mouth') while recording neither \"murgeon\" nor \"curmudgeon\" in Ruddiman's 1710 glossary to Douglas's Eneados.",
       "analysis_notes": "Verified on [leaf n569], col. 2 and title leaf [n0] (1710). Remediated two primary-scan errors: (1) corrected gathering signature from 'sig. [L2v]' (which is [leaf n568], 'ME') to 'sig. [L3r]' (recto, MS fol. 33r, 'MO', counted from printed 'L' on [leaf n565] and 'M' on [leaf n573]); and (2) restored exact diplomatic punctuation 'q. d coacervare.' (without a period after 'd')."
     },
     {
@@ -1098,7 +1098,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1730,
       "masthead_year": 1730,
-      "linguistic_note": "Records two critical pre-Johnsonian phonological and historiographical facts: (1) Bailey's orthoepic stress mark CURMU'DGEON explicitly certifies penultimate stress /kərˈmʌdʒən/ in early Georgian standard English; (2) unlike neighboring A CURR ('[prob. of korre, Du. or kirren, Teut. to grin]'), CURMU'DGEON lacks any '[...]' etymological bracket, proving that the 'French coeur mechant' folk-etymology had not yet been invented in 1730 prior to Samuel Johnson's 1755 'unknown correspondent'.",
+      "linguistic_note": "Records two pre-Johnsonian dictionary facts: (1) Bailey's accent mark in CURMU'DGEON marks stress on the second syllable; and (2) unlike neighboring A CURR (\"[prob. of korre, Du. or kirren, Teut. to grin]\"), CURMU'DGEON carries no bracketed etymology in Bailey's 1730 folio.",
       "analysis_notes": "Blind Red-Team pass verified folio title leaf n0 ('LONDON: Printed for T. COX at the Lamb under the Royal-Exchange. M,DCC,XXX.'), undated dedication to Thomas, Earl of Pembroke and Montgomery (leaves n2-n3), and target folio leaf n210 (col. 2, printed signature 'Ggg' at foot of col. 2 = sig. Ggg[1]r, catchword 'CU'RSITOR'). Normalized signature notation from 'sig. Ggg[1r]' to 'sig. Ggg[1]r' (since 'Ggg' is printed on the recto leaf itself) and verified faint small-cap final 'S' in 'CU'RLINGS [with Hunters]' at 600% magnification alongside 'CURMU'DGEON, a covetous hunks, a niggard, a pitiful, close-fisted fellow.'",
       "scan": {
         "hosted_path": "/scans/curmudgeon/CERT-7700-218.a6a351ed9faafc5f44a36d31ee6968be38f2d8f8994e18263bc2ce8253930d0f.webp",
@@ -1159,7 +1159,7 @@
       "catalog_year": 1767,
       "masthead_year": 1767,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-401.167324050e7471a84deffaa20365b9aad84c8915ad4b7cda89a35f2a020453de.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-401.711d53874521a83c3d30de13ddeb3b5130b462106e5bbbf606d395c54b4c7b4a.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1767; US public domain (pre-1931)."
       },
@@ -1215,7 +1215,7 @@
       "external_recognition": null,
       "publication_year": 1780,
       "sort_date": "1780-05-26",
-      "date_display": "May 26, 1780",
+      "date_display": "1780 [Dedication: May 26, 1780]",
       "source_publication": "William Shaw, A Galic and English Dictionary, Vol. I (London: Printed for the Author, by W. and A. Strahan, 1780)",
       "source_url": "https://archive.org/details/bim_eighteenth-century_a-galic-and-english-dict_shaw-william_1780_1/page/n266/mode/1up",
       "source_archive": "Internet Archive",
@@ -1234,8 +1234,8 @@
       "human_verified_by": null,
       "human_verified_date": null,
       "record_subtype": "donor_lexicon_entry",
-      "short_gloss": "Earliest printed Gaelic dictionary registration of 'Muigein' ('a surly little fellow').",
-      "linguistic_note": "Gaelic 'Muigein' (later 'mùigean') aligns semantically with English 'curmudgeon' in its surly, morose sense, yet lacks the initial velar prefix 'cur-' (50% bare skeleton alignment) and first appears in print 212 years after the 1568 English baseline.",
+      "short_gloss": "William Shaw's 1780 Scottish Gaelic dictionary registration of \"Muigein\" (\"a surly little fellow\").",
+      "linguistic_note": "Gaelic 'Muigein' (later 'mùigean') aligns semantically with English 'curmudgeon' in its surly, morose sense, yet lacks the initial velar prefix 'cur-' (50% bare skeleton alignment) and is recorded in Shaw's 1780 Gaelic dictionary 212 years after the 1568 English baseline.",
       "analysis_notes": "Blind Pass 2 verification on [leaf n266] col. 2 confirms long-s typography ('ſurly', 'Pennygraſs') and press figure 2 beneath col. 1. Gathering signature refined from modernized [3T2r] to [Ttt2r] via printed '[T t t]' on [leaf n264], imprint word order aligned to title leaf [n0], and sort_date tightened to May 26, 1780 from Shaw's signed Dedication to the Duke of Gordon on [leaf n3]."
     },
     {
@@ -1291,7 +1291,7 @@
       "catalog_year": 1786,
       "masthead_year": 1786,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-414.f9779f5d5d4eb16813cc74a37cce35b95720985d7189c630599373075a165547.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-414.f7afff846e360f45b9a29296299b82e0c3ddde9129b4728de954a2580aaddabf.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1786; US public domain (pre-1931)."
       },
@@ -1319,12 +1319,12 @@
       "source_url": "https://archive.org/details/etymologicaldict02jami/page/n146/mode/1up",
       "source_archive": "Internet Archive",
       "page_and_column": "Unpaginated, sig. [S3r] [leaf n146], col. 1, s.v. To MURGEON & MURGEON, MORGEOUN, s. (cross-referencing MUDYEON, s. on sig. S[1]r [leaf n142], col. 1; title leaf [n4])",
-      "verbatim_quote": "To MURGEON, v. a. 1. To mock one by making mouths or wry faces, S. [...] 2. To murmur, to grumble, to complain, used as a neut. v. [...] MURGEON, MORGEOUN, s. 1. A murmur, the act of grumbling, S.",
+      "verbatim_quote": "To MURGEON, v. a. 1. To mock one by making mouths or wry faces. [...] 2. To murmur, to grumble, to complain, used as a neut. v. [...] MURGEON, MORGEOUN, s. 1. A murmur, the act of grumbling, S.",
       "masthead_date_verified": true,
       "catalog_year": 1808,
       "masthead_year": 1808,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-309.dd1c6320689ea6ba15998bfcfc04268660bbafa6bed0938f94fff3fd15f0e23c.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-309.aca3bba506f3e5c254d033d356a4c8e2c43d413083e923556a37ae17f113a3e6.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1808; US public domain."
       },
@@ -1334,8 +1334,8 @@
       "human_verified_date": null,
       "record_subtype": "donor_lexicon_entry",
       "short_gloss": "Jamieson's 1808 Scots dictionary linking 'Murgeon, Morgeoun' and 'Mudyeon' across grimacing, mocking, and grumbling senses.",
-      "linguistic_note": "Jamieson bridges facial-contortion ('making mouths or wry faces', cf. 'Mudyeon') and vocal-discontent ('to murmur, to grumble, to complain') senses in Scots, supplying the exact semantic profile required for the second element of pejorative 'cur-mudgeon' ('snarling grumbler/grimacer').",
-      "analysis_notes": "Verified on sig. [S3r] [leaf n146], col. 1 (counted from printed 'S' on [leaf n142] and 'S 2' on [leaf n144]), cross-checked against 'MUDYEON, s.' on sig. S[1]r [leaf n142], col. 1 and title leaf [n4] (1808). Restored omitted ', S.' after 'wry faces' and converted two bare ellipsis splices to explicit bracketed '[...]'."
+      "linguistic_note": "Jamieson links facial-contortion ('making mouths or wry faces', cf. 'Mudyeon') and vocal-discontent ('to murmur, to grumble, to complain') senses, combining in Scots the grimacing and grumbling senses adduced under the proposed cur- + mudgeon/murgeon compound hypothesis.",
+      "analysis_notes": "Verified on sig. [S3r] [leaf n146], col. 1 (counted from printed 'S' on [leaf n142] and 'S 2' on [leaf n144]), cross-checked against 'MUDYEON, s.' on sig. S[1]r [leaf n142], col. 1 and title leaf [n4] (1808). Confirmed period after 'wry faces.' (with 'S.' printed only after 'MURGEON, MORGEOUN, s. 1. A murmur, the act of grumbling, S.') and converted two bare ellipsis splices to explicit bracketed '[...]'."
     },
     {
       "id": "CERT-7700-302",
@@ -1347,7 +1347,7 @@
       "external_recognition": null,
       "publication_year": 1817,
       "sort_date": "1817-11-01",
-      "date_display": "Nov. 1, 1817",
+      "date_display": "1817 [Dedication: Nov. 1, 1817]",
       "source_publication": "Edward O'Reilly, Sanas Gaoidhilge-Sagsbhearla: An Irish-English Dictionary (Dublin: Printed by John Barlow, 1817)",
       "source_url": "https://archive.org/details/sanasgaoidhilges00orei/page/n360/mode/1up",
       "source_archive": "Internet Archive",
@@ -1357,7 +1357,7 @@
       "catalog_year": 1817,
       "masthead_year": 1817,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-302.c1283ff6475a26a91c6b3dd4a4e8e4b5b05e4eb476c662caa4cb750cbc4e00d8.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-302.13ed11006149f7612fc08e2b71a98eb33ec18b1ad744594a940d276396ef650a.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1817; US public domain."
       },
@@ -1380,7 +1380,7 @@
       "external_recognition": null,
       "publication_year": 1818,
       "sort_date": "1818-05-29",
-      "date_display": "May 29, 1818",
+      "date_display": "1818 [Dedication: May 29, 1818]",
       "source_publication": "Henry John Todd [ed.], A Dictionary of the English Language, by Samuel Johnson, LL.D., Vol. I (London: Printed for Longman, Hurst, Rees, Orme, and Brown et al., 1818)",
       "source_url": "https://archive.org/details/dli.bengal.10689.13435/page/n973/mode/1up",
       "source_archive": "Internet Archive",
@@ -1390,7 +1390,7 @@
       "catalog_year": 1818,
       "masthead_year": 1818,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-315.4a2ad7e56834154853eb973966dfcdce6764f4de2861033a23e2c6135808837e.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-315.54bb94569ece83c3f222c215e623d2a0df9552cc821837d0fc681b1d7ef50fdb.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1818; US public domain."
       },
@@ -1456,7 +1456,7 @@
       "catalog_year": 1808,
       "masthead_year": 1825,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-408.e37be8801b2aec8f24b24a8dd7a1c90c22a926bf04c6d32d32db260b17d5785c.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-408.31e3ef3b6524ab0df097c02bc2f0e97885ae605abb5dd49511370b90bbc83e8d.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1825; US public domain (pre-1931)."
       },
@@ -1489,7 +1489,7 @@
       "catalog_year": 1828,
       "masthead_year": 1828,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-304.c809329479078684c3b51959b09c284ac6cfca67fba75d967849cd9b2347ecfb.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-304.0f732562949b9b45dc3ba3d76fd6d7366f8e52b4e7f162beeeaca928ad05d37d.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1828; US public domain."
       },
@@ -1498,8 +1498,8 @@
       "human_verified_by": null,
       "human_verified_date": null,
       "record_subtype": "donor_lexicon_entry",
-      "short_gloss": "Authoritative Highland Society Gaelic dictionary marking 'Mùigean' and 'Mùigeanach' ('surly, gloomy') as unattested colloquial speech ('C. S.').",
-      "linguistic_note": "The Highland Society's explicit register tag 'C. S.' ('Common Speech, not yet recorded in literature', lacking older manuscript or Ossianic citations) reinforces the chronological barrier against deriving 16th-century English 'curmudgeon' from late-attested Gaelic 'mùigean'.",
+      "short_gloss": "Highland Society Gaelic dictionary marking 'Mùigean', 'Mùigeanach' ('surly, gloomy'), and cross-referenced 'Mùgan' with 'C. S.' (Common Speech).",
+      "linguistic_note": "On p. 673 col. 1, MÙIGEAN cross-references 'Id. q. Mùgan.', while MÙIGEANACH ('Surly, gloomy : protervus, morosus. C. S.') and cross-referenced MÙGAN ('MÙGAN, -AIN, -AN, s. m. (Mùig), A sour, gloomy, or morose person : morosus, protervus homo, vultu nebuloso. C. S.') carry the register tag 'C. S.' ('Common Speech', indicating lack of cited literary authority in the Highland Society's dictionary corpus rather than proof of non-occurrence across all Gaelic literature).",
       "analysis_notes": "Verified on Vol. I, p. 673, sig. 4Q[1]r [leaf n742], col. 1 ('VOL. I.' and '4 Q' printed at foot) and title leaf [n6] (1828). Grave accents, Latin glosses ('protervus, morosus'), and spacing before the colon confirmed at full magnification."
     },
     {
@@ -1531,8 +1531,8 @@
       "human_verified_by": null,
       "human_verified_date": null,
       "record_subtype": "folk_etymology_source",
-      "short_gloss": "Charles Richardson's 1836 dictionary entry originating the 'curr-in-the-manger' and Philemon Holland 'Corn-mudgin' / 'corn-merchant' etymologies.",
-      "linguistic_note": "Richardson misinterprets Philemon Holland's 1600 Livy translation 'corne-mudgin' / 'cornmudgins' (rendering Latin 'frumentarius', grain-hoarder) as a phonetic corruption of 'corn-merchant' (57% skeleton match), reversing chronology because 'curmudgeon' is already attested in 1568—32 years before Holland coined his punning compound.",
+      "short_gloss": "Charles Richardson's 1836 dictionary entry suggesting 'curr, and manger' and collecting Philemon Holland's 1600 'Corn-mudgin' translations of Latin Frumentarius ('i. e. corn-merchant').",
+      "linguistic_note": "Richardson suggests 'a corruption of curr, and manger, from the story of the dog or cur in the manger' and collects Philemon Holland's 1600 Livy translations of Latin Frumentarius ('i. e. corn-merchant') as 'Corn-mudgin', supplying the quotations and parenthetical gloss from which later writers derived the 'corn-mudgin' (Wedgwood 1859) and 'corruption of corn-merchant' (refuted by Skeat 1882) etymologies—all reversed chronologically by 1568 curmogine.",
       "analysis_notes": "Two major bibliographic remediations on [leaf n541]: (1) corrected 'Unpaginated quarto' to 'p. 462' (page number '462' is explicitly printed at the foot of col. 2 on [leaf n541]); and (2) corrected gathering signature from 'sig. 3N2r' to 'sig. [3N3v]' (verso, counted from 'VOL. I.', '457', and '3 N' printed on [leaf n536]). Expanded Panel 3 top margin to confirm vertical stress stroke in 'CURMU'DGEON.'."
     },
     {
@@ -1560,7 +1560,7 @@
       "masthead_date_verified": true,
       "catalog_year": 1843,
       "masthead_year": 1843,
-      "linguistic_note": "Establishes the fifteenth-century East Anglian vocabulary for a boorish rustic or churl (choffe, chuffe, charle, chutt) across both the Winchester/King's College base text, Harley MS 221 (c. 1440), and Richard Pynson's 1499 editio princeps, confirming complete absence of any curmudgeon-family lexeme in late medieval English-Latin lexicography.",
+      "linguistic_note": "Establishes the fifteenth-century East Anglian vocabulary for a boorish rustic or churl (choffe, chuffe, charle, chutt) across both the Winchester/King's College base text, Harley MS 221 (c. 1440), and Richard Pynson's 1499 editio princeps, confirming absence of any curmudgeon-family lexeme at the chuffe/rusticus locus across the collated Promptorium Parvulorum witnesses (c. 1440-1499).",
       "analysis_notes": "Blind Red-Team pass verified IA BookReader leaf n94 (_0095.jp2, p. 77, col. 1) and title leaf n4 (_0005.jp2, 'LONDINI: SUMPTIBUS SOCIETATIS CAMDENENSIS. M.DCCC.XL.III.', Camden Society No. XXV for 1842-1843 on leaf n6). Remediated two bibliographic/diplomatic details: (1) normalized gathering signature from hybrid 'sig. L[3r]' to fully bracketed 'sig. [L3r]' because p. 73 (leaf n90) carries printed signature 'L' (L1r) while p. 75 (n92) and p. 77 (n94) are unsigned; (2) restored superscript footnote cue '¹' after 'P.)' ('P.)¹ Rusticus, supra.'), which keys to Way's bottom-of-page gloss citing Forby, Palsgrave ('chuffe, bouffe'), and Cotgrave.",
       "scan": {
         "hosted_path": "/scans/curmudgeon/CERT-7700-201.f1a668fa641b40294de9253e45f5aaafa27d7b4cc9c2f71d88de1122b79bfc25.webp",
@@ -1588,7 +1588,7 @@
       "catalog_year": 1800,
       "masthead_year": null,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-412.7b307ec413ae7243da6247120fa4ab09ebd5dcbc9a381ef71125397edbca8ceb.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-412.8149b120cf4237c9933e0f9c8cee3c3e4c08ca9f47c02f758d73e8481bf940b3.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1855; US public domain (pre-1931)."
       },
@@ -1630,8 +1630,8 @@
       "human_verified_by": null,
       "human_verified_date": null,
       "record_subtype": "folk_etymology_propagation",
-      "short_gloss": "Hensleigh Wedgwood's 1859 Dictionary of English Etymology endorsing Richardson's 'corn-mudgin' ('dealer in corn') derivation.",
-      "linguistic_note": "Wedgwood canonizes Richardson's 'corn-mudgin' hypothesis on purely socio-semantic grounds (popular hostility toward grain-engrossers during dearth) without testing pre-1600 attestations of 'curmudgeon' or explaining '-mudgin' morphologically.",
+      "short_gloss": "Hensleigh Wedgwood's 1859 Dictionary of English Etymology arguing from the quotations in Richardson that curmudgeon derives from \"corn-mudgin, a dealer in corn\".",
+      "linguistic_note": "Drawing on the 1600 Holland Livy quotations collected in Richardson (1836), Wedgwood derives curmudgeon from \"corn-mudgin, a dealer in corn\" on socio-semantic grounds (popular hostility toward grain-engrossers during dearth) without testing pre-1600 attestations of 'curmudgeon' or explaining '-mudgin' morphologically.",
       "analysis_notes": "Verified across p. 416 [leaf n448] bottom and p. 417, sig. 2E[1]r [leaf n449] top, with Vol. I title leaf [n7] (1859). Expanded verbatim_quote to include Wedgwood's complete grain-scarcity rationale on p. 416."
     },
     {
@@ -1654,7 +1654,7 @@
       "catalog_year": 1855,
       "masthead_year": 1868,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-416.4bc48a28b4513d857ed0ff39b5ad288b706c46f5f76e9cf70d97797685e0bc7f.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-416.e89078c8347ba3d7b76d7cb8e75b66d4ff3c7917df0d8ccf68e7bf78b60c5be2.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1868; US public domain (pre-1931)."
       },
@@ -1687,7 +1687,7 @@
       "catalog_year": 1870,
       "masthead_year": 1870,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-404.89ca425ad957ee4bd8d26a696e7b70f48c0b893e01512782dafcf12672c6bd59.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-404.661ea6eeb3f28ba87d8dfdc7a0955ba8ace0fea7cbe8670adeababf0e94efa92.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1870; US public domain (pre-1931)."
       },
@@ -1705,7 +1705,7 @@
       "slug": "cert-7700-415",
       "case_slug": "curmudgeon",
       "headword": "curmudgeon",
-      "attested_form": "curmudgeonly",
+      "attested_form": "cur-mudgeonry",
       "record_type": "rejected_lead",
       "external_recognition": null,
       "publication_year": 1877,
@@ -1715,12 +1715,12 @@
       "source_url": "https://archive.org/details/per_new-york-clipper_new-york-clipper_1877-03-24_24_52_0/page/n3/mode/1up",
       "source_archive": "Internet Archive",
       "page_and_column": "p. 412 (6-column broadsheet), col. 2, third–fourth lines from bottom (BookReader leaf n3 / raw JP2 0003; story header & byline in p. 412, col. 1; front masthead p. 409 on leaf n0 / raw JP2 0000)",
-      "verbatim_quote": "\"The next thing you must do is to give away Helen Elwood on her wedding-day, which must be mine and Ruth's as well; and you must buy her the very handsomest present you can think of; no cur- mudgeonly gift will do.\"",
+      "verbatim_quote": "\"The next thing you must do is to give away Helen Elwood on her wedding-day, which must be mine and Ruth's as well; and you must buy her the very handsomest present you can think of; no cur- mudgeonry gift will do.\"",
       "masthead_date_verified": true,
       "catalog_year": 1877,
       "masthead_year": 1877,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-415.6f4d2c985c4d1e42b2f5e0d44105f1d8d8e7e0bf66cd61f600c5d97bd5c5a5b8.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-415.7e5162347414bbef5dc477dcb786ee598876e2868cd2274363129ffaa4594d69.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1877; US public domain (pre-1931)."
       },
@@ -1729,9 +1729,9 @@
       "human_verified_by": null,
       "human_verified_date": null,
       "record_subtype": "trap_c_homograph",
-      "short_gloss": "Trap C syntactic-category shield: attributive adjective 'cur- mudgeonly gift' (1877), not an antedating of adverbial 'curmudgeonly' (1879).",
-      "linguistic_note": "Pre-nominal attributive adjective 'curmudgeonly' modifying noun 'gift' ('no cur- mudgeonly gift will do' = 'no stingy/shabby wedding gift'), syntactically distinct from flat/manner adverbial 'curmudgeonly' ('done curmudgeonly' in Meredith, Oct. 1879, CERT-7700-403).",
-      "analysis_notes": "Independent blind Pass 2 collation of per_new-york-clipper_new-york-clipper_1877-03-24_24_52_0 uncovers two bibliographic omissions/errors in the brief: (1) full-sheet inspection of p. 412 (leaf n3) proves the issue is a 6-column broadsheet rather than a '5-column broadsheet' (cols. 1–2 hold 'Boston Tom', cols. 3–4 are spanned at top by the theatrical engraving 'First Night of the New Play' above col. 3 conclusion and col. 4 'Stephen C. Foster', and cols. 5–6 complete the page); and (2) p. 412, col. 1 supplies the full title and signed author 'BOSTON TOM; OR, THE STORY OF A CONVICT. BY GEORGIANA DICKENS. (CONCLUDED.)' under '[Written for the New York Clipper.]'. Line-break hyphenated 'cur- / mudgeonly' at the foot of col. 2 verified; rejected as a false adverbial antedating because 'curmudgeonly' here modifies the noun 'gift'."
+      "short_gloss": "Trap C syntactic-category shield & textual witness: printed attributive 'cur- mudgeonry gift' (1877), not adverbial 'curmudgeonly' (1879), while either attesting attributive 'curmudgeonry' before 1918 or reflecting a compositor 'r'-for-'l' misprint.",
+      "linguistic_note": "Printed attributive 'cur- mudgeonry gift' ('no cur- mudgeonry gift will do.', with unmistakable lowercase 'r' before 'y' at the foot of col. 2): records a literal appearance 41 years before Clemence Dane's 1918 abstract noun curmudgeonry (CERT-7700-406), though possibly a compositor 'r'-for-'l' misprint for adjectival curmudgeonly; in either case it modifies 'gift' and does not antedate Meredith's October 1879 adverb curmudgeonly (CERT-7700-403).",
+      "analysis_notes": "Independent blind Pass 2 collation of per_new-york-clipper_new-york-clipper_1877-03-24_24_52_0 confirms p. 412 (leaf n3) is a 6-column broadsheet carrying 'BOSTON TOM; OR, THE STORY OF A CONVICT. BY GEORGIANA DICKENS. (CONCLUDED.)' in col. 1. High-resolution inspection at the foot of col. 2 verifies that the printed type physically reads 'no cur- / mudgeonry gift will do.' with lowercase 'r' before 'y' (not 'mudgeonly'); whether an attributive token of curmudgeonry or a compositor 'r'-for-'l' error for curmudgeonly, it functions pre-nominally before 'gift' and does not antedate adverbial curmudgeonly (1879)."
     },
     {
       "id": "CERT-7700-305",
@@ -1743,7 +1743,7 @@
       "external_recognition": null,
       "publication_year": 1877,
       "sort_date": "1877-10-01",
-      "date_display": "October 1877",
+      "date_display": "1877 [Dedication: October 1877]",
       "source_publication": "Charles Mackay, The Gaelic Etymology of the Languages of Western Europe and More Especially of the English and Lowland Scotch (London: N. Trübner and Co., 1877)",
       "source_url": "https://archive.org/details/gaelicetymologyo00mackuoft/page/n154/mode/1up",
       "source_archive": "Internet Archive",
@@ -1763,7 +1763,7 @@
       "human_verified_date": null,
       "record_subtype": "etymological_conjecture",
       "short_gloss": "1877 Celtomaniac treatise proposing Gaelic '*cearr-muigean' ('wrong-headed churl') as the source of English 'curmudgeon'.",
-      "linguistic_note": "Although '*cearr-muigean' exhibits strong surface consonant-class similarity (83%) to 'curmudgeon', prefixing Gaelic 'cearr-' ('wrong, perverse') in a determinative compound triggers obligatory lenition of initial 'm-' to 'mh-' ([ṽ]/[w̃], '*cearr-mhuigean'), destroying the bilabial nasal [m] needed for English '-mudgeon'.",
+      "linguistic_note": "Mackay coins unlenited Gaelic *cearr-muigean (\"wrong-headed churl\") for English curmudgeon without pre-1780 Gaelic or Older Scots evidence; in standard Scottish Gaelic close adjective-noun compounds, preposed cearr- normally lenites initial m- to mh- (/ṽ/), which would not yield English -mudgeon.",
       "analysis_notes": "Verified across p. 119 [leaf n154], col. 2 (headword) and p. 120 [leaf n155], col. 1 (Gaelic etymology), with title leaf [n4] (1877) and Dedication dated October 1877 [n6]. Remediated unspaced blackletter dash ('Gaelic.—Cearr'), anchored the p. 119 headword opening via '[...]', and extended the mid-clause comma cutoff through the full clause."
     },
     {
@@ -1786,7 +1786,7 @@
       "catalog_year": 1879,
       "masthead_year": 1879,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-403.484790c0d06469925aff21443ba080d2e75adb3e1517bc6ac7f2c840e203c411.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-403.cbddcd6af5ecf6f04ed1052706f3c4c56188ff21a5ee232ad00fe3f3738ea3fc.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1879; US public domain (pre-1931)."
       },
@@ -1819,7 +1819,7 @@
       "catalog_year": 1882,
       "masthead_year": 1882,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-318.4aecd03a751bb62e5b4a814397418695f68e2b3a576e733cc71db3d56ce652be.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-318.75d46fa829e64c8e68a89cf45caea139d10364fdbc1f29a7b8c7839b877ae0ab.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1882; US public domain."
       },
@@ -1862,7 +1862,7 @@
       "human_verified_date": null,
       "record_subtype": "morphological_derivative",
       "short_gloss": "Selfish, dog-in-the-manger obstructiveness or grasping parsimony ('the curmudgeonism of private owners').",
-      "linguistic_note": "Ideological/abstract derivative 'curmudgeonism' ('curmudgeon' + '-ism') coined in Fabian socialist polemic to characterize private landlords' and capitalists' monopolistic withholding of land and capital from social use.",
+      "linguistic_note": "Ideological/abstract derivative 'curmudgeonism' ('curmudgeon' + '-ism') used in Fabian socialist polemic to characterize private landlords' and capitalists' monopolistic withholding of land and capital from social use.",
       "analysis_notes": "Independent blind Pass 2 collation of sim_our-corner_1888-03-01_11_3 refines two bibliographic details in the brief: (1) p. 151 (leaf n12) carries no printed signature 'K' at its foot—'K' is printed on p. [129] (leaf n0) and 'L' on p. 155 (leaf n16), making p. 151 an unsigned internal leaf (note also that pp. 130–139 were omitted during filming between leaves n0 and n1); and (2) leaf n0 prints the caption masthead 'Our Corner. / MARCH 1, 1888.' above 'Capital and Land. (To be issued by the Fabian Society in April, 1888.)', which concludes unsigned on p. 155 (leaf n16) prior to George Standring's 'Charles Southwell', confirming bracketed attribution to Fabian Tract No. 7 drafter Sydney Olivier."
     },
     {
@@ -1895,7 +1895,7 @@
       "human_verified_date": null,
       "record_subtype": "trap_c_homograph",
       "short_gloss": "Trap C charactonym shield: fictional proper surname 'old Curmudge' in an insurance-journal humor dialogue, not common-noun 'curmudge'.",
-      "linguistic_note": "Capitalized proper surname/charactonym 'Curmudge' with possessive clitic ('at old Curmudge's', 'old Curmudge had no brother'), transparently back-formed as a comic character name in journalistic dialogue rather than attesting lexical common-noun 'curmudge' (cf. Fife Scots 'CURMUDGE, s.' in Jamieson 1825, CERT-7700-408).",
+      "linguistic_note": "Capitalized comic proper surname (\"at old Curmudge's\", \"old Curmudge had no brother\"), probably shortened play-onomastically from curmudgeon, excluded under Trap C as a proper name rather than common-noun lexical evidence for curmudge.",
       "analysis_notes": "Independent blind Pass 2 collation of Chronicling America issue sn88076998/1889-05-24/ed-1 catches two significant bibliographic omissions/errors in the brief: (1) complete issue pagination (sp=1..8) proves the May 24, 1889 Griggs Courier is an 8-page 6-column newspaper rather than a '4-page 6-column broadsheet', with Trubshaw & Thompson / Percy R. Trubshaw's editorial masthead on [p. 4] (sp=4); and (2) the closing line of 'The Way of Insurance Men.' on [p. 3], col. 3 (sp=3) prints the explicit exchange attribution '—Insurance Herald.' Confirming Trap C exclusion as an onomastic charactonym."
     },
     {
@@ -1918,7 +1918,7 @@
       "catalog_year": 1855,
       "masthead_year": 1891,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-413.2193009c5305b2d612f8bb7a2d6c76e3f18bbdcf5b4fdb355c965b50e5618980.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-413.6db6350e09907a3bbb10ce1c09d873e62a5fb2caf578322ac5895df4f3b43870.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1891; US public domain (pre-1931)."
       },
@@ -1992,7 +1992,7 @@
       "linguistic_note": "Murray's 1893 etymological note refutes both the Holland 1600 'corn-mudgin' ('concealer or hoarder of corn' < ME muchen / OF mucier) hypothesis—demonstrating curmudgeon was in print a quarter-century before 1600—and Johnson's 1755 'unknown correspondent' cœur méchant conjecture (ridiculing Ash's 1775 'from the French cœur unknown, and méchant a correspondent'), while tentatively noting initial cur- 'dog' as worthy of consideration.",
       "analysis_notes": "RT1 blind scan audit: Collated title leaf n3 ('OXFORD: AT THE CLARENDON PRESS. 1893.'), Preface conclusion on p. viii leaf n8 ('THE SCRIPTORIUM, OXFORD, October, 1893. JAMES A. H. MURRAY.'; fascicle Crouchmas–Czech issued Nov. 1893), and target leaves n1278-n1279 (pp. 1268-1269, signed 'VOL. II. 160' at foot of p. 1269). Remediated two silent omissions in verbatim_quote where the blind input inserted a period after 'Curmudgeon' to skip the phonetic transcription and 6-line Forms list and silently skipped Samuel Johnson's definition line before the 1577 Stanyhurst quotation; also noted Murray's citation '1593 NASHE Christ's T. 85 b' mis-cites recto fol. 85r as verso. Rebuilt 3-panel 2400x1650 RGB WebP plate from scratch.",
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-103.92766fde85628b0d0b60312c75b0e97aec64de1a8f8d0b34104963aaf7afb7dd.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-103.f24d4b7d119da3923263a906cea3c127fe6a5509a6d2ed3ce96baa11210f4f78.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1893; US public domain."
       }
@@ -2006,18 +2006,18 @@
       "record_type": "contextual_evidence",
       "external_recognition": null,
       "publication_year": 1896,
-      "sort_date": "1896-01-12",
-      "date_display": "Jan. 12, 1896",
+      "sort_date": "1896-01-13",
+      "date_display": "1896 [Preface: Jan. 13, 1896]",
       "source_publication": "Alexander MacBain, An Etymological Dictionary of the Gaelic Language, 1st ed. (Inverness: The Northern Counties Printing and Publishing Company, Limited, 1896)",
       "source_url": "https://archive.org/details/cu31924079618504/page/n283/mode/1up",
       "source_archive": "Internet Archive",
-      "page_and_column": "p. 230 [leaf n283], s.v. mùig, mùg (title leaf [n8]; Preface dated Jan. 12, 1896, p. viii [n13])",
+      "page_and_column": "p. 230 [leaf n283], s.v. mùig, mùg (title leaf [n8]; Preface dated Jan. 13, 1896, p. viii [n13])",
       "verbatim_quote": "mùig, mùg, cloudiness, gloom, surliness, Ir. múig : *munki-, root muk, smoke, as in mùch ? Or *mūggi-, allied to Eng. muggy ?",
       "masthead_date_verified": true,
       "catalog_year": 1896,
       "masthead_year": 1896,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-306.4e4426428185fa9ae8ab6820fb58c18bc8c4ddac5761ffaf9cb9064b498a66e3.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-306.13b1778dfd354df156e3a9e81cea8f71c045506003b0905ce88b21aadcf59cf9.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1896; US public domain."
       },
@@ -2027,8 +2027,8 @@
       "human_verified_date": null,
       "record_subtype": "donor_lexicon_entry",
       "short_gloss": "First scientific Celtic etymological dictionary deriving Gaelic 'mùig, mùg' ('gloom, surliness') from '*munki-' or '*mūggi-' without linking 'curmudgeon'.",
-      "linguistic_note": "MacBain reconstructs Pre-Celtic '*munki-' (root 'muk', smoke, cf. 'mùch') or '*mūggi-' (compared with English 'muggy') for Gaelic 'mùig' and pointedly excludes Mackay's 1877 'cearr-muigean' conjecture.",
-      "analysis_notes": "Verified on p. 230 [leaf n283] (confirming macron '*mūggi-' and spaced question marks) and title leaf [n8] (1896). Upgraded sort_date from 1896-01-01 to 1896-01-12 based on MacBain's signed Preface at Inverness on p. viii [leaf n13]."
+      "linguistic_note": "MacBain reconstructs Pre-Celtic '*munki-' (root 'muk', smoke, cf. 'mùch') or '*mūggi-' (compared with English 'muggy') for Gaelic 'mùig' and makes no mention of English curmudgeon or Mackay's 1877 cearr-muigean conjecture.",
+      "analysis_notes": "Verified on p. 230 [leaf n283] (confirming macron '*mūggi-' and spaced question marks) and title leaf [n8] (1896). Upgraded sort_date to 1896-01-13 based on MacBain's signed Preface at Inverness ('INVERNESS, 13th January, 1896.') on p. viii [leaf n13]."
     },
     {
       "id": "CERT-7700-311",
@@ -2050,7 +2050,7 @@
       "catalog_year": 1898,
       "masthead_year": 1903,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-311.2d281e60119533545d5bc9816ce20279ca8e5c931725d05a51592cc183832080.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-311.72542f66fc837dd3ad5ef6106c95c240448c7cfdc588f11ff637bb860d11605b.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1903; US public domain."
       },
@@ -2073,11 +2073,11 @@
       "external_recognition": null,
       "publication_year": 1906,
       "sort_date": "1906-08-18",
-      "date_display": "Aug. 18, 1906 [poem first pub. 1642]",
+      "date_display": "1906 [Prefatory Note: Aug. 18, 1906; poem first pub. 1642]",
       "source_publication": "Sir Francis Kynaston, Leoline and Sydanis [1642], in George Saintsbury [ed.], Minor Poets of the Caroline Period, Vol. II (Oxford: At the Clarendon Press, 1906)",
       "source_url": "https://archive.org/details/minorpoetsofcaro02sainuoft/page/n128/mode/1up",
       "source_archive": "Internet Archive",
-      "page_and_column": "p. 116 [leaf n128], Bk. II, st. CCLXV, ll. 1851–1852 & editorial note (title leaf [n4]/[n5]; Prefatory Note dated Aug. 18, 1906, p. [iv] [n7])",
+      "page_and_column": "p. 116 [leaf n128], Bk. II, st. CCLXV, ll. 1849–1852 & editorial note (title leaf [n4]/[n5]; Prefatory Note dated Aug. 18, 1906, p. [iv] [n7])",
       "verbatim_quote": "Sea-monsters, who up from the deep were come, Presented a delightful antic dance, Who on the waters' surface nimbly swome, Making odd murgeons with their looks askance,",
       "masthead_date_verified": true,
       "catalog_year": 1905,
@@ -2093,7 +2093,7 @@
       "human_verified_date": null,
       "record_subtype": "dialect_bridge_attestation",
       "short_gloss": "1642 English Caroline poem by Shropshire royalist Sir Francis Kynaston using 'murgeons' ('odd grimaces') in English verse.",
-      "linguistic_note": "Kynaston's 1642 usage ('Making odd murgeons with their looks askance'), flagged by Saintsbury as a Scots/Northernism adopted by a Shropshire poet, demonstrates that 'murgeon'/'mudgeon' circulated south of the Scottish border in early modern English.",
+      "linguistic_note": "Kynaston's 1642 usage ('Making odd murgeons with their looks askance', ll. 1849-1852) attests rhotic 'murgeons' in English courtly heroic verse, though editor George Saintsbury notes on p. 116 that Kynaston may have picked up the Scots word from Sir Robert Ayton or another Scottish friend at Court rather than reflecting Shropshire folk dialect.",
       "analysis_notes": "Three major blind-audit remediations: (1) fixed off-by-one BookReader URL from '/page/n127/mode/1up' (which is p. 115, st. CCLVI–CCLXI, 0x 'murgeons', shifted by duplicate title-page scans on [n4] and [n5]) to '/page/n128/mode/1up' (p. 116, st. CCLXV, l. 1852); (2) corrected Prefatory Note date and locus from fabricated 'Sept. 1906 [n8]' ([n8] is Contents) to 'August 18, 1906' on p. [iv] [leaf n7] ('Holmbury St. Mary, August 18, 1906. G. S.'), updating sort_date to 1906-08-18; and (3) replaced non-archival slash line-break with contiguous verse."
     },
     {
@@ -2116,7 +2116,7 @@
       "catalog_year": 1910,
       "masthead_year": 1910,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-409.c2f1f1396068cd07745db9b276a4290206e92203fcc2cf68ce62b98ee28d3b17.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-409.0f61561ea134b7c4ae6d715591dbad285100918b156e1922728a09ec7c34d713.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1910; US public domain (pre-1931)."
       },
@@ -2149,7 +2149,7 @@
       "catalog_year": 1918,
       "masthead_year": 1918,
       "scan": {
-        "hosted_path": "/scans/curmudgeon/CERT-7700-406.68cd3fd6ed1ccea06056a9b4e9272debdd4c1a21843f33d40abac1eb436c58f5.webp",
+        "hosted_path": "/scans/curmudgeon/CERT-7700-406.6a9d2ef3e02853a402ecbf82401bca0655fcd2371ebe9f9d15960e8d3ee629d4.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1918; US public domain (pre-1931)."
       },
@@ -2159,7 +2159,7 @@
       "human_verified_date": null,
       "record_subtype": "morphological_derivative",
       "short_gloss": "Surly, ungracious ill-temper or cantankerous behavior ('bewilderment at her own curmudgeonry').",
-      "linguistic_note": "Abstract quality/behavior noun 'curmudgeonry' ('curmudgeon' + '-ry'), applied to a young woman's touchy, ungracious bad mood ('touchy—ungracious—narrow-hearted'), demonstrating complete semantic generalization beyond elderly male misers.",
+      "linguistic_note": "Abstract quality/behavior noun 'curmudgeonry' ('curmudgeon' + '-ry'), illustrating application of \"curmudgeonry\" to a young woman's touchy, ungracious mood ('touchy—ungracious—narrow-hearted') wholly detached from pecuniary hoarding or old age.",
       "analysis_notes": "Independent blind Pass 2 collation of first edition scan firstbladecomedy00daneiala confirms undated recto title leaf n8 ('First the Blade / A Comedy of Growth / By Clemence Dane ... London / William Heinemann'), dated publisher's imprint verso leaf n9 ('London : William Heinemann, 1918.'), and Chapter XV, p. 105 on BookReader leaf n116. Every character and punctuation mark of the verbatim quotation matches the 1918 Heinemann typesetting."
     },
     {
@@ -2451,7 +2451,7 @@
       "masthead_date_verified": true,
       "catalog_year": 2026,
       "masthead_year": 2026,
-      "linguistic_note": "Articulates three independent structural objections to deriving curmudgeon from Scottish Gaelic mùigean ('gloomy/depressed person', proposed by Charles Mackay 1877 and revived by Anatoly Liberman 2008 before Liberman silently dropped it in 2024): (1) long high back [uː] fails to match English [ʌ]; (2) slender Gaelic -g- is a palatal/palatalized stop rather than palato-alveolar affricate [dʒ]; and (3) curmudgeon is wholly unattested in early Scots.",
+      "linguistic_note": "Articulates three independent structural objections to deriving curmudgeon from Scottish Gaelic mùigean ('gloomy/depressed person', proposed by Charles Mackay 1877 and revived by Anatoly Liberman in 2008, though Merriam-Webster notes that his 2024 book Origin Uncertain does not mention the Gaelic conjecture): (1) long high back [uː] fails to match English [ʌ]; (2) slender Gaelic -g- is a palatal/palatalized stop rather than palato-alveolar affricate [dʒ]; and (3) curmudgeon is wholly unattested in early Scots.",
       "analysis_notes": "RT1 blind live-HTML audit: Verified 'Last Updated: 16 Nov 2026' ('First Known Use: 1568, in the meaning defined at sense 2 [archaic: miser]') on merriam-webster.com/dictionary/curmudgeon. Caught and remediated two defects in verbatim_quote (and external_recognition): restored the grave accent on 'mùigean' (stripped to 'muigean' in the blind input) and restored the mid-sentence truncation ' or palatal stop, not [dʒ].' where the blind input had chopped the clause after 'velar stop' with a fabricated period.",
       "scan": {
         "hosted_path": null,

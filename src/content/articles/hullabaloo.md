@@ -43,7 +43,7 @@ At the foot of the second column Captain Crowe comes out of a stupor. He *hollow
 
 To hollow was to shout. Think of calling *Halloo!* to someone on the other side of a field. Then take the sound of the call and give it a rhyming answer beginning with a *b*. English has a talent for making a great deal of noise that way. Try it with *hurly* and see how readily *burly* comes to mind.
 
-There's good reason to think that something like this happened in the speech of northern England and Lowland Scotland. *Hollow*, *halloo* and *hulloo* give us several ways to launch the sound. What they have in common is a loud call and a particularly inviting vowel to draw out at the end. Smollett's spelling lets us see one whole version of the call tucked inside the longer word.
+*Hollow*, *halloo* and *hulloo* give us a probable way to launch the sound, even if the rest of the recipe—and where it was first spoken, given early print from London and a Sussex diary alongside later Scottish and northern glossaries—remains uncertain. What they have in common is a loud call and a particularly inviting vowel to draw out at the end. Smollett's spelling lets us see one whole version of the call tucked inside the longer word.
 
 To see what happened to the *w*, we have to follow Crabshaw into the bookshop.
 

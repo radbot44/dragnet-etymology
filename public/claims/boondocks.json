@@ -5,7 +5,7 @@
   "case_number": "Case 5800",
   "target_id": "TGT-043",
   "headword": "boondocks",
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-23",
   "summary_note": "SR1 calibrated claim ledger for Case 5800 (boondocks): corrects the ellipsis-induced phantom 'boondocks' spelling on 1911/1923/1930 Webster's p. 292 ('bun-doc / bondoc, usually pl., pron. bun\\'dooks'), adds 1902 Lendoyro ('pron. bohn-dock or boon-dock') and 1904 Nigg Manila lexicons, and upgrades Marine Corps periodical coverage to a 6-year, 9-month antedating of HDAS Vol. I's Jan. 1931 Leatherneck baseline.",
   "claims": [
     {
@@ -135,7 +135,7 @@
       "target_lexeme": "boondocks < Tagalog bundok (proposed)",
       "case_section": "Tagalog form, sense, and Philippine context",
       "short_label": "Tagalog bundok is the best-supported source hypothesis",
-      "statement": "Tagalog bundok / bondoc ('mountain; hill, knoll')—explicitly taught to Americans in Manila in 1902 with dual English pronunciation '(pron. bohn-dóck or boon-dóck)' (CERT-5800-109), glossed in 1904–1905 Manila/GPO lexicons (CERT-5800-110, CERT-5800-101), and recorded in colloquial Philippine English plural use in Webster's (CERT-5800-107, 111)—is the best-supported source of English boondocks, while no contemporary primary witness documents the initial spoken borrowing event.",
+      "statement": "Tagalog bundok / bondoc ('mountain; hill, knoll')—explicitly taught to Americans in Manila in 1902 with dual English pronunciation '(pron. bohn-dóck or boon-dóck)' (CERT-5800-109), glossed in 1904–1905 Manila/GPO lexicons (CERT-5800-110, CERT-5800-101), and recorded in colloquial Philippine English plural use in Webster's (CERT-5800-107, CERT-5800-111)—is the best-supported source of English boondocks, while no contemporary primary witness documents the initial spoken borrowing event.",
       "rationale": "Lendoyro's 1902 Manila manual (CERT-5800-109) bridges both phonetic pathways (bohn-dóck -> bondocks; boon-dóck -> boon-docks/boondocks) three years before MacKinlay (1905), without relying on unprinted spellings in Webster's or unverified 1909–1910 oral adoption dates.",
       "type": "derivation",
       "assessment": "partially_supported",
@@ -143,11 +143,11 @@
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "A 1905 Tagalog source gives bundok ‘mountain’. In 1911 Webster’s labels bun-doc and its variant bondoc as Tagalog and describes a usually plural English use for remote country.",
+        "establishes": "Manila and GPO Tagalog manuals (1902-1905) record Bondoc or Bundoc (pron. bohn-dock or boon-dock, 1902) and Bundok (1904, 1905), and Webster's (1911 and 1923, p. 292) labels bun-doc and bondoc Tagalog with colloquial Philippine English plural use (pron. bun'dooks) for remote wilds.",
         "does_not_establish": "The borrowing event, a military transmission route, or adoption in 1909–1910.",
         "remaining_uncertainty": "No contemporary account documenting the transfer from Tagalog into English or dating military adoption has been identified."
       },
@@ -162,7 +162,7 @@
           "ref": "CERT-5800-110",
           "relationship": "supports",
           "directness": "contextual",
-          "reason": "Glosses 'Bundok—n—Mountain; hill, mount; knoll' in Nigg's 1904 Manila Tagalog-English dictionary.",
+          "reason": "Glosses \"Bundok-n-Mountain; hill, mount; knoll\" on p. 16, col. 2 of Nigg's 1904 Manila Tagalog-English dictionary.",
           "witness_note": null
         },
         {
@@ -185,11 +185,18 @@
           "directness": "direct",
           "reason": "Links Tagalog bun-doc/bondoc directly to colloquial Philippine English plural wilds/backcountry usage (pron. bŭn′do͝oks) by 1911.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-5800-111",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Verifies stereotyped p. 292 Tagalog bun-doc and bondoc entry and colloquial English plural pronunciation bun'dooks on an open 1923 Internet Archive scan, leaf n427.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "fc3485e5d6b22a95cb692ca9ae10d3c9ec9a275ddbc8029bd90533a7138fae25",
+      "content_fingerprint": "6ff2dbab1cdfcee4b84f3e97c3e60de45b1c927f1f2331efe0301482723e85e9",
       "revision_history": [
         {
           "revision": 1,
@@ -211,6 +218,13 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Verified the 1911 Webster’s title page and page 292 directly. Distinguished the plural pronunciation from the printed forms bun-doc and bondoc.",
           "content_fingerprint": "fc3485e5d6b22a95cb692ca9ae10d3c9ec9a275ddbc8029bd90533a7138fae25"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "6ff2dbab1cdfcee4b84f3e97c3e60de45b1c927f1f2331efe0301482723e85e9"
         }
       ],
       "reviews": [
@@ -356,11 +370,11 @@
       "rationale": "J. E. Lighter's HDAS Vol. I (1994, s.v. boondock, n.) cites January 1931 Leatherneck (Haiti) as its earliest Marine Corps periodical / modern-form citation, while Green's Dictionary of Slang jumps 27 years from April 1914 to 1941. Eight verified 1924–1929 Leatherneck scans fill that interwar gap.",
       "type": "antedating",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -446,7 +460,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "0fb38e4abd9f6bc6fe9f8b74a817bb1fdee26275e22d4439c22751c21a8b7be4",
+      "content_fingerprint": "371fb82413851dfcceb3e112117fdd544491fe5c47a2fed23790acfec73b6bb7",
       "revision_history": [
         {
           "revision": 1,
@@ -461,6 +475,13 @@
           "author": "DRAgNEt SR1 Calibration Pipeline",
           "summary": "SR1 upgrade expanding Leatherneck primary scans back to March 27, 1924 (-6 yrs, 9 mos vs. HDAS Vol. I Jan. 1931 Leatherneck).",
           "content_fingerprint": "0fb38e4abd9f6bc6fe9f8b74a817bb1fdee26275e22d4439c22751c21a8b7be4"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "371fb82413851dfcceb3e112117fdd544491fe5c47a2fed23790acfec73b6bb7"
         }
       ],
       "reviews": [

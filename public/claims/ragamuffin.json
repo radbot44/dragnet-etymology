@@ -105,7 +105,7 @@
       "assessment": "partially_supported",
       "case_section": "2. Morphological Architecture: Shaggy Norse-ME raggi + Anglo-Norman maufé / maufelon vs. Later Folk-Etymological Reanalysis",
       "case_slug": "ragamuffin",
-      "content_fingerprint": "1b4b3aeefab3fd3082b740d5b578ff7b2a9b1024054884e61330e35c24b8a418",
+      "content_fingerprint": "ef781ecc296090597179141cf5058eab285d883d74065e6314216618271479a0",
       "evidence": [
         {
           "directness": "direct",
@@ -204,7 +204,7 @@
       "resolution_criteria": [
         "Discovery of a pre-1400 Anglo-Norman or Middle English gloss, sermon, mystery-play cast roll, or municipal record attesting simplex *maufyn / *muffyn ('fiend, demon') or explicitly glossing Ragamoffyn."
       ],
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "reviews": [
         {
           "review_id": "REV-11400-002-01",
@@ -253,7 +253,7 @@
           "recommendation": "uphold"
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "revision_history": [
         {
           "author": "gemini-proposer-11400",
@@ -261,6 +261,13 @@
           "date": "2026-12-12",
           "revision": 1,
           "summary": "Initial v1.0 claim specification for Case 11400 (ME raggi + Anglo-Norman maufé/maufelon derivation)."
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "ef781ecc296090597179141cf5058eab285d883d74065e6314216618271479a0"
         }
       ],
       "short_label": "Compound derivation from ME raggi (< ON rögg / raggaðr) + Anglo-Norman maufé / maufelon ('fiend, devil')",
@@ -274,44 +281,44 @@
     },
     {
       "antedating_baseline": null,
-      "assessment": "supported",
+      "assessment": "partially_supported",
       "case_section": "3. Closing the 1581 Ghost Date and Sweeping Early English Print (1473–1582)",
       "case_slug": "ragamuffin",
-      "content_fingerprint": "9046768179ae8a36af767c68a3ce84616a534a9ceb6896a8916e7c51fb2bcca9",
+      "content_fingerprint": "c5cde1180437ea8ec8556d3ffca2138bbcc360155068aaf714c86abfbacd9247",
       "evidence": [
         {
           "directness": "direct",
-          "reason": "1581 Richard Watkins title leaf (n0) and 369-page text collation verify termination at Book III with zero occurrences of ragamuffin.",
+          "reason": "1581 Richard Watkins title leaf (n0), Book III fol. 56v colophon ('Finis. Here endeth the third and last Booke.', scan image 367), and EEBO-TCP A02291 transcription confirm Pettie's 1581 edition ends with Book III and has no occurrence of ragamuffin.",
           "ref": "CERT-11400-104",
           "relationship": "supports",
-          "witness_note": "Trap A edition-conflation proof."
+          "witness_note": "Direct proof that the 1581 edition ends with Book III."
         },
         {
           "directness": "direct",
-          "reason": "1586 Thomas East quarto explicitly credits Book IV to Bartholomew Yong of the Middle Temple and prints 'slouens and raggamuffins' on fol. 187v (leaf n385).",
+          "reason": "1586 Thomas East quarto title leaf credits Book IV to Bartholomew Young of the Middle Temple and prints 'slouens and raggamuffins' on Book IV, fol. 187v (leaf n385).",
           "ref": "CERT-11400-107",
           "relationship": "supports",
           "witness_note": null
         },
         {
           "directness": "contextual",
-          "reason": "Craigie's 1903 OED1 Vol. VIII slip ('1581 G. PETTIE tr. Guazzo's Civ. Conv. (1586) iv. 187b') documents the bibliographic origin of the 1581 ghost date.",
+          "reason": "Craigie's 1903 OED1 Vol. VIII, p. 106, col. 3 ('1581 G. PETTIE tr. Guazzo's Civ. Conv. (1586) iv. 187 b') documents the bibliographic origin of the 1581 date.",
           "ref": "CERT-11400-202",
           "relationship": "contextualizes",
           "witness_note": null
         },
         {
           "directness": "contextual",
-          "reason": "OED3 (rev. June 2008) corrected the Guazzo Book IV baseline from 1581 Pettie to 1586 Bartholomew Yong.",
+          "reason": "OED Online public factsheet/OED1 comparison aligns the Guazzo Book IV quotation with the 1586 edition.",
           "ref": "CERT-11400-201",
           "relationship": "contextualizes",
           "witness_note": null
         }
       ],
       "evidence_boundary": {
-        "does_not_establish": "Absence from unprinted fifteenth- and sixteenth-century colloquial speech or unindexed manuscript court rolls.",
-        "establishes": "Absence of 'ragamuffin' from Pettie's 1581 Watkins quarto (Books I–III) and zero qualifying hits across 1473–1582 EEBO-TCP keyed print.",
-        "remaining_uncertainty": "Surviving STC items not keyed in EEBO-TCP Phase I/II remain subject to residual blackletter OCR blind spots."
+        "establishes": "That Pettie's 1581 Watkins edition of Guazzo ends with Book III ('Here endeth the third and last Booke.', Book III, fol. 56v, scan image 367) with zero occurrences in EEBO-TCP A02291, that 'raggamuffins' appears in Yong's 1586 Book IV, and that the project's searches of transcribed books to 1582 returned no example.",
+        "does_not_establish": "Absence from untranscribed early printed books, unrecognised spellings, fifteenth- and sixteenth-century colloquial speech, or manuscript records.",
+        "remaining_uncertainty": "Surviving pre-1583 printed books not transcribed in EEBO-TCP or spellings not matched by search queries could contain earlier examples."
       },
       "external_recognition": [],
       "headword": "ragamuffin",
@@ -319,13 +326,13 @@
       "is_principal": false,
       "lifecycle_status": "active",
       "limitations": [
-        "Covers keyed EEBO-TCP Phase I/II diplomatic transcriptions and direct full-quarto collation of STC 12422 (1581); untranscribed manuscript ephemera outside print corpora are not bounded."
+        "The 1581/1586 Guazzo edition comparison is directly proved via scan image 367 and EEBO-TCP A02291, whereas the 1473–1582 search covers transcribed books only (roughly 60,000 texts is the approximate size of the whole EEBO-TCP collection to 1700, not the pre-1583 subset) and cannot exclude untranscribed books or unrecognised spellings."
       ],
       "negative_evidence_bounds": {
-        "corpus_coverage": "60,000+ Early Modern English printed books in EEBO-TCP (1473–1582 subset) and complete 1581 Watkins quarto",
-        "corpus_identity": "EarlyPrint / EEBO-TCP Phase I & II (1473–1700) and Internet Archive Early English Books (1475–1640), plus full-quarto collation of STC 12422 (1581)",
+        "corpus_coverage": "Transcribed pre-1583 books within EarlyPrint / EEBO-TCP (which totals roughly 60,000 texts across the full 1473–1700 collection) plus full transcription and terminal-leaf check of STC 12422 (1581)",
+        "corpus_identity": "EarlyPrint / EEBO-TCP Phase I & II (1473–1700) and Internet Archive Early English Books scan of STC 12422 (1581, leaves n0 and 367)",
         "known_limitations": [
-          "Unkeyed STC blackletter pamphlets outside EEBO-TCP Phase I/II and unprinted vernacular manuscripts could preserve earlier sixteenth-century tokens."
+          "Not all early printed books are transcribed in EEBO-TCP, and searches of transcriptions cannot exclude untranscribed books, unrecognised spellings, or manuscript texts."
         ],
         "qualifying_results_count": 0,
         "query_terms": [
@@ -338,12 +345,12 @@
           "rag of muffins"
         ],
         "search_date": "2026-12-12",
-        "search_method": "Regex and orthographic variant sweep across 60,000+ keyed EEBO-TCP texts (1473–1582) paired with page-by-page inspection of Pettie's 1581 Civile Conversation (STC 12422).",
+        "search_method": "Project searches of transcribed EarlyPrint / EEBO-TCP books to 1582 paired with inspection of Pettie's 1581 Civile Conversation (STC 12422, title leaf n0, scan image 367, and EEBO-TCP A02291).",
         "search_period": "1473-1582"
       },
-      "rationale": "OED1 (1903, CERT-11400-202) cited '1581 G. PETTIE tr. Guazzo's Civ. Conv. (1586) iv. 187b', propagating a 1581 ghost date into 20th-century handbooks. Inspecting Pettie's 1581 Watkins quarto (STC 12422, CERT-11400-104) alongside Yong's 1586 East quarto (STC 12423, CERT-11400-107) confirms OED3's June 2008 recalibration to 1586 (CERT-11400-201) and establishes a hard pre-1583 print floor across digitized English letterpress.",
+      "rationale": "OED1 (1903, Vol. VIII, p. 106, CERT-11400-202) cited '1581 G. PETTIE tr. Guazzo's Civ. Conv. (1586) iv. 187 b', propagating a 1581 date. Direct inspection of Pettie's 1581 Watkins quarto (STC 12422, title leaf n0 and Book III, fol. 56v, scan image 367, CERT-11400-104) and EEBO-TCP A02291 confirms that the 1581 edition ends with Book III and contains no form of ragamuffin, while Book IV with 'raggamuffins' appears in Yong's 1586 East quarto (STC 12423, CERT-11400-107). By contrast, because not all early printed books are transcribed and no full query/rejection log is bundled, the pre-1583 transcribed-corpus search is assessed as partially_supported.",
       "resolution_criteria": [],
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "reviews": [
         {
           "claim_id": "CLM-11400-003",
@@ -378,7 +385,7 @@
           "reviewer_kind": "independent_agent"
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "revision_history": [
         {
           "author": "gemini-proposer-11400",
@@ -386,12 +393,19 @@
           "date": "2026-12-12",
           "revision": 1,
           "summary": "Initial v1.0 claim specification for Case 11400 (1473–1582 negative print bound and 1581 Pettie Trap A resolution)."
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "c5cde1180437ea8ec8556d3ffca2138bbcc360155068aaf714c86abfbacd9247"
         }
       ],
-      "short_label": "1473–1582 EarlyPrint EEBO-TCP zero-hit print bound and 1581 Pettie Books I–III Trap A edition-conflation proof",
+      "short_label": "Supported 1581 Pettie (Books I–III) vs. 1586 Yong (Book IV) Guazzo distinction; partially supported pre-1583 transcribed-book search",
       "slug": "clm-11400-003",
       "sort_order": 30,
-      "statement": "Full-text orthographic and dirty-OCR sweeps across 60,000+ EarlyPrint EEBO-TCP Texts from 1473 through 1582 yield zero printed occurrences of 'ragamuffin' or variants, and physical collation of George Pettie's 1581 Richard Watkins quarto of Guazzo's Civile Conversation proves that it printed Books I–III only (0x ragamuffin), whereas Book IV ('slouens and raggamuffins', fol. 187v) first appeared in Bartholomew Yong's 1586 Thomas East edition.",
+      "statement": "Pettie's 1581 edition of Guazzo's Civile Conversation ends with Book III ('Finis. Here endeth the third and last Booke.', Book III, fol. 56v, scan image 367; 0 occurrences in EEBO-TCP A02291), whereas Book IV containing 'slouens and raggamuffins' (fol. 187v) is in Bartholomew Yong's 1586 edition (supported). For 1473–1582 more broadly, the project's searches of transcribed books to 1582 returned no example; they cannot exclude untranscribed books or unrecognised spellings (partially_supported).",
       "superseded_by": null,
       "supersedes": [],
       "target_lexeme": "ragamuffin, n. & adj.",
@@ -416,7 +430,7 @@
       "assessment": "supported",
       "case_section": "4. Twin 1583 Inns-of-Court Antedatings in Brian Melbancke's Philotimus",
       "case_slug": "ragamuffin",
-      "content_fingerprint": "aa87073d3a7727b7ca0707bdef09e86a2b34f1ab17d90e038c798a6f44d9be01",
+      "content_fingerprint": "5f047d4788a3fff56045b22eafcc0d8702359bfd9d31c9d41d489a3a63bdd3e8",
       "evidence": [
         {
           "directness": "direct",
@@ -463,7 +477,7 @@
       "negative_evidence_bounds": null,
       "rationale": "Blackletter scan verification across leaves n175–n176 of Melbancke's 1583 Roger Warde quarto (STC 17801, CERT-11400-106) confirms unambiguous generic human plural count-noun usage ('theſe ragamuffins' parallel to 'theſe clammed michers') three calendar years prior to fellow Inns-of-Court translator Bartholomew Yong (1586, CERT-11400-107; OED3 baseline CERT-11400-201) and ten calendar years before Gabriel Harvey's 'the Gentleman Raggamuffin' (1593, CERT-11400-208).",
       "resolution_criteria": [],
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "reviews": [
         {
           "claim_id": "CLM-11400-004",
@@ -498,7 +512,7 @@
           "reviewer_kind": "independent_agent"
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "revision_history": [
         {
           "author": "gemini-proposer-11400",
@@ -506,6 +520,13 @@
           "date": "2026-12-12",
           "revision": 1,
           "summary": "Initial v1.0 claim specification for Case 11400 (1583 Melbancke common-noun antedating)."
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "5f047d4788a3fff56045b22eafcc0d8702359bfd9d31c9d41d489a3a63bdd3e8"
         }
       ],
       "short_label": "1583 Brian Melbancke Philotimus plural common-noun 'ragamuffins' (-3 calendar years vs. OED3 & Merriam-Webster 1586)",
@@ -638,7 +659,7 @@
       "assessment": "supported",
       "case_section": "5. Regional Ornithological Folk-Etymology (1868–1885) and Derivative Lifespans",
       "case_slug": "ragamuffin",
-      "content_fingerprint": "5ba42d2cfb7a48d32e6cd2a26f6f61d4ac894394e4ceedb8bcca9e2de330452c",
+      "content_fingerprint": "8c2e50a2f46595d31374c675cbb4b4747eaf1f0aa47c41e9092bf9fe3c32f37c",
       "evidence": [
         {
           "directness": "direct",
@@ -678,7 +699,7 @@
       "negative_evidence_bounds": null,
       "rationale": "Primary-scan inspection of Clark Kennedy (1868, p. 25, leaf n46, CERT-11400-114) supplies both a 17-year chronological advance over OED3's 1885 Swainson baseline (CERT-11400-201) and the Thames Valley county localization missing from Swainson (1885, p. 31, leaf n44, CERT-11400-117), while Swainson's companion entry proves that ornithological Ragamuffin arose via folk-etymological assimilation (mufflin [< muffler] -> Mumruffin -> Ragamuffin).",
       "resolution_criteria": [],
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "reviews": [
         {
           "claim_id": "CLM-11400-006",
@@ -711,7 +732,7 @@
           "reviewer_kind": "independent_agent"
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "revision_history": [
         {
           "author": "gemini-proposer-11400",
@@ -719,6 +740,13 @@
           "date": "2026-12-12",
           "revision": 1,
           "summary": "Initial v1.0 claim specification for Case 11400 (1868 Clark Kennedy regional bird-sense antedating)."
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "8c2e50a2f46595d31374c675cbb4b4747eaf1f0aa47c41e9092bf9fe3c32f37c"
         }
       ],
       "short_label": "1868 Clark Kennedy regional bird sense 'Ragamuffin' ('long-tailed tit', -17 calendar years vs. OED3 1885 Swainson)",
@@ -735,7 +763,7 @@
       "assessment": "supported",
       "case_section": "5. Regional Ornithological Folk-Etymology (1868–1885) and Derivative Lifespans",
       "case_slug": "ragamuffin",
-      "content_fingerprint": "3b5d142f34928e4ba7a882fce639adbbb1b5b82c82d342f0fd4a033f74a86cef",
+      "content_fingerprint": "904b8c6f1d0ce807065442b1dc6a53f885ea8fc5ab88c1753f1f7d6737a392dd",
       "evidence": [
         {
           "directness": "direct",
@@ -824,7 +852,7 @@
       "negative_evidence_bounds": null,
       "rationale": "Direct masthead and title-leaf verification confirms productive twentieth-century currency for ragamuffinism in 1905/1907 (CERT-11400-206, CERT-11400-120; cf. 1653 Urquhart baseline CERT-11400-112) and ragamuff in 1920 (CERT-11400-122; cf. a1626 Horsey baseline CERT-11400-110), while exposing two 1817-indexed Blackwood's serial-inception mirages (Jan. 1842 Vol. LI ragamuffinry, CERT-11400-301; May 1877 Vol. CXXI ragamuffinism, CERT-11400-302) alongside the genuine 1831–1832 Reform-Bill cluster (CERT-11400-207) and 1868 ragamuffiness hapax (CERT-11400-209).",
       "resolution_criteria": [],
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "reviews": [
         {
           "claim_id": "CLM-11400-007",
@@ -871,7 +899,7 @@
           "reviewer_kind": "independent_agent"
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "revision_history": [
         {
           "author": "gemini-proposer-11400",
@@ -879,6 +907,13 @@
           "date": "2026-12-12",
           "revision": 1,
           "summary": "Initial v1.0 claim specification for Case 11400 (1905/1907 ragamuffinism and 1920 ragamuffs postdatings plus Blackwood's Trap A controls)."
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "904b8c6f1d0ce807065442b1dc6a53f885ea8fc5ab88c1753f1f7d6737a392dd"
         }
       ],
       "short_label": "1905/1907 'ragamuffinism' (+31/+33 calendar years past †1874) and 1920 'ragamuffs' (+29 calendar years past †1891) postdatings",
@@ -895,7 +930,7 @@
       "assessment": "supported",
       "case_section": "6. Transatlantic Festive Re- Masking: From 1876 Centennial 'Ragamuffin Parade' to New York's Thanksgiving 'Ragamuffin Day'",
       "case_slug": "ragamuffin",
-      "content_fingerprint": "55ed97462c0d576382babf09db8ee900be34d99ef7fe41090e727db463bab238",
+      "content_fingerprint": "acfd81ceadd19aa568bb25f84af9546082e0a02e10af3640069fd0e79ca0ad49",
       "evidence": [
         {
           "directness": "direct",
@@ -935,7 +970,7 @@
       "negative_evidence_bounds": null,
       "rationale": "Pairing the July 15, 1876 Centennial report (CERT-11400-116) with the November 30, 1905 and November 22, 1909 New-York Daily Tribune witnesses (CERT-11400-119, CERT-11400-121) demonstrates how post-Civil War adult civic burlesque marches ('Fantastics' / 'Antiques and Horribles' / 'ragamuffin parade') narrowed in New York City into a children's Thanksgiving Day masking-and-begging ritual ('this Thanksgiving game of ragamuffin') ahead of modern Halloween trick-or-treating.",
       "resolution_criteria": [],
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "reviews": [
         {
           "claim_id": "CLM-11400-008",
@@ -968,7 +1003,7 @@
           "reviewer_kind": "independent_agent"
         }
       ],
-      "revision": 1,
+      "revision": 2,
       "revision_history": [
         {
           "author": "gemini-proposer-11400",
@@ -976,6 +1011,13 @@
           "date": "2026-12-12",
           "revision": 1,
           "summary": "Initial v1.0 claim specification for Case 11400 (1876–1909 American ragamuffin parade / Ragamuffin Day evolution)."
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-23",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Applied word corrections and synchronized affected evidence.",
+          "content_fingerprint": "acfd81ceadd19aa568bb25f84af9546082e0a02e10af3640069fd0e79ca0ad49"
         }
       ],
       "short_label": "1876–1909 American evolution from Centennial Fourth-of-July 'ragamuffin parade' to NYC Thanksgiving 'Ragamuffin Day'",
@@ -992,5 +1034,5 @@
   "schema_version": "1.0",
   "summary_note": "8-claim decomposition of Case 11400 (ragamuffin, 33 citations, 22 pre-1931 R2 proof plates) verified via independent blind Pass 2 Red-Team primary-scan audit: isolating April 1344 Oxford South-West Ward retail alewife 'Isabella Ragamuffyn R. ii d.' under Trap C, calibrating ME raggi (< ON rögg / raggaðr) + Anglo-Norman maufé / maufelon derivation, proving 0 hits across 1473–1582 EEBO-TCP and resolving the 1581 Pettie Books I–III ghost date, antedating common-noun ragamuffin (1583 Melbancke, -3 calendar years), attributive ragamuffin (1583 Melbancke, -19 calendar years), and regional ornithological ragamuffin (1868 Clark Kennedy, -17 calendar years), postdating †1874 ragamuffinism to 1905/1907 (+31/+33 calendar years) and †1891 ragamuff to 1920 (+29 calendar years), and tracing 1876–1909 American 'ragamuffin parade' / 'Ragamuffin Day'.",
   "target_id": "TGT-047",
-  "updated_at": "2026-12-12"
+  "updated_at": "2026-12-23"
 }

@@ -6,7 +6,7 @@
   "headword": "honky-tonk",
   "publication_status": "working_paper",
   "publication_status_note": "Open working paper; primary-source citations and composite proof scans verified through DRAgNEt two-pass Proposer and Red-Team audit.",
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-23",
   "prior_art_baselines": {
     "oed_honky_tonk_n_adj": {
       "authority": "Oxford English Dictionary Online",
@@ -110,15 +110,15 @@
       "source_publication": "John Russell Bartlett, Dictionary of Americanisms: A Glossary of Words and Phrases Usually Regarded as Peculiar to the United States, 4th ed. (Boston: Little, Brown, and Company, 1877)",
       "source_archive": "Internet Archive",
       "source_url": "https://archive.org/details/dictionaryameri07bartgoog/page/n351/mode/1up",
-      "page_and_column": "p. 293, single col. (running header: HON—HOO; BookReader leaf n351)",
+      "page_and_column": "p. 293 [between pp. 292 and 294; plugged ink in '3' resembles '298'], single col. (running header: HON—HOO; BookReader leaf n351)",
       "verbatim_quote": "Thorny Locust. Honor. \"His Honor\" is the title applied in Massachusetts and Rhode Island to a Lieutenant-Governor while in office.",
       "masthead_date_verified": true,
       "catalog_year": 2003,
       "masthead_year": 1877,
       "linguistic_note": "Establishes a pre-baseline Americanism dictionary ceiling in November 1877: neither honky-tonk nor simplex honk appears between Honey Locust and Honor.",
-      "analysis_notes": "Blind Red-Team audit of leaf n351 (p. 293) and frontmatter leaves n11 (1877 title page), n12 (1859/1877 copyright verso, John Wilson & Son press), and n18 (Preface p. viii dated Nov. 1877, upgrading sort_date to 1877-11-30; Trap A Google digitization catalog_year 2003). Fixed Pass 1 alphabetical locus from Hoodlum..Hook (Hoo-) to the true Honk- slot between Honey Locust and Honor without ellipses.",
+      "analysis_notes": "Blind Red-Team audit of leaf n351 (p. 293, sitting sequentially between printed p. 292 on leaf n350 and p. 294 on leaf n352, though minor ink plugging in the final digit '3' superficially resembles '298') and frontmatter leaves n11 (1877 title page), n12 (1859/1877 copyright verso, John Wilson & Son press), and n18 (Preface p. viii signed 'PROVIDENCE, R. I., November, 1877.'—month and year only; sort_date '1877-11-30' is a month-end sorting convention for the November 1877 Preface rather than an exact publication day; Trap A Google digitization catalog_year 2003). Fixed Pass 1 alphabetical locus from Hoodlum..Hook (Hoo-) to the true Honk- slot between Honey Locust and Honor without ellipses.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-301.5a04233cc3311b41eeb6122710397e7e20520753ab7ce1b048e3e213f58c95f8.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-301.0448dc750c000b527517e8761435988dbaeefa61274a7d5bd92f603f1a927900.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1877; US public domain."
       },
@@ -155,7 +155,7 @@
       "linguistic_note": "Documents a recurring optical/edit-distance trap in 19th-century newspaper corpora where hyphenated donkey-cart (and adjacent 'donkey path') mimics the `h-o-n-k-y-t-o-n-k` character window under broken ascenders (`d -> h`, `c -> t`).",
       "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually inspected sp=1 masthead ('Connecticut Western News. / VOL. IX. / CANAAN, CONN., WEDNESDAY, MARCH 24, 1880. / NO. 39.') and unnumbered [p. 4] (sp=4). Remediated double broadsheet column error in Pass 1 ('[p. 4], col. 4 [of 6]' -> '[p. 4], col. 5 [of 8]': sp=4 is an 8-column broadsheet where 'An Irish Farm.' occupies col. 5 of 8), recovered deck subtitle ('An Interesting Description of an Irish Peasant's Home'), and verified printed '—Youth's Companion.' credit at article foot.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-415.57f2c6d4441fb5ae239ee72fc8a0fa636ee6811d97b24473409b06e74e5b37e8.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-415.47cb20d0ccb86da105b1e8e0041e9d7a0f76f539078f0274bb914d932bfb5492.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1880; US public domain."
       }
@@ -188,7 +188,7 @@
       "linguistic_note": "Demonstrates how pre-1889 maritime shipping tables regularly trigger articulatory consonant-skeleton (`KNK-TNK`) and dirty-OCR (`K -> T`, `g -> y`) candidate sweeps for honky-tonk via degraded impressions of 'Hong Kong'.",
       "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually inspected sp=1 masthead ('PORTLAND DAILY PRESS. / ESTABLISHED JUNE 23, 1862----VOL. 19. / PORTLAND, FRIDAY MORNING, FEBRUARY 24, 1882. / PRICE 3 CENTS.'; col. 1 box 'THE PORTLAND DAILY PRESS', confirming no issue number is printed) and unnumbered [p. 2] (sp=2). Remediated double broadsheet column error in Pass 1 ('[p. 2], col. 5 [of 7]' -> '[p. 2], col. 6 [of 8]': sp=2 is an 8-column broadsheet where 'MARINE NEWS.' starts in col. 5 and 'FOREIGN PORTS.' heads col. 6 of 8).",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-413.c2de69b01d2029c4b75ed1787ca561b14d651e47c9520dd8467e7c6309cff8ca.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-413.1ae215f07961a541ac736e23dd29f41dcbcea559d9c8a6be59bc96ddf03ac2ea.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1882; US public domain."
       }
@@ -218,10 +218,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1885,
       "masthead_year": 1885,
-      "linguistic_note": "Exposes a classic 1884–1885 Sino-French War false-positive cluster: the Victorian English spelling Tonking (for Tonkin, alongside 'Anam') was divided at the right column margin as 'Tonk- / ing.', causing Chronicling America's ALTO XML tokenizer to index separate tokens 'Tonk' + 'ing' and trip pre-1889 searches for verbal tonking / honky-tonking.",
-      "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually inspected sp=1 masthead ('The Democratic Advocate. / $2 PER ANNUM. / WESTMINSTER, MD., SATURDAY, APRIL 11, 1885. / VOL. XX.–NO. 22.') and unnumbered [p. 2] (sp=2). Remediated broadsheet column count in Pass 1 ('[p. 2], col. 1 [of 7]' -> '[p. 2], col. 1 [of 8]') and proved from the scan that 'Tonk-ing.' is not a lexical hyphenation but a right-margin compositor line-wrap division ('from Tonk-' / 'ing.') of unhyphenated Tonking.",
+      "linguistic_note": "Exposes a classic 1884–1885 Sino-French War false-positive cluster: the Victorian English spelling Tonking (for Tonkin, alongside 'Anam') was divided at the right column margin as 'Tonk- / ing.'; in Chronicling America ALTO XML (0071.xml), the two String elements encode CONTENT='Tonk' (SUBS_TYPE='HypPart1', SUBS_CONTENT='Tonking.') and CONTENT='ing.' (SUBS_TYPE='HypPart2', SUBS_CONTENT='Tonking.'), so line-level CONTENT extraction yields separate 'Tonk' + 'ing.' tokens while hyphen-rejoined indexing yields 'Tonking.' (both matching 'tonk' / 'tonking' corpus regexes).",
+      "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually inspected sp=1 masthead ('The Democratic Advocate. / $2 PER ANNUM. / WESTMINSTER, MD., SATURDAY, APRIL 11, 1885. / VOL. XX.–NO. 22.') and unnumbered [p. 2] (sp=2). Remediated broadsheet column count in Pass 1 ('[p. 2], col. 1 [of 7]' -> '[p. 2], col. 1 [of 8]') and proved from the scan that 'Tonk-ing.' is not a lexical hyphenation but a right-margin compositor line-wrap division ('from Tonk-' / 'ing.') of unhyphenated Tonking. Direct collation of LoC ALTO XML (0071.xml) verifies String CONTENT='Tonk' + String CONTENT='ing.' with SUBS_TYPE='HypPart1'/'HypPart2' and SUBS_CONTENT='Tonking.'.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-416.d046af172641f762f23af811c376aca75bd415c36ae19d15752269769a98a8e9.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-416.fe37cbfe3942dd82f480bf3ee1d0310b25905072937d2ee8bc94b37f03377bdf.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1885; US public domain."
       }
@@ -231,9 +231,9 @@
       "slug": "cert-9300-411",
       "case_slug": "honky-tonk",
       "headword": "honky-tonk",
-      "attested_form": "THE PEORIA JOURNAL. (founded Dec. 3, 1877; falsifying 'Peoria Daily Journal, June 28, 1874')",
+      "attested_form": "THE PEORIA JOURNAL. (Vol. XX, No. 125; editorial masthead E. F. Baldwin, Editor; cf. Dec. 1877 founding)",
       "record_type": "rejected_lead",
-      "record_subtype": "trap_d_pre_founding_hoax",
+      "record_subtype": "trap_d_pre_founding_attribution",
       "verification_level": "agent_verified",
       "verified_by_agent": "gemini-redteam-honky-tonk",
       "human_verified_by": null,
@@ -241,8 +241,8 @@
       "external_recognition": null,
       "publication_year": 1885,
       "sort_date": "1885-08-01",
-      "date_display": "August 1, 1885 (proving Dec. 3, 1877 founding & 'The Peoria Journal' title vs. spurious 'June 28, 1874')",
-      "short_gloss": "Trap D phantom-citation shield: original 1885 masthead of 'The Peoria Journal' (Vol. XX, No. 125) refuting the unverified online claim of an 1874 'Peoria Daily Journal' attestation.",
+      "date_display": "August 1, 1885 (verifying 'The Peoria Journal' title without 'Daily' & E. F. Baldwin editorship; founded Dec. 1877 per Illinois press histories)",
+      "short_gloss": "Trap D phantom-citation shield: Aug. 1, 1885 mastheads of 'The Peoria Journal' (lacking 'Daily'; E. F. Baldwin, ed.), paired with Illinois press histories documenting its December 1877 founding against the spurious 'June 28, 1874' attribution.",
       "source_publication": "The Peoria Journal (Peoria, Ill.), Vol. XX, No. 125 — masthead & \"The Nation's Dead\"",
       "source_url": "https://archive.org/details/peoriajournal1188unse/page/n0/mode/1up",
       "source_archive": "Internet Archive (Lincoln Financial Foundation Collection)",
@@ -251,10 +251,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1885,
       "masthead_year": 1885,
-      "linguistic_note": "Primary archival falsification of the widely repeated secondary/online rumor that honky-tonk appeared in the 'Peoria Daily Journal' on 'June 28, 1874' (which, if genuine, would antedate the 1889 OED baseline by fifteen years): Eugene F. Baldwin and J. B. Barnes founded The Peoria Journal on December 3, 1877 (following the Transcript strike), so no 1874 issue ever existed, and June 28, 1874 was moreover a Sunday before Sunday editions existed.",
-      "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually inspected both leaf n0 ([p. 1] banner) and leaf n1 ([p. 2] editorial masthead and running head) of peoriajournal1188unse (Ulysses S. Grant memorial issue). Major masthead title remediation: Pass 1 mis-transcribed the printed banner as 'THE PEORIA DAILY JOURNAL.' in attested_form, source_publication, and verbatim_quote, whereas both leaf n0 and leaf n1 print 'THE PEORIA JOURNAL.' (without 'DAILY')—an additional discrepancy exposing the 'Peoria Daily Journal, June 28, 1874' rumor. Also inserted explicit '[...]' between the masthead line (printed '12½ CENTS PER WEEK.') and the col. 4 headline 'THE NATION'S DEAD.' across cols. 1–3.",
+      "linguistic_note": "Primary masthead corroboration against the widely repeated 1930s WPA Peoriana attribution claiming honkytonk appeared in the 'Peoria Daily Journal' on 'June 28, 1874': the Aug. 1, 1885 scan (Vol. XX, No. 125) verifies the printed banner 'THE PEORIA JOURNAL.' (without 'Daily') and p. 2 editorial masthead ('E. F. BALDWIN, Editor.'), while independent Illinois newspaper histories (Scott, Newspapers and Periodicals of Illinois, 1910, p. 280; Rice, Peoria City and County, 1912, Vol. I, p. 397; LoC sn84038282) establish that Eugene F. Baldwin and J. B. Barnes founded the paper in December 1877 following the Peoria Transcript strike (and June 28, 1874 was a Sunday).",
+      "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually inspected both leaf n0 ([p. 1] banner) and leaf n1 ([p. 2], col. 1 editorial masthead: 'THE PEORIA JOURNAL. / PUBLISHED EVERY DAY IN THE YEAR BY THE / PEORIA JOURNAL COMPANY. / E. F. BALDWIN, Editor.') of peoriajournal1188unse (Ulysses S. Grant memorial issue). Remediated Pass 1's banner transcription from 'THE PEORIA DAILY JOURNAL.' to exact printed 'THE PEORIA JOURNAL.' (without 'DAILY') and inserted '[...]' before col. 4 'THE NATION'S DEAD.'. Note on volume numbering: Vol. XX, No. 125 on Aug. 1, 1885 reflects an intermediate volume-numbering jump rather than simple 2-per-year semi-annual arithmetic from Dec. 1877 (which would reach Vol. XVI), so the December 1877 founding date is grounded directly in Scott (1910, p. 280), Rice (1912, Vol. I, p. 397), and LoC sn84038282.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-411.d7d025b2235605cef2660c389601d3db288af7250850cf620d6d07a944f15c00.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-411.53c92f7603a139519e18260083433248fc8d57f0ec3e450940496acdb3c6ac59.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1885; US public domain."
       }
@@ -275,7 +275,7 @@
       "publication_year": 1886,
       "sort_date": "1886-03-21",
       "date_display": "March 21, 1886",
-      "short_gloss": "Trap C proper-surname false positive: German-immigrant tenement resident 'Mrs. Mary Tonk' matching pre-1889 lexical searches for 'tonk'.",
+      "short_gloss": "Trap C proper-surname false positive: Lower East Side New York tenement resident 'Mrs. Mary Tonk' matching pre-1889 lexical searches for 'tonk'.",
       "source_publication": "New-York Tribune [running head New-York Daily Tribune] (New York, N.Y.), Vol. XLV, No. 14,371 — \"Four New Cases of Smallpox\"",
       "source_url": "https://www.loc.gov/resource/sn83030214/1886-03-21/ed-1/?sp=2",
       "source_archive": "Library of Congress, Chronicling America",
@@ -287,7 +287,7 @@
       "linguistic_note": "Excludes proper-name noise from German/Dutch family surname Tonk (alongside German-American piano manufacturer William Tonk & Bro.) in pre-1889 simplex tonk corpus sweeps; 'Mrs. Mary Tonk' is an unrelated personal surname in a Lower East Side sanitary bulletin.",
       "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually inspected sp=1 masthead ('New-York Tribune. / VOL. XLV.....NO. 14,371. / NEW-YORK, SUNDAY, MARCH 21, 1886.—TWELVE PAGES.') and printed p. 2 (sp=2, running head 'NEW-YORK DAILY TRIBUNE, SUNDAY, MARCH 21, 1886.—TWELVE PAGES.'), col. 6 [of 6]. Diplomatic ink fix: restored New-York Tribune house-style hyphen in line-wrapped 'tenement-house' ('tenement- / house No. 404 East Eleventh-st.', omitted as 'tenement house' in Pass 1).",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-418.c0d76f29c02a0d5a2dc497b32c49ef8fd7e4a9759f061d46e4648f83a60b4d90.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-418.a5040ff76594a30708fdc684ddb38e762d9e76aac5d88b094a4d8421c83297a9.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1886; US public domain."
       }
@@ -320,7 +320,7 @@
       "linguistic_note": "Controls against conflating pre-1889 occurrences of British/American reduplicative hanky-panky (attested from 1841 in Punch in the sense 'jugglery, sleight of hand, underhanded dealing') with honky-tonk during dirty-OCR (`a/o`, `p/t`) sweeps; while hanky-panky illustrates the older trochaic -y/-y rhyming template in English slang, 'hanky-panky business' here strictly denotes municipal cover-up.",
       "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually inspected sp=1 masthead ('LOS ANGELES DAILY HERALD. / VOL. XXVI. / LOS ANGELES, SATURDAY MORNING, NOVEMBER 13, 1886.—EIGHT-PAGE EDITION. / NO. 36.') and printed p. 8 (sp=8), col. 1 [of 7] ('THE INVESTIGATION / Of the Charges Against the Chief of Police.'). Confirmed 7-column grid and exact diplomatic transcription (line-wrapped 'white- / washed').",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-414.7ea2239b31710586b96cff247b1a043d1d3302ec7c1c91afcc03a38cb7baad81.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-414.05bbf4cf951eeefbb52622520c52409dce82efceb262adb0beb1fdeb35a9ea35.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1886; US public domain."
       }
@@ -383,10 +383,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1889,
       "masthead_year": 1889,
-      "linguistic_note": "Eliminates an apparent late-August 1889 Dallas pre-baseline hit in Portal to Texas History fuzzy searches: small-type ink spread on the stem of <p> in 'S. B. Hopkins' (listed both as Cashier and Director of the Fourth National Bank of Dallas) produced dirty-OCR 'B. Honkins', matching honkin'/honky-tonk wildcard patterns.",
-      "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually inspected m1/1 masthead ('The Dallas Morning News. / VOL. IV. / DALLAS, TEXAS, TUESDAY, AUGUST 27, 1889. / NO. 331.'), full 6-column broadsheet grid, and native full-resolution IIIF crop of the upper-right ear. Three remediations: (1) corrected Pass 1's column count from 'cols. 6–7 [of 7]' to 'col. 6 [of 6] (upper-right ear)' (front page has 6 columns, with the ear aligned over col. 6); (2) replaced Pass 1's '...' ellipsis with the three printed capital lines ('Capital paid in... $200,000; Now increasing to... 600,000; Surplus... 13,000'); and (3) corrected Pass 1's truncated 'W. J. Betterton.' by restoring the printed comma and final director 'John H. Hutchings, of Ball, Hutchings & Co., Galveston.'",
+      "linguistic_note": "Eliminates an apparent late-August 1889 Dallas pre-baseline hit in Portal to Texas History fuzzy searches: in the smaller mixed-case Directors list of the Fourth National Bank of Dallas, 'S. B. Hopkins' (cleanly OCR'd above as 'S. B. HOPKINS. Cashier.') was misread in raw UNT OCR (m1/1/ocr.txt) as 'B. Honkins', matching honkin'/honky-tonk wildcard patterns.",
+      "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually inspected m1/1 masthead ('The Dallas Morning News. / VOL. IV. / DALLAS, TEXAS, TUESDAY, AUGUST 27, 1889. / NO. 331.'), full 6-column broadsheet grid, and native full-resolution IIIF crop of the upper-right ear. Three remediations: (1) corrected Pass 1's column count from 'cols. 6–7 [of 7]' to 'col. 6 [of 6] (upper-right ear)' (front page has 6 columns, with the ear aligned over col. 6); (2) replaced Pass 1's '...' ellipsis with the three printed capital lines ('Capital paid in... $200,000; Now increasing to... 600,000; Surplus... 13,000'); and (3) corrected Pass 1's truncated 'W. J. Betterton.' by restoring the printed comma and final director 'John H. Hutchings, of Ball, Hutchings & Co., Galveston.' Verified directly in UNT raw OCR output (texashistory.unt.edu/ark:/67531/metapth1930834/m1/1/ocr.txt), which reads 'S. B. HOPKINS. Cashier.' on the uppercase officer line and 'E. M. Tillman » B. Honkins.' on the mixed-case Directors line.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-412.b44c110fedeacc3e5fc58016c5e4bd5f2c68dfe759269f3988ff172fe2291e13.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-412.c5aaefeb19536644c54ea4021d073372c2d8aa1bdd0045c028a596a21d54ab4d.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1889; US public domain."
       }
@@ -415,7 +415,7 @@
       "linguistic_note": "Confirms that in the baseline year 1889, Farmer's newspaper-culled Americanism lexicon (citing 1888 Missouri and Alabama papers on the same page) had not yet registered honky-tonk.",
       "analysis_notes": "Blind Red-Team audit of leaf n328 (p. 303, col. 2 of 2) and signed Copy No. 420 title leaf n8 (1889). Recovered quarto-in-4s signature sig. [38_4r] from printed '38' on p. 297 (leaf n322) and '39' on p. 305 (leaf n330). Fixed Pass 1 misspelled 'HONOURABLE' to printed 'HONORABLE' and relocated snippet to the exact Honeysuckle..Honorable gap where honky-tonk would stand.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-302.f3fe248bda248159fee7040dde256a79951df943c2aa8ab3f05447f5b4e051f5.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-302.9b0f6e504968d12c571a56076b049c0d9ae6883b43f34f2af8455f2a5559d770.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1889; US public domain."
       },
@@ -445,10 +445,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1889,
       "masthead_year": 1889,
-      "linguistic_note": "Documents established American English imitative honk (wild-goose call) and honker (hong′kėr) in 1889 while proving honky-tonk was absent from the original Century Dictionary prior to the 1909 Supplement.",
+      "linguistic_note": "Documents established American English imitative honk (wild-goose call) and honker (hong′kėr) in 1889 while proving honky-tonk was absent from Part X (1889) of the original Century Dictionary (contrast its later inclusion in the 1909–1910 Supplement, CERT-9300-307).",
       "analysis_notes": "Blind Red-Team audit of leaf n183 (p. 2874, col. 2 of 3), Part X front board leaf n0 (Halve—Iguvine), and back-board emblem leaf n295 bearing Roman date MDCCCLXXXIX (1889, resolving Pass 1 '[1889–1890]'). Verified contiguous sequence honk n., honk v.i., honker (hong′kėr, with overdot ė missed by Pass 1), followed directly after an Aug. 23, 1885 N.Y. Evening Post quote by honor, honour (on′or), n., and removed Pass 1 ellipses.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-303.0c2791a30f5c8a06a57e469081de56098097926b7dff66df7290645a8997cfac.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-303.7948bd8e3bb9771b69842612d61b3124fb6491a5196dc34482310ed2f5361c91.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1889; US public domain."
       },
@@ -478,10 +478,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1891,
       "masthead_year": 1891,
-      "linguistic_note": "Demonstrates that two years after the earliest regional Southwestern press appearances (1889), honky-tonk had not yet entered Chicago newspaper-slang lexicography.",
+      "linguistic_note": "Demonstrates that two years after the earliest regional Southwestern press appearances (1889), honky-tonk was absent from Maitland's 1891 Chicago-published American Slang Dictionary.",
       "analysis_notes": "Blind Red-Team audit of leaf n148 (p. 143, single col.), title leaf n6 (Chicago, 1891), and copyright/printer verso leaf n7 (Copyright 1891 by James Maitland; R. J. Kittredge & Co., 1891). Aligned attested_form to the exact Honey-fugle..Honor bright gap preceding Hoodlum.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-304.579fe52bc1f688b694877fe5f13209c9b4060a4d8d0acf47b6947b47c5ebfe28.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-304.f7ae55ca3e26a17c543b097f274e638426c64f828cd2a85eac0cb7958154ff41.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1891; US public domain."
       },
@@ -503,7 +503,7 @@
       "publication_year": 1892,
       "sort_date": "1892-01-31",
       "date_display": "January 31, 1892",
-      "short_gloss": "Early Gulf Coast Texas 'The \"Honka Tonk\"' witness glossed as 'the merry song and dance' in Velasco's old opera house.",
+      "short_gloss": "Early Gulf Coast Texas 'The \"Honka Tonk\"' witness glossed as 'the merry song and dance' (strongly implied by the adjacent notice to have operated in Velasco's old opera house).",
       "source_publication": "Velasco Daily Times (Velasco, Tex.), Vol. 1, No. 48 — [local brief following 'AND STILL THEY COME. / (CONTINUED FROM FIRST PAGE.)']",
       "source_archive": "Portal to Texas History (University of North Texas)",
       "source_url": "https://texashistory.unt.edu/ark:/67531/metapth185193/m1/3/",
@@ -513,9 +513,9 @@
       "catalog_year": 1892,
       "masthead_year": 1892,
       "linguistic_note": "Attests open-vowel medial '-a-' spelling ('The \"Honka Tonk\"') 1 year before Etymonline's 1893 generic saloon threshold, enclosed in quotation marks as an emergent vernacular saloon-theater label and glossed appositively via 'the merry song and dance'.",
-      "analysis_notes": "Blind Red-Team audit (9200-RT1): Visually inspected m1/1/ front-page masthead ('Velasco Daily Times. / \"Deep Water a Fact---Not a Promise.\" / VOLUME 1. / VELASCO, TEXAS, SUNDAY MORNING, JANUARY 31, 1892. / NUMBER 48') and m1/3/ (unnumbered 3rd leaf of a 4-page, 5-column issue; Col. 1 carries editorial masthead 'THE DAILY TIMES. / W. H. STEADMAN.'). Supplied 5-column count ('[p. 3], col. 4 [of 5]') and documented column position immediately below a short rule following 'AND STILL THEY COME. / (CONTINUED FROM FIRST PAGE.)'. Verified verbatim_quote character-for-character against physical ink (where UNT OCR misread 'past' as 'pant'); the immediately following paragraph ('The irrepressable lumber man T. E. Howell has changed the old opera house into a handsome store and tin shop. Stoves, nails, tinware, paints and oils has taken the place of the foaming schooner that once reigned supreme.') confirms the Velasco 'Honka Tonk' operated as a beer-and-variety hall inside the old opera house. Rebuilt 2400x1650 RGB WebP proof plate from scratch.",
+      "analysis_notes": "Blind Red-Team audit (9200-RT1): Visually inspected m1/1/ front-page masthead ('Velasco Daily Times. / \"Deep Water a Fact---Not a Promise.\" / VOLUME 1. / VELASCO, TEXAS, SUNDAY MORNING, JANUARY 31, 1892. / NUMBER 48') and m1/3/ (unnumbered 3rd leaf of a 4-page, 5-column issue; Col. 1 carries editorial masthead 'THE DAILY TIMES. / W. H. STEADMAN.'). Supplied 5-column count ('[p. 3], col. 4 [of 5]') and documented column position immediately below a short rule following 'AND STILL THEY COME. / (CONTINUED FROM FIRST PAGE.)'. Verified verbatim_quote character-for-character against physical ink (where UNT OCR misread 'past' as 'pant'); the immediately following paragraph ('The irrepressable lumber man T. E. Howell has changed the old opera house into a handsome store and tin shop. Stoves, nails, tinware, paints and oils has taken the place of the foaming schooner that once reigned supreme.') strongly implies by immediate juxtaposition and parallel phrasing ('busy hum of trade' / 'foaming schooner') that the Velasco 'Honka Tonk' had operated inside the old opera house, though the second paragraph does not repeat the name. Rebuilt 2400x1650 RGB WebP proof plate from scratch.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-108.07627205589cb5cf8e300087b35bc58cfdbaac04ebf87a8251a9e3895bffc2a8.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-108.c901701e6a171264b41d3bdb05ee49349d86619a15543e6b5c9810a4abcb694a.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1892; US public domain."
       },
@@ -545,10 +545,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1892,
       "masthead_year": 1892,
-      "linguistic_note": "Fully lexicalized, uncapitalized, unquoted generic noun modified by a proprietor's possessive ('Andrews' honkatonk on Fifteenth street'), predating Etymonline's 1893 generic saloon-noun benchmark by more than five months.",
-      "analysis_notes": "Blind Red-Team audit (9200-RT1): Visually inspected m1/1/ masthead ('The Galveston Daily News. / VOL. LI—NO. 126. / GALVESTON, TEXAS, THURSDAY, JULY 28, 1892. / ESTABLISHED 1842.') and m1/6/ running header ('6 / THE GALVESTON DAILY NEWS: THURSDAY, JULY 28, 1892.'). Restored Roman 'Vol. LI [51]', supplied 7-column count ('p. 6, col. 2 [of 7]'), and recovered critical dispatch provenance omitted in Pass 1: 'Waylaid and Robbed.' opens in the preceding paragraph with the dateline 'FORT WORTH, Tex., July 26.—' (William Kaywell item), proving 'here' ('Andrews' honkatonk on Fifteenth street' near the 'union depot', visited by a traveler from Wilbarger County) refers to Fort Worth's Hell's Half Acre on July 26, 1892 rather than Galveston. Verified verbatim_quote character-for-character and rebuilt 2400x1650 RGB WebP proof plate from scratch.",
+      "linguistic_note": "Fully lexicalized, uncapitalized, unquoted generic noun modified by a proprietor's possessive ('Andrews' honkatonk on Fifteenth street'), predating Etymonline's 1893 generic saloon-noun benchmark by one calendar year (1892 vs. Etymonline's year-only 1893 benchmark).",
+      "analysis_notes": "Blind Red-Team audit (9200-RT1): Visually inspected m1/1/ masthead ('The Galveston Daily News. / VOL. LI—NO. 126. / GALVESTON, TEXAS, THURSDAY, JULY 28, 1892. / ESTABLISHED 1842.') and m1/6/ running header ('6 / THE GALVESTON DAILY NEWS: THURSDAY, JULY 28, 1892.'). Restored Roman 'Vol. LI [51]', supplied 7-column count ('p. 6, col. 2 [of 7]'), and recovered critical dispatch provenance omitted in Pass 1: 'Waylaid and Robbed.' opens in the preceding paragraph with the dateline 'FORT WORTH, Tex., July 26.—' (William Kaywell item), proving 'here' refers to Fort Worth on July 26, 1892 rather than Galveston; the text itself prints the street and rail locators 'Fifteenth street' and 'the union depot', which Fort Worth urban history (Selcer, Hell's Half Acre) places inside Fort Worth's Hell's Half Acre vice district without printing that district nickname in the dispatch. Verified verbatim_quote character-for-character and rebuilt 2400x1650 RGB WebP proof plate from scratch.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-110.7b479a6244027ea8750f7aa35ebab84daef336b3f0adc97829b48719cdc9400b.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-110.3b73c658bab91b185da13a9450c4f70a4bcaf5d237817afc81824e64fea5f605.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1892; US public domain."
       },
@@ -581,7 +581,7 @@
       "linguistic_note": "Provides an explicit contemporaneous metalinguistic gloss ('a place called the \"honkatonk,\" a negro variety dance hall') documenting social milieu and ongoing lexicalization in Brenham, Texas.",
       "analysis_notes": "Blind Red-Team audit (9200-RT1): Visually inspected m1/1/ masthead ('BRENHAM DAILY BANNER. / VOLUME XVIII. / BRENHAM, TEXAS, WEDNESDAY MORNING, FEBRUARY 1, 1893. / NUMBER 28.') and m1/3/ (unnumbered 3rd leaf of a 4-page, 7-column broadsheet; 'LOCAL NEWS.' opens at top of Col. 1 and continues into Col. 2 above 'COUNTY COURT.'). Restored Roman 'Vol. XVIII [18]', supplied 7-column count ('[p. 3], col. 2 [of 7]'), and verified verbatim_quote character-for-character against physical ink, including the printed small-caps lead-in 'A GENTLEMAN' and faint 'in' ('were in the habit'). Rebuilt 2400x1650 RGB WebP proof plate from scratch.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-111.5c25e9a399459fd446725a1faaf9d3e1bf8b64111cfd642ed0f4c63640af0c4c.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-111.361e247e2bacfa714270957aaab978141bdfcccb8952ffa8c3808f30c3aba5c1.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1893; US public domain."
       },
@@ -602,7 +602,7 @@
       "publication_year": 1893,
       "sort_date": "1893-04-11",
       "date_display": "April 11, 1893",
-      "short_gloss": "Brenham Daily Banner report with triple hyphenated token ('Honk-a-Tonk' / 'Honk-a-tonk') defined as 'a negro gambling dive and dance hall'.",
+      "short_gloss": "Brenham Daily Banner report with doubly hyphenated (three-part) 'Honk-a-Tonk' / 'Honk-a-tonk' (attested three times in the item) defined as 'a negro gambling dive and dance hall'.",
       "source_publication": "Brenham Daily Banner (Brenham, Tex.), Vol. XVIII [18], No. 96 — 'LOCAL NEWS. / Row at the Honk-a-Tonk.'",
       "source_archive": "Portal to Texas History (University of North Texas)",
       "source_url": "https://texashistory.unt.edu/ark:/67531/metapth481844/m1/5/",
@@ -611,10 +611,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1893,
       "masthead_year": 1893,
-      "linguistic_note": "Captures the orthographic shift within the same newspaper from solid '\"honkatonk\"' (Feb. 1, 1893, CERT-9300-111) to tri-hyphenated 'Honk-a-Tonk' / 'Honk-a-tonk' (with medial lowercase '-tonk' in the defining sentence).",
+      "linguistic_note": "Captures the orthographic shift within the same newspaper from solid '\"honkatonk\"' (Feb. 1, 1893, CERT-9300-111) to doubly hyphenated (three-part) 'Honk-a-Tonk' / 'Honk-a-tonk' (attested three times in the item, with medial lowercase '-tonk' in the defining sentence).",
       "analysis_notes": "Blind Red-Team audit (9200-RT1): Visually inspected m1/1/ masthead ('BRENHAM DAILY BANNER. / VOLUME XVIII. / BRENHAM, TEXAS, TUESDAY MORNING, APRIL 11, 1893. / NUMBER 96.') and m1/5/ (unnumbered 5th leaf of an 8-page, 5-column quarto issue—confirming the paper's format change from 4-page/7-col in Feb. 1893 to 8-page/5-col by April 1893). Restored Roman 'Vol. XVIII [18]', supplied 5-column count ('[p. 5], col. 1 [of 5]'), and verified verbatim_quote character-for-character against physical ink (confirming period after subhead 'Row at the Honk-a-Tonk.' and case alternation 'Honk-a-Tonk' -> 'Honk-a-tonk'). Rebuilt 2400x1650 RGB WebP proof plate from scratch.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-112.6662810ab019bbbcb0408a19fde1b25b39d5ded3f9768dd9fd0097a82b6e1630.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-112.b6b45c384d4045156c3c4154e7e7fffba57e40e52890a875ff26a8e1270f3d79.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1893; US public domain."
       },
@@ -647,7 +647,7 @@
       "linguistic_note": "Demonstrates unmarked, unquoted courtroom vernacular use of lowercase 'the honk-a-tonk' as a familiar topographic landmark in Houston by August–September 1893, corroborated by a second witness in the same column ('in the second story of the honk-a-tonk').",
       "analysis_notes": "Blind Red-Team audit (9200-RT1): Visually inspected m1/1/ masthead ('The Galveston Daily News. / VOL. LII—NO. 167. / GALVESTON, TEXAS, WEDNESDAY, SEPTEMBER 6, 1893. / ESTABLISHED 1842.') and m1/3/ running header ('THE GALVESTON DAILY NEWS: WEDNESDAY, SEPTEMBER 6, 1893. / 3'). Restored Roman 'Vol. LII [52]', supplied 7-column count ('p. 3, col. 1 [of 7]'), and recovered Deck 2 ('A NEGRO POLICEMAN HELD ON A CHARGE OF MURDER.') plus the Houston bureau dateline ('HOUSTON, Tex., Sept. 5.—', under 'Correspondents' Headquarters — Capitol Hotel. / 512 Main street'), proving the shooting occurred in Houston rather than Galveston. Also verified a second independent token four paragraphs lower in Col. 1 ('Andrew Harris testified that he was in the second story of the honk-a-tonk and saw the shooting.'). Verified verbatim_quote character-for-character (ink clearly prints 'John Feigel', where UNT OCR misread 'Felgel') and rebuilt 2400x1650 RGB WebP proof plate from scratch.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-114.17fa10b5b0112f06df5154b425e11c214b98096d58abe8f7cace0a8da0026787.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-114.7400ed0affd4fb6ac80a44d247df91f14fe764ff5de879174af5a18d39d4beb5.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1893; US public domain."
       },
@@ -676,10 +676,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1890,
       "masthead_year": 1893,
-      "linguistic_note": "Confirms honky-tonk had not yet penetrated Anglo-American slang lexicography in 1893 when Farmer & Henley compiled Vol. III (Fla.-Hyps.).",
+      "linguistic_note": "Confirms honky-tonk was not recorded in Vol. III (1893, Fla.–Hyps.) of Farmer and Henley's Slang and Its Analogues.",
       "analysis_notes": "Blind Red-Team audit of leaf n344 (p. 339) and Vol. III title leaf n4 bearing Roman date MDCCCXCIII (1893 vs. IA series catalog_year 1890). Remediated three Pass 1 errors: (1) Pass 1 miswrote headword 'HONEY-POT, subs. (old).' as 'HONY-POT, subs. (old).' by conflating it with Durfey's 1719 quote spelling 'HONY-POT'; (2) narrowed pagination from cols. 1-2 to col. 1 [of 2]; (3) replaced elided snippet with contiguous text across the HONEY-POT..HONOUR BRIGHT! boundary.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-306.c5d469276bf0cd39bc0617186945c9630c13fdb91175252e021c64ce7d402b9c.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-306.3bb2a83cbc13b0fad87a8a142b4b3c5987fbd84be19680444da55d6f336e5e00.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1893; US public domain."
       },
@@ -746,7 +746,7 @@
       "linguistic_note": "Attests fully generalized plural attributive usage ('the stage of the honk-a-tonk theaters') as a pejorative benchmark for low-grade melodrama and variety stages in Fort Worth, five years after OED's 1889 singular 'Honky Tonk theater' baseline.",
       "analysis_notes": "Blind Red-Team audit (9200-RT1): Visually inspected m1/1/ masthead ('THE FORT WORTH GAZETTE. / MAILABLE EDITION. / FORT WORTH, TEXAS, SUNDAY, APRIL 8, 1894—SIXTEEN PAGES. / VOL. XVIII—NO. 136.', verifying 'NO. 136.' at 4x zoom) and m1/6/ running header ('6 / THE GAZETTE: FT. WORTH, TEXAS, SUNDAY, APRIL 8, 1894.'). Restored Roman 'Vol. XVIII [18]' and '(Mailable Edition)' in source_publication and supplied 7-column count ('p. 6, col. 5 [of 7]'). Verified verbatim_quote character-for-character at the close of the '\"Shattered Idols.\"' review (on actress Miss Jeffreys Lewis) immediately above 'Y. M. C. A. Notes.', confirming both printed hyphens in 'honk-a-tonk theaters' (dropped in UNT raw OCR). Rebuilt 2400x1650 RGB WebP proof plate from scratch.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-115.f1deeb35f4afdbdd5fc3c5c01308475ddf51eea38da5fc3193787ef73b5914f5.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-115.583f69db80d9264540ea70a5c9b2bd99fe8b2f57a1bd0858c561ea70a16ec121.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1894; US public domain."
       },
@@ -779,7 +779,7 @@
       "linguistic_note": "Documents northward press diffusion from Cherokee Outlet boomtown Perry (settled Sept. 1893) into Wichita, Kansas journalism ('The Honkatonk of Perry'), using capitalized institutional-noun syntax without explanatory gloss.",
       "analysis_notes": "Blind Red-Team audit (9200-RT1): Retrieved LOC item JSON and high-resolution IIIF scans for sp=1 (2400x3305) and sp=4 (3372x4674) of sn82014635/1894-04-10/ed-1. Visually verified sp=1 masthead ('The Wichita Daily Eagle. / VOL. XX, NO. 124. / WICHITA, KANSAS, TUESDAY MORNING, APRIL 10, 1894. / WHOLE NO. 2734.') and sp=4 running header ('4 / The Wichita Daily Eagle: Tuesday Morning, April 10, 1894.'). Restored Roman 'Vol. XX [20]', supplied 7-column count ('p. 4, col. 4 [of 7]'), and verified verbatim_quote character-for-character at the top of Col. 4 (confirming 'Lafe Merritt' and 'base ball' in physical ink where LOC ALTO OCR misread 'Merritfr' and 'base bill'). Rebuilt 2400x1650 RGB WebP proof plate from scratch.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-116.b825190ec024f82ea435887b3dc8d2ffd825c089b3df4e268d458e021a5cc6b0.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-116.4d6878069c3fe8801ad77d0170e226d2d790a8d178bee738b150576086a0215f.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1894; US public domain."
       },
@@ -810,9 +810,9 @@
       "catalog_year": 1894,
       "masthead_year": 1894,
       "linguistic_note": "Earliest witness in Batch RT1 exhibiting exact modern canonical orthography—lowercase, hyphenated, medial '-y-' ('at Coleman's honky-tonk')—in ordinary possessive common-noun syntax, extending Gulf Coast attestation eastward into south Louisiana.",
-      "analysis_notes": "Blind Red-Team audit (9200-RT1): Visually inspected m1/1/ masthead ('The Galveston Daily News. / VOL. LIII—NO. 103. / GALVESTON, TEXAS, WEDNESDAY, JULY 4, 1894. / ESTABLISHED 1842.') and m1/3/ running header ('THE GALVESTON DAILY NEWS: WEDNESDAY, JULY 4, 1894. / 3'). Restored Roman 'Vol. LIII [53]' and supplied 7-column count ('p. 3, col. 3 [of 7]'). Diplomatic ink check on 'Jeanerette, Ala.': physical newsprint unequivocally prints 'Jeanerette, Ala.—' [sic, Jeanerette, La.]; preserved exact ink spelling in verbatim_quote while noting that 'opposite the Morgan depot at this place' identifies Jeanerette, Iberia Parish, Louisiana, on Morgan's Louisiana and Texas Railroad (contaminated by the immediately following item 'Ozark, Ala.—'). Also verified '3.30 a. m.' and 'opposite the' (misread 'aft' in UNT OCR). Rebuilt 2400x1650 RGB WebP proof plate from scratch.",
+      "analysis_notes": "Blind Red-Team audit (9200-RT1): Visually inspected m1/1/ masthead ('The Galveston Daily News. / VOL. LIII—NO. 103. / GALVESTON, TEXAS, WEDNESDAY, JULY 4, 1894. / ESTABLISHED 1842.') and m1/3/ running header ('THE GALVESTON DAILY NEWS: WEDNESDAY, JULY 4, 1894. / 3'). Restored Roman 'Vol. LIII [53]' and supplied 7-column count ('p. 3, col. 3 [of 7]'). Diplomatic ink check on 'Jeanerette, Ala.': physical newsprint unequivocally prints 'Jeanerette, Ala.—' [sic, Jeanerette, La.]; preserved exact ink spelling in verbatim_quote while noting that 'opposite the Morgan depot at this place' identifies Jeanerette, Iberia Parish, Louisiana, on Morgan's Louisiana and Texas Railroad (possibly influenced by adjacent Alabama items such as the immediately following 'Ozark, Ala.—' brief). Also verified '3.30 a. m.' and 'opposite the' (misread 'aft' in UNT OCR). Rebuilt 2400x1650 RGB WebP proof plate from scratch.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-117.afe5b418a4f783370d04a24327775b294a11060c639af0c19a164b0cde59534a.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-117.36b5df4908e115a00076165460d05fb3bf0a3f718d953109d6c5d67043f7d7bb.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1894; US public domain."
       },
@@ -845,7 +845,7 @@
       "linguistic_note": "Unambiguous indefinite common-noun syntax ('a \"honkatonk\" at Houston') in solid closed spelling 'honkatonk' with scare quotes marking colloquial register.",
       "analysis_notes": "Blind Red-Team audit (9200-RT1): Visually inspected m1/1/ masthead ('HONEY GROVE SIGNAL. / VOL. 5. / Honey Grove, Texas, Friday April 19, 1895, / NO. 9') and m1/2/ (unnumbered 2nd leaf of an 8-page, 5-column issue; Col. 1 carries editorial masthead 'Honey Grove Signal. / SIGNAL PUBLISHING CO.' above 'TEXAS NEWS BRIEFS. / Items of General Interest Carefully Selected From Many Sources.'). Supplied 5-column count ('[p. 2], col. 1 [of 5]') and full standing subhead. Caught and remediated a diplomatic transcription error in verbatim_quote: physical ink clearly prints 'Sid Preston' (matching 'Jesse Preston' in line 1), NOT 'Sid Freston'. Rebuilt 2400x1650 RGB WebP proof plate from scratch.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-109.49779936bbbf08587f451e9e723c49fa9f8c9d0091c12b4ad69a92bf304929de.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-109.5465594adbd728e4e24c7762ee8479a7048c7ba12527d7f6e6b7a64dc75d3444.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1895; US public domain."
       },
@@ -864,8 +864,8 @@
       "verified_by_agent": "gemini-redteam-honky-tonk",
       "publication_year": 1895,
       "sort_date": "1895-05-01",
-      "date_display": "May 1, 1895 [Introductory; cop. 1895]",
-      "short_gloss": "Primary exposition record proving Tonk Mfg. Co. (est. 1873) and Wm. Tonk & Bro. (est. 1881) made stools, cabinets, scarfs, and small goods, not pianos.",
+      "date_display": "1895 [cop. 1895; Introductory composed May 1, 1895]",
+      "short_gloss": "Primary 1895 World's Columbian Exposition report presenting Tonk Mfg. Co. (est. 1873) and Wm. Tonk & Bro. (est. 1881) as makers/wholesalers of stools, cabinets, scarfs, and small musical goods rather than pianos in 1893–1895.",
       "source_publication": "Frank D. Abbott [ed.], Musical Instruments at the World's Columbian Exposition (Chicago: The Presto Co., [cop. 1895; Introductory May 1, 1895])",
       "source_archive": "Internet Archive",
       "source_url": "https://archive.org/details/musicalinstrumen00abbo/page/n149/mode/1up",
@@ -874,10 +874,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1895,
       "masthead_year": 1895,
-      "linguistic_note": "Falsifies the popular folk etymology deriving honky-tonk (attested 1889) from 'William Tonk & Bro. / Ernest A. Tonk pianos' (skeleton KNKWTNK vs. WLNTNK, 43% weak/divergent skeleton): in 1893-1895 neither Chicago's Tonk Mfg. Co. nor New York's Wm. Tonk & Bro. manufactured pianos.",
-      "analysis_notes": "Blind Red-Team audit of leaf n149 (p. 148), leaf n148 (p. 147 award for 'Piano Stools, Music Cabinets, and Piano Scarfs'), copyright title leaf n4 (1895), Introductory end-leaf n19 (p. [17], opening 'Two years, to-day, have gone by since the damp rainy May day [May 1, 1893] which saw the official opening', remediating Pass 1's 'April 1895' / 1895-04-30 to 1895-05-01), and cross-check leaf n300 (p. 297 non-exhibitor profile confirming Wm. Tonk & Bro., founded spring 1881 at 47 Maiden Lane, made 'Edwin' guitars/mandolins and small musical merchandise).",
+      "linguistic_note": "Documents that in 1893–1895 Abbott's Columbian Exposition volume presented Chicago's Tonk Mfg. Co. (pp. 147–148) and New York's Wm. Tonk & Bro. (p. 297, founded spring 1881 at 47 Maiden Lane) strictly as makers and wholesalers of piano stools, cabinets, scarfs, and small musical merchandise ('Edwin' guitars/mandolins) rather than pianos; combined with CERT-9300-310..314 in CLM-9300-008 to refute pre-1889 'Tonk piano' claims.",
+      "analysis_notes": "Blind Red-Team audit of leaf n149 (p. 148), leaf n148 (p. 147 award for 'Piano Stools, Music Cabinets, and Piano Scarfs'), copyright title leaf n4 ('Copyright, 1895'), Introductory end-leaf n19 (p. [17], opening 'Two years, to-day, have gone by since the damp rainy May day [May 1, 1893] which saw the official opening'—dating composition of the Introductory essay to May 1, 1895 within a 1895-copyrighted volume), and cross-check leaf n300 (p. 297 non-exhibitor profile confirming Wm. Tonk & Bro., founded spring 1881 at 47 Maiden Lane, made and imported 'Edwin' guitars/mandolins and small musical merchandise).",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-309.a2635cebb45a0c894fc2424029f87462e8e89224d6fb45b38f858c6f3252596c.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-309.78a92d15f2e2aceb40360e23f18a0bfc88e622fba73bfb420b3a901b401a220e.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1895; US public domain."
       },
@@ -899,7 +899,7 @@
       "publication_year": 1895,
       "sort_date": "1895-11-14",
       "date_display": "November 14, 1895",
-      "short_gloss": "San Antonio 'AMUSEMENTS.' note reporting '\"Honky-Tonk\"' as the proper signboard name ('style') of 'a tough joint on South Laredo'.",
+      "short_gloss": "San Antonio 'AMUSEMENTS.' note reporting '\"Honky-Tonk\"' as the proper business or venue name ('style') of 'a tough joint on South Laredo'.",
       "source_publication": "San Antonio Daily Light (San Antonio, Tex.), Vol. XV [15], No. 287 — 'AMUSEMENTS.'",
       "source_archive": "Portal to Texas History (University of North Texas)",
       "source_url": "https://texashistory.unt.edu/ark:/67531/metapth1683456/m1/4/",
@@ -908,10 +908,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1895,
       "masthead_year": 1895,
-      "linguistic_note": "Illustrates canonical hyphenated 'Honky-Tonk' serving explicitly as a saloon signboard title ('is the style [i.e., business name] of a tough joint on South Laredo') alongside San Antonio's Grand and Washington theaters; calibrated to contextual_evidence as a strict proper-name designation.",
+      "linguistic_note": "Illustrates canonical hyphenated 'Honky-Tonk' serving explicitly as a proper business or venue name ('is the style [i.e., business designation] of a tough joint on South Laredo') alongside San Antonio's Grand and Washington theaters; calibrated to contextual_evidence as a strict proper-name designation.",
       "analysis_notes": "Blind Red-Team audit (9200-RT1): Visually inspected m1/1/ masthead ('San Antonio Daily Light. / Volume XV. Number 287. / San Antonio, Texas, Thursday, November 14, 1895') and m1/4/ (unnumbered 4th leaf of an 8-page, 5-column issue; Col. 1 carries editorial masthead 'The Daily Light. / THURSDAY, NOVEMBER 14, ''95'). Restored Roman 'Vol. XV [15]' and supplied 5-column count ('[p. 4], col. 3 [of 5]'). Verified verbatim_quote character-for-character at the foot of Col. 3, confirming that the comma inside '\"Honky-Tonk,\"' before 'is' and both commas in the 'Roping contest, foot races and ball, at Limberger's garden' sentence are genuinely printed in the physical ink. Independently calibrated record_type to 'contextual_evidence' (record_subtype='venue_proper_name') because 'is the style of a tough joint' explicitly designates a proper business name, while lowercase common-noun 'honky-tonk' is already attested 16 months earlier in CERT-9300-117. Rebuilt 2400x1650 RGB WebP proof plate from scratch.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-118.7ce79e519def03e54f087bcc575ec35dadb0bb668c0c86ba0675bdee0069ade3.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-118.9e65bd346ae7ea223fb75387365818271e875d02fa0c1da21b9f56b4acf7e3ce.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1895; US public domain."
       },
@@ -940,10 +940,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1896,
       "masthead_year": 1896,
-      "linguistic_note": "Corroborates the chronological impossibility of a pre-1889 'Tonk piano' eponym: seven years after honky-tonk entered Southwestern print, Tonk & Co.'s 40-page 1896-1897 catalogue sold solely piano furniture, covers, and accessories.",
+      "linguistic_note": "Documents that Tonk & Co.'s 40-page 1896–1897 New York catalogue offered solely piano stools, benches, chairs, covers, cabinets, and accessories, with no pianos listed; combined with CERT-9300-311..314 in CLM-9300-008 to trace the firm's pre-1903 product line.",
       "analysis_notes": "Blind Red-Team audit of leaf n6 (unnumbered p. [3] Index), front wrapper leaf n0 ('Tonk & Co. New York'), and title page leaf n4 ('Issue 1896–1897 ... No. 26 Warren Street, New York'). Replaced Pass 1's four-ellipsis selective index jump with contiguous un-elided opening lines including page numbers.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-310.f8eae80abfedbfbfd0b0bf629095f8b0f312cc17b039a8491401159ec9491122.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-310.d3b48f1482c0dfaae3c02e553fa442ca821bbf8f3041635b6e9b6c8f972bcb2c.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1896; US public domain."
       },
@@ -974,10 +974,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1897,
       "masthead_year": 1897,
-      "linguistic_note": "Trisyllabic hyphenated spelling <honk-a-tonk> functioning attributively before 'actors' ('low-dive, cheap-variety, disreputable'), illustrating the unstressed medial schwa linking variant alongside <honkatonk> and <honky-tonk> along the Oklahoma–Kansas frontier.",
+      "linguistic_note": "Trisyllabic hyphenated spelling <honk-a-tonk> functioning attributively before 'actors' ('low-dive, cheap-variety, disreputable'), illustrating the three-part medial '-a-' orthographic variant (likely representing an unstressed linking vowel) alongside <honkatonk> and <honky-tonk> along the Oklahoma–Kansas frontier.",
       "analysis_notes": "Blind Red-Team Audit (9200-RT2): Retrieved full NDNP scan (batch_khi_jennison_ver01, p. 1 & p. 4) and visually audited masthead ('The Wichita Daily Eagle.', Vol. XXVIII, No. 33, Friday Morning, Dec. 24, 1897) and p. 4 running header. Remediated three bibliographic/diplomatic omissions: (1) corrected total column count on p. 4 from 'col. 5 [of 6]' to 'col. 5 [of 7]' (the J. E. Caldwell display ad spans cols. 6–7 at top right while cols. 6 and 7 split into two distinct columns below it, matching the 7-column grid on p. 1); (2) recovered the standing column heading 'Outlines of Oklahoma' at the top of col. 5; and (3) completed the closing sentence of the El Reno Star paragraph.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-203.da30ba5f688b72a0a596a1f0352562190871659f984c5307f017a58c3d911614.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-203.843506dcb0db0841c04141f189659e08892499de09ba64e372433fd56a800247.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1897; US public domain."
       },
@@ -1006,10 +1006,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1896,
       "masthead_year": 1897,
-      "linguistic_note": "Demonstrates that William Tonk & Bro.'s branded instruments in 1897-1898 were fretted and small goods ('Edwin Guitars, Edwin Mandolins, The Solophone, Serenattas, Beau Ideal Strings for Violin, Guitar and Banjo'), never pianos.",
+      "linguistic_note": "Lists only fretted instruments, the Solophone, Serenattas, and strings ('Edwin Guitars, Edwin Mandolins, The Solophone, Serenattas, Beau Ideal Strings for Violin, Guitar and Banjo') among William Tonk & Bro.'s advertised specialties in this 1897–1898 supplement (with piano manufacturing documented separately as beginning in 1903 in CERT-9300-314).",
       "analysis_notes": "Blind Red-Team audit of inside wrapper leaf n1, outer front wrapper leaf n0, and internal Preface leaf n4. Verified Trap A catalog_year 1896 (taken by IA from wrapper 'Supplement to Catalogue 1896–1897') against Preface leaf n4 explicitly headed '1897–1898.', and corrected Pass 1's plural title error ('Supplements') to printed singular 'Supplement to Catalogue 1896–1897'.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-311.12fc322ef49f17f3b064789690143e0c9a936964b51c043ba9209618108d4a88.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-311.b68ab33ccdaa4df4a2b092a0a605e9ee0c4f8ed3ea1b385d7b21135a6874ad2a.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1897; US public domain."
       },
@@ -1036,14 +1036,14 @@
       "source_archive": "Library of Congress, Chronicling America",
       "source_url": "https://www.loc.gov/resource/sn85054468/1898-08-22/ed-1/?sp=3",
       "page_and_column": "p. 3, col. 3 [of 7]",
-      "verbatim_quote": "The headquarters of this section are the so-called colored dance-houses, \"honky-tonks\" as the negroes call them—a combination of drinking houses, gambling saloons, and dance halls for the lowest grades of negroes. ... Indeed, when a number of Washington correspondents came here some years ago, a special dance in their honor was given in one of the worst of these honky-tonks, and they went home to write lurid pictures of the New Orleans Dahomey.",
+      "verbatim_quote": "The headquarters of this section are the so-called colored dance-houses, \"honky-tonks\" as the negroes call them—a combination of drinking houses, gambling saloons, and dance halls for the lowest grades of negroes. [...] Indeed, when a number of Washington correspondents came here some years ago, a special dance in their honor was given in one of the worst of these honky-tonks, and they went home to write lurid pictures of the New Orleans Dahomey.",
       "masthead_date_verified": true,
       "catalog_year": 1898,
       "masthead_year": 1898,
       "linguistic_note": "Plural count noun <honky-tonks> attested twice in the same paragraph—first in metalinguistic scare-quotes attributing the term to New Orleans African American vernacular ('\"honky-tonks\" as the negroes call them') with a tripartite venue gloss ('drinking houses, gambling saloons, and dance halls'), and ten lines below as an unquoted common noun.",
       "analysis_notes": "Blind Red-Team Audit (9200-RT2): Visually verified p. 1 masthead ('The Times', No. 1,587 [no volume number printed], Washington, Monday, Aug. 22, 1898) and p. 3 running header ('THE TIMES, WASHINGTON, MONDAY, AUGUST, 22, 1898.', printed p. 3, col. 3 [of 7]). Confirmed 'New Orleans, Aug. 21.—' dispatch dateline, restored terminal period on deck subtitle, and extended verbatim_quote to include the second, unquoted occurrence ('in one of the worst of these honky-tonks') at the end of the same paragraph.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-204.a012c661b0aecaa00de5d62d16f5c1062354ed64a283fcef27b34aa6e373645e.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-204.cfaeaa40dafc9e3f8ea18a06b4077194c675c6ba5bdd1d8efc4cb0d34e7a5e73.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1898; US public domain."
       },
@@ -1079,7 +1079,7 @@
       "linguistic_note": "High-value 1898 South-Central Texas orthographic and sociolinguistic witness: preserves unhyphenated medial -e- spelling Honketonk (reflecting unstressed medial [ə]/[ɪ] before spelling standardization to honky-tonk) and explicitly identifies the establishment as 'That well known colored resort, the \"Honketonk,\"' holding a malt-liquor saloon license under proprietors Foley & Smith.",
       "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually inspected m1/1 masthead ('THE CUERO DAILY RECORD. / VOLUME 9. / CUERO, DEWITT COUNTY, TEXAS, SUNDAY MORNING, SEPTEMBER 4 1898. / NUMBER 43') and unnumbered [p. 3] (m1/3), col. 3 [of 6] via native IIIF zoom. Verified 6-column quarto layout (explicitly corroborated by the adjacent editorial notice immediately above 'HONKETONK.' reading 'The Daily Record, now a six column quarto, is 40 cents per month') and confirmed compositor setting 'yerterday' (= yesterday) in physical ink.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-406.6afede69ac2b5350378ec0a17a5b0923588680b5beea4557cf06267d35929209.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-406.23309c56707f950635e5d3896cdaf744b5e3230d91b09b7367678024eb02c16e.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1898; US public domain."
       }
@@ -1093,11 +1093,11 @@
       "record_type": "hypothesis",
       "verification_level": "agent_verified",
       "verified_by_agent": "gemini-redteam-honky-tonk",
-      "publication_year": 1899,
-      "sort_date": "1899-10-01",
-      "date_display": "October 1899 [Horizontality–Hywe fascicle; Vol. V imprint 1901]",
+      "publication_year": 1901,
+      "sort_date": "1901-08-20",
+      "date_display": "1901 [Preface Aug. 20, 1901; Horizontality–Hywe double section first issued July 1, 1899]",
       "short_gloss": "OED1 structural parallel Hurdy-gurdy ('a riming combination suggested by the sound of the instrument'; cf. Hirdy-girdy 'uproar'), plus 0x honky-tonk at Honk.",
-      "source_publication": "James A. H. Murray [ed.], A New English Dictionary on Historical Principles [OED1], Vol. V: H–K (Oxford: At the Clarendon Press, 1901 [Horizontality–Hywe fascicle, Oct. 1899])",
+      "source_publication": "James A. H. Murray [ed.], A New English Dictionary on Historical Principles [OED1], Vol. V: H–K (Oxford: At the Clarendon Press, 1901 [Horizontality–Hywe double section first issued July 1, 1899])",
       "source_archive": "Internet Archive",
       "source_url": "https://archive.org/details/in.ernet.dli.2015.31854/page/n482/mode/1up",
       "page_and_column": "p. 464, col. 2 [of 3], sig. [58_4v] (running header: HURDLE—HURL; BookReader leaf n482; cf. Honk on p. 366, col. 3, leaf n384)",
@@ -1105,10 +1105,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1901,
       "masthead_year": 1901,
-      "linguistic_note": "Provides an exact English morphophonological template: quadrisyllabic trochaic/oxytone rhyming reduplication linking raucous musical/mechanical noise and disorderly uproar (Hurdy-gurdy ~ Hirdy-girdy :: honky-tonk), while p. 366 (July 1899 fascicle) confirms Honk '[Echoic]' with 0x honky-tonk in OED1.",
-      "analysis_notes": "Blind Red-Team audit of leaf n482 (p. 464, col. 2 of 3), leaf n384 (p. 366, col. 3: Honk..Honne, 0x honky-tonk), Vol. V title leaf n5 (1901), and Murray's Preface leaf n9 ('20 August, 1901'). Recovered quarto-in-4s signature sig. [58_4v] from printed '58' on p. 457 (leaf n475) and restored Murray's phonetic transcription (hə̄·ɹdiˌgə̄·ɹdi) in place of Pass 1's ellipsis.",
+      "linguistic_note": "Provides a structural English parallel in rhyming musical/uproar reduplication (quadrisyllabic trochaic Hurdy-gurdy ~ Hirdy-girdy alongside trisyllabic double-stressed honky-tonk, hong″ki-tongk′), while p. 366 (Hod–Horizontal section, first issued April 1, 1899) confirms Honk '[Echoic]' with 0x honky-tonk in OED1 Vol. V.",
+      "analysis_notes": "Blind Red-Team audit of bound Vol. V scan (in.ernet.dli.2015.31854): leaf n482 (p. 464, col. 2 of 3), leaf n384 (p. 366, col. 3: Honk..Honne, 0x honky-tonk), Vol. V title leaf n5 ('1901'), and Murray's Preface leaf n9 ('20 August, 1901'; original 1899 fascicle wrappers are absent from this bound volume). Contemporary bibliographic records (The English Catalogue of Books for 1899; Romanische Forschungen 13: 40) verify that Horizontality–Hywe (pp. 385–516, containing p. 464 Hurdy-gurdy) was issued July 1, 1899 (not Oct. 1899, which was I–In) and Hod–Horizontal (pp. 321–384, containing p. 366 Honk) was issued April 1, 1899. Recovered quarto-in-4s signature sig. [58_4v] and Murray's transcription (hə̄·ɹdiˌgə̄·ɹdi).",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-317.f832fa34efe0fe019619f8481c3018520bf55afe731832e5d1558f94036a3236.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-317.58e01afa46872e4e5d2fbe145c9ee32a44fd25968228bd5cd262894fd47e3f79.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1899; US public domain."
       },
@@ -1142,7 +1142,7 @@
       "linguistic_note": "Solid unhyphenated <honkatonk> in the evaluative frame 'on the \"honkatonk\" order', extending the saloon-theater noun into a qualitative descriptor of rowdy, male-gallery burlesque performance.",
       "analysis_notes": "Blind Red-Team Audit (9200-RT2): Visually verified p. 1 masthead ('The Daily Texarkanian.', Vol. XVI, No. 73, Texarkana, Arkansas, Thursday, Nov. 2, 1899) and unnumbered sp=3 ([p. 3]). Corrected total column count from 'col. 3 [of 6]' to 'col. 3 [of 7]': visual inspection of the full broadsheet width confirms the Castoria / O. P. Taylor block on the left occupies cols. 1–2, 'Last Night's Minstrel Show.' sits in col. 3, 'Hope.' in col. 4, 'A. A. Adams' / 'Miller Abstract' + 'Iron Mountain' in cols. 5–6, and 'Dr. W. C. Spearman' / 'Texas & Pacific' in col. 7. Verified period outside closing quote on '\"hot\".' and completed paragraph.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-205.616b06e36647f4ad60235676e43b2d32c21ef436ce728d70e4b6fa2d799803ab.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-205.d2cb9d8900f05d3de2a821af07ffe327799bd08ba71f6d787b2427aae4a013fa.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1899; US public domain."
       },
@@ -1175,7 +1175,7 @@
       "linguistic_note": "Canonical hyphenated <honky-tonk> in Black Oklahoma press (Langston City Herald, 'The First Negro Paper Published in Oklahoma'), used attributively in '\"honky-tonk\" manager' as the moral antithesis of respectable educational leadership.",
       "analysis_notes": "Blind Red-Team Audit (9200-RT2): Visually verified [p. 1] masthead ('THE LANGSTON CITY HERALD.', Vol. VIII, Number 42, Langston City, O. T., Saturday January 27, 1900). Caught and corrected two Pass 1 errors: (1) corrected broadsheet column count from 'col. 2 [of 6]' to 'col. 2 [of 7]' (the lower half of [p. 1] displays all 7 distinct text columns beneath the 2-column 'To the Public!' display ad in cols. 6–7); and (2) restored exact diplomatic spelling 'commmitted [sic]' (printed with three 'm's on line 13 of the paragraph, silently normalized to 'committed' in Pass 1). Verified line-wrap 'mana- / ger' and hyphenated 'may-hap'.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-206.c9abde85a0fba02285dda967ed1bbe45751237e40fbb7d632f859ffeb9574580.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-206.116609527c183781b041b5b2851d4404540b4384c466c9203b3b7dad4e06b496.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1900; US public domain."
       },
@@ -1207,7 +1207,7 @@
       "linguistic_note": "Confirms eleven years after the 1889 honky-tonk baseline that the trade press classified William Tonk & Bro. Co. under 'Small Goods' (strings and fretted instruments) rather than piano manufacturing.",
       "analysis_notes": "Blind Red-Team audit of archive page /25 (printed p. 27), front cover /1 ('Vol. XXX, Number 11'), and inner masthead banner /3 (printed p. 5: 'Vol. XXX. No. 11 ... New York, March 17, 1900'). Fixed Pass 1 column count from 'col. 1 [of 3]' to 'cols. 1–2 [of 3]' (the interview continues across top half of col. 2) and replaced Pass 1's multi-paragraph ellipsis with contiguous text.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-312.06cc64fdb88f25cd9651b03f46fe056e042d0e65571d66140a90f196e43efdeb.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-312.15c95c83e31b59cb5ea671a9d29707327eb29c217a9ef05acf8cc06539dc6540.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1900; US public domain."
       },
@@ -1238,10 +1238,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1901,
       "masthead_year": 1901,
-      "linguistic_note": "Unquoted common-noun <honkatonk> embedded in Washington/New England newspaper circulation without an explanatory gloss, demonstrating nationalized comprehension of Western frontier 'honkatonk' saloon-dance-halls by January 1901.",
+      "linguistic_note": "Unquoted common-noun <honkatonk> embedded in Washington/New England newspaper circulation without an explanatory gloss, illustrating unglossed circulation of 'honkatonk' for a Colorado frontier saloon in a Washington Post story reprinted in New England by January 1901.",
       "analysis_notes": "Blind Red-Team Audit (9200-RT2): Retrieved NDNP scan (batch_ct_butternut_ver01, p. 1 & p. 4) and remediated three Pass 1 oversights: (1) corrected issue number on p. 1 masthead from 'No. 21' to 'No. 22' ('VOL. LXVII. NO. 22.', confirmed mathematically by 25 January days minus 3 Sundays = 22); (2) recovered the terminal exchange credit '—Washington Post.' at the end of the story in col. 4; and (3) restored the opening sentence of the paragraph to preserve the enclosing double-quotation mark explaining the internal single quotes around 'Gilt Edge'.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-207.bcd7ee7a145191434fc9685b432c9f33197867d3b5adcb66293183cad9195349.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-207.5f395ca6149e8fa645d982172b11422babf882e5cbed585f9e7644929b767eab.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1901; US public domain."
       },
@@ -1274,7 +1274,7 @@
       "linguistic_note": "Pairs plural venue noun <honky-tonks> ('huts, fishing houses, gambling saloons and honky-tonks') with singular <a honky-tonk> appositively glossed as 'an entertainment where everything goes', bridging physical dive-venue and uninhibited-show senses.",
       "analysis_notes": "Blind Red-Team Audit (9200-RT2): Visually verified Section 1 p. 1 masthead ('The Sun.', Vol. LXIX.—No. 57, New York, Sunday, Oct. 27, 1901, 32 pages), Section 2 p. 1 masthead (sp=13), and unnumbered sp=18 ('THE SUN, SUNDAY, OCTOBER 27, 1901.', col. 2 [of 7], 'NEW ORLEANS, Oct. 26.—' dateline). Caught and corrected a silent Pass 1 normalization on line 15 of the Bucktown paragraph: the original letterpress clearly prints 'Buck- / town in [sic] a collection of huts' (compositor typo 'in' for 'is', contrasting with 'Bucktown is an unincorporated' seven lines higher). Verified printed hyphen in both 'honky-tonks' and 'honky-tonk' (missed by LOC ALTO OCR).",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-208.a9e47ecde0bc1f0d9fa159f78ce7706637bdb2d8b3596098b5650f6a92ffba2a.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-208.dfb2605be9f6755926a043324f2ad641a46a53463db785448a23eb306d7b813c.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1901; US public domain."
       },
@@ -1306,7 +1306,7 @@
       "linguistic_note": "Shows that even as late as c. 1902, generalist Americanism glossaries omitted honky-tonk prior to its 1909 registration in the Century Dictionary Supplement.",
       "analysis_notes": "Blind Red-Team audit of leaf n250 (p. 231), sine-anno Louis Weiss title leaf n6, post-1898 internal reference on p. x (leaf n13), and Sylva Clapin's signed presentation inscription to N. A. Belcourt on leaf n2 dated 'Ottawa, 18 mars 1906'. Recovered octavo signature sig. [15_4r] from printed '15' on p. 225 (leaf n244) and replaced Pass 1's elided Hoodlum..Hoodoo snippet with the contiguous Honey-suckle..Hoodlebug boundary.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-305.8c86c283fbfc9500facc2b48dfde984dc5222924af55c041b73eb1a06766800b.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-305.f8cf7bd6bb4fff7027a4d65005ad7e2b21d5d72171e0a10f930f4da5fd4c1f2f.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1902; US public domain."
       },
@@ -1327,7 +1327,7 @@
       "publication_year": 1903,
       "sort_date": "1903-12-26",
       "date_display": "December 26, 1903 [first piano shipped Dec. 19, 1903]",
-      "short_gloss": "Contemporary trade report proving the very first Ernest A. Tonk piano was shipped Dec. 19, 1903—fourteen years after the 1889 honky-tonk baseline.",
+      "short_gloss": "Contemporary trade report recording that the first Ernest A. Tonk piano completed in Wm. Tonk & Bro.'s new New York factory shipped Dec. 19, 1903 (synthesized with 1895–1900 small-goods records in CERT-9300-309..312).",
       "source_publication": "The Music Trade Review, Vol. XXXVII, No. 26 (New York: Edward Lyman Bill, December 26, 1903) — \"Surprise William Tonk\"",
       "source_archive": "elibrary.arcade-museum.com",
       "source_url": "https://elibrary.arcade-museum.com/Music-Trade-Review/1903-37-26/13",
@@ -1336,10 +1336,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1903,
       "masthead_year": 1903,
-      "linguistic_note": "Decisive chronological kill-shot against the William/Ernest A. Tonk piano eponym myth: the very first piano manufactured in Wm. Tonk & Bro.'s new factory was shipped on Saturday, December 19, 1903, fourteen years after honky-tonk was already established in Texas and Oklahoma Territory.",
+      "linguistic_note": "Decisive chronological refutation of the William/Ernest A. Tonk piano eponym myth when synthesized with 1881–1900 small-goods trade records (CERT-9300-309..312): the first Ernest A. Tonk piano completed in the new factory of Wm. Tonk & Bro., Inc., New York, was shipped on Saturday, December 19, 1903 ('Saturday last' in the Saturday, Dec. 26, 1903 issue)—nearly fifteen years after honky-tonk appeared in Dallas print.",
       "analysis_notes": "Blind Red-Team audit of archive page /13 (printed p. 13, col. 3 of 3) and front-cover masthead /1 ('Vol. XXXVII. No. 26. Published Every Sat. by Edward Lyman Bill at 1 Madison Ave., New York, Dec. 26, 1903'). Restored the complete un-truncated opening sentence (corroborated in para. 2 by Supt. Meyers's speech 'on the completion of the first pianos manufactured in this building').",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-314.10d56cba50d085931ce236868b9308cb554418885ec02b30a4b69acfc140b2ca.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-314.e03c975ea64c4a8271e9603221e1f561ac1fa54e82edfd1ddf25159e8b76b25e.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1903; US public domain."
       },
@@ -1376,7 +1376,7 @@
       "linguistic_note": "Documents metropolitan New York theatrical diffusion by June 1905 in the attributive collocation 'queen of the \"honkatonk\" circuit', showing solid medial -a- spelling honkatonk (formerly Southwestern saloon/variety-hall slang) generalized to small-town East Coast variety houses such as New Rochelle.",
       "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually inspected sp=1 masthead ('New-York Tribune. / VOL. LXV....NO. 21,407. / NEW-YORK, MONDAY, JUNE 26, 1905.—FOURTEEN PAGES.') and printed p. 14 (sp=14, running head 'NEW-YORK DAILY TRIBUNE, MONDAY, JUNE 26, 1905.'), col. 1 [of 7]. Restored full deck subtitle ('Now Admirer of Them Wishes He Was Back Following the Plough') in source_publication and restored the paragraph's opening sentence ('Pink toes were Frank's undoing.').",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-407.ea5e98a1a90999a1285e90a4a8b541cf107b38a12357b3d32e19ae994f0041f5.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-407.9cee3d19ba0c06bee5d1168b9c6dc16dc4219b09e4e704b9ae7918f2967b2a17.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1905; US public domain."
       }
@@ -1393,7 +1393,7 @@
       "publication_year": 1905,
       "sort_date": "1905-09-30",
       "date_display": "1905",
-      "short_gloss": "English dialectal tonk (Northamptonshire var. of tank, sb.2 and v.1): a sharp knock, blow, or ringing percussive noise.",
+      "short_gloss": "British Midland echoic-percussive TANK / tonk entry in Wright's EDD (Northamptonshire tonk 'a blow; a knock'; West Worcestershire tank/tankin' 'ringing noise by striking together').",
       "source_publication": "Joseph Wright [ed.], The English Dialect Dictionary, Vol. VI: T–Z (London: Henry Frowde, 1905)",
       "source_archive": "Internet Archive",
       "source_url": "https://archive.org/details/englishdialectdi06wriguoft/page/n37/mode/1up",
@@ -1402,10 +1402,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1905,
       "masthead_year": 1905,
-      "linguistic_note": "Attests pre-existing English echoic-percussive tonk (Northamptonshire Nhp.1, Baker 1854; sense 3: 'to make a ringing noise by striking anything together'), supporting echoic rhyming reduplication (honk + percussive tonk) without requiring an external loanword.",
+      "linguistic_note": "Documents the British Midland echoic-percussive word group s.v. TANK, sb.² and v.¹ in Wright's English Dialect Dictionary (1905), distinguishing Northamptonshire o-grade tonk (Nhp.¹, Baker 1854, under Sense 1 'A blow; a knock; a kick from a horse') from West Worcestershire tank/tankin' (w.Wor., Sense 3 'to make a ringing noise by striking anything together'), cited as an English phonesthemic/echoic analogue for rhyming honk + -tonk reduplication.",
       "analysis_notes": "Blind Red-Team audit of leaf n37 (p. [28], col. 1 of 2) and Vol. VI title leaf n6 (Henry Frowde / G. P. Putnam's Sons, 1905). Recovered quarto-in-4s signature sig. [E2v] from printed 'VOL. VI. E' on p. 25 (leaf n34) and 'E 2' on p. 27 (leaf n36). Fixed Pass 1's '[tank.]' transcription to printed IPA '[taŋk.]' with velar nasal ŋ and removed ellipses by quoting the contiguous headword, county list, variants, and sense 1.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-316.ff2fec86ba5cedc9458a033b3296a179c944405fb03ab519e251ae061cf0be93.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-316.ddad732d243a41a2ced93aa59a4ae29887ab3100a961988dfaa8d170b3de2cbe.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1905; US public domain."
       },
@@ -1439,7 +1439,7 @@
       "linguistic_note": "Trade-press historiography (from The Billboard) situating solid <honkatonk>/<honkatonks> explicitly in Oklahoma Territory pioneer entertainment ('wild and woolly, do-as-you-please, everything goes, free-and-easy theatre') alongside fiddle, spurs, and chuck-a-luck.",
       "analysis_notes": "Blind Red-Team Audit (9200-RT2): Visually verified p. 1 masthead ('THE BIRMINGHAM AGE-HERALD.', Vol. 36, No. 165, Sunday, Oct. 14, 1906, 44 pages) and p. 39 running header ('THE AGE-HERALD, SUNDAY, OCTOBER 14, 1906.', printed p. 39). Refined column locus: while the entire article spans cols. 5–6 [of 7] beneath the 4-column R. M. Rose Co. whiskey advertisement, the quoted opening paragraph stands wholly in col. 5 [of 7], immediately preceded by the verbatim credit line 'From the Billboard.' (restored into verbatim_quote).",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-209.14e52f0bf987181a8969c153e148ea64a7b67ef49a0775016337674f52d55be9.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-209.d7ab5a7726959a8dbdcee1d708ff88015d9e747a2f77917c680155f8f28ee76a.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1906; US public domain."
       },
@@ -1472,7 +1472,7 @@
       "linguistic_note": "Open capitalized digraphic variant <Honkey Tonk> in an Ohio–Mississippi confluence border town (Cairo, Ill.), supplying explicit 1907 folk-lexicographical testimony that the word remained unrecorded in standard dictionaries and was perceived locally as an African American coinage.",
       "analysis_notes": "Blind Red-Team Audit (9200-RT2): Visually verified p. 1 masthead ('THE CAIRO BULLETIN.', Volume XXXIX, No. 132, Cairo, Ill., Friday Morning, May 3, 1907) and unnumbered editorial page [p. 2], col. 1 [of 7]. High-magnification inspection of the ink revealed faint/uninked medial 't' in 'nigh[t]ly' ('women gather nigh[t]ly to indulge'), now bracketed diplomatically, and unhyphenated line-end break 'per / mitting'.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-210.f2dca123799f91a81419bc33e4f35bc33acc8cc1cc00b26504795309106e5c35.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-210.f2f9a19e6d51c2c0ff57460e863597d7308aa2059c04fdfc754d6eba49c9cd14.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1907; US public domain."
       },
@@ -1496,7 +1496,7 @@
       "publication_year": 1909,
       "sort_date": "1909-06-06",
       "date_display": "June 6, 1909",
-      "short_gloss": "Solid medial-a variant 'honkatonk' playfully transferred to an automobile tour ('their honkatonk through Colorado') via punning association with auto-horn 'honk'.",
+      "short_gloss": "Solid medial-a variant 'honkatonk' jocosely transferred to an automobile tour ('their honkatonk through Colorado') in a 'Motoring' column (plausibly punning on auto-horn 'honk').",
       "source_publication": "The Sunday Star [The Evening Star] (Washington, D.C.), No. 218 / Whole No. 17,786 — \"Motoring\"",
       "source_url": "https://www.loc.gov/resource/sn83045462/1909-06-06/ed-1/?sp=23",
       "source_archive": "Library of Congress, Chronicling America",
@@ -1505,10 +1505,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1909,
       "masthead_year": 1909,
-      "linguistic_note": "Attests unhyphenated trisyllabic spelling honkatonk (representing weak central schwa [ə] between /hɒŋk/ and /tɒŋk/) remodeled as a jocose action/excursion noun for the 1909 Glidden Tour through Colorado by blending existing honkatonk ('boisterous spree/resort') with motor-horn honk; directly anticipates Gene Morgan's 1910 participial 'honk-a-tonking' alongside 'automobiles honking' (CERT-9300-405).",
+      "linguistic_note": "Attests unhyphenated trisyllabic spelling honkatonk used jocosely as an action/excursion noun for the 1909 Glidden Tour through Colorado ('during their honkatonk through Colorado', extending 'boisterous spree/outing' with plausible contextual play on motor-horn honk; compare Gene Morgan's 1910 'automobiles honking ... cowboys honk-a-tonking', CERT-9300-405).",
       "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually inspected sp=1 masthead ('The Sunday Star. / No. 218.—No. 17,786. / WASHINGTON, D. C., SUNDAY MORNING, JUNE 6, 1909.*'), sp=22 section banner ('The Sunday Star. / EDITORIAL PART. / PART II. PAGES 1-8.'), and sp=23 ('2  THE SUNDAY STAR, WASHINGTON, D. C., JUNE 6, 1909—PART 2.'). Remediated Pass 1's fabricated department heading '\"Among the Autoists and the Clubs\"' (conflated from 'local autoists' in col. 3 and a separate 2-column club column 'AMONG THE CLUBS' in cols. 6–7): cols. 1–5 are headed by the illustrated department banner 'MOTORING'. Confirmed col. 5 [of 7] and exact diplomatic text.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-404.7022d14d7965194bffb5ffa00f07e1ab79746e47a501f1a005b8082dc59402d2.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-404.8ac13868840ff1b791525472a3faaabd48206c6886c38bdae7f1ab60ee912aa2.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1909; US public domain."
       }
@@ -1524,8 +1524,8 @@
       "verified_by_agent": "gemini-redteam-honky-tonk",
       "publication_year": 1909,
       "sort_date": "1909-11-01",
-      "date_display": "November 1, 1909 [Prefatory Note; cop. 1909, 1910]",
-      "short_gloss": "Earliest general-dictionary registration of honky-tonk ('A low groggery'), with oxytone stress (hong″ki-tongk′).",
+      "date_display": "1909–1910 [cop. 1909, 1910; Prefatory Note Nov. 1, 1909]",
+      "short_gloss": "Earliest general-dictionary registration identified in our lexicon survey (1877–1912) of honky-tonk ('A low groggery'), with oxytone stress (hong″ki-tongk′).",
       "source_publication": "Benjamin E. Smith [ed.], The Century Dictionary and Cyclopedia, Vol. XI: The Century Dictionary Supplement (New York: The Century Co., [cop. 1909, 1910; Prefatory Note Nov. 1, 1909])",
       "source_archive": "Internet Archive",
       "source_url": "https://archive.org/details/B-001-002-386/page/n613/mode/1up",
@@ -1535,9 +1535,9 @@
       "catalog_year": 1910,
       "masthead_year": 1909,
       "linguistic_note": "Crucial prosodic and sociolinguistic witness: Century notation marks secondary stress (″) on hong- and primary stress (′) on -tonk, matching end-stressed reduplicative compounds, and localizes the term to Black Southern vernacular without any piano or surname etymology.",
-      "analysis_notes": "Blind Red-Team audit of leaf n613 (p. 597, col. 2 of 3) and frontmatter leaves n5-n8 and n13. Corrected two Pass 1 oversights: (1) restored the printed stress contrast (hong″ki-tongk′) with double-prime secondary stress on syllable 1 and single-prime primary stress on syllable 3 (flattened by Pass 1 to two identical apostrophes); (2) verified that title pages n5 and n7 are sine anno on recto, versos n6/n8 carry 'Copyright, 1909, 1910, BY THE CENTURY CO.' (catalog_year 1910 reissue), and Smith's Prefatory Note on p. viii (leaf n13) is dated November 1, 1909 (upgrading sort_date to 1909-11-01).",
+      "analysis_notes": "Blind Red-Team audit of leaf n613 (p. 597, col. 2 of 3) and frontmatter leaves n5–n8 and n13. Corrected two Pass 1 oversights: (1) restored the printed stress contrast (hong″ki-tongk′) with double-prime secondary stress on syllable 1 and single-prime primary stress on syllable 3 (flattened by Pass 1 to two identical apostrophes); (2) verified that title pages n5 and n7 are sine anno on recto, versos n6/n8 carry 'Copyright, 1909, 1910, BY THE CENTURY CO.' (catalog_year 1910 reissue of the 2-volume Supplement issued in late 1909 / 1910), and Smith's Prefatory Note on p. viii (leaf n13) is signed 'November 1, 1909' (anchoring sort_date 1909-11-01 to the dated Prefatory Note rather than asserting Nov. 1, 1909 as the exact day of book release).",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-307.573b8a32d90cced538f5a2660e61fa2eaf1878a9d4353f24c0203599fe47680a.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-307.cbdb6b7c5b6d4058e2b68b9d3388e073217a74bfe7bb3bd4a6deb45883668189.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1909; US public domain."
       },
@@ -1574,7 +1574,7 @@
       "linguistic_note": "Key verbal word-family antedating: attests intransitive participial honk-a-tonking ('And the cowboys honk-a-tonking, out for cheer!') with interfixed schwa spelling -a- in rhyming parallelism with 'automobiles honking' and 'bronchos ... bronching', thirty-eight years prior to Hank Williams's 1948 'Honky Tonkin'' cited as the earliest verbal witness in Green's Dictionary of Slang (CERT-9300-401).",
       "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually inspected leaf n0 masthead ('The Chicago Sunday Tribune. / VOLUME LXIX.—NO. 11. / MARCH 13, 1910.') and leaf n72 ('THE CHICAGO SUNDAY TRIBUNE: MARCH 13, 1910.  IX.  5'). Remediated double column error in Pass 1 ('col. 2 [of 7]' -> 'col. 3 [of 8]': leaf n72 is an 8-column broadsheet where col. 1 carries Gordon Martin's dental ad, col. 2 opens Gene Morgan's 'Breezit of Wheaton', and col. 3 contains Breezit's Kansas song). Also corrected printed headline punctuation from colon to semicolon outside closing quotes ('\"Breezit of Wheaton; or, Twenty Years After\"; A Musical Affair...') and restored the complete six-line stanza.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-405.15e7edf431a356ac08bbf00e9190a3522319f7a3cea71273364bc45fbcf9b14e.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-405.74312f03b2e4c82f5c27d8e090c06e6c29433d56a1362d77352fb6e2180d1eb0.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1910; US public domain."
       }
@@ -1604,7 +1604,7 @@
       "linguistic_note": "Program-bill witness to the rapid 1909–1910 ragtime diffusion of <Honka Tonk Rag> into Southwestern amateur minstrelsy, coupling the venue/style modifier directly with the musical genre noun 'Rag'. Calibrated as contextual_evidence (proper song-title mention in a performance bill).",
       "analysis_notes": "Blind Red-Team Audit (9200-RT2): Visually verified p. 1 masthead ('THE BISBEE DAILY REVIEW', Volume 13, Number 158, Sunday Morning, Nov. 13, 1910; Univ. of Arizona Library stamp Nov. 14, 1910) and p. 3 ('PAGE THREE', col. 2 [of 7]). Remediated four Pass 1 errors: (1) restored full two-deck headline 'Program of Red Men Minstrels Tonight' (truncated to 'Program of Red Men' in Pass 1); (2) confirmed '[R]oland Davenport' from intact 'Roland Davenport' eight lines higher in the same column while also bracketing the ink-blotted opening quote '[\"]That Honka Tonk Rag\"' and 'Side-Splitt[ing] [F]un'; (3) removed Pass 1's fabricated opening quote before 'The Sun That Shines on Dixieland\"' (printed without an opening quote on the newsprint); and (4) calibrated record_type to contextual_evidence because the token occurs solely inside a billed song title.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-211.307d65d24a8974beed39f41c7d5cf682a3debbd90d7c448b5f0501a853a7efd7.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-211.1bf830e31f07a6d1e8d9643894192c2a6ae4a409a88e80f48bb2415f2bc8eddc.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1910; US public domain."
       },
@@ -1628,7 +1628,7 @@
       "publication_year": 1910,
       "sort_date": "1910-12-24",
       "date_display": "December 24, 1910",
-      "short_gloss": "Plural agentive noun 'honky-tonkers' denoting proprietors or operators of Gretna, Louisiana honky-tonk saloons and dive resorts.",
+      "short_gloss": "Plural agentive noun 'honky-tonkers' denoting operators, fight/saloon promoters, or habitués associated with Gretna, Louisiana honky-tonks.",
       "source_publication": "The Donaldsonville Chief (Donaldsonville, La.), Vol. XL, No. 20 — editorial column (Jas. Von Lotten & G. Donnaud Bentley, pubs.)",
       "source_url": "https://www.loc.gov/resource/sn85034248/1910-12-24/ed-1/?sp=4",
       "source_archive": "Library of Congress, Chronicling America",
@@ -1637,10 +1637,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1910,
       "masthead_year": 1910,
-      "linguistic_note": "Earliest verified attestation in this batch of the agentive derivative honky-tonker, n. (plural honky-tonkers, line-wrapped 'honky- / tonkers'), paired coordinately with 'Bucktown and Southport gamblers' in Jefferson Parish across the Mississippi River from New Orleans; antedates Green's 1953 quotation for honky-tonker (CERT-9300-401) by forty-two years.",
+      "linguistic_note": "Earliest verified attestation in this batch of the agentive derivative honky-tonker, n. (plural honky-tonkers, line-wrapped 'honky- / tonkers'), paired coordinately with 'Bucktown and Southport gamblers' in Jefferson Parish across the Mississippi River from New Orleans; antedates Green's 1953 quotation for honky-tonker (CERT-9300-401) by 43 calendar years (1910 vs. Green's year-only 1953 citation).",
       "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually inspected sp=1 masthead ('THE DONALDSONVILLE CHIEF. / VOLUME XL. / DONALDSONVILLE, LA., SATURDAY, DECEMBER 24, 1910. / NUMBER 20') and unnumbered [p. 4] (sp=4), col. 1 [of 6] editorial column under 'The Donaldsonville Chief / JAS. VON LOTTEN & G. DONNAUD BENTLEY, Publishers and Proprietors'. Diplomatic ink remediation: corrected Pass 1's closing exclamation mark ('Jefferson!\"') to the actual printed question mark ('\"free state of Jefferson?\"', line-wrapped 'Jeffer- / son?\"').",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-402.8a2486d74faea4aa31c637edb598cedf74ce838c1344835b67081a0dc1497fab.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-402.8da01be45fb9b9c9a9e7ed1844b9f90d9d3cebcfd460c666c7ce59a9570ff95e.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1910; US public domain."
       }
@@ -1657,7 +1657,7 @@
       "publication_year": 1910,
       "sort_date": "1910-12-31",
       "date_display": "1910",
-      "short_gloss": "BAE Bulletin 30 entry showing Tonkawa is an exonym from Waco Tonkawéya ('they all stay together'; endonym Títskan wátitch), unrelated to honky-tonk.",
+      "short_gloss": "BAE Bulletin 30 entry establishing Tonkawa as an exonym from Waco Tonkawéya ('they all stay together'; endonym Títskan wátitch), refuting alleged Indigenous 'noisy gathering' glosses.",
       "source_publication": "Frederick Webb Hodge [ed.], Handbook of American Indians North of Mexico, Part 2: N–Z, BAE Bulletin 30 (Washington: Government Printing Office, 1910)",
       "source_archive": "Internet Archive",
       "source_url": "https://archive.org/details/handbookofameric0002fred_t1x3/page/n785/mode/1up",
@@ -1666,10 +1666,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1910,
       "masthead_year": 1910,
-      "linguistic_note": "Refutes speculative derivations from the Texas/Indian Territory ethnonym Tonkawa: articulatory skeleton TNKW vs. KNKWTNK (43% weak/divergent skeleton) lacks the entire initial syllable honk- (KNKW-) and carries collective social semantics ('they all stay together'), with endonym Títskan wátitch (TSKNWTS, 29%).",
+      "linguistic_note": "Establishes from Hodge (1910, after Gatschet 1891) that the ethnonym Tonkawa derives from Waco Tonkawéya ('they all stay together'; endonym Títskan wátitch), refuting folk claims that Tonkawa meant 'noisy festival/gathering' in Waco or Tonkawa; hypothetical secondary English borrowing or remodeling of the ethnonym is disfavored independently by the unmotivated initial syllable honk-, the 1889–1894 saloon-theater semantics, and the absence of documentary bridge evidence.",
       "analysis_notes": "Blind Red-Team audit of leaf n785 (p. 778, col. 2 of 2) and GPO Part 2 title leaf n4 (1910; 59th Cong., 1st Sess., House Doc. No. 926, Pt. 2). Recovered octavo gathering signature sig. [49_5v] from GPO press mark '3456—Bull. 30, pt 2—07—49' on p. 769 (leaf n776), and restored all three printed acute accents in 'Títskan wátitch' and 'Tonkawéya' stripped by Pass 1.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-315.3d5c60016203fd88c7f31119d9143b7474a941c2be5c4b36435b95802c37def0.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-315.740f735b1b6ce33081fd4404fa56c5a9f99554f8725b5c99e0dbff0c21741a39.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1910; US public domain."
       },
@@ -1690,7 +1690,7 @@
       "publication_year": 1911,
       "sort_date": "1911-04-30",
       "date_display": "April 1911 [Foreword; imprint 1911]",
-      "short_gloss": "Dolge's 1911 piano-makers table recording Wm. Tonk & Bro.'s 1881 firm-founding date, source of modern anachronistic piano claims.",
+      "short_gloss": "Dolge's 1911 piano-makers table recording Wm. Tonk & Bro.'s 1881 firm-founding date (cf. CERT-9300-309, CERT-9300-314), a plausible source of modern claims dating Tonk pianos to 1881.",
       "source_publication": "Alfred Dolge, Pianos and Their Makers: A Comprehensive History of the Development of the Piano (Covina, Calif.: Covina Publishing Company, 1911)",
       "source_archive": "Internet Archive",
       "source_url": "https://archive.org/details/pianostheirmaker01dolg/page/n518/mode/1up",
@@ -1699,10 +1699,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1911,
       "masthead_year": 1911,
-      "linguistic_note": "Explains the historiographic trap behind the William Tonk piano myth: Dolge's 1911 table lists general firm-establishment years ('1881' for Wm. Tonk & Bro.'s Maiden Lane small-goods house) rather than the December 1903 launch of Tonk piano manufacturing.",
+      "linguistic_note": "Identifies a plausible historiographic source behind modern claims dating Tonk pianos to 1881: Dolge's 1911 'United States Piano Manufacturers' table lists general firm-establishment years ('1881' under 'Established' for 'Tonk, Wm., & Bro., New York', matching the spring 1881 Maiden Lane small-goods house founding in CERT-9300-309) rather than the December 1903 launch of piano manufacturing in Wm. Tonk & Bro.'s new New York piano factory (CERT-9300-314).",
       "analysis_notes": "Blind Red-Team audit of leaf n518 (Appendix p. 463), section heading leaf n514 (p. 459 'UNITED STATES / PIANO MANUFACTURERS'), title leaf n8 (1911), copyright verso n9, and signed Foreword leaf n15 (p. 8, dated 'Covina, California, April, 1911', upgrading sort_date to 1911-04-30). Caught and fixed a Pass 1 diplomatic error: Technola Piano Co. has a printed em-bar ('——'), NOT '1906' (which Pass 1 duplicated from Telelectric Piano Player Co. below it), with ditto marks ('“') under 'Established' and 'New York'.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-313.d17c12d6130256a8b085534dec3f93fb70eb1587a5d67e55e94ca57ee78465f2.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-313.9c942db886961979318e49331e1c436b5d7f147f8b160d45e1262d9e053902f0.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1911; US public domain."
       },
@@ -1736,7 +1736,7 @@
       "linguistic_note": "Primary federal copyright-ledger attestation of symmetrical '-y/-y' hypocoristic reduplication <HONKY TONKY> modifying 'MONKEY RAG' (by African American Tin Pan Alley songwriter Chris Smith, five years before his 1916 'Down in Honky Tonky Town' and 31 years before Green's 1942 baseline for <honky-tonky>).",
       "analysis_notes": "Blind Red-Team Audit (9200-RT2): Visually verified BookReader leaf n36 (= printed p. 997, col. 2 [of 2], entry [17211; note IA's automated page_numbers.json mislabels n36 as '996', but visual inspection confirms n36 is printed p. 997), Fascicle No. 8 title leaf n6 ('16729–18244 / PART 3: MUSICAL COMPOSITIONS / 1911 / NEW SERIES, VOLUME 6 / No. 8 / WASHINGTON: GOVERNMENT PRINTING OFFICE, 1911'), and Fascicle No. 8 closing leaf n100 (p. 1061, Notice of User [92 'We All Fall', recording 'Notice rec'd Aug. 3, 1911'). Calibrated sort_date from Pass 1's arbitrary '1911-08-31' to the exact printed internal terminus post quem '1911-08-03' while preserving both the July 5, 1911 statutory publication/deposit date and the post-Aug. 3, 1911 GPO fascicle TPQ.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-212.db92abd0a5c5ddeccc0dfc57ecfe9cb778ae8a1df0bff1c097e90ae2be7502e1.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-212.2f3abac907dfa43e668afd3818592213643567cfaf7947d248e244f63b0845fd.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1911; US public domain."
       },
@@ -1756,19 +1756,19 @@
       "publication_year": 1911,
       "sort_date": "1911-08-04",
       "date_display": "August 4, 1911",
-      "short_gloss": "1911 Arkansas newspaper attestation of echoic reduplicative 'the Honk-tonk of an automobile' (skeleton KNKTNK, 86% match to KNKWTNK).",
+      "short_gloss": "1911 Arkansas newspaper attestation of echoic reduplicative 'the Honk-tonk of an automobile' (post-1889 typological parallel of productive honk + -tonk rhyming reduplication).",
       "source_publication": "The Nevada County Picayune (Prescott, Ark.; C. B. Andrews, ed.), Vol. 34, No. 19 (August 4, 1911) — \"John Barleycorn and Bill Booze\"",
       "source_archive": "Library of Congress, Chronicling America",
       "source_url": "https://www.loc.gov/resource/sn90050306/1911-08-04/ed-1/?sp=4",
       "page_and_column": "[p. 4], col. 4 [of 6] (sp=4; editorial masthead col. 1)",
-      "verbatim_quote": "Well, we heard the Honk-tonk of an automobile in the distance and it was not long before the lights shown around the curve and the hissing of the exhaust pipe",
+      "verbatim_quote": "Well, we heard the Honk-tonk of an automobile in the distance and it was not long before the lights shown around the curve and the hissing of the exhaust pipe told us that the car was at a stand still.",
       "masthead_date_verified": true,
       "catalog_year": 1911,
       "masthead_year": 1911,
-      "linguistic_note": "Direct primary-source proof of productive echoic rhyming reduplication honk -> Honk-tonk for a two-note horn blast in Southwestern vernacular (articulatory skeleton KNKTNK vs. honky-tonk KNKWTNK, edit distance 1, 86% strong articulatory alignment, differing solely by the rhythmic -y- linking vowel).",
+      "linguistic_note": "Post-1889 illustrative typological parallel (22 years after 1889 Honky Tonk, and thus not direct dating or coinage proof for the 1889 compound) showing how English speakers independently form rhyming -tonk echoic compounds on imitative honk ('the Honk-tonk of an automobile').",
       "analysis_notes": "Blind Red-Team audit of LoC IIIF sp=4 ([p. 4], col. 4 of 6) and sp=1 front-page masthead. Caught and corrected a Pass 1 masthead error: sp=1 explicitly prints 'VOLUME 34 | PRESCOTT, NEVADA COUNTY ARKANSAS, FRIDAY, AUG. 4, 1911. | NUMBER 19' (fixing Pass 1's 'No. 29' to 'No. 19'), with 'C. B. Andrews, Editor' in sp=4 col. 1. Verified exact ink spelling 'Honk-tonk' and 'lights shown' [sic].",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-318.6e2136fd824b5a71c95d36202582fe8875c42c576a64783b9bdd724f6d8b2cf3.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-318.49e62d907a5e82eb33af3538aac2938e3ef77113566ee6f1b70e2b005ce1d40d.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1911; US public domain."
       },
@@ -1801,7 +1801,7 @@
       "linguistic_note": "Shows that Thornton's historical lexicon (which explicitly omitted what he deemed modern slang in his Preface p. v) excluded honky-tonk even three years after the 1909 Century Supplement.",
       "analysis_notes": "Blind Red-Team audit of leaf n461 (p. 444) and title leaf n8 (Francis & Co., 1912). Recovered 16-leaf gathering signature sig. [P14v] from printed 'P' on p. 417 (leaf n434), 'P 2' on p. 419 (leaf n436), and 'Q' on p. 449 (leaf n466). Fixed Pass 1 running header ('AN AMERICAN GLOSSARY.' rather than guide-words) and relocated the contiguous excerpt to the true Honk- slot between Honey-locust, Honey-gum (1855 Simms) and Honorable (1800).",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-308.5820449822117c819fd19fe9afff17a583e02ad979be691d31f982625a7c1c62.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-308.066f2bdd9a757bb641b2468df470d7d078619cc48a2f7e577c4b3a56350fba06.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1912; US public domain."
       },
@@ -1835,7 +1835,7 @@
       "linguistic_note": "Crucial semantic-hinge attestation of the open compound collocation <honky tonk music> in 1913 Broadway show-business prose, transferring 'honky tonk' from the dive/sideshow venue directly onto raucous, low-brow instrumental accompaniment.",
       "analysis_notes": "Blind Red-Team Audit (9200-RT2): Visually verified BookReader leaf n0 ('NEW YORK CLIPPER', Volume LX—No. 52, New York, Feb. 8, 1913), leaf n5 (p. 8 editorial masthead 'THE NEW YORK CLIPPER'), and leaf n3 (printed p. 6, col. 3 [of 5], headline 'WM. MORRIS' \"WONDERLAND.\"'). Confirmed exact printed pun/typo 'bank role [sic]' and singular verb 'is [sic]' on the high-resolution scan.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-213.03020e2c89981b2903ebe89acf0ac641c249c18856cd5570b05f13ca177106e1.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-213.b54db989227f2e8250698bd5c725c85d1946cdca3a0bf03cefde54e7de24f724.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1913; US public domain."
       },
@@ -1861,14 +1861,14 @@
       "source_archive": "Internet Archive",
       "source_url": "https://archive.org/details/sim_new-york-times_1913-02-23_62_20119/page/n22/mode/1up",
       "page_and_column": "pt. 3 [Section C], p. 7, col. 2 [of 7] (leaf n22; masthead leaf n0)",
-      "verbatim_quote": "Col. Edwin Emerson, Jr., the Rough Rider veteran of the Spanish-American war and friend of ex-President Roosevelt, gave a novel party last night at his studio at 226 Fifth Avenue in honor of Mrs. Emerson's birthday. It was called an \"old Forty-niners' honky-tonk Fandango,\" and the majority of the guests came in appropriate costumes. ... \"It's to be a good old Forty-niners' honky-tonk fandango, with real music, real dancing, real grizzle hugs, and real gold dust in the air. ... The honky-tonk starts at 8, and will keep up so long as the pay dirt don't peter out.\"",
+      "verbatim_quote": "Col. Edwin Emerson, Jr., the Rough Rider veteran of the Spanish-American war and friend of ex-President Roosevelt, gave a novel party last night at his studio at 226 Fifth Avenue in honor of Mrs. Emerson's birthday. It was called an \"old Forty-niners' honky-tonk Fandango,\" and the majority of the guests came in appropriate costumes. [...] \"It's to be a good old Forty-niners' honky-tonk fandango, with real music, real dancing, real grizzlie hugs, and real gold dust in the air. [...] The honky-tonk starts at 8, and will keep up so long as the pay dirt don't peter out.\"",
       "masthead_date_verified": true,
       "catalog_year": 1913,
       "masthead_year": 1913,
       "linguistic_note": "Attests four tokens in one Manhattan society item: attributive <Honky-Tonk Fandango> / <honky-tonk Fandango> / <honky-tonk fandango> nostalgically retrojecting frontier dance-hall revelry onto California 'Forty-niners', plus the event-noun conversion 'The honky-tonk starts at 8' ('boisterous dance party/frolic').",
       "analysis_notes": "Blind Red-Team Audit (9200-RT2): Visually verified leaf n0 ('The New York Times.', Vol. LXII...No. 20,119, Sunday, Feb. 23, 1913) and leaf n22 (running header 'C | THE NEW YORK TIMES, SUNDAY, FEBRUARY 23, 1913. | C | 7', col. 2 [of 7]). Extended verbatim_quote and attested_form to capture the embedded party invitation in the next two paragraphs ('honky-tonk fandango' and event-noun 'The honky-tonk starts at 8'), which Pass 1 omitted.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-214.f1f941f885c65d1e927dd7fb40d66c74c7d96508c0eb56af10acc795842b14e3.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-214.6214be300ed75769962becbbbdbc1fbe07c779e863a9604d88e7f7a1154f8f44.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1913; US public domain."
       },
@@ -1892,7 +1892,7 @@
       "publication_year": 1916,
       "sort_date": "1916-05-03",
       "date_display": "May 3, 1916",
-      "short_gloss": "Triply hyphenated attributive variant '\"honk-a-tonk\" keepers' denoting proprietors of border saloons and gambling dives in Tijuana, Mexico.",
+      "short_gloss": "Doubly hyphenated (three-part, line-divided '\"honk- / a-tonk\"') attributive variant '\"honk-a-tonk\" keepers' denoting proprietors of border saloons and gambling dives in Tijuana, Mexico.",
       "source_publication": "Valdez Daily Prospector (Valdez, Alaska), Vol. XIV, No. 105 — \"Wickedest Spot in America\"",
       "source_url": "https://www.loc.gov/resource/sn98060264/1916-05-03/ed-1/?sp=3",
       "source_archive": "Library of Congress, Chronicling America",
@@ -1901,10 +1901,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1916,
       "masthead_year": 1916,
-      "linguistic_note": "Illustrates far-northern Pacific Coast / Alaska newspaper circulation of the interfixed hyphenated variant honk-a-tonk (line-wrapped '\"honk- / a-tonk\" keepers') in its classic Western vice-district collocation alongside gunmen, sure-thing gamblers, and desperadoes.",
+      "linguistic_note": "Illustrates far-northern Pacific Coast / Alaska newspaper circulation of the doubly hyphenated three-part variant honk-a-tonk (printed across a right-margin line break with the first hyphen at line end after 'honk' and the second mid-line in 'a-tonk': '\"honk- / a-tonk\" keepers') in a Western vice-district collocation alongside gunmen, sure-thing gamblers, and desperadoes.",
       "analysis_notes": "Blind Red-Team audit (2026-12-05): Normalized non-conforming uppercase slug ('CERT-9300-408' -> 'cert-9300-408'). Visually inspected sp=1 masthead ('Valdez Daily Prospector / VOLUME XIV / VALDEZ, ALASKA, WEDNESDAY, MAY 3, 1916 / NUMBER 105') and printed p. 3 (sp=3), col. 3 [of 6] (flanked by 2-column ads in cols. 1–2 and cols. 5–6). Verified diplomatic text line-by-line (noting unhyphenated right-margin wrap 'wicked / est' for 'wickedest' and line-wrapped '\"honk- / a-tonk\"').",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-408.0197b03624ce4a1acafd0089403798108461dfb21885293d08e9704cc8bb8cd8.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-408.45b3e6bec9bbbd647bda27c7b2927cb72a459b8c24e1246597084cb8e4e32695.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1916; US public domain."
       }
@@ -1931,10 +1931,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1916,
       "masthead_year": 1916,
-      "linguistic_note": "Documents phonograph-industry dissemination of McCarron & Smith's 1916 composition title '\"Honky Tonky\"' (Columbia A2039, Prince's Band); although syntactic head is a quoted record title (calibrated as contextual_evidence), the parenthetical 'as its name suggests' explicitly links the sound-symbolic shape of <Honky Tonky> to 'rousing, eccentric, funny' dance rhythm.",
-      "analysis_notes": "Blind Red-Team Audit (9200-RT2): Retrieved NDNP scan (batch_ct_goshen_ver01, p. 1 & p. 17) and visually verified p. 1 masthead ('Bridgeport Evening Farmer', Vol. 52—No. 219, Friday, Sept. 15, 1916) and p. 17 running header ('THE FARMER: SEPTEMBER 15, 1916 | 17', section 'WOMAN AND THE HOME', col. 4 [of 7], headline 'NEW TALKING MACHINE RECORDS'). Verified exact punctuation (no comma after '\"Honky Tonky\"', em-dash in 'race—a race') and calibrated record_type to contextual_evidence as a quoted composition/record title.",
+      "linguistic_note": "Documents phonograph-industry dissemination of McCarron & Smith's 1916 composition title '\"Honky Tonky\"' (recorded for Columbia by Prince's Band); although syntactic head is a quoted record title (calibrated as contextual_evidence), the clause 'as its name suggests' treats the title \"Honky Tonky\" as suggestive of a \"rousing, eccentric, funny one-step\".",
+      "analysis_notes": "Blind Red-Team Audit (9200-RT2): Retrieved NDNP scan (batch_ct_goshen_ver01, p. 1 & p. 17) and visually verified p. 1 masthead ('Bridgeport Evening Farmer', Vol. 52—No. 219, Friday, Sept. 15, 1916) and p. 17 running header ('THE FARMER: SEPTEMBER 15, 1916 | 17', section 'WOMAN AND THE HOME', col. 4 [of 7], headline 'NEW TALKING MACHINE RECORDS'). Verified exact punctuation (no comma after '\"Honky Tonky\"', em-dash in 'race—a race') and calibrated record_type to contextual_evidence as a quoted composition/record title. Note: the newspaper notice prints no catalog number; external discographical records (DAHR, UC Santa Barbara) identify Prince's Band's July 12, 1916 12-inch Columbia recording of 'Honky Tonky' (matrix 48863) as Columbia A5848.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-216.143b22530186f6149d47f138c816ea685216388918c066cdf1608e879ec6a634.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-216.5bf77b9574fc9b21c3fdb684d7c920079fd7f0ae23c1efec1927cdcf3368e2ac.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1916; US public domain."
       },
@@ -1955,7 +1955,7 @@
       "publication_year": 1916,
       "sort_date": "1916-10-21",
       "date_display": "1916 [© Aug. 12, 1916; 2 c. Aug. 30, 1916; GPO Part 3, Vol. 11, No. 10, internal TPQ Oct. 21, 1916]",
-      "short_gloss": "1916 U.S. copyright entry for Charles McCarron and Chris Smith's hit song 'Down in Honky Tonky Town' (© Aug. 12, 1916; 2 c. Aug. 30, 1916).",
+      "short_gloss": "1916 U.S. copyright entry for Charles McCarron and Chris Smith's musical composition 'Down in Honky Tonky Town' (© Aug. 12, 1916; 2 c. Aug. 30, 1916).",
       "source_publication": "Library of Congress, Copyright Office, Catalogue of Copyright Entries, Part 3: Musical Compositions, New Series, Vol. 11, Part 2, No. 10 (Washington: Government Printing Office)",
       "source_archive": "Internet Archive",
       "source_url": "https://archive.org/details/catalogofcopyrig112libr/page/n243/mode/1up",
@@ -1964,10 +1964,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1916,
       "masthead_year": 1916,
-      "linguistic_note": "Primary statutory copyright record for McCarron and Smith's Broadway Music Corp. hit 'Down in Honky Tonky Town' (a companion vocal number to their earlier 1916 instrumental 'Honky Tonky', entry 5710), which popularized <Honky Tonky> across Tin Pan Alley, vaudeville, and early jazz.",
+      "linguistic_note": "Primary statutory copyright record for McCarron and Smith's Broadway Music Corp. song 'Down in Honky Tonky Town' (a vocal companion to their earlier 1916 instrumental 'Honky Tonky', entry 5710), documenting Tin Pan Alley sheet-music registration of reduplicated <Honky Tonky> in August 1916.",
       "analysis_notes": "Blind Red-Team Audit (9200-RT2): Visually verified BookReader leaf n243 (= printed p. 866, col. 1 [of 2], entry [13148; verso running header on p. 867 leaf n244 confirms 'no. 10, 1916') and bound Volume Title Page leaf n4 ('NEW SERIES, VOLUME 11, PART 2 / LAST HALF OF 1916 / Nos. 8–13 / WITH ANNUAL INDEX / WASHINGTON: GOVERNMENT PRINTING OFFICE, 1916'; note individual No. 10 wrapper t.p. was discarded on binding). Caught and fixed a chronological Trap A error in Pass 1's sort_date ('1916-10-15'): p. 866 itself includes Oct. 9, 1916 filings ([13146), and Fascicle No. 10's Notices of User section (pp. 972–974, entries [14, [15, [17, [21, [24, [29, [36, [39, [49, [53, [57) prints 11 filings marked 'Notice rec'd Oct. 21, 1916', proving Fascicle No. 10 could not have been printed before Oct. 21, 1916. Updated sort_date to '1916-10-21'.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-215.9d3e644ceacbdf3117890153a4bc2a7cca6f463455388bf9187b2e5574e86a69.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-215.89d5118bcfa5239a580450b035ea950ac38f3d2ede6b34a52f380bc3719000df.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1916; US public domain."
       },
@@ -1991,7 +1991,7 @@
       "publication_year": 1917,
       "sort_date": "1917-12-12",
       "date_display": "December 12, 1917",
-      "short_gloss": "Reduplicated double-y adjectival derivative 'honky-tonky' ('risqué, low-dive, cabaret-style') modifying 'dance' in humorous newspaper verse.",
+      "short_gloss": "Reduplicated double-y adjectival derivative 'honky-tonky' ('rowdy, disreputable, or unladylike') modifying 'dance' in humorous newspaper verse.",
       "source_publication": "The Birmingham Age-Herald (Birmingham, Ala.), Vol. XXXXVI, No. 220 — Paul Cook, \"Adrift With the Times: Not Like Other Girls\"",
       "source_url": "https://www.loc.gov/resource/sn85038485/1917-12-12/ed-1/?sp=4",
       "source_archive": "Library of Congress, Chronicling America",
@@ -2000,10 +2000,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1917,
       "masthead_year": 1917,
-      "linguistic_note": "Verifies pre-1920 adjectival derivation honky-tonky, adj. (formed by symmetric -y suffixation on both constituents of honky-tonk) modifying 'dance' ('cavorting in / A honky-tonky dance'), marking the musical/choreographic transition from saloon venue noun to ragtime/jazz dance-style modifier.",
+      "linguistic_note": "Verifies pre-1920 adjectival derivation honky-tonky, adj. (formed by symmetric -y suffixation on both constituents of honky-tonk) functioning as a choreographic/social dance modifier ('cavorting in / A honky-tonky dance'), 25 calendar years ahead of Green's 1942 honky-tonky entry.",
       "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually inspected sp=1 masthead ('THE BIRMINGHAM AGE-HERALD / VOLUME XXXXVI / BIRMINGHAM, ALABAMA, WEDNESDAY, DECEMBER 12, 1917 / 12 PAGES / NUMBER 220') and printed p. FOUR (p. 4, sp=4). Remediated broadsheet column error in Pass 1 ('col. 6 [of 7]' -> 'col. 7 [of 7]': 'ADRIFT WITH THE TIMES' spans cols. 6–7, with 'NOTHING TO BRAG ABOUT.' in col. 6 and 'NOT LIKE OTHER GIRLS.'—closing with Paul Cook's quatrain and 'PAUL COOK.' byline—in rightmost col. 7 of 7).",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-409.3dca1e6bc0c04e2d1e843c29571015b917be6036a98c371204d083d72aeea5fe.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-409.20fad5e55aa50e976a151c5477495823f9eb59abe22eb45fb460175e585de4f8.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1917; US public domain."
       }
@@ -2033,10 +2033,10 @@
       "masthead_date_verified": true,
       "catalog_year": 1918,
       "masthead_year": 1918,
-      "linguistic_note": "Demonstrates semantic extension of agentive honky-tonkers from dive proprietors/habitues (1910 Gretna, La., CERT-9300-402) to rough-and-tumble dance-hall performers ('the honky-tonkers of the Barbary Coast') in O. O. McIntyre's nationally syndicated New York column, thirty-five years before Green's 1953 honky-tonker quotation.",
+      "linguistic_note": "Attests agentive honky-tonkers clearly denoting rough-and-tumble Barbary Coast dance-hall dancers/performers (contrasted directly with classical dancers Mordkin, Chalif, Pavlowa, and Duncan), alongside the broader sporting/venue-crowd use in 1910 Gretna, La. (CERT-9300-402), 35 calendar years before Green's 1953 honky-tonker quotation.",
       "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually verified sp=1 masthead ('THE WASHINGTON HERALD / NO. 4158. / WASHINGTON, D. C., FRIDAY, MARCH 15, 1918.') and printed p. 6 (sp=6), col. 5 [of 7] under boxed department title 'NEW YORK DAY BY DAY / BY O. O. MCINTYRE / Special correspondent of the Washington Herald.' with internal dispatch dateline 'New York, March 14.—'. Restored the complete two-sentence paragraph (preserving printed singular verb 'discourages').",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-403.9d99d18e0b8957b67aaa62e1ee7eaab7e6c94b4b013e1298ff00585d9341bfe5.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-403.0c8c1922caacb001ee7d8158f3732507083378e5c9b78b00cbf02676e62be3fd.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1918; US public domain."
       }
@@ -2066,7 +2066,7 @@
       "linguistic_note": "Unambiguous acoustic/musical mass-noun sense ('the honky-tonk of a noisy jazz orchestra' = raucous, syncopated, percussive musical din/rhythm), demonstrating complete detachment from the physical saloon sense by May 1922.",
       "analysis_notes": "Blind Red-Team Audit (9200-RT2): Visually verified p. 1 masthead ('The Washington Herald', Number 5678, Tuesday, May 23, 1922) and unnumbered sp=14 ('FEATURES, FICTION / TUESDAY, MAY 23, 1922.', col. 2 [of 8]). Remediated two bibliographic errors in Pass 1: (1) Pass 1 misquoted author 'Marguerite Hurter' in quotation marks as the article headline while omitting the actual hand-lettered serial title 'Busy Eyes / by Marguerite Hurter / Continued from Yesterday.'; and (2) recovered issue 'No. 5,678' from the p. 1 masthead ear.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-217.4504713b81be0a5dae656b9bed7120eb88e995cf95673220d18c207646270a6e.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-217.79bbb97461e4dd6dde6c484ca766657165c847218ec1c6a6a3ec44fb1637db86.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1922; US public domain."
       },
@@ -2135,7 +2135,7 @@
       "linguistic_note": "Neutralizes a dangerous Trap A mirage in Internet Archive / BigQuery book-corpus searches where publisherstradel1922unse carries MARC serial-start `date: 1874` (the inaugural period of Leypoldt's Publishers' Trade List Annual), making a 1922 trade blurb for Thomas K. Holmes's 1921 Western novel The Heart of Canyon Pass ('a honky-tonk singer', line-wrapped 'honky- / tonk singer') masquerade as an 1874 attestation fifteen years before the 1889 OED baseline.",
       "analysis_notes": "Blind Red-Team audit (2026-12-05): Verified IA metadata JSON (`date: '1874'`, `volume: '1922'`), scandata.xml (`leafNum=13 -> leaf n8`, `leafNum=4489 -> leaf n4478`, `pageNumber=39`), Bowker general title page on leaf n8 ('THE PUBLISHERS' TRADE LIST ANNUAL / 1922 / Fiftieth Year / NEW YORK / R. R. BOWKER CO. / OFFICE OF THE PUBLISHERS' WEEKLY / AUGUST, 1922'), George Sully & Co. internal section title page on leaf n4440 ('1922–1923 / Catalogue of the Publications of George Sully & Company / New York / 114 East 25th Street'), and leaf n4478 (p. 39). Recovered author 'Thomas K. Holmes' and restored the complete un-truncated blurb paragraph.",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-417.7ceaee0854e8126e3d953c72637d8f1c1d82491bba586ea5c597811a7b5f5eec.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-417.4000a29444578c36b8f8609a9813f3e123fc425a16e43c726567218c1705ff77.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1922; US public domain."
       }
@@ -2156,7 +2156,7 @@
       "publication_year": 1928,
       "sort_date": "1928-03-23",
       "date_display": "March 23, 1928",
-      "short_gloss": "Open double-y nominal variant 'honky tonky' denoting a frontier/Canadian saloon and cabaret brothel in Willard Mack's drama 'The Scarlet Fox'.",
+      "short_gloss": "Open double-y nominal variant 'honky tonky' denoting an underworld saloon/dive resort ('proprietress of a honky tonky') in a review of Willard Mack's drama 'The Scarlet Fox'.",
       "source_publication": "New Britain Herald [running head New Britain Daily Herald] (New Britain, Conn.), Friday, March 23, 1928 — \"At the Theaters — Reviews of Current Theater Offerings: 'The Scarlet Fox'\"",
       "source_url": "https://www.loc.gov/resource/sn82014519/1928-03-23/ed-1/?sp=23",
       "source_archive": "Library of Congress, Chronicling America",
@@ -2168,7 +2168,7 @@
       "linguistic_note": "Attests unhyphenated nominal variant honky tonky, n. ('proprietress of a honky tonky') in a 1928 theatrical review of Willard Mack's Royal Mounted Police melodrama The Scarlet Fox (set in Drumheller, Alberta), demonstrating persistence of symmetric -y/-y nominal forms alongside standard honky-tonk.",
       "analysis_notes": "Blind Red-Team audit (2026-12-05): Visually inspected sp=1 masthead ('NEW BRITAIN HERALD / ESTABLISHED 1870 / ... FRIDAY, MARCH 23, 1928.—FORTY-SIX PAGES'; no Vol./No. printed on masthead), NDNP issue METS structMap (confirming sp=23 lies in 'Second Section', pp. 17–32), and sp=23 ('NEW BRITAIN DAILY HERALD, FRIDAY, MARCH 23, 1928.  23'), col. 3 [of 8]. Diplomatic ink fix: excised Pass 1's spurious comma after 'tough' (printed ink reads 'tough but with a big heart', without comma).",
       "scan": {
-        "hosted_path": "/scans/honky-tonk/CERT-9300-410.271cec6ae1c0aa6d609440b8911b251d21790bebb822a9f649bf2fa9c0797412.webp",
+        "hosted_path": "/scans/honky-tonk/CERT-9300-410.07b8d34271886bf6296ab977c62858ec8c219ee1104e31c45f075758cce41dda.webp",
         "rights_status": "us_public_domain_pre_1931",
         "rights_note": "Published 1928; US public domain."
       }
@@ -2318,7 +2318,7 @@
       "publication_year": 2026,
       "sort_date": "2026-01-01",
       "date_display": "2026",
-      "short_gloss": "Green's Dictionary of Slang baseline for 'honkytonk, n.1', citing a ghost-dated '1891 Daily Ardmorite 24 Feb.' snippet (recte Feb. 27, 1894, CERT-9300-113).",
+      "short_gloss": "Green's Dictionary of Slang baseline for 'honkytonk, n.¹', citing a misdated '1891 Daily Ardmorite 24 Feb.' excerpt with hyphenated 'ball-heads' (cf. The Daily Ardmoreite, founded Oct. 28, 1893, Vol. I, No. 109, Feb. 27, 1894, printing open 'ball heads', CERT-9300-113).",
       "source_publication": "Jonathon Green, Green's Dictionary of Slang, s.v. 'honkytonk, n.¹'",
       "source_archive": "Green's Dictionary of Slang",
       "source_url": "https://greensdictofslang.com/entry/z4qsody",
@@ -2327,8 +2327,8 @@
       "masthead_date_verified": true,
       "catalog_year": 2026,
       "masthead_year": 2026,
-      "linguistic_note": "Records solid 'honkytonk' with variants 'honkatonk, honkey-tonk' and derivative 'honky-tonker', but relies for its 1891 lead date on a misdated citation of The Daily Ardmoreite (actually published Feb. 27, 1894, Vol. I, No. 109).",
-      "analysis_notes": "Blind Red-Team audit (9200-RT1): Inspected live DOM of https://greensdictofslang.com/entry/z4qsody ('Digital edition © Jonathon Green 2026'). Remediated three diplomatic/bibliographic issues: (1) restored superscript homograph numeral 'honkytonk, n.¹' in source_publication and page_and_column; (2) inserted '[...]' across the timeline/toggle widget between <p id='sn1'> and <table class='qtable'>; and (3) excised the unprinted comma after '1891' (<td class='date'><time>1891</time></td> is followed directly by a blank flag cell and <cite>Daily Ardmorite</cite>). Crucial Trap A baseline finding: Green's '1891 Daily Ardmorite (Ardmore, OK) 24 Feb. n.p.' lead quotation is a 3-year ghost misdate of The Daily Ardmoreite, Vol. I, No. 109, Tuesday, February 27, 1894, [p. 1], col. 4 (verified directly on scan in CERT-9300-113, where the ink prints unhyphenated 'ball heads' and Vol. I proves the daily did not exist in Feb. 1891).",
+      "linguistic_note": "Records solid 'honkytonk' with variants 'honkatonk, honkey-tonk' and derivative 'honky-tonker', but relies for its 1891 lead date on a misdated secondary excerpt or unlocated reprint of The Daily Ardmoreite (which began publication on Oct. 28, 1893 per LoC sn85042303 and printed the passage with open 'ball heads' rather than hyphenated 'ball-heads' on Feb. 27, 1894, Vol. I, No. 109, CERT-9300-113).",
+      "analysis_notes": "Blind Red-Team audit (9200-RT1): Inspected live DOM of https://greensdictofslang.com/entry/z4qsody ('Digital edition © Jonathon Green 2026'). Remediated three diplomatic/bibliographic issues: (1) restored superscript homograph numeral 'honkytonk, n.¹' in source_publication and page_and_column; (2) inserted '[...]' across the timeline/toggle widget between <p id='sn1'> and <table class='qtable'>; and (3) excised the unprinted comma after '1891' (<td class='date'><time>1891</time></td> is followed directly by a blank flag cell and <cite>Daily Ardmorite</cite>). Trap A baseline finding: Green's '1891 Daily Ardmorite (Ardmore, OK) 24 Feb. n.p.' date is chronologically impossible for The Daily Ardmoreite itself, which began publication on October 28, 1893 (LoC US Newspaper Directory sn85042303; Oklahoma Historical Society) and reached Vol. I, No. 109 on Tuesday, February 27, 1894 ([p. 1], col. 4, CERT-9300-113). Because Green prints hyphenated 'ball-heads' where the Feb. 27, 1894 original prints open 'ball heads' ('The honk-a-tonk last night was well attended by ball heads, bachelors and leading citizens. It is fast becoming a popular resort.') and gives '24 Feb. 1891' for '27 Feb. 1894', Green's entry reflects a misdated secondary excerpt or unlocated reprint of the Feb. 27, 1894 Daily Ardmoreite item rather than an unqualified single-step OCR misread.",
       "scan": {
         "hosted_path": null,
         "rights_status": "post_1930_external_link_only",
