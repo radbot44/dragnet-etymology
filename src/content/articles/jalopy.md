@@ -10,9 +10,7 @@ authorCitation: 'Callahan, Joshua'
 readingMinutes: 5
 heroCertId: 'CERT-1900-105'
 featuredCertIds:
-  - 'CERT-1900-103'
   - 'CERT-1900-106'
-  - 'CERT-1900-110'
   - 'CERT-1900-119'
 claimRefs:
   - 'CLM-1900-001'
