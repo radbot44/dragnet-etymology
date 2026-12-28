@@ -5,7 +5,7 @@
   "case_number": "Case 10500",
   "target_id": "TGT-028",
   "headword": "humdinger",
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-28",
   "summary_note": "Ten v1.0 claims synthesized from 47 independently Red-Team-verified Schema v3.0 citations and 45 pre-1931 2400x1650 RGB WebP composite proof plates for Case 10500 (humdinger, TGT-028).",
   "claims": [
     {
@@ -124,25 +124,25 @@
       "headword": "humdinger",
       "target_lexeme": "humdinger, n. (debunked nominal June 4, 1883 Livingston Daily Enterprise baseline)",
       "case_section": "1. Prior-Art Calibration and the Collapse of Two Microfilm Baselines (`CLM-10500-002`, `CLM-10500-003`, `CLM-10500-004`)",
-      "short_label": "Forensic rebuttal of the nominal June 4, 1883 Livingston Daily Enterprise baseline as a c. July 1933 Golden Jubilee Linotype souvenir reset",
-      "statement": "The widely cited June 4, 1883 occurrence of humdinger in Livingston, Montana's The Daily Enterprise ('The show, he says, will be a humdinger', reported on ADS-L in September 2015) is not an 1883 imprint, but an unlabelled c. July 1933 fiftieth-anniversary Golden Jubilee miniature souvenir reset spliced in reverse page sequence onto NDNP microfilm reel 00295860479.",
-      "rationale": "Independent blind inspection of container 1883060401 (seq. 0004-0007) against authentic Vol. 1, No. 3 of June 6, 1883 (seq. 0011-0014) on the same reel establishes four convergent proofs on CERT-10500-101: a thirteen-fold pixel-area discontinuity (1920x2424 two-column leaflet vs. 6200x9976 six-column broadsheet), machine-cast post-1925 Mergenthaler Linotype Ionic No. 5 body slugs predating commercial newspaper Linotypes (July 1886), verbatim copying of a June 6, 1883 bank item onto page 3, and a joking 50-year 'prophecy' naming the exact dates (July 2, 3, and 4, 1933) of Livingston's Golden Jubilee and Livingston Round-Up rodeo.",
+      "short_label": "Later Golden Jubilee witness invalidates nominal 1883 date",
+      "statement": "The nominal June 4, 1883 Livingston witness prints a notice for July 2–4, 1933 Golden Jubilee, corroborated in Commercial West July 1, 1933 p. 9. It is not valid 1883 evidence; precise print date, typeface and insertion process remain unknown.",
+      "rationale": "A printed Golden Jubilee notice dates the contents later than the nominal reel date; independent 1933 trade-press coverage corroborates the event.",
       "type": "rebuttal",
       "assessment": "supported",
       "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 5,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Falsifies the 1883 earliest baseline for humdinger by proving that frames 0004-0007 of LoC sn85053382 were typeset and printed c. July 1933 for Livingston's Golden Jubilee.",
-        "does_not_establish": "Whether an authentic broadsheet copy of Vol. 1, No. 1 (June 4, 1883) survives unfilmed in a private Montana collection without the interpolated 1933 Jubilee squib.",
-        "remaining_uncertainty": "None regarding the filmed Chronicling America witness, whose Linotype Ionic typography and July 2-4, 1933 rodeo schedule conclusively postdate 1925."
+        "establishes": "The nominal 1883 frame cannot serve as an 1883 attestation; it advertises a 1933 anniversary event.",
+        "does_not_establish": "A precise reset/printing date, printing technology or insertion mechanism.",
+        "remaining_uncertainty": "The physical roll’s binding and filming history."
       },
       "limitations": [
-        "Because actual printing occurred in 1933 (post-1930), local scan hosting is withheld under the pre-1931 public-domain gate and verified directly via Library of Congress IIIF."
+        "Exact printing history."
       ],
       "resolution_criteria": [],
       "evidence": [
@@ -150,14 +150,14 @@
           "ref": "CERT-10500-101",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Documents the reverse-spliced 1920x2424 Linotype souvenir leaflet on reel 00295860479 and its July 2-4, 1933 Golden Jubilee rodeo 'prophecy'.",
+          "reason": "The page on reel 00295860479 describes Livingston’s Golden Jubilee on July 2–4, 1933. Those dates rule out the nominal 1883 attestation. The frame alone cannot establish the printing process or how the page entered the reel.",
           "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "f26cd8c537a23e1a6709d9c4fabc1da03b507aa9112b3847db1c805bf3db13e7",
+      "content_fingerprint": "f7a9e6f307f026f9833830a65059dbd4457a7c881e96b53e145359a9a6a0175f",
       "revision_history": [
         {
           "revision": 1,
@@ -172,6 +172,27 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Applied word corrections and synchronized affected evidence.",
           "content_fingerprint": "f26cd8c537a23e1a6709d9c4fabc1da03b507aa9112b3847db1c805bf3db13e7"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-28",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
+          "content_fingerprint": "349639ebaba4ee4fc31dfabd81e3720a5fac3cad532f9f59b1154952304038bd"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-28",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Align active claims, evidence notes and reader-facing comparisons following editorial review; preserve historical reviews.",
+          "content_fingerprint": "d907f35ac2a944c84e1506ce103d5fa8e7a9ed22c4724a5e8aab132e777baff5"
+        },
+        {
+          "revision": 5,
+          "date": "2026-12-28",
+          "author": "OpenAI Codex",
+          "summary": "Ground the rejection of the 1883 date in the Golden Jubilee notice and leave printing and filming details open.",
+          "content_fingerprint": "f7a9e6f307f026f9833830a65059dbd4457a7c881e96b53e145359a9a6a0175f"
         }
       ],
       "reviews": [
@@ -580,27 +601,30 @@
       "headword": "humdinger",
       "target_lexeme": "hummer, n. (colloquial: person or thing of extraordinary excellence, speed, or energy)",
       "case_section": "3. Resolving \"Etymology Unknown\": The *Hummer* (1876) + *Dinger* (1854/1892) Dual-Pathway Blend (`CLM-10500-006`, `CLM-10500-007`)",
-      "short_label": "August 1, 1876 New York Herald railway slang antedating of colloquial hummer (-31 years vs. OED 1907)",
-      "statement": "High-resolution letterpress inspection of The New York Herald (August 1, 1876, p. 2, col. 6, 'The Herald Train: A Lightning Trip') verifies American railroad slang hummer praising a high-speed express locomotive ('Captain Sawyer remarked, \"She's a hummer. You can't go back on old Seventy\"'), advancing OED Online's 1907 date for colloquial hummer ('A person or thing of extraordinary excellence') by 31 years and establishing vigorous pre-1893 American mechanical/occupational currency alongside May 10, 1883 New Haven fire-engine praise ('She is a hummer').",
-      "rationale": "Blind Red-Team glyph comparison on CERT-10500-305 confirms an open bottom arch and twin baseline serifs ('h', matching adjacent 'She's', 'honestly', 'have', 'has', and contrasting with closed-bowl 'b' in 'back', 'be', 'but') where legacy Chronicling America ALTO XML misread 'bummer', corroborated by CERT-10500-307 (May 10, 1883), earlier personal/dialect precursors (CERT-10500-301, CERT-10500-306), and Farmer & Henley's 1893 '(American)' gloss (CERT-10500-309).",
-      "type": "antedating",
+      "short_label": "August 1, 1876 New York Herald railway slang hummer",
+      "statement": "The New York Herald of August 1, 1876 (p. 2, col. 6) records Captain Sawyer praising a locomotive as a hummer; an 1883 New Haven fire-engine example corroborates mechanical praise in American print.",
+      "rationale": "The two independently dated newspapers establish an evaluative use of the component word in railway and fire-engine settings. The reported OED 1907 comparison has not been directly checked for entry or sense and is not asserted as an antedating.",
+      "type": "attestation",
       "assessment": "supported",
       "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Primary American newsprint attestation of colloquial excellence/speed hummer on August 1, 1876, 31 years ahead of OED's 1907 baseline.",
-        "does_not_establish": "Whether 1870s American railroad hummer developed primarily from active verb hum ('move rapidly with a humming roar') or inherited Northern English dialectal Hummer ('anything extraordinarily large').",
-        "remaining_uncertainty": "Earlier 1860s-1870s railroad trade journals may push mechanical hummer slightly prior to August 1876."
+        "establishes": "American colloquial hummer in mechanical praise by August 1, 1876, with corroboration in 1883.",
+        "does_not_establish": "A verified advance over OED, etymological descent from another dialect, or the coining of humdinger.",
+        "remaining_uncertainty": "The exact OED entry, sense and citation chronology; earlier railway trade witnesses."
       },
       "limitations": [
-        "Targets the left-hand donor lexeme hummer, n. rather than the compound headword humdinger itself."
+        "This concerns the component hummer rather than the compound humdinger.",
+        "The reported OED 1907 comparator was not independently reinspected."
       ],
-      "resolution_criteria": [],
+      "resolution_criteria": [
+        "Inspect the exact OED entry and sense before reinstating any numerical antedating comparison."
+      ],
       "evidence": [
         {
           "ref": "CERT-10500-305",
@@ -638,24 +662,10 @@
           "witness_note": null
         }
       ],
-      "antedating_baseline": {
-        "authority": "Oxford English Dictionary Online",
-        "entry_and_sense": "hummer, n. (colloquial sense: 'A person or thing of extraordinary excellence')",
-        "edition_or_revision": "OED Online (checked December 2026)",
-        "baseline_date": "1907",
-        "baseline_date_precision": "year",
-        "source_url_or_ref": "https://www.oed.com/dictionary/wizard_n",
-        "checked_date": "2026-12-10",
-        "comparison_kind": "earlier_same_sense",
-        "advancing_citation_ref": "CERT-10500-305",
-        "attested_date": "1876-08-01",
-        "attested_date_precision": "day",
-        "computed_advance_display": "31 years",
-        "inspection_mode": "directly_inspected"
-      },
+      "antedating_baseline": null,
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "486feb04b874116ddc1bf6105a65f2ee0b41ba59cfc3c41fb7bce89808d7dacb",
+      "content_fingerprint": "e5e14e9ab2d73312510ab4271968a74ac7c50948a63c5e189e19f1a9ebd4492e",
       "revision_history": [
         {
           "revision": 1,
@@ -670,6 +680,20 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Applied word corrections and synchronized affected evidence.",
           "content_fingerprint": "486feb04b874116ddc1bf6105a65f2ee0b41ba59cfc3c41fb7bce89808d7dacb"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-28",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
+          "content_fingerprint": "1c2dd4d2a382c7997d26c143f55a1eeac0c84cba1e6945ca1359da84e65ff2db"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-28",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Align active claims, evidence notes and reader-facing comparisons following editorial review; preserve historical reviews.",
+          "content_fingerprint": "e5e14e9ab2d73312510ab4271968a74ac7c50948a63c5e189e19f1a9ebd4492e"
         }
       ],
       "reviews": [
@@ -714,25 +738,25 @@
       "headword": "humdinger",
       "target_lexeme": "humdinger, n. (etymological derivation from hum[mer] + dinger)",
       "case_section": "3. Resolving \"Etymology Unknown\": The *Hummer* (1876) + *Dinger* (1854/1892) Dual-Pathway Blend (`CLM-10500-006`, `CLM-10500-007`)",
-      "short_label": "Dual-pathway morphological derivation of humdinger from American colloquial hummer + dialectal superlative dinger",
-      "statement": "The best-supported morphological hypothesis derives late-nineteenth-century American humdinger from an expressive blend or intensification combining colloquial American hummer ('a fast, energetic, or exceptional person or machine') and dialectal superlative dinger ('a violent blow' -> 'anything of a superlative character'), prosodically paralleled by older English hum- formations (hum durgeon / humdudgeon, humstrum) and synchronically analyzed by early-twentieth-century speakers as intensive hum- + dinger, though direct pre-1893 coinage documentation is lacking.",
-      "rationale": "Primary scans verify both pre-1893 component availability and post-1903 synchronic speaker decomposition while distinguishing historical coinage from later reanalysis: (1) American admirative hummer (1876 railway 'She's a hummer' CERT-10500-305; 1893 Farmer & Henley Vol. III, p. 380, leaf n385 labeling sense 2 American slang while pejorative/jocular humdurgeon, humguffin, and humgumptious diverge semantically, CERT-10500-302, CERT-10500-309) and dialectal ding/dinger (Scots/Northern ding 'beat; overcome, excel' leaf n401 CERT-10500-303; Southern intensive ding leaf n230 CERT-10500-308; Northamptonshire dinger 'violent blow' 1854 leaf n206 CERT-10500-304; Yorkshire 'It's a dinger' 1892/1900 p. 78 leaf n89 CERT-10500-310; Colorado 'It is a dinger' Sept. 10, 1904 No. 38 CERT-10500-311; parallel Holderness 'Hummer, N.' 1877 p. 79 leaf n318 CERT-10500-306) establish plausible constituent availability; and (2) 1909–1910 witnesses document synchronic speaker parsing ('is a dinger' -> 'Yes, it's a hum dinger' CERT-10500-407; 'with emphasis on the hum' CERT-10500-411).",
+      "short_label": "Possible hummer + dinger blend, previously proposed by Zimmer",
+      "statement": "Ben Zimmer proposed hummer + dinger in 2015. Early constituent evidence and the 1909 word-list paired examples support a possible blend without proving historical coining or documenting a live exchange.",
+      "rationale": "The older constituent senses make Zimmer’s blend plausible; the 1909 paired written examples and 1910 wordplay show later association, not the act of coinage.",
       "type": "derivation",
       "assessment": "partially_supported",
       "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Pre-1893 availability, exact consonantal alignment, dual blow-to-superlative semantic isomorphism, and live 1909-1910 speaker decomposition of hum(mer) + dinger.",
-        "does_not_establish": "A single named individual coiner or exact sub-blend proportion between lexical overlap (hummer + dinger) and prefixal intensification (hum- + dinger).",
-        "remaining_uncertainty": "Recovering pre-1894 American print witnesses of superlative simplex dinger (currently attested in Rockford, Illinois in Nov. 1894 per DARE and Colorado in Sept. 1904 per CERT-10500-311) would further tighten the American side of the dinger component."
+        "establishes": "Earlier component words and later printed juxtaposition and wordplay support the plausibility of Zimmer’s proposal.",
+        "does_not_establish": "Historical derivation, place, coiner, or a recorded live conversation.",
+        "remaining_uncertainty": "The earliest contemporary explanation or intermediate formation."
       },
       "limitations": [
-        "No pre-1893 metalinguistic coinage diary survives; compositional proof rests on structural/semantic convergence plus 1903-1910 orthographic and conversational decomposition."
+        "Historical derivation, place, coiner, or a recorded live conversation."
       ],
       "resolution_criteria": [
         "Find early intermediate forms or contemporary wordplay linking hummer and dinger to the formation of humdinger."
@@ -763,21 +787,21 @@
           "ref": "CERT-10500-306",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Demonstrates parallel blow-to-superlative semantics in Holderness Yorkshire 'Hummer, N., anything extraordinarily large in size' / 'Hummin [uom·in], N., a flogging' (1877, p. 79, col. 1, leaf n318).",
+          "reason": "The Holderness glossary documents hummer for extraordinary size and hummin for flogging; juxtaposition does not prove a semantic pathway.",
           "witness_note": null
         },
         {
           "ref": "CERT-10500-407",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Captures synchronic speaker escalation from simplex 'is a dinger' to 'Yes, it's a hum dinger' in 1909 Northwest Arkansas Dialect Notes (Vol. III, Part V, p. 395).",
+          "reason": "The 1909 Northwest Arkansas word-list prints paired dinger and hum dinger examples; it does not identify speakers or document an overheard exchange.",
           "witness_note": null
         },
         {
           "ref": "CERT-10500-411",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Documents synchronic speaker segmentation ('its a hum-dinger with emphasis on the hum') in Grand Junction, Colorado on August 16, 1910.",
+          "reason": "The August 1910 newspaper explicitly puns on hum in hum-dinger; this demonstrates wordplay, not the original formation.",
           "witness_note": null
         },
         {
@@ -819,7 +843,7 @@
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "56e22505ef187035545b6af5563dc2bc25012a74770c3286174766d77c09608f",
+      "content_fingerprint": "3f005f8c965a1acd81d7801285afc25eb680d53dfd481ad1bcfd32df4ba8be13",
       "revision_history": [
         {
           "revision": 1,
@@ -834,6 +858,20 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Applied word corrections and synchronized affected evidence.",
           "content_fingerprint": "56e22505ef187035545b6af5563dc2bc25012a74770c3286174766d77c09608f"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-28",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
+          "content_fingerprint": "2a71ddb5106e9baa56e2ec5829f5a3ff7c40d09fa803b84b5c3eb912fec10852"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-28",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Align active claims, evidence notes and reader-facing comparisons following editorial review; preserve historical reviews.",
+          "content_fingerprint": "3f005f8c965a1acd81d7801285afc25eb680d53dfd481ad1bcfd32df4ba8be13"
         }
       ],
       "reviews": [

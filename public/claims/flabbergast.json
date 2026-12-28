@@ -5,7 +5,7 @@
   "case_number": "Case 11900",
   "target_id": "TGT-062",
   "headword": "flabbergast",
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-28",
   "summary_note": "Claim ledger for Case 11900 (flabbergast): verifies August 1772 Town and Country Magazine as the original London periodical witness reprinted in the 1773 Annual Register (OED baseline), confirms 1784 Loyola and 1785 Grose, corrects the 1823 'Sussex' county slip to Edward Moor's Suffolk Words and Phrases, documents 1822-1900 British dialect/literary and US newspaper diffusion, and falsifies Bailey 1735 'flabber' (Trap B long-s slabber) and Sewel 1735 'flappen + geest'.",
   "claims": [
     {
@@ -17,14 +17,14 @@
       "case_section": "August 1772 Town and Country Magazine antedates the 1773 Annual Register imprint",
       "short_label": "August 1772 periodical witness predates 1773 Annual Register",
       "statement": "The Town and Country Magazine (Vol. 4, August 1772, p. 407, col. 1) prints 'Now we are flabbergasted and bored from morning to night—in the senate, at Cox's museum, at Ranelagh, and even at church,' establishing the original London periodical source reprinted in The Annual Register for 1772 (published 1773, p. 191).",
-      "rationale": "Verify the page and distinguish the August 1772 magazine from the 1773 reprint. A Way with Words identified the August issue before this audit.",
+      "rationale": "Verify the page and distinguish the August 1772 magazine from the 1773 reprint. A Way with Words identified the August issue before this audit. London running heading The Abuse of Words; wrapper index Improvements in the English Language; On New Words is the Dublin reprint heading.",
       "type": "antedating",
       "assessment": "supported",
       "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -75,7 +75,7 @@
         "inspection_mode": "directly_inspected"
       },
       "negative_evidence_bounds": null,
-      "content_fingerprint": "16f390fedc1758257ba28d6cd2c29be83620e9ff4a0f2e9c3d9539237608dabb",
+      "content_fingerprint": "e873f202e1a29d06ba2b076f6cfd50aa7a739c5588729d3cadd0c4327073e659",
       "revision_history": [
         {
           "revision": 1,
@@ -90,6 +90,13 @@
           "author": "DRAgNEt editorial review",
           "summary": "Corrected claim wording or source metadata; prior review preserved for the old revision.",
           "content_fingerprint": "16f390fedc1758257ba28d6cd2c29be83620e9ff4a0f2e9c3d9539237608dabb"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-28",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
+          "content_fingerprint": "e873f202e1a29d06ba2b076f6cfd50aa7a739c5588729d3cadd0c4327073e659"
         }
       ],
       "reviews": [
@@ -238,15 +245,15 @@
       "target_lexeme": "Flabber-gasted",
       "case_section": "1823 dialect record is Suffolk (Moor), correcting the Sussex slip",
       "short_label": "1823 dialect record is Suffolk, not Sussex",
-      "statement": "Edward Moor's Suffolk Words and Phrases (1823, p. 127, leaf n156) records 'FLABBER-GASTED. Astonished—confused.—\"I'm wholly flabbergasted.\"', demonstrating that the 1823 dialect witness belongs to Suffolk (East Anglia) rather than Sussex.",
-      "rationale": "Correct the secondary 'Sussex' county attribution repeated in modern summaries.",
+      "statement": "Edward Moor's Suffolk Words and Phrases (1823, p. 127, leaf n155) records 'FLABBER-GASTED. Astonished—confused.—\"I'm wholly flabbergasted.\"', demonstrating that the 1823 dialect witness belongs to Suffolk (East Anglia) rather than Sussex.",
+      "rationale": "Correct the secondary 'Sussex' county attribution repeated in modern summaries. Original printed p. 127 is physical leaf n155. Quinion (2000) and Sayers (2016 quoting OED 2015) already correctly identify Suffolk.",
       "type": "source_relationship",
       "assessment": "supported",
       "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 30,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -263,7 +270,7 @@
           "ref": "CERT-11900-302",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Primary scan of Moor (1823) p. 127 (leaf n156) verified.",
+          "reason": "Primary scan of Moor (1823) p. 127 (leaf n155) verified.",
           "witness_note": null
         },
         {
@@ -276,7 +283,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "6b9e616f8f2b68a87fb1e4c3fc07923db349fedc0563a002088b78d4445f7a34",
+      "content_fingerprint": "aed51fff0195d72c747d7d333a863fe7ef56648d1c0dbee970ff5dbe9cdd0533",
       "revision_history": [
         {
           "revision": 1,
@@ -291,6 +298,13 @@
           "author": "DRAgNEt editorial review",
           "summary": "Corrected claim wording or source metadata; prior review preserved for the old revision.",
           "content_fingerprint": "6b9e616f8f2b68a87fb1e4c3fc07923db349fedc0563a002088b78d4445f7a34"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-28",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
+          "content_fingerprint": "aed51fff0195d72c747d7d333a863fe7ef56648d1c0dbee970ff5dbe9cdd0533"
         }
       ],
       "reviews": [
@@ -332,28 +346,36 @@
       "headword": "flabbergast",
       "target_lexeme": "flabbergast / flappergasted / flabbergastation",
       "case_section": "1822-1900 British recorded uses, literary examples, and regional dialect forms",
-      "short_label": "1822-1900 British recorded uses and variant forms",
-      "statement": "Between 1822 and 1900, flabbergast and related forms are recorded in British slang dictionaries (Jon Bee 1823 and 1825), comic verse and Victorian fiction (New Monthly Magazine 1822 'flabber-de-gasky'd', Barham 1845 and Ingoldsby Legends 1852 5th ed. [cited by Wright from an 1840 ed.], Hood 1846 and undated 2nd Series with preface c. 1860, Surtees 1854 'flabbergaster', Punch 1856 'flabbergastation', Trollope 1858 'flabergasted' and 1859 Tauchnitz ed. 'flabbergasted'), and regional dialect glossaries (Brockett 1825 'FLAPPER-GHASTED' [3rd ed. 1846], Baker 1854 'FLABBERGASTED or FLAPPERGASTED', and Wright's 1900 English Dialect Dictionary [reissued 1923] 'flobbergrast', 'FLABBERGASH', and 'FLAMBERGAST').",
-      "rationale": "List verified recorded uses and morphological or regional forms in British print from 1822 to Wright's 1900 dictionary without claiming to measure quantitative expansion.",
+      "short_label": "1776–1900 British recorded uses and variant forms",
+      "statement": "Between 1776 and 1900, flabbergast and related forms are recorded in British slang dictionaries (Jon Bee 1823 and 1825), eighteenth-century fiction (1776 Pratt flabergastined), comic verse and Victorian fiction (New Monthly Magazine 1822 'flabber-de-gasky'd', Barham 1845 and Ingoldsby Legends 1852 5th ed. [cited by Wright from an 1840 ed.], Hood 1846 and undated 2nd Series with preface c. 1860, Surtees 1854 'flabbergaster', Punch 1856 'flabbergastation', Trollope 1858 'flabergasted' and 1859 Tauchnitz ed. 'flabbergasted'), and regional dialect glossaries (Brockett 1825 'FLAPPER-GHASTED' [3rd ed. 1846], Baker 1854 'FLABBERGASTED or FLAPPERGASTED', and Wright's 1900 English Dialect Dictionary [reissued 1923] 'flobbergrast', 'FLABBERGASH', and 'FLAMBERGAST').",
+      "rationale": "List verified recorded uses and morphological or regional forms in British print from 1776 to Wright's 1900 dictionary without claiming to measure quantitative expansion. Pratt supplies a distinct 1776 inflected form already reported by Stephen Goranson in 2014.",
       "type": "attestation",
       "assessment": "supported",
       "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "A range of recorded literary, slang, and regional dialect forms in British print from 1822 to 1900 (Wright's EDD, reissued 1923).",
+        "establishes": "A range of recorded literary, slang, and regional dialect forms in British print from 1776 to 1900 (Wright's EDD, reissued 1923).",
         "does_not_establish": "These selected examples document variety of form rather than measuring rate of expansion, and later dialect records do not establish whether spoken regional variants predated 1772.",
         "remaining_uncertainty": "First-edition printings of Barham's 'Auto-da-Fé' (cited by Wright as 1840) and Hood's 'Carnaby Correspondence' remain to be inspected directly."
       },
       "limitations": [
-        "CERT-11900-209 inspects the 1852 fifth edition of Ingoldsby Legends (2nd Series), CERT-11900-218 inspects an undated later printing of Hood's Own (2nd Series) with a preface from about 1860, CERT-11900-207 is Brockett's 1846 third edition rather than 1829, and Wright's EDD scan (CERT-11900-310/311/313) is the 1923 reissue of the 1900 volume."
+        "CERT-11900-209 inspects the 1852 fifth edition of Ingoldsby Legends (2nd Series), CERT-11900-218 inspects an undated later printing of Hood's Own (2nd Series) with a preface from about 1860, CERT-11900-207 is Brockett's 1846 third edition rather than 1829, and Wright's EDD scan (CERT-11900-310/311/313) is the 1923 reissue of the 1900 volume.",
+        "Pratt 1776 is a differently spelled, transitive simple-past variant; it does not establish an exact headword or participial-adjective antedating, or new discovery."
       ],
       "resolution_criteria": [],
       "evidence": [
+        {
+          "ref": "CERT-11900-121",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1776 Pratt vol. III original title leaf and printed p. 116 confirm transitive flabergastined; the archive identifier wrongly suggests 1777. Previously reported by Stephen Goranson in 2014.",
+          "witness_note": null
+        },
         {
           "ref": "CERT-11900-203",
           "relationship": "supports",
@@ -483,7 +505,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "ce99efd3ad04db5c827857db2d5a3b8de61f4e221394d2c9de2be8b736299d26",
+      "content_fingerprint": "c81439ef2f1cf3667544fe53224e3b30fb28024508d4b3f0668679715800b54b",
       "revision_history": [
         {
           "revision": 1,
@@ -498,6 +520,13 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Applied word corrections and synchronized affected evidence.",
           "content_fingerprint": "ce99efd3ad04db5c827857db2d5a3b8de61f4e221394d2c9de2be8b736299d26"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-28",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
+          "content_fingerprint": "c81439ef2f1cf3667544fe53224e3b30fb28024508d4b3f0668679715800b54b"
         }
       ],
       "reviews": [
@@ -826,14 +855,14 @@
       "case_section": "Origin remains uncertain; English expressive blend (flabby / flap + aghast) vs. Scots flabrigast",
       "short_label": "Origin uncertain; English blend vs. Scots flabrigast",
       "statement": "With Bailey's 1735 entry read as long-s 'ſlabber' (slabber) rather than 'flabber', the origin of flabbergast remains unknown (as in OED): an English blend of flabby (recorded from 1697) or flap (1735) with aghast is an unproven suggestion with no early writer connecting those elements, while Scots flabrigast (recorded by 1825 according to the Scottish National Dictionary; seen in Jamieson's 1880 edition) has no known pre-1825 record or demonstrated link to the 1772 London use.",
-      "rationale": "State the etymological boundary neutrally without claiming chronological exclusion of unrecorded speech or elevating a speculative blend to a proven model.",
+      "rationale": "State the etymological boundary neutrally without claiming chronological exclusion of unrecorded speech or elevating a speculative blend to a proven model. Sayers (2016, https://doi.org/10.4467/20834624SL.16.018.5687) proposed Anglo-French flable + gast and speculative Scots transmission; 1772 double-b predates 1785 flaba-, challenging his sequence without ruling out every route.",
       "type": "derivation",
       "assessment": "inconclusive",
       "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -907,7 +936,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "263b3ad05067a48f426043195a57d0ab5c0d67adaee543362e0eae9bb7d9616c",
+      "content_fingerprint": "755e2d11d32a9557377685241a664ef176e82694b5d853c9d9751daf72fc4bf3",
       "revision_history": [
         {
           "revision": 1,
@@ -922,6 +951,13 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Applied word corrections and synchronized affected evidence.",
           "content_fingerprint": "263b3ad05067a48f426043195a57d0ab5c0d67adaee543362e0eae9bb7d9616c"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-28",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
+          "content_fingerprint": "755e2d11d32a9557377685241a664ef176e82694b5d853c9d9751daf72fc4bf3"
         }
       ],
       "reviews": [

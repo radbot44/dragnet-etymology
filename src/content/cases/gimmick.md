@@ -137,7 +137,7 @@ Two reference monuments open the history of *gimmick* in early 1893: the [*Oxfor
 
 > Dark Times in Bucksport. The electric light plant at Bucksport is busted and the town has gone back to kerosene till the engine can be mended. A few minutes after starting up last night the engine was taken with a series of spasms, the parabola of the dewflicker got jammed hard to starboard, which, of course, caused the flopper to fall down on the mizzen reciprocal eccentricity gimmick...—Bangor, Me., News.
 
-Tracing the mock-technical phrase *dewflicker* back to humorist Bill Nye's 1884 collection *Baled Hay* (`CERT-1100-109`, which contains *dewflicker* and *dewdad* but zero occurrences of *gimmick*) shows that the 1893 Maine paragraph grafted an unfamiliar local word—*gimmick*—into an established comic machinery routine.
+Bill Nye used *dewflicker* and *dewdad* in his 1884 collection *Baled Hay* (`CERT-1100-109`) without *gimmick*. That is a parallel for the 1893 mock machinery vocabulary, not proof that the Bangor writer borrowed from Nye or used an established local shop term. Owlmirror previously transcribed the March reprint, including its Bangor credit, in a [Languagehat comment](https://languagehat.com/sebiro/) on 4 December 2020 (comment 139).
 
 Four years later—bridging *OED3*'s thirteen-year gap between 1893 and 1906 (`CERT-900-106`)—Volume 4 of Boston's five-volume [*Inventory of the West End Street Railway Company* (dated 30 September 1897)](https://archive.org/details/inventoryofweste04west/page/n112/mode/1up) documents **four unquoted administrative inventory entries** across Boston's overhead trolley-wire crews (`CERT-900-102`, `CERT-900-103`, `CERT-900-104`, and `CERT-1100-101`, the fourth hidden in raw OCR as `2 Gininiicks`):
 
