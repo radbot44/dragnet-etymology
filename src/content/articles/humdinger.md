@@ -4,7 +4,7 @@ deck: 'The apparent 1883 and 1898 witnesses belong to later publications. The ea
 caseSlug: 'humdinger'
 headword: 'humdinger'
 pubDate: '2026-12-20'
-updatedDate: '2026-12-20'
+updatedDate: '2026-12-28'
 author: 'Joshua Callahan'
 authorCitation: 'Callahan, Joshua'
 readingMinutes: 5
@@ -32,7 +32,7 @@ atAGlanceStrip:
     certId: 'CERT-10500-304'
   - year: 'Aug. 1876'
     label: 'Railway "Hummer"'
-    detail: 'New York Herald (−31y vs. OED 1907)'
+    detail: 'A locomotive earns praise in the New York Herald'
     certId: 'CERT-10500-305'
   - year: 'Aug. 1893'
     label: 'First Verified Print'

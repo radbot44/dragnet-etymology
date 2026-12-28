@@ -4,7 +4,7 @@ deck: 'An 1833 New York boaster flummuxed out of a horse race; early nouns, nava
 caseSlug: 'flummox'
 headword: 'flummox'
 pubDate: '2026-12-20'
-updatedDate: '2026-12-20'
+updatedDate: '2026-12-28'
 author: 'Joshua Callahan'
 authorCitation: 'Callahan, Joshua'
 readingMinutes: 5
@@ -96,6 +96,6 @@ The slang never stood still. On September 29, 1855, New York's [*Spirit of the T
 
 ## Where *Flummox* Might Have Come From
 
-If *flummox* has an uncertain origin. Checking Giuseppe Baretti and Carlo Thomson's [1831 *Dizionario delle lingue italiana ed inglese*](/citations/cert-7300-418/) turns up zero *flumm-* entries in one dictionary, not all Italian speech. One proposed connection points west to the English Midlands and the Severn Valley. In 1839, Sir George Cornewall Lewis's [*Glossary of Provincial Words Used in Herefordshire*](/citations/cert-7300-308/) recorded *To FLUMMOCKS* ("to maul, to mangle") alongside the noun *FLUMMOCK* ("a slovenly person"). Two years later, Shropshire's *Salopia Antiqua* logged *FLUMMOX* ("to cheat, outwit"), followed by James Orchard Halliwell (1847) and [Joseph Wright's *English Dialect Dictionary* (1900)](/citations/cert-7300-311/).
+The origin of *flummox* is uncertain. Checking Giuseppe Baretti and Carlo Thomson's [1831 *Dizionario delle lingue italiana ed inglese*](/citations/cert-7300-418/) turns up zero *flumm-* entries in one dictionary, not all Italian speech. One proposed connection points west to the English Midlands and the Severn Valley. In 1839, Sir George Cornewall Lewis's [*Glossary of Provincial Words Used in Herefordshire*](/citations/cert-7300-308/) recorded *To FLUMMOCKS* ("to maul, to mangle") alongside the noun *FLUMMOCK* ("a slovenly person"). Two years later, Shropshire's *Salopia Antiqua* logged *FLUMMOX* ("to cheat, outwit"), followed by James Orchard Halliwell (1847) and [Joseph Wright's *English Dialect Dictionary* (1900)](/citations/cert-7300-311/).
 
 Because Lewis published in 1839—seven years after the reported 1832 testimony—his glossary is a post-baseline record of regional speech, not a pre-1832 print ancestor. Yet related regional forms offer parallels: as early as 1834, Virginia novelist William Alexander Caruthers printed "a little flumucky too" in [*The Kentuckian in New-York*](/citations/cert-7300-404/), a groggy sense distinct from Francis Hindes Groome's Suffolk adjective *flummocky* in *Blackwood's Edinburgh Magazine* in March 1891. Phonologically, the word behaves like a classic English expressive blend—pairing the clumsy *fl-* onset of *flump* and *flabbergasted* with the heavy *-ummox* ending already seen in East Anglia's [*LUMMOX*](/citations/cert-7300-306/), recorded in 1830 by the Rev. Robert Forby. The resemblance is suggestive, as [Michael Quinion noted in 2004](https://www.worldwidewords.org/qa-flu1.html), but a direct transfer to London has not been documented.

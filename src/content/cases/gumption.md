@@ -24,7 +24,7 @@ ledgerSlug: 'gumption'
 publicationStatus: 'working_paper'
 publicationStatusNote: 'Open working paper. The citation and claim ledgers document the sources, current verification levels, and historical reviews; subsequent editorial corrections are recorded separately.'
 pubDate: '2026-12-10'
-updatedDate: '2026-12-10'
+updatedDate: '2026-12-28'
 author: 'Joshua Callahan'
 authorCitation: 'Callahan, Joshua'
 keywords:
@@ -159,9 +159,9 @@ openQuestions:
   - 'Do unprinted late-seventeenth-century Northumberland quarter-session depositions, Newcastle Hostmen''s guild books, or Lowland Scots kirk-session minutes (1660–1718) record unprefixed simplex gumption or gawmtion prior to George Stuart''s 1686 Rumgumption quarto and William Hamilton''s 1719 Familiar Epistles?'
   - 'Can Julius Caesar Ibbetson''s surviving private correspondence with George Thomson or Lady Balcarres (c. 1798–1803) pinpoint the exact year in which his mastic-and-sugar-of-lead vehicle began circulating among Royal Academy painters under the spelling Gumtion?'
 reuseKit:
-  wikipediaPrimaryRef: '<ref name="Badcock1823Gumptious">{{cite book |last=Badcock |first=John |author-mask=Jon Bee |title=Slang. A Dictionary of the Turf, the Ring, the Chase, the Pit, of Bon-Ton, and the Varieties of Life |location=London |publisher=T. Hughes |year=1823 |pages=iii, 79, 92 |url=https://archive.org/details/slangadictionar00badcgoog/page/n94/mode/1up}}</ref>'
+  wikipediaPrimaryRef: '<ref name="Badcock1823Gumptious">{{cite book |last=Badcock |first=John |author-mask=Jon Bee |title=Slang. A Dictionary of the Turf, the Ring, the Chase, the Pit, of Bon-Ton, and the Varieties of Life |location=London |publisher=T. Hughes |year=1823 |pages=iii, 77, 92 |url=https://archive.org/details/slangadictionar00badcgoog/page/n94/mode/1up}}</ref>'
   wikipediaGuidance: 'Cite Stuart 1686, Hamilton’s 1719 dateline, and verified early derivatives with explicit prior lexicographical credit; keep the proposed origin and painter homonymy uncertain.'
-  wiktionaryQuote: '#* ''''1823'''' May, “Jon Bee” [pseudonym of John Badcock], ''''Slang. A Dictionary of the Turf, the Ring, the Chase, the Pit, of Bon-Ton, and the Varieties of Life'''', London: T. Hughes, page 92: "''''Gumption''''—general uppishness to things, and being down to most ordinary transactions in ''''life'''', is ''''gumption''''; and he who thus knows what the ''''world'''' would be at, is ''''gumptious''''."'
+  wiktionaryQuote: '#* ''''1823'''', “Jon Bee” [pseudonym of John Badcock], ''''Slang. A Dictionary of the Turf, the Ring, the Chase, the Pit, of Bon-Ton, and the Varieties of Life'''', London: T. Hughes, page 92: "''''Gumption''''—general uppishness to things, and being down to most ordinary transactions in ''''life'''', is ''''gumption''''; and he who thus knows what the ''''world'''' would be at, is ''''gumptious''''."'
   adsLDispatch: 'Documentary comparison: Badcock 1823 gumptious versus reported OED 1853; Rennie 1819 already credited by SND; 1788 US newspaper witness in the existing dossier; Ibbetson 1828 naming testimony.'
   oedSlipSummary: 'Compare Badcock 1823 gumptious with reported 1853 baseline, and Rennie 1819 with Galt’s 1823 imprint (issued 1822); Moor is a different form and sense.'
 ---
