@@ -1,6 +1,6 @@
 ---
 title: 'Son of a Gun: A 1690 Gun Pun, Queen Anne London Print, and Later American Uses'
-subtitle: 'A blind two-pass primary-scan audit verifying The British Apollo''s July 7–9, 1708 rhyme, correcting Trap A/B masthead and ink defects in 1853–1888 American newspaper witnesses, and isolating Trap C racehorse controls (Case 12300).'
+subtitle: 'A blind two-pass primary-scan audit verifying The British Apollo''s July 7–9, 1708 rhyme, correcting Trap A/B masthead and ink defects in 1853–1888 American newspaper witnesses, and rejecting an unverified racehorse-name locator (Case 12300).'
 headword: 'son of a gun'
 relatedForms:
   - 'Son of a Gun'
@@ -99,7 +99,7 @@ chronologyTimeline:
   - date: '1893-02-11'
     form: 'Son of a Gun'
     source: 'The Sun (New York, N.Y.)'
-    note: 'Trap C proper-noun homograph control (colt).'
+    note: 'Rejected locator: the cited page does not contain the reported quotation.'
     certId: 'CERT-12300-109'
 featuredScanIds:
   - 'CERT-12300-101'
@@ -109,6 +109,7 @@ featuredScanIds:
   - 'CERT-12300-108'
 rejectedLeadIds:
   - 'CERT-12300-111'
+  - 'CERT-12300-109'
 openQuestions:
   - 'Obtain primary-scan verification of the Burney Newspapers Collection leaf for The Observator Vol. 3, No. 83 (Jan. 27–31, 1705).'
   - 'Retry Vigrid retrieval for CERT-12300-115 (Weekly Calaveras Chronicle, April 20, 1867, p. 4) after backend timeout.'
@@ -127,13 +128,15 @@ In [*Teagueland Jests*, Part II, p. 138](https://archive.org/details/bim_early-e
 
 Dave Wilton cites the human-directed *Son of a Gun* in *The Observator* for January 27–31, 1705 (year normalized). This audit did not independently inspect that masthead. The staged plate for July 7–9, 1708 *British Apollo* contains another human-directed use (CERT-12300-101); the pinpoint in our ledger is from this scan, not from Wilton. These sources predate Smyth’s 1867 report but cannot disprove an earlier practice or establish where the expression originated. The 1853 and 1874 reports are examples of military wordplay, not dictionary-style definitions or evidence for a military derivation.
 
+Three intervening references show that eighteenth- and early nineteenth-century writers were already discussing the phrase. In the December 1786 *Gentleman's Magazine*, vol. 56, part 2, [p. 1019, col. 2](/citations/cert-12300-118/), M. Green quotes an unnamed friend’s manuscript recollection of good-humoured usage in childhood; the friend also proposes a speculative gong etymology. The recollection has no independently dated childhood setting. In January 1787, T. Row [p. 39, col. 2](/citations/cert-12300-119/) replies with the gloss “a soldier’s brat” and recognizes jocular use. Jon Bee’s 1823 *Slang* dictionary, [p. 163](/citations/cert-12300-120/), likewise supplies a soldier’s-child gloss. These are earlier published explanations, not proof of the expression’s ultimate origin.
+
 ## Pass 2 Trap A–D Audit Findings
 
 Independent inspection of the nine staged WebP proof plates caught three concrete Pass 1 transcription or metadata errors before publication:
 
 1. **Trap A Masthead Location (`CERT-12300-107`):** Pass 1 listed *Arizona Citizen (Tucson, Ariz.)*. The physical March 22, 1878 p. 1 masthead reads **Florence, Pinal County, Arizona, Friday, March 22, 1878. No. 24.**
 2. **Trap B Diplomatic Ink (`CERT-12300-102`, `CERT-12300-105`, `CERT-12300-108`):** The January 22, 1853 *Weekly Placer Herald* prints single-`l` `traveler` and lowercase `soldier` in double quotes. The February 6, 1874 *Wilmington Journal* reads `a child of the army` (Pass 1 dropped `a`). The November 22, 1888 *Telegram-Herald* sheriff notice reads `that I want, and I will give $25` (Pass 1 dropped `I` and misread the reward as `$50`).
-3. **Trap C & D Reclassifications:** The February 11, 1893 *Sun* reference to the Duke of Beaufort's colt *Son of a Gun* (`CERT-12300-109`) is reclassified as `contextual_evidence` (proper-noun homograph control). Admiral Smyth's 1867 *Sailor's Word-Book* entry (`CERT-12300-111`) is classified as `rejected_lead`.
+3. **Trap C & D Reclassifications:** The reported February 11, 1893 *Sun* colt reference (`CERT-12300-109`) is a rejected lead: the cited p. 8 and former plate do not contain the quotation. A proper name, if located, would still be excluded from lexical counts. Admiral Smyth's 1867 *Sailor's Word-Book* entry (`CERT-12300-111`) is classified as `rejected_lead`.
 
 ## Vigrid Timeout Recoveries
 

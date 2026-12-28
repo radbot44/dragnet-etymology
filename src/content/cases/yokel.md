@@ -141,7 +141,7 @@ rejectedLeadIds:
   - 'CERT-6500-417'
   - 'CERT-6500-418'
 openQuestions:
-  - 'Does James Hardy Vaux''s surviving 1812 manuscript at the State Library of New South Wales (Mitchell Library Safe 1/41) exhibit any orthographic alteration or gloss annotation on YOUKELL compared with W. Clowes''s 1819 London letterpress?'
+  - 'Can an original 1812 Vaux manuscript be located and authenticated? If so, does it exhibit any orthographic alteration or gloss annotation on YOUKELL compared with W. Clowes''s 1819 London letterpress?'
   - 'Do unindexed London magistrates'' court reports or East End street ballads between 1800 and July 1812 preserve common-noun <youkell> or <yokel> prior to Vaux''s transportation to New South Wales?'
 reuseKit:
   wikipediaPrimaryRef: '<ref name="Vaux1819">{{cite book |last=Vaux |first=James Hardy |editor-first=Barron |editor-last=Field |title=Memoirs of James Hardy Vaux, Vol. II: A New and Comprehensive Vocabulary of the Flash Language |location=London |publisher=W. Clowes |year=1819 |orig-year=1812 |page=227 |url=https://archive.org/details/memoirsofjamesha02vaux/page/n236/mode/1up}}</ref>'

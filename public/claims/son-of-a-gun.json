@@ -5,8 +5,8 @@
   "case_number": "Case 12300",
   "target_id": "TGT-159",
   "headword": "son of a gun",
-  "updated_at": "2026-12-23",
-  "summary_note": "Blind Pass 2 Red-Team audit confirming Queen Anne London 1705-1708 origin over Smyth's 1867 naval myth, verifying 19th-century land-military glosses and syntactic bleaching, applying Trap A/B ink and masthead corrections, and isolating Trap C proper-name controls.",
+  "updated_at": "2026-12-28",
+  "summary_note": "The audit documents early printed human-directed uses, a 1690 firearm-directed pun, nineteenth-century military wordplay and other uses. Earlier sources precede the 1867 shipboard account without establishing origin. A reported 1893 horse-name locator is rejected because the supplied page does not contain the quotation.",
   "claims": [
     {
       "id": "CLM-12300-001",
@@ -157,7 +157,7 @@
       "target_lexeme": "son of a gun, n.",
       "case_section": "Executive Summary",
       "short_label": "Military wordplay in two nineteenth-century reports",
-      "statement": "An 1853 report gives a guide’s reply “I am not a soldier.” An 1874 paper calls someone “a child of the army—a son of a gun.” These are two uses that play on military associations.",
+      "statement": "An 1853 report gives a guide’s reply “I am not a soldier.” An 1874 paper calls someone “a child of the army—a son of a gun.” These are two uses that play on military associations. The 1786–1787 correspondence and 1823 slang dictionary document earlier recollected jocular usage and soldiers’ child glosses, not an established derivation.",
       "rationale": "The first is a comic misunderstanding; the second uses the expression in political commentary about army patronage. Neither establishes a military derivation.",
       "type": "semantic",
       "assessment": "supported",
@@ -165,7 +165,7 @@
       "is_principal": true,
       "sort_order": 20,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -189,6 +189,27 @@
           "relationship": "supports",
           "directness": "direct",
           "reason": "An 1853 report gives a guide’s reply “I am not a soldier.” An 1874 paper calls someone “a child of the army—a son of a gun.” These are two uses that play on military associations."
+        },
+        {
+          "ref": "CERT-12300-118",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "M. Green introduces an extract from an unnamed friend’s manuscript. The friend recollects childhood speech and proposes a gong derivation; the recollection supplies no childhood date.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12300-119",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "One correspondent’s reported explanation, acknowledging jocular usage too; does not establish etymology.",
+          "witness_note": null
+        },
+        {
+          "ref": "CERT-12300-120",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "A lexicographical gloss; it does not establish which use or derivation came first.",
+          "witness_note": null
         }
       ],
       "reviews": [
@@ -217,7 +238,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "3ce142f82615737eea2e57f9f2d8801512427b6970ac16826046866a7553720d",
+      "content_fingerprint": "932b5a7a4ff91b58bf0baf81468d4d35bc120e7fc84bb756beab8bd0fffe0673",
       "external_recognition": [],
       "revision_history": [
         {
@@ -240,6 +261,13 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Applied word corrections and synchronized affected evidence.",
           "content_fingerprint": "3ce142f82615737eea2e57f9f2d8801512427b6970ac16826046866a7553720d"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-28",
+          "author": "DRAgNEt editorial correction",
+          "summary": "Corrected source locator, prior attribution, or calibrated evidentiary boundary; retained all historical reviews.",
+          "content_fingerprint": "932b5a7a4ff91b58bf0baf81468d4d35bc120e7fc84bb756beab8bd0fffe0673"
         }
       ]
     },
@@ -384,31 +412,35 @@
       "headword": "son of a gun",
       "target_lexeme": "Son of a Gun (proper noun)",
       "case_section": "Section 4: Trap C proper-noun homograph exclusion",
-      "short_label": "1893 racehorse 'Son of a Gun' excluded as Trap C proper-name control",
-      "statement": "The Sun (New York, N.Y., Feb. 11, 1893, p. 8) mentions 'the Duke of Beaufort's colt Son of a Gun', which is retained strictly as a Trap C proper-noun homograph control (contextual_evidence) and excluded from idiomatic lexical evidence counts.",
-      "rationale": "Proper names derived from existing idioms must be separated from primary lexical attestations to avoid polluting corpus frequency or sense timelines.",
+      "short_label": "Reported 1893 racehorse-name lead lacks a verified quotation",
+      "statement": "The cited February 11, 1893 Sun p. 8 and its former proof plate do not contain the reported reference to a colt called Son of a Gun. The lead is excluded pending location of the quotation.",
+      "rationale": "A genuine proper name would not count as idiomatic lexical evidence; the present locator fails before that classification can be confirmed.",
       "type": "source_relationship",
-      "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "assessment": "inconclusive",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 1,
+      "revision": 2,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "The Feb. 11, 1893 Sun reference names a thoroughbred colt rather than an idiomatic lexical use.",
-        "does_not_establish": "Any new sense or antedating for the idiom.",
-        "remaining_uncertainty": "None regarding proper-noun status."
+        "establishes": "The supplied page and plate do not document the reported quotation.",
+        "does_not_establish": "That the reported horse was named Son of a Gun, or an idiomatic attestation.",
+        "remaining_uncertainty": "Whether the reported phrase appears elsewhere in this or another issue."
       },
-      "limitations": [],
-      "resolution_criteria": [],
+      "limitations": [
+        "Only the supplied locator and plate were inspected for this correction."
+      ],
+      "resolution_criteria": [
+        "Locate and verify the exact printed article and issue containing the reported phrase."
+      ],
       "evidence": [
         {
           "ref": "CERT-12300-109",
           "relationship": "contextualizes",
           "directness": "direct",
-          "reason": "P. 8 masthead verified (Feb. 11, 1893); proper-noun homograph control reclassified to contextual_evidence."
+          "reason": "The old page-8 proof plate does not contain the reported phrase; the lead is no longer treated as a verified proper name."
         }
       ],
       "reviews": [
@@ -435,7 +467,7 @@
           "recommendation": "uphold"
         }
       ],
-      "content_fingerprint": "2863b04898901fc31f6cd052d840d8319574589f79bff6cb4df042ff38ddc732",
+      "content_fingerprint": "85f282fd3e164b2cdad1c4ff2ebb9fe1f46868b9a5a63d4fa3f9f335e1fbfbee",
       "external_recognition": [],
       "revision_history": [
         {
@@ -444,6 +476,13 @@
           "author": "gemini-proposer",
           "summary": "Initial candidate claim derived from Pass 1 discovery dossier.",
           "content_fingerprint": "2863b04898901fc31f6cd052d840d8319574589f79bff6cb4df042ff38ddc732"
+        },
+        {
+          "revision": 2,
+          "date": "2026-12-28",
+          "author": "DRAgNEt editorial correction",
+          "summary": "Corrected source locator, prior attribution, or calibrated evidentiary boundary; retained all historical reviews.",
+          "content_fingerprint": "85f282fd3e164b2cdad1c4ff2ebb9fe1f46868b9a5a63d4fa3f9f335e1fbfbee"
         }
       ]
     }

@@ -5,8 +5,8 @@
   "case_number": "Case 12200",
   "target_id": "TGT-157",
   "headword": "punk",
-  "updated_at": "2026-12-23",
-  "summary_note": "Claim ledger for Case 12200 (punk, TGT-157): verifies a five-year antedating of American evaluative punk, adj.1 to June 7, 1891 in San Francisco's Morning Call (-5 years vs. OED3 & Green 1896), traces the 1891–1894 Pacific-slope chain to San Francisco South-of-Market street-boy speech (plus 1902 'on the punk'), verifies a three-year antedating of hobo punk ('jocker's boy apprentice') to December 18, 1904 (-3 years vs. OED3 I.2.b & Green sense 8, 1907) and January 1905 schoolboy 'little punk', establishes the Unami Lenape ponk/Punk ('light ashes') -> touchwood -> punky (1803) derivation chain against a 120-year spoken obsolescence void in British punk ('prostitute', 1785–1902) and Flynt's 1891–1902 prushun-only corpus, refutes the 1930s James Cagney catchphrase myth, and quarantines pre-1891 Trap A/B/C false positives.",
+  "updated_at": "2026-12-28",
+  "summary_note": "Revised claim ledger for Punk: retains the project’s documented American evaluative and hobo-sense witnesses, distinguishes relative dictionary baselines, and treats the proposed Lenape-related convergence as a hypothesis. The 1819 Hazlitt printing and other nineteenth-century print witnesses undermine categorical obsolescence; bounded dictionary and corpus observations cannot establish a gap in British speech.",
   "claims": [
     {
       "id": "CLM-12200-001",
@@ -825,7 +825,7 @@
       "target_lexeme": "punk ('prostitute') vs. prushun ('tramp boy')",
       "case_section": "2. Evaluating the Rival Pathways: Nineteenth-Century Dictionary Evidence vs. Proposed Lenape and Touchwood Connections",
       "short_label": "Flynt's 1899 and 1902 books use prushun, not punk, for the tramp's boy; British dictionaries of 1860 and 1902 omit the older sense or mark it (old)",
-      "statement": "Josiah Flynt's 1899 and 1902 books use prushun, not punk, for the tramp's boy (The Little Brother has 59 prushun forms and no punk; Tramping with Tramps uses punk only for 'bread'), while British slang dictionaries of 1860 (Hotten, 2nd ed.) and 1902 (Farmer & Henley, Vol. V) respectively omit the older 'prostitute' sense or mark it '(old)'—though OED Online (1786, 1819, 1846, c. 1890, 1928), Green's Dictionary of Slang (1812, 1830 New York, 1833, 1835, 1859), and Matsell's 1859 Vocabulum dialogue ('Mizzle, you punk', p. 100) show that the 'prostitute' sense continued in nineteenth-century use.",
+      "statement": "Josiah Flynt's 1899 and 1902 books use prushun, not punk, for the tramp's boy (The Little Brother has 59 prushun forms and no punk; Tramping with Tramps uses punk only for 'bread'), while British slang dictionaries of 1860 (Hotten, 2nd ed.) and 1902 (Farmer & Henley, Vol. V) respectively omit the older 'prostitute' sense or mark it '(old)'—though OED Online (1786, 1819, 1846, c. 1890, 1928), Green's Dictionary of Slang (1812, 1830 New York, 1833, 1835, 1859), and Matsell's 1859 Vocabulum dialogue ('Mizzle, you punk', p. 100) show that the 'prostitute' sense continued in nineteenth-century use. Hazlitt’s 1819 Political Essays (p. 17) directly attests the older British sense in print.",
       "rationale": "Withdraws the unsubstantiated '120-year spoken obsolescence void' in light of nineteenth-century OED, Green's, and Matsell occurrences, preserving the verified distributional count in Flynt's 1899 and 1902 books and the bounded 1860/1902 British dictionary observations.",
       "type": "negative_evidence",
       "assessment": "supported",
@@ -833,7 +833,7 @@
       "is_principal": true,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -908,6 +908,13 @@
           "directness": "direct",
           "reason": "March 1902 Josiah Flynt The Little Brother p. 48 using 'Prushun' 59 times across 182 leaves and 'punk' zero times for a boy.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-12200-416",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Inspected 1819 printed p. 17 independently corroborates nineteenth-century print survival.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
@@ -926,7 +933,7 @@
         ],
         "qualifying_results_count": 0
       },
-      "content_fingerprint": "aaf3605fd84ef9ab937aa7856189a9a71e0f6d2bd732fc7bc5aa8d40eae3efd9",
+      "content_fingerprint": "911bd99277c82d5faf82456f43c909351840a230669a2c81fddf07fcb8c5294e",
       "revision_history": [
         {
           "revision": 1,
@@ -941,6 +948,13 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Applied word corrections and synchronized affected evidence.",
           "content_fingerprint": "aaf3605fd84ef9ab937aa7856189a9a71e0f6d2bd732fc7bc5aa8d40eae3efd9"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-28",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
+          "content_fingerprint": "911bd99277c82d5faf82456f43c909351840a230669a2c81fddf07fcb8c5294e"
         }
       ],
       "reviews": [
@@ -993,27 +1007,29 @@
       "headword": "punk",
       "target_lexeme": "punk (folk-etymology & cinema catchphrase myths)",
       "case_section": "3. The 1904 Hobo Boy-Apprentice Antedating, Schoolboy & Circus Generalization, and Trap A–D Falsifications",
-      "short_label": "Refutes unbroken British street-whore derivation of 1891 adjectival punk and the 1930s James Cagney 'You dirty punk!' catchphrase myth",
-      "statement": "Popular assertions that 1890s American evaluative punk ('worthless, inferior') descended via unbroken spoken street usage from Shakespearean punk ('female prostitute') or that James Cagney popularized 'You dirty punk!' in 1930s Hollywood gangster films are refuted by the 1785–1902 British spoken obsolescence gap, by the 1934 Motion Picture Production Code censorship ban on 'punk' documented in Mencken (1936, p. 305), and by Legs McNeil's documented 1975 borrowing from television's Kojak.",
-      "rationale": "Separates primary archival chronology and Hays Office censorship records from retrospective pop-journalism conflations (while preserving Lighter's 2005 note on secondary gender-transfer reinforcement in post-1904 prison slang).",
+      "short_label": "British print survival and limits of the Cagney catchphrase evidence",
+      "statement": "The evidence does not establish that American evaluative punk descends in an unbroken spoken line from the older British prostitute sense, nor that James Cagney popularized the catchphrase “You dirty punk!” in 1930s films. Hazlitt (1819) and Matsell (1859) show print survival; dictionary omissions do not prove spoken extinction. Mencken (1936) records a 1934 film restriction; the cited later punk-rock naming account points to Kojak.",
+      "rationale": "Documented print survival contradicts the alleged gap. The film restriction and naming account constrain, rather than conclusively disprove, the proposed catchphrase history.",
       "type": "rebuttal",
-      "assessment": "supported",
+      "assessment": "partially_supported",
       "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 2,
+      "revision": 3,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "Neither unbroken 19th-century spoken British prostitute slang nor a 1930s James Cagney catchphrase 'You dirty punk!' existed in historical fact; 'punk' was explicitly banned from Hollywood films in 1934.",
-        "does_not_establish": "It does not rule out secondary associative reinforcement from literary punk ('harlot') in 20th-century prison catamite usage after 1904.",
-        "remaining_uncertainty": "Pre-Code 1930–1933 crime dialogue occasionally used 'punk' in minor B-pictures prior to the strict July 1934 Production Code enforcement."
+        "establishes": "The older sense remained in print in 1819 and 1859; no evidence in the reviewed sources establishes the claimed Cagney catchphrase.",
+        "does_not_establish": "Neither continuous nineteenth-century colloquial usage nor its absence, a definitive origin of modern senses, or universal absence of this phrase from films.",
+        "remaining_uncertainty": "Spoken continuity, film usage before the 1934 restriction, and the extent of the restriction in practice."
       },
       "limitations": [
-        "Pre-1934 Hollywood scripts before strict Production Code enforcement occasionally used 'punk', though never as Cagney's catchphrase 'You dirty punk!'."
+        "Selected dictionaries, books and censorship records cannot establish a universal negative."
       ],
-      "resolution_criteria": [],
+      "resolution_criteria": [
+        "Inspect additional dated British and American colloquial evidence and contemporary film scripts, distinguishing quotation from later attribution."
+      ],
       "evidence": [
         {
           "ref": "CERT-12200-415",
@@ -1042,11 +1058,18 @@
           "directness": "direct",
           "reason": "Holmstrom, McNeil & Dunn's January 1976 Punk Vol. 1 No. 1 and McNeil's documented naming inspiration from The Dictators and TV's Kojak.",
           "witness_note": null
+        },
+        {
+          "ref": "CERT-12200-416",
+          "relationship": "contextualizes",
+          "directness": "direct",
+          "reason": "1819 print survival prevents treating the alleged gap as established.",
+          "witness_note": null
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "63cc5549afe0028a199a3e686cdc5c9b7dc80cf079829131f1f97795b10d0de5",
+      "content_fingerprint": "1e764b093ad2478894fe214238cc37141cc0f0437d8a6a3b850bc8800ce10c53",
       "revision_history": [
         {
           "revision": 1,
@@ -1061,6 +1084,13 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Applied word corrections and synchronized affected evidence.",
           "content_fingerprint": "63cc5549afe0028a199a3e686cdc5c9b7dc80cf079829131f1f97795b10d0de5"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-28",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Refreshed claim fingerprint after binding scan evidence to its verified digest.",
+          "content_fingerprint": "1e764b093ad2478894fe214238cc37141cc0f0437d8a6a3b850bc8800ce10c53"
         }
       ],
       "reviews": [

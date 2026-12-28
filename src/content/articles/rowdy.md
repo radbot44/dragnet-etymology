@@ -11,10 +11,10 @@ heroCertId: CERT-13000-114
 featuredCertIds: [CERT-13000-102, CERT-13000-105, CERT-13000-106, CERT-13000-113]
 claimRefs: [CLM-13000-001, CLM-13000-002, CLM-13000-003, CLM-13000-004, CLM-13000-006]
 atAGlanceStrip:
-  - year: "1800"
+  - year: "1799"
     label: "A recruiting song"
-    detail: "A London review gives the words of a comic refrain."
-    certId: CERT-13000-102
+    detail: "A London libretto prints a comic refrain."
+    certId: CERT-13000-309
   - year: "1818"
     label: "On the muster ground"
     detail: "An observer shudders at the sight of a group of fighters."
@@ -67,7 +67,7 @@ By 1825 you could even be on the receiving end of the verb. In [*John Bull in Am
 
 ## A drum in the distance
 
-There’s an older *rowdy* you can actually sing. In 1800 London’s *Monthly Review* printed [a song from the comic opera *The Turnpike Gate*](/citations/cert-13000-102/). Recruiting sergeants beat a drum. The village lads have heads full of ale. At the end of the verse comes the refrain, “Towdy rowdy dow”.
+There’s an older *rowdy* you can actually sing. [The 1799 libretto of *The Turnpike Gate*](/citations/cert-13000-309/) prints the song, quoted in 1800 by London’s [*Monthly Review*](/citations/cert-13000-102/). Recruiting sergeants beat a drum. The village lads have heads full of ale. At the end of the verse comes the refrain, “Towdy rowdy dow”.
 
 Say it with a little emphasis on the first syllable of *rowdy* and you can hear why someone might think of a disturbance. English already had *row* for a commotion. Perhaps the longer refrain got shortened, helped along by that familiar word for a fight.
 
