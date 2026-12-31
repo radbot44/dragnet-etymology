@@ -76,6 +76,63 @@ class ProofTests(unittest.TestCase):
 
 
 class PreflightTests(unittest.TestCase):
+    def test_new_decisions_use_the_same_scholarly_policy_as_the_recorder(self):
+        from validate_claim_history import compare
+        ref = "CERT-9900-001"
+        review = dict(claim_revision=1, recommendation="uphold", prompt_version="1",
+                      inspected_evidence_refs=[ref], material_fingerprint_at_review="frozen")
+        claim = dict(id="CLM-9900-001", type="antedating", assessment="supported", revision=1,
+                     evidence=[dict(ref=ref, directness="direct", relationship="supports")],
+                     antedating_baseline=dict(advancing_citation_ref=ref, inspection_mode="directly_inspected"),
+                     content_fingerprint="frozen", reviews=[review])
+        def check():
+            sync.check_publication_history(json.dumps({"claims": [claim]}), "example", None)
+        self.assertEqual(compare([claim], [claim], "published"), [])
+        with self.assertRaisesRegex(ValueError, "review_checks.comparison"):
+            check()
+        match = dict(citation=ref, witness_pos="verb", baseline_pos="adjective",
+                     witness_sense="deceive", baseline_sense="deceive", basis="Test comparison")
+        review["review_checks"] = dict(comparison=match)
+        with self.assertRaisesRegex(ValueError, "grammatical"):
+            check()
+        match.update(witness_pos="noun", baseline_pos="noun", witness_sense="malingerer", baseline_sense="fit")
+        with self.assertRaisesRegex(ValueError, "senses"):
+            check()
+        match.update(witness_sense="fit")
+        check()
+        match.update(citation="CERT-9900-002")
+        with self.assertRaisesRegex(ValueError, "advancing witness"):
+            check()
+        claim.update(type="negative_evidence", antedating_baseline=None)
+        absence = dict(forms=["duſt", "duff"], scope="The 1699 entry", typography="Long s resembles f.")
+        review["review_checks"] = dict(absence=absence)
+        with self.assertRaisesRegex(ValueError, "normalized search form dust"):
+            check()
+        absence["forms"].append("dust")
+        check()
+        claim.update(type="derivation", assessment="contradicted")
+        review["review_checks"] = {}
+        with self.assertRaisesRegex(ValueError, "counterexample"):
+            check()
+        counter = dict(citation=ref, observation="No hits", conflict="The proposed source is later.")
+        review["review_checks"] = dict(counterexample=counter)
+        with self.assertRaisesRegex(ValueError, "search silence"):
+            check()
+        counter.update(observation="The proposed source describes an event in 1929.")
+        with self.assertRaisesRegex(ValueError, "contradicting"):
+            check()
+        claim["evidence"][0]["relationship"] = "contradicts"
+        check()
+        review["inspected_evidence_refs"] = []
+        with self.assertRaisesRegex(ValueError, "inspected direct"):
+            check()
+        claim.update(type="rebuttal", assessment="supported")
+        review.update(inspected_evidence_refs=[ref], review_checks={})
+        with self.assertRaisesRegex(ValueError, "counterexample"):
+            check()
+        review.update(recommendation="revise", objections=["Check the earlier date."])
+        check()
+
     def test_objection_may_precede_correction_but_approval_may_not(self):
         review = dict(claim_revision=1, recommendation="uphold", prompt_version="1",
                       material_fingerprint_at_review="first")

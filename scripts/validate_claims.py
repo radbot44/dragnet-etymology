@@ -149,8 +149,8 @@ def _run_node_validator(args: list[str], stdin_payload: dict[str, Any] | None = 
     return proc.returncode, proc.stdout, proc.stderr
 
 
-def review_policy_issues(pairs: list[dict[str, Any]]) -> list[list[str]]:
-    code, stdout, stderr = _run_node_validator(["--review-policy-stdin"], {"pairs": pairs})
+def review_policy_issues(pairs: list[dict[str, Any]], *, checks_only=False) -> list[list[str]]:
+    code, stdout, stderr = _run_node_validator(["--review-policy-stdin"], {"pairs": pairs, "checksOnly": checks_only})
     if code:
         raise RuntimeError(f"Review preflight failed: {stderr}")
     return json.loads(stdout)

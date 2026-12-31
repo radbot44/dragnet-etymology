@@ -58,7 +58,17 @@ class SlipIntake(unittest.TestCase):
                 "--scopes", "archival,transcription,baseline", "--inspected-refs", ",".join(ev[cid]), "--id", claim["id"], "--status", "independently_agent_reviewed",
                 "--reviewer", "Test auditor", "--model-version", "test-model-1", "--prompt-version", "test-1",
                 "--expected-fingerprint", claim["content_fingerprint"], "--findings", "Synthetic intake test."]
-        self.assertEqual(record_claim_review.main(args), 0)
+        before = self.pack.read_bytes()
+        with self.assertRaisesRegex(SystemExit, "review_checks.comparison"):
+            record_claim_review.main(args)
+        self.assertEqual(self.pack.read_bytes(), before)
+        checks = self.base / "checks.json"
+        checks.write_text(json.dumps({"comparison": {
+            "citation": "CERT-20000-001", "witness_pos": "noun", "baseline_pos": "noun",
+            "witness_sense": "watch worn on the wrist", "baseline_sense": "watch worn on the wrist",
+            "basis": "The fashion item describes wearing the watch on the wrist."
+        }}), encoding="utf-8")
+        self.assertEqual(record_claim_review.main(args + ["--checks", "@" + str(checks)]), 0)
         self.reviewed = load(self.pack)["entries"][0]
         slips.pack_slippack_zip(self.review, self.review / "scans", "fixture", "tester", self.bundle)
 

@@ -84,6 +84,10 @@
       "pattern": "^clm-\\d{3,}-\\d{3}$",
       "description": "Lowercase URL slug matching ClaimId (e.g., 'clm-1800-004')."
     },
+    "ReviewCitation": {
+      "type": "string",
+      "pattern": "^CERT-\\d{3,}-\\d{3}[A-Za-z]?$"
+    },
     "EvidenceRef": {
       "type": "string",
       "pattern": "^(?:CERT-\\d{3,}-\\d{3}[A-Za-z]?|CLM-\\d{3,}-\\d{3})$",
@@ -464,6 +468,46 @@
               "baseline",
               "linguistic_argument"
             ]
+          }
+        },
+        "review_checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Required by review policy on applicable new decisions. Historical records retain their original fields.",
+          "properties": {
+            "comparison": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["citation", "witness_pos", "baseline_pos", "witness_sense", "baseline_sense", "basis"],
+              "properties": {
+                "citation": { "$ref": "#/$defs/ReviewCitation" },
+                "witness_pos": { "type": "string", "minLength": 1 },
+                "baseline_pos": { "type": "string", "minLength": 1 },
+                "witness_sense": { "type": "string", "minLength": 1 },
+                "baseline_sense": { "type": "string", "minLength": 1 },
+                "basis": { "type": "string", "minLength": 1 }
+              }
+            },
+            "absence": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["forms", "typography", "scope"],
+              "properties": {
+                "forms": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 2, "uniqueItems": true },
+                "typography": { "type": "string", "minLength": 1 },
+                "scope": { "type": "string", "minLength": 1 }
+              }
+            },
+            "counterexample": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["citation", "observation", "conflict"],
+              "properties": {
+                "citation": { "$ref": "#/$defs/ReviewCitation" },
+                "observation": { "type": "string", "minLength": 1 },
+                "conflict": { "type": "string", "minLength": 1 }
+              }
+            }
           }
         },
         "inspected_evidence_refs": {

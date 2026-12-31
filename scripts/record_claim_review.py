@@ -237,6 +237,7 @@ def main(argv: list[str] | None = None) -> int:
         default=[],
         help="Comma-separated or repeatable CERT-*/CLM-* IDs actually inspected",
     )
+    ap.add_argument("--checks", help="Review checks as JSON or @path to a JSON file (see docs/review-workflow.md)")
     ap.add_argument("--findings", "--notes", dest="findings", default="", help="Substantive findings from reviewing the claim and evidence")
     ap.add_argument("--objection", "--objections", dest="objections", action="append", default=[], help="Required for a non-upholding verdict (repeatable)")
     ap.add_argument(
@@ -498,6 +499,15 @@ def main(argv: list[str] | None = None) -> int:
             validate_claims.canonical_json(context).encode("utf-8")
         ).hexdigest()
 
+    if args.checks is not None:
+        try:
+            raw = Path(args.checks[1:]).read_text(encoding="utf-8-sig") if args.checks.startswith("@") else args.checks
+            review_record["review_checks"] = json.loads(raw)
+        except (ValueError, OSError) as exc:
+            raise SystemExit(f"ERROR: Invalid --checks: {exc}") from exc
+    issues, = validate_claims.review_policy_issues([{"claim": target_claim, "review": review_record}], checks_only=True)
+    if issues:
+        raise SystemExit("ERROR: --checks: " + ", ".join(issues))
     original_bytes = target_path.read_bytes()
     if json.loads(original_bytes) != data:
         raise SystemExit("ERROR: Ledger changed during review. Reload before appending.")

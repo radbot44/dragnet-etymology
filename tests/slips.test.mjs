@@ -21,6 +21,14 @@ const bySlug = slug => catalog.slips.find(row => row.slug === slug);
 test('intake binds dated comparisons to the specific entry, witness and independent review', () => {
   const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/slips/packs/pack-20400.json'), 'utf8'));
   const original = pack.entries.find(e => e.slug === 'wrist-watch');
+  assert.match(checkSlipResearch(original, { submission: true }).join(' '), /review_checks.comparison/);
+  for (const review of original.claims[0].reviews) {
+    review.review_checks = { comparison: {
+      citation: original.claims[0].antedating_baseline.advancing_citation_ref,
+      witness_pos: 'noun', baseline_pos: 'noun', witness_sense: 'wristwatch', baseline_sense: 'wristwatch',
+      basis: 'The fashion item describes a watch worn on the wrist.',
+    } };
+  }
   assert.deepEqual(checkSlipResearch(original, { submission: true }), []);
   const rejects = (change, reason) => {
     const e = structuredClone(original);
@@ -29,6 +37,7 @@ test('intake binds dated comparisons to the specific entry, witness and independ
     assert.match(checkSlipResearch(e, { submission: true }).join(' '), reason);
   };
   rejects(e => { e.prior_art_baselines.mw.baseline_date = 'unindexed'; }, /comparison disagrees/);
+  rejects(e => { e.pos = 'adjective'; }, /slip part of speech/);
   rejects(e => { e.prior_art_baselines.mw.url = 'https://www.oed.com/dictionary/wrist-watch_n'; }, /named dictionary/);
   rejects(e => { e.prior_art_baselines.mw.url = 'https://www.merriam-webster.com/dictionary/soundex'; }, /supplied entry/);
   rejects((e,c,b) => { b.attested_date = '1850-01-01'; }, /cited witness/);

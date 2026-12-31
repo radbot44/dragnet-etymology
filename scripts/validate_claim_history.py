@@ -8,6 +8,7 @@ import sys
 def compare(old, new, path):
     current = {claim["id"]: claim for claim in new}
     errors = []
+    decisions = []
     prior = {claim["id"]: claim for claim in old}
     for cid, claim in current.items():
         previous = prior.get(cid, {})
@@ -40,6 +41,13 @@ def compare(old, new, path):
                     "Review the final revision from a fresh snapshot. Keep earlier objections bound "
                     "to their original revisions. Never copy approval fingerprints."
                 )
+            else:
+                decisions.append({"claim": claim, "review": review})
+    if decisions:
+        from validate_claims import review_policy_issues
+        results = review_policy_issues(decisions, checks_only=True)
+        for pair, issues in zip(decisions, results, strict=True):
+            errors.extend(f"{path}: {pair['claim']['id']}: {issue}" for issue in issues)
     for previous in old:
         cid = previous["id"]
         claim = current.get(cid)

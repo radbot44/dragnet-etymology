@@ -282,6 +282,7 @@ def cmd_export(args: argparse.Namespace) -> int:
             "review_date": "",
             "review_scopes": [],
             "inspected_evidence_refs": [],
+            "review_checks": {},
             "recommendation": "",
             "findings": "",
             "objections": [],
@@ -478,6 +479,8 @@ def cmd_import(args: argparse.Namespace) -> int:
         ]
         if v.get("review_date"):
             cli_args.extend(["--date", str(v["review_date"]).strip()])
+        if "review_checks" in v:
+            cli_args.extend(["--checks", json.dumps(v["review_checks"])])
         for sc in v.get("review_scopes") or []:
             cli_args.extend(["--scopes", str(sc).strip()])
         for iref in v.get("inspected_evidence_refs") or []:

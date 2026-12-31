@@ -35,6 +35,63 @@ python3 scripts/record_claim_review.py --root "$ROOT" --slug "$SLUG" --id "$CLAI
 
 Use `uphold` only after resolving every material issue. For `revise`, `downgrade`, `contradict`, `withdraw` or `needs_human_review`, add `--objection "$OBJECTION"` for each specific concern. Include the evidence you inspected even when the review was incomplete. If nothing could be inspected, report the blocker separately and leave the claim unreviewed. A non-upholding verdict keeps this revision unreviewed even after another reviewer approves. Correct the material in a new revision and obtain a fresh review. Only a named human can submit a human review. Use `--reviewer-kind human` and omit model and prompt flags for that route.
 
+## Evidence checks for new decisions
+
+Use a current checkout with Node 22 and Python 3.10 or later. Supply the applicable sections together in a UTF-8 JSON object using `--checks @checks.json`. The recorder also accepts an inline JSON object. In a cross-family verdict put that object under `review_checks`. Leave unrelated sections out. The recorder, cross-family preflight, Pass 2 packer, importer, slip submission and publication history use the same policy in `src/lib/reviewPolicy.mjs`. Previously published reviews remain intact.
+
+### Comparing dates
+
+For an approval of an antedating or a claim with an advancing citation, inspect the actual dictionary entry and read the witness in context. Record the part of speech and a short sense label for each. Use the same label only when the meanings really agree. Explain the syntax and contextual evidence in `basis`. For example, a glossary naming the person who feigns a fit cannot advance the date of the noun meaning the fit. A participle in a verb phrase cannot advance an adjective on spelling alone.
+
+An example for a hypothetical dictionary comparison follows. Substitute the inspected direct supporting CERT from `advancing_citation_ref` and the actual readings. A slip uses its own `pos` spelling.
+
+```json
+{
+  "comparison": {
+    "citation": "CERT-9900-001",
+    "witness_pos": "noun",
+    "baseline_pos": "noun",
+    "witness_sense": "watch worn on the wrist",
+    "baseline_sense": "watch worn on the wrist",
+    "basis": "The fashion notice describes fastening the watch to the wrist. The dictionary names that wearable timepiece."
+  }
+}
+```
+
+If the entry is inaccessible or the senses differ, request revision. Keep a sound attestation separately and remove the unsupported advance from every public surface.
+
+### Reporting absence
+
+For an approval of negative evidence or a claim carrying negative evidence bounds, record the actual forms checked, what you saw in the type, and the limits of the search. Search the literal spelling, its Unicode compatibility form without combining marks or soft hyphens, and relevant variants. Include at least two distinct probes. Check spacing, hyphenation, diacritics, long s, ligatures and OCR confusions where relevant. Preserve the original spelling in the quotation.
+
+```json
+{
+  "absence": {
+    "forms": ["duſt", "dust", "duff"],
+    "typography": "The tall letter matches long s elsewhere on the page. The instruction reads duſt it away.",
+    "scope": "The drinking instruction in the 1699 dictionary, limited to the inspected leaf."
+  }
+}
+```
+
+### Refuting a proposal
+
+An approval of a supported rebuttal requires an inspected direct CERT that supports the rebuttal. An approval of a contradicted claim or a `contradict` verdict requires an inspected direct CERT with the `contradicts` relationship. Describe the affirmative observation and the precise incompatible prediction. Here is a hypothetical example.
+
+```json
+{
+  "counterexample": {
+    "citation": "CERT-9900-002",
+    "observation": "The dated 1888 advertisement prints the word in the proposed sense.",
+    "conflict": "A coinage attributed to a specific 1902 event cannot explain the printed use fourteen years earlier."
+  }
+}
+```
+
+If a newly discovered counterexample has no ledger entry yet, request revision and cite the lead in the objection. Add and inspect the evidence before a new decision. A failed search, a possible parallel or missing transmission history leaves the origin unresolved. A wrong OCR reading can disprove that reading alone.
+
+The software checks the supplied fields, references, normalized probes and agreement of labels. The reviewer is responsible for reading the page, inspecting the entry and judging the argument. Never copy a sample to satisfy the validator.
+
 ## Packaging and compatibility
 
 - Pass 2 requires a named reviewer distinct from the proposer. Preserve the reviewed ledger and its final identifiers, hosted paths and SHA-256 values when packaging. Reviewed bundles that require remapping or new evidence must return to preparation. An unreviewed draft can still use the normal preparation path.

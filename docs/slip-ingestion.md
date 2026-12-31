@@ -10,6 +10,8 @@ For an antedating, use a separate claim per authority and sense. Inspect the act
 
 ## Prepare a private review workspace
 
+On the frozen draft follow the [evidence checks for new decisions](review-workflow.md#evidence-checks-for-new-decisions). Pass the applicable object with `--checks @checks.json` when recording a review. Use the slip's exact `pos` label and its final advancing CERT. A mismatched sense or grammatical category requires revision before approval.
+
 Prefer Gemini Carbon for research. Give the reviewer the original primary material and independent dictionary access. Use separate author and reviewer identities. Record the actual model version and a stable identifier for the instructions used in `revision_history[].model_version` and `prompt_version`. Each draft starts at revision 1 with `review_status` set to `unreviewed` and an empty `reviews` array. Supply a JSON list of complete publication candidates and one WebP per provisional CERT. Keep unresolved items outside the publication batch.
 
 Run from the current checkout with Python 3.10+ and Node 22. Use a new output directory per batch.

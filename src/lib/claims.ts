@@ -134,6 +134,18 @@ export interface ClaimReviewRecord {
   review_date: string;
   review_scopes: ReviewScope[];
   inspected_evidence_refs: string[];
+  review_checks?: {
+    comparison?: {
+      citation: string;
+      witness_pos: string;
+      baseline_pos: string;
+      witness_sense: string;
+      baseline_sense: string;
+      basis: string;
+    };
+    absence?: { forms: string[]; typography: string; scope: string };
+    counterexample?: { citation: string; observation: string; conflict: string };
+  };
   findings: string;
   objections: string[];
   material_fingerprint_at_review: string;

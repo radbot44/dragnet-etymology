@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { readScanManifest, scanFingerprint } from '../src/lib/scan-fingerprints.mjs';
 import { canonicalJson, compareCodePoints, normalizeText, citationMaterial, claimMaterial, contentMaterial } from '../src/lib/reviewMaterial.mjs';
 export { canonicalJson, compareCodePoints, normalizeText };
-import { reviewIssues, recommendations, reviewerKinds, reviewScopes } from '../src/lib/reviewPolicy.mjs';
+import { reviewIssues, scholarlyIssues, recommendations, reviewerKinds, reviewScopes } from '../src/lib/reviewPolicy.mjs';
 import { missingEvidence } from '../src/lib/evidenceMentions.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -206,6 +206,7 @@ const ALLOWED_REVIEW_KEYS = new Set([
   'review_date',
   'review_scopes',
   'inspected_evidence_refs',
+  'review_checks',
   'findings',
   'objections',
   'material_fingerprint_at_review',
@@ -2022,8 +2023,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         0
       );
     } else if (cli.reviewPolicyStdin) {
-      const { pairs } = JSON.parse(fs.readFileSync(0, 'utf-8'));
-      writeStdoutAndSetExit(JSON.stringify(pairs.map(({claim, review}) => reviewIssues(claim, review))));
+      const { pairs, checksOnly } = JSON.parse(fs.readFileSync(0, 'utf-8'));
+      writeStdoutAndSetExit(JSON.stringify(pairs.map(({claim, review}) =>
+        checksOnly ? scholarlyIssues(claim, review) : reviewIssues(claim, review, { submission: true }))));
     } else if (cli.evalContextStdin) {
       const stdinRaw = fs.readFileSync(0, 'utf-8');
       const payload = JSON.parse(stdinRaw || '{}');

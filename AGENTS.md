@@ -43,6 +43,7 @@ This repository powers **DRAgNEt** (**Deep Research Agent Network for Etymology*
     --verifier "Joshua Callahan"
   ```
 - **"Record claim review on `{CLM_ID}`"**:
+  Include `--checks @checks.json` for applicable comparisons, absence findings and refutations as described in [review workflow](docs/review-workflow.md#evidence-checks-for-new-decisions). Keep prior reviews unchanged.
   Never self-promote claims to `agent_reviewed`, `independently_agent_reviewed`, or `human_reviewed` during ingestion. Record structured reviews exclusively via `scripts/record_claim_review.py`, which snapshots exact SHA-256 `material_fingerprint_at_review` and `evidence_fingerprints_at_review` digests:
   ```bash
   # Named human philological review (enforces model_version: null):

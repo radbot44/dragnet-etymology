@@ -33,6 +33,8 @@ Run `npm test` and `npm run build` to check the catalog, evidence links and gene
 
 ## Pass 3 evidence checks
 
+Apply the [review checks](review-workflow.md#evidence-checks-for-new-decisions) to headlines, decks, captions, the story, monograph and slips. Match part of speech and meaning for each claimed advance. Inspect normalized forms and historical type before claiming absence. State what affirmative evidence rules out an origin, or leave the origin open. Return any disagreement to the case coordinator before packaging.
+
 - **Crop containment.** Inspect the rendered plate at readable size. Check every quoted word, attribution and scene detail against the visible evidence and ledger transcription. If a line is missing, widen the crop or narrow the prose. OCR alone cannot supply the missing words.
 - **Masthead.** Match publication and edition, then verify the printed date, volume, issue number and page or column against the ledger and prose. Record missing information honestly. A binding date cannot date an individual issue.
 - **Inference ceiling.** An ad establishes an offer. A request, sale and actual use each need their own evidence. A first known printed instance cannot by itself prove coinage, origin or transmission. Report advances only to the coarser endpoint's precision, in whole years, months and days where warranted.

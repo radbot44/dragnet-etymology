@@ -26,7 +26,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { reviewIssues } from '../src/lib/reviewPolicy.mjs';
+import { reviewIssues, scholarlyIssues } from '../src/lib/reviewPolicy.mjs';
 import { readScanManifest } from '../src/lib/scan-fingerprints.mjs';
 import {
   canonicalJson,
@@ -225,6 +225,14 @@ export function checkSlipResearch(entry, { submission = false } = {}) {
   for (const c of claims) {
     const fail = message => errors.push(c.id + ': ' + message);
     const ab = c.antedating_baseline;
+    if (submission && Array.isArray(c.reviews)) {
+      for (const review of c.reviews) {
+        for (const issue of scholarlyIssues(c, review)) fail(issue);
+        if (review.claim_revision === c.revision && review.recommendation === 'uphold' &&
+            c.type === 'antedating' && String(review.review_checks?.comparison?.witness_pos).trim().toLowerCase()
+              !== String(entry.pos).trim().toLowerCase()) fail('comparison must match the slip part of speech');
+      }
+    }
     if (strict) {
       const author = c.revision_history?.at(-1);
       if (![author?.model_version, author?.prompt_version].every(versionSpecified))

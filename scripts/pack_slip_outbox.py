@@ -66,6 +66,7 @@ ALLOWED_CLAIM_KEYS = frozenset({
     "reviews", "external_recognition",
 })
 ALLOWED_REVIEW_KEYS = frozenset({
+    "review_checks",
     "review_id", "claim_id", "claim_revision", "reviewer_id", "reviewer_kind",
     "model_version", "prompt_version", "review_date", "review_scopes", "inspected_evidence_refs",
     "findings", "objections", "material_fingerprint_at_review",
