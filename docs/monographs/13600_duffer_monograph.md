@@ -1,0 +1,27 @@
+# Historical Lexicography Monograph — `duffer` (Case 13600, `TGT-158`)
+
+## 1. Scope & Research Questions
+
+English **`duffer`** presents one of the most persistent structural splits in historical slang lexicography. The Oxford English Dictionary divides the word into two main nouns: **`duffer, n.1`** (London thieves' cant for a hawker of counterfeit or pretended-smuggled wares, first recorded 11 September 1735 in the *Proceedings of the Old Bailey*, etymology *"origin unknown"*) and **`duffer, n.2`** (a dull, incompetent, or foolish person, first recorded 1842 in a letter of Richard Monckton Milnes, Lord Houghton, *"perhaps a variant or alteration of... dowfart n."*), alongside a third unrelated homonym **`duffer, n.3`** (prison/hobo bread, derived from *dough*/*duff*).
+
+Through 33 audited records and 25 hosted pre-1931 composite proof plates, Case 13600 evaluates: (a) whether any genuine pre-1735 attestation of cant `duffer` survives; (b) how continuous London cant usage (`duffer`, `duff`, `double duffing`) bridged from hawker to sham article before 1842; (c) whether Scots `dowf` / `dowfart` / `duffart` shows verifiable pre-1842 border-corridor transmission into English; and (d) which apparent early corpus hits collapse under Trap A–C primary inspection.
+
+## 2. Pre-1735 Negative Evidence & The 1735–1825 London Cant Chain
+
+Direct inspection of B.E.'s *New Dictionary of the Terms Ancient and Modern of the Canting Crew* (1699, `CERT-13600-310`) and *A New Canting Dictionary* (1725, `CERT-13600-311`) confirms the absence of `duffer` and `dudder` between `Dub` and `Dudds` (though B.E. records the unrelated drinking verb `"duff it away"`). The 10 September 1680 Old Bailey hit (`CERT-13600-109`) names burglary defendant *Edward Duffer*, a personal surname.
+
+Following the 11 September 1735 Old Bailey baseline (`CERT-13600-201`, awaiting primary Sessions Paper scan), nine verified witnesses establish unbroken London cant continuity from 1747 to 1825: *The Life and Character of Moll King* (1747, `CERT-13600-203` dialogue and `CERT-13600-204` glossary), Old Bailey trial `t17471014-4` (14 October 1747, `CERT-13600-106`, testimony of Customs officer George Walker), Richard King's *Frauds of London Detected* (1779 ed., `CERT-13600-206`), Francis Grose's *Classical Dictionary of the Vulgar Tongue* (2nd ed., 1788, `CERT-13600-312`), Humphry Tristram Potter (1795, `CERT-13600-313`), Patrick Colquhoun's *Treatise on the Police of the Metropolis* (5th ed., 1797, `CERT-13600-213`), William Perry's *London Guide* (1818, p. 91, `CERT-13600-215`), and Jon Bee's *Sportsman's Slang* (1825, p. 72, `CERT-13600-315`). Both Perry and Bee explicitly remark that street cheats known as `duffers` were formerly or properly called `buffers`, documenting live phonetic-lexical overlap within London cant.
+
+## 3. Word-Family Expansion (1781–1851) & The 1830 Sham-Watch Hinge
+
+George Parker's *View of Society* (1781, Vol. II, `CERT-13600-208`) documents `THE DUFF` alongside `WHISPERING DUDDERS` without using `duffer`. In 1827, John Wight's *More Mornings at Bow Street* (p. 77, `CERT-13600-405`) reports a Bow Street charge of `"double duffing a Mr. Gow"` with a footnote defining `duffer`—antedating OED Online's 1839 baseline for `duffing, adj.1` by **12 calendar years**. By 25 September 1851, the *Nevada Journal* (`CERT-13600-407`, quoting the *Glasgow Free Press*) attests `"duffing and 'ring-dropping'"` across both Scotland and Gold Rush California.
+
+Most importantly for the semantic bridge, Old Bailey trial `t18300708-188` (8 July 1830, `CERT-13600-107`) records watchmaker William Thickthener testifying of a sham watch: `"It is a duffer - it is made to sell, not to go"` (confirmed via indexed Old Bailey Online snippets; primary Sessions Paper scan still required). That usage precedes Green's Dictionary of Slang's 1859/1860 sham-article baseline by **29 calendar years** and anticipates John Camden Hotten's 1864 *Slang Dictionary* (p. 127, `CERT-13600-317`), which explicitly joins all three senses under a single headword: sham-jewelry hawker, sham of any kind, and worthless fool.
+
+## 4. Rival Scots Hypothesis (`dowf` / `dowfart` / `duffart`)
+
+Allan Ramsay (1721, `CERT-13600-301`) attests Scots `dowf` ('dull, spiritless') and John Jamieson (1808, `CERT-13600-303`) defines `DOWFART` (pron. `duffart`) as *"stupid, destitute of spirit; feeble, inefficient"*, the anchor for Walter W. Skeat's 1901 derivation (`CERT-13600-418`). However, John Trotter Brockett's *Glossary of North Country Words* (1825, p. 61, `CERT-13600-306`) shows zero entry for `dowf`, `duffart`, or `duffer` across the Anglo-Scottish border corridor, and James Orchard Halliwell (1846, p. 323, `CERT-13600-308`) records `duffer` solely in the southern pedlar sense. While Scots `duffart` cannot explain 1735 London cant `duffer, n.1`, secondary reinforcement or convergence in mid-Victorian British English remains an open possibility.
+
+## 5. Victorian Branching, Homonym Separation & Eliminated False Leads
+
+Victorian print tracks `duffer` into Australian goldfields and pastoralism (William Kelly 1859, `CERT-13600-410`; Edwin Carton Booth 1869, `CERT-13600-412`), mainstream British novels (Charles Reade 1863, `CERT-13600-413`), and Scottish golf (*Golfing Annual* 1889, p. 75, `CERT-13600-415`), while Upton Sinclair's *The Jungle* (1906, `"duffers and dope"`, `CERT-13600-416`) marks the unrelated bread homonym `duffer, n.3`. Six Trap A–C false leads (`CERT-13600-108`, `109`, `110`, `111`, `112`, `216`) are formally excluded.
