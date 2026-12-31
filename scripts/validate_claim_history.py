@@ -33,7 +33,13 @@ def compare(old, new, path):
             if number != claim.get("revision") or (
                     not claim.get("content_fingerprint") or
                     review.get("material_fingerprint_at_review") != claim["content_fingerprint"]):
-                errors.append(f"{path}: new review must match the frozen current revision for {cid}")
+                errors.append(
+                    f"{path}: new review must match the frozen current revision for {cid} "
+                    f"(reviewed revision {number}, current {claim.get('revision')}, "
+                    f"recommendation {review.get('recommendation')}). "
+                    "Review the final revision from a fresh snapshot. Keep earlier objections bound "
+                    "to their original revisions. Never copy approval fingerprints."
+                )
     for previous in old:
         cid = previous["id"]
         claim = current.get(cid)

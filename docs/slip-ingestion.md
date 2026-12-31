@@ -14,6 +14,38 @@ Prefer Gemini Carbon for research. Give the reviewer the original primary materi
 
 Run from the current checkout with Python 3.10+ and Node 22. Use a new output directory per batch.
 
+### Render from newspaper pages
+
+For new scans, create a local JSON object keyed by provisional citation ID. Store the original scans below the same directory. Coordinates are integer pixels on the upright image in `[left, top, right, bottom]` order with exclusive right and bottom bounds. Supply `header_page` only when the masthead must come from another page of the same issue.
+
+```json
+{
+  "CERT-TEMP-001": {
+    "page": "page-4.jpg",
+    "header_page": "front.jpg",
+    "masthead": [100, 80, 3800, 430],
+    "column": [610, 750, 1140, 3350],
+    "quote": [620, 1300, 1130, 1620],
+    "target": [960, 1432, 1126, 1465]
+  }
+}
+```
+
+1. Enclose the printed publication name and date in `masthead`. Select the entire type column from gutter to gutter, including context above and below the excerpt.
+2. Enclose every quoted line including punctuation in `quote`. Mark the headword in `target`. These three text rectangles refer to the same original page.
+3. Prepare before review. The enlargement always fits the full column width and quoted height, with margins. The target box is drawn outside the glyphs. A missing source, invalid rectangle or undersized target stops preparation.
+
+```sh
+python -m pip install -r scripts/requirements-plates.txt
+python scripts/pack_slip_outbox.py prepare --entries-json drafts.json --plate-spec plates.json --out scratch/review
+```
+
+Inspect the output against the original. Geometry alone cannot verify transcription or detect a wrongly selected column. Check date, both edges of every quoted line, highlighting and legibility. For text spanning columns or too long for the panel, select a shorter contiguous passage that still supports the claim or supply a custom composition. Never invent a continuation. Correct failed drafts and prepare a fresh review workspace before signing.
+
+### Existing plates
+
+Use this alternative for complete WebPs already composed and inspected.
+
 ```sh
 python scripts/pack_slip_outbox.py prepare --entries-json drafts.json --scans-dir plates --out scratch/review
 ```

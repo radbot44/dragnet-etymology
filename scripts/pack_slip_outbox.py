@@ -662,7 +662,9 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     p_prepare = sub.add_parser("prepare", help="Assign permanent identifiers in a private review workspace")
     p_prepare.add_argument("--entries-json", type=Path, required=True)
-    p_prepare.add_argument("--scans-dir", type=Path, required=True)
+    sources = p_prepare.add_mutually_exclusive_group(required=True)
+    sources.add_argument("--scans-dir", type=Path, help="Existing complete proof plates")
+    sources.add_argument("--plate-spec", type=Path, help="Render from local page scans and source rectangles before review")
     p_prepare.add_argument("--repo-dir", type=Path, default=Path("."))
     p_prepare.add_argument("--out", type=Path, required=True)
 
@@ -687,7 +689,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.self_test:
         return run_self_test()
     if args.cmd == "prepare":
-        print(prepare_for_review(args.entries_json, args.scans_dir, args.repo_dir, args.out))
+        if args.plate_spec:
+            from proof_plates import render_batch
+            with tempfile.TemporaryDirectory() as tmp:
+                render_batch(json.loads(args.entries_json.read_text(encoding="utf-8")), args.plate_spec, Path(tmp))
+                print(prepare_for_review(args.entries_json, Path(tmp), args.repo_dir, args.out))
+        else:
+            print(prepare_for_review(args.entries_json, args.scans_dir, args.repo_dir, args.out))
         return 0
     if args.cmd == "pack":
         out = pack_slippack_zip(args.entries_json, args.scans_dir, args.batch_id, args.agent_name, args.out, args.notes)

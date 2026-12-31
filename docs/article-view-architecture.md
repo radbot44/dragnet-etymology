@@ -25,6 +25,8 @@ Use the actual Pass 1 proposer identity and a separate Pass 2 conversation. Keep
 
 After the blind audit locks the evidence, a dedicated writer drafts `article.md`. An independent Pass 3 reviewer checks both manuscripts. Stage the approved files, ledgers, claims and scan metadata together in the checkout. Run the full validators below. From the checkout root, with the approved files in `$packet`, package the final submission.
 
+Final Pass 2 uses the same append-only history check as ingestion. Use the current checkout including `scripts/validate_claim_history.py`. With `--repo-dir` on a Git checkout, the baseline is committed HEAD, before staging the candidate. Without it every review is treated as new. Record objections against the frozen revision actually inspected. Make corrections before requesting approval and use a fresh review snapshot of the final evidence. If an earlier approval was superseded before initial publication, retain the previous packet for audit and prepare the final submission from the pre-approval draft. Never reassign a review, edit a digest or remove published history. A verified contextual witness cannot substitute for a verified advancing citation.
+
 ```bash
 python3 scripts/10_dragnet_batch_sync.py pack-outbox-pass2 \
   --target-id "$target" --run-id "$run" --case-slug "$slug" --agent-name "$reviewer" \

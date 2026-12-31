@@ -885,7 +885,31 @@ def validate_claims_verification_floor_local(
                 errors.append(
                     f"claims.json [{clm_id}]: active supported {clm.get('type')} claim requires a verified supporting citation"
                 )
+            if clm.get("type") == "antedating":
+                advancing = (clm.get("antedating_baseline") or {}).get("advancing_citation_ref")
+                if advancing not in supports or vlevel_by_id.get(advancing) not in VERIFIED_CITATION_LEVELS:
+                    errors.append(f"claims.json [{clm_id}]: advancing citation {advancing!r} must itself be verified and support this claim")
     return errors
+
+
+def check_publication_history(claims_raw: str, slug: str, repo_dir: Optional[str]) -> None:
+    """Use the importer's append-only checks before creating any Pass 2 volumes."""
+    from validate_claim_history import compare
+
+    path = f"public/claims/{slug}.json"
+    previous = []
+    # The checkout can contain the staged candidate. Only committed reviews are historical.
+    # Never implicitly trust a baseline from the packer's installation directory.
+    if repo_dir and (Path(repo_dir) / ".git").exists():
+        root = Path(repo_dir).resolve()
+        def committed(*args):
+            return subprocess.check_output(["git", *args], cwd=root)
+
+        if committed("ls-tree", "--name-only", "HEAD", "--", path).strip():
+            previous = json.loads(committed("show", "HEAD:" + path))["claims"]
+    errors = compare(previous, json.loads(claims_raw)["claims"], path)
+    if errors:
+        raise ValueError("Invalid review history before packaging:\n - " + "\n - ".join(errors))
 
 
 def pack_shard_zip(
@@ -1131,6 +1155,7 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
             floor_errs = validate_claims_verification_floor_local(claims_payload, citations)
             if floor_errs:
                 raise ValueError("Claim verification floor check failed:\n - " + "\n - ".join(floor_errs))
+            check_publication_history(claims_payload, args.case_slug, getattr(args, "repo_dir", None))
 
         if "article.md" in opt_payloads:
             if stage != "pass2" or next_status != "STAGE_B_PACK_READY":

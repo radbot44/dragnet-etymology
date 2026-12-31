@@ -45,6 +45,11 @@ jobs:
           python3 scripts/10_dragnet_batch_sync.py --self-test
           python3 scripts/test_publication.py
 
+      - name: Test full-column newspaper plates and Pass 2 preflight
+        run: |
+          python3 -m pip install -r scripts/requirements-plates.txt
+          python3 -m unittest discover -s tests -p 'test_publication_inputs.py'
+
       - name: Run OCR & phonetic research harness self-tests
         run: python3 research-system/ocr_phonetic_harness.py --self-test
 
