@@ -19,6 +19,53 @@ export interface Story {
 
 export const articleStories: Story[] = [
   {
+    slug: 'kerfuffle',
+    citation: 'CERT-13700-103',
+    title: 'In 1907, a shrieking parrot caused a kerfuffle.',
+    teaser: 'Alice Perrin spelled it “kafuffle.” To see how a word for rumpled clothing came to mean a commotion, start with a bishop’s collar.',
+    credit: 'A Free Solitude, 1907',
+    detail: 'Alice Perrin’s title page and Mr. Chandler’s question about the kafuffle',
+    palette: 'sage',
+    layout: 'title',
+    page: [313, 63, 282, 119],
+    excerpt: [576, 416, 584, 116],
+  },
+  {
+    slug: 'wingding',
+    citation: 'CERT-13500-102',
+    title: 'A wingding was once someone who dodged work.',
+    teaser: 'A prison glossary named the person. A year later the same word meant a fake fit. How did it become a party?',
+    credit: 'The Coconino Sun, 1926',
+    detail: 'The Flagstaff masthead and Ben Milliken’s definition of a wing-ding',
+    palette: 'clay',
+    layout: 'masthead',
+    page: [211, 63, 793, 123],
+    excerpt: [584, 469, 574, 176],
+  },
+  {
+    slug: 'lollipop',
+    citation: 'CERT-12700-105',
+    title: 'Two candy makers, one ride and a Lolly Pop mystery.',
+    teaser: 'A Connecticut amusement ride promised free sweets on Thursday. By Wednesday the newspaper had changed the name of the candy maker.',
+    credit: 'New Haven Journal and Courier, 1904',
+    detail: 'The New Haven newspaper column and the announcement for Lolly Pop day at the Old Mill',
+    palette: 'sand',
+    page: [157, 240, 242, 546],
+    excerpt: [585, 421, 562, 192],
+  },
+  {
+    slug: 'duffer',
+    citation: 'CERT-13600-203',
+    title: 'Before he missed a putt, a duffer sold fake contraband.',
+    teaser: 'Moll King’s glossary gives the cheats who passed British goods off as imports two names. What was the difference between a dudder and a duffer?',
+    credit: 'The Life and Character of Moll King, 1747',
+    detail: 'The title page and Moll’s list of the previous night’s customers',
+    layout: 'title',
+    palette: 'blue',
+    page: [23, 142, 322, 466],
+    excerpt: [817, 195, 350, 151],
+  },
+  {
     slug: 'buckaroo',
     citation: 'CERT-10900-016',
     title: 'He was a bad buckaroo from Beowawe.',
@@ -1365,7 +1412,7 @@ export const articleStories: Story[] = [
 // The first story leads a fresh visit. The following three appear alongside
 // it, then advance with it on each visit or press of the navigation arrows.
 const rotation = [
-  'gimmick', 'buckaroo', 'mojo', 'scrimshaw',
+  'kerfuffle', 'wingding', 'lollipop', 'gimmick', 'buckaroo', 'mojo', 'scrimshaw',
   'penguin', 'quiz', 'razzmatazz', 'son-of-a-gun',
   'joystick', 'ragamuffin', 'hootenanny', 'spiflicate',
   'bogus', 'twerp', 'whole-shebang', 'hijinks',

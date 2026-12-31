@@ -15,26 +15,25 @@
       "headword": "wingding",
       "target_lexeme": "wingding, n. (prison malingerer sense <Wing-Ding>)",
       "case_section": "2. Earliest Primary-Scan Prison Attestation (Nov. 5, 1926)",
-      "short_label": "Coconino Sun (Nov. 5, 1926) antedates OED Online's 1927 baseline by 1 calendar year",
-      "statement": "The Coconino Sun (Flagstaff, AZ, Nov. 5, 1926, Sec. 1, p. 2, col. 4) prints Ben H. Milliken's California prison road-camp glossary defining 'Wing-Ding—One who feigns sickness to escape work,' antedating OED Online's year-only 1927 American Speech baseline by 1 calendar year (while Green's Dictionary of Slang already documents an earlier Oct. 17, 1926 Richmond Times-Dispatch witness).",
-      "rationale": "Primary-scan verification of CERT-13500-102 confirms the printed running head 'FRIDAY, NOVEMBER 5, 1926' and Page 1 masthead 'VOLUME XLIV, NUMBER 2' (correcting an ALTO OCR misread of 1925). Because OED Online's public entry (CERT-13500-105) reports a year-only 1927 baseline, precision-bounded comparison yields 1 calendar year. Green's Dictionary of Slang independently records an earlier October 17, 1926 Richmond Times-Dispatch printing of the same wire glossary, and an unverified paywalled October 12, 1926 Monroe News-Star snippet (CERT-13500-101) may predate both.",
-      "type": "antedating",
+      "short_label": "A prison malingerer in 1926",
+      "statement": "Milliken’s Wing-Ding (1926) is the person who feigns sickness. Yenne’s wing-ding (1927) is the pretended illness or fit. The earlier printing documents the word in a different sense.",
+      "rationale": "The definition starts with “One who” and sits between entries for a worker and a hospital. Green’s reports an earlier October 1926 appearance of the glossary.",
+      "type": "attestation",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 10,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "An open-access, masthead-verified November 5, 1926 printing of Wing-Ding ('one who feigns sickness to escape work') one calendar year before OED Online's 1927 baseline.",
-        "does_not_establish": "Priority over Green's Dictionary of Slang's October 17, 1926 Richmond Times-Dispatch witness, or the original date of oral coinage in California road camps.",
-        "remaining_uncertainty": "Inspecting full primary scans of the paywalled October 12, 1926 Monroe News-Star (CERT-13500-101) or other early INS wire papers could confirm whether the Sacramento dispatch printed before October 17, 1926."
+        "establishes": "Milliken’s Wing-Ding (1926) is the person who feigns sickness. Yenne’s wing-ding (1927) is the pretended illness or fit. The earlier printing documents the word in a different sense.",
+        "does_not_establish": "The agent and the act require separate baselines.",
+        "remaining_uncertainty": "The earliest printing of the syndicated list remains open."
       },
       "limitations": [
-        "OED Online's public factsheet gives year-only precision (1927), so calendar-month advance is not claimed against OED.",
-        "The October 12, 1926 Monroe News-Star (CERT-13500-101) and December 19, 1926 Anaconda Standard (CERT-13500-103) sit behind NewspaperArchive paywalls and remain unverified in primary scan."
+        "The agent and the act require separate baselines."
       ],
       "resolution_criteria": [
         "Obtain and visually inspect a primary scan of The Monroe News-Star (Oct. 12, 1926, p. 1) or an open-access pre-Oct. 17, 1926 INS wire printing to test priority over Green's Dictionary of Slang."
@@ -62,24 +61,10 @@
           "witness_note": null
         }
       ],
-      "antedating_baseline": {
-        "authority": "Oxford English Dictionary Online (OED3)",
-        "entry_and_sense": "wingding, n. (earliest sense: prison/underworld feigned fit or illness)",
-        "edition_or_revision": "OED Online (first published 1986, last modified Dec. 2025)",
-        "baseline_date": "1927",
-        "baseline_date_precision": "year",
-        "source_url_or_ref": "https://www.oed.com/dictionary/wingding_n",
-        "checked_date": "2026-12-27",
-        "attested_date": "1926-11-05",
-        "attested_date_precision": "day",
-        "comparison_kind": "earlier_same_sense",
-        "advancing_citation_ref": "CERT-13500-102",
-        "computed_advance_display": "1 calendar year (Nov. 5, 1926 vs. 1927)",
-        "inspection_mode": "directly_inspected"
-      },
+      "antedating_baseline": null,
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "64be2400bf95f1f8dcddbc0e78fcaab9d86b7907bbc33af95860cf1778b8686c",
+      "content_fingerprint": "1b7dc58e46f2fa0f45aeeba676654eb6ef52f59073ac0cbc75a3f8cde1297744",
       "revision_history": [
         {
           "revision": 1,
@@ -101,6 +86,13 @@
           "author": "gemini-scheduled-redteam",
           "summary": "Revision 3: Reclassified quarantined paywalled lead CERT-13500-101 from record_type='attestation' to 'contextual_evidence' (remaining verification_level='discovered') to satisfy STAGE_B_PACK_READY schema gate.",
           "content_fingerprint": "64be2400bf95f1f8dcddbc0e78fcaab9d86b7907bbc33af95860cf1778b8686c"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-31",
+          "author": "Codex",
+          "content_fingerprint": "1b7dc58e46f2fa0f45aeeba676654eb6ef52f59073ac0cbc75a3f8cde1297744",
+          "summary": "Publication edit to the evidence or its interpretation. Earlier draft approvals are retained in the original Git submission."
         }
       ],
       "reviews": [
@@ -137,35 +129,6 @@
           },
           "recommendation": "revise",
           "prompt_version": "dragnet-pass2-frozen-review-38c749e"
-        },
-        {
-          "review_id": "REV-13500-001-02",
-          "claim_id": "CLM-13500-001",
-          "claim_revision": 3,
-          "reviewer_id": "independent-claim-reviewer-4238d86",
-          "reviewer_kind": "independent_agent",
-          "model_version": "gemini-2.5-pro",
-          "review_date": "2026-12-31",
-          "review_scopes": [
-            "archival",
-            "transcription",
-            "baseline"
-          ],
-          "inspected_evidence_refs": [
-            "CERT-13500-102",
-            "CERT-13500-105",
-            "CERT-13500-101"
-          ],
-          "findings": "Visual inspection of CERT-13500-102.webp confirms The Coconino Sun Page 1 masthead 'VOLUME XLIV | FLAGSTAFF, ARIZONA, FRIDAY, NOVEMBER 5, 1926 | NUMBER 2' and readable Page 2 running head, with col. 4 ('Slang of Flappers / Once Prison Lingo') printing 'Wing-Ding—One who feigns sickness to escape work.' Live OED Online public factsheet (https://www.oed.com/dictionary/wingding_n, last modified Dec. 2025) confirms year-only earliest evidence '1927, in American Speech', making Nov. 5, 1926 a valid 1-calendar-year advance against OED Online, while live Green's Dictionary of Slang (https://greensdictofslang.com/entry/6kjkn3a) confirms the earlier Oct. 17, 1926 Richmond Times-Dispatch witness explicitly disclosed in revision 3. Paywalled CERT-13500-101 (Oct. 12, 1926 Monroe News-Star) is properly quarantined as contextual_evidence / discovered with masthead_date_verified=false.",
-          "objections": [],
-          "material_fingerprint_at_review": "64be2400bf95f1f8dcddbc0e78fcaab9d86b7907bbc33af95860cf1778b8686c",
-          "evidence_fingerprints_at_review": {
-            "CERT-13500-101": "32a1a22958f744c29d92cefdeaaad73caef6be4305b53e5630acd700ddd1d744",
-            "CERT-13500-102": "bf2489bd82333aba070dece5df4be77f2a4038145aa3f3085790d34c52bcecae",
-            "CERT-13500-105": "c20eaeb12b62f405b3d1841a3aaa1c55d58890ece2ff6293cf9058897c068acf"
-          },
-          "recommendation": "uphold",
-          "prompt_version": "dragnet-pass2-frozen-review-4238d86"
         }
       ]
     },
@@ -464,28 +427,27 @@
       "slug": "clm-13500-004",
       "case_slug": "wingding",
       "headword": "wingding",
-      "target_lexeme": "wingding, n. (semantic shift from prison malingerer and feigned fit to festive party)",
-      "case_section": "4. Semantic Bleaching & the Unverified 1933 Party Lead",
-      "short_label": "Documented shift from prison malingerer (1926) to underworld fit (1927–1938), with party-sense transition date still open",
-      "statement": "Primary witnesses document semantic widening from California prison malingerer (Nov. 5, 1926) to staged underworld seizure (1927–1938), playful 1941 collegiate slang ('hat' in Rollins Sandspur reprinting Life), and wartime/postwar festive titles (1944 year-only USAAF metadata; 1948 Pathé newsreel), while Oct. 19, 1933 Belleville Telescope ('whingding') remains unverified in primary scan.",
-      "rationale": "Combining verified primary witnesses (CLM-13500-001, CLM-13500-002, CLM-13500-003) with CERT-13500-203 (Jan. 29, 1941 Sandspur), CERT-13500-204 (1944 USAAF newsletter metadata), and CERT-13500-205 (1948 British Pathé metadata) establishes the broader arc from criminal argot to mainstream humor and celebration, while honestly quarantining CERT-13500-201 (Oct. 19, 1933) as a secondary Merriam-Webster citation pending primary microfilm inspection.",
+      "target_lexeme": "wingding (person, act and party)",
+      "case_section": "4. The party sense and the hat",
+      "short_label": "A person, a performance and a party",
+      "statement": "American sources document a malingerer, a feigned fit, a hat and a party. The route to the festive sense remains uncertain.",
+      "rationale": "The 1941 gloss identifies a hat. A possible 1933 banquet use predates it, and no text connects the two meanings. The McIntyre column and Lindesmith glossary independently describe the medical ruse.",
       "type": "semantic",
       "assessment": "partially_supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 40,
       "lifecycle_status": "active",
-      "revision": 4,
+      "revision": 5,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "The documented 1926–1938 prison-to-narcotics trajectory and the 1941 bleaching into lighthearted collegiate slang.",
-        "does_not_establish": "A primary-verified date earlier than 1944 (Merriam-Webster) or March 5, 1949 (OED/GDS) for the 'boisterous party' sense.",
-        "remaining_uncertainty": "Whether The Belleville Telescope (Oct. 19, 1933) and other 1930s Midwestern newspapers verify an early 1930s 'whingding' party sense independent of underworld fit slang."
+        "establishes": "American sources document a malingerer, a feigned fit, a hat and a party. The route to the festive sense remains uncertain.",
+        "does_not_establish": "Titles of military publications and films do not establish a festive sense by themselves.",
+        "remaining_uncertainty": "The 1933 Kansas item needs an original page."
       },
       "limitations": [
-        "CERT-13500-201 (Oct. 19, 1933 Belleville Telescope) is a secondary Merriam-Webster quotation without page/column verification.",
-        "CERT-13500-204 (1944) and CERT-13500-205 (1948) are metadata-only contextual records whose internal page/frame contents were not directly inspected."
+        "Titles of military publications and films do not establish a festive sense by themselves."
       ],
       "resolution_criteria": [
         "Inspect a primary scan of The Belleville Telescope (Oct. 19, 1933, p. 8) and 1933–1948 American newspapers to establish the exact first primary-verified party attestation."
@@ -544,7 +506,7 @@
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "aae0d77b15b077d6aff39266dc6c4f96024d9dc3c029aea4427e5734a4118a49",
+      "content_fingerprint": "688da30a9a3373dae20bc667dccc283f4f41cb31bfe5f4d8b3d36329f76284eb",
       "revision_history": [
         {
           "revision": 1,
@@ -573,6 +535,13 @@
           "author": "gemini-scheduled-redteam",
           "summary": "Revision 4: Re-synced after reclassifying quarantined paywalled leads CERT-13500-101 and CERT-13500-201 to record_type='contextual_evidence' (remaining verification_level='discovered') and upstream CLM-13500-001 revision 3.",
           "content_fingerprint": "aae0d77b15b077d6aff39266dc6c4f96024d9dc3c029aea4427e5734a4118a49"
+        },
+        {
+          "revision": 5,
+          "date": "2026-12-31",
+          "author": "Codex",
+          "content_fingerprint": "688da30a9a3373dae20bc667dccc283f4f41cb31bfe5f4d8b3d36329f76284eb",
+          "summary": "Publication edit to the evidence or its interpretation. Earlier draft approvals are retained in the original Git submission."
         }
       ],
       "reviews": [
@@ -615,42 +584,6 @@
           },
           "recommendation": "revise",
           "prompt_version": "dragnet-pass2-frozen-review-38c749e"
-        },
-        {
-          "review_id": "REV-13500-004-02",
-          "claim_id": "CLM-13500-004",
-          "claim_revision": 4,
-          "reviewer_id": "independent-claim-reviewer-4238d86",
-          "reviewer_kind": "independent_agent",
-          "model_version": "gemini-2.5-pro",
-          "review_date": "2026-12-31",
-          "review_scopes": [
-            "archival",
-            "linguistic_argument"
-          ],
-          "inspected_evidence_refs": [
-            "CLM-13500-001",
-            "CLM-13500-002",
-            "CLM-13500-003",
-            "CERT-13500-203",
-            "CERT-13500-201",
-            "CERT-13500-204",
-            "CERT-13500-205"
-          ],
-          "findings": "Upstream premises CLM-13500-001 (rev. 3, Nov. 5, 1926), CLM-13500-002 (rev. 3, Apr. 10, 1930, verified on CERT-13500-104.webp showing 'NEW BRITAIN HERALD | THURSDAY, APRIL 10, 1930' and column ink '\"wing dings.\"' and '\"wing ding\" artists'), and CLM-13500-003 are verified. The secondary Merriam-Webster Oct. 19, 1933 Belleville Telescope 'whingding' quote (CERT-13500-201) matches Merriam-Webster Wordplay excerpts and is properly quarantined as contextual_evidence / discovered pending primary microfilm inspection, while CERT-13500-203 (1941 Rollins Sandspur), year-only 1944 CERT-13500-204, and 1948 CERT-13500-205 support assessment='partially_supported'.",
-          "objections": [],
-          "material_fingerprint_at_review": "aae0d77b15b077d6aff39266dc6c4f96024d9dc3c029aea4427e5734a4118a49",
-          "evidence_fingerprints_at_review": {
-            "CERT-13500-201": "d708b8532d8d3aefdda08e4aba8628505177817d39f9b2d64d8c3635bbf733fd",
-            "CERT-13500-203": "40ede4ddd48f7f703de5590f8a215785bf350bc76049c5234b10a0d830973a7d",
-            "CERT-13500-204": "4b5b15ad9b88b2058d1de507f14954e7df8712a9f2d955e3166d13bde835e1d8",
-            "CERT-13500-205": "978108e18d9f3b6248cfedba5fdb9aaca37f9b8217554a487aff0f7333a7e1c9",
-            "CLM-13500-001": "64be2400bf95f1f8dcddbc0e78fcaab9d86b7907bbc33af95860cf1778b8686c",
-            "CLM-13500-002": "da5777aa80f9f0cb1fddf52486a20567fbae349740a046f5f14c41557fb4493a",
-            "CLM-13500-003": "98a2182252c48a61db8d0060f3d1581136e9335f2e42acadec0dca56f06c1d99"
-          },
-          "recommendation": "uphold",
-          "prompt_version": "dragnet-pass2-frozen-review-4238d86"
         }
       ]
     },
@@ -812,11 +745,11 @@
       "rationale": "Both Pass 1 and independent Blind Red-Team sweeps queried american_stories and candidate_hits_cache across 1850–1930 and 1900–1930; all pre-1926 hits resolved to Trap B dirty-OCR ghosts or Trap C Cantonese personal names.",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 60,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -872,7 +805,7 @@
         "qualifying_results_count": 0
       },
       "external_recognition": [],
-      "content_fingerprint": "bb7a8b7cf43a93655b5a11f765a763b92c7556ed7c52c528904d81ee14badceb",
+      "content_fingerprint": "dd3c72d9ca83f08fe27a3480e21159c2b5f124306814d797afe8714d805ca1af",
       "revision_history": [
         {
           "revision": 1,
@@ -894,6 +827,13 @@
           "author": "gemini-scheduled-redteam",
           "summary": "Revision 3: Aligned statement RE2 regex patterns exactly with negative_evidence_bounds.query_terms and explicitly noted that Pass 1 did not log separate american_stories bytes scanned (while candidate_hits_cache logged 40,894,464 bytes billed, hit_count=0).",
           "content_fingerprint": "bb7a8b7cf43a93655b5a11f765a763b92c7556ed7c52c528904d81ee14badceb"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-31",
+          "author": "Codex",
+          "content_fingerprint": "dd3c72d9ca83f08fe27a3480e21159c2b5f124306814d797afe8714d805ca1af",
+          "summary": "Publication edit to the evidence or its interpretation. Earlier draft approvals are retained in the original Git submission."
         }
       ],
       "reviews": [
@@ -958,34 +898,6 @@
           },
           "recommendation": "revise",
           "prompt_version": "dragnet-pass2-frozen-review-r2-38c749e"
-        },
-        {
-          "review_id": "REV-13500-006-03",
-          "claim_id": "CLM-13500-006",
-          "claim_revision": 3,
-          "reviewer_id": "independent-claim-reviewer-13500-r3",
-          "reviewer_kind": "independent_agent",
-          "model_version": "gemini-2.5-pro",
-          "review_date": "2026-12-27",
-          "review_scopes": [
-            "archival",
-            "structural"
-          ],
-          "inspected_evidence_refs": [
-            "CERT-13500-401",
-            "CERT-13500-402",
-            "CERT-13500-403"
-          ],
-          "findings": "Both REV-13500-006-02 objections are cleanly resolved in revision 3. Statement matches negative_evidence_bounds.query_terms character-for-character on all three RE2 patterns and explicitly discloses that Pass 1 did not log separate per-query bytes scanned for american_stories (1850-1930), while preserving candidate_hits_cache 40,894,464 bytes billed (hit_count=0) and sweep date 2026-12-27. CERT-13500-401..403 are agent_verified with manifest-matched pre-1931 WebP plates.",
-          "objections": [],
-          "material_fingerprint_at_review": "bb7a8b7cf43a93655b5a11f765a763b92c7556ed7c52c528904d81ee14badceb",
-          "evidence_fingerprints_at_review": {
-            "CERT-13500-401": "7e4d89173623fff996a32d58c8ce42b51974bd9c28fae20bc9bae459dbe54dc2",
-            "CERT-13500-402": "6d5e3bcbd73aab1c12b649897317a092459eae7e8cee324432000ef4dccf99bd",
-            "CERT-13500-403": "1103ae1ed684ecc79108f08cc8b3ef55eac46fa1efd5851470d7c00e8c0c0f90"
-          },
-          "recommendation": "uphold",
-          "prompt_version": "dragnet-pass2-frozen-review-r3-38c749e"
         }
       ]
     },
@@ -1001,11 +913,11 @@
       "rationale": "Primary-scan ink checks on CERT-13500-401, CERT-13500-402, and CERT-13500-403 confirm personal names or ordinary English 'wrongdoings,' while CERT-13500-404 documents Microsoft's 1990 symbol typeface derived from Lucida Icons, Arrows, and Stars.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "independently_agent_reviewed",
+      "review_status": "unreviewed",
       "is_principal": false,
       "sort_order": 70,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
@@ -1052,7 +964,7 @@
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
       "external_recognition": [],
-      "content_fingerprint": "689ae8f5937bd9e7578078bf66fa889a8802f9d6d3efb398b02094ed94d84f41",
+      "content_fingerprint": "2ae9d3351cf175d6031152c280b1e180ae4a45ca7545266cb69de60b587621e6",
       "revision_history": [
         {
           "revision": 1,
@@ -1074,6 +986,13 @@
           "author": "gemini-scheduled-redteam",
           "summary": "Revision 3: Removed residual unsupported 'Windows and dingbats' portmanteau phrasing from rationale, evidence[3].reason, and ledger CERT-13500-404 short_gloss/linguistic_note.",
           "content_fingerprint": "689ae8f5937bd9e7578078bf66fa889a8802f9d6d3efb398b02094ed94d84f41"
+        },
+        {
+          "revision": 4,
+          "date": "2026-12-31",
+          "author": "Codex",
+          "content_fingerprint": "2ae9d3351cf175d6031152c280b1e180ae4a45ca7545266cb69de60b587621e6",
+          "summary": "Publication edit to the evidence or its interpretation. Earlier draft approvals are retained in the original Git submission."
         }
       ],
       "reviews": [
@@ -1144,36 +1063,6 @@
           },
           "recommendation": "revise",
           "prompt_version": "dragnet-pass2-frozen-review-r2-38c749e"
-        },
-        {
-          "review_id": "REV-13500-007-03",
-          "claim_id": "CLM-13500-007",
-          "claim_revision": 3,
-          "reviewer_id": "independent-claim-reviewer-13500-r3",
-          "reviewer_kind": "independent_agent",
-          "model_version": "gemini-2.5-pro",
-          "review_date": "2026-12-27",
-          "review_scopes": [
-            "archival",
-            "linguistic_argument"
-          ],
-          "inspected_evidence_refs": [
-            "CERT-13500-401",
-            "CERT-13500-402",
-            "CERT-13500-403",
-            "CERT-13500-404"
-          ],
-          "findings": "Both REV-13500-007-02 objections are cleanly resolved in revision 3 and the candidate Pass 2 ledger. Zero remaining occurrences of 'portmanteau' or 'Windows ... dingbats' phrasing in active fields of CLM-13500-007 or CERT-13500-404; all now consistently state Microsoft's 1990 dingbat symbol typeface derived from Lucida Icons, Arrows, and Stars. CERT-13500-401..403 are agent_verified with manifest-matched pre-1931 WebP plates.",
-          "objections": [],
-          "material_fingerprint_at_review": "689ae8f5937bd9e7578078bf66fa889a8802f9d6d3efb398b02094ed94d84f41",
-          "evidence_fingerprints_at_review": {
-            "CERT-13500-401": "7e4d89173623fff996a32d58c8ce42b51974bd9c28fae20bc9bae459dbe54dc2",
-            "CERT-13500-402": "6d5e3bcbd73aab1c12b649897317a092459eae7e8cee324432000ef4dccf99bd",
-            "CERT-13500-403": "1103ae1ed684ecc79108f08cc8b3ef55eac46fa1efd5851470d7c00e8c0c0f90",
-            "CERT-13500-404": "d7b47a2ba9d955d95de4cc54352fa694bed7f1d2f0f37dc7fcfeea9e8d37f0d2"
-          },
-          "recommendation": "uphold",
-          "prompt_version": "dragnet-pass2-frozen-review-r3-38c749e"
         }
       ]
     }

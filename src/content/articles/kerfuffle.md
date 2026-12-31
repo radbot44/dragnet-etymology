@@ -1,71 +1,71 @@
 ---
-title: 'Kerfuffle: From Sixteenth-Century Scots Ruffs to a 1907 Parrot'
-deck: 'A bright green parrot in a 1907 Anglo-Indian novel pushes kafuffle 39 years ahead of the Oxford English Dictionary—and separates a Scots verb of rumpled clothing from comic American ker-.'
-caseSlug: 'kerfuffle'
-headword: 'kerfuffle'
+title: In 1907, a shrieking parrot caused a kerfuffle.
+deck: Alice Perrin spelled it “kafuffle.” To see how a word for rumpled clothing came to mean a commotion, start with a bishop’s collar.
+caseSlug: kerfuffle
+headword: kerfuffle
 pubDate: '2026-12-30'
-updatedDate: '2026-12-30'
-author: 'Joshua Callahan'
-authorCitation: 'Callahan, Joshua'
+updatedDate: '2026-12-31'
+author: Joshua Callahan
+authorCitation: Callahan, Joshua
 readingMinutes: 5
-heroCertId: 'CERT-13700-103'
+heroCertId: CERT-13700-103
 featuredCertIds:
-  - 'CERT-13700-104'
-  - 'CERT-13700-105'
-  - 'CERT-13700-101'
-  - 'CERT-13700-204'
-  - 'CERT-13700-314'
+- CERT-13700-104
+- CERT-13700-105
+- CERT-13700-101
+- CERT-13700-204
+- CERT-13700-314
 claimRefs:
-  - 'CLM-13700-001'
-  - 'CLM-13700-002'
-  - 'CLM-13700-003'
-  - 'CLM-13700-004'
-  - 'CLM-13700-005'
-  - 'CLM-13700-006'
+- CLM-13700-001
+- CLM-13700-002
+- CLM-13700-003
+- CLM-13700-004
+- CLM-13700-005
+- CLM-13700-006
 atAGlanceStrip:
-  - year: '1583'
-    label: 'First Scots verb'
-    detail: 'Robert Sempill describes a bishop’s ruff "curfufled about his craig" (printed 1872).'
-    certId: 'CERT-13700-201'
-  - year: '1808'
-    label: 'First dictionary entry'
-    detail: 'John Jamieson lists To CURFUFLE as a Scots verb meaning to discompose or dishevel.'
-    certId: 'CERT-13700-304'
-  - year: '1813'
-    label: 'Scots noun baseline'
-    detail: 'George Bruce prints "a sad carfuffle" for rumpled clothing in Edinburgh.'
-    certId: 'CERT-13700-101'
-    isBaseline: true
-  - year: '1816'
-    label: 'Mental agitation'
-    detail: 'Walter Scott puts Monkbarns "in an unco carfuffle" in The Antiquary.'
-    certId: 'CERT-13700-204'
-  - year: '1907'
-    label: 'Earliest kafuffle'
-    detail: 'Alice Perrin’s A Free Solitude antedates the 1946 OED baseline by 39 years.'
-    certId: 'CERT-13700-103'
-  - year: '1921'
-    label: 'Sport fishing cafuffle'
-    detail: 'J. L. Dickie’s Foreword corrects a 1919 printer-name scrape on a salmon-pool ruckus.'
-    certId: 'CERT-13700-105'
+- year: '1583'
+  label: First Scots verb
+  detail: Robert Sempill describes a bishop’s ruff "curfufled about his craig" (printed 1872).
+  certId: CERT-13700-201
+- year: '1808'
+  label: First dictionary entry
+  detail: John Jamieson lists To CURFUFLE as a Scots verb meaning to discompose or dishevel.
+  certId: CERT-13700-304
+- year: '1813'
+  label: Scots noun baseline
+  detail: George Bruce prints "a sad carfuffle" for rumpled clothing in Edinburgh.
+  certId: CERT-13700-101
+  isBaseline: true
+- year: '1816'
+  label: Mental agitation
+  detail: Walter Scott puts Monkbarns "in an unco carfuffle" in The Antiquary.
+  certId: CERT-13700-204
+- year: '1907'
+  label: Kafuffle in print
+  detail: Alice Perrin’s A Free Solitude antedates the 1946 OED baseline by 39 years.
+  certId: CERT-13700-103
+- year: '1921'
+  label: Sport fishing cafuffle
+  detail: J. L. Dickie’s Foreword corrects a 1919 printer-name scrape on a salmon-pool ruckus.
+  certId: CERT-13700-105
 mythsTested:
-  - title: 'American echoic "ker-" coinage'
-    verdict: 'Refuted as original coiner'
-    summary: 'Thornton (1912) shows comic American ker- words like kerplunk appear only from 1836–1848—more than 250 years after Scots curfufled—though ker- later reshaped twentieth-century spelling.'
-    certId: 'CERT-13700-417'
-  - title: 'Irish "cior thual" loanword'
-    verdict: 'Refuted'
-    summary: 'Neither Edward O’Reilly’s 1864 Irish-English dictionary nor Patrick Dinneen’s 1904 lexicon records an Irish compound cior thual meaning confusion.'
-    certId: 'CERT-13700-314'
-  - title: '1919 dating on J. L. Dickie’s memoir'
-    verdict: 'Corrected to 1921'
-    summary: 'Catalog metadata scraped "1919" from the printer’s corporate name, W. Mate & Sons (1919) Ltd., but the author’s Foreword is physically dated February 1921.'
-    certId: 'CERT-13700-105'
+- title: American echoic "ker-" coinage
+  verdict: Too late for the Scots verb
+  summary: The Scottish verse predates the comic American formations in Thornton. Their sound may have influenced the spelling later.
+  certId: CERT-13700-417
+- title: Did the word come from Irish?
+  verdict: Borrowing unproven
+  summary: Ó Dónaill’s Foclóir Gaeilge–Béarla records cíor thuathail for confusion or bewilderment. This supplies a genuine Irish parallel. We have no dated evidence of transmission into Scots.
+  certId: CERT-13700-419
+- title: 1919 dating on J. L. Dickie’s memoir
+  verdict: Corrected to 1921
+  summary: Catalog metadata scraped "1919" from the printer’s corporate name, W. Mate & Sons (1919) Ltd., but the author’s Foreword is physically dated February 1921.
+  certId: CERT-13700-105
 ---
 
 On page forty-nine of Alice Perrin’s 1907 novel *A Free Solitude*, a bright green parrot perched on a young woman’s wrist panics when she claps her hands and rushes toward her father. The bird flaps off with protesting shrieks onto Mrs. Chandler’s shoulder, where she calms it with Hindustani endearments. Mr. Chandler, irritated by the noise on the veranda, says: “See, here is your Auntie Josephine come to know what all this [kafuffle](/citations/cert-13700-103/) is about.”
 
-That single domestic squabble is older than the standard record suggests. Its title page and copyright leaf both physically print 1907 (London: Chatto & Windus). That places *kafuffle*—an early *k-* spelling of *kerfuffle*—39 calendar years before the *Oxford English Dictionary*’s 1946 baseline for *kerfuffle* and one calendar year before *Merriam-Webster*’s 1908 first-known-use date.
+That single domestic squabble is older than the standard record suggests. Chatto & Windus printed 1907 on the title page. That places *kafuffle*—an early *k-* spelling of *kerfuffle*—39 calendar years before the *Oxford English Dictionary*’s 1946 baseline for *kerfuffle* and one calendar year before *Merriam-Webster*’s 1908 first-known-use date.
 
 ## A Sixteenth-Century Rumpled Collar
 
@@ -79,7 +79,7 @@ The shift from verb to noun finally arrives in [George Bruce’s 1813 Edinburgh 
 
 Three years after Bruce, Sir Walter Scott lifted the word off clothing and into the human nervous system. In the May 1816 first edition of *The Antiquary*, Scott put [“Monkbarns in an unco carfuffle”](/citations/cert-13700-204/)—flustered, agitated, mentally ruffled. London’s *Augustan Review* quoted the phrase verbatim that August, spreading Scots *carfuffle* south of the border, and Jamieson’s later Supplement glossed the noun as “Tremor, agitation.”
 
-By the later nineteenth century, Scottish writers widened *carfuffle* a third time, from inner fluster to outward fuss and uproar. W. D. Latto coined *carfuflement* in 1864, and by 1887 [John Service’s *Doctor Duguid*](/citations/cert-13700-409/) used the noun for lively household and public commotion. That is the exact sense Alice Perrin dropped, without explanation or italics, into her 1907 veranda scene.
+By the later nineteenth century, Scottish writers widened *carfuffle* a third time, from inner fluster to outward fuss and uproar. W. D. Latto used *carfuflement* in 1864, and by 1887 [John Service’s *Doctor Duguid*](/citations/cert-13700-409/) used the noun for the bustle of the world. That is the exact sense Alice Perrin dropped, without explanation or italics, into her 1907 veranda scene.
 
 ## Printers, Fish, and Broken OCR
 
@@ -91,12 +91,12 @@ Newspaper scans need the same caution. On October 4, 1943, Canada’s *Edmonton 
 
 Other catalog traps were easier to clear once the actual pages were opened. One Google Books scan labeled “1808” turned out to be Jamieson’s 1825 Supplement; an Internet Archive volume listed under “1933” contained a March 1973 issue of *Newsweek*; and an “1871” serial wrapper hid post-2005 debates of the Senate of Canada.
 
-## Why *Ker-* Came Later—and What Irish Doesn’t Have
+## The missing Irish phrase
 
-Sorting the word’s opening syllable separates timing from guesswork. Popular accounts often suggest American echoic *ker-* (as in *kerplunk* or *kersplash*) invented *kerfuffle*, or claim it borrows an Irish phrase *cior thual* meaning “confusion.”
+Another explanation for the word seemed to disappear when we opened two old Irish dictionaries. We were looking for *cior thual*, a phrase sometimes offered as the source of *kerfuffle*. The pages we checked in O’Reilly and [Dinneen](/citations/cert-13700-314/) gave us a comb. Where was the confusion?
 
-Primary lexicons knock down both claims as origin stories. Richard H. Thornton’s 1912 *An American Glossary* shows comic American [*ker-* and *che-* formations appearing only from 1836 to 1848](/citations/cert-13700-417/)—more than 250 years too late to have coined sixteenth-century Scots *curfufled*. And neither Edward O’Reilly’s 1864 *Irish-English Dictionary* nor [Patrick Dinneen’s 1904 *Irish-English Dictionary*](/citations/cert-13700-314/) records any compound *cior thual* meaning confusion; in both lexicons, *cíor* means “comb.”
+It was hiding under a different spelling. Look under *cíor* in [Niall Ó Dónaill’s dictionary](/citations/cert-13700-419/) and go down to the third sense. There is *cíor thuathail*, meaning “confusion, bewilderment.” One example describes children leaving someone at their wits’ end. Mr. Chandler might have appreciated it.
 
-What *does* fit the sixteenth-century map is a two-stage history. First, Scots speakers prefixed intensive *car-* or *cur-*—also seen in Scots *carfuddle* (“to rumple”) and *carfumish*, and plausibly connected to Scottish Gaelic *car* (“a turn, twist; wrong, awry”), a comparison already noted in Joseph Wright’s 1898 *English Dialect Dictionary*—onto the older Scots verb *fuffle* (“to dishevel”). Second, once unstressed opening vowels blurred into *kafuffle* and *cafuffle* around 1900, twentieth-century speakers reshaped the spelling on the familiar comic pattern of *ker-*.
+The harder question is how the expression would have reached Scots. We have no early record of that journey. Scots already had *fuffle*, to dishevel, and a prefix *car-* or *cur-* that may be related to Gaelic *car*, a turn or twist. And although [American comic words](/citations/cert-13700-417/) such as *kerplunk* came centuries too late to explain the Scots verb, their sound may have helped the modern spelling stick.
 
-What remains open is modest and specific: no sixteenth-century bilingual text catches a Scots speaker first attaching *car-* to *fuffle*, and the 1903 London edition of Perrin’s *The Stronger Claim* still waits for a page check. Even without those, the printed trail is plain—from a bishop’s rumpled ruff, to a Scottish antiquary’s nerves, to a shrieking parrot on a 1907 veranda.
+There’s one more place to look. If Perrin put *kafuffle* in the first edition of *The Stronger Claim*, she used it four years before the parrot took flight. For now, the bird on the veranda has the earliest dated *kafuffle* we can show you.

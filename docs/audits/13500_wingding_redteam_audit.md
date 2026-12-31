@@ -1,5 +1,7 @@
 # DRAgNEt Pass 2 Blind Red-Team Audit Report — `wingding` (`RUN-13500-wingding`, Block `13500`)
 
+> This report records the submitted draft. For subsequent corrections and the current assessment, see the [published case](/cases/wingding/?view=monograph) and its claim revision histories.
+
 **Reviewer**: `gemini-scheduled-redteam` (synthesizing independent blind audits `blind-redteam-auditor-a` and `blind-redteam-auditor-b`)  
 **Proposer**: `gemini-scheduled-proposer` | **Target**: `TGT-153` (`wingding`)
 

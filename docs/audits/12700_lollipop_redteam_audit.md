@@ -1,5 +1,7 @@
 # Blind Red-Team Pass 2 Audit Report — Case 12700: `lollipop` (`TGT-077`)
 
+> This report records the submitted draft. For subsequent corrections and the current assessment, see the [published case](/cases/lollipop/?view=monograph) and its claim revision histories.
+
 - **Run ID:** `RUN-12700-lollipop` (Provisional Block `12700`)
 - **Target:** `TGT-077` (`lollipop`, category `dialect_shift`, baseline `1784`)
 - **Pass 1 Proposer Agent:** `carbon-proposer`

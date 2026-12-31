@@ -30,7 +30,7 @@ export const collections: CollectionSpec[] = [
     slug: 'making-a-racket',
     title: 'Making a racket',
     intro: 'A drenched squire, a crowd on its way to water and a remarkably orderly evening in Boston. Listen for the words writers chose when they tried to put a noise on paper.',
-    stories: ['hullabaloo', 'hubbub', 'rumpus', 'rowdy', 'havoc', 'tantrum', 'dander'],
+    stories: ['hullabaloo', 'hubbub', 'kerfuffle', 'rumpus', 'wingding', 'rowdy', 'havoc', 'tantrum', 'dander'],
   },
   {
     slug: 'changing-careers',
@@ -66,7 +66,7 @@ export const collections: CollectionSpec[] = [
     slug: 'underworld',
     title: 'Among thieves',
     intro: 'What did a pickpocket see when he looked at a yokel? Listen in on the people who knew whom to rob, where to hide the loot and when to run.',
-    stories: ['yokel', 'grifter', 'yegg', 'hoodlum', 'hooligan', 'spiv', 'moniker', 'bloke', 'stash', 'on-the-lam', 'slum'],
+    stories: ['yokel', 'grifter', 'duffer', 'yegg', 'hoodlum', 'hooligan', 'spiv', 'moniker', 'bloke', 'wingding', 'stash', 'on-the-lam', 'slum'],
   },
   {
     slug: 'show-business',
@@ -84,7 +84,7 @@ export const collections: CollectionSpec[] = [
     slug: 'sporting-life',
     title: 'In the sporting pages',
     intro: 'Dodge a tackler, break a baseball jinx or try to read the president’s poker face. Every game has a language of its own.',
-    stories: ['juke', 'punk', 'jinx', 'cagey', 'jalopy', 'palooka', 'malarkey', 'jazz'],
+    stories: ['juke', 'punk', 'jinx', 'duffer', 'cagey', 'jalopy', 'palooka', 'malarkey', 'jazz'],
   },
   {
     slug: 'nonsense',
@@ -108,7 +108,7 @@ export const collections: CollectionSpec[] = [
     slug: 'trying-to-impress',
     title: 'Putting on airs',
     intro: 'A shoemaker, a towel all to oneself and a grand way to ask someone to cool a horse. Follow the fine line between good taste and showing off.',
-    stories: ['snob', 'highfalutin', 'persnickety', 'namby-pamby', 'banter', 'snollygoster'],
+    stories: ['snob', 'highfalutin', 'lollipop', 'persnickety', 'namby-pamby', 'banter', 'snollygoster'],
   },
   {
     slug: 'out-west',

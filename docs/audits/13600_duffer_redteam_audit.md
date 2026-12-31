@@ -1,5 +1,7 @@
 # DRAgNEt Pass 2 Blind Red-Team Audit Report — `duffer` (`TGT-158`, Block `13600`)
 
+> This report records the submitted draft. For subsequent corrections and the current assessment, see the [published case](/cases/duffer/?view=monograph) and its claim revision histories.
+
 - **Run ID**: `RUN-13600-duffer` | **Target**: `TGT-158` (`duffer`) | **Permanent Block**: `13600`
 - **Proposer Agent**: `gemini-scheduled-proposer`
 - **Pass 2 Blind Red-Team Reviewer**: `gemini-scheduled-redteam` (3 independent blind shards: `gemini-scheduled-redteam-1`, `gemini-scheduled-redteam-2`, `gemini-scheduled-redteam-3`)

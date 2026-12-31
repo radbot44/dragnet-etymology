@@ -1,13 +1,14 @@
-# OED & Green's Dictionary of Slang Submission Slips — `wingding` (`Case 13500`)
+# Wingding · Notes for lexicographers
 
-## Slip 1 — `wingding, n.` (Prison malingerer sense; −1 calendar year vs. OED Online 1927)
-- **Headword / Form**: `Wing-Ding`
+## November 1926 · A distinct agent sense
+
+Milliken’s Wing-Ding (1926) is the person who feigns sickness. Yenne’s wing-ding (1927) is the pretended illness or fit. The earlier printing documents the word in a different sense.
+
 - **Date**: November 5, 1926
 - **Source**: *The Coconino Sun* (Flagstaff, AZ), Sec. 1, p. 2, col. 4 (LoC `sn87062055/1926-11-05/ed-1/?sp=8`)
-- **Quotation**: `"Here are some of the current slang expressions of the prisons and road camps, as compiled by Milliken: ... Wing-Ding—One who feigns sickness to escape work."`
-- **Baseline Comparison**: Antedates OED Online (`1927`, H. Yenne, *American Speech* II:6, p. 281) by **1 calendar year**. (Note: Green's Dictionary of Slang already cites the Oct. 17, 1926 *Richmond Times-Dispatch* printing of this wire glossary.)
+- **Definition**: “Wing-Ding—One who feigns sickness to escape work.” (`CERT-13500-102`)
 
-## Slip 2 — `wing-ding artist, n.` (−8 years, 6 months, and 6 days vs. GDS Oct. 16, 1938)
+## Slip 1 — `wing-ding artist, n.` (−8 years, 6 months, and 6 days vs. GDS Oct. 16, 1938)
 - **Headword / Form**: `"wing ding" artists` (alongside plural `"wing dings"`)
 - **Date**: April 10, 1930
 - **Source**: O. O. McIntyre, "New York Day by Day," *New Britain Daily Herald* (New Britain, CT), p. 6, col. 6 (LoC `sn82014519/1930-04-10/ed-1/?sp=6`)

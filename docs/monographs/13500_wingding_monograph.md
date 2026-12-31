@@ -1,4 +1,5 @@
-# DRAgNEt Monograph — Case 13500: `wingding` (`TGT-153`)
+# Wingding: California Prison Road Camps, Street-Seizure Argot, and an Uncertain Origin
+
 
 ## 1. Executive Synthesis & Step 0 Prior-Art Calibration
 
@@ -6,10 +7,10 @@ Modern English speakers use *wingding* for a lively, boisterous party, yet its e
 
 Independent blind primary-scan verification yields five findings:
 
-1. **Verified 1926 Prison Road-Camp Glossary (`CLM-13500-001`)**: [*The Coconino Sun* (Flagstaff, AZ, November 5, 1926, Sec. 1, p. 2, col. 4)](https://www.loc.gov/resource/sn87062055/1926-11-05/ed-1/?sp=8) (`CERT-13500-102`) prints California prison road-camp superintendent Ben H. Milliken's slang list defining `"Wing-Ding—One who feigns sickness to escape work"`, antedating *OED Online*'s year-only 1927 baseline by **1 calendar year**.
+1. **The agent and the act** (`CLM-13500-001`). Milliken’s Wing-Ding (1926) is the person who feigns sickness. Yenne’s wing-ding (1927) is the pretended illness or fit. The earlier printing documents the word in a different sense.
 2. **Verified 1930 Compound Antedating (`CLM-13500-002`)**: O. O. McIntyre's "New York Day by Day" column in [*New Britain Daily Herald* (April 10, 1930, p. 6, col. 6)](https://www.loc.gov/resource/sn82014519/1930-04-10/ed-1/?sp=6) (`CERT-13500-104`) describes street addicts staging `"wing dings"` and coins `"wing ding" artists`, antedating *Green's Dictionary of Slang*'s October 16, 1938 *El Paso Times* baseline by **8 years, 6 months, and 6 days**.
 3. **1938 Sociological Argot Confirmation (`CLM-13500-003`)**: Alfred R. Lindesmith's open-access glossary in [*Journal of Criminal Law and Criminology* (July–August 1938, p. 277)](https://scholarlycommons.law.northwestern.edu/cgi/viewcontent.cgi?article=2801&context=jclc) (`CERT-13500-202`) documents `Wing-ding, to throw a wing-ding` alongside `to throw a twister` and `to throw a meter`.
-4. **Semantic Bleaching & Quarantined Secondary Leads (`CLM-13500-004`)**: [*The Rollins Sandspur* (January 29, 1941, p. 4, reprinting *Life* of January 24, 1941)](https://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1602&context=cfm-sandspur) (`CERT-13500-203`) glosses `wing-ding` playfully as `(hat)`, demonstrating lighthearted non-criminal generalization by 1941. Paywalled or secondary leads—*The Monroe News-Star* (October 12, 1926, `CERT-13500-101`) and *The Belleville Telescope* (October 19, 1933, `CERT-13500-201`)—are honestly quarantined pending primary-scan verification.
+4. **A gap in the history** (`CLM-13500-004`). The 1941 gloss identifies a hat. A possible 1933 banquet use predates it, and no text connects the two meanings.
 5. **Uncertain Origin & Trap B/C Disqualifications (`CLM-13500-005`, `CLM-13500-006`, `CLM-13500-007`)**: Tramp cant `Wingy` (1918, `CERT-13500-301`) and expressive `shindig` (1905, `CERT-13500-303`) predate 1926, whereas `Wings` ('cocaine', 1928, `CERT-13500-302`) and Australian `ding` ('party', October 18, 1956, `CERT-13500-304`) are later. Physical ink checks disqualify 1876 `Wu Ying Ding` (`CERT-13500-401`), 1893 `Wong Ding` (`CERT-13500-402`), 1910 `wrongdoings` (`CERT-13500-403`), and 1990 Microsoft `Wingdings` (`CERT-13500-404`).
 
 ## 2. Earliest Primary-Scan Prison Attestation (Nov. 5, 1926)
@@ -18,7 +19,7 @@ In [*The Coconino Sun* (Flagstaff, AZ, November 5, 1926, Sec. 1, p. 2, col. 4)](
 
 > Wing-Ding—One who feigns sickness to escape work.
 
-Physical inspection of the running head confirms `FRIDAY, NOVEMBER 5, 1926` (correcting an ALTO OCR error that read `1925`), corroborated by the Page 1 masthead (`VOLUME XLIV, NUMBER 2`). Paywalled NewspaperArchive index snippets for [*The Monroe News-Star* (October 12, 1926, p. 1)](https://newspaperarchive.com/monroe-news-star-oct-12-1926-p-1/) (`CERT-13500-101`) and [*The Anaconda Standard* (December 19, 1926, p. 55)](https://newspaperarchive.com/anaconda-standard-dec-19-1926-p-55/) (`CERT-13500-103`) show the same syndicated list circulating across Western and Southern papers in autumn 1926, though neither paywalled scan could be inspected visually.
+The printed heading gives Friday, November 5, 1926. Milliken’s Wing-Ding (1926) is the person who feigns sickness. Yenne’s wing-ding (1927) is the pretended illness or fit. The earlier printing documents the word in a different sense. Green’s records the syndicated glossary on October 17. The possible October 12 Monroe printing (`CERT-13500-101`) still needs inspection.
 
 ## 3. Narcotics Underworld Argot & 'Wing Ding Artist' (Apr. 10, 1930)
 
@@ -28,9 +29,9 @@ Within four years of Milliken's road-camp glossary, the term was established in 
 
 This verified public-domain scan advances *Green's Dictionary of Slang*'s October 16, 1938 *El Paso Times* anchor for `wing-ding artist` by **8 years, 6 months, and 6 days**, and precedes *Merriam-Webster Wordplay*'s April 12, 1930 *North Adams Transcript* reprint by two days. Eight years later, sociologist Alfred R. Lindesmith confirmed the same underworld idiom in [*Journal of Criminal Law and Criminology* (Vol. 29, No. 2, July–August 1938, p. 277)](https://scholarlycommons.law.northwestern.edu/cgi/viewcontent.cgi?article=2801&context=jclc) (`CERT-13500-202`), defining `Wing-ding, to throw a wing-ding` alongside `to throw a twister` and `to throw a meter`.
 
-## 4. Semantic Bleaching & the Unverified 1933 Party Lead
+## 4. Did the party come before the hat?
 
-By January 1941, *wing-ding* had crossed into lighthearted teenage slang: [*The Rollins Sandspur* (January 29, 1941, p. 4, reprinting *Life* of January 24, 1941)](https://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1602&context=cfm-sandspur) (`CERT-13500-203`) glosses `"Slipping on her wing-ding (hat)"`. Catalog metadata for the 1944 Army Air Forces unit newsletter [*The Wing-Ding*](https://repository.digital.georgetown.edu/handle/10822/1102635) (`CERT-13500-204`) and British Pathé's late-1940s charity gala film [*Air Force: Operation Wingding*](https://www.youtube.com/watch?v=PwOVd01Rpqs) (`CERT-13500-205`) reflect wartime and postwar mainstream currency. Although [*Merriam-Webster Wordplay*](https://www.merriam-webster.com/wordplay/word-history-festive-gatherings) quotes *The Belleville Telescope* (Kansas, October 19, 1933, `"annual whingding and commander's banquet"`, `CERT-13500-201`), the original Kansas newspaper page remains behind a commercial paywall without page or column confirmation and is therefore not promoted as a primary-verified antedating.
+The *Rollins Sandspur* reprinted a joke about a wing-ding worn on the head (`CERT-13500-203`). The 1941 gloss identifies a hat. A possible 1933 banquet use predates it, and no text connects the two meanings. The *Belleville Telescope* lead (`CERT-13500-201`) remains provisional. The newsletter and film titles (`CERT-13500-204`, `CERT-13500-205`) give no secure definition. The 1949 *Saturday Evening Post* example supplies an established party use.
 
 ## 5. Uncertain Etymology: Tramp Cant, Expressive Templates & Chronological Constraints
 
