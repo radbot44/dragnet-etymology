@@ -27,6 +27,7 @@ export interface CitationRecord {
   page_and_column: string;
   verbatim_quote: string;
   masthead_date_verified: boolean;
+  source_check?: Record<string, unknown>;
   catalog_year: number | string | null;
   masthead_year: number | string | null;
   reprint_of?: string | null;

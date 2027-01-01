@@ -75,6 +75,8 @@ This repository powers **DRAgNEt** (**Deep Research Agent Network for Etymology*
 
 `scripts/validate-site.mjs`, `scripts/validate_submission.py`, `scripts/validate-claims.mjs`, and `scripts/validate_claims.py` block builds and releases if any of the following rules are violated:
 
+Follow [source checks before freezing](docs/review-workflow.md#source-checks-before-freezing) for new or re-sourced verified evidence. Check the final URLs and images before recording reviews.
+
 1. **Zero Private Workspace Leaks:** Never commit private cloud-drive URLs or URI schemes, raw cloud folder/file IDs, internal container workspace paths, or session identifiers anywhere in the repository.
 2. **Single Source of Truth for Dynamic Counts & Staleness:** Never hardcode citation or claim counts in Markdown frontmatter or docs (`src/lib/ledgers.ts` and `src/lib/claims.ts` compute all counts, citation-to-claim backlinks, and topological order dynamically at build time), and **never** serialize `is_stale` to disk in `public/claims/*.json` (staleness is computed dynamically from SHA-256 fingerprints).
 3. **Orthogonal Citation Record Type vs. 4-Level Verification (`public/ledgers/*.json`):**

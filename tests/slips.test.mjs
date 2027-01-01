@@ -9,7 +9,7 @@ import { esc, renderWitnesses } from '../src/lib/slipPresentation.ts';
 import { relatedSlips } from '../src/lib/relatedSlips.ts';
 import { comparisonLabel, selectSlips } from '../src/lib/slipExplorer.ts';
 import { checkSlipResearch, validateSlips } from '../scripts/validate-slips.mjs';
-import { validateClaims } from '../scripts/validate-claims.mjs';
+import { canonicalJson, sha256Hex, validateClaims } from '../scripts/validate-claims.mjs';
 import { validateSite } from '../scripts/validate-site.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -21,8 +21,16 @@ const bySlug = slug => catalog.slips.find(row => row.slug === slug);
 test('intake binds dated comparisons to the specific entry, witness and independent review', () => {
   const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/slips/packs/pack-20400.json'), 'utf8'));
   const original = pack.entries.find(e => e.slug === 'wrist-watch');
+  original.citations[0].source_check = {
+    url: original.citations[0].source_url, locator:'p. 2', locator_kind:'page',
+    printed_year:1888, excerpt:'now wear wrist watches.',
+  };
   assert.match(checkSlipResearch(original, { submission: true }).join(' '), /review_checks.comparison/);
   for (const review of original.claims[0].reviews) {
+    review.slip_context_fingerprint_at_review = sha256Hex(canonicalJson([
+      original.headword, original.pos, original.sense_gloss, original.prior_art_baselines,
+      original.citations, original.claims[0].revision_history.at(-1),
+    ]));
     review.review_checks = { comparison: {
       citation: original.claims[0].antedating_baseline.advancing_citation_ref,
       witness_pos: 'noun', baseline_pos: 'noun', witness_sense: 'wristwatch', baseline_sense: 'wristwatch',
@@ -36,6 +44,8 @@ test('intake binds dated comparisons to the specific entry, witness and independ
     change(e, c, c.antedating_baseline, c.reviews.at(-1));
     assert.match(checkSlipResearch(e, { submission: true }).join(' '), reason);
   };
+  rejects(e => { delete e.citations[0].source_check; }, /supply source_check/);
+  rejects(e => { e.citations[0].masthead_date_verified = 'false'; }, /JSON boolean/);
   rejects(e => { e.prior_art_baselines.mw.baseline_date = 'unindexed'; }, /comparison disagrees/);
   rejects(e => { e.pos = 'adjective'; }, /slip part of speech/);
   rejects(e => { e.prior_art_baselines.mw.url = 'https://www.oed.com/dictionary/wrist-watch_n'; }, /named dictionary/);

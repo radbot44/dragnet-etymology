@@ -34,6 +34,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from source_checks import printed_date_verified
 from typing import Any, Dict, List, Optional, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -287,7 +288,7 @@ def build_migration(
                 f"{sql_lit(c['record_type'])}, {sql_lit(c.get('record_subtype'))}, "
                 f"{sql_lit(c['verification_level'])}, {sql_lit(c.get('publication_year'))}, "
                 f"{sql_lit(c.get('sort_date', '9999-99-99'))}, {sql_lit(c.get('source_url', ''))}, "
-                f"{sql_lit(bool(c.get('masthead_date_verified')))}, {sql_lit(hosted)}, "
+                f"{sql_lit(printed_date_verified(c))}, {sql_lit(hosted)}, "
                 f"{sql_lit(scan_bytes)}, {sql_lit(scan_sha)}, "
                 f"{sql_lit(json.dumps(c, ensure_ascii=False))}, {sql_lit(ts)}"
                 ");"

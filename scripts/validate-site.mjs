@@ -23,6 +23,7 @@
 
 import * as claimDesk from '../src/lib/claimEditorial.mjs';
 import * as citationDesk from '../src/lib/citationEditorial.mjs';
+import { caseSourceIssues } from '../src/lib/publicationChecks.mjs';
 import { validateArticleMarkdown } from './article-validation.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -411,6 +412,21 @@ export function validateSite(rootDir = ROOT) {
     }
 
     const lSlug = path.basename(lf, '.json');
+    const checkedSources = data.citations.some(c => c.source_check !== undefined);
+    const docs = {};
+    if (checkedSources) {
+      const block = /^Case (\d+)$/.exec(data.case_number)?.[1];
+      for (const [name,file] of Object.entries({
+        'case.md': path.join(casesDir, lSlug + '.md'),
+        'article.md': path.join(articlesDir, lSlug + '.md'),
+        'monograph.md': path.join(rootDir, 'docs/monographs', block + '_' + lSlug + '_monograph.md'),
+        'oed_slips.md': path.join(rootDir, 'docs/oed-slips', lSlug + '.md'),
+        'audit_report.md': path.join(rootDir, 'docs/audits', block + '_' + lSlug + '_redteam_audit.md'),
+      })) if (fs.existsSync(file)) docs[name] = fs.readFileSync(file,'utf8');
+    }
+    const claimsFile = path.join(claimsDir,lf);
+    const rawClaims = checkedSources && fs.existsSync(claimsFile) ? fs.readFileSync(claimsFile,'utf8') : null;
+    errors.push(...caseSourceIssues(data.citations,rawClaims,docs,false).map(issue => lf + ': ' + issue));
     ledgerMap.set(lSlug, seenIds);
     ledgerRecordsBySlug.set(lSlug, recordMap);
     totalCitations += seenIds.size;

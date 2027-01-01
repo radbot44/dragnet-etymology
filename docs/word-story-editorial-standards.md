@@ -5,7 +5,7 @@ A Word Story gives a curious reader a reason to look at the original page. The m
 ## Daily handoff
 
 1. Pass 1 gathers candidates and the dossier. Keep the proposed explanation away from the blind reviewers.
-2. Pass 2 checks the scans and mastheads before unblinding. The coordinator reconciles corrections and locks the ledger, claim graph, plates and Case File for one word.
+2. Pass 2 checks the scans and mastheads before unblinding and records [source observations](review-workflow.md#source-checks-before-freezing) before freezing. The coordinator reconciles corrections and locks the ledger, claim graph, plates and Case File for one word.
 3. A dedicated writer works from that packet. Give the writer the actual plates, the verified transcriptions and the limits of each active claim. Send missing or conflicting evidence back to Pass 2.
 4. A fresh Pass 3 reviewer checks the Case File, full monograph and story against the locked evidence, without new research. Record the offending passage and source for each finding. Return prose changes to the writer. Recheck the revised files and reopen evidence review if a source changes.
 5. Release the approved story in the same final bundle as the case. Follow [the packaging instructions](article-view-architecture.md#daily-case-publication). Keep the separate backfill route for articles about already published cases.

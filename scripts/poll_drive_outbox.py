@@ -30,6 +30,7 @@ import time
 import urllib.parse
 import zipfile
 from pathlib import Path
+from source_checks import printed_date_verified, validate_sources
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple, TypeVar
 
 
@@ -317,7 +318,7 @@ def normalize_citation_for_worker(raw: Dict[str, Any], role: str) -> Dict[str, A
     c["page_and_column"] = str(pg).strip()
 
     c["verbatim_quote"] = str(raw.get("verbatim_quote") or "")
-    c["masthead_date_verified"] = bool(raw.get("masthead_date_verified"))
+    c["masthead_date_verified"] = printed_date_verified(raw)
     c["catalog_year"] = raw.get("catalog_year", None)
     c["masthead_year"] = raw.get("masthead_year", None)
     c["linguistic_note"] = str(raw.get("linguistic_note") or "")
@@ -1207,6 +1208,9 @@ def process_local_bundle(
                 "Bundle citation verification floor failed: Pass 2 STAGE_B_PACK_READY attestation record(s) still marked "
                 f"verification_level='discovered': {', '.join(disc_attestations)}"
             )
+
+    final = stage == "pass2" and planned_next_status == "STAGE_B_PACK_READY"
+    validate_sources(citations=citations, artifacts=texts if final else None, required=stage == "pass2")
 
     # Only inherited plates require a read-only brief before local validation.
     needs_prior = (has_article or reviewed) and any(

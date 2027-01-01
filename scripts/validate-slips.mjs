@@ -24,6 +24,7 @@
  */
 
 import fs from 'node:fs';
+import { publicationIssues, authorityGroup, checkDictionary } from '../src/lib/sourceChecks.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { reviewIssues, scholarlyIssues } from '../src/lib/reviewPolicy.mjs';
@@ -158,16 +159,6 @@ function scanSlipNodeForLeaks(node, pathLabel, fileLabel, errors, parentKey = ''
   }
 }
 
-// The baseline's named source is authoritative. Pack keys can be historical
-// placeholders, and notes after a semicolon can discuss a different dictionary.
-function authorityGroup(authority) {
-  const name = String(authority).split(';')[0].trim();
-  const oed = /^oed(?:\d+)?\b|^oxford english dictionary\b/i.test(name);
-  const mw = /^merriam[- ]webster\b|^m-w\b/i.test(name);
-  if (oed && /[&/]\s*(?:merriam[- ]webster|m-w)\b/i.test(name)) return 'both';
-  return oed ? 'oed' : mw ? 'mw' : 'other';
-}
-
 function dateMatches(prior, ab) {
   const normalize = date => ab.baseline_date_precision === 'circa'
     ? String(date).replace(/^c\.\s*/, '') : date;
@@ -178,33 +169,11 @@ function versionSpecified(value) {
   return isNonEmptyString(value) && !/^(?:unknown|unspecified|latest|none|n\/a|default|placeholder)$/i.test(value.trim());
 }
 
-function checkDictionary(b, label, errors, comparison = false) {
-  const group = authorityGroup(b.authority);
-  const url = URL.canParse(b.url) ? new URL(b.url) : null;
-  if (!url || url.protocol !== 'https:' || url.username || url.password) {
-    errors.push(label + ': invalid dictionary URL');
-    return;
-  }
-  const host = { oed: 'oed.com', mw: 'merriam-webster.com' }[group];
-  if (group === 'both' || (host && url.hostname.replace(/^www\./, '') !== host)) {
-    errors.push(label + ': provide one URL matching each named dictionary');
-  }
-  if (host && url.pathname.startsWith('/dictionary/')) {
-    const key = text => text.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]/gu, '');
-    let target;
-    try { target = decodeURIComponent(url.pathname.slice(12)).split('_')[0]; } catch { target = ''; }
-    if (!target || key(target) !== key(String(b.entry).split(',')[0])) {
-      errors.push(label + ': dictionary URL does not identify the supplied entry');
-    }
-  } else if (host && comparison) {
-    errors.push(label + ': a dictionary comparison requires the entry URL, not a search page');
-  }
-}
-
 export function checkSlipResearch(entry, { submission = false } = {}) {
   const errors = [];
   const claims = Array.isArray(entry.claims) ? entry.claims.filter(c => c?.lifecycle_status === 'active') : [];
   const prior = Object.values(entry.prior_art_baselines ?? {}).filter(Boolean);
+  errors.push(...publicationIssues({citations: entry.citations ?? [], claims, slip: entry, required: submission}));
   const strict = submission || claims.some(c => Array.isArray(c.revision_history) &&
     c.revision_history.some(r => r?.model_version || r?.prompt_version));
   if (!claims.length && entry.status === 'published_slip') errors.push('missing active claim');
@@ -281,7 +250,7 @@ export function checkSlipResearch(entry, { submission = false } = {}) {
     if (ab.inspection_mode !== 'directly_inspected' || !ab.entry_and_sense?.startsWith(source.entry) ||
         !sense || ab.edition_or_revision !== source.edition_or_revision)
       fail('provide the directly inspected edition, exact entry and sense');
-    if (cit?.record_type !== 'attestation' || !cit.masthead_date_verified ||
+    if (cit?.record_type !== 'attestation' || cit.masthead_date_verified !== true ||
         !c.evidence?.some(e => e.ref === cit.id && e.relationship === 'supports'))
       fail('comparison requires a supporting dated attestation');
     const advance = computeChronologicalAdvance(ab.attested_date, ab.attested_date_precision,

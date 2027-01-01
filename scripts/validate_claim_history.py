@@ -95,15 +95,22 @@ def main(base):
             return [c for e in doc["entries"] if isinstance(e, dict) for c in (e.get("claims") or [])]
         return doc.get("claims", [])
 
-    for path in git("diff", "--no-renames", "--name-only", base, "--", "public/claims", "public/slips/packs").splitlines():
+    for path in git("diff", "--no-renames", "--name-only", base, "--", "public/claims", "public/slips/packs", "public/ledgers").splitlines():
         if not path.endswith(".json"):
             continue
-        old = []
+        old = {}
         if git("ls-tree", "--name-only", base, "--", path).strip():
-            old = extract_claims(json.loads(git("show", f"{base}:{path}")))
+            old = json.loads(git("show", f"{base}:{path}"))
         file = root / path
-        new = extract_claims(json.loads(file.read_text(encoding="utf-8"))) if file.exists() else []
-        errors.extend(compare(old, new, path))
+        new = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+        if not path.startswith("public/claims/"):
+            from source_checks import validate_changed_sources
+            try:
+                validate_changed_sources(old, new)
+            except ValueError as exc:
+                errors.append(f"{path}: {exc}")
+        if not path.startswith("public/ledgers/"):
+            errors.extend(compare(extract_claims(old), extract_claims(new), path))
     if errors:
         raise SystemExit("\n".join(errors))
 

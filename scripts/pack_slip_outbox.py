@@ -17,6 +17,7 @@ import tempfile
 import time
 import zipfile
 from pathlib import Path
+from source_checks import printed_date_verified, validate_sources
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 MAX_WEBP_BYTES = 5 * 1024 * 1024
@@ -164,7 +165,7 @@ def validate_candidate_entries_offline(
             if not quote:
                 raise ValueError(f"{slug}/{cid}: verbatim_quote must be a nonempty excerpt.")
             if rtype == "attestation" and pub_yr <= 1930:
-                if not cit.get("masthead_date_verified"):
+                if not printed_date_verified(cit):
                     raise ValueError(f"{slug}/{cid}: published_slip attestation requires masthead_date_verified=true.")
                 cand_files = list(scans_dir.glob(f"{cid}.webp")) + list(scans_dir.glob(f"{cid}.*.webp"))
                 if len(cand_files) != 1:
@@ -215,6 +216,7 @@ def validate_candidate_entries_offline(
                     reviewer = str(rev.get("reviewer_id") or "").strip().lower()
                     if rev.get("reviewer_kind") == "independent_agent" and author and author == reviewer:
                         raise ValueError(f"{slug}/{clm_id}: independent_agent reviewer '{reviewer}' must differ from author '{author}'.")
+    validate_sources(entries=entries)
     if not draft:
         _validate_submission(entries, needed_scans)
     return needed_scans

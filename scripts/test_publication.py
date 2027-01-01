@@ -11,11 +11,36 @@ from zipfile import ZipFile
 import unittest
 from unittest.mock import Mock, patch
 
-from poll_drive_outbox import McpBatchClient, configured_folder, process_local_bundle
+from poll_drive_outbox import normalize_citation_for_worker, McpBatchClient, configured_folder, process_local_bundle
 from validate_claim_history import compare
 
 
 class PublicationTests(unittest.TestCase):
+    def test_date_verification_is_never_coerced(self):
+        packer = importlib.import_module("10_dragnet_batch_sync")
+        for normalize in [packer.normalize_citation_for_astro, normalize_citation_for_worker]:
+            for bad in ["false", "true", "0", 0, 1, None, [], {}]:
+                with self.subTest(value=bad, normalizer=normalize.__name__):
+                    with self.assertRaisesRegex(ValueError, "JSON boolean"):
+                        normalize({"masthead_date_verified": bad}, "redteam")
+            for value in [True, False]:
+                c = normalize({"masthead_date_verified": value}, "redteam")
+                self.assertIs(c["masthead_date_verified"], value)
+
+
+    def test_source_checks_apply_to_new_and_changed_records_without_backfill(self):
+        from source_checks import validate_changed_sources
+        c = {"id": "CERT-9100-001", "record_type": "attestation", "verification_level": "agent_verified",
+             "source_url": "https://example.org/1888", "masthead_date_verified": True}
+        legacy = {"citations": [c]}
+        validate_changed_sources(legacy, legacy)
+        for changed in [{"citations": [dict(c, source_url="https://example.org/1889")]},
+                        {"entries": [{"citations": [dict(c, id="CERT-9100-002")]}]}]:
+            with self.assertRaisesRegex(ValueError, "supply source_check"):
+                validate_changed_sources(legacy, changed)
+        with self.assertRaisesRegex(ValueError, "cannot strip"):
+            validate_changed_sources({"citations": [dict(c, source_check={})]}, legacy)
+
     def test_scheduled_folder_selection_and_standalone_lookup(self):
         drive = Mock()
         with patch.dict("os.environ", {"DRAGNET_PROCESSED_FOLDER_ID": "configured"}):
@@ -383,6 +408,8 @@ class PublicationTests(unittest.TestCase):
                     "short_gloss": "Early songster witness.",
                     "source_publication": "Glasgow Shamrock",
                     "source_url": "https://example.test/shamrock",
+                    "source_check": {"url": "https://example.test/shamrock", "locator": "p. 12",
+                                     "locator_kind": "page", "printed_year": 1830, "excerpt": "A full diplomatic transcription"},
                     "page_and_column": "p. 12",
                     "verbatim_quote": "A full diplomatic transcription exceeding forty characters on the scan.",
                     "scan": {"hosted_path": f"/scans/canoodle/{cid_in}.webp"},
@@ -831,7 +858,7 @@ earliestKnownAttestation:
   year: 1920
   source: 'Oxford English Dictionary Online'
   citedIn: 'OED Online'
-  url: 'https://example.test/baseline/testword'
+  url: 'https://www.oed.com/dictionary/testword_n'
   certId: 'CERT-9100-102'
 earliestNewDiscovery:
   form: 'testword'
@@ -905,6 +932,9 @@ Look closely at the [column](/citations/cert-9100-101/).
                     "source_publication": "Test Gazette",
                     "source_archive": "Internet Archive",
                     "source_url": "https://example.test/archive/testgazette1888",
+                    "source_check": {"url": "https://example.test/archive/testgazette1888",
+                                     "locator": "p. 2, col. 1", "locator_kind": "page", "printed_year": 1888,
+                                     "excerpt": "the remarkable testword printed clearly"},
                     "page_and_column": "p. 2, col. 1",
                     "verbatim_quote": "They observed the remarkable testword printed clearly in the morning column.",
                     "linguistic_note": "Matches target noun sense.",
@@ -930,7 +960,11 @@ Look closely at the [column](/citations/cert-9100-101/).
                     "short_gloss": "OED baseline entry",
                     "source_publication": "Oxford English Dictionary Online",
                     "source_archive": "OED Online",
-                    "source_url": "https://example.test/baseline/testword",
+                    "source_url": "https://www.oed.com/dictionary/testword_n",
+                    "source_check": {"url": "https://www.oed.com/dictionary/testword_n",
+                                     "locator_kind": "entry", "locator": "s.v. testword, n.",
+                                     "printed_year": 1920, "dictionary": "OED", "edition": "OED Online",
+                                     "excerpt": "OED Online baseline entry"},
                     "page_and_column": "s.v. testword, n.",
                     "verbatim_quote": "OED Online baseline entry opening the noun sense at 1920.",
                     "linguistic_note": "Prior-art dictionary baseline.",
@@ -1121,6 +1155,7 @@ Look closely at the [column](/citations/cert-9100-101/).
 
             for bad, reason in [
                 ("", "Empty article"),
+                (article + "\nSee [p. 99](/citations/cert-9100-101/).", "conflicts with inspected page"),
                 (article.replace("atAGlanceStrip:", "wrongKey:"), "atAGlanceStrip"),
                 (article.replace("CLM-9100-001", "CLM-9100-999"), "claimRefs"),
                 (article.replace("cert-9100-102", "cert-9100-999"), "cert-9100-999"),

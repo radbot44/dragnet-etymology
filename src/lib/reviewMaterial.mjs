@@ -58,7 +58,9 @@ export function citationMaterial(citation, fileSha256) {
     source_url: normalizeText(String(citation.source_url ?? '')),
     page_and_column: normalizeText(String(citation.page_and_column ?? '')),
     verbatim_quote: normalizeText(String(citation.verbatim_quote ?? '')),
-    masthead_date_verified: Boolean(citation.masthead_date_verified),
+    masthead_date_verified: citation.masthead_date_verified === true,
+    // Existing frozen ledgers predate this attestation. A new one is material.
+    ...(citation.source_check === undefined ? {} : {source_check: citation.source_check}),
     catalog_year: citation.catalog_year == null ? null : normalizeText(String(citation.catalog_year)),
     masthead_year:
       citation.masthead_year == null ? null : normalizeText(String(citation.masthead_year)),

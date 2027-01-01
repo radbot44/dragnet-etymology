@@ -32,6 +32,10 @@ class SlipIntake(unittest.TestCase):
         self.source = self.base / "source.json"
         pack = load(ROOT / "public/slips/packs/pack-20400.json")
         entry = next(e for e in pack["entries"] if e["slug"] == "wrist-watch")
+        entry["citations"][0]["source_check"] = {
+            "url": entry["citations"][0]["source_url"], "locator": "p. 2", "locator_kind": "page",
+            "printed_year": 1888, "excerpt": "now wear wrist watches.",
+        }
         claim = entry["claims"][0]
         author = claim["revision_history"][-1]
         author.update(revision=1, summary="Test draft")
@@ -86,6 +90,7 @@ class SlipIntake(unittest.TestCase):
         shutil.copyfile(ROOT / "src/lib/scan-fingerprints.mjs", self.repo / "src/lib/scan-fingerprints.mjs")
         shutil.copyfile(ROOT / "src/lib/evidenceMentions.mjs", self.repo / "src/lib/evidenceMentions.mjs")
         shutil.copyfile(ROOT / "src/lib/reviewPolicy.mjs", self.repo / "src/lib/reviewPolicy.mjs")
+        shutil.copyfile(ROOT / "src/lib/sourceChecks.mjs", self.repo / "src/lib/sourceChecks.mjs")
         shutil.copyfile(ROOT / "src/lib/reviewMaterial.mjs", self.repo / "src/lib/reviewMaterial.mjs")
         (self.repo / "scripts/validate-site.mjs").write_text("import './validate-claims.mjs';")
         def upload(pack, cid, year, image):

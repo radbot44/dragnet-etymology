@@ -24,6 +24,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import validate_claims  # noqa: E402
+from source_checks import printed_date_verified
 
 try:
     import yaml  # type: ignore
@@ -416,6 +417,10 @@ def validate_ledger(
         if records_out is not None:
             records_out[cid] = c
 
+        try:
+            printed_date_verified(c)
+        except ValueError as exc:
+            errors.append(f"{ledger_path.name}: {exc}")
         rt = c.get("record_type")
         if rt not in VALID_RECORD_TYPES:
             errors.append(f"{ledger_path.name} [{cid}]: Invalid record_type {rt!r}")
@@ -476,7 +481,7 @@ def validate_ledger(
                     errors.append(f"{ledger_path.name} [{cid}]: R2-hosted scan {hosted} exceeds 5 MB ({sz} bytes)")
             else:
                 errors.append(f"{ledger_path.name} [{cid}]: Missing hosted scan file {hosted} (not in public/scans/, r2-scan-manifest.json, or r2-scan-manifests/)")
-            if isinstance(pub_yr, int) and pub_yr > 1930 and not scan.get("rights_cleared"):
+            if isinstance(pub_yr, int) and pub_yr > 1930 and scan.get("rights_cleared") is not True:
                 errors.append(
                     f"{ledger_path.name} [{cid}]: Work published in {pub_yr} (> 1930) may not bundle hosted scan {hosted} without explicit rights_cleared=true"
                 )

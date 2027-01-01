@@ -14,6 +14,8 @@
  *                       (Contents: Read & write, Pull requests: Read & write)
  */
 
+import { sourceIssues } from '../src/lib/sourceChecks.mjs';
+import { caseSourceIssues } from '../src/lib/publicationChecks.mjs';
 import { verifyRunReviews } from './review-snapshots.mjs';
 import { actorKey } from '../src/lib/reviewPolicy.mjs';
 import { ASSIGNMENT_TOOLS, dispatchAssignmentTool } from './agent-assignments.ts';
@@ -122,6 +124,7 @@ export interface CitationInput {
   page_and_column: string;
   verbatim_quote: string;
   masthead_date_verified: boolean;
+  source_check?: Record<string, unknown>;
   catalog_year?: number | string | null;
   masthead_year?: number | string | null;
   linguistic_note?: string;
@@ -644,6 +647,7 @@ async function validateCitationForUpsert(
     verification_level: role === 'proposer' ? 'discovered' : raw.verification_level,
   };
 
+  errors.push(...sourceIssues(c, role !== 'proposer'));
   if (!c.id || !/^CERT-\d{3,}-\d{3}[A-Za-z]?$/.test(c.id)) {
     errors.push(`Invalid citation id '${c.id}' (expected CERT-<block>-<seq>, e.g. CERT-10300-107).`);
   }
@@ -670,9 +674,6 @@ async function validateCitationForUpsert(
     errors.push(`${c.id}: ${c.record_type} requires an https:// source_url.`);
   }
   if (c.record_type === 'attestation' && c.verification_level !== 'discovered') {
-    if (!c.masthead_date_verified) {
-      errors.push(`${c.id}: Promoted attestation requires masthead_date_verified=true (Trap A gate).`);
-    }
     if ((c.verbatim_quote || '').trim().length < 40) {
       errors.push(`${c.id}: Promoted attestation requires verbatim_quote >= 40 characters.`);
     }
@@ -836,6 +837,7 @@ async function opGetTargetBrief(env: Env, slugOrId: string, opts: { blind_audit?
          json_extract(record_json, '$.catalog_year') AS catalog_year,
          json_extract(record_json, '$.masthead_year') AS masthead_year,
          masthead_date_verified,
+         json_extract(record_json, '$.source_check') AS source_check,
          json_extract(record_json, '$.short_gloss') AS short_gloss,
          json_extract(record_json, '$.source_publication') AS source_publication,
          json_extract(record_json, '$.source_archive') AS source_archive,
@@ -849,7 +851,7 @@ async function opGetTargetBrief(env: Env, slugOrId: string, opts: { blind_audit?
 
   const existingCites = await env.DB.prepare(citeSelectSql)
     .bind(target.target_id)
-    .all();
+    .all<Record<string, unknown>>();
 
   const runSelectSql = blindAudit
     ? `SELECT run_id, block_number, status, proposer_agent, redteam_agent, pr_url, updated_at
@@ -918,7 +920,11 @@ async function opGetTargetBrief(env: Env, slugOrId: string, opts: { blind_audit?
         'Cross-check target.prior_audit_context and existing_citations so previously killed OCR/masthead mirages (Traps A-D) are not resurrected.',
       ],
     },
-    existing_citations: existingCites.results,
+    existing_citations: existingCites.results.map(row => ({
+      ...row,
+      masthead_date_verified: row.masthead_date_verified === 1,
+      source_check: typeof row.source_check === 'string' ? JSON.parse(row.source_check) : undefined,
+    })),
     latest_run: latestRun ?? null,
     operating_constitution: DRAGNET_CONSTITUTION,
   };
@@ -1636,6 +1642,15 @@ async function opSaveRunArtifactsAndAdvance(
     if (article != null && params.next_status === 'STAGE_B_PACK_READY') {
       mdErrs.push(...validateRunArticle(article, slug, citeRows.results, params.claims_json ?? run.claims_json));
     }
+    if (params.next_status === 'STAGE_B_PACK_READY') {
+      mdErrs.push(...caseSourceIssues(citeRows.results.map(r => JSON.parse(r.record_json)),
+        params.claims_json ?? run.claims_json, {
+          'case.md': md, 'article.md': article,
+          'monograph.md': params.monograph_markdown ?? run.monograph_markdown,
+          'oed_slips.md': params.oed_slips_markdown ?? run.oed_slips_markdown,
+          'audit_report.md': params.audit_report_markdown ?? run.audit_report_markdown,
+        }));
+    }
     if (mdErrs.length > 0) {
       throw new Error(`Run artifacts failed validation:\n- ${mdErrs.join('\n- ')}`);
     }
@@ -1834,6 +1849,10 @@ async function opOpenCasePullRequest(
   if (articleMd != null) {
     lintErrors.push(...validateRunArticle(articleMd, slug, citeRows.results, run.claims_json));
   }
+  lintErrors.push(...caseSourceIssues(citeRows.results.map(r => JSON.parse(r.record_json)), run.claims_json, {
+    'case.md': caseMd, 'article.md': articleMd, 'monograph.md': run.monograph_markdown,
+    'oed_slips.md': run.oed_slips_markdown, 'audit_report.md': run.audit_report_markdown,
+  }));
   if (lintErrors.length > 0) {
     throw new Error(`Pre-PR validation failed:\n- ${lintErrors.join('\n- ')}`);
   }
@@ -2683,6 +2702,8 @@ function buildOpenApiSpec(origin: string) {
       page_and_column: { type: 'string' },
       verbatim_quote: { type: 'string' },
       masthead_date_verified: { type: 'boolean' },
+      source_check: { type: 'object', additionalProperties: true,
+        description: 'Independent source observations per docs/review-workflow.md, required for verified attestations and hosted evidence.' },
       catalog_year: { type: 'integer', nullable: true },
       masthead_year: { type: 'integer', nullable: true },
       linguistic_note: { type: 'string' },

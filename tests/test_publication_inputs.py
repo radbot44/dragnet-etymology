@@ -70,6 +70,9 @@ class ProofTests(unittest.TestCase):
     def test_prepare_renders_before_ids_and_fingerprints(self):
         data = json.loads((ROOT / "public/slips/packs/pack-20400.json").read_bytes())
         entry = next(e for e in data["entries"] if e["slug"] == "wrist-watch")
+        citation = entry["citations"][0]
+        citation["source_check"] = dict(url=citation["source_url"], locator="p. 2", locator_kind="page",
+                                        printed_year=1888, excerpt="now wear wrist watches.")
         claim = entry["claims"][0]
         author = dict(claim["revision_history"][-1], revision=1, summary="Test draft")
         claim.update(reviews=[], revision=1, revision_history=[author], review_status="unreviewed")

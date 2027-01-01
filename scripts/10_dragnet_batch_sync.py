@@ -12,7 +12,7 @@ Subcommands:
   - pack-outbox-claim: Writes a compact .outbox.json claim/lock ticket for Google Drive.
   - pack-outbox-pass1 / pack-outbox-pass2: Offline cross-shard & Markdown validator that builds a
     self-contained .dragnet.zip archive inside ./scratch for Drive outbox ingestion.
-    With --article-md-file, use the repository checkout with Node dependencies installed.
+    Use the full checkout with Node 22 and npm ci for the shared source and article validators.
     scripts/poll_drive_outbox.py handles ingestion separately.
 """
 
@@ -33,6 +33,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
+from source_checks import printed_date_verified, validate_sources
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 try:
@@ -579,7 +580,7 @@ def normalize_citation_for_astro(raw: Dict[str, Any], role: str) -> Dict[str, An
         pg = raw.get("page_or_column") or raw.get("page_column") or raw.get("pagination") or ""
     c["page_and_column"] = str(pg).strip()
     c["verbatim_quote"] = str(raw.get("verbatim_quote") or "")
-    c["masthead_date_verified"] = bool(raw.get("masthead_date_verified"))
+    c["masthead_date_verified"] = printed_date_verified(raw)
     c["catalog_year"] = raw.get("catalog_year", None)
     c["masthead_year"] = raw.get("masthead_year", None)
     c["linguistic_note"] = str(raw.get("linguistic_note") or "")
@@ -644,7 +645,7 @@ def validate_v3_citations_and_scans(
         vlevel = "discovered" if role == "proposer" else str(c.get("verification_level") or "discovered")
         if vlevel not in VALID_VER_LEVELS:
             errors.append(f"{cid}: invalid verification_level '{vlevel}'")
-        if rtype == "attestation" and vlevel != "discovered" and not c.get("masthead_date_verified"):
+        if rtype == "attestation" and vlevel != "discovered" and c.get("masthead_date_verified") is not True:
             errors.append(f"{cid}: promoted attestation requires masthead_date_verified=true")
 
         pub_year = c.get("publication_year", c.get("year"))
@@ -676,7 +677,7 @@ def validate_v3_citations_and_scans(
             )
         else:
             hp = scan_obj.get("hosted_path")
-            if pub_year > 1930 and hp is not None and not scan_obj.get("rights_cleared"):
+            if pub_year > 1930 and hp is not None and scan_obj.get("rights_cleared") is not True:
                 errors.append(f"{cid}: post-1930 source ({pub_year}) must set scan.hosted_path = null")
             if hp is not None:
                 expected_hp = f"/scans/{case_slug}/{cid}.webp"
@@ -693,7 +694,7 @@ def validate_v3_citations_and_scans(
                 errors.append(f"{cid}: {p.name} is not a valid RIFF..WEBP image")
             if len(raw_bytes) > MAX_WEBP_BYTES:
                 errors.append(f"{cid}: WebP {p.name} exceeds 5 MB ({len(raw_bytes)} bytes)")
-            if pub_year > 1930 and not (isinstance(scan_obj, dict) and scan_obj.get("rights_cleared")):
+            if pub_year > 1930 and not (isinstance(scan_obj, dict) and scan_obj.get("rights_cleared") is True):
                 errors.append(f"{cid}: refusing to package scan for post-1930 work ({pub_year})")
 
     return errors
@@ -946,6 +947,7 @@ def pack_shard_zip(
     if errs:
         raise ValueError("Shard validation failed:\n - " + "\n - ".join(errs))
 
+    validate_sources(citations=citations, required=role_in == "redteam")
     manifest_entries: Dict[str, Dict[str, Any]] = {}
     out_zip_path.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out_zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
@@ -1095,6 +1097,7 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
 
         if any(c["case_slug"] != args.case_slug for c in citations):
             raise ValueError("Packaged citations must all belong to --case-slug.")
+        validate_sources(citations=citations, required=stage == "pass2")
         known_ids = {str(c["id"]) for c in citations}
         if args.existing_cert_ids_file and Path(args.existing_cert_ids_file).exists():
             extra = json.loads(Path(args.existing_cert_ids_file).read_text(encoding="utf-8"))
@@ -1184,6 +1187,7 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
                 raise ValueError("Claim verification floor check failed:\n - " + "\n - ".join(floor_errs))
             previous = check_publication_history(claims_payload, args.case_slug, getattr(args, "repo_dir", None))
             root = Path(args.repo_dir).resolve() if args.repo_dir else Path(__file__).resolve().parent.parent
+            validate_sources(citations=citations, artifacts=opt_payloads)
             check_frozen_bundle(opt_payloads, citations, scan_manifest, args.case_slug,
                                 args.target_id, provisional_block, root, work_dir / "final-review", previous)
 
@@ -1388,6 +1392,9 @@ def _self_test() -> int:
                 "verification_level": "agent_verified",
                 "publication_year": 1888,
                 "source_url": "https://archive.org/details/example1888/page/n10/mode/1up",
+                "source_check": {"url": "https://archive.org/details/example1888/page/n10/mode/1up",
+                                 "locator": "p. 2, col. 1", "locator_kind": "page", "scan_index": 10,
+                                 "printed_year": 1888, "excerpt": "1888 attestation of testword"},
                 "verbatim_quote": "An unmistakable 1888 attestation of testword in coherent period newsprint syntax.",
                 "masthead_date_verified": True,
                 "scan": {
@@ -1412,7 +1419,11 @@ def _self_test() -> int:
                 "verification_level": "externally_recognized",
                 "external_recognition": "OED3 baseline",
                 "publication_year": 2010,
-                "source_url": "https://example.test/dictionary/testword_n",
+                "source_url": "https://www.oed.com/dictionary/testword_n",
+                "source_check": {"url": "https://www.oed.com/dictionary/testword_n",
+                                 "locator": "s.v. testword, n.", "locator_kind": "entry",
+                                 "dictionary": "OED", "edition": "OED Online 2010", "printed_year": 2010,
+                                 "excerpt": "Modern scholarly baseline"},
                 "verbatim_quote": "Modern scholarly baseline summary over forty characters for calibration.",
                 "masthead_date_verified": True,
                 "scan": {
@@ -1478,7 +1489,7 @@ earliestKnownAttestation:
   year: 2010
   source: 'Oxford English Dictionary Online'
   citedIn: 'OED Online'
-  url: 'https://example.test/dictionary/testword_n'
+  url: 'https://www.oed.com/dictionary/testword_n'
   certId: 'CERT-9900-102'
 earliestNewDiscovery:
   form: 'testword'

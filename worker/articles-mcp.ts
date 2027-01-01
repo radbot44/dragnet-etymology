@@ -6,6 +6,7 @@
  * Word Stories (`src/content/articles/<slug>.md`) without manual `.zip` shuttles or D1 schema changes.
  */
 
+import { caseSourceIssues } from '../src/lib/publicationChecks.mjs';
 import { VERIFIED_LEVELS, activeArticleClaims, validateArticleMarkdown } from '../scripts/article-validation.mjs';
 export { validateArticleMarkdown };
 import type { Env } from './index.ts';
@@ -418,9 +419,10 @@ export async function opPublishArticles(env: Env, params: PublishArticlesParams)
       {},
       true
     );
-    const activeClaimIds = claimsRes.status === 200 && claimsRes.data?.content
-      ? activeArticleClaims(JSON.parse(decodeBase64Utf8(claimsRes.data.content)), slug)
-      : new Set<string>();
+    const claims = claimsRes.status === 200 && claimsRes.data?.content
+      ? JSON.parse(decodeBase64Utf8(claimsRes.data.content)) : null;
+    const activeClaimIds = claims ? activeArticleClaims(claims, slug) : new Set<string>();
+    allValidationErrors.push(...caseSourceIssues(ledgerData.citations, claims, { [slug + '.md']: content }, false));
     const errs = validateArticleMarkdown(content, slug, recordMap, activeClaimIds);
     allValidationErrors.push(...errs);
   }

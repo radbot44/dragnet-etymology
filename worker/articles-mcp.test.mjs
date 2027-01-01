@@ -88,6 +88,9 @@ const sampleClaims = {
       id: 'CLM-7400-001',
       short_label: '1911 Circus Stake-Puller Antedating',
       type: 'antedating',
+      antedating_baseline: { authority:'OED', inspection_mode:'directly_inspected',
+        entry_and_sense:'hootenanny, noun', edition_or_revision:'OED Online',
+        source_url_or_ref:'https://www.oed.com/dictionary/hootenanny_n' },
       assessment: 'supported',
       review_status: 'unreviewed', reviews: [],
       lifecycle_status: 'active',
@@ -243,7 +246,12 @@ function auditFixture(t, migrate = false) {
     JSON.stringify(sampleClaims)
   );
   if (migrate) sql.exec(readFileSync(new URL('./migrations/0005_run_article_markdown.sql', import.meta.url), 'utf8'));
-  for (const c of sampleLedger.citations) {
+  for (const c of structuredClone(sampleLedger.citations)) {
+    c.source_url = 'https://example.test/' + c.id;
+    c.masthead_date_verified = true;
+    c.sort_date = c.publication_year + '-01-01';
+    c.source_check = {url:c.source_url, locator:c.page_and_column, locator_kind:'page',
+      printed_year:c.publication_year, excerpt:c.verbatim_quote};
     sql.prepare(`INSERT INTO citations(id,target_id,case_slug,headword,attested_form,record_type,
       verification_level,sort_date,scan_hosted_path,scan_bytes,scan_sha256,record_json,updated_at)
       VALUES (?,'TGT-017','hootenanny','hootenanny',?,?,?,'1906',?,1024,?,?,'now')`).run(
@@ -268,6 +276,7 @@ test('certification rejects invalid stories before changing run state and preser
   await assert.rejects(save({ article_markdown: validArticleMd.replace('2026-12-20', '2026-02-31') }), /pubDate/);
   await assert.rejects(save({ article_markdown: validArticleMd.replace('deck:', 'title:') }), /YAML/);
   await assert.rejects(save({ article_markdown: ' ' }), /nonempty/);
+  await assert.rejects(save({ ...article, monograph_markdown:'CERT-7400-111, p. 9999' }), /inspected page/);
   assert.equal(sql.prepare('SELECT status FROM runs').get().status, 'AUDITING_REDTEAM');
   assert.equal(sql.prepare('SELECT article_markdown FROM runs').get().article_markdown, null);
   assert.equal((await save(article)).article_saved, true);
@@ -278,6 +287,9 @@ test('certification rejects invalid stories before changing run state and preser
 test('recheck stored story against current D1 evidence before locking a PR', async t => {
   const { sql, save, publish } = auditFixture(t);
   await save({ article_markdown: validArticleMd, claims_json: sampleClaims });
+  sql.exec("UPDATE runs SET monograph_markdown='CERT-7400-111, p. 9999'");
+  await assert.rejects(publish(), /inspected page/);
+  sql.exec("UPDATE runs SET monograph_markdown=NULL");
   sql.exec("UPDATE citations SET scan_hosted_path=NULL WHERE id='CERT-7400-111'");
   await assert.rejects(publish(), /heroCertId/);
   assert.equal(sql.prepare("SELECT count(*) n FROM pipeline_meta WHERE key LIKE 'opening_pr_lock:%'").get().n, 0);

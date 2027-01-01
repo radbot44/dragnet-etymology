@@ -50,6 +50,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import validate_claims  # noqa: E402
+from source_checks import printed_date_verified, validate_changed_sources
 
 DRIVE_URL_MD_RE = re.compile(r"\[([^\]]+)\]\(https?://(?:drive|docs)[.]google[.]com/[^)]+\)", re.IGNORECASE)
 DRIVE_URL_RAW_RE = re.compile(r"https?://(?:drive|docs)[.]google[.]com/\S+", re.IGNORECASE)
@@ -340,6 +341,7 @@ def _enforce_v3_citation_sanitization_and_rights(
     scans_dir: Path | None,
     public_dir: Path,
 ) -> dict[str, Any]:
+    printed_date_verified(c)
     rec: dict[str, Any] = {}
     for k, v in c.items():
         if FORBIDDEN_INTERNAL_KEY_RE.match(k):
@@ -517,7 +519,8 @@ def normalize_certificate(
         "source_url": src_url,
         "page_and_column": sanitize_inline(c.get("page_and_column") or ""),
         "verbatim_quote": sanitize_inline(c.get("verbatim_quote") or ""),
-        "masthead_date_verified": bool(c.get("masthead_date_verified")),
+        "masthead_date_verified": printed_date_verified(c),
+        **({"source_check": c["source_check"]} if "source_check" in c else {}),
         "catalog_year": c.get("catalog_year"),
         "masthead_year": c.get("masthead_year") or pub_yr,
         "linguistic_note": sanitize_inline(c.get("donor_language_hypothesis") or ""),
@@ -1492,6 +1495,8 @@ def main(argv: list[str] | None = None) -> int:
             "prior_art_baselines": prior_baselines,
             "citations": final_citations,
         }
+        previous = json.loads(out_ledger_path.read_bytes()) if out_ledger_path.exists() else {}
+        validate_changed_sources(previous, out_ledger_obj)
         serialized_ledger = json.dumps(out_ledger_obj, indent=2, ensure_ascii=False)
         leak = validate_claims.find_workspace_or_drive_leak(serialized_ledger)
         if leak:

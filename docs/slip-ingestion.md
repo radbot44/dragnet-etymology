@@ -1,5 +1,7 @@
 # Preparing and reviewing newspaper slips
 
+Record the [source observations](review-workflow.md#source-checks-before-freezing) on each verified witness before `prepare`. Preserve them through independent review and packaging. Recheck both the issue date and the passage on the rendered plate.
+
 ## Choose the claim before assigning IDs
 
 Use a documentary attestation when the page shows a word but the dictionary sense or date is uncertain. Keep the headword, printed form and part of speech distinct. Quote the legible passage exactly. Leave out damaged edges and explain any truncation. Record the issue date separately from a reprinted letter, statute or event. Verify the printed date on the page or another page of the same issue. A catalog date alone belongs in a staged candidate.

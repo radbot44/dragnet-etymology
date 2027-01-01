@@ -1,3 +1,4 @@
+import { citationMaterial } from './reviewMaterial.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -347,33 +348,8 @@ export function computeCitationMaterialFingerprint(
   publicDir = path.resolve(process.cwd(), 'public')
 ): string {
   const hostedPath = citation.scan?.hosted_path ? normalizeText(String(citation.scan.hosted_path)) : null;
-  const rightsStatus = citation.scan?.rights_status ? normalizeText(String(citation.scan.rights_status)) : null;
   const fileSha256 = hostedPath ? computeScanFileSha256(hostedPath, publicDir) : null;
-
-  const payload = {
-    schema: 'dragnet-citation-material-v1',
-    id: normalizeText(String(citation.id ?? '')),
-    case_slug: normalizeText(String(citation.case_slug ?? '')),
-    attested_form: normalizeText(String(citation.attested_form ?? '')),
-    record_type: normalizeText(String(citation.record_type ?? '')),
-    publication_year: citation.publication_year ?? null,
-    date_display: normalizeText(String(citation.date_display ?? '')),
-    sort_date: normalizeText(String(citation.sort_date ?? '')),
-    source_publication: normalizeText(String(citation.source_publication ?? '')),
-    source_url: normalizeText(String(citation.source_url ?? '')),
-    page_and_column: normalizeText(String(citation.page_and_column ?? '')),
-    verbatim_quote: normalizeText(String(citation.verbatim_quote ?? '')),
-    masthead_date_verified: Boolean(citation.masthead_date_verified),
-    catalog_year: citation.catalog_year == null ? null : normalizeText(String(citation.catalog_year)),
-    masthead_year: citation.masthead_year == null ? null : normalizeText(String(citation.masthead_year)),
-    scan: {
-      hosted_path: hostedPath,
-      rights_status: rightsStatus,
-      file_sha256: fileSha256,
-    },
-  };
-
-  return sha256Hex(canonicalJson(payload));
+  return sha256Hex(canonicalJson(citationMaterial(citation, fileSha256)));
 }
 
 export function computeIntrinsicClaimFingerprint(claim: ClaimRecord): string {

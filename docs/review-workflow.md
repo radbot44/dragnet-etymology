@@ -2,6 +2,33 @@
 
 Start from one checkout containing the validators and their shared modules in `src/lib`. Keep the proposer and reviewer in independent conversations. Use the actual author and reviewer names throughout. The Hub compares normalized identities at lock, certification and publication. A distinct label alone cannot demonstrate independent inspection.
 
+## Source checks before freezing
+
+Use the full current checkout with Node 22 and `npm ci`. During the existing blind inspection, open the final URL and read the original before consulting the proposed transcription. Check the title leaf, the passage and adjacent leaves when numbering is ambiguous. Inspect the final proof at reading size. A validator cannot tell whether the image is legible, the reader actually opened it or the transcription is faithful.
+
+Pass 1 discoveries may omit `source_check`. For Pass 2 and slip preparation, put it **inside each verified attestation and each verified citation with a hosted scan**. If a dictionary citation supports an attribution, include its inspection too. An example from Foote’s comedy follows.
+
+```json
+{
+  "source_check": {
+    "url": "https://archive.org/details/bim_eighteenth-century_the-author-a-comedy-of_foote-samuel_1757/page/n44",
+    "scan_index": 44,
+    "locator_kind": "folio",
+    "locator": "Act II, fol. 22r (scan n44)",
+    "printed_year": 1757,
+    "excerpt": "ways running on with your Riggmonrowles"
+  }
+}
+```
+
+- Capture the exact HTTPS `source_url` and `page_and_column` in `url` and `locator`. For Internet Archive use the inspected `/details/…/page/n…` link and numeric `scan_index`. Keep printed numbers separate. Choose `page`, `folio`, `entry`, `section` or `unpaginated`. When a volume is named give `volume` as a string in the printed notation, such as `"II"`.
+- Set numeric `printed_year` from the inspected edition. Match `publication_year` and any `masthead_year`. Keep catalogue and copyright dates separate. If the sort year is different, give numeric `witness_year` with `date_basis` of `composition`, `entry`, `reprint` or `event`. For a compilation, describe both dates in `date_display`, such as “Glossary c. 1735–1736, edition 1874”. Leave the date of an undated entry open.
+- Copy a distinctive `excerpt` from the printed passage, including the critical reading. Use at least twelve characters or the entire shorter quotation. It must occur in `verbatim_quote` with the same spelling and punctuation. Use JSON booleans for `masthead_date_verified` and any `scan.rights_cleared`. A verified attestation requires `masthead_date_verified: true`.
+- For a directly inspected dictionary citation include `dictionary` and `edition`. For online entries use `locator_kind: "entry"` and the headword URL. Link that citation to claims relying on it. For an advance supply the actual `antedating_baseline` with authority, entry and sense, edition or revision, direct inspection and source. An inaccessible dictionary cannot support an asserted first quotation. Report the earliest witness in the stated search scope.
+- When correcting a distinctive error, list the obsolete phrases in the optional `corrected_from` string array. Choose phrases that should disappear everywhere. Preserve an earlier reading in the audit by starting its own line with `Superseded:`. Never edit old reviews.
+
+Run `node scripts/check-sources.mjs --ledger ledger.json` before capturing review snapshots. Add `--artifacts DIR` to check `claims.json` and whichever of `case.md`, `article.md`, `monograph.md`, `audit_report.md` and `oed_slips.md` are present in that directory. Check the filenames it reports. The final packer and importer repeat reconciliation. Slip `prepare` and `pack` use the same source rules. Source observations are part of reviewed material. Changes require fresh inspection of the affected claims. Existing unchanged records need no backfill.
+
 ## Before inspection
 
 1. Reserve the permanent target and block. Finalize citations, proof bytes, hosted paths, claim references and the revision history. For a slip, prepare the review directory as described in [slip ingestion](slip-ingestion.md).
