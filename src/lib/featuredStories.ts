@@ -19,6 +19,20 @@ export interface Story {
 
 export const articleStories: Story[] = [
   {
+    slug: 'rigmarole',
+    citation: 'CERT-13800-101',
+    title: 'Where did the n in rigmarole go?',
+    teaser: 'Mrs. Cadwallader can’t finish a story. In a 1757 comedy she blames her husband’s “Riggmonrowles.” One letter in her complaint points back to a medieval scroll.',
+    credit: 'The Author, 1757',
+    detail: 'The Drury Lane title page and Mrs. Cadwallader’s complaint about Riggmonrowles on page 22',
+    palette: 'blue',
+    layout: 'title',
+    // https://archive.org/details/bim_eighteenth-century_the-author-a-comedy-of_foote-samuel_1757/page/n0
+    cover: { src: '/story-art/foote-the-author-1757.jpg', size: [1200, 2079] },
+    page: [106, 538, 901, 1458],
+    excerpt: [577, 413, 499, 189],
+  },
+  {
     slug: 'kerfuffle',
     citation: 'CERT-13700-103',
     title: 'In 1907, a shrieking parrot caused a kerfuffle.',

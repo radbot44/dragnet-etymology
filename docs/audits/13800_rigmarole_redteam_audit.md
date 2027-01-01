@@ -37,3 +37,11 @@
   - `CLM-13800-007` (rev 2, snapshot `64a834ef...`): **Upheld** (`REV-13800-007-01`, `archival,transcription`). Verified 1842 Lover `rigmarolish` (`CERT-13800-403.webp`) and 1846 Poe `rigmarolic` (`CERT-13800-404.webp`).
   - `CLM-13800-008` (rev 2, snapshot `2233b6ec...`): **Upheld** (`REV-13800-008-01`, `archival,transcription`). Verified 1916–1917 Garnett printings (`CERT-13800-408`) and Trap A/C controls (`CERT-13800-313`, `CERT-13800-109`).
 - **Validators Passed:** `record_claim_review.py --verify-fingerprints`, `validate_claim_history.py HEAD`, `validate-claims.mjs`, and `validate_claims.py` all passed with `8/8` active reviewed claims and `0` stale reviews.
+
+## Editorial corrections before publication · 2027-01-01
+
+The results above describe the [reviewed draft](https://github.com/radbot44/dragnet-etymology/blob/718028b9895392d6d955f93be008792c91b69048/public/claims/rigmarole.json). The revised edition retains those findings here for audit.
+
+- **Foote.** The original plate cut off the imprint and the beginning of three lines. The full [title leaf](https://archive.org/details/bim_eighteenth-century_the-author-a-comedy-of_foote-samuel_1757/page/n0) shows the London imprint and M.DCC.LVII. The full [page 22](https://archive.org/details/bim_eighteenth-century_the-author-a-comedy-of_foote-samuel_1757/page/n44) shows “al- / ways running”. The revised plate and transcription for `CERT-13800-101` restore this context. The spelling *Riggmonrowles* is unchanged.
+- **Dictionaries.** The Johnson search covers volume 2. The title page reproduced on `CERT-13800-402` establishes 1785 for the same Grose copy searched in `CERT-13800-108`. The searches establish what the digitized text returned. The date of Grose’s entry for *rig* cannot date its first use in speech.
+- **Review history.** Claims 001–005 return to unreviewed status at revision 3 because their materials changed. The draft approvals apply to revision 2 only. Claims 006–008 retain their original reviews. Claim 008 already distinguishes *rigmarole* in the three printings from *rigamarole* in the digital text.

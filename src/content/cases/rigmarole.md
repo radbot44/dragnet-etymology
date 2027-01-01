@@ -1,6 +1,6 @@
 ---
 title: 'Rigmarole: From Medieval Ragman Rolls to Samuel Foote’s 1757 Stage “Riggmonrowles” and 18th-Century Slang Lexicography'
-subtitle: Before rigmarole meant bureaucratic red tape, it meant a rambling story. Primary ink from 1757 preserves the lost medial syllable that links it directly to medieval ragman rolls.
+subtitle: In a London comedy of 1757, a complaint about rambling talk preserves a spelling that points back to medieval ragman rolls.
 headword: rigmarole
 relatedForms:
 - riggmonrowles
@@ -18,7 +18,7 @@ ledgerSlug: rigmarole
 publicationStatus: working_paper
 publicationStatusNote: Open working paper. See individual records for sources, limitations and review history.
 pubDate: '2026-12-31'
-updatedDate: '2026-12-31'
+updatedDate: '2027-01-01'
 author: Joshua Callahan
 authorCitation: Callahan, Joshua
 featuredScanIds:
@@ -58,7 +58,7 @@ earliestKnownAttestation:
 earliestNewDiscovery:
   label: Primary-ink unhyphenated Riggmonrowles (1757) and 1785–1788 lexicographical entry window
   summaryLabel: Primary-ink Riggmonrowles (1757) and 1785–1788 dictionary window
-  summaryNote: No pre-1736 antedating of OED’s manuscript baseline was recovered. Primary-ink inspection confirms Samuel Foote’s 1757 The Author prints unhyphenated Riggmonrowles (preserving medial -mon-), while normalized sweeps confirm absence in Johnson (1755) and Grose (1785) before Grose’s 1788 entry.
+  summaryNote: Pegge’s manuscript remains the earliest known record. Foote’s 1757 comedy prints Riggmonrowles as one word. The dictionary searches found no match in Johnson (1755, vol. 2) or Grose (1785). Grose’s second edition (1788) has an entry.
   form: Riggmonrowles
   dateDisplay: 1757 (The Author, Act II, p. 22)
   year: 1757
@@ -68,14 +68,14 @@ earliestNewDiscovery:
   archiveUrl: https://archive.org/details/bim_eighteenth-century_the-author-a-comedy-of_foote-samuel_1757/page/n44
   certId: CERT-13800-101
 establishedFacts:
-- Samuel Foote’s The Author (London, 1757, Act II, p. 22, CERT-13800-101) physically prints unhyphenated capitalized Riggmonrowles, preserving the medial -mon- syllable that bridges Middle English ragman roll to modern rigmarole.
+- Samuel Foote’s The Author (London, 1757, Act II, p. 22, CERT-13800-101) prints Riggmonrowles as one word with -mon- in the middle.
 - Rev. Samuel Pegge’s c. 1735–1736 Kentish glossary entry (OED’s c1736 anchor, CERT-13800-201) remained in manuscript until Walter W. Skeat printed it in Archaeologia Cantiana Vol. IX (1874, p. 95).
-- Multi-probe NFKD and long-s sweeps confirm zero occurrences of rigmarole or its transitional spellings in Samuel Johnson’s 1755 Dictionary Vol. 2 (CERT-13800-306) and Francis Grose’s 1785 first edition (CERT-13800-108); Grose added RIGMAROLE in his 1788 second edition (CERT-13800-102).
-- Eighteenth-century cant rig (‘fun, game, diversion or trick’, Grose 1785, CERT-13800-402) postdates Pegge and Foote by decades and cannot generate the medial -mon- of Riggmonrowles, ruling it out as the sole primary coinage while leaving secondary folk-etymological attraction plausible.
+- Searches allowing for variant spellings and long s found no matches in the digitized text of Johnson’s 1755 Dictionary, volume 2 (CERT-13800-306), or Grose’s 1785 first edition (CERT-13800-108). Grose’s 1788 second edition includes RIGMAROLE (CERT-13800-102).
+- Grose records the slang sense of rig in 1785 (CERT-13800-402). The words rig and roll alone leave the -mon- in Foote’s Riggmonrowles unexplained.
 - Blind Red-Team auditing proved that three 1916–1917 printings of Constance Garnett’s Crime and Punishment print standard rigmarole rather than Gutenberg #2554’s rigamarole (CERT-13800-408), corrected EDD Vol. V’s imprint from 1898 to 1905 (CERT-13800-313), and verified Shakespeare’s 1594 rigoll as an unrelated French loanword (CERT-13800-109).
 originHypothesis:
   label: Colloquial phonetic alteration of Middle English ragman roll
-  summary: English rigmarole developed through colloquial alteration of Middle English ragman roll (sealed homage deeds and medieval verse-roll parlor games, later figurative long rambling lists), bridged in print by 1757 Riggmonrowles, 1766 rig-me-role, and 1779 rigmarole, with cant rig plausible only as a secondary folk-etymological influence on the raised first vowel.
+  summary: The meanings of the medieval phrase ragman roll and the spelling Riggmonrowles together support this derivation. Delany wrote rig-me-role in 1766 and Burney wrote rigmarole in 1779. The surviving texts do not establish a single sequence of pronunciations.
   boundaryNote: A roughly 150-year documentary gap remains in print between late-Tudor figurative ragman roll and Pegge’s c. 1735–1736 Kentish glossary.
 chronologyTimeline:
 - date: 1291–1533
@@ -96,12 +96,12 @@ chronologyTimeline:
 - date: 1766–1779
   form: rig-me-role / rigmarole
   source: Mary Delany (1766, printed 1862) & Frances Burney (1779, printed 1854)
-  note: Epistolary witnesses chart rapid phonetic smoothing from hyphenated rig-me-role to modern rigmarole (CERT-13800-203, 204, 206).
+  note: The letters of Mary Delany and the diary of Frances Burney give two more spellings, preserved in nineteenth-century editions (CERT-13800-203, 204, 206).
   certId: CERT-13800-203
 - date: 1785–1788
-  form: 0x Grose 1785 → RIGMAROLE (Grose 1788)
+  form: RIGMAROLE in Grose’s second edition
   source: Francis Grose, Classical Dictionary of the Vulgar Tongue (1st & 2nd eds.)
-  note: Absent in Johnson 1755 and Grose 1785 (4 NFKD/long-s probes); first entered in Grose’s 1788 2nd edition as an attributive adjective (CERT-13800-306, 108, 102).
+  note: Searches found no matches in the digitized text of Johnson (1755, vol. 2) and Grose (1785). Grose’s second edition gives an example of the adjective (CERT-13800-306, 108, 102).
   certId: CERT-13800-102
 - date: 1842–1874
   form: rigmarolish / rigmarolic / rumpus and rigmarole
@@ -127,17 +127,17 @@ reuseKit:
 **OED Online Baseline:** `c1736` (Rev. Samuel Pegge, *An Alphabet of Kenticisms*, autograph manuscript compiled at Godmersham c. 1735–1736, first printed by Walter W. Skeat in *Archaeologia Cantiana* Vol. IX, **1874**, p. 95).
 **Earliest Verified Contemporaneous Print Witness:** **1757** — Samuel Foote, *The Author; a Comedy, of Two Acts* (London: R. Francklin & P. Vaillant, Act II, p. 22), physically printed as the unhyphenated capitalized plural noun **`Riggmonrowles`** (`CERT-13800-101`, `CLM-13800-001`).
 
-Across **31 verified archival records** and **14 pre-1931 proof plates** (including one Red-Team corrective plate replacing a top-clipped scan of Skeat's 1882 *Etymological Dictionary*, `CERT-13800-304`), this investigation establishes:
+The investigation distinguishes the date a text was written from the date it reached print. The surviving evidence supports the following findings.
 
-1. **Primary-Ink Preservation of the Bridging Syllable (`CLM-13800-001`, `CLM-13800-004`):** Foote's 1757 first edition visibly prints unhyphenated `Riggmonrowles` (correcting secondary hyphenated transcriptions), preserving the medial `-mon-` syllable directly linking Middle English *ragman roll* (`CERT-13800-302`, `CERT-13800-303`, `CERT-13800-312`, `CERT-13800-314`) to Mary Delany's 1766 `rig-me-role` (`CERT-13800-203`) and Frances Burney's 1779 `rigmarole` (`CERT-13800-204`).
+1. **The spelling in Foote (`CLM-13800-001`, `CLM-13800-004`).** The medial `-mon-` in the unhyphenated plural `Riggmonrowles` is consistent with a derivation from *ragman roll*. Later examples include Mary Delany’s *rig-me-role* in 1766 (`CERT-13800-203`) and Frances Burney’s *rigmarole* in 1779 (`CERT-13800-204`).
 2. **Manuscript-vs.-Print Provenance (`CLM-13800-002`):** OED's `c1736` anchor (`CERT-13800-201`) derives from a Kentish manuscript not printed until 1874 (two years before the 1876 English Dialect Society reprint).
-3. **Lexicographical Entry Window (`CLM-13800-003`):** Normalized NFKD and long-s probes confirm zero occurrences in Samuel Johnson's 1755 *Dictionary* (`CERT-13800-306`) and Francis Grose's 1785 first edition (`CERT-13800-108`); Grose first entered `RIGMAROLE` in his **1788** second edition (`CERT-13800-102`) and kept it in 1796 (`CERT-13800-301`).
-4. **Rebuttal of Cant *rig* + *roll* as Sole Coinage (`CLM-13800-005`):** Grose's 1785 cant `RIG` ("fun, game, diversion or trick", `CERT-13800-402`) postdates both Pegge and Foote by decades and cannot account for the medial `-mon-` syllable of 1757 `Riggmonrowles`, though it remains a plausible secondary folk-etymological attractor on the raised first vowel.
+3. **Dictionary coverage (`CLM-13800-003`).** Searches of the digitized text of volume 2 of Johnson’s 1755 *Dictionary* (`CERT-13800-306`) and Grose’s 1785 first edition (`CERT-13800-108`) yielded no matches. Grose’s 1788 second edition includes the entry (`CERT-13800-102`), as does the 1796 edition (`CERT-13800-301`).
+4. **The compound hypothesis (`CLM-13800-005`).** The slang sense of *rig* is recorded by Grose in 1785 (`CERT-13800-402`). Combining *rig* with *roll* leaves the medial letters of *Riggmonrowles* unexplained.
 5. **Semantic & Textual Controls (`CLM-13800-006`, `CLM-13800-007`, `CLM-13800-008`):** Primary plates verify the October 28, 1874 *New-York Daily Tribune* theatrical commotion pairing (`"A merry rumpus and rigmarole."`, `CERT-13800-104`), nineteenth-century derivatives `rigmarolish` (1842, `CERT-13800-403`) and `rigmarolic` (Nov. 1846 Poe OED baseline, `CERT-13800-404`), and three 1916–1917 printings of Constance Garnett's *Crime and Punishment* that uniformly print `rigmarole` rather than Project Gutenberg's modern `rigamarole` (`CERT-13800-408`).
 
 ## 1. Earliest Contemporaneous Print Witness (1757)
 
-Samuel Foote's two-act comedy *The Author* (London, 1757, p. 22, `CERT-13800-101`, `CLM-13800-001`) provides the earliest verified contemporaneously printed attestation in our bounded 1650–1756 sweep. The physical ink reads: *"Why no, Fooliſh, but you are always running on with your Riggmonrowles, and won’t ſtay to hear a Body’s Story out."* No hyphen appears inside `Riggmonrowles`, and the medial `-mon-` nasal directly preserves the second syllable of Middle English *ragman*.
+Samuel Foote’s *The Author* (London, 1757, Act II, p. 22, `CERT-13800-101`, `CLM-13800-001`) is the earliest contemporary printing found here. The full leaf reads “Mrs. Cad. Why no, Fooliſh, but you are al- / ways running on with your Riggmonrowles, and / won’t ſtay to hear a Body’s Story out.” The line break divides *always*. The plural *Riggmonrowles* has no hyphen. The surviving imprint on the damaged title leaf reads M.DCC.LVII.
 
 ## 2. Manuscript vs. Print Provenance of the c. 1736 Baseline
 
@@ -145,15 +145,15 @@ Rev. Samuel Pegge's *An Alphabet of Kenticisms* (`CERT-13800-201`, `CLM-13800-00
 
 ## 3. Lexicographical Entry Window (1755–1788)
 
-Four NFKD and long-s aware regex sweeps across the full Internet Archive DjVu texts of Johnson's 1755 *Dictionary* Vol. 2 (`11,654,956` characters, `CERT-13800-306`) and Grose's 1785 first edition of *A Classical Dictionary of the Vulgar Tongue* (`367,422` characters, `CERT-13800-108`) return zero hits for `rigmarole`, `riggmonrowle`, `rig-me-role`, and `ragman` (`CLM-13800-003`). Grose added `RIGMAROLE` as an attributive adjective (*"Roundabout, nonſenſical. He told a long rigmarole ſtory."*) in his 1788 second edition (`CERT-13800-102`) and repeated it in 1796 (`CERT-13800-301`).
+Four NFKD and long-s aware regex sweeps across the full Internet Archive DjVu texts of Johnson's 1755 *Dictionary* Vol. 2 (`11,654,956` characters, `CERT-13800-306`) and Grose's 1785 first edition of *A Classical Dictionary of the Vulgar Tongue* (`367,422` characters, `CERT-13800-108`) found no matches for `rigmarole`, `riggmonrowle`, `rig-me-role`, and `ragman` (`CLM-13800-003`). Grose added `RIGMAROLE` as an attributive adjective (*"Roundabout, nonſenſical. He told a long rigmarole ſtory."*) in his 1788 second edition (`CERT-13800-102`) and repeated it in 1796 (`CERT-13800-301`).
 
 ## 4. Derivation from Middle English Ragman Roll
 
-Documentary witnesses trace *ragman roll* from the 1291–1296 Scottish homage deeds (*Instrumenta Publica*, Bannatyne Club 1834, `CERT-13800-303`) and the medieval *Ragemon le bon* parlor-game scroll (Wright 1844, `CERT-13800-302`, `CERT-13800-309`) through *Piers Plowman* (`CERT-13800-307`, `CERT-13800-308`) and 16th-century figurative "long, rambling lists" (`1513` *ragmen*, `CERT-13800-314`; `1533` *rag man rolles*, `CERT-13800-312`). Foote's 1757 `Riggmonrowles` (`CERT-13800-101`), Mary Delany's 4 September 1766 `rig-me-role` (printed 1862, `CERT-13800-203`), and Frances Burney's 20 October 1779 `rigmarole` (printed 1854, `CERT-13800-204`, `CERT-13800-206`) bridge the phonetic alteration synthesized by Walter W. Skeat in 1882 (`CERT-13800-304`, `CLM-13800-004`). A roughly 150-year documentary gap remains in print between late Tudor figurative *ragman roll* and Pegge's c. 1735–1736 Kentish glossary.
+Documentary witnesses trace *ragman roll* from the 1291–1296 Scottish homage deeds (*Instrumenta Publica*, Bannatyne Club 1834, `CERT-13800-303`) and the medieval *Ragemon le bon* parlor-game scroll (Wright 1844, `CERT-13800-302`, `CERT-13800-309`) through *Piers Plowman* (`CERT-13800-307`, `CERT-13800-308`) and 16th-century figurative "long, rambling lists" (`1513` *ragmen*, `CERT-13800-314`; `1533` *rag man rolles*, `CERT-13800-312`). Foote's 1757 `Riggmonrowles` (`CERT-13800-101`), Mary Delany's 4 September 1766 `rig-me-role` (printed 1862, `CERT-13800-203`), and Frances Burney's 20 October 1779 `rigmarole` (printed 1854, `CERT-13800-204`, `CERT-13800-206`) are consistent with the derivation proposed by Walter W. Skeat in 1882 (`CERT-13800-304`, `CLM-13800-004`). A roughly 150-year documentary gap remains in print between late Tudor figurative *ragman roll* and Pegge's c. 1735–1736 Kentish glossary.
 
 ## 5. Evaluation of the 18th-Century Cant Rig + Roll Hypothesis
 
-Grose's 1785 first edition defines cant `RIG` as *"fun, game, diversion or trick"* (`CERT-13800-402`). Because cant `rig` postdates both Pegge (c. 1735–1736) and Foote (1757) by decades and cannot generate the medial `-mon-` syllable printed in `Riggmonrowles`, a direct compound of cant `rig` + `roll` is ruled out as the sole primary coinage (`CLM-13800-005`). It remains a plausible secondary folk-etymological attractor reinforcing the shift from *rag-* to *rig-*.
+Grose’s 1785 first edition defines cant *rig* as “fun, game, diversion or trick” (`CERT-13800-402`). This dates the dictionary entry. The slang term may have circulated earlier. The stronger objection to a simple compound of *rig* and *roll* is the unexplained *-mon-* in Foote’s 1757 spelling (`CLM-13800-005`). An influence on the opening vowel remains possible.
 
 ## 6. Semantic Extension, Derivatives, and Textual Audit Controls
 
