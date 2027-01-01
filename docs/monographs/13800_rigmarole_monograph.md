@@ -53,7 +53,7 @@ earliestKnownAttestation:
   year: 1736
   source: Samuel Pegge, An Alphabet of Kenticisms, ed. Walter W. Skeat
   citedIn: Archaeologia Cantiana IX, pp. 50–51, 61, 95
-  url: https://archive.org/details/archaeologiacant09kent_0/page/95/mode/1up
+  url: https://archive.org/details/archaeologiacant09kent_0/page/n234/mode/1up
   certId: CERT-13800-201
 earliestNewDiscovery:
   label: Earliest contemporary printing found here
@@ -141,7 +141,7 @@ Samuel Foote’s *The Author* (London, 1757, Act II, fol. 22r, scan n44, `CERT-1
 
 ## 2. Pegge’s manuscript and Skeat’s edition
 
-In [his introduction](https://archive.org/details/archaeologiacant09kent_0/page/50/mode/1up), Walter W. Skeat dates Samuel Pegge’s *An Alphabet of Kenticisms* to 1735–36 and describes how he rearranged the material for publication. Pegge’s letter on p. 61 is dated 11 April 1735 at Godmersham. Page 95 of *Archaeologia Cantiana* IX (1874) reads “RIGMAROLE, sb. a long story : a ‘tale of a tub.’” (`CERT-13800-201`, `CLM-13800-002`). The manuscript has not been inspected here. The date of that particular entry and Pegge’s own spelling remain open.
+In [his introduction](https://archive.org/details/archaeologiacant09kent_0/page/n189/mode/1up), Walter W. Skeat dates Samuel Pegge’s *An Alphabet of Kenticisms* to 1735–36 and describes how he rearranged the material for publication. Pegge’s letter on p. 61 is dated 11 April 1735 at Godmersham. Page 95 of *Archaeologia Cantiana* IX (1874) reads “RIGMAROLE, sb. a long story : a ‘tale of a tub.’” (`CERT-13800-201`, `CLM-13800-002`). The manuscript has not been inspected here. The date of that particular entry and Pegge’s own spelling remain open.
 
 ## 3. Lexicographical Entry Window (1755–1788)
 
