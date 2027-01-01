@@ -90,7 +90,7 @@ export const collections: CollectionSpec[] = [
     slug: 'nonsense',
     title: 'A load of nonsense',
     intro: 'A bottled drink, two Elizabethan blockheads and a very odd newspaper headline. How many ways can you tell someone they’re talking rubbish?',
-    stories: ['balderdash', 'gibberish', 'poppycock', 'codswallop', 'malarkey', 'humbug'],
+    stories: ['balderdash', 'gibberish', 'rigmarole', 'poppycock', 'codswallop', 'malarkey', 'humbug'],
   },
   {
     slug: 'trickery',

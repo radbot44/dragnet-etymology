@@ -1,0 +1,770 @@
+{
+  "schema_version": "1.0",
+  "claim_ledger_id": "rigmarole",
+  "case_slug": "rigmarole",
+  "case_number": "Case 13800",
+  "target_id": "TGT-059",
+  "headword": "rigmarole",
+  "updated_at": "2027-01-01",
+  "summary_note": "Frozen claim graph for rigmarole (Case 13800 / TGT-059): earliest contemporaneous print witness (1757 Foote Riggmonrowles), manuscript-vs.-print provenance of OED's c. 1736 Pegge baseline, 1755-1785 lexicographical absence bounds, derivation from Middle English ragman roll, chronological and phonological rebuttal of cant rig as sole donor, 1874 American theatrical commotion pairing, 19th-century morphological derivatives, and pre-1931 print audit of Garnett's Crime and Punishment.",
+  "claims": [
+    {
+      "id": "CLM-13800-001",
+      "slug": "clm-13800-001",
+      "case_slug": "rigmarole",
+      "headword": "rigmarole",
+      "target_lexeme": "rigmarole, n.",
+      "case_section": "1. Earliest Contemporaneous Print Witness (1757)",
+      "short_label": "1757 Foote Riggmonrowles earliest contemporary print witness",
+      "statement": "The earliest contemporary printing found in this investigation is Samuel Foote’s The Author (London, 1757), Act II, page 22. It prints the plural Riggmonrowles as one word, with -mon- in the middle.",
+      "rationale": "Direct visual inspection of the 1757 London first edition (R. Francklin & P. Vaillant, Act II, p. 22, CERT-13800-101) confirms physical ink reading 'Why no, Fooliſh, but you are always running on with your Riggmonrowles, and won’t ſtay to hear a Body’s Story out.' Unlike Samuel Pegge's c. 1735-1736 manuscript glossary (not printed until 1874, CERT-13800-201), Foote's play reached print in 1757 and corrects secondary transcriptions that insert a hyphen (riggmon-rowles).",
+      "type": "attestation",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 1,
+      "lifecycle_status": "active",
+      "revision": 3,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "That Riggmonrowles appeared in London print in 1757 as an unhyphenated capitalized plural noun meaning rambling, tiresome speeches, with the medial -mon- syllable intact.",
+        "does_not_establish": "That Samuel Foote coined the word or that no earlier printed witness exists in unindexed 1650-1756 British pamphlets or periodicals.",
+        "remaining_uncertainty": "The title leaf is damaged above the imprint. The surviving dialogue is legible, but the spelling alone does not settle how the actors pronounced the word."
+      },
+      "limitations": [
+        "Bounded pre-1757 sweeps did not exhaustively search paywalled Eighteenth Century Collections Online (ECCO) holdings or full-text Gentleman's Magazine runs."
+      ],
+      "resolution_criteria": [
+        "Discovery of a verified pre-1757 contemporaneously printed witness of rigmarole or riggmonrowle would supersede 1757 as the earliest contemporary print attestation."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-13800-101",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1757 first-edition proof plate of Samuel Foote's The Author (p. 22) visibly prints unhyphenated Riggmonrowles with long-s typography."
+        },
+        {
+          "ref": "CERT-13800-201",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Pegge's c. 1735-1736 Kentish glossary predates 1757 in manuscript composition but did not reach print until 1874."
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "309bcf99b0a9fd49b8398fb312c486bbb5f877ca29ca3e43259c51edee90eb55",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-31",
+          "author": "gemini-scheduled-proposer",
+          "content_fingerprint": "72abff7f6bb2241f48ef6513a3d47f3826ee6d8503115dc6ea95a342051ab9db",
+          "summary": "Initial frozen claim extraction for Pass 2 independent review."
+        },
+        {
+          "revision": 2,
+          "date": "2027-01-01",
+          "author": "DRAgNEt editorial recovery",
+          "summary": "Reconciled the final submitted citations and proof paths. The original prepublication review is retained in the failed submission and does not apply to this revision.",
+          "content_fingerprint": "9b3a0794f42a1bbe0f89be467a16b2f0b4ebf11aa59603738a1384a6da2b3f49"
+        },
+        {
+          "revision": 3,
+          "date": "2027-01-01",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Reconciled the original Foote leaves, Grose imprint and dictionary search limits with the evidence used by this claim.",
+          "content_fingerprint": "309bcf99b0a9fd49b8398fb312c486bbb5f877ca29ca3e43259c51edee90eb55"
+        }
+      ],
+      "reviews": [],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-13800-002",
+      "slug": "clm-13800-002",
+      "case_slug": "rigmarole",
+      "headword": "rigmarole",
+      "target_lexeme": "rigmarole, n.",
+      "case_section": "2. Manuscript vs. Print Provenance of the c. 1736 Baseline",
+      "short_label": "OED c. 1736 Pegge baseline printed 1874",
+      "statement": "The OED Online c1736 baseline for rigmarole derives from Rev. Samuel Pegge's unpublished Godmersham manuscript of An Alphabet of Kenticisms (c. 1735-1736), which first reached print in Walter W. Skeat's 1874 Archaeologia Cantiana edition (Vol. IX, p. 95).",
+      "rationale": "Visual inspection of Archaeologia Cantiana Vol. IX (1874, CERT-13800-201) verifies both the 1874 title-page imprint and the printed entry on page 95: 'RIGMAROLE, sb. a long story : a ‘tale of a tub.’' Skeat's editorial apparatus dates Pegge's autograph manuscript to 1735-1736 at Godmersham, Kent, two years before the 1876 English Dialect Society reprint often cited in secondary summaries.",
+      "type": "source_relationship",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 2,
+      "lifecycle_status": "active",
+      "revision": 3,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "That OED's c1736 anchor rests on a posthumously printed 1874 edition of a c. 1735-1736 Kentish manuscript rather than an 18th-century imprint.",
+        "does_not_establish": "Whether Pegge's autograph manuscript originally spelled the headword exactly as Skeat normalized it in 1874 or added the entry in a later marginal revision.",
+        "remaining_uncertainty": "Direct paleographic inspection of Pegge's surviving autograph manuscript was not performed; dating relies on Skeat's 1874 editorial collation."
+      },
+      "limitations": [
+        "Posthumous 19th-century editions of 18th-century dialect notebooks may silently normalize capitalization or punctuation."
+      ],
+      "resolution_criteria": [
+        "Paleographic inspection of Pegge's autograph Godmersham manuscript would confirm whether the entry belongs to the original 1735-1736 layer or a later addition."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-13800-201",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1874 Archaeologia Cantiana Vol. IX proof plate confirms the 1874 imprint and p. 95 text of Pegge's Kentish glossary."
+        },
+        {
+          "ref": "CERT-13800-101",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Provides the earliest verified contemporaneous print witness (1757) independent of Pegge's posthumously published manuscript."
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "f07240b740281317d2730cc03ebaa982dd94876d873c2d8a356c5c7cb6ff79b5",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-31",
+          "author": "gemini-scheduled-proposer",
+          "content_fingerprint": "a6226ccf1b8174dd719a5b5b9f0e142a358800fd89bd1e9a6cd2d1b50af5b44a",
+          "summary": "Initial frozen claim extraction for Pass 2 independent review."
+        },
+        {
+          "revision": 2,
+          "date": "2027-01-01",
+          "author": "DRAgNEt editorial recovery",
+          "summary": "Reconciled the final submitted citations and proof paths. The original prepublication review is retained in the failed submission and does not apply to this revision.",
+          "content_fingerprint": "c07cd16dc0eb66a69b9feffe481a22578ccfdd5654c28da8b916e3825e42a99a"
+        },
+        {
+          "revision": 3,
+          "date": "2027-01-01",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Reconciled the original Foote leaves, Grose imprint and dictionary search limits with the evidence used by this claim.",
+          "content_fingerprint": "f07240b740281317d2730cc03ebaa982dd94876d873c2d8a356c5c7cb6ff79b5"
+        }
+      ],
+      "reviews": [],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-13800-003",
+      "slug": "clm-13800-003",
+      "case_slug": "rigmarole",
+      "headword": "rigmarole",
+      "target_lexeme": "rigmarole, n. & adj.",
+      "case_section": "3. Lexicographical Entry Window (1755-1788)",
+      "short_label": "No search hits in Johnson (1755, vol. 2) or Grose (1785). Entry in Grose (1788).",
+      "statement": "Searches of the digitized text of volume 2 of Johnson’s 1755 Dictionary and the first edition of Grose’s 1785 Classical Dictionary found no matches for the tested forms of rigmarole. Grose’s second edition (1788) prints an entry for it.",
+      "rationale": "Multi-probe NFKD and long-s normalized regex sweeps of the full Internet Archive DjVu texts of Johnson's 1755 Dictionary Vol. 2 (11,654,956 characters, CERT-13800-306) and Grose's 1785 first edition (367,422 characters, CERT-13800-108) return zero hits for rigmarole, riggmonrowle, rig-me-role, and ragman. Primary proof plates confirm Grose added RIGMAROLE as an attributive adjective in his 1788 second edition (CERT-13800-102) and retained it in 1796 (CERT-13800-301).",
+      "type": "negative_evidence",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 3,
+      "lifecycle_status": "active",
+      "revision": 3,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "The specified normalized searches yielded no hits in Johnson (1755, volume 2) and Grose (1785). The 1788 entry is visible in the printed book.",
+        "does_not_establish": "Absence of rigmarole from spoken English or from all other 1755-1787 English dictionaries and provincial glossaries.",
+        "remaining_uncertainty": "OCR noise in 18th-century long-s prints can theoretically corrupt isolated tokens, though alphabetical headword spot-checks around RIG in both works confirm the omission."
+      },
+      "limitations": [
+        "Full-text DjVu sweeps remain subject to 18th-century OCR errors and cover only the named 1755 Johnson and 1785 Grose editions."
+      ],
+      "resolution_criteria": [
+        "Discovery of a printed headword entry for rigmarole in another 1755-1787 English dictionary would narrow the lexicographical entry window further."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-13800-306",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Johnson 1755 Vol. 2 full-text sweep returns zero hits across four NFKD/long-s regex probes."
+        },
+        {
+          "ref": "CERT-13800-108",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Grose 1785 1st edition full-text sweep returns zero hits across four NFKD/long-s regex probes."
+        },
+        {
+          "ref": "CERT-13800-102",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Grose 1788 2nd edition proof plate confirms the first printed dictionary entry for RIGMAROLE."
+        },
+        {
+          "ref": "CERT-13800-301",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Grose 1796 3rd edition proof plate confirms continuity of the 1788 definition."
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": {
+        "corpus_identity": "Samuel Johnson, A Dictionary of the English Language Vol. 2 (1755, IA b30451541_0002) and Francis Grose, A Classical Dictionary of the Vulgar Tongue 1st ed. (1785, IA bim_eighteenth-century_a-classical-dictionary-o_grose-francis-f-a-s_1785)",
+        "search_date": "2026-12-31",
+        "search_period": "1755-1785",
+        "query_terms": [
+          "rigmarole",
+          "riggmonrowle",
+          "riggmonrowles",
+          "rig-me-role",
+          "rig-ma-role",
+          "ragman"
+        ],
+        "search_method": "NFKD-normalized and long-s aware full-text regex probes across Internet Archive DjVu texts supplemented by alphabetical headword inspection at RIG",
+        "corpus_coverage": "11,654,956 characters (Johnson 1755 Vol. 2) and 367,422 characters (Grose 1785 1st ed.)",
+        "known_limitations": [
+          "18th-century long-s and broken-type OCR can drop unindexed body-text tokens",
+          "Scope is bounded to Johnson 1755 Vol. 2 and Grose 1785 1st edition and does not prove absence from uninspected 1755-1787 dictionaries"
+        ],
+        "qualifying_results_count": 0
+      },
+      "content_fingerprint": "09fa774a4cfb85db363fa667359a256bdec0f39ef62ed6663bcc021e1e435671",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-31",
+          "author": "gemini-scheduled-proposer",
+          "content_fingerprint": "3a0d56df310520ae71b6e73d33f700837fbce275fe80ac52cb973962eebfeab0",
+          "summary": "Initial frozen claim extraction for Pass 2 independent review."
+        },
+        {
+          "revision": 2,
+          "date": "2027-01-01",
+          "author": "DRAgNEt editorial recovery",
+          "summary": "Reconciled the final submitted citations and proof paths. The original prepublication review is retained in the failed submission and does not apply to this revision.",
+          "content_fingerprint": "80076eb997389748916b6a6259d3086293ea83996b1d69bd5a27fd66175b790b"
+        },
+        {
+          "revision": 3,
+          "date": "2027-01-01",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Reconciled the original Foote leaves, Grose imprint and dictionary search limits with the evidence used by this claim.",
+          "content_fingerprint": "09fa774a4cfb85db363fa667359a256bdec0f39ef62ed6663bcc021e1e435671"
+        }
+      ],
+      "reviews": [],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-13800-004",
+      "slug": "clm-13800-004",
+      "case_slug": "rigmarole",
+      "headword": "rigmarole",
+      "target_lexeme": "rigmarole, n.",
+      "case_section": "4. Derivation from Middle English Ragman Roll",
+      "short_label": "Colloquial phonetic alteration from Middle English ragman roll",
+      "statement": "The medieval phrase ragman roll is a likely source of rigmarole. Foote’s Riggmonrowles (1757) preserves a medial n that fits this derivation. The spellings rig-me-role (Delany, 1766) and rigmarole (Burney, 1779) show alternatives.",
+      "rationale": "Documentary witnesses trace the semantic shift of ragman / ragman roll from 1291-1296 Scottish homage deeds (CERT-13800-303) and the c. 1300 Ragemon le bon parlor-game roll (CERT-13800-302, CERT-13800-309) through 16th-century figurative 'long lists' (1513 ragmen, CERT-13800-314; 1533 rag man rolles, CERT-13800-312). Foote's 1757 Riggmonrowles (CERT-13800-101) visibly retains the medial -mon- nasal syllable before Delany's 1766 rig-me-role (CERT-13800-203) and Burney's 1779 rigmarole (CERT-13800-204), matching Skeat's 1882 derivation (CERT-13800-304) and an exact consonant-skeleton correspondence (CERT-13800-409).",
+      "type": "derivation",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 4,
+      "lifecycle_status": "active",
+      "revision": 3,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "The earlier meanings of ragman roll and the spelling Riggmonrowles support this derivation. The modern spelling also occurs in the printed edition of Pegge’s earlier glossary.",
+        "does_not_establish": "The exact 17th-century oral dialect pathway between late-16th-century ragman roll and 1735-1757 Kentish/London rigmarole, nor the ultimate origin of medieval ragman itself.",
+        "remaining_uncertainty": "A roughly 150-year documentary gap remains in print between late Tudor figurative ragman roll and Pegge's c. 1735-1736 Kentish glossary."
+      },
+      "limitations": [
+        "Medieval ragman-roll witnesses in this ledger are verified through 19th-century critical editions (Bannatyne Club 1834, Wright 1844, Halliwell 1846, Skeat 1886) rather than original medieval manuscripts."
+      ],
+      "resolution_criteria": [
+        "Discovery of 17th-century printed or manuscript transitional spellings (such as ragmarole or rigmanroll) between 1580 and 1735 would close the remaining oral-transmission gap."
+      ],
+      "evidence": [
+        {
+          "ref": "CLM-13800-001",
+          "relationship": "depends_on",
+          "directness": "direct",
+          "reason": "Establishes the verified 1757 Riggmonrowles spelling preserving medial -mon-."
+        },
+        {
+          "ref": "CERT-13800-101",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1757 Foote Riggmonrowles preserves the medial nasal linking ragman roll to rigmarole."
+        },
+        {
+          "ref": "CERT-13800-203",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "4 Sept. 1766 Mary Delany letter (printed 1862) attests intermediate hyphenated rig-me-role."
+        },
+        {
+          "ref": "CERT-13800-204",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "20 Oct. 1779 Frances Burney diary (printed 1854) attests stabilized rigmarole."
+        },
+        {
+          "ref": "CERT-13800-302",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Wright 1844 proof plate documents medieval ragman roll parlor-game verse scroll."
+        },
+        {
+          "ref": "CERT-13800-303",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Bannatyne Club 1834 proof plate documents the 1291-1296 Scottish Ragman homage rolls."
+        },
+        {
+          "ref": "CERT-13800-304",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Skeat 1882 corrective proof plate synthesizes the ragman-roll derivation."
+        },
+        {
+          "ref": "CERT-13800-312",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Halliwell 1846 quotes 1533 figurative 'rag man rolles' meaning false or rambling lists."
+        },
+        {
+          "ref": "CERT-13800-409",
+          "relationship": "supports",
+          "directness": "indirect",
+          "reason": "Consonant-skeleton alignment matches ragman roll to rigmarole while distinguishing rig roll."
+        },
+        {
+          "ref": "CERT-13800-309",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Wright 1844 (p. 76) documents the medieval Ragemon le bon verse-roll parlor game."
+        },
+        {
+          "ref": "CERT-13800-314",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Bannatyne Club 1834 quotes Gavin Douglas (1513) using Older Scots ragmen for a lengthy written roll."
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "f99b62815a7d324ada2b60d20eab831e23cfc7814fe662e9904bf09d190974ee",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-31",
+          "author": "gemini-scheduled-proposer",
+          "content_fingerprint": "8fa7d48c82ec31353e0ada5d440c71e8e94ec3c0de8135ac069ed9c4486e1a2e",
+          "summary": "Initial frozen claim extraction for Pass 2 independent review."
+        },
+        {
+          "revision": 2,
+          "date": "2027-01-01",
+          "author": "DRAgNEt editorial recovery",
+          "summary": "Reconciled the final submitted citations and proof paths. The original prepublication review is retained in the failed submission and does not apply to this revision.",
+          "content_fingerprint": "f778a4a776cd17668cbd75e90a576d3fe787ee4b7d98ad96cff3852574708c17"
+        },
+        {
+          "revision": 3,
+          "date": "2027-01-01",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Reconciled the original Foote leaves, Grose imprint and dictionary search limits with the evidence used by this claim.",
+          "content_fingerprint": "f99b62815a7d324ada2b60d20eab831e23cfc7814fe662e9904bf09d190974ee"
+        }
+      ],
+      "reviews": [],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-13800-005",
+      "slug": "clm-13800-005",
+      "case_slug": "rigmarole",
+      "headword": "rigmarole",
+      "target_lexeme": "rigmarole, n.",
+      "case_section": "5. Evaluation of the 18th-Century Cant Rig + Roll Hypothesis",
+      "short_label": "What a simple compound of rig and roll leaves unexplained",
+      "statement": "A direct combination of cant rig and roll does not explain the letters -mon- in Foote’s Riggmonrowles. The slang term may still have influenced the opening vowel.",
+      "rationale": "The printed form Riggmonrowles (CERT-13800-101) contains material between rig and roll that neither word supplies. Grose records the slang sense of rig in 1785 (CERT-13800-402). That date is later than the witnesses in Pegge and Foote, but it does not date the beginning of spoken use.",
+      "type": "rebuttal",
+      "assessment": "supported",
+      "review_status": "unreviewed",
+      "is_principal": true,
+      "sort_order": 5,
+      "lifecycle_status": "active",
+      "revision": 3,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "A simple compound leaves the medial -mon- in the 1757 spelling unexplained.",
+        "does_not_establish": "That cant rig or expressive -ma-/-me- linkers played zero secondary folk-etymological role in shaping the first syllable from rag- to rig-.",
+        "remaining_uncertainty": "Whether earlier unattested oral uses of cant rig existed in the early 18th century alongside ragman roll."
+      },
+      "limitations": [
+        "Ruling out cant rig + roll as the sole coinage does not exclude secondary associative influence during oral transmission."
+      ],
+      "resolution_criteria": [
+        "Attestation of cant rig ('trick, banter') before 1735 would weaken the chronological objection, though it would still leave the medial -mon- syllable of 1757 Riggmonrowles unexplained."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-13800-101",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1757 Riggmonrowles affirmatively prints the medial -mon- syllable unaccounted for by rig + roll."
+        },
+        {
+          "ref": "CERT-13800-402",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Grose 1785 proof plate attests cant RIG ('fun, game, diversion or trick') decades after Foote 1757 and Pegge c. 1735-36."
+        },
+        {
+          "ref": "CERT-13800-201",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Pegge's c. 1735-1736 Kentish glossary (printed 1874) already records Rigmarole decades before cant rig is attested."
+        },
+        {
+          "ref": "CERT-13800-310",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Jamieson 1808 cites E. rig-ma-role when discussing expressive linking syllables."
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "b215a1d4bb570b084950b6363de851aefdfd527f9a7a226fed5e0c8e7261128c",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-31",
+          "author": "gemini-scheduled-proposer",
+          "content_fingerprint": "7ae522ef79d375ff7ddaaadebccb87bd42ad30e11d74c22dac783576a95c87d9",
+          "summary": "Initial frozen claim extraction for Pass 2 independent review."
+        },
+        {
+          "revision": 2,
+          "date": "2027-01-01",
+          "author": "DRAgNEt editorial recovery",
+          "summary": "Reconciled the final submitted citations and proof paths. The original prepublication review is retained in the failed submission and does not apply to this revision.",
+          "content_fingerprint": "926c0e0eab476961c61282f3b6fe548cbd51dae6d829fd53b5de655b7cf8af77"
+        },
+        {
+          "revision": 3,
+          "date": "2027-01-01",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Reconciled the original Foote leaves, Grose imprint and dictionary search limits with the evidence used by this claim.",
+          "content_fingerprint": "b215a1d4bb570b084950b6363de851aefdfd527f9a7a226fed5e0c8e7261128c"
+        }
+      ],
+      "reviews": [],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-13800-006",
+      "slug": "clm-13800-006",
+      "case_slug": "rigmarole",
+      "headword": "rigmarole",
+      "target_lexeme": "rigmarole, n.",
+      "case_section": "6. Semantic Extension to Theatrical Commotion (1874)",
+      "short_label": "1874 NY Daily Tribune dramatic commotion pairing",
+      "statement": "The October 28, 1874 New-York Daily Tribune quotation 'A merry rumpus and rigmarole' documents an early American transfer toward chaotic theatrical commotion, distinct from bureaucratic red tape and not yet established as a formal OED sense antedating.",
+      "rationale": "Visual inspection of the full-column October 28, 1874 New-York Daily Tribune proof plate (p. 3, col. 6, CERT-13800-104) confirms Bronson Howard quoting the New-York World's review of a comedy ('A merry rumpus and rigmarole.' immediately following 'tomfoolery'), resolving a dirty-OCR ghost (rigmaroIe). Because the context denotes theatrical farce and commotion rather than tedious bureaucratic procedure, and because OED Online's full sub-sense dating behind paywall was not directly inspected, this witness is conservatively bounded as a semantic transfer rather than an antedating.",
+      "type": "semantic",
+      "assessment": "partially_supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 6,
+      "lifecycle_status": "active",
+      "revision": 1,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "That by October 28, 1874, American theater journalism paired rigmarole directly with rumpus for chaotic, absurd stage commotion.",
+        "does_not_establish": "A formal OED sense antedating for the modern tedious-procedure sense or an exact chronological advance over OED's internal sub-sense dates.",
+        "remaining_uncertainty": "OED Online's exact sub-sense definition and earliest date for the commotion/activity sense were not directly inspected behind the subscriber paywall."
+      },
+      "limitations": [
+        "Paired rhetorical phrases ('rumpus and rigmarole') can blend literal noisy commotion with rambling theatrical nonsense."
+      ],
+      "resolution_criteria": [
+        "Direct inspection of OED Online's full rigmarole entry (all sub-senses and dates) would determine whether the October 28, 1874 commotion pairing constitutes a formal sub-sense antedating."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-13800-104",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Oct. 28, 1874 New-York Daily Tribune full-column proof plate verifies 'A merry rumpus and rigmarole.' in physical ink."
+        },
+        {
+          "ref": "CERT-13800-107",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "1899 Heckethorn 'legal rigmarole' illustrates the parallel late-19th-century bureaucratic/legalistic register."
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "f44ad3379189551dd9c950944eda7bd63d71ee1982abb043b150ae5117bb37bc",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-31",
+          "author": "gemini-scheduled-proposer",
+          "content_fingerprint": "f44ad3379189551dd9c950944eda7bd63d71ee1982abb043b150ae5117bb37bc",
+          "summary": "Initial frozen claim extraction for Pass 2 independent review."
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-13800-006-01",
+          "claim_id": "CLM-13800-006",
+          "claim_revision": 1,
+          "reviewer_id": "claim-reviewer-13800",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2026-12-31",
+          "review_scopes": [
+            "archival",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13800-104",
+            "CERT-13800-107"
+          ],
+          "findings": "Ledger record CERT-13800-104 (Oct. 28, 1874 New-York Daily Tribune, p. 3, col. 6) verifies 'A merry rumpus and rigmarole.' in physical ink alongside tomfoolery, distinct from the bureaucratic/legalistic register illustrated by 1899 Heckethorn's 'legal rigmarole' (CERT-13800-107). Keeping the claim at assessment 'partially_supported' appropriately reflects that OED Online's paywalled sub-sense dating for the commotion sense was not directly inspected, so no formal sub-sense antedating is claimed.",
+          "objections": [],
+          "material_fingerprint_at_review": "f44ad3379189551dd9c950944eda7bd63d71ee1982abb043b150ae5117bb37bc",
+          "evidence_fingerprints_at_review": {
+            "CERT-13800-104": "843edfc4655a7771383fc369b2e220f18478c5963a3a7d0d0ffcb4dcf56fb371",
+            "CERT-13800-107": "767fba47b1e6dd5e740d0886762f0f751c648cf3a11760bdee379c9f3ec4c71f"
+          },
+          "recommendation": "uphold",
+          "prompt_version": "dragnet-pass2-frozen-review-6791d87"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-13800-007",
+      "slug": "clm-13800-007",
+      "case_slug": "rigmarole",
+      "headword": "rigmarole",
+      "target_lexeme": "rigmarolish, adj. / rigmarolic, adj. / rigmarole, v.",
+      "case_section": "7. Nineteenth-Century Morphological Expansion",
+      "short_label": "Primary-ink verification of rigmarolish, rigmarolic, and rigmaroling",
+      "statement": "Primary-source inspection verifies nineteenth-century morphological expansion of rigmarole into the adjectives rigmarolish (Samuel Lover, 1842) and rigmarolic (Edgar Allan Poe in Graham's Magazine, November 1846, confirming the OED baseline in original ink) and the transitive verb rigmaroling (Catherine Gore, 1857).",
+      "rationale": "Hosted pre-1931 proof plates confirm Samuel Lover's Handy Andy (1842, p. 149, CERT-13800-403) printing 'rigmarolish old records' and Edgar Allan Poe's November 1846 Graham's Magazine column (CERT-13800-404) printing 'rigmarolic attempt', verifying OED's 1846 baseline in original periodical ink. Full-text verification of Catherine Gore's The Two Aristocracies (1857, p. 155, CERT-13800-407) confirms transitive participial 'rigmaroling Italian lovesongs'.",
+      "type": "attestation",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 7,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "Verified 19th-century print attestations of rigmarolish (1842), rigmarolic (Nov. 1846), and transitive rigmaroling (1857).",
+        "does_not_establish": "Antedatings of OED Online's 1803 verb baseline (Southey) or 1827 rigmarolish baseline.",
+        "remaining_uncertainty": "CERT-13800-407 (Gore 1857) is verified via Internet Archive DjVu text rather than a cropped proof plate."
+      },
+      "limitations": [
+        "None of these derivative witnesses antedate OED's existing derivative baselines; they confirm print stability and verify Poe's 1846 rigmarolic baseline in primary ink."
+      ],
+      "resolution_criteria": [
+        "None required for the documentary attestation scope; pre-1827 rigmarolish or pre-1846 rigmarolic witnesses would be needed to establish derivative antedatings."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-13800-403",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1842 Handy Andy proof plate verifies 'rigmarolish old records' in original print."
+        },
+        {
+          "ref": "CERT-13800-404",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Nov. 1846 Graham's Magazine proof plate verifies Poe's 'rigmarolic attempt' (OED baseline) in original ink."
+        },
+        {
+          "ref": "CERT-13800-407",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "1857 Gore The Two Aristocracies IA full text verifies transitive 'rigmaroling Italian lovesongs'."
+        },
+        {
+          "ref": "CERT-13800-406",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "1 Dec. 1804 Southey letter (printed 1850) illustrates early-19th-century literary noun usage."
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "c10143ad11e4738509ef1d586b4a06be0b98478ab9646794dd249e7880fc42ff",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-31",
+          "author": "gemini-scheduled-proposer",
+          "content_fingerprint": "17e2a1b03f9c17dc39e0340310a7e0bb4aa947cdd7102c4e0c6f28eff77dcfae",
+          "summary": "Initial frozen claim extraction for Pass 2 independent review."
+        },
+        {
+          "revision": 2,
+          "date": "2027-01-01",
+          "author": "DRAgNEt editorial recovery",
+          "summary": "Reconciled the final submitted citations and proof paths. The original prepublication review is retained in the failed submission and does not apply to this revision.",
+          "content_fingerprint": "c10143ad11e4738509ef1d586b4a06be0b98478ab9646794dd249e7880fc42ff"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-13800-007-01",
+          "claim_id": "CLM-13800-007",
+          "claim_revision": 2,
+          "reviewer_id": "gemini-claim-reviewer-13800-v2",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2027-01-01",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13800-403",
+            "CERT-13800-404",
+            "CERT-13800-407",
+            "CERT-13800-406"
+          ],
+          "findings": "Visual inspection of CERT-13800-403.webp (SHA-256 63273627f301..., title page M DCCC XLII, p. 149) verifies Samuel Lover's 'some long rigmarolish old records.”' with zero clipping of 'rigmarolish' and opening quote before 'Yes,' matching physical ink. CERT-13800-404.webp (SHA-256 2e57b230bc44..., masthead 'GRAHAM’S MAGAZINE. VOL. XXIX. PHILADELPHIA: NOVEMBER, 1846. No. 5.', p. 247 col. 1) verifies Poe's 'rigmarolic attempt' with clean framing (right border grazes whitespace left of 'attempt'). Unplated ledger entries CERT-13800-407 (Gore 1857, transitive 'rigmaroling Italian lovesongs' via IA DjVu text) and CERT-13800-406 (Southey 1 Dec. 1804 letter printed 1850) are transparently bounded without claiming derivative antedatings.",
+          "objections": [],
+          "material_fingerprint_at_review": "c10143ad11e4738509ef1d586b4a06be0b98478ab9646794dd249e7880fc42ff",
+          "evidence_fingerprints_at_review": {
+            "CERT-13800-403": "72e0a5f77b4d6d3f1e2673c5b9d7666f2b3a63891dbd2fbb501af27d9bbeb70e",
+            "CERT-13800-404": "6147d2f14bd50787a2c114c8c4d0421fd054f48f4fc3bae581c492f1bca9f67a",
+            "CERT-13800-406": "7453c9adc096d4218ca84ab494556fda6162d20d6599208d6c8d64406896e068",
+            "CERT-13800-407": "a674fb3d7f6d100347597243d43aabc2d3042f2d0d6c17bd4edf70bf83ac51e5"
+          },
+          "recommendation": "uphold",
+          "prompt_version": "dragnet-pass2-frozen-review-675cbf0"
+        }
+      ],
+      "external_recognition": []
+    },
+    {
+      "id": "CLM-13800-008",
+      "slug": "clm-13800-008",
+      "case_slug": "rigmarole",
+      "headword": "rigmarole",
+      "target_lexeme": "rigmarole / rigamarole, n.",
+      "case_section": "8. Textual Audit of Modern Digital Editions and Trap A Controls",
+      "short_label": "Pre-1931 Garnett editions print rigmarole, not Gutenberg rigamarole",
+      "statement": "Three inspected 1916-1917 print editions of Constance Garnett's translation of Crime and Punishment uniformly print standard rigmarole rather than the four-syllable rigamarole found in Project Gutenberg's digital text, showing that Gutenberg #2554 cannot serve as a 1914 print witness for rigamarole.",
+      "rationale": "Blind Red-Team cross-checking of Project Gutenberg #2554 against three pre-1931 Internet Archive print editions (1916 Macmillan bwb_C0-BYF-377, 1917 crimepunishment0000fyod_d0e9, and 1917 Collier crimepunishment0000fyod_q1z3, CERT-13800-408) revealed that all three print editions read standard three-syllable 'rigmarole.' rather than 'rigamarole'. Alongside the 1898-vs.-1905 Trap A volume-imprint correction on Wright's English Dialect Dictionary Vol. V (CERT-13800-313) and the 1594 Shakespeare rigoll false-cognate control (CERT-13800-109), this audit prevents modern transcription drift from entering the historical record.",
+      "type": "source_relationship",
+      "assessment": "supported",
+      "review_status": "independently_agent_reviewed",
+      "is_principal": false,
+      "sort_order": 8,
+      "lifecycle_status": "active",
+      "revision": 2,
+      "supersedes": [],
+      "superseded_by": null,
+      "evidence_boundary": {
+        "establishes": "That three 1916-1917 American printings of Garnett's Crime and Punishment print standard rigmarole rather than Gutenberg #2554's rigamarole.",
+        "does_not_establish": "What the uninspected 1914 first London Heinemann printing read at that line, nor when the four-syllable spelling rigamarole first entered print elsewhere.",
+        "remaining_uncertainty": "The 1914 first London Heinemann edition was not available in full readable OCR on Internet Archive."
+      },
+      "limitations": [
+        "Verification rests on 1916-1917 US print editions rather than the 1914 London first printing."
+      ],
+      "resolution_criteria": [
+        "Inspection of the 1914 London Heinemann first edition of Garnett's translation would confirm whether rigamarole originated in a later re-keying or in a 1914 British variant."
+      ],
+      "evidence": [
+        {
+          "ref": "CERT-13800-408",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Three 1916-1917 IA print editions of Garnett's Crime and Punishment uniformly print standard rigmarole."
+        },
+        {
+          "ref": "CERT-13800-313",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Illustrates a parallel Trap A date correction (EDD Vol. V imprint 1905 vs. Vol. I catalog date 1898)."
+        },
+        {
+          "ref": "CERT-13800-109",
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Illustrates a Trap C false-cognate control (1594 Shakespeare rigoll 'ring, circle' from French rigole)."
+        }
+      ],
+      "antedating_baseline": null,
+      "negative_evidence_bounds": null,
+      "content_fingerprint": "1f1eb82a59a163893f7e488db1f828fce5bbc1159ac57805219023f896302cc1",
+      "revision_history": [
+        {
+          "revision": 1,
+          "date": "2026-12-31",
+          "author": "gemini-scheduled-proposer",
+          "content_fingerprint": "16b57957fd73a9af38178a8ff1d715300e1f758aa2bfe0fbc706169f4a89d2f6",
+          "summary": "Initial frozen claim extraction for Pass 2 independent review."
+        },
+        {
+          "revision": 2,
+          "date": "2027-01-01",
+          "author": "DRAgNEt editorial recovery",
+          "summary": "Reconciled the final submitted citations and proof paths. The original prepublication review is retained in the failed submission and does not apply to this revision.",
+          "content_fingerprint": "1f1eb82a59a163893f7e488db1f828fce5bbc1159ac57805219023f896302cc1"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "REV-13800-008-01",
+          "claim_id": "CLM-13800-008",
+          "claim_revision": 2,
+          "reviewer_id": "gemini-claim-reviewer-13800-v2",
+          "reviewer_kind": "independent_agent",
+          "model_version": "gemini-2.5-pro",
+          "review_date": "2027-01-01",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13800-408",
+            "CERT-13800-313",
+            "CERT-13800-109"
+          ],
+          "findings": "Ledger record CERT-13800-408 documents independent cross-checking of three pre-1931 Internet Archive printings of Garnett's Crime and Punishment (1916 Macmillan bwb_C0-BYF-377, 1917 crimepunishment0000fyod_d0e9, and 1917 P. F. Collier crimepunishment0000fyod_q1z3), all printing standard 'rigmarole.' rather than Gutenberg #2554's 'rigamarole'. Contextual controls CERT-13800-313 (EDD Vol. V imprint 1905 vs. Vol. I catalog date 1898) and CERT-13800-109 (1594 Shakespeare 'rigoll' Trap C control) accurately illustrate parallel Trap A and Trap C safeguards. Minor wording defect noted in the frozen statement: the final clause reads 'cannot serve as a 1914 print witness for rigmarole' where 'rigamarole' would be clearer given the contrast with standard 'rigmarole'.",
+          "objections": [],
+          "material_fingerprint_at_review": "1f1eb82a59a163893f7e488db1f828fce5bbc1159ac57805219023f896302cc1",
+          "evidence_fingerprints_at_review": {
+            "CERT-13800-109": "307e7570242dbdce0250d6449db949a33c4c0b1b0a82cf0453a394f67aef339c",
+            "CERT-13800-313": "e8a5e1a0c4ade7af86188b3c108f42fc1b9a06cb5f26c6e41b73d3095ff187fe",
+            "CERT-13800-408": "2469ce52b8bd4632018e7227fd0c95c2eee7075cf9ff133aa55149095751e571"
+          },
+          "recommendation": "uphold",
+          "prompt_version": "dragnet-pass2-frozen-review-675cbf0"
+        }
+      ],
+      "external_recognition": []
+    }
+  ]
+}
