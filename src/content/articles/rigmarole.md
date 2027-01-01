@@ -1,6 +1,6 @@
 ---
 title: 'Where did the n in rigmarole go?'
-deck: 'Mrs. Cadwallader can’t finish a story. In a 1757 comedy she blames her husband’s “Riggmonrowles.” One letter in her complaint points back to a medieval scroll.'
+deck: 'Mrs. Cadwallader can’t finish a story. In a 1757 comedy she blames her husband’s “Riggmonrowles.” One letter in her complaint may connect the word to a medieval roll.'
 caseSlug: 'rigmarole'
 headword: 'rigmarole'
 pubDate: '2026-12-31'
@@ -26,13 +26,12 @@ atAGlanceStrip:
     detail: 'Scottish homage deeds compiled as sealed legal rolls under Edward I, documented in the 1834 Bannatyne Club edition.'
     certId: 'CERT-13800-303'
   - year: 'c. 1735–1736'
-    label: 'OED baseline'
-    detail: 'Samuel Pegge compiles his Kentish glossary. Walter W. Skeat’s 1874 edition prints the word as RIGMAROLE.'
+    label: 'Pegge’s Kentish glossary'
+    detail: 'Skeat dates the glossary to these years. His 1874 edition prints RIGMAROLE without a date for the entry.'
     certId: 'CERT-13800-201'
-    isBaseline: true
   - year: '1757'
     label: 'Earliest print found here'
-    detail: 'Samuel Foote’s The Author prints unhyphenated Riggmonrowles on p. 22, keeping the medial -mon- syllable.'
+    detail: 'Samuel Foote’s The Author prints unhyphenated Riggmonrowles in Act II, with -mon- in the middle.'
     certId: 'CERT-13800-101'
   - year: '1788'
     label: 'Grose’s second edition'
@@ -55,11 +54,11 @@ You could get a laugh out of that exchange today. You might have more trouble ge
 
 ## The word that arrived out of order
 
-The obvious thing to do is to look for the moment when people dropped the *n*. The trouble starts with the very first date in the *Oxford English Dictionary*.
+The obvious thing to do is to look for the moment when people dropped the *n*. A notebook from Kent makes that surprisingly hard.
 
 Around 1735 or 1736, the Reverend Samuel Pegge was collecting the local vocabulary of Godmersham in Kent. Turn to [page 95 of his glossary](/citations/cert-13800-201/) and there it is, already spelled *RIGMAROLE*. Pegge’s definition is short enough to have pleased Mrs. Cadwallader. It means “a long story,” a “tale of a tub.”
 
-That puts the familiar spelling some twenty years ahead of the strange one on the London stage. But there are two dates on Pegge’s evidence. One belongs to the manuscript he compiled in Kent. The other belongs to the printed page we can read today.
+At first glance, that puts the familiar spelling some twenty years ahead of the strange one on the London stage. But there are two dates on Pegge’s evidence. One belongs to the manuscript he compiled in Kent. The other belongs to the printed page we can read today.
 
 Walter W. Skeat published the glossary in *Archaeologia Cantiana* in 1874. Our reading comes from his edition. We haven’t seen Pegge’s handwriting, so we can’t say exactly how he spelled the entry or when he added it. Foote’s play is the earliest printing we’ve located that puts the word on paper in the eighteenth century itself.
 
@@ -69,11 +68,11 @@ Take the *n* in *Riggmonrowles* seriously for a moment and read the word aloud. 
 
 In the 1290s, Scottish landowners acknowledged Edward I under seal. The names and obligations went down on parchment. The editors who published [the Scottish homage records in 1834](/citations/cert-13800-303/) explained that *ragman* could mean a legal deed. Put a great many such records together and you had a formidable roll.
 
-There was a more entertaining reason to unroll a long piece of parchment. In a medieval fortune game, the roll held verses that told players their fortunes. Thomas Wright printed [a French version of the game](/citations/cert-13800-302/) called *Ragemon le bon* in 1844. In his account, the name *ragman roll* had spread well beyond the king’s paperwork.
+There was also a medieval game in which verses told players their fortunes. One theory has the players drawing their verses from a scroll. Thomas Wright printed [a French version of the game](/citations/cert-13800-302/) called *Ragemon le bon* in 1844. In his account, the name *ragman roll* had spread well beyond the king’s paperwork.
 
-By the sixteenth century you could use the phrase against someone who had a great deal to say and very little claim on your attention. In [a passage from *The Pardoner and the Frere*](/citations/cert-13800-312/), a speaker objects to a “false knave” being allowed to “publish his rag man rolles with lyes.”
+By the sixteenth century the phrase could carry a sting. In [a passage from *The Pardoner and the Frere*](/citations/cert-13800-312/), a speaker objects to a “false knave” being allowed to “publish his ragman rolles with lyes.”
 
-That complaint sounds remarkably like the one in Foote’s play. A list of dubious claims and a story that goes on forever have something in common. You want to know when the speaker is going to stop.
+How do you get from a document full of lies to a story that goes on forever? In 1847, [James Halliwell gave *rigmarole* two meanings](/citations/cert-13800-311/) in a single dictionary entry. One was confused talk. The other was “a long unmeaning list of anything.” Either way, you want to know when the speaker is going to stop.
 
 ## What the dictionaries missed
 
@@ -95,6 +94,6 @@ Fortunately for us, the letter made it into print in 1862. [Frances Burney](/cit
 
 There’s no tidy date when the *n* disappeared. We have several spellings, a gap in the record between the Tudor play and Pegge’s notebook, and no way to hear how a London audience heard the line in 1757. What gives *ragman roll* the edge is that it accounts for both the sound suggested by that stray *n* and the experience of listening to somebody work through a very long list.
 
-Back on [page 22](/citations/cert-13800-101/), Mrs. Cadwallader tries again. Her husband stops her to make a joke about a hare. She starts another sentence. He stops her to complain about how often she says “so.” Then he tells her to go on.
+Back in [Act II](/citations/cert-13800-101/), Mrs. Cadwallader tries again. Her husband stops her to make a joke about a hare. She starts another sentence. He stops her to complain about how often she says “so.” Then he tells her to go on.
 
 “Why how can I go on,” she asks, “when you stop me every Minute?”

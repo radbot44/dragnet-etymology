@@ -45,3 +45,14 @@ The results above describe the [reviewed draft](https://github.com/radbot44/drag
 - **Foote.** The original plate cut off the imprint and the beginning of three lines. The full [title leaf](https://archive.org/details/bim_eighteenth-century_the-author-a-comedy-of_foote-samuel_1757/page/n0) shows the London imprint and M.DCC.LVII. The full [page 22](https://archive.org/details/bim_eighteenth-century_the-author-a-comedy-of_foote-samuel_1757/page/n44) shows “al- / ways running”. The revised plate and transcription for `CERT-13800-101` restore this context. The spelling *Riggmonrowles* is unchanged.
 - **Dictionaries.** The Johnson search covers volume 2. The title page reproduced on `CERT-13800-402` establishes 1785 for the same Grose copy searched in `CERT-13800-108`. The searches establish what the digitized text returned. The date of Grose’s entry for *rig* cannot date its first use in speech.
 - **Review history.** Claims 001–005 return to unreviewed status at revision 3 because their materials changed. The draft approvals apply to revision 2 only. Claims 006–008 retain their original reviews. Claim 008 already distinguishes *rigmarole* in the three printings from *rigamarole* in the digital text.
+
+## Source review after publication · 2027-01-01
+
+The revision 3 reviews upheld the bounded searches in claim 003 and requested changes to claims 001, 002, 004 and 005. The earlier description of scan n44 as page 22 is superseded.
+
+- **Foote.** The marginal numbers on [n40](https://archive.org/details/bim_eighteenth-century_the-author-a-comedy-of_foote-samuel_1757/page/n40) through n48 advance on alternate images. The dialogue on n44 is on fol. 22r. The replacement plate identifies the leaf and keeps the London imprint visible.
+- **Pegge.** [Skeat’s introduction](https://archive.org/details/archaeologiacant09kent_0/page/50/mode/1up) dates the glossary. The entry on p. 95 is undated. The replacement plate leaves the next headword clear. No inference about the edition used by OED Online is required.
+- **Halliwell.** The volume II [title leaf](https://archive.org/details/halliwellarchaicandprovincialwords02/page/n6) bears 1847. The entry on pp. 663–664 distinguishes Skelton’s list from the play’s complaint, and [p. 685](https://archive.org/details/halliwellarchaicandprovincialwords02/page/n212) gives two senses of rigmarole. Review of revision 4 prompted comparison of the italic spacing in *ragmon* and *ragman*. Revision 5 of claim 004 records the uncertainty in its evidence. The argument does not depend on word division.
+- **Slang.** Grose’s date applies to his definition. [Jamieson’s examples](https://archive.org/details/etymologicaldict02jami/page/n76) fall under *M.* and include *hash-me-thram*. The argument about the medial letters is independent of when slang *rig* first circulated.
+
+The claim ledger preserves the earlier objections and binds each new decision to the evidence inspected for that revision.

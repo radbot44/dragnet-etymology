@@ -6,7 +6,7 @@
   "target_id": "TGT-059",
   "headword": "rigmarole",
   "updated_at": "2027-01-01",
-  "summary_note": "Frozen claim graph for rigmarole (Case 13800 / TGT-059): earliest contemporaneous print witness (1757 Foote Riggmonrowles), manuscript-vs.-print provenance of OED's c. 1736 Pegge baseline, 1755-1785 lexicographical absence bounds, derivation from Middle English ragman roll, chronological and phonological rebuttal of cant rig as sole donor, 1874 American theatrical commotion pairing, 19th-century morphological derivatives, and pre-1931 print audit of Garnett's Crime and Punishment.",
+  "summary_note": "The investigation distinguishes Pegge’s manuscript chronology from Foote’s 1757 printing, tests the proposed ragman roll derivation and traces dictionary entries, later meanings, derivatives and variant spellings.",
   "claims": [
     {
       "id": "CLM-13800-001",
@@ -15,20 +15,20 @@
       "headword": "rigmarole",
       "target_lexeme": "rigmarole, n.",
       "case_section": "1. Earliest Contemporaneous Print Witness (1757)",
-      "short_label": "1757 Foote Riggmonrowles earliest contemporary print witness",
-      "statement": "The earliest contemporary printing found in this investigation is Samuel Foote’s The Author (London, 1757), Act II, page 22. It prints the plural Riggmonrowles as one word, with -mon- in the middle.",
-      "rationale": "Direct visual inspection of the 1757 London first edition (R. Francklin & P. Vaillant, Act II, p. 22, CERT-13800-101) confirms physical ink reading 'Why no, Fooliſh, but you are always running on with your Riggmonrowles, and won’t ſtay to hear a Body’s Story out.' Unlike Samuel Pegge's c. 1735-1736 manuscript glossary (not printed until 1874, CERT-13800-201), Foote's play reached print in 1757 and corrects secondary transcriptions that insert a hyphen (riggmon-rowles).",
+      "short_label": "Foote’s printed plural Riggmonrowles (1757)",
+      "statement": "The earliest contemporary printing found here is in Act II of Samuel Foote’s The Author (London, 1757), fol. 22r (scan n44). It prints the plural Riggmonrowles as one word, with -mon- in the middle.",
+      "rationale": "The surviving imprint reads M.DCC.LVII. The numbers 20 to 24 occur on successive rectos n40 through n48. On n44 Mrs. Cadwallader complains that her husband is always running on with his Riggmonrowles. The line break divides always. The plural is intact. Skeat’s edition of Pegge’s earlier glossary appeared in 1874.",
       "type": "attestation",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 1,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "That Riggmonrowles appeared in London print in 1757 as an unhyphenated capitalized plural noun meaning rambling, tiresome speeches, with the medial -mon- syllable intact.",
+        "establishes": "The London edition of 1757 prints Riggmonrowles as a plural referring to rambling talk.",
         "does_not_establish": "That Samuel Foote coined the word or that no earlier printed witness exists in unindexed 1650-1756 British pamphlets or periodicals.",
         "remaining_uncertainty": "The title leaf is damaged above the imprint. The surviving dialogue is legible, but the spelling alone does not settle how the actors pronounced the word."
       },
@@ -43,18 +43,18 @@
           "ref": "CERT-13800-101",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1757 first-edition proof plate of Samuel Foote's The Author (p. 22) visibly prints unhyphenated Riggmonrowles with long-s typography."
+          "reason": "Act II, fol. 22r (n44) shows the capital R, medial -mon- and round final s in a single word."
         },
         {
           "ref": "CERT-13800-201",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "Pegge's c. 1735-1736 Kentish glossary predates 1757 in manuscript composition but did not reach print until 1874."
+          "reason": "The date of Pegge’s manuscript and the 1874 imprint of the edition consulted are distinct."
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "309bcf99b0a9fd49b8398fb312c486bbb5f877ca29ca3e43259c51edee90eb55",
+      "content_fingerprint": "d4f61f99295882581dac73f57d0f2f025e82bee192e00a6223e3c3de112a5690",
       "revision_history": [
         {
           "revision": 1,
@@ -76,9 +76,71 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Reconciled the original Foote leaves, Grose imprint and dictionary search limits with the evidence used by this claim.",
           "content_fingerprint": "309bcf99b0a9fd49b8398fb312c486bbb5f877ca29ca3e43259c51edee90eb55"
+        },
+        {
+          "revision": 4,
+          "date": "2027-01-01",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Corrected the source references and narrowed the argument to the evidence inspected after independent review.",
+          "content_fingerprint": "d4f61f99295882581dac73f57d0f2f025e82bee192e00a6223e3c3de112a5690"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-13800-001-02",
+          "claim_id": "CLM-13800-001",
+          "claim_revision": 3,
+          "reviewer_id": "Codex Foote reading desk",
+          "reviewer_kind": "independent_agent",
+          "model_version": "GPT-6",
+          "review_date": "2027-01-01",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13800-101",
+            "CERT-13800-201"
+          ],
+          "findings": "Both proof digests match. Foote’s London imprint reads M.DCC.LVII. Mrs. Cad.’s complaint about rambling talk contains the continuous plural Riggmonrowles, with medial -mon- and round final s. Only al-/ways breaks across lines here. Pegge’s p. 95 gloss belongs to the 1874 printing of an earlier manuscript. Priority remains bounded by the investigation.",
+          "objections": [
+            "The marginal 22 on n44 is foliation. The rectos n40, n42, n44, n46 and n48 carry 20 through 24, skipping intervening versos. The play starts at n8, signature B. The quoted recto is F3r, inferred p. [37], with its printed heading lost. Replace p. 22 throughout the claim, citation and plate with Act II, n44 (marginal 22), or add the inferred pagination in brackets."
+          ],
+          "material_fingerprint_at_review": "309bcf99b0a9fd49b8398fb312c486bbb5f877ca29ca3e43259c51edee90eb55",
+          "evidence_fingerprints_at_review": {
+            "CERT-13800-101": "7e48f077c122519521f4da7ac400bac98d05aa636d63a99dcaff96c642a83271",
+            "CERT-13800-201": "849524b4950521237d5557aecf5976e2856bbf46ddc330d852e8d1a6f0a06386"
+          },
+          "recommendation": "revise",
+          "prompt_version": "rigmarole-independent-v3"
+        },
+        {
+          "review_id": "REV-13800-001-03",
+          "claim_id": "CLM-13800-001",
+          "claim_revision": 4,
+          "reviewer_id": "Codex Foote source audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "GPT-6",
+          "review_date": "2027-01-01",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13800-101",
+            "CERT-13800-201"
+          ],
+          "findings": "Both hosted WebP digests match. Foote’s damaged title leaf retains London and M.DCC.LVII. Act II opens on n34. Marginal numbers 20–24 on consecutive rectos n40, n42, n44, n46 and n48 confirm fol. 22r. Mrs. Cadwallader’s complaint about interruptions prints the plural Riggmonrowles in one word, with medial -mon- and round final s. The line break divides al-/ways. Skeat dates Pegge’s glossary to 1735–36 on p. 50 and qualifies the letter date on p. 61. The undated noun entry on p. 95 appears in the 1874 printing. Priority remains limited to the contemporary print witnesses located here.",
+          "objections": [],
+          "material_fingerprint_at_review": "d4f61f99295882581dac73f57d0f2f025e82bee192e00a6223e3c3de112a5690",
+          "evidence_fingerprints_at_review": {
+            "CERT-13800-101": "e5478798a11931984a908f799b7e622ec9da37716ad1cfb2581a0983ec340ca7",
+            "CERT-13800-201": "30b5206e4ce1061e268690e3bf051ddaa16662b1c608686717daca311b24c656"
+          },
+          "recommendation": "uphold",
+          "prompt_version": "rigmarole-independent-v4"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -87,23 +149,23 @@
       "case_slug": "rigmarole",
       "headword": "rigmarole",
       "target_lexeme": "rigmarole, n.",
-      "case_section": "2. Manuscript vs. Print Provenance of the c. 1736 Baseline",
-      "short_label": "OED c. 1736 Pegge baseline printed 1874",
-      "statement": "The OED Online c1736 baseline for rigmarole derives from Rev. Samuel Pegge's unpublished Godmersham manuscript of An Alphabet of Kenticisms (c. 1735-1736), which first reached print in Walter W. Skeat's 1874 Archaeologia Cantiana edition (Vol. IX, p. 95).",
-      "rationale": "Visual inspection of Archaeologia Cantiana Vol. IX (1874, CERT-13800-201) verifies both the 1874 title-page imprint and the printed entry on page 95: 'RIGMAROLE, sb. a long story : a ‘tale of a tub.’' Skeat's editorial apparatus dates Pegge's autograph manuscript to 1735-1736 at Godmersham, Kent, two years before the 1876 English Dialect Society reprint often cited in secondary summaries.",
+      "case_section": "2. Pegge’s manuscript and Skeat’s edition",
+      "short_label": "Pegge’s glossary of 1735–36 in Skeat’s 1874 edition",
+      "statement": "Walter W. Skeat dates Samuel Pegge’s Godmersham glossary to 1735–36. His 1874 edition prints RIGMAROLE on page 95 with the meaning “a long story.”",
+      "rationale": "In Archaeologia Cantiana IX, pp. 50–51, Skeat describes the manuscript and his editorial work. Pegge’s letter on p. 61 is dated 11 April 1735. Page 95 marks the noun sb. and gives the further gloss “a ‘tale of a tub.’” The individual entry carries no date.",
       "type": "source_relationship",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 2,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "That OED's c1736 anchor rests on a posthumously printed 1874 edition of a c. 1735-1736 Kentish manuscript rather than an 18th-century imprint.",
-        "does_not_establish": "Whether Pegge's autograph manuscript originally spelled the headword exactly as Skeat normalized it in 1874 or added the entry in a later marginal revision.",
-        "remaining_uncertainty": "Direct paleographic inspection of Pegge's surviving autograph manuscript was not performed; dating relies on Skeat's 1874 editorial collation."
+        "establishes": "Skeat’s dating of the glossary and the wording of the entry in his 1874 edition.",
+        "does_not_establish": "The date Pegge added this word, his exact spelling, priority among printed editions or which edition a later dictionary used.",
+        "remaining_uncertainty": "The autograph has not been examined for additions or changes to this entry."
       },
       "limitations": [
         "Posthumous 19th-century editions of 18th-century dialect notebooks may silently normalize capitalization or punctuation."
@@ -116,18 +178,18 @@
           "ref": "CERT-13800-201",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1874 Archaeologia Cantiana Vol. IX proof plate confirms the 1874 imprint and p. 95 text of Pegge's Kentish glossary."
+          "reason": "The volume dates from 1874. Skeat discusses the glossary on pp. 50–51 and prints the entry on p. 95."
         },
         {
           "ref": "CERT-13800-101",
           "relationship": "contextualizes",
           "directness": "indirect",
-          "reason": "Provides the earliest verified contemporaneous print witness (1757) independent of Pegge's posthumously published manuscript."
+          "reason": "Foote’s London imprint dates a different spelling directly to 1757."
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f07240b740281317d2730cc03ebaa982dd94876d873c2d8a356c5c7cb6ff79b5",
+      "content_fingerprint": "d217a787926fd0aaef16ab4c00c3aebc07fb3948fe1a338935f85ed2d57dd6ec",
       "revision_history": [
         {
           "revision": 1,
@@ -149,9 +211,73 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Reconciled the original Foote leaves, Grose imprint and dictionary search limits with the evidence used by this claim.",
           "content_fingerprint": "f07240b740281317d2730cc03ebaa982dd94876d873c2d8a356c5c7cb6ff79b5"
+        },
+        {
+          "revision": 4,
+          "date": "2027-01-01",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Corrected the source references and narrowed the argument to the evidence inspected after independent review.",
+          "content_fingerprint": "d217a787926fd0aaef16ab4c00c3aebc07fb3948fe1a338935f85ed2d57dd6ec"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-13800-002-02",
+          "claim_id": "CLM-13800-002",
+          "claim_revision": 3,
+          "reviewer_id": "Codex Pegge reading desk",
+          "reviewer_kind": "independent_agent",
+          "model_version": "GPT-6",
+          "review_date": "2027-01-01",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13800-201",
+            "CERT-13800-101"
+          ],
+          "findings": "Both plate hashes match. Skeat’s edition bears the 1874 London imprint. On pp. 50–51 Skeat dates the autograph glossary to 1735–36 and describes his editorial changes. On p. 61 Pegge dates his letter 11 April 1735 at Godmersham. Skeat notes later additions, probably in 1736. Page 95 prints RIGMAROLE, marked sb., with the quoted long-story gloss. No separate date is given for that entry. Foote’s n44 prints the single plural word Riggmonrowles in dialogue. The title leaf reads M.DCC.LVII. I inspected neither Pegge’s autograph nor the gated OED entry.",
+          "objections": [
+            "Neither evidence edge identifies the present OED quotation, date or edition consulted. Remove the assertion that OED Online rests on the 1874 edition or supply directly inspected dictionary evidence.",
+            "The 1874 imprint establishes publication that year. Claims of first publication and frequent citation of an 1876 reprint require separate bibliographic support. Keep the individual entry’s manuscript date uncertain.",
+            "The locator on CERT-13800-201 crosses the following RIME line in both panels. Move it clear of the type before refreezing."
+          ],
+          "material_fingerprint_at_review": "f07240b740281317d2730cc03ebaa982dd94876d873c2d8a356c5c7cb6ff79b5",
+          "evidence_fingerprints_at_review": {
+            "CERT-13800-101": "7e48f077c122519521f4da7ac400bac98d05aa636d63a99dcaff96c642a83271",
+            "CERT-13800-201": "849524b4950521237d5557aecf5976e2856bbf46ddc330d852e8d1a6f0a06386"
+          },
+          "recommendation": "revise",
+          "prompt_version": "rigmarole-independent-v3"
+        },
+        {
+          "review_id": "REV-13800-002-03",
+          "claim_id": "CLM-13800-002",
+          "claim_revision": 4,
+          "reviewer_id": "Codex Pegge source audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "GPT-6",
+          "review_date": "2027-01-01",
+          "review_scopes": [
+            "archival",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13800-201",
+            "CERT-13800-101"
+          ],
+          "findings": "I verified both WebP hashes and read the plates against the source scans. Archaeologia Cantiana IX bears the London imprint 1874. On pp. 50–51 Skeat dates Pegge’s Godmersham glossary to 1735–6 and describes transcribing, alphabetizing and collating entries. The footnote to Pegge’s letter dated 11 April 1735 on p. 61 warns of later additions. Between RIGHTS and RIME on p. 95 I read “RIGMAROLE, sb. a long story : a ‘tale of a tub.’” The entry carries no date. The claim correctly leaves its manuscript date and spelling open. Foote’s London imprint M.DCC.LVII and “your Riggmonrowles” on fol. 22r (n44, between rectos 21 and 23) independently document a different printed form in 1757. The Foote PDF was damaged, so I verified the title and text from the image archive and its matching leaf images instead.",
+          "objections": [],
+          "material_fingerprint_at_review": "d217a787926fd0aaef16ab4c00c3aebc07fb3948fe1a338935f85ed2d57dd6ec",
+          "evidence_fingerprints_at_review": {
+            "CERT-13800-101": "e5478798a11931984a908f799b7e622ec9da37716ad1cfb2581a0983ec340ca7",
+            "CERT-13800-201": "30b5206e4ce1061e268690e3bf051ddaa16662b1c608686717daca311b24c656"
+          },
+          "recommendation": "uphold",
+          "prompt_version": "rigmarole-independent-v4"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -166,7 +292,7 @@
       "rationale": "Multi-probe NFKD and long-s normalized regex sweeps of the full Internet Archive DjVu texts of Johnson's 1755 Dictionary Vol. 2 (11,654,956 characters, CERT-13800-306) and Grose's 1785 first edition (367,422 characters, CERT-13800-108) return zero hits for rigmarole, riggmonrowle, rig-me-role, and ragman. Primary proof plates confirm Grose added RIGMAROLE as an attributive adjective in his 1788 second edition (CERT-13800-102) and retained it in 1796 (CERT-13800-301).",
       "type": "negative_evidence",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 3,
       "lifecycle_status": "active",
@@ -255,7 +381,59 @@
           "content_fingerprint": "09fa774a4cfb85db363fa667359a256bdec0f39ef62ed6663bcc021e1e435671"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-13800-003-02",
+          "claim_id": "CLM-13800-003",
+          "claim_revision": 3,
+          "reviewer_id": "Codex Dictionary reading desk",
+          "reviewer_kind": "independent_agent",
+          "model_version": "GPT-6",
+          "review_date": "2027-01-01",
+          "review_scopes": [
+            "archival",
+            "structural",
+            "transcription"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13800-306",
+            "CERT-13800-108",
+            "CERT-13800-102",
+            "CERT-13800-301"
+          ],
+          "findings": "I verified both plate hashes and compared the originals with their date panels. Fresh downloads of both DjVu texts reproduced all four bounded searches with zero qualifying results. Johnson n559 and Grose 1785 n167 lack the expected headword. Grose 1788 n201 and 1796 n190 both gloss RIGMAROLE adjectivally and use it to modify ſtory. I read first entry as first among these editions only. The evidence cannot date its entry into English lexicography as a whole.",
+          "objections": [],
+          "material_fingerprint_at_review": "09fa774a4cfb85db363fa667359a256bdec0f39ef62ed6663bcc021e1e435671",
+          "evidence_fingerprints_at_review": {
+            "CERT-13800-102": "7127b938269229bfd9733e09a7241126b2c99ad673220105b02a5b52383fd348",
+            "CERT-13800-108": "2ea777d1337b46bf1867ba90b5d41e0006df1ea2744ec7c1a9704507a205ecf5",
+            "CERT-13800-301": "95605e892e5ab2b4267ba3259b65d7af77640423bd4d6c1a806ff30c1b99fe1d",
+            "CERT-13800-306": "711f0e04b27ab08f8ef746d347f20f6084844ca78764cac66a9a43cb0c5e9917"
+          },
+          "recommendation": "uphold",
+          "prompt_version": "rigmarole-independent-v3",
+          "review_checks": {
+            "absence": {
+              "forms": [
+                "rigmarole",
+                "rig marole",
+                "rig-ma-role",
+                "rig-me-role",
+                "rigmonrowle",
+                "riggmonrowle",
+                "riggmonrowles",
+                "riggmonrowleſ",
+                "rigmaro1e",
+                "rigmaroie",
+                "ragman",
+                "ragmen"
+              ],
+              "typography": "Johnson n557 prints dreſs where the OCR has drefs. On n559 RI′GLET leads straight to RI′GOL. In Grose 1785 n167 RIGGING leads straight to RING despite the OCR readings R1661xs and Rix. The 1788 and 1796 pages insert RIGMAROLE in that position. Both print nonſenſical and ſtory. Only the 1796 example breaks rig- at line end before marole.",
+              "scope": "I searched both complete Internet Archive DjVu texts, Johnson 1755 vol. II (11,654,956 characters) and Grose 1785 (367,422 characters), with literal and NFKD probes, folding case and long s, removing marks and soft hyphens, and allowing spacing, punctuation and OCR substitutions. All 44 unbounded Johnson ragmen substrings belong to fragment or fragments. No qualifying matches. The printed checks cover the expected headword positions. OCR may miss body text, and the result cannot establish priority over unexamined dictionaries."
+            }
+          }
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -265,100 +443,106 @@
       "headword": "rigmarole",
       "target_lexeme": "rigmarole, n.",
       "case_section": "4. Derivation from Middle English Ragman Roll",
-      "short_label": "Colloquial phonetic alteration from Middle English ragman roll",
+      "short_label": "A possible route from ragman roll to rigmarole",
       "statement": "The medieval phrase ragman roll is a likely source of rigmarole. Foote’s Riggmonrowles (1757) preserves a medial n that fits this derivation. The spellings rig-me-role (Delany, 1766) and rigmarole (Burney, 1779) show alternatives.",
-      "rationale": "Documentary witnesses trace the semantic shift of ragman / ragman roll from 1291-1296 Scottish homage deeds (CERT-13800-303) and the c. 1300 Ragemon le bon parlor-game roll (CERT-13800-302, CERT-13800-309) through 16th-century figurative 'long lists' (1513 ragmen, CERT-13800-314; 1533 rag man rolles, CERT-13800-312). Foote's 1757 Riggmonrowles (CERT-13800-101) visibly retains the medial -mon- nasal syllable before Delany's 1766 rig-me-role (CERT-13800-203) and Burney's 1779 rigmarole (CERT-13800-204), matching Skeat's 1882 derivation (CERT-13800-304) and an exact consonant-skeleton correspondence (CERT-13800-409).",
+      "rationale": "The 1834 Bannatyne Club edition discusses legal rolls and quotes Douglas using ragmen for a composition in rhyme. Wright prints the verse game Ragemon le bon. The use of a physical scroll in the game is a reconstruction. Halliwell (1847, pp. 663–664) associates Skelton’s ragman roll with a list of names and quotes the 1533 play about documents full of lies. His p. 685 connects rigmarole with both lists and rambling discourse. Foote’s medial n fits Skeat’s proposed derivation. Delany and Burney provide alternative spellings in later editions of eighteenth-century texts.",
       "type": "derivation",
       "assessment": "supported",
       "review_status": "unreviewed",
       "is_principal": true,
       "sort_order": 4,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 5,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "The earlier meanings of ragman roll and the spelling Riggmonrowles support this derivation. The modern spelling also occurs in the printed edition of Pegge’s earlier glossary.",
-        "does_not_establish": "The exact 17th-century oral dialect pathway between late-16th-century ragman roll and 1735-1757 Kentish/London rigmarole, nor the ultimate origin of medieval ragman itself.",
-        "remaining_uncertainty": "A roughly 150-year documentary gap remains in print between late Tudor figurative ragman roll and Pegge's c. 1735-1736 Kentish glossary."
+        "establishes": "The meanings recorded for ragman roll and rigmarole overlap, and the medial n in Riggmonrowles is consistent with the proposed link.",
+        "does_not_establish": "A unique derivation, the pronunciation of the 1757 spelling or the ultimate origin of ragman.",
+        "remaining_uncertainty": "The route from Tudor usage to the period of Pegge’s manuscript is undocumented here. The earliest contemporary printing of the later word found here is Foote’s in 1757."
       },
       "limitations": [
-        "Medieval ragman-roll witnesses in this ledger are verified through 19th-century critical editions (Bannatyne Club 1834, Wright 1844, Halliwell 1846, Skeat 1886) rather than original medieval manuscripts."
+        "The medieval and Tudor material is read through later editions. Similar spellings and related meanings cannot establish a continuous history of speech."
       ],
       "resolution_criteria": [
-        "Discovery of 17th-century printed or manuscript transitional spellings (such as ragmarole or rigmanroll) between 1580 and 1735 would close the remaining oral-transmission gap."
+        "Dated examples linking the document or list sense to rambling speech, especially intermediate spellings before 1757, would clarify the route."
       ],
       "evidence": [
         {
           "ref": "CLM-13800-001",
           "relationship": "depends_on",
           "directness": "direct",
-          "reason": "Establishes the verified 1757 Riggmonrowles spelling preserving medial -mon-."
+          "reason": "Foote’s 1757 spelling contains medial -mon-."
         },
         {
           "ref": "CERT-13800-101",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1757 Foote Riggmonrowles preserves the medial nasal linking ragman roll to rigmarole."
+          "reason": "The dialogue uses the plural for rambling talk."
         },
         {
           "ref": "CERT-13800-203",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "4 Sept. 1766 Mary Delany letter (printed 1862) attests intermediate hyphenated rig-me-role."
+          "reason": "Delany’s letter dated 4 September 1766 reads rig-me-role in the 1862 edition."
         },
         {
           "ref": "CERT-13800-204",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "20 Oct. 1779 Frances Burney diary (printed 1854) attests stabilized rigmarole."
+          "reason": "Burney’s text dated 20 October 1779 reads rigmarole in the 1854 edition."
         },
         {
           "ref": "CERT-13800-302",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Wright 1844 proof plate documents medieval ragman roll parlor-game verse scroll."
+          "reason": "Wright’s note relates the name of the game to the term for a charter."
         },
         {
           "ref": "CERT-13800-303",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Bannatyne Club 1834 proof plate documents the 1291-1296 Scottish Ragman homage rolls."
+          "reason": "The Bannatyne Club edition discusses Scottish records of homage."
         },
         {
           "ref": "CERT-13800-304",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Skeat 1882 corrective proof plate synthesizes the ragman-roll derivation."
+          "reason": "Skeat proposes a change of sense from a list to an incoherent story."
         },
         {
           "ref": "CERT-13800-312",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Halliwell 1846 quotes 1533 figurative 'rag man rolles' meaning false or rambling lists."
+          "reason": "Halliwell (1847, pp. 663–664) distinguishes the list of names in Skelton from the play’s rag man rolles with lyes."
         },
         {
           "ref": "CERT-13800-409",
           "relationship": "supports",
           "directness": "indirect",
-          "reason": "Consonant-skeleton alignment matches ragman roll to rigmarole while distinguishing rig roll."
+          "reason": "The simplified spelling comparison is compatible with ragman roll. It cannot reconstruct pronunciation."
         },
         {
           "ref": "CERT-13800-309",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Wright 1844 (p. 76) documents the medieval Ragemon le bon verse-roll parlor game."
+          "reason": "Wright prints verses under the heading Ragemon le bon."
         },
         {
           "ref": "CERT-13800-314",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Bannatyne Club 1834 quotes Gavin Douglas (1513) using Older Scots ragmen for a lengthy written roll."
+          "reason": "The Bannatyne Club quotes Douglas using ragmen for a composition in rhyme."
+        },
+        {
+          "ref": "CERT-13800-311",
+          "relationship": "supports",
+          "directness": "direct",
+          "reason": "Halliwell (1847, p. 685) defines rigmarole as confused discourse or a long unmeaning list."
         }
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "f99b62815a7d324ada2b60d20eab831e23cfc7814fe662e9904bf09d190974ee",
+      "content_fingerprint": "eb3aea7133f815e2f5a55afec1f25245e9cfae6ec911d8740f0448d7f46a32be",
       "revision_history": [
         {
           "revision": 1,
@@ -380,9 +564,122 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Reconciled the original Foote leaves, Grose imprint and dictionary search limits with the evidence used by this claim.",
           "content_fingerprint": "f99b62815a7d324ada2b60d20eab831e23cfc7814fe662e9904bf09d190974ee"
+        },
+        {
+          "revision": 4,
+          "date": "2027-01-01",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Corrected the source references and narrowed the argument to the evidence inspected after independent review.",
+          "content_fingerprint": "3ff5490be98f40de12b0f5d26bcbeadab7ca81982fd9f4d6726dc6bda3eb1435"
+        },
+        {
+          "revision": 5,
+          "date": "2027-01-01",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Qualified the uncertain word division in Halliwell’s quotation after comparison with adjacent italic type.",
+          "content_fingerprint": "eb3aea7133f815e2f5a55afec1f25245e9cfae6ec911d8740f0448d7f46a32be"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-13800-004-02",
+          "claim_id": "CLM-13800-004",
+          "claim_revision": 3,
+          "reviewer_id": "Codex Derivation reading desk",
+          "reviewer_kind": "independent_agent",
+          "model_version": "GPT-6",
+          "review_date": "2027-01-01",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CLM-13800-001",
+            "CERT-13800-101",
+            "CERT-13800-203",
+            "CERT-13800-204",
+            "CERT-13800-302",
+            "CERT-13800-303",
+            "CERT-13800-304",
+            "CERT-13800-309",
+            "CERT-13800-312",
+            "CERT-13800-314",
+            "CERT-13800-409"
+          ],
+          "findings": "Foote’s 1757 dialogue prints unhyphenated Riggmonrowles for rambling talk. Its written medial n fits the proposed derivation. The later editions of Delany and Burney show rig-me-role and rigmarole. Wright and the Bannatyne Club document a verse game, legal usage and a broader literary sense. Skeat proposes the shift from a list to an incoherent story. I reproduced the consonant-skeleton comparison, which supports formal compatibility but cannot establish pronunciation or transmission. The likely derivation remains defensible after corrections.",
+          "objections": [
+            "CERT-13800-312 gives the wrong imprint and locator. Halliwell’s title leaf reads MDCCCXLVII (1847). The 1533 quotation appears on p. 664, col. 1, n191. The linked n252 is p. 725. Replace 1846 with 1847 in the citation and claim.",
+            "CERT-13800-101 and CLM-13800-001 mistake a marginal leaf number for printed pagination. Numbers 20–23 occur on successive rectos n40, n42, n44 and n46. Cite Act II, n44, fol. 22r. The spelling and date survive this correction.",
+            "The rationale assigns both sixteenth-century witnesses the sense ‘long lists.’ Douglas describes a composition in rhyme. The 1533 quotation concerns documents containing lies. Halliwell’s Skelton gloss on p. 663 supplies the explicit list sense. Identify the game’s physical scroll as a reconstruction, and distinguish the gap before Pegge’s manuscript from a gap in print."
+          ],
+          "material_fingerprint_at_review": "f99b62815a7d324ada2b60d20eab831e23cfc7814fe662e9904bf09d190974ee",
+          "evidence_fingerprints_at_review": {
+            "CERT-13800-101": "7e48f077c122519521f4da7ac400bac98d05aa636d63a99dcaff96c642a83271",
+            "CERT-13800-203": "24275fe0e72f259438394c05a995e588225158042f354efd359276d975b46684",
+            "CERT-13800-204": "13520c83dbbc8496882c2b38ab95a52ff1a3842590d6da28f56dd06ef2d9153f",
+            "CERT-13800-302": "cd0da080767799ebafdc43a238da895b1c405f67a66f2bef27ff337cab6d5911",
+            "CERT-13800-303": "32aace8005c0f801a12d6b188aae1afb86c82f923883d848f5504189bebec199",
+            "CERT-13800-304": "a5d2b705c96ba54c51dc26d414e8b37d22ffd8a5113a1cb98c51ed94634db5b3",
+            "CERT-13800-309": "0fe4226906d5d1a3c22b4585fba47a7e51a5bca4d26870deba209497d923ee14",
+            "CERT-13800-312": "149552975991fc2514d10c452882ec2feb49ea96a6281eaa0d960541deddda1e",
+            "CERT-13800-314": "14fedd0ee52176d523c99d2de86c34d1737c9079302b1e79ac0c63fca84e72e2",
+            "CERT-13800-409": "7ee6dce6f3f6f2e7c8908b674c5490a4344d76c71bbe5f5c75d00b05360b3073",
+            "CLM-13800-001": "309bcf99b0a9fd49b8398fb312c486bbb5f877ca29ca3e43259c51edee90eb55"
+          },
+          "recommendation": "revise",
+          "prompt_version": "rigmarole-independent-v3"
+        },
+        {
+          "review_id": "REV-13800-004-03",
+          "claim_id": "CLM-13800-004",
+          "claim_revision": 5,
+          "reviewer_id": "Codex Origin source audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "GPT-6",
+          "review_date": "2027-01-01",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13800-101",
+            "CERT-13800-203",
+            "CERT-13800-204",
+            "CERT-13800-302",
+            "CERT-13800-303",
+            "CERT-13800-304",
+            "CERT-13800-309",
+            "CERT-13800-311",
+            "CERT-13800-312",
+            "CERT-13800-314",
+            "CERT-13800-409",
+            "CLM-13800-001"
+          ],
+          "findings": "All six plate hashes and eleven unchanged evidence fingerprints matched. Halliwell’s small italic gap after rag on p. 664 resembles the internal spacing of ragmon on p. 663. Reading ragman rolles with explicit uncertainty is defensible. Skelton’s list, the play’s disputed documents and Halliwell’s dual definition on p. 685 support the proposed semantic connection. Foote’s medial n adds support. Pronunciation and continuity remain open.",
+          "objections": [
+            "The revised transcription and analysis note conflict with the citation’s categorical three-word reading and the claim’s earlier spelling. Align these two fields with the qualified reading. No change to the derivation assessment is warranted."
+          ],
+          "material_fingerprint_at_review": "eb3aea7133f815e2f5a55afec1f25245e9cfae6ec911d8740f0448d7f46a32be",
+          "evidence_fingerprints_at_review": {
+            "CERT-13800-101": "e5478798a11931984a908f799b7e622ec9da37716ad1cfb2581a0983ec340ca7",
+            "CERT-13800-203": "24275fe0e72f259438394c05a995e588225158042f354efd359276d975b46684",
+            "CERT-13800-204": "13520c83dbbc8496882c2b38ab95a52ff1a3842590d6da28f56dd06ef2d9153f",
+            "CERT-13800-302": "cd0da080767799ebafdc43a238da895b1c405f67a66f2bef27ff337cab6d5911",
+            "CERT-13800-303": "32aace8005c0f801a12d6b188aae1afb86c82f923883d848f5504189bebec199",
+            "CERT-13800-304": "a5d2b705c96ba54c51dc26d414e8b37d22ffd8a5113a1cb98c51ed94634db5b3",
+            "CERT-13800-309": "0fe4226906d5d1a3c22b4585fba47a7e51a5bca4d26870deba209497d923ee14",
+            "CERT-13800-311": "0db851b6a8ec11902168da7744797d8c338e10d4a018e8775a58dceac5b57ccd",
+            "CERT-13800-312": "d5a449e495fae36699aaa672ee74bf6cef0d7c7b3e6527c9572d7a4226f86857",
+            "CERT-13800-314": "14fedd0ee52176d523c99d2de86c34d1737c9079302b1e79ac0c63fca84e72e2",
+            "CERT-13800-409": "7ee6dce6f3f6f2e7c8908b674c5490a4344d76c71bbe5f5c75d00b05360b3073",
+            "CLM-13800-001": "d4f61f99295882581dac73f57d0f2f025e82bee192e00a6223e3c3de112a5690"
+          },
+          "recommendation": "revise",
+          "prompt_version": "rigmarole-independent-v5"
+        }
+      ],
       "external_recognition": []
     },
     {
@@ -394,45 +691,45 @@
       "case_section": "5. Evaluation of the 18th-Century Cant Rig + Roll Hypothesis",
       "short_label": "What a simple compound of rig and roll leaves unexplained",
       "statement": "A direct combination of cant rig and roll does not explain the letters -mon- in Foote’s Riggmonrowles. The slang term may still have influenced the opening vowel.",
-      "rationale": "The printed form Riggmonrowles (CERT-13800-101) contains material between rig and roll that neither word supplies. Grose records the slang sense of rig in 1785 (CERT-13800-402). That date is later than the witnesses in Pegge and Foote, but it does not date the beginning of spoken use.",
+      "rationale": "Foote’s Riggmonrowles contains letters between rig and roll that neither component supplies. Grose documents the trick sense of rig in 1785. Jamieson compares rig-ma-role with linked Scots compounds in 1808. Neither source dates the beginning of slang usage or explains Foote’s n.",
       "type": "rebuttal",
       "assessment": "supported",
-      "review_status": "unreviewed",
+      "review_status": "independently_agent_reviewed",
       "is_principal": true,
       "sort_order": 5,
       "lifecycle_status": "active",
-      "revision": 3,
+      "revision": 4,
       "supersedes": [],
       "superseded_by": null,
       "evidence_boundary": {
-        "establishes": "A simple compound leaves the medial -mon- in the 1757 spelling unexplained.",
-        "does_not_establish": "That cant rig or expressive -ma-/-me- linkers played zero secondary folk-etymological role in shaping the first syllable from rag- to rig-.",
-        "remaining_uncertainty": "Whether earlier unattested oral uses of cant rig existed in the early 18th century alongside ragman roll."
+        "establishes": "A simple compound leaves the letters -mon- in the 1757 spelling unexplained.",
+        "does_not_establish": "Whether slang rig or linking elements such as -ma- influenced the form of the word.",
+        "remaining_uncertainty": "The sources do not date the earliest use of rig in the relevant slang sense or show how speakers associated the two words."
       },
       "limitations": [
         "Ruling out cant rig + roll as the sole coinage does not exclude secondary associative influence during oral transmission."
       ],
       "resolution_criteria": [
-        "Attestation of cant rig ('trick, banter') before 1735 would weaken the chronological objection, though it would still leave the medial -mon- syllable of 1757 Riggmonrowles unexplained."
+        "A contemporary explanation connecting the slang word with forms such as Riggmonrowles would help test secondary influence. A proposed direct compound must account for the intervening letters."
       ],
       "evidence": [
         {
           "ref": "CERT-13800-101",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "1757 Riggmonrowles affirmatively prints the medial -mon- syllable unaccounted for by rig + roll."
+          "reason": "The letters -mon- intervene between Rigg and rowles in Foote’s text."
         },
         {
           "ref": "CERT-13800-402",
           "relationship": "supports",
           "directness": "direct",
-          "reason": "Grose 1785 proof plate attests cant RIG ('fun, game, diversion or trick') decades after Foote 1757 and Pegge c. 1735-36."
+          "reason": "Grose records the trick sense in 1785. This dates his entry alone."
         },
         {
           "ref": "CERT-13800-201",
-          "relationship": "supports",
-          "directness": "direct",
-          "reason": "Pegge's c. 1735-1736 Kentish glossary (printed 1874) already records Rigmarole decades before cant rig is attested."
+          "relationship": "contextualizes",
+          "directness": "indirect",
+          "reason": "Skeat prints RIGMAROLE in 1874 from a glossary he dates to 1735–36. The individual entry is undated."
         },
         {
           "ref": "CERT-13800-310",
@@ -443,7 +740,7 @@
       ],
       "antedating_baseline": null,
       "negative_evidence_bounds": null,
-      "content_fingerprint": "b215a1d4bb570b084950b6363de851aefdfd527f9a7a226fed5e0c8e7261128c",
+      "content_fingerprint": "e051a5cd9eaa5439ee92630007447a47c3c1c3f960ca9c83914f564205a3c1f1",
       "revision_history": [
         {
           "revision": 1,
@@ -465,9 +762,89 @@
           "author": "DRAgNEt Ingestion Pipeline",
           "summary": "Reconciled the original Foote leaves, Grose imprint and dictionary search limits with the evidence used by this claim.",
           "content_fingerprint": "b215a1d4bb570b084950b6363de851aefdfd527f9a7a226fed5e0c8e7261128c"
+        },
+        {
+          "revision": 4,
+          "date": "2027-01-01",
+          "author": "DRAgNEt Ingestion Pipeline",
+          "summary": "Corrected the source references and narrowed the argument to the evidence inspected after independent review.",
+          "content_fingerprint": "e051a5cd9eaa5439ee92630007447a47c3c1c3f960ca9c83914f564205a3c1f1"
         }
       ],
-      "reviews": [],
+      "reviews": [
+        {
+          "review_id": "REV-13800-005-02",
+          "claim_id": "CLM-13800-005",
+          "claim_revision": 3,
+          "reviewer_id": "Codex Compound reading desk",
+          "reviewer_kind": "independent_agent",
+          "model_version": "GPT-6",
+          "review_date": "2027-01-01",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13800-101",
+            "CERT-13800-201",
+            "CERT-13800-310",
+            "CERT-13800-402"
+          ],
+          "findings": "Foote’s 1757 text shows Riggmonrowles as a single plural referring to talk that interrupts a story. Direct juxtaposition of rig and roll cannot supply the printed -mon-, even allowing doubled g, variant rowle and plural s. Skeat dates the glossary to 1735–6 on p. 50 of the 1874 edition and prints RIGMAROLE on p. 95. Grose records the trick sense in 1785. Jamieson’s 1808 E. rig-ma-role is a later analogy. None determines pronunciation, descent or the onset of slang usage.",
+          "objections": [
+            "The CERT-13800-201 reason ‘decades before cant rig is attested’ exceeds the witnesses. Restrict chronology to Grose and remove assumptions that pre-1735 banter was unattested from the uncertainty and resolution criteria. A secondary lead reports 1725 for banter, unverified here as primary evidence.",
+            "Correct CERT-13800-310 from hash-me-thrain to hash-me-thram and locate the passage under M. before MA, Vol. II, leaf n76. The key form is sound."
+          ],
+          "material_fingerprint_at_review": "b215a1d4bb570b084950b6363de851aefdfd527f9a7a226fed5e0c8e7261128c",
+          "evidence_fingerprints_at_review": {
+            "CERT-13800-101": "7e48f077c122519521f4da7ac400bac98d05aa636d63a99dcaff96c642a83271",
+            "CERT-13800-201": "849524b4950521237d5557aecf5976e2856bbf46ddc330d852e8d1a6f0a06386",
+            "CERT-13800-310": "d313fcc40df114d17eb562d97369624aa5378904d8332337e2b22f16713649b1",
+            "CERT-13800-402": "633b7b0255a965c24914524158234b2d1bdfefd15baa4c5d1cf70d7107ee1d81"
+          },
+          "recommendation": "revise",
+          "prompt_version": "rigmarole-independent-v3"
+        },
+        {
+          "review_id": "REV-13800-005-03",
+          "claim_id": "CLM-13800-005",
+          "claim_revision": 4,
+          "reviewer_id": "Codex Slang source audit",
+          "reviewer_kind": "independent_agent",
+          "model_version": "GPT-6",
+          "review_date": "2027-01-01",
+          "review_scopes": [
+            "archival",
+            "transcription",
+            "linguistic_argument"
+          ],
+          "inspected_evidence_refs": [
+            "CERT-13800-101",
+            "CERT-13800-402",
+            "CERT-13800-201",
+            "CERT-13800-310"
+          ],
+          "findings": "I verified the three plate hashes and read their panels against the original scans. Foote’s London imprint reads M.DCC.LVII. On fol. 22r Mrs. Cad. says “your Riggmonrowles” in a complaint about interrupted storytelling. The uninterrupted spelling supplies the decisive medial letters. Grose’s 1785 RIG entry gives “diverſion or trick” and illustrates “your rig.” The adjacent RIGGING carries the explicit cant label. Grose dates his definition alone. Skeat’s 1874 edition dates Pegge’s glossary to 1735–36 on p. 50, acknowledges later additions on p. 61 and gives no individual date for RIGMAROLE on p. 95. Under M., Jamieson’s 1808 volume II compares English rig-ma-role with Scots compounds linked by -ma- or -me-. Neither linker accounts for Foote’s n. The rebuttal holds for direct combination alone. Secondary influence on the opening vowel remains unresolved.",
+          "objections": [],
+          "material_fingerprint_at_review": "e051a5cd9eaa5439ee92630007447a47c3c1c3f960ca9c83914f564205a3c1f1",
+          "evidence_fingerprints_at_review": {
+            "CERT-13800-101": "e5478798a11931984a908f799b7e622ec9da37716ad1cfb2581a0983ec340ca7",
+            "CERT-13800-201": "30b5206e4ce1061e268690e3bf051ddaa16662b1c608686717daca311b24c656",
+            "CERT-13800-310": "781eda8727696cb9e0e79e6d8acc488d8630dafef35d2948599f1b7ad7cc2f82",
+            "CERT-13800-402": "37c193856272cfac8f7c41489485ab455e441e5608735ca7063ceec2458f1f7a"
+          },
+          "recommendation": "uphold",
+          "prompt_version": "rigmarole-independent-v4",
+          "review_checks": {
+            "counterexample": {
+              "citation": "CERT-13800-101",
+              "observation": "Foote’s 1757 text on fol. 22r prints Riggmonrowles as one uninterrupted word, with mon between Rigg and rowles.",
+              "conflict": "A direct combination of rig and roll alone predicts adjacency of the two components. Even allowing Rigg and rowles as spelling variants, neither supplies the intervening mon."
+            }
+          }
+        }
+      ],
       "external_recognition": []
     },
     {
