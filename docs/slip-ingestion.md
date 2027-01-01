@@ -35,7 +35,7 @@ For new scans, create a local JSON object keyed by provisional citation ID. Stor
 
 1. Enclose the printed publication name and date in `masthead`. Select the entire type column from gutter to gutter, including context above and below the excerpt.
 2. Enclose every quoted line including punctuation in `quote`. Mark the headword in `target`. These three text rectangles refer to the same original page.
-3. Prepare before review. The enlargement always fits the full column width and quoted height, with margins. The target box is drawn outside the glyphs. A missing source, invalid rectangle or undersized target stops preparation.
+3. Prepare before review. The enlargement fits the full column width and quoted height, with margins. Both panels mark the target’s height in the margins and interrupt the outline near dark ink. Gaps in the outline protect adjacent text. A missing source, invalid rectangle or undersized target stops preparation.
 
 ```sh
 python -m pip install -r scripts/requirements-plates.txt

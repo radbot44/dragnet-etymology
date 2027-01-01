@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 SIZE = (2400, 1650)
 INK = "#172434"
@@ -47,6 +47,29 @@ def crops(spec, size):
     return (padded(column, margin, size), padded(detail, margin, size), target)
 
 
+def mark_target(canvas, slot, box):
+    """Put the locator in the reserved margins. Only mark paper between glyphs."""
+    left, _, right, _ = slot
+    x, y, r, b = box
+    marker = ImageDraw.Draw(canvas)
+    for edge, direction in ((left + 3, 1), (right - 4, -1)):
+        marker.rectangle((min(edge, edge + direction*5), y, max(edge, edge + direction*5), b-1),
+                         fill=ACCENT)
+    # A box may touch adjacent lines or even a neighboring column. Mask out
+    # all ink and a safety halo at the actual output resolution per panel.
+    stroke = 4 if slot == DETAIL else 3
+    rect = padded(box, stroke + 1, canvas.size)
+    window = padded(rect, 4, canvas.size)
+    region = canvas.crop(window).convert("L")
+    # Estimate the local paper tone at the 80th percentile.
+    histogram = region.histogram()
+    paper = next(i for i in range(255, -1, -1) if sum(histogram[i:]) >= region.width*region.height*.2)
+    clear = region.filter(ImageFilter.MinFilter(5)).point(lambda p: 255 if p >= max(145, paper-30) else 0)
+    outline = Image.new("L", region.size)
+    ImageDraw.Draw(outline).rectangle(tuple(v-window[i%2] for i,v in enumerate(rect)), outline=255, width=stroke)
+    canvas.paste(ACCENT, window, ImageChops.multiply(outline, clear))
+
+
 def panel(canvas, page, crop, slot, target=None):
     left, top, right, bottom = slot
     w, h = right-left, bottom-top
@@ -63,9 +86,7 @@ def panel(canvas, page, crop, slot, target=None):
                     + (x, y)[i%2] for i in range(4))
         if slot == DETAIL and box[3] - box[1] < 24:
             raise ValueError("Target too small at proof size. Check the source or choose a shorter exact quote.")
-        # Draw entirely outside the supplied glyph bounds, even at the page edge.
-        stroke = 5 if slot == DETAIL else 3
-        draw.rectangle(padded(box, stroke+3, canvas.size), outline=ACCENT, width=stroke)
+        mark_target(canvas, slot, box)
 
 
 def label(draw, at, text, size, color=INK):

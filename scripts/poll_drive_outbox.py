@@ -505,6 +505,7 @@ def reconcile_and_validate_claims(
     stage_root: Path,
     extra_docs: Optional[Dict[str, Optional[str]]] = None,
     run_full_submission_validator: bool = False,
+    previous_claims: Optional[List[Dict[str, Any]]] = None,
 ) -> str:
     """Stage an isolated PR-equivalent tree (`public/data/r2-scan-manifest.json`,
     Worker-normalized `public/ledgers/{slug}.json`, `public/claims/{slug}.json`,
@@ -613,9 +614,12 @@ def reconcile_and_validate_claims(
 
     from validate_claim_history import compare
     prior_file = repo_dir / "public" / "claims" / f"{case_slug}.json"
-    previous = json.loads(prior_file.read_bytes())["claims"] if prior_file.exists() else []
+    previous = previous_claims
+    if previous is None:
+        previous = json.loads(prior_file.read_bytes())["claims"] if prior_file.exists() else []
     prior_by_id = {c["id"]: c for c in previous}
     r2_ctx = vc.FingerprintContext(citation_by_id, claim_by_id, pub_dir)
+    mismatches = []
     for clm in claims_data.get("claims", []):
         if not isinstance(clm, dict):
             continue
@@ -631,13 +635,21 @@ def reconcile_and_validate_claims(
         if fresh and (clm.get("content_fingerprint") != new_fp or any(
                 rev.get("material_fingerprint_at_review") != new_fp or
                 rev.get("evidence_fingerprints_at_review") != new_ev for rev in fresh)):
-            raise ValueError(f"{cid}: review snapshot differs from final evidence. Prepare and review again.")
+            changed = set()
+            for review in fresh:
+                frozen = review.get("evidence_fingerprints_at_review") or {}
+                changed.update(ref for ref in frozen.keys() | new_ev.keys()
+                               if frozen.get(ref) != new_ev.get(ref))
+            mismatches.append(f"{cid}: review snapshot differs from final evidence "
+                              f"({', '.join(sorted(changed)) or 'claim material'}).")
         if not fresh and clm.get("review_status") == "unreviewed":
             clm["content_fingerprint"] = new_fp
             for entry in clm.get("revision_history") or []:
                 if entry.get("revision") == clm.get("revision") and clm["revision"] > prior.get("revision", 0):
                     entry["content_fingerprint"] = new_fp
 
+    if mismatches:
+        raise ValueError(" ".join(mismatches) + " Prepare and review again.")
     history_errors = compare(previous, claims_data.get("claims", []), f"public/claims/{case_slug}.json")
     if history_errors:
         raise ValueError("Invalid review history: " + " | ".join(history_errors))
@@ -869,6 +881,31 @@ def _extract_existing_scan_paths(brief: Dict[str, Any]) -> Dict[str, str]:
         if cid and isinstance(shost, str) and shost.strip():
             out[cid] = "/" + shost.strip().lstrip("/")
     return out
+
+
+def check_frozen_scans(citations, packaged, inherited=None):
+    """Bind attachments to the final content-addressed URLs before any writes."""
+    by_id = {c["id"]: c for c in citations}
+    errors = []
+    for cid, entry in packaged.items():
+        row = by_id.get(cid)
+        if not row:
+            errors.append(f"{cid}: orphan proof plate")
+            continue
+        expected = f"/scans/{row['case_slug']}/{cid}.{entry['sha256']}.webp"
+        if row["scan"]["hosted_path"] != expected:
+            errors.append(f"{cid}: packaged proof must be linked as {expected} before review")
+    for cid, row in by_id.items():
+        hosted = row["scan"]["hosted_path"]
+        if not hosted or cid in packaged:
+            continue
+        prefix = f"/scans/{row['case_slug']}/{cid}"
+        if not re.fullmatch(re.escape(prefix) + r"\.[a-f0-9]{64}\.webp", hosted):
+            errors.append(f"{cid}: freeze the content-addressed scan path before review")
+        elif inherited is not None and inherited.get(cid) != hosted:
+            errors.append(f"{cid}: inherited scan changed after review")
+    if errors:
+        raise ValueError("; ".join(errors))
 
 
 def preview_article_scans(
@@ -1190,6 +1227,9 @@ def process_local_bundle(
                 for cid, wp in scans_map.items()
             }
             if has_article or reviewed:
+                if reviewed:
+                    packaged = {cid: local_r2_preview[f"/scans/{case_slug}/{cid}.webp"] for cid in scans_map}
+                    check_frozen_scans(pf_cits, packaged, _extract_existing_scan_paths(brief or {}))
                 preview_article_scans(pf_cits, scans_map, local_r2_preview, repo_dir, brief or {}, prov_block, mcp)
             reconcile_and_validate_claims(
                 claims_raw=pf_texts["claims.json"] or texts["claims.json"] or "{}",
@@ -1236,18 +1276,6 @@ def process_local_bundle(
     if reviewed and (not auth_block or auth_block != prov_block or target_id != auth_target_id or
                      t_status == "QUEUED"):
         raise ValueError("Reviewed bundles require reserved final target and block IDs before review.")
-    if reviewed:
-        for cit in citations:
-            cid = cit["id"]
-            hosted = cit.get("scan", {}).get("hosted_path")
-            if not hosted:
-                continue
-            if cid in scans_map:
-                digest = local_r2_preview[f"/scans/{case_slug}/{cid}.webp"]["sha256"]
-                if hosted != f"/scans/{case_slug}/{cid}.{digest}.webp":
-                    raise ValueError(f"{cid}: upload and freeze the final scan path before review")
-            elif existing_scan_paths.get(cid) != hosted:
-                raise ValueError(f"{cid}: inherited scan changed after review")
 
     def _claim_offboard_or_queued(claim_agent: str, req_label: str) -> Tuple[str, str, int]:
         hw, b_yr, cat = _extract_case_metadata(job, citations, texts["case.md"])

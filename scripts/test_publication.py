@@ -1,5 +1,6 @@
 """Regression checks for Gemini outbox uploads and publication comparisons."""
 import hashlib
+import importlib
 import shutil
 import subprocess
 import sys
@@ -1144,6 +1145,16 @@ Look closely at the [column](/citations/cert-9100-101/).
                 claim_revision=1, material_fingerprint_at_review=reviewed["content_fingerprint"],
                 evidence_fingerprints_at_review={})]
             staged["claims.json"] = json.dumps(changed).encode()
+            # Exercise stale material with a correctly bound scan, so the earlier
+            # attachment check cannot accidentally satisfy this assertion.
+            staged["citations.json"] = staged["citations.json"].replace(offline.encode(), published.encode())
+            packer = importlib.import_module("10_dragnet_batch_sync")
+            with self.assertRaisesRegex(ValueError, "review snapshot.*CERT-9100-101"):
+                packer.check_frozen_bundle(
+                    {"claims.json": staged["claims.json"].decode(), "case.md": valid_frontmatter},
+                    json.loads(staged["citations.json"]),
+                    {offline: dict(cert_id=cid, sha256=digest, bytes=len(plate))},
+                    "testword", "TGT-910", 9100, repo_root, root / "pack_snapshot", [])
             frozen = root / "frozen.dragnet.zip"
             with ZipFile(frozen, "w") as zf:
                 for name, body in staged.items():

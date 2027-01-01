@@ -5,6 +5,8 @@ Start from one checkout containing the validators and their shared modules in `s
 ## Before inspection
 
 1. Reserve the permanent target and block. Finalize citations, proof bytes, hosted paths, claim references and the revision history. For a slip, prepare the review directory as described in [slip ingestion](slip-ingestion.md).
+   For case bundles, set each plate’s nested `scan.hosted_path` to `/scans/<slug>/<CERT-ID>.<sha256>.webp`, including replacements. Keep the verified byte count and SHA-256 of each inherited plate in `public/data/r2-scan-manifests/<slug>.json` keyed by that path in the review checkout. Inspect both rendered panels at reading size. Keep the locator off the type.
+   Run `pack-outbox-pass2` in the same checkout after recording reviews. It compares the normalized submission with the snapshots before producing any volumes. If it reports changed evidence, retain the rejected packet, reconcile the listed sources and dependent claims, and review the affected revisions afresh. Never transfer an approval to changed evidence.
 2. Stamp only a new, unreviewed revision. For changed evidence on a published case use the revision process in [claim architecture](claim-architecture.md). Preserve the old revision and its verdicts.
 3. In the review checkout capture the output of the following command and retain the `review_snapshot` value as `REVIEW_SNAPSHOT`. Use the same root and claim ID for recording. For a case, supply `--slug "$SLUG"` as well.
 

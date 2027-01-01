@@ -26,6 +26,18 @@ class ProofTests(unittest.TestCase):
                          target=[780, 400, 880, 440])
         self.page = Image.new("RGB", (1000, 1650), "white")
 
+    def test_marker_never_overwrites_adjacent_lines_or_target(self):
+        page = Image.new("RGB", (250, 170), "#eee6da")
+        for y in (53, 60, 92):
+            ImageDraw.Draw(page).rectangle((80, y, 157, y+6), fill="#28251f")
+        before = page.copy()
+        plates.mark_target(page, (0, 0, 250, 170), (75, 60, 165, 92))
+        for y in (53, 60, 92):
+            bounds = (79, y-1, 159, y+8)
+            self.assertEqual(page.crop(bounds).tobytes(), before.crop(bounds).tobytes())
+        self.assertNotEqual(before.getpixel((4, 70)), page.getpixel((4, 70)))
+        self.assertNotEqual(before.getpixel((71, 70)), page.getpixel((71, 70)))
+
     def test_detail_follows_both_column_edges_and_all_quoted_lines(self):
         for target in ([100, 370, 180, 410], [820, 490, 900, 530]):
             spec = dict(self.spec, target=target, quote=[100, 370, 900, 530])
@@ -76,6 +88,26 @@ class ProofTests(unittest.TestCase):
 
 
 class PreflightTests(unittest.TestCase):
+    def test_reviewed_scans_are_bound_before_pack_and_import(self):
+        from poll_drive_outbox import check_frozen_scans
+        cid = "CERT-9100-101"
+        record = dict(id=cid, case_slug="testword", scan=dict(hosted_path=None))
+        digest = "e"*64
+        packaged = {cid: dict(cert_id=cid, sha256=digest)}
+        path = f"/scans/testword/{cid}.{digest}.webp"
+        with self.assertRaisesRegex(ValueError, "orphan proof"):
+            check_frozen_scans([], packaged)
+        for invalid in (None, path.replace(digest, "0"*64)):
+            record["scan"]["hosted_path"] = invalid
+            with self.assertRaisesRegex(ValueError, "packaged proof must be linked"):
+                sync.check_frozen_bundle({"claims.json": '{"claims":[{"reviews":[{}]}]}'},
+                                         [record], packaged, "testword", "TGT-910", 9100, ROOT, None, [])
+        record["scan"]["hosted_path"] = path
+        check_frozen_scans([record], packaged, {})
+        check_frozen_scans([record], {}, {cid: path})
+        with self.assertRaisesRegex(ValueError, "inherited scan changed"):
+            check_frozen_scans([record], {}, {cid: path.replace(digest, "0"*64)})
+
     def test_new_decisions_use_the_same_scholarly_policy_as_the_recorder(self):
         from validate_claim_history import compare
         ref = "CERT-9900-001"

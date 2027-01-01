@@ -892,7 +892,7 @@ def validate_claims_verification_floor_local(
     return errors
 
 
-def check_publication_history(claims_raw: str, slug: str, repo_dir: Optional[str]) -> None:
+def check_publication_history(claims_raw: str, slug: str, repo_dir: Optional[str]) -> List[Dict[str, Any]]:
     """Use the importer's append-only checks before creating any Pass 2 volumes."""
     from validate_claim_history import compare
 
@@ -910,6 +910,7 @@ def check_publication_history(claims_raw: str, slug: str, repo_dir: Optional[str
     errors = compare(previous, json.loads(claims_raw)["claims"], path)
     if errors:
         raise ValueError("Invalid review history before packaging:\n - " + "\n - ".join(errors))
+    return previous
 
 
 def pack_shard_zip(
@@ -1043,6 +1044,32 @@ def validate_article_for_bundle(
         raise ValueError(f"article.md failed offline validation:\n{proc.stderr.strip()}")
 
 
+def check_frozen_bundle(payloads, citations, scan_manifest, slug, target_id, block, root, stage_root, previous):
+    """Replay the importer's checks on the serialized submission, not a sibling working ledger."""
+    claims = json.loads(payloads["claims.json"])["claims"]
+    if not any(c.get("reviews") for c in claims):
+        return
+    from poll_drive_outbox import check_frozen_scans, reconcile_and_validate_claims, _load_repo_r2_manifest
+    packaged = {row["cert_id"]: row for row in scan_manifest.values()}
+    check_frozen_scans(citations, packaged)
+    # Inherited proof must have been available in the review workspace.
+    inherited = _load_repo_r2_manifest(root)
+    preview = {}
+    for row in citations:
+        path = row["scan"]["hosted_path"]
+        if not path:
+            continue
+        entry = packaged.get(row["id"]) or inherited.get(path)
+        if not entry or entry.get("sha256") != path.rsplit(".", 2)[1] or not entry.get("bytes"):
+            raise ValueError(f"{row['id']}: missing or inconsistent review scan manifest entry for {path}")
+        preview[path] = entry
+    reconcile_and_validate_claims(
+        claims_raw=payloads["claims.json"], case_md_raw=payloads.get("case.md"),
+        citations=citations, role="redteam", case_slug=slug, target_id=target_id,
+        block_number=None, provisional_block=block, r2_entries=preview,
+        repo_dir=root, stage_root=stage_root, extra_docs=payloads, previous_claims=previous)
+
+
 def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any]:
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", args.case_slug):
         raise ValueError("Invalid case_slug in outbox submission")
@@ -1155,7 +1182,10 @@ def pack_outbox_stage_zip(args: argparse.Namespace, stage: str) -> Dict[str, Any
             floor_errs = validate_claims_verification_floor_local(claims_payload, citations)
             if floor_errs:
                 raise ValueError("Claim verification floor check failed:\n - " + "\n - ".join(floor_errs))
-            check_publication_history(claims_payload, args.case_slug, getattr(args, "repo_dir", None))
+            previous = check_publication_history(claims_payload, args.case_slug, getattr(args, "repo_dir", None))
+            root = Path(args.repo_dir).resolve() if args.repo_dir else Path(__file__).resolve().parent.parent
+            check_frozen_bundle(opt_payloads, citations, scan_manifest, args.case_slug,
+                                args.target_id, provisional_block, root, work_dir / "final-review", previous)
 
         if "article.md" in opt_payloads:
             if stage != "pass2" or next_status != "STAGE_B_PACK_READY":
